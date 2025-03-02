@@ -7,7 +7,7 @@ import io.restassured.specification.RequestSpecification;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
 
-import static authorization.BearerAuthService.getAccessToken;
+import static authorization.BearerAuthService.getBearerTokenCdp;
 import static config.ConfigHelper.getAuthorizationUrlEcp;
 import static config.ConfigHelper.getWebUrl;
 import static filter.LogFilter.filters;
@@ -15,12 +15,12 @@ import static io.restassured.RestAssured.given;
 
 public class AuthorizationSpec {
 
-    private static final String ACCESS_TOKEN = getAccessToken();
+    private static final String ACCESS_TOKEN = getBearerTokenCdp();
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String APPLICATION_URL = getAuthorizationUrlEcp();
 
-    private static String formatBearerToken(String token) {
-        return "Bearer " + token;
+    private static String formatBearerToken() {
+        return "Bearer " + ACCESS_TOKEN;
     }
 
     private static String formatBearerTokenCdp() {
@@ -43,16 +43,16 @@ public class AuthorizationSpec {
     @Step("Получить 'Bearer' токен для авторизации в 'ECP 2.0' ")
     public static RequestSpecification getAuthorizationBearTokenForCdp() {
         return given()
-                .spec(bearerTokenForCdp());
+                .spec(authBearerTokenForCdp());
     }
 
     @Step("Получить 'Cookie' для авторизации в 'Конструктор Форм' ")
-    public static RequestSpecification getAuthorizationCookieForConstructorForm() {
+    public static RequestSpecification getAuthCookieForConstructorForm() {
         return given()
-                .spec(authorizationCookieConstructorForm());
+                .spec(authCookieForConstructorForm());
     }
 
-    public static RequestSpecification authorizationCookieConstructorForm() {
+    public static RequestSpecification authCookieForConstructorForm() {
         try {
             var lcsAuthorization = new CookieAuthorization();
             var cookies = lcsAuthorization.getLcsAuthCookie();
@@ -64,9 +64,9 @@ public class AuthorizationSpec {
         }
     }
 
-    public static RequestSpecification bearerTokenForCdp() {
+    public static RequestSpecification authBearerTokenForCdp() {
         return commonSpec(APPLICATION_URL)
-                .header(AUTHORIZATION_HEADER, formatBearerToken(ACCESS_TOKEN))
+                .header(AUTHORIZATION_HEADER, formatBearerToken())
                 .when();
     }
 }

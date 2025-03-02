@@ -2,9 +2,9 @@ package steps;
 
 import io.qameta.allure.Param;
 import models.User;
-import models.lcs.FolderDto;
-import models.lcs.FormDto;
-import models.lcs.UserInfo;
+import models.constructor_form.FolderDto;
+import models.constructor_form.FormDto;
+import models.constructor_form.UserInfo;
 
 import java.text.MessageFormat;
 

@@ -20,7 +20,7 @@ public class BearerAuthService {
     private static final String TOKEN_ENDPOINT = "/auth/realms/" + REALM + "/protocol/openid-connect/token";
     private static String accessToken;
 
-    public static String getAccessToken() {
+    public static String getBearerTokenCdp() {
         if (accessToken == null) {
             accessToken = authorization();
         }

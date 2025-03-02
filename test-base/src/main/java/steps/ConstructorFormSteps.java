@@ -3,25 +3,31 @@ package steps;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import models.dictionary.DictionaryModel;
-import models.lcs.FolderDto;
-import models.lcs.FormDto;
-import models.lcs.UserInfo;
+import models.constructor_form.FolderDto;
+import models.constructor_form.FormDto;
+import models.constructor_form.UserInfo;
 
-import static authorization.AuthorizationSpec.getAuthorizationCookieForConstructorForm;
+import static authorization.AuthorizationSpec.getAuthorizationBearTokenForCdp;
+import static authorization.AuthorizationSpec.getAuthCookieForConstructorForm;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static helper.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 public class ConstructorFormSteps {
 
-    private static final RequestSpecification authCookie;
+    private static final RequestSpecification authCookieConstructorForm;
+    private static final RequestSpecification authBearerTokenCdp;
 
     static {
-        authCookie = getAuthorizationCookieForConstructorForm();
+        authBearerTokenCdp = getAuthorizationBearTokenForCdp();
+    }
+
+    static {
+        authCookieConstructorForm = getAuthCookieForConstructorForm();
     }
 
     private FormDto createFormData(String stepName, FormDto formData) {
         return step(stepName, () -> {
-            Response response = authCookie
+            Response response = authCookieConstructorForm
                     .body(formData)
                     .post(LCS_ENDPOINT.getUrl())
                     .then()
@@ -33,7 +39,7 @@ public class ConstructorFormSteps {
 
     public void deleteForm(String stepName, FormDto data) {
         step(stepName, () -> {
-            Response response = authCookie
+            Response response = authCookieConstructorForm
                     .post(LCS_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
@@ -43,7 +49,7 @@ public class ConstructorFormSteps {
 
     public static UserInfo userInfo() {
         return step("Получить данные о пользователе", () -> {
-            Response response = authCookie
+            Response response = authCookieConstructorForm
                     .get(USER_INFO_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
@@ -54,7 +60,7 @@ public class ConstructorFormSteps {
 
     public FolderDto createFolder(FolderDto expectedData) {
         return step("Создать папку", () -> {
-            Response response = authCookie
+            Response response = authCookieConstructorForm
                     .body(expectedData)
                     .post(LCS_ENDPOINT.getUrl())
                     .then()
@@ -67,7 +73,7 @@ public class ConstructorFormSteps {
 
     public Response deleteFolder(int folderId) {
         return step("Удаление папки", () ->
-                authCookie
+                authCookieConstructorForm
                         .delete(DELETE_FOLDER_ENDPOINT.getUrl() + folderId)
                         .then()
                         .extract()
@@ -79,7 +85,7 @@ public class ConstructorFormSteps {
         int newValue = 1848;
         String url = ADD_ELEMENT_DICTIONARY.getUrlNewValue(newValue);
         return step("Добавить элементы в справочник", () -> {
-            Response response = authCookie
+            Response response = authCookieConstructorForm
                     .body(elementsAttribute)
                     .log().all()
                     .post(url)
