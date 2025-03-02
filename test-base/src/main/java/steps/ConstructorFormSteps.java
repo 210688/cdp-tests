@@ -1,0 +1,138 @@
+package steps;
+
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+import models.dictionary.DictionaryModel;
+import models.lcs.FolderDto;
+import models.lcs.FormDto;
+import models.lcs.UserInfo;
+
+import static authorization.AuthorizationSpec.getAuthorizationCookieForConstructorForm;
+import static data.endpoints.ConstructorFormEndpoint.*;
+import static helper.BaseApiSteps.checkStatusCode;
+import static io.qameta.allure.Allure.step;
+public class ConstructorFormSteps {
+
+    private static final RequestSpecification authCookie;
+
+    static {
+        authCookie = getAuthorizationCookieForConstructorForm();
+    }
+
+    private FormDto createFormData(String stepName, FormDto formData) {
+        return step(stepName, () -> {
+            Response response = authCookie
+                    .body(formData)
+                    .post(LCS_ENDPOINT.getUrl())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), 200);
+            return response.as(FormDto.class);
+        });
+    }
+
+    public void deleteForm(String stepName, FormDto data) {
+        step(stepName, () -> {
+            Response response = authCookie
+                    .post(LCS_ENDPOINT.getUrl())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), 200);
+        });
+    }
+
+    public static UserInfo userInfo() {
+        return step("Получить данные о пользователе", () -> {
+            Response response = authCookie
+                    .get(USER_INFO_ENDPOINT.getUrl())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), 200);
+            return response.as(UserInfo.class);
+        });
+    }
+
+    public FolderDto createFolder(FolderDto expectedData) {
+        return step("Создать папку", () -> {
+            Response response = authCookie
+                    .body(expectedData)
+                    .post(LCS_ENDPOINT.getUrl())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), 200);
+            return response.as(FolderDto.class);
+        });
+    }
+
+
+    public Response deleteFolder(int folderId) {
+        return step("Удаление папки", () ->
+                authCookie
+                        .delete(DELETE_FOLDER_ENDPOINT.getUrl() + folderId)
+                        .then()
+                        .extract()
+                        .response()
+        );
+    }
+
+    public static DictionaryModel addElementInDictionaryAutotest(DictionaryModel elementsAttribute, int httpStatusCode) {
+        int newValue = 1848;
+        String url = ADD_ELEMENT_DICTIONARY.getUrlNewValue(newValue);
+        return step("Добавить элементы в справочник", () -> {
+            Response response = authCookie
+                    .body(elementsAttribute)
+                    .log().all()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(DictionaryModel.class);
+        });
+    }
+
+
+    public FormDto createExternalDictionary(FormDto externalDictionaryData) {
+        return createFormData("Создать внешний справочник", externalDictionaryData);
+    }
+
+    public FormDto createDictionary(FormDto dictionaryData) {
+        return createFormData("Создать справочник", dictionaryData);
+    }
+
+    public FormDto createCalendarDictionary(FormDto calendarDictionaryData) {
+        return createFormData("Создать календарный справочник", calendarDictionaryData);
+    }
+
+    public FormDto createForm(FormDto formData) {
+        return createFormData("Создать форму", formData);
+    }
+
+    public FormDto createReport(FormDto reportData) {
+        return createFormData("Создать форму отчёта", reportData);
+    }
+
+    public FormDto createIndicatorForm(FormDto indicator) {
+        return createFormData("Создать форму показателя", indicator);
+    }
+
+    public FormDto createCalculationMethod(FormDto calculationMethod) {
+        return createFormData("Создать форму методики расчета", calculationMethod);
+    }
+
+    public FormDto createResourceForm(FormDto resourceMethod) {
+        return createFormData("Создать форму ресурсов", resourceMethod);
+    }
+
+    public FormDto createSourceConnectionForm(FormDto sourceConnection) {
+        return createFormData("Создать Новое соединение с источником", sourceConnection);
+    }
+
+    public FormDto createEventflow(FormDto eventflow) {
+        return createFormData("Создать новое уведомление", eventflow);
+    }
+
+    public FormDto createGraph(FormDto graph) {
+        return createFormData("Создать граф", graph);
+    }
+}

@@ -1,0 +1,19 @@
+package config;
+
+import org.aeonbits.owner.Config;
+
+@Config.LoadPolicy(Config.LoadType.MERGE)
+@Config.Sources({
+        "classpath:config/users_${environment}.properties",
+        "file:/opt/platform/config/users_${environment}.properties"
+
+})
+public interface UserConfig extends Config {
+
+    @Key("user${user.number}.login")
+    String login();
+    @Key("user${user.number}.password")
+    String password();
+}
+
+
