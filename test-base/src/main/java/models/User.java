@@ -1,8 +1,8 @@
 package models;
 
+import config.UserConfig;
 import lombok.Getter;
 import lombok.Setter;
-import ru.mos.smart.lcs.config.UserConfig;
 
 import java.util.Objects;
 import java.util.Properties;

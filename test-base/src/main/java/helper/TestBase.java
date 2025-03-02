@@ -25,10 +25,10 @@ public class TestBase {
         });
     }
 
-    @AfterAll
+/*    @AfterAll
     @DisplayName("Действия после теста")
     static void cleanUp() {
         step("Удаление тестовой папки", FolderHelper::deleteFolderWithCreatedElements);
-    }
+    }*/
 }
 

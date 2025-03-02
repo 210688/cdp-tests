@@ -5,6 +5,7 @@ import models.lcs.FolderDto;
 import steps.AssertionService;
 import steps.ConstructorFormSteps;
 
+import static helper.TestBase.folderId;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Fail.fail;
 import static org.junit.jupiter.api.Assertions.assertEquals;
