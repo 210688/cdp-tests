@@ -1,4 +1,4 @@
-package filter;
+package utils.filter;
 
 import io.qameta.allure.restassured.AllureRestAssured;
 

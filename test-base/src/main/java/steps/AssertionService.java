@@ -2,16 +2,21 @@ package steps;
 
 import io.qameta.allure.Param;
 import models.User;
+import models.cdp.UserModelItem;
 import models.constructor_form.FolderDto;
 import models.constructor_form.FormDto;
 import models.constructor_form.UserInfo;
+import models.dictionary.DictionaryModel;
 
 import java.text.MessageFormat;
+import java.util.List;
 
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.SoftAssertUtils.assertAll;
+import static utils.SoftAssertUtils.softAssertions;
 
 public class AssertionService {
     public void checkCreateFolder(FolderDto actualFolderId) {
@@ -116,4 +121,32 @@ public class AssertionService {
                     .isEqualTo(user.getLogin());
         });
     }
+
+    public static void checkUserInfo(
+            @Param(mode = HIDDEN) List<UserModelItem> actualUserInfo,
+            @Param(mode = HIDDEN) String expectedUserInfo) {
+        step(format("Проверить, что в ответе содержится информация о пользователе %s ", actualUserInfo.get(1).getUserName()));
+        String actualUserInfoValue = actualUserInfo.get(1).getUserName();
+        assertThat(actualUserInfoValue)
+                .as("Ожидаемый логин - %s, фактический логин - %s", expectedUserInfo, actualUserInfoValue)
+                .isEqualTo(expectedUserInfo);
+    }
+
+    public static void checkDictionarySizeAndElements(@Param(mode = HIDDEN) DictionaryModel actualElementDictionary, List<String> expectedNames,
+                                                      int expectedCount) {
+        step("Проверить, что в тестовый справочник добавлено две записи ", () -> {
+            softAssertions()
+                    .assertThat(actualElementDictionary.getElements())
+                    .hasSize(expectedCount);
+        });
+        step("Проверить, что словарь содержит добавленные тестовые записи", () -> {
+            softAssertions()
+                    .assertThat(actualElementDictionary.getElements())
+                    .extracting(element -> element.getValues().get(1))
+                    .containsExactlyInAnyOrderElementsOf(expectedNames);
+
+        });
+        assertAll();
+    }
+
 }

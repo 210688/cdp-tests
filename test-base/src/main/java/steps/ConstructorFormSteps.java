@@ -2,24 +2,26 @@ package steps;
 
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import models.cdp.UserModel;
+import models.cdp.UserModelItem;
 import models.dictionary.DictionaryModel;
 import models.constructor_form.FolderDto;
 import models.constructor_form.FormDto;
 import models.constructor_form.UserInfo;
 
+import java.util.List;
+
 import static authorization.AuthorizationSpec.getAuthorizationBearTokenForCdp;
 import static authorization.AuthorizationSpec.getAuthCookieForConstructorForm;
+import static data.endpoints.Cdp2Endpoint.GET_USER_LIST;
+import static data.endpoints.Cdp2Endpoint.GET_USER_LIST1;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static helper.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
+
 public class ConstructorFormSteps {
 
     private static final RequestSpecification authCookieConstructorForm;
-    private static final RequestSpecification authBearerTokenCdp;
-
-    static {
-        authBearerTokenCdp = getAuthorizationBearTokenForCdp();
-    }
 
     static {
         authCookieConstructorForm = getAuthCookieForConstructorForm();
@@ -87,7 +89,6 @@ public class ConstructorFormSteps {
         return step("Добавить элементы в справочник", () -> {
             Response response = authCookieConstructorForm
                     .body(elementsAttribute)
-                    .log().all()
                     .post(url)
                     .then()
                     .extract()
@@ -96,6 +97,21 @@ public class ConstructorFormSteps {
             return response.as(DictionaryModel.class);
         });
     }
+
+    public static void deleteElementInDictionary(int httpStatusCode) {
+        int newValue = 1848;
+        String url = DELETE_ELEMENT_DICTIONARY.getUrlNewValue(newValue);
+        step("Удалить элементы в тестовом справочнике", () -> {
+            Response response = authCookieConstructorForm
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+
 
 
     public FormDto createExternalDictionary(FormDto externalDictionaryData) {

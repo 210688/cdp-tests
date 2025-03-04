@@ -1,0 +1,34 @@
+package steps;
+
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+import models.cdp.UserModelItem;
+
+import java.util.List;
+
+import static authorization.AuthorizationSpec.getAuthorizationBearTokenForCdp;
+import static data.endpoints.Cdp2Endpoint.GET_USER_LIST;
+import static helper.BaseApiSteps.checkStatusCode;
+import static io.qameta.allure.Allure.step;
+
+public class CdpSteps {
+    private static final RequestSpecification authBearerTokenCdp;
+
+    static {
+        authBearerTokenCdp = getAuthorizationBearTokenForCdp();
+    }
+
+    public static List<UserModelItem> listUserInOrganization(int httpStatusCode) {
+        String newValue = "Эксплуатирующая организация (ЭО)";
+        String url = GET_USER_LIST.getUrlNewValue(newValue);
+        return step("Получение списка пользователей в группе 'Эксплуатирующая организация' ", () -> {
+            Response response = authBearerTokenCdp
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.jsonPath().getList("", UserModelItem.class);
+        });
+    }
+}

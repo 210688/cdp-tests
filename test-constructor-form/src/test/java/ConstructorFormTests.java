@@ -10,10 +10,11 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
+import java.util.List;
 
-import static steps.AssertionService.checkUserLogin;
-import static steps.ConstructorFormSteps.addElementInDictionaryAutotest;
-import static steps.ConstructorFormSteps.userInfo;
+import static steps.AssertionService.*;
+import static steps.ConstructorFormSteps.*;
+import static utils.SoftAssertUtils.assertAll;
 
 public class ConstructorFormTests {
 
@@ -34,15 +35,17 @@ public class ConstructorFormTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
     @DisplayName("Добавить и удалить элементы тестового справочника")
     @Description("Проверить, что элементы добавляются в тестовый справочник и затем происходит удаление элементов")
-    public void createAndDeleteElementTestDictionary() {
-        Element element1 = new Element(Arrays.asList(1, "Добавленный элемент 1", 1, null));
-        Element element2 = new Element(Arrays.asList(2, "Добавленный элемент 2", 2, null));
+    public void createAndDeleteElementDictionaryTest() {
+        Element element1 = new Element(Arrays.asList(1, "Тестовый элемент для проверки заполнения 1", 1));
+        Element element2 = new Element(Arrays.asList(2, "Тестовый элемент для проверки заполнения 2", 2));
 
         DictionaryModel dictionaryModel = new DictionaryModel(
-                Arrays.asList("ID", "NAME", "ORD", "PARENT_ID"),
+                Arrays.asList("ID", "NAME", "ORD"),
                 Arrays.asList(element1, element2)
         );
         addElementInDictionaryAutotest(dictionaryModel, 200);
-        //TODO как проверять наличие добавленных элементов
+        checkDictionarySizeAndElements(dictionaryModel, List.of("Тестовый элемент для проверки заполнения 1",
+                "Тестовый элемент для проверки заполнения 2"), 2);
+        deleteElementInDictionary(200);
     }
 }

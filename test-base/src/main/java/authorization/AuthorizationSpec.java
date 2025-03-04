@@ -10,7 +10,7 @@ import java.util.concurrent.TimeoutException;
 import static authorization.BearerAuthService.getBearerTokenCdp;
 import static config.ConfigHelper.getAuthorizationUrlEcp;
 import static config.ConfigHelper.getWebUrl;
-import static filter.LogFilter.filters;
+import static utils.filter.LogFilter.filters;
 import static io.restassured.RestAssured.given;
 
 public class AuthorizationSpec {
@@ -19,8 +19,8 @@ public class AuthorizationSpec {
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String APPLICATION_URL = getAuthorizationUrlEcp();
 
-    private static String formatBearerToken() {
-        return "Bearer " + ACCESS_TOKEN;
+    private static String formatBearerToken(String token) {
+        return "Bearer " + token;
     }
 
     private static String formatBearerTokenCdp() {
@@ -66,7 +66,7 @@ public class AuthorizationSpec {
 
     public static RequestSpecification authBearerTokenForCdp() {
         return commonSpec(APPLICATION_URL)
-                .header(AUTHORIZATION_HEADER, formatBearerToken())
+                .header(AUTHORIZATION_HEADER, formatBearerToken(ACCESS_TOKEN))
                 .when();
     }
 }
