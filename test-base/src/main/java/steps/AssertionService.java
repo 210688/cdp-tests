@@ -132,21 +132,20 @@ public class AssertionService {
                 .isEqualTo(expectedUserInfo);
     }
 
-    public static void checkDictionarySizeAndElements(@Param(mode = HIDDEN) DictionaryModel actualElementDictionary, List<String> expectedNames,
-                                                      int expectedCount) {
-        step("Проверить, что в тестовый справочник добавлено две записи ", () -> {
+    public static void checkDictionarySizeAndContents(@Param(mode = HIDDEN) DictionaryModel actualElementDictionary,
+                                                      List<String> expectedNames, int expectedCount) {
+
+        step(String.format("Проверить, что в тестовый справочник добавлено %d записи и он содержит: %s",
+                expectedCount, expectedNames), () -> {
+
             softAssertions()
                     .assertThat(actualElementDictionary.getElements())
                     .hasSize(expectedCount);
-        });
-        step("Проверить, что словарь содержит добавленные тестовые записи", () -> {
             softAssertions()
                     .assertThat(actualElementDictionary.getElements())
                     .extracting(element -> element.getValues().get(1))
                     .containsExactlyInAnyOrderElementsOf(expectedNames);
-
+            assertAll();
         });
-        assertAll();
     }
-
 }
