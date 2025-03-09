@@ -138,6 +138,7 @@ public class CookieAuthorization {
         logger.info("Запрос аутентификационных cookies для работы с Конструктором форм");
         var user = new User(12);
         return getAuthCookie(user.getLogin(), user.getPassword());
+
     }
 }
 

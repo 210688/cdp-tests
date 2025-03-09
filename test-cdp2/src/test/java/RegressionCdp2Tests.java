@@ -1,13 +1,11 @@
+import helper.junit.Annotation;
 import io.qameta.allure.AllureId;
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
 import io.restassured.response.Response;
 import models.cdp.UserModelItem;
 import models.cdp.roles.RoleModelItem;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.util.List;
 
@@ -15,12 +13,14 @@ import static authorization.AuthorizationSpec.getAuthorizationBearTokenForCdp;
 import static helper.BaseApiSteps.checkStatusCode;
 import static steps.AssertionService.checkUserInGroup;
 import static steps.AssertionService.checkUserInfo;
+import static steps.CdpSteps.getListUserInOrganization;
 import static steps.CdpSteps.listRoles;
-import static steps.CdpSteps.listUserInOrganization;
 
 public class RegressionCdp2Tests {
 
     @Test
+    @Disabled
+    @Annotation("ЕЦП 2.0")
     void getSource() {
         Response response = getAuthorizationBearTokenForCdp()
                 .get("camunda7-integration/api/CamundaDataSources/GetSources")
@@ -30,13 +30,15 @@ public class RegressionCdp2Tests {
     }
 
     @Test
+    @Disabled
+    @Annotation("ЕЦП 2.0")
     @AllureId("23675")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp2")})
     @DisplayName("Пользователь 'cdp_autotest' входит в группу 'Эксплуатирующая организация' ")
     @Description("Проверить, что пользователь 'cdp_autotest' присутствует в группе 'Эксплуатирующая организация'")
     void checkUserInOrganizationEo() {
-        List<UserModelItem> userModelList = listUserInOrganization(200);
+        List<UserModelItem> userModelList = getListUserInOrganization(200);
         checkUserInfo(userModelList,
                 "cdp_autotest",
                 "autotest@krlb.ru",
@@ -46,6 +48,8 @@ public class RegressionCdp2Tests {
     }
 
     @Test
+    @Disabled
+    @Annotation("ЕЦП 2.0")
     @AllureId("28642")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp2")})

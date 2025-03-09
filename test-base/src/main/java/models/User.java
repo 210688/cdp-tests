@@ -27,8 +27,8 @@ public class User {
         props.setProperty("user.number", String.valueOf(userNumber));
         UserConfig usersConfig = newInstance().create(UserConfig.class, props);
 
-        this.login = Objects.nonNull(usersConfig.login()) ? usersConfig.login() : "login";
-        this.password = Objects.nonNull(usersConfig.password()) ? usersConfig.password() : "password";
+        this.login = Objects.nonNull(usersConfig.login()) ? usersConfig.login() : "";
+        this.password = Objects.nonNull(usersConfig.password()) ? usersConfig.password() : "";
     }
 }
 

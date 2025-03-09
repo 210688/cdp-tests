@@ -20,11 +20,12 @@ public class CdpSteps {
         authBearerTokenCdp = getAuthorizationBearTokenForCdp();
     }
 
-    public static List<UserModelItem> listUserInOrganization(int httpStatusCode) {
+    public static List<UserModelItem> getListUserInOrganization(int httpStatusCode) {
         String newValue = "Эксплуатирующая организация (ЭО)";
         String url = GET_USER_LIST.getUrlNewValue(newValue);
-        return step("Получение списка пользователей в группе 'Эксплуатирующая организация' ", () -> {
+        return step("Получить список пользователей в группе 'Эксплуатирующая организация' ", () -> {
             Response response = authBearerTokenCdp
+                    .log().all()
                     .get(url)
                     .then()
                     .extract()
