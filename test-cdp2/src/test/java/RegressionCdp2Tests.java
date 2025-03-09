@@ -13,6 +13,7 @@ import java.util.List;
 
 import static authorization.AuthorizationSpec.getAuthorizationBearTokenForCdp;
 import static helper.BaseApiSteps.checkStatusCode;
+import static steps.AssertionService.checkUserInGroup;
 import static steps.AssertionService.checkUserInfo;
 import static steps.CdpSteps.listRoles;
 import static steps.CdpSteps.listUserInOrganization;
@@ -45,16 +46,17 @@ public class RegressionCdp2Tests {
     }
 
     @Test
+    @AllureId("28642")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp2")})
     @DisplayName("Наличие пользователя 'cdp_autotest' в группе с ролью 'Эксплуатирующая организация' ")
     @Description("Проверить, что пользователь 'cdp_autotest' есть в группе с ролью'Эксплуатирующая организация'")
     void checkUserInGroupEo() {
         RoleModelItem[] roleModelItems = listRoles(200);
-        checkUserInGroupEo(
-                roleModelItems,
+        checkUserInGroup(
+                List.of(roleModelItems),
                 "cdp_autotest",
-                "Эксплуатирующая организация"
+                "Эксплуатирующая организация (ЭО)"
         );
     }
 }

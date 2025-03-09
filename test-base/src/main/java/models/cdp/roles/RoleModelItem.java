@@ -12,6 +12,9 @@ import lombok.Getter;
 @Getter
 public class RoleModelItem{
 
+    @JsonProperty("users")
+    private List<String> users;
+
     @JsonProperty("name")
     private String name;
 
@@ -20,9 +23,6 @@ public class RoleModelItem{
 
     @JsonProperty("id")
     private String id;
-
-    @JsonProperty("users")
-    private List<String> users;
 
     @JsonProperty("discriminator")
     private String discriminator;

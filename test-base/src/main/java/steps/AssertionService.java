@@ -183,12 +183,12 @@ public class AssertionService {
         });
     }
 
-    public static void checkUserInGroupEo(@Param(mode = HIDDEN) List<RoleModelItem> actualLisUserAndGroup, String expectedName,
+    public static void checkUserInGroup(@Param(mode = HIDDEN) List<RoleModelItem> actualLisUserAndGroup, String expectedName,
                                           String expectedGroupName) {
 
         step(format("Проверить, что пользователь %s присутствует в группе %s", expectedName, expectedGroupName), () -> {
             RoleModelItem foundUSer = actualLisUserAndGroup.stream()
-                    .filter(user -> user.getUsers().equals(expectedName))
+                    .filter(user -> user.getUsers() != null && user.getUsers().contains(expectedName))
                     .findFirst()
                     .orElseThrow(() -> new AssertionError(format("Пользователь '%s' не найден", expectedName)));
 
@@ -197,6 +197,7 @@ public class AssertionService {
                     .as("Ожидаемая группа для пользователя %s - %s, фактическая группа - %s",
                             expectedName, expectedGroupName, foundUSer.getName())
                     .isEqualTo(expectedGroupName);
+            assertAll();
         });
     }
 }
