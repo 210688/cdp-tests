@@ -19,11 +19,11 @@ public class AuthorizationSpec {
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String APPLICATION_URL = getAuthorizationUrlEcp();
 
-    private static String formatBearerToken(String token) {
-        return "Bearer " + token;
+    private static String formatBearerTokenCdp() {
+        return "Bearer " + AuthorizationSpec.ACCESS_TOKEN;
     }
 
-    private static String formatBearerTokenCdp() {
+    private static String formatBearerTokenCdpd() {
         return "Bearer " + ACCESS_TOKEN;
     }
 
@@ -66,7 +66,7 @@ public class AuthorizationSpec {
 
     public static RequestSpecification authBearerTokenForCdp() {
         return commonSpec(APPLICATION_URL)
-                .header(AUTHORIZATION_HEADER, formatBearerToken(ACCESS_TOKEN))
+                .header(AUTHORIZATION_HEADER, formatBearerTokenCdp())
                 .when();
     }
 }

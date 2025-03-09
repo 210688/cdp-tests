@@ -32,7 +32,7 @@ public class ConstructorFormTests {
     @AllureId("28226")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Добавить записи в тестовый справочник")
+    @DisplayName("Добавить элементы в тестовый справочник")
     @Description("Проверить корректность добавления элементов в тестовый справочник")
     public void checkCreateAndDeleteElementDictionaryTest() {
         Element element1 = new Element(Arrays.asList(1, "Тестовый элемент для проверки заполнения 1", 1));

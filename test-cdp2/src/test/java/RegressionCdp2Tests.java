@@ -2,13 +2,19 @@ import io.qameta.allure.AllureId;
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
 import io.restassured.response.Response;
+import models.cdp.UserModelItem;
+import models.cdp.roles.RoleModelItem;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static authorization.AuthorizationSpec.getAuthorizationBearTokenForCdp;
 import static helper.BaseApiSteps.checkStatusCode;
+import static steps.AssertionService.checkUserInfo;
+import static steps.CdpSteps.listRoles;
 import static steps.CdpSteps.listUserInOrganization;
 
 public class RegressionCdp2Tests {
@@ -23,11 +29,32 @@ public class RegressionCdp2Tests {
     }
 
     @Test
+    @AllureId("23675")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp2")})
-    @DisplayName("Роли пользователя")
-    @Description("Проверить, что создается форма справочника в папке")
+    @DisplayName("Пользователь 'cdp_autotest' входит в группу 'Эксплуатирующая организация' ")
+    @Description("Проверить, что пользователь 'cdp_autotest' присутствует в группе 'Эксплуатирующая организация'")
     void checkUserInOrganizationEo() {
-        listUserInOrganization(200);
+        List<UserModelItem> userModelList = listUserInOrganization(200);
+        checkUserInfo(userModelList,
+                "cdp_autotest",
+                "autotest@krlb.ru",
+                "Пользователь Автотест",
+                "Пользователь",
+                "Автотест");
+    }
+
+    @Test
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp2")})
+    @DisplayName("Наличие пользователя 'cdp_autotest' в группе с ролью 'Эксплуатирующая организация' ")
+    @Description("Проверить, что пользователь 'cdp_autotest' есть в группе с ролью'Эксплуатирующая организация'")
+    void checkUserInGroupEo() {
+        RoleModelItem[] roleModelItems = listRoles(200);
+        checkUserInGroupEo(
+                roleModelItems,
+                "cdp_autotest",
+                "Эксплуатирующая организация"
+        );
     }
 }

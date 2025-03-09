@@ -3,12 +3,14 @@ package steps;
 import io.qameta.allure.Param;
 import models.User;
 import models.cdp.UserModelItem;
+import models.cdp.roles.RoleModelItem;
 import models.constructor_form.FolderDto;
 import models.constructor_form.FormDto;
 import models.constructor_form.UserInfo;
 import models.dictionary.DictionaryModel;
 
 import java.text.MessageFormat;
+import java.util.Arrays;
 import java.util.List;
 
 import static io.qameta.allure.Allure.step;
@@ -122,20 +124,10 @@ public class AssertionService {
         });
     }
 
-    public static void checkUserInfo(
-            @Param(mode = HIDDEN) List<UserModelItem> actualUserInfo,
-            @Param(mode = HIDDEN) String expectedUserInfo) {
-        step(format("Проверить, что в ответе содержится информация о пользователе %s ", actualUserInfo.get(1).getUserName()));
-        String actualUserInfoValue = actualUserInfo.get(1).getUserName();
-        assertThat(actualUserInfoValue)
-                .as("Ожидаемый логин - %s, фактический логин - %s", expectedUserInfo, actualUserInfoValue)
-                .isEqualTo(expectedUserInfo);
-    }
-
     public static void checkDictionarySizeAndContents(@Param(mode = HIDDEN) DictionaryModel actualElementDictionary,
                                                       List<String> expectedNames, int expectedCount) {
 
-        step(String.format("Проверить, что в тестовый справочник добавлено %d записи и он содержит: %s",
+        step(format("Проверить, что в тестовый справочник добавлено %d записи и он содержит: %s",
                 expectedCount, expectedNames), () -> {
 
             softAssertions()
@@ -146,6 +138,65 @@ public class AssertionService {
                     .extracting(element -> element.getValues().get(1))
                     .containsExactlyInAnyOrderElementsOf(expectedNames);
             assertAll();
+        });
+    }
+
+    public static void checkUserInfo(@Param(mode = HIDDEN) List<UserModelItem> actualUserInfo, String expectedUserName, String expectedEmail,
+                                     String expectedDisplayName, String expectedFirstName, String expectedLastName) {
+
+        step(format("Проверить данные пользователя %s и убедится, что пользователь есть в списке группы 'Эксплуатирующая организация'", expectedUserName), () -> {
+            UserModelItem foundUSer = actualUserInfo.stream()
+                    .filter(user -> user.getUserName().equals(expectedUserName))
+                    .findFirst()
+                    .orElseThrow(() -> new AssertionError(format("Пользователь с userName '%s' не найден", expectedUserName)));
+
+            softAssertions()
+                    .assertThat(foundUSer.getEmail())
+                    .as("Ожидаемая почта для пользователя %s - %s, фактическая почта - %s",
+                            expectedUserName, expectedEmail, foundUSer.getEmail())
+                    .isEqualTo(expectedEmail);
+
+            softAssertions()
+                    .assertThat(foundUSer.getDisplayName())
+                    .as("Ожидаемое отображаемое имя - %s, фактическое отображаемое имя - %s",
+                            expectedDisplayName, foundUSer.getDisplayName())
+                    .isEqualTo(expectedDisplayName);
+
+            softAssertions()
+                    .assertThat(foundUSer.getFirstName())
+                    .as("Ожидаемое имя пользователя - %s, фактическое имя пользователя - %s",
+                            expectedFirstName, foundUSer.getFirstName())
+                    .isEqualTo(expectedFirstName);
+
+            softAssertions()
+                    .assertThat(foundUSer.getLastName())
+                    .as("Ожидаемая фамилия пользователя - %s, фактическая фамилия пользователя - %s",
+                            expectedLastName, foundUSer.getLastName())
+                    .isEqualTo(expectedLastName);
+
+            softAssertions()
+                    .assertThat(foundUSer.getIsEnabled())
+                    .as("Пользователь %s должен быть активным, фактическое значение - %s",
+                            expectedUserName, foundUSer.getIsEnabled())
+                    .isTrue();
+            assertAll();
+        });
+    }
+
+    public static void checkUserInGroupEo(@Param(mode = HIDDEN) List<RoleModelItem> actualLisUserAndGroup, String expectedName,
+                                          String expectedGroupName) {
+
+        step(format("Проверить, что пользователь %s присутствует в группе %s", expectedName, expectedGroupName), () -> {
+            RoleModelItem foundUSer = actualLisUserAndGroup.stream()
+                    .filter(user -> user.getUsers().equals(expectedName))
+                    .findFirst()
+                    .orElseThrow(() -> new AssertionError(format("Пользователь '%s' не найден", expectedName)));
+
+            softAssertions()
+                    .assertThat(foundUSer.getName())
+                    .as("Ожидаемая группа для пользователя %s - %s, фактическая группа - %s",
+                            expectedName, expectedGroupName, foundUSer.getName())
+                    .isEqualTo(expectedGroupName);
         });
     }
 }

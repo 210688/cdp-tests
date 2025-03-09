@@ -5,7 +5,7 @@ import lombok.Getter;
 @Getter
 public enum Cdp2Endpoint {
     GET_USER_LIST("subjects/api/RoleMappings/GetUsersForRole?roleName=%s"),
-    GET_USER_LIST1("subjects/api/RoleMappings/GetUsersForRole?roleName=NEW_USER"),
+    GET_ALL_ROLES("subjects/api/Roles/GetRoles"),
     ADD_ELEMENT_DICTIONARY("app/cdpmain/dictionaries/v1/%d/values" );
 
 
