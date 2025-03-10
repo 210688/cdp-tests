@@ -29,8 +29,6 @@ public class BearerAuthService {
 
     private static String authorization() {
         User user = new User(60);
-        logger.info("Login: " + user.getLogin());
-        logger.info("Password: " + user.getPassword());
         String data = buildAuthorizationData(user);
         return performAuthorizationRequest(data);
     }
@@ -66,7 +64,6 @@ public class BearerAuthService {
             return given()
                     .contentType(ContentType.URLENC)
                     .body(data)
-                    .log().all()
                     .when()
                     .post(authorizationUri)
                     .then()

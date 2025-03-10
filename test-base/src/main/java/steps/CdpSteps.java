@@ -25,7 +25,6 @@ public class CdpSteps {
         String url = GET_USER_LIST.getUrlNewValue(newValue);
         return step("Получить список пользователей в группе 'Эксплуатирующая организация' ", () -> {
             Response response = authBearerTokenCdp
-                    .log().all()
                     .get(url)
                     .then()
                     .extract()
@@ -40,7 +39,6 @@ public class CdpSteps {
             Response response = authBearerTokenCdp
                     .get(GET_ALL_ROLES.getUrl())
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
