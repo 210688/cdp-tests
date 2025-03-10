@@ -1,5 +1,12 @@
+pluginManagement {
+    repositories {
+        maven {
+            url "https://repo-mirror.mos.ru/repository/maven-gradle/"
+        }
+    }
+}
+
 rootProject.name = 'cdp-tests'
 include 'test-base'
 include 'test-constructor-form'
 include 'test-cdp2'
-
