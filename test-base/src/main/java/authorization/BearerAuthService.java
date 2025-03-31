@@ -1,3 +1,4 @@
+/*
 package authorization;
 
 import io.restassured.http.ContentType;
@@ -80,3 +81,4 @@ public class BearerAuthService {
         }
     }
 }
+*/

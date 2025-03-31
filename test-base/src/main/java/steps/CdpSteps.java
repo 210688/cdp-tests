@@ -1,3 +1,4 @@
+/*
 package steps;
 
 import io.restassured.response.Response;
@@ -7,18 +8,19 @@ import models.cdp.roles.RoleModelItem;
 
 import java.util.List;
 
-import static authorization.AuthorizationSpec.getAuthorizationBearTokenForCdp;
 import static data.endpoints.Cdp2Endpoint.GET_ALL_ROLES;
 import static data.endpoints.Cdp2Endpoint.GET_USER_LIST;
 import static helper.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 
 public class CdpSteps {
-    private static final RequestSpecification authBearerTokenCdp;
+*/
+/*    private static final RequestSpecification authBearerTokenCdp;
 
     static {
         authBearerTokenCdp = getAuthorizationBearTokenForCdp();
-    }
+    }*//*
+
 
     public static List<UserModelItem> getListUserInOrganization(int httpStatusCode) {
         String newValue = "Эксплуатирующая организация (ЭО)";
@@ -46,3 +48,4 @@ public class CdpSteps {
         });
     }
 }
+*/
