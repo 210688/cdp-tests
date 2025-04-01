@@ -76,6 +76,52 @@ public class ConstructorFormSteps {
         );
     }
 
+    public static Response getUserRoles(int httpStatusCode) {
+        return step("Получить список групп доступа у пользователя", () -> {
+            Response response = authCookieConstructorForm
+                    .get(GET_USER_ROLES_ENDPOINT.getUrl())
+                    .then()
+                    .log().body()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getListObjectPlatform(int httpStatusCode) {
+        return step("Получить список объектов платформы", () -> {
+            Response response = authCookieConstructorForm
+                    .get(LCS_ENDPOINT.getUrl() + "/GetAll")
+                    .then()
+                    .log().body()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDownloadImage(int httpStatusCode) {
+        return step("Скачать изображение", () -> {
+            Response response = authCookieConstructorForm
+                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "/2dc91d0b-ffe3-43e5-997f-211efdd76207")
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDownloadPdf(int httpStatusCode) {
+        return step("Скачать 'pdf' файл ", () -> {
+            Response response = authCookieConstructorForm
+                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "/f89e872d-1ede-477a-9b65-8b5d5e816491")
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
     public static void addElementInDictionaryAutotest(DictionaryModel elementsAttribute, int httpStatusCode) {
         int newValue = 1848;
         String url = DICTIONARY_ENDPOINT.getUrlNewValue(newValue);
@@ -107,7 +153,7 @@ public class ConstructorFormSteps {
     public static DictionaryModel getElementDictionary(int httpStatusCode) {
         int newValue = 1848;
         String url = DICTIONARY_ENDPOINT.getUrlNewValue(newValue);
-       return step("Получить данные тестового справочника", () -> {
+        return step("Получить данные тестового справочника", () -> {
             Response response = authCookieConstructorForm
                     .get(url)
                     .then()
@@ -162,4 +208,6 @@ public class ConstructorFormSteps {
     public FormDto createGraph(FormDto graph) {
         return createFormData("Создать граф", graph);
     }
+
+
 }
