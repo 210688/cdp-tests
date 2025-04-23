@@ -1,7 +1,7 @@
 package steps;
 
 import io.qameta.allure.Param;
-import models.User;
+import models.LoadTestUser;
 import models.cdp.UserModelItem;
 import models.cdp.roles.RoleModelItem;
 import models.constructor_form.FolderDto;
@@ -10,7 +10,6 @@ import models.constructor_form.UserInfo;
 import models.dictionary.DictionaryModel;
 
 import java.text.MessageFormat;
-import java.util.Arrays;
 import java.util.List;
 
 import static io.qameta.allure.Allure.step;
@@ -116,11 +115,11 @@ public class AssertionService {
     }
 
     public static void checkUserLogin(@Param(mode = HIDDEN) UserInfo actualUser) {
-        User user = new User(12);
+        LoadTestUser loadTestUser = new LoadTestUser(12);
         step(format("Проверить, что тело ответа содержит логин %s", actualUser.getUserData().getLogin()), () -> {
             assertThat(actualUser.getUserData().getLogin())
                     .overridingErrorMessage("Логин в теле ответа не соответствует ожидаемому")
-                    .isEqualTo(user.getLogin());
+                    .isEqualTo(loadTestUser.getLogin());
         });
     }
 

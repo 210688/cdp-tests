@@ -14,6 +14,8 @@ public interface UserConfig extends Config {
     String login();
     @Key("user${user.number}.password")
     String password();
+    @Key("user${user.number}.phone")
+    String phone();
 }
 
 

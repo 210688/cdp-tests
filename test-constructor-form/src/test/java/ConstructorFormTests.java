@@ -2,6 +2,7 @@ import io.qameta.allure.AllureId;
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
 import io.restassured.response.Response;
+import models.LoadTestUser;
 import models.constructor_form.UserInfo;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
@@ -9,12 +10,15 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import pages.cdp2.LoginPage;
 import utils.FileDownloadManager;
 
 import java.util.Arrays;
 import java.util.List;
 
+import static authorization.AuthorizationSpec.getAuthCookieForConstructorForm;
 import static helper.DataValueProvider.getDataValues;
+import static java.lang.Thread.sleep;
 import static steps.AssertionService.checkDictionarySizeAndContents;
 import static steps.AssertionService.checkUserLogin;
 import static steps.ConstructorFormSteps.*;
@@ -23,6 +27,20 @@ import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.JsonUtils.checkingJsonResponseFromServer;
 
 public class ConstructorFormTests {
+
+    LoginPage loginPage = new LoginPage();
+
+    @Test
+    @Owner("Soldatov")
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("miss")})
+    @DisplayName("Скачать и сохранить справочник в формате JSON")
+    @Description("Проверить успешное скачивание и сохранение справочника в формате JSON")
+    void checkExportSystemDictionary() throws InterruptedException {
+        LoadTestUser user = new LoadTestUser(29);
+        loginPage.openAutorizationPageWithGosSudir();
+        loginPage.authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        sleep(50000);
+    }
 
     @Test
     @AllureId("20728")
@@ -112,8 +130,8 @@ public class ConstructorFormTests {
     @DisplayName("Скачать файл с расширение .jpg")
     @Description("Проверить, что файл с расширением '.jpg' скачивается")
     public void checkDownloadFileWithExtensionJpg() {
-        String downloadPath  = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
-        String fileName  = "1.jpg";
+        String downloadPath = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
+        String fileName = "1.jpg";
         FileDownloadManager fileDownloadManager = new FileDownloadManager(downloadPath, fileName);
         Response response = getDownloadImage(200);
         fileDownloadManager.downloadAndValidateFile(response);
@@ -126,8 +144,8 @@ public class ConstructorFormTests {
     @DisplayName("Скачать файл с расширение .pdf")
     @Description("Проверить, что файл с расширением '.pdf' скачивается")
     public void checkDownloadFileWithExtensionPdf() {
-        String downloadPath  = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
-        String fileName  = "tet.pdf";
+        String downloadPath = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
+        String fileName = "tet.pdf";
         FileDownloadManager fileDownloadManager = new FileDownloadManager(downloadPath, fileName);
         Response response = getDownloadPdf(200);
         fileDownloadManager.downloadAndValidateFile(response);
