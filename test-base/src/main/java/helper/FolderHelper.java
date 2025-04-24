@@ -1,7 +1,7 @@
 package helper;
 
 import io.restassured.response.Response;
-import models.lcs.FolderDto;
+import models.constructor_form.FolderDto;
 import steps.AssertionService;
 import steps.ConstructorFormSteps;
 

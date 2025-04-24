@@ -12,6 +12,7 @@ buildscript {
         javafakerVersion = '1.0.2'
         lombokVersion = '1.18.30'
         awaitilityVersion = '4.2.0'
+        selenideVersion = '6.19.0'
     }
 }
 
@@ -51,6 +52,9 @@ dependencies {
     // Allure
     implementation "io.qameta.allure:allure-rest-assured:${allureVersion}"
     implementation "io.qameta.allure:allure-junit5:${allureVersion}"
+    implementation "io.qameta.allure:allure-selenide:${allureVersion}"
+    // WEB
+    implementation "com.codeborne:selenide-selenoid:${selenideVersion}"
     // Utils
     implementation "org.aeonbits.owner:owner:${ownerVersion}"
     implementation "org.assertj:assertj-core:${assertjVersion}"

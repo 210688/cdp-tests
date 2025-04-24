@@ -2,7 +2,7 @@ package authorization;
 
 import io.restassured.response.ExtractableResponse;
 import io.restassured.response.Response;
-import models.User;
+import models.LoadTestUser;
 import org.jsoup.Jsoup;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -136,7 +136,7 @@ public class CookieAuthorization {
     //Получаем cookies для авторизации пользователя для работы с Конструктором форм
     public Map<String, String> getLcsAuthCookie() throws InterruptedException, ExecutionException, TimeoutException {
         logger.info("Запрос аутентификационных cookies для работы с Конструктором форм");
-        var user = new User(12);
+        var user = new LoadTestUser(12);
         return getAuthCookie(user.getLogin(), user.getPassword());
     }
 }

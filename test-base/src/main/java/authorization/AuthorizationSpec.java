@@ -3,28 +3,28 @@ package authorization;
 import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
+import org.openqa.selenium.Cookie;
 
+import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
 
-import static authorization.BearerAuthService.getAccessToken;
-import static config.ConfigHelper.getAuthorizationUrlEcp;
-import static config.ConfigHelper.getWebUrl;
-import static filter.LogFilter.filters;
+import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
+import static config.ConfigHelper.*;
+import static io.qameta.allure.Allure.step;
+import static utils.filter.LogFilter.filters;
 import static io.restassured.RestAssured.given;
 
 public class AuthorizationSpec {
 
-    private static final String ACCESS_TOKEN = getAccessToken();
     private static final String AUTHORIZATION_HEADER = "Authorization";
-    private static final String APPLICATION_URL = getAuthorizationUrlEcp();
+    private static final String redirectUrl = getAuthorizationUrlEcp();
 
-    private static String formatBearerToken(String token) {
-        return "Bearer " + token;
-    }
-
-    private static String formatBearerTokenCdp() {
-        return "Bearer " + ACCESS_TOKEN;
+    private static void setCookies(Map<String, String> cookiesMap) {
+        //open("/reg/favicon.ico");
+        cookiesMap.forEach((k, v) -> getWebDriver().manage().addCookie(new Cookie(k, v)));
+        open(redirectUrl);
     }
 
     private static RequestSpecification baseSpec() {
@@ -40,19 +40,13 @@ public class AuthorizationSpec {
                 .log().uri();
     }
 
-    @Step("Получить 'Bearer' токен для авторизации в 'ECP 2.0' ")
-    public static RequestSpecification getAuthorizationBearTokenForCdp() {
-        return given()
-                .spec(bearerTokenForCdp());
-    }
-
     @Step("Получить 'Cookie' для авторизации в 'Конструктор Форм' ")
-    public static RequestSpecification getAuthorizationCookieForConstructorForm() {
+    public static RequestSpecification getAuthCookieForConstructorForm() {
         return given()
-                .spec(authorizationCookieConstructorForm());
+                .spec(authCookieForConstructorForm());
     }
 
-    public static RequestSpecification authorizationCookieConstructorForm() {
+    public static RequestSpecification authCookieForConstructorForm() {
         try {
             var lcsAuthorization = new CookieAuthorization();
             var cookies = lcsAuthorization.getLcsAuthCookie();
@@ -64,9 +58,11 @@ public class AuthorizationSpec {
         }
     }
 
-    public static RequestSpecification bearerTokenForCdp() {
-        return commonSpec(APPLICATION_URL)
-                .header(AUTHORIZATION_HEADER, formatBearerToken(ACCESS_TOKEN))
-                .when();
+    public static void openUrlWithAuthorizationAPI(String login, String password) {
+        step("Авторизоваться на портале используя учетную запись", (step) -> {
+            step.parameter("Login", login);
+            AuthorizationCdp2_0 authorization = new AuthorizationCdp2_0();
+            setCookies(authorization.getAuthCookie(login, password));
+        });
     }
 }

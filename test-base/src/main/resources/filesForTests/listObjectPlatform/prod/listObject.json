@@ -1,0 +1,1516 @@
+[
+  {
+    "guid": "0b513839-45e5-4c16-866a-8a3f380eb851",
+    "objectType": "Connection",
+    "objectVersion": 7,
+    "ord": 71,
+    "createDate": "2022-11-10T07:45:26.740873Z",
+    "changeDate": "2023-03-13T15:20:01.110777Z",
+    "author": "sukhov_pa",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [],
+    "parentId": 33,
+    "code": "CONNECT_for_registers",
+    "id": 34,
+    "name": "Engine as web"
+  },
+  {
+    "guid": "5f01b0fd-1771-439c-8bee-cf87b367bb29",
+    "objectType": "Connection",
+    "objectVersion": 13,
+    "ord": 178,
+    "createDate": "2022-11-10T07:47:16.36969Z",
+    "changeDate": "2023-03-13T15:20:01.291734Z",
+    "author": "sukhov_pa",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [],
+    "parentId": 33,
+    "code": "CONNECT_subjects_ecp",
+    "id": 38,
+    "name": "Subjects ECP"
+  },
+  {
+    "guid": "3b9a4a33-12f2-46ce-b7fe-d0a11e76b225",
+    "objectType": "Connection",
+    "objectVersion": 11,
+    "ord": 4,
+    "createDate": "2022-11-10T07:45:26.936551Z",
+    "changeDate": "2023-03-13T15:20:01.195873Z",
+    "author": "local.user",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [],
+    "parentId": 33,
+    "code": "CONNECT_mdm_ecp",
+    "id": 39,
+    "name": "Mdm ECP"
+  },
+  {
+    "guid": "c7324ae6-b4af-4409-8768-b2cf5482cff5",
+    "objectType": "Dictionary",
+    "objectVersion": 14,
+    "ord": 25,
+    "createDate": "2022-11-10T07:45:27.144229Z",
+    "changeDate": "2023-06-19T17:38:19.646219Z",
+    "author": "sukhov_pa",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Статус использования реестра"
+      }
+    ],
+    "parentId": 43,
+    "code": "DICT_use_register",
+    "id": 44,
+    "name": "Статус использования реестра"
+  },
+  {
+    "guid": "08aa8caa-00ab-4eff-b2a2-5c83b10624d5",
+    "objectType": "ExternalDictionary",
+    "objectVersion": 53,
+    "ord": 39,
+    "createDate": "2022-11-10T07:45:29.607347Z",
+    "changeDate": "2024-12-18T06:47:14.032643Z",
+    "author": "e.nekrasova",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Пользователи"
+      }
+    ],
+    "parentId": 57,
+    "code": "EXTDICT_Users",
+    "id": 58,
+    "name": "Пользователи"
+  },
+  {
+    "guid": "a459d688-8dd5-49d3-90db-148516aee80f",
+    "objectType": "ExternalDictionary",
+    "objectVersion": 44,
+    "ord": 40,
+    "createDate": "2022-11-10T07:45:29.876512Z",
+    "changeDate": "2023-11-20T17:31:03.508378Z",
+    "author": "sukhov_pa",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Реестры"
+      }
+    ],
+    "parentId": 55,
+    "code": "EXTDICT_DynamicRegistries",
+    "id": 59,
+    "name": "Реестры"
+  },
+  {
+    "guid": "07c2cae4-fab0-4d5c-aa01-9df9161cc0cc",
+    "objectType": "ExternalDictionary",
+    "objectVersion": 23,
+    "ord": 41,
+    "createDate": "2022-11-10T07:45:30.238857Z",
+    "changeDate": "2023-06-19T17:38:19.391815Z",
+    "author": "sukhov_pa",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "ShowcaseBuilder"
+      }
+    ],
+    "parentId": 55,
+    "code": "EXTDICT_ShowcaseBuilder",
+    "id": 60,
+    "name": "ShowcaseBuilder"
+  },
+  {
+    "guid": "6aea9c6d-af81-449a-8b21-4656ba3ef56f",
+    "objectType": "ExternalDictionary",
+    "objectVersion": 17,
+    "ord": 42,
+    "createDate": "2022-11-10T07:45:30.470405Z",
+    "changeDate": "2023-06-19T17:38:19.507905Z",
+    "author": "local.user",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Systems"
+      }
+    ],
+    "parentId": 55,
+    "code": "EXTDICT_Systems",
+    "id": 61,
+    "name": "Systems"
+  },
+  {
+    "guid": "d9d82095-4408-43f8-9ea1-33cb8a8472c1",
+    "objectType": "ExternalDictionary",
+    "objectVersion": 23,
+    "ord": 43,
+    "createDate": "2022-11-10T07:45:30.678112Z",
+    "changeDate": "2023-06-19T17:38:19.711914Z",
+    "author": "e.nekrasova",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Роли"
+      }
+    ],
+    "parentId": 57,
+    "code": "EXTDICT_Roles",
+    "id": 62,
+    "name": "Роли"
+  },
+  {
+    "guid": "9f5e2092-1ce6-428f-9035-150650f45357",
+    "objectType": "Dictionary",
+    "objectVersion": 69,
+    "ord": 50,
+    "createDate": "2022-11-10T07:45:31.960364Z",
+    "changeDate": "2024-01-09T17:08:48.946799Z",
+    "author": "sukhov_pa",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Реестры 2.0"
+      }
+    ],
+    "parentId": 45,
+    "code": "DICT_registers",
+    "id": 69,
+    "name": "Реестры 2.0"
+  },
+  {
+    "guid": "4399a665-361f-49d1-a08a-6430b118c2a0",
+    "objectType": "Dictionary",
+    "objectVersion": 18,
+    "ord": 63,
+    "createDate": "2022-11-10T08:10:10.674989Z",
+    "changeDate": "2023-06-19T17:38:20.258176Z",
+    "author": "sukhov_pa",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Настройка доступа роли к Системе"
+      }
+    ],
+    "parentId": 43,
+    "code": "DICT_access_role_to_system",
+    "id": 85,
+    "name": "Настройка доступа роли к Системе"
+  },
+  {
+    "guid": "ea1b60a0-38bc-4e33-b5a1-c95a580fb8d5",
+    "objectType": "Connection",
+    "objectVersion": 4,
+    "ord": 73,
+    "createDate": "2022-11-10T08:16:24.029635Z",
+    "changeDate": "2023-03-13T15:23:13.65177Z",
+    "author": "s.shevyakov",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [],
+    "parentId": 31,
+    "code": "dataview_connection",
+    "id": 95,
+    "name": "data-view"
+  },
+  {
+    "guid": "861fc3f0-31ab-47c3-a505-13b56a11ff67",
+    "objectType": "Dictionary",
+    "objectVersion": 6,
+    "ord": 74,
+    "createDate": "2022-11-10T08:16:24.083604Z",
+    "changeDate": "2023-06-19T17:37:21.681477Z",
+    "author": "s.shevyakov",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Тип объекта (data-view)"
+      }
+    ],
+    "parentId": 31,
+    "code": "type_object_dataview",
+    "id": 96,
+    "name": "Тип объекта (data-view)"
+  },
+  {
+    "guid": "f4cc6832-566f-496a-a4c2-d4484a6420dc",
+    "objectType": "Dictionary",
+    "objectVersion": 7,
+    "ord": 75,
+    "createDate": "2022-11-10T08:16:24.843889Z",
+    "changeDate": "2023-06-19T17:37:21.485644Z",
+    "author": "s.shevyakov",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Тип настройки (data-view)"
+      }
+    ],
+    "parentId": 31,
+    "code": "type_option_dataview",
+    "id": 97,
+    "name": "Тип настройки (data-view)"
+  },
+  {
+    "guid": "eb92f3f8-63cc-49c6-b599-00efad18d868",
+    "objectType": "Dictionary",
+    "objectVersion": 7,
+    "ord": 76,
+    "createDate": "2022-11-10T08:16:25.260848Z",
+    "changeDate": "2023-06-19T17:37:21.921605Z",
+    "author": "s.shevyakov",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Настройки data-view"
+      }
+    ],
+    "parentId": 31,
+    "code": "DataViewOptions",
+    "id": 98,
+    "name": "Настройки data-view"
+  },
+  {
+    "guid": "5f08d072-0d5e-4d1f-ba0d-6ccd09a402c5",
+    "objectType": "Dictionary",
+    "objectVersion": 14,
+    "ord": 81,
+    "createDate": "2022-11-10T08:27:39.643981Z",
+    "changeDate": "2023-04-06T15:17:14.766179Z",
+    "author": "sukhov_pa",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Настройки конфигурации экспорта"
+      }
+    ],
+    "parentId": 45,
+    "code": "dict_exportconfig",
+    "id": 114,
+    "name": "Настройки конфигурации экспорта"
+  },
+  {
+    "guid": "79b12e79-0fc8-4622-a62c-1ffd94f5c752",
+    "objectType": "ExternalDictionary",
+    "objectVersion": 13,
+    "ord": 91,
+    "createDate": "2022-11-18T08:13:25.31507Z",
+    "changeDate": "2023-06-19T17:38:19.862677Z",
+    "author": "konopleva_ea",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Паспортизированные каталоги ЕХД"
+      }
+    ],
+    "parentId": 55,
+    "code": "EXTDICT_SpecCatalogs",
+    "id": 126,
+    "name": "Паспортизированные каталоги ЕХД"
+  },
+  {
+    "guid": "fdd84517-da6e-4896-ad39-96529a6b3f7a",
+    "objectType": "ExternalDictionary",
+    "objectVersion": 16,
+    "ord": 92,
+    "createDate": "2022-11-18T11:21:25.447231Z",
+    "changeDate": "2023-06-20T11:35:50.451085Z",
+    "author": "konopleva_ea",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Каталоги ЕХД (непустые)"
+      }
+    ],
+    "parentId": 123,
+    "code": "EXTDICT_NonEmptyCatalogs",
+    "id": 127,
+    "name": "Каталоги ЕХД (непустые)"
+  },
+  {
+    "guid": "1b08faf2-4788-4aa4-89f9-3a35129ceace",
+    "objectType": "Dictionary",
+    "objectVersion": 6,
+    "ord": 101,
+    "createDate": "2023-03-13T15:20:39.971233Z",
+    "changeDate": "2023-06-19T17:38:17.535448Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Обладатели информации"
+      }
+    ],
+    "parentId": 45,
+    "code": "DICT_information_owners",
+    "id": 138,
+    "name": "Обладатели информации"
+  },
+  {
+    "guid": "862cec90-79ff-4bc0-897c-f553f7098d14",
+    "objectType": "Pivot",
+    "objectVersion": 313,
+    "ord": 1080,
+    "createDate": "2023-03-13T15:24:19.286012Z",
+    "changeDate": "2023-11-20T17:31:04.92357Z",
+    "author": "sukhov_pa",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Реестры составной"
+      }
+    ],
+    "parentId": 71,
+    "code": "PIVOT_registers_composite",
+    "id": 139,
+    "name": "Реестры составной"
+  },
+  {
+    "guid": "f2aee404-0048-4d67-bee3-009b2b47c3d8",
+    "objectType": "ExternalDictionary",
+    "objectVersion": 129,
+    "ord": 103,
+    "createDate": "2023-03-13T15:24:37.268005Z",
+    "changeDate": "2023-11-20T17:33:36.542505Z",
+    "author": "sukhov_pa",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Внешний реестры"
+      }
+    ],
+    "parentId": 55,
+    "code": "EXTDICT_Registers",
+    "id": 140,
+    "name": "Внешний реестры"
+  },
+  {
+    "guid": "9d2aebce-9fbb-4036-9c57-69e9941fba80",
+    "objectType": "Dictionary",
+    "objectVersion": 10,
+    "ord": 112,
+    "createDate": "2023-06-19T17:38:17.60963Z",
+    "changeDate": "2023-09-26T19:24:13.438911Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Пользователи"
+      }
+    ],
+    "parentId": 45,
+    "code": "DICT_users",
+    "id": 150,
+    "name": "Пользователи"
+  },
+  {
+    "guid": "9a8e98df-009f-4b1a-aaea-f635df0f7712",
+    "objectType": "Indicator",
+    "objectVersion": 8,
+    "ord": 113,
+    "createDate": "2023-06-19T17:39:21.224259Z",
+    "changeDate": "2023-09-26T18:30:18.299766Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранное"
+      }
+    ],
+    "parentId": 67,
+    "code": "IND_favorites",
+    "id": 151,
+    "name": "Избранное"
+  },
+  {
+    "guid": "f6f921bf-52fb-46e1-bf5b-7c9acf9eabe5",
+    "objectType": "Pivot",
+    "objectVersion": 67,
+    "ord": 348,
+    "createDate": "2023-06-19T17:39:21.977446Z",
+    "changeDate": "2023-11-20T17:31:05.590293Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Все реестры"
+      }
+    ],
+    "parentId": 71,
+    "code": "PIVOT_all_registers",
+    "id": 152,
+    "name": "Все реестры"
+  },
+  {
+    "guid": "115cf385-59f0-4ffe-93e2-4a4af8d44240",
+    "objectType": "Pivot",
+    "objectVersion": 47,
+    "ord": 348,
+    "createDate": "2023-06-19T17:39:22.826008Z",
+    "changeDate": "2023-07-20T21:45:22.835406Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Все реестры_количество"
+      }
+    ],
+    "parentId": 71,
+    "code": "PIVOT_all_registers_number",
+    "id": 153,
+    "name": "Все реестры_количество"
+  },
+  {
+    "guid": "23398c4b-9078-4530-9603-4ecbbeb0e789",
+    "objectType": "Pivot",
+    "objectVersion": 42,
+    "ord": 348,
+    "createDate": "2023-06-19T17:39:23.078768Z",
+    "changeDate": "2023-07-20T21:45:22.871243Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные реестры"
+      }
+    ],
+    "parentId": 71,
+    "code": "PIVOT_favorite_registers",
+    "id": 154,
+    "name": "Избранные реестры"
+  },
+  {
+    "guid": "02567d1b-43b8-4d02-a8e5-99c26c8eccf7",
+    "objectType": "Pivot",
+    "objectVersion": 43,
+    "ord": 348,
+    "createDate": "2023-06-19T17:39:23.186088Z",
+    "changeDate": "2023-07-20T21:45:22.993381Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные реестры_количество"
+      }
+    ],
+    "parentId": 71,
+    "code": "PIVOT_favorite_registers_number",
+    "id": 155,
+    "name": "Избранные реестры_количество"
+  },
+  {
+    "guid": "8fd87ae1-8e06-405e-9cac-4dee44f6782a",
+    "objectType": "ClientCard",
+    "objectVersion": 135,
+    "ord": 347,
+    "createDate": "2023-06-19T17:39:31.759122Z",
+    "changeDate": "2024-02-20T16:41:11.39998Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [],
+    "parentId": 78,
+    "code": "FORM_REGISTERS_OLD",
+    "id": 156,
+    "name": "Реестры"
+  },
+  {
+    "guid": "c18f1f8d-1aee-4e79-94af-12cbc298b72e",
+    "objectType": "ExternalDictionary",
+    "objectVersion": 10,
+    "ord": 120,
+    "createDate": "2023-06-19T17:39:53.530217Z",
+    "changeDate": "2023-06-19T17:39:53.570583Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Возможности"
+      }
+    ],
+    "parentId": 157,
+    "code": "extdict_opportunities",
+    "id": 158,
+    "name": "Возможности"
+  },
+  {
+    "guid": "3fbb7a68-4938-4774-9bf3-cc7e44576c58",
+    "objectType": "Indicator",
+    "objectVersion": 4,
+    "ord": 122,
+    "createDate": "2023-06-19T17:39:53.622228Z",
+    "changeDate": "2023-06-19T17:39:53.67362Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные возможности"
+      }
+    ],
+    "parentId": 159,
+    "code": "ind_favorite_opportunities",
+    "id": 160,
+    "name": "Избранные возможности"
+  },
+  {
+    "guid": "1f56f3f9-906b-497f-96e4-a4b048671762",
+    "objectType": "Pivot",
+    "objectVersion": 60,
+    "ord": 359,
+    "createDate": "2023-06-19T17:40:30.845412Z",
+    "changeDate": "2023-09-26T19:09:34.407973Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Все возможности"
+      }
+    ],
+    "parentId": 161,
+    "code": "pivot_all_opportunities",
+    "id": 162,
+    "name": "Все возможности"
+  },
+  {
+    "guid": "4cbff30e-f38c-4358-a99a-bae15619e482",
+    "objectType": "Pivot",
+    "objectVersion": 56,
+    "ord": 359,
+    "createDate": "2023-06-19T17:40:30.920865Z",
+    "changeDate": "2023-06-19T17:40:30.956012Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Все возможности_количество"
+      }
+    ],
+    "parentId": 161,
+    "code": "pivot_all_opportunities_number",
+    "id": 163,
+    "name": "Все возможности_количество"
+  },
+  {
+    "guid": "4094064d-b0d4-4344-ab23-1a734849d6b7",
+    "objectType": "Pivot",
+    "objectVersion": 53,
+    "ord": 359,
+    "createDate": "2023-06-19T17:40:30.980453Z",
+    "changeDate": "2023-06-19T17:40:31.014607Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные возможности"
+      }
+    ],
+    "parentId": 161,
+    "code": "pivot_favorite_opportunities",
+    "id": 164,
+    "name": "Избранные возможности"
+  },
+  {
+    "guid": "df85746d-7cf9-4662-a3f7-9124d06c1609",
+    "objectType": "Pivot",
+    "objectVersion": 56,
+    "ord": 359,
+    "createDate": "2023-06-19T17:40:31.037262Z",
+    "changeDate": "2023-06-19T17:40:31.07078Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные возможности_количество"
+      }
+    ],
+    "parentId": 161,
+    "code": "pivot_favorite_opportunities_number",
+    "id": 165,
+    "name": "Избранные возможности_количество"
+  },
+  {
+    "guid": "d6e83a94-0730-47b5-bf76-926d4e8b9e18",
+    "objectType": "ClientCard",
+    "objectVersion": 152,
+    "ord": 347,
+    "createDate": "2023-06-19T17:40:43.103366Z",
+    "changeDate": "2023-10-24T09:16:36.35069Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [],
+    "parentId": 166,
+    "code": "FORM_OPPORTUNITIES",
+    "id": 167,
+    "name": "Возможности"
+  },
+  {
+    "guid": "1a696c99-9767-4b73-b98f-55b9b87158ff",
+    "objectType": "Dictionary",
+    "objectVersion": 14,
+    "ord": 131,
+    "createDate": "2023-06-19T17:40:59.512785Z",
+    "changeDate": "2023-06-19T17:40:59.603739Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Быстрые ссылки"
+      }
+    ],
+    "parentId": 168,
+    "code": "dict_fast_links",
+    "id": 169,
+    "name": "Быстрые ссылки"
+  },
+  {
+    "guid": "13871729-5de8-423b-9f0b-2987ee1d30e9",
+    "objectType": "Dictionary",
+    "objectVersion": 10,
+    "ord": 132,
+    "createDate": "2023-06-19T17:40:59.655323Z",
+    "changeDate": "2023-10-06T09:56:50.604382Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Системные ссылки"
+      }
+    ],
+    "parentId": 168,
+    "code": "dict_system_links",
+    "id": 170,
+    "name": "Системные ссылки"
+  },
+  {
+    "guid": "ff577393-8303-4972-8fff-14192d02f158",
+    "objectType": "Indicator",
+    "objectVersion": 5,
+    "ord": 134,
+    "createDate": "2023-06-19T17:40:59.793372Z",
+    "changeDate": "2023-06-19T17:40:59.849655Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Быстрые ссылки"
+      }
+    ],
+    "parentId": 171,
+    "code": "ind_fast_links",
+    "id": 172,
+    "name": "Быстрые ссылки"
+  },
+  {
+    "guid": "bf452bfe-833c-421a-a768-15e76ccc2d73",
+    "objectType": "Indicator",
+    "objectVersion": 7,
+    "ord": 135,
+    "createDate": "2023-06-19T17:40:59.87351Z",
+    "changeDate": "2023-06-19T17:40:59.92042Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Системные ссылки"
+      }
+    ],
+    "parentId": 171,
+    "code": "ind_system_links",
+    "id": 173,
+    "name": "Системные ссылки"
+  },
+  {
+    "guid": "10c0f58b-8278-4092-83b0-a1dad21fb23d",
+    "objectType": "Pivot",
+    "objectVersion": 69,
+    "ord": 323,
+    "createDate": "2023-06-19T17:41:30.823799Z",
+    "changeDate": "2023-06-19T17:41:30.946076Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Быстрые ссылки"
+      }
+    ],
+    "parentId": 174,
+    "code": "pivot_fast_links",
+    "id": 175,
+    "name": "Быстрые ссылки"
+  },
+  {
+    "guid": "52f167d6-4a39-4cc1-9661-2b5ca33f927c",
+    "objectType": "Pivot",
+    "objectVersion": 33,
+    "ord": 327,
+    "createDate": "2023-06-19T17:41:30.969614Z",
+    "changeDate": "2023-09-26T17:37:49.810021Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Быстрые ссылки_редактирование"
+      }
+    ],
+    "parentId": 174,
+    "code": "pivot_fast_links_edit",
+    "id": 176,
+    "name": "Быстрые ссылки_редактирование"
+  },
+  {
+    "guid": "280f47b8-842d-49dd-a6be-265427e90bdb",
+    "objectType": "Pivot",
+    "objectVersion": 65,
+    "ord": 359,
+    "createDate": "2023-06-19T17:41:31.04579Z",
+    "changeDate": "2023-09-26T17:38:10.901568Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные возможности"
+      }
+    ],
+    "parentId": 174,
+    "code": "pivot_special_opportunities",
+    "id": 177,
+    "name": "Избранные возможности"
+  },
+  {
+    "guid": "ac60c2fc-bc76-4836-8027-950527eb074d",
+    "objectType": "Pivot",
+    "objectVersion": 64,
+    "ord": 359,
+    "createDate": "2023-06-19T17:41:31.102811Z",
+    "changeDate": "2023-06-19T17:41:31.135524Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные возможности_количество"
+      }
+    ],
+    "parentId": 174,
+    "code": "pivot_special_opportunities_number",
+    "id": 178,
+    "name": "Избранные возможности_количество"
+  },
+  {
+    "guid": "a954498b-e261-4cb2-a757-13691b23af98",
+    "objectType": "Pivot",
+    "objectVersion": 29,
+    "ord": 324,
+    "createDate": "2023-06-19T17:41:31.161236Z",
+    "changeDate": "2023-07-20T21:45:28.251978Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные реестры"
+      }
+    ],
+    "parentId": 174,
+    "code": "pivot_special_registers",
+    "id": 179,
+    "name": "Избранные реестры"
+  },
+  {
+    "guid": "9d614397-15d9-4540-b997-0f3330a58f46",
+    "objectType": "Pivot",
+    "objectVersion": 31,
+    "ord": 324,
+    "createDate": "2023-06-19T17:41:31.226045Z",
+    "changeDate": "2023-09-26T18:42:03.525332Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные реестры_количество"
+      }
+    ],
+    "parentId": 174,
+    "code": "pivot_special_registers_number",
+    "id": 180,
+    "name": "Избранные реестры_количество"
+  },
+  {
+    "guid": "14173cff-3f79-4645-a5f1-5a92fe5f09bf",
+    "objectType": "Pivot",
+    "objectVersion": 8,
+    "ord": 339,
+    "createDate": "2023-06-19T17:41:31.294621Z",
+    "changeDate": "2023-09-26T17:37:49.841872Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Системные ссылки"
+      }
+    ],
+    "parentId": 174,
+    "code": "pivot_system_links",
+    "id": 181,
+    "name": "Системные ссылки"
+  },
+  {
+    "guid": "91abd612-0871-409e-bd92-a4a1cc7d31d6",
+    "objectType": "ClientCard",
+    "objectVersion": 25,
+    "ord": 328,
+    "createDate": "2023-06-19T17:41:41.76354Z",
+    "changeDate": "2024-04-19T11:50:11.80947Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [],
+    "parentId": 182,
+    "code": "FORM_ALL_SYSTEM_LINKS",
+    "id": 183,
+    "name": "Все системные ссылки"
+  },
+  {
+    "guid": "7e5d0453-ce3b-4cab-946e-515319d01ac3",
+    "objectType": "ClientCard",
+    "objectVersion": 39,
+    "ord": 326,
+    "createDate": "2023-06-19T17:41:41.896973Z",
+    "changeDate": "2023-06-19T17:41:41.933741Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [],
+    "parentId": 182,
+    "code": "FORM_EDIT_FAST_LINKS",
+    "id": 184,
+    "name": "Редактировать быстрые ссылки"
+  },
+  {
+    "guid": "724f5ee0-0088-44ff-b4f7-1f453338eacb",
+    "objectType": "ClientCard",
+    "objectVersion": 569,
+    "ord": 316,
+    "createDate": "2023-06-19T17:41:41.961025Z",
+    "changeDate": "2024-04-19T11:50:46.60231Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [],
+    "parentId": 182,
+    "code": "FORM_MAIN_PAGE",
+    "id": 185,
+    "name": "Главная страница ЕЦП"
+  },
+  {
+    "guid": "be63dedf-6180-4711-aaa7-75ba506f0a26",
+    "objectType": "Dictionary",
+    "objectVersion": 6,
+    "ord": 151,
+    "createDate": "2023-08-22T19:05:16.415282Z",
+    "changeDate": "2023-08-22T19:05:16.854918Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Тип обращения"
+      }
+    ],
+    "parentId": 188,
+    "code": "dict_appeal_type",
+    "id": 189,
+    "name": "Тип обращения"
+  },
+  {
+    "guid": "3cc1f2c1-4908-408f-9175-cfd95bd78943",
+    "objectType": "Dictionary",
+    "objectVersion": 10,
+    "ord": 152,
+    "createDate": "2023-08-22T19:05:17.252533Z",
+    "changeDate": "2023-08-22T19:05:17.339565Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Обращения"
+      }
+    ],
+    "parentId": 188,
+    "code": "dict_appeals",
+    "id": 190,
+    "name": "Обращения"
+  },
+  {
+    "guid": "86dfeace-c905-4d1e-8123-f695ff6f56d8",
+    "objectType": "ClientCard",
+    "objectVersion": 110,
+    "ord": 736,
+    "createDate": "2023-08-22T19:05:33.189544Z",
+    "changeDate": "2024-06-27T15:57:43.196649Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [],
+    "parentId": 191,
+    "code": "FORM_FEEDBACK",
+    "id": 192,
+    "name": "Форма обратной связи"
+  },
+  {
+    "guid": "b79e304f-96aa-4de0-b752-4b13cf9fa6bb",
+    "objectType": "Dictionary",
+    "objectVersion": 9,
+    "ord": 161,
+    "createDate": "2024-02-19T16:01:15.492881Z",
+    "changeDate": "2024-02-19T16:01:16.400952Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "иконки"
+      }
+    ],
+    "parentId": 199,
+    "code": "DICT_ICONS",
+    "id": 200,
+    "name": "иконки"
+  },
+  {
+    "guid": "d7e6f5a3-262a-400f-865e-da1dfb8aefd0",
+    "objectType": "Resource",
+    "objectVersion": 10,
+    "ord": 162,
+    "createDate": "2024-02-19T16:01:17.278421Z",
+    "changeDate": "2024-02-19T16:01:17.278421Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [],
+    "parentId": 40,
+    "code": "STYLE_news_styles",
+    "id": 201,
+    "name": "Стили новостей"
+  },
+  {
+    "guid": "21814ab7-4362-4c99-9946-42b68def315f",
+    "objectType": "Dictionary",
+    "objectVersion": 41,
+    "ord": 163,
+    "createDate": "2024-02-19T16:01:17.303497Z",
+    "changeDate": "2024-02-19T16:01:17.64991Z",
+    "author": "urzyaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Новости"
+      }
+    ],
+    "parentId": 199,
+    "code": "DICT_news",
+    "id": 202,
+    "name": "Новости"
+  },
+  {
+    "guid": "ff69bfcd-5042-4255-abb6-5e61cdac43ae",
+    "objectType": "Pivot",
+    "objectVersion": 142,
+    "ord": 651,
+    "createDate": "2024-02-19T16:01:22.491536Z",
+    "changeDate": "2024-02-19T16:01:24.204191Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Новости на главную"
+      }
+    ],
+    "parentId": 203,
+    "code": "PIVOT_DICT_news_main",
+    "id": 204,
+    "name": "Новости на главную"
+  },
+  {
+    "guid": "cc61e73f-9b41-41fe-8a9b-38c1f6d21425",
+    "objectType": "Pivot",
+    "objectVersion": 84,
+    "ord": 651,
+    "createDate": "2024-02-19T16:01:24.256693Z",
+    "changeDate": "2024-02-19T16:01:24.337183Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Новости для реестра"
+      }
+    ],
+    "parentId": 203,
+    "code": "PIVOT_DICT_news",
+    "id": 205,
+    "name": "Новости для реестра"
+  },
+  {
+    "guid": "9d0d1843-e922-45e3-820b-704bc5c0ff1b",
+    "objectType": "ClientCard",
+    "objectVersion": 49,
+    "ord": 652,
+    "createDate": "2024-02-19T16:01:33.344246Z",
+    "changeDate": "2024-02-19T16:01:33.956276Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [],
+    "parentId": 206,
+    "code": "FORM_NEWS_REGISTER",
+    "id": 207,
+    "name": "Реестр новостей"
+  },
+  {
+    "guid": "c7b33ed8-9d51-4ad7-8ec0-fd7e480c8731",
+    "objectType": "ClientCard",
+    "objectVersion": 125,
+    "ord": 1040,
+    "createDate": "2024-02-19T16:01:34.766497Z",
+    "changeDate": "2024-03-06T15:57:20.770202Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [],
+    "parentId": 206,
+    "code": "FORM_NEWS_CHANGE",
+    "id": 209,
+    "name": "Изменение новости"
+  },
+  {
+    "guid": "3ee6e00e-5ae0-44af-966f-d9057d47eedd",
+    "objectType": "Dictionary",
+    "objectVersion": 6,
+    "ord": 173,
+    "createDate": "2024-02-19T16:01:40.358931Z",
+    "changeDate": "2024-02-19T16:01:40.430618Z",
+    "author": "urzyaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Тип реестра"
+      }
+    ],
+    "parentId": 211,
+    "code": "DICT_type_registers",
+    "id": 212,
+    "name": "Тип реестра"
+  },
+  {
+    "guid": "0208ee9f-845c-4233-b022-820b7ae77515",
+    "objectType": "Dictionary",
+    "objectVersion": 26,
+    "ord": 174,
+    "createDate": "2024-02-19T16:01:40.647411Z",
+    "changeDate": "2024-02-19T16:01:40.729583Z",
+    "author": "urzyaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Статус использования реестра"
+      }
+    ],
+    "parentId": 211,
+    "code": "DICT_status_register",
+    "id": 213,
+    "name": "Статус использования реестра"
+  },
+  {
+    "guid": "b6bfeefe-9120-43f6-ae31-ebff78ca6ce2",
+    "objectType": "Dictionary",
+    "objectVersion": 112,
+    "ord": 175,
+    "createDate": "2024-02-19T16:01:40.922097Z",
+    "changeDate": "2024-10-09T16:57:52.678094Z",
+    "author": "urzyaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Реестры объединенный"
+      }
+    ],
+    "parentId": 211,
+    "code": "DICT_Registers_united",
+    "id": 214,
+    "name": "Реестры объединенный"
+  },
+  {
+    "guid": "762cfc38-4c1b-4707-9080-bac819f983d5",
+    "objectType": "Indicator",
+    "objectVersion": 13,
+    "ord": 177,
+    "createDate": "2024-02-19T16:01:45.225689Z",
+    "changeDate": "2024-02-19T16:01:45.790778Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные реестры 2.0"
+      }
+    ],
+    "parentId": 215,
+    "code": "IND_favorites_2_0",
+    "id": 216,
+    "name": "Избранные реестры 2.0"
+  },
+  {
+    "guid": "b850130c-7506-4804-81ea-573a9d8ce9fe",
+    "objectType": "Pivot",
+    "objectVersion": 41,
+    "ord": 688,
+    "createDate": "2024-02-19T16:01:51.329815Z",
+    "changeDate": "2024-02-19T16:01:51.926227Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Все реестры 2.0"
+      }
+    ],
+    "parentId": 217,
+    "code": "PIVOT_all_registers_2_0",
+    "id": 218,
+    "name": "Все реестры 2.0"
+  },
+  {
+    "guid": "e34d4086-d484-4b8f-b82b-8fa9640e6b5b",
+    "objectType": "Pivot",
+    "objectVersion": 53,
+    "ord": 688,
+    "createDate": "2024-02-19T16:01:51.948883Z",
+    "changeDate": "2024-02-19T16:01:52.017124Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Все реестры 2.0_количество"
+      }
+    ],
+    "parentId": 217,
+    "code": "PIVOT_all_registers_2_0_number",
+    "id": 219,
+    "name": "Все реестры 2.0_количество"
+  },
+  {
+    "guid": "0efa2cce-a268-4fdb-bf24-9e23be09a238",
+    "objectType": "Pivot",
+    "objectVersion": 31,
+    "ord": 688,
+    "createDate": "2024-02-19T16:01:52.038461Z",
+    "changeDate": "2024-02-19T16:01:52.130002Z",
+    "author": "kryuchkova_vm",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные реестры 2.0"
+      }
+    ],
+    "parentId": 217,
+    "code": "PIVOT_favorite_registers_2_0",
+    "id": 220,
+    "name": "Избранные реестры 2.0"
+  },
+  {
+    "guid": "d23eda56-3993-499b-a6d9-279f375a4ca1",
+    "objectType": "Pivot",
+    "objectVersion": 37,
+    "ord": 688,
+    "createDate": "2024-02-19T16:01:52.15291Z",
+    "changeDate": "2024-02-19T16:01:52.214504Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные реестры 2.0_количество"
+      }
+    ],
+    "parentId": 217,
+    "code": "PIVOT_favorite_registers_2_0_number",
+    "id": 221,
+    "name": "Избранные реестры 2.0_количество"
+  },
+  {
+    "guid": "3c56f92e-7efb-4ad6-bbeb-52b0930684c8",
+    "objectType": "Dictionary",
+    "objectVersion": 6,
+    "ord": 184,
+    "createDate": "2024-02-19T16:01:58.757354Z",
+    "changeDate": "2024-02-19T16:01:58.843529Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Объявления в реестрах"
+      }
+    ],
+    "parentId": 222,
+    "code": "DICT_REGISTER_INFORM",
+    "id": 223,
+    "name": "Объявления в реестрах"
+  },
+  {
+    "guid": "24e823f0-13f6-40a7-adf8-74accb88af1f",
+    "objectType": "Dictionary",
+    "objectVersion": 5,
+    "ord": 185,
+    "createDate": "2024-02-19T16:01:59.079505Z",
+    "changeDate": "2024-02-19T16:01:59.1521Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Статус объявления"
+      }
+    ],
+    "parentId": 222,
+    "code": "DICT_INFORM_STATUS",
+    "id": 224,
+    "name": "Статус объявления"
+  },
+  {
+    "guid": "28da238f-d95e-4475-a76f-e59bc500b3a6",
+    "objectType": "Pivot",
+    "objectVersion": 149,
+    "ord": 651,
+    "createDate": "2024-02-19T16:01:59.395215Z",
+    "changeDate": "2024-02-19T16:01:59.437145Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Отчет для реестров"
+      }
+    ],
+    "parentId": 225,
+    "code": "PIVOT_INFORM_REGISTER",
+    "id": 226,
+    "name": "Отчет для реестров"
+  },
+  {
+    "guid": "796c70ce-45b0-42c1-b73a-864e502e0aa4",
+    "objectType": "ClientCard",
+    "objectVersion": 150,
+    "ord": 653,
+    "createDate": "2024-02-19T16:02:04.873438Z",
+    "changeDate": "2024-03-06T15:57:29.735191Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "Read",
+    "localizedNames": [],
+    "parentId": 229,
+    "code": "FORM_REGISTERS",
+    "id": 230,
+    "name": "Реестры 2.0"
+  },
+  {
+    "guid": "96511531-fc65-41b6-af53-47508728966e",
+    "objectType": "Pivot",
+    "objectVersion": 36,
+    "ord": 688,
+    "createDate": "2024-02-19T16:02:10.882036Z",
+    "changeDate": "2024-02-19T16:02:10.936488Z",
+    "author": "urziaeva_om",
+    "description": null,
+    "data": "",
+    "permissions": "EditAndRead",
+    "localizedNames": [
+      {
+        "language": "ru",
+        "value": "Избранные реестры 2.0 для главной"
+      }
+    ],
+    "parentId": 217,
+    "code": "PIVOT_favorite_registers_2_0_main",
+    "id": 233,
+    "name": "Избранные реестры 2.0 для главной"
+  }
+]
