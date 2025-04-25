@@ -6,12 +6,12 @@ import io.qameta.allure.Step;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
-import static config.ConfigHelper.getAuthorizationUrlEcp;
+import static config.ConfigHelper.getWebUrlCdp2;
 import static io.qameta.allure.Allure.step;
 
 public class LoginPage {
     private static final SelenideElement
-            gosSudir = $("#social-oidc"),
+            gosSudir = $(".kc-form-button"),
             header = $(".system-name"),
             submitButton = $("#bind"),
             pageTitle = $(".page-title"),
@@ -21,7 +21,7 @@ public class LoginPage {
 
     @Step("Открыть страницу авторизации Войти как госслужащий")
     public LoginPage openAutorizationPageWithGosSudir() {
-        open(getAuthorizationUrlEcp());
+        open(getWebUrlCdp2());
         return this;
     }
 

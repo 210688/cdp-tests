@@ -76,7 +76,6 @@ compileTestJava {
 
 tasks.withType(Test).configureEach {
     if (System.getProperty("environment") == null) {
-        //System.setProperty("environment", "stage")
         //System.setProperty("environment", "prod")
         System.setProperty("environment", "preprod")
     }
@@ -90,26 +89,14 @@ tasks.withType(Test).configureEach {
     }
 }
 
-tasks.register('stage', Test) {
+tasks.register('preprod_cdp2', Test) {
     useJUnitPlatform {
-        includeTags 'stage'
+        includeTags 'preprod_cdp2'
     }
 }
 
-tasks.register('preprod', Test) {
+tasks.register('prod_cdp2', Test) {
     useJUnitPlatform {
-        includeTags 'preprod'
-    }
-}
-
-tasks.register('prod', Test) {
-    useJUnitPlatform {
-        includeTags 'prod'
-    }
-}
-
-tasks.register('onlyStageAndPreprod', Test) {
-    useJUnitPlatform {
-        includeTags 'onlyStageAndPreprod'
+        includeTags 'prod_cdp2'
     }
 }

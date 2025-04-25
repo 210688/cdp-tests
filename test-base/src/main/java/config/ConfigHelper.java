@@ -9,8 +9,17 @@ public class ConfigHelper {
                 .create(AppConfig.class, System.getProperties());
     }
 
+    public static ProjectConfig projectConfig() {
+        return ConfigFactory.newInstance()
+                .create(ProjectConfig.class, System.getProperties());
+    }
+
     public static String getWebUrl() {
         return appconfig().webUrl();
+    }
+
+    public static String getWebUrlCdp2() {
+        return appconfig().webUrlCdp2();
     }
 
     public static String getWebSecureUrl() {
@@ -35,10 +44,6 @@ public class ConfigHelper {
 
     public static String getClientSecretEcp() {
         return appconfig().clientSecretEcp();
-    }
-
-    public static String getAuthorizationUrlEcp() {
-        return appconfig().authorizationUrlEcp();
     }
 }
 

@@ -14,8 +14,8 @@ public interface AppConfig extends Config {
     @Key("authorization.url")
     String authorizationUrl();
 
-    @Key("authorization.url.ecp")
-    String authorizationUrlEcp();
+    @Key("web.url.cdp2")
+    String webUrlCdp2();
 
     @Key("application.url")
     String applicationUrl();

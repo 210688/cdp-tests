@@ -27,7 +27,7 @@ public class Cdp2Tests {
     @AllureId("29390")
     @Owner("Soldatov")
     @Layer("UI")
-    @Tags({@Tag("stage_cdp"), @Tag("preprod_cdp"), @Tag("prod_cdp"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprod_cdp2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Авторизация")
     @Description("Проверить успешную авторизацию в систему 'ЕЦП2.0' ")
     void successfulLoginTest() {
@@ -41,7 +41,7 @@ public class Cdp2Tests {
     @AllureId("29385")
     @Owner("Soldatov")
     @Layer("UI")
-    @Tags({@Tag("stage_cdp"), @Tag("preprod_cdp"), @Tag("prod_cdp"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprod_cdp2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Главная страница")
     @Description("Проверить отображения элементов Главной страницы")
     void checkElementMainPageTest() {
@@ -56,7 +56,7 @@ public class Cdp2Tests {
     @AllureId("29386")
     @Owner("Soldatov")
     @Layer("UI")
-    @Tags({@Tag("stage_cdp"), @Tag("preprod_cdp"), @Tag("prod_cdp"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprod_cdp2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Отображение формы Возможности")
     @Description("Проверить отображения формы Возможности")
     void checkVisibleTest() {
