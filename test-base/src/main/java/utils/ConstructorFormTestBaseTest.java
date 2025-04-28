@@ -14,10 +14,11 @@ import steps.ConstructorFormSteps;
 import static helper.DriverSelenoidConfig.configureSelenide;
 import static helper.FolderHelper.createFolderAndGetId;
 import static io.qameta.allure.Allure.step;
+import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
 
-@ExtendWith(CustomListener.class)
-@TestInstance(TestInstance.Lifecycle.PER_METHOD)
-public class TestBase {
+@TestInstance(PER_METHOD)
+public class ConstructorFormTestBaseTest {
+
     public static int folderId;
     protected final ConstructorFormSteps constructorFormSteps = new ConstructorFormSteps();
     protected final AssertionService lcs = new AssertionService();
@@ -26,7 +27,6 @@ public class TestBase {
     @BeforeAll
     @DisplayName("Создать папку для автотестов")
     static void setUp() {
-        configureSelenide();
         folderId = createFolderAndGetId();
         step("Создана папка с ID: " + folderId, () -> {
         });
@@ -35,7 +35,7 @@ public class TestBase {
     @AfterAll
     @DisplayName("Действия после теста")
     static void cleanUp() {
-        Allure.step("Удаление тестовой папки", FolderHelper::deleteFolderWithCreatedElements);
+        step("Удаление тестовой папки", FolderHelper::deleteFolderWithCreatedElements);
     }
 }
 

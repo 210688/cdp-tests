@@ -22,13 +22,13 @@ public class DriverSelenoidConfig {
             LOG.info("Окружение: {}", projectConfig().environment());
             LOG.info("Количество потоков: {}", projectConfig().threads());
             LOG.info("URL удалённого драйвера: {}", projectConfig().remoteDriverUrl());
-            LOG.info("Базовый URL: {}", getWebUrl());
+            LOG.info("Базовый URL: {}", getWebUrlCdp2());
             LOG.info("Имя браузера: {}", projectConfig().browserName());
             LOG.info("Версия браузера: {}", projectConfig().browserVersion());
             LOG.info("Размер окна браузера: {}", projectConfig().browserSize());
             LOG.info("User-Agent: {}", DEFAULT_USER_AGENT);
 
-            Configuration.baseUrl = getWebUrl();
+            Configuration.baseUrl = getWebUrlCdp2();
             Configuration.browserSize = projectConfig().browserSize();
             Configuration.pageLoadTimeout = 60000;
             Configuration.timeout = 10000;

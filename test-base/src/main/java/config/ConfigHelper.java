@@ -9,6 +9,11 @@ public class ConfigHelper {
                 .create(AppConfig.class, System.getProperties());
     }
 
+    private static WebConfig webConfig() {
+        return ConfigFactory.newInstance()
+                .create(WebConfig.class, System.getProperties());
+    }
+
     public static ProjectConfig projectConfig() {
         return ConfigFactory.newInstance()
                 .create(ProjectConfig.class, System.getProperties());
@@ -19,7 +24,7 @@ public class ConfigHelper {
     }
 
     public static String getWebUrlCdp2() {
-        return appconfig().webUrlCdp2();
+        return webConfig().authorizationUrlCdp2();
     }
 
     public static String getWebSecureUrl() {

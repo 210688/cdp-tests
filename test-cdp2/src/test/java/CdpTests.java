@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import pages.cdp2.LoginPage;
 import pages.cdp2.MainPage;
 import pages.cdp2.SidebarPage;
-import utils.TestBase;
+import utils.CdpTestBaseTest;
 
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
@@ -17,11 +17,8 @@ import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 @Epic("ОАСИ")
 @Feature("CDP2")
 @Story("AUTOTEST")
-public class Cdp2Tests extends TestBase {
+public class CdpTests extends CdpTestBaseTest {
 
-    LoginPage loginPage = new LoginPage();
-    MainPage mainPage = new MainPage();
-    SidebarPage sidebar = new SidebarPage();
     LoadTestUser user = new LoadTestUser(29);
 
     @Test

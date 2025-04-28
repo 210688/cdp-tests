@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
 
-    <!-- Конфигурация вывода логов в консоль -->
+    <!-- Вывод логов в консоль -->
     <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
             <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{60} - %msg%n</pattern>
         </encoder>
     </appender>
 
-    <!-- Уровень логирования и назначение аппендера -->
-    <root level="DEBUG">
+    <!-- Настройка для Selenide -->
+    <logger name="com.codeborne.selenide" level="WARN" additivity="false">
+        <appender-ref ref="console" />
+    </logger>
+
+    <!-- Общий уровень логирования -->
+    <root level="INFO">
         <appender-ref ref="console" />
     </root>
 
