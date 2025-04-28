@@ -10,3 +10,5 @@ rootProject.name = 'cdp-tests'
 include 'test-base'
 include 'test-constructor-form'
 include 'test-cdp2'
+include 'tests-ecp-e2e'
+
