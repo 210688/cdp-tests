@@ -1,0 +1,20 @@
+[
+  {
+    "id": "c3a75741-6911-40e2-9a11-f19cc75ab0a5",
+    "payment": {
+      "documentId": "c3a75741-6911-40e2-9a11-f19cc75ab0a5",
+      "chargeId": "ffe38b16-6a56-4d45-985f-795d7fd15980",
+      "timestamp": "2019-08-07T00:45:06.793",
+      "paymentId": "10445252250079820108201910160090",
+      "paymentDate": "2019-08-01",
+      "PaymentOrg": {
+        "Bank": {
+          "bik": "044525225"
+        }
+      },
+      "AccDoc": {
+        "accDocDate": "2019-08-01"
+      }
+    }
+  }
+]

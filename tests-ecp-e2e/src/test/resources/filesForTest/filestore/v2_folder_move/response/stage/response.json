@@ -1,0 +1,12 @@
+{
+  "id": "352d3311-540b-4b9f-846d-b5cb7764a38b",
+  "parentId": "cad7cb65-162b-43c5-9cf2-4924a7fdd625",
+  "path": "/ИС АВТОТЕСТ (stage)/tests",
+  "name": "tests",
+  "attrs": {
+    "folderTypeID": "default",
+    "folderEntityID": "0",
+    "description": "Описание папки",
+    "folderIsHidden": false
+  }
+}

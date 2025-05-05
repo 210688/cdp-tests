@@ -1,0 +1,20 @@
+{
+  "exception": "org.springframework.web.bind.MissingServletRequestParameterException",
+  "message": "org.springframework.web.bind.MissingServletRequestParameterException: Required String parameter 'createDateFrom' is not present",
+  "stackTrace": [
+    "Exception org.springframework.web.bind.MissingServletRequestParameterException: Required String parameter 'createDateFrom' is not present",
+    "--  at org.springframework.web.method.annotation.RequestParamMethodArgumentResolver.handleMissingValue(RequestParamMethodArgumentResolver.java:204)",
+    "...",
+    "--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)",
+    "++  at ru.reinform.cdp.utils.rest.filter.ThreadLocalContextFilter.doFilterInternal(ThreadLocalContextFilter.java:70)",
+    "...",
+    "--  at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:334)",
+    "++  at ru.reinform.cdp.security.security.JwtAuthenticationFilter.successfulAuthentication(JwtAuthenticationFilter.java:75)",
+    "...",
+    "--  at java.lang.Thread.run(Thread.java:748)"
+  ],
+  "userMessages": [],
+  "processingCode": null,
+  "supportCode": null,
+  "additionalInfo": null
+}

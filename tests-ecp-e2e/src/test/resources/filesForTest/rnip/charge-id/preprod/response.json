@@ -1,0 +1,29 @@
+{
+  "id": "4d6af3c4-8c36-4ec0-bf89-27cb7926ba84",
+  "charge": {
+    "documentId": "4d6af3c4-8c36-4ec0-bf89-27cb7926ba84",
+    "serviceId": "54742502-41b9-44eb-9eb0-df8af59360a2",
+    "documentStatus": "ERROR",
+    "documentStatusDate": "2019-07-02T15:35:10.111",
+    "serviceCode": "AAAA362DFA0000102051",
+    "Payer": {
+      "payerIdentifier": "1140000000002162373108",
+      "payerName": "Фролов Валерий Павлович"
+    },
+    "BudgetIndex": {
+      "status": "24",
+      "paytReason": "0",
+      "taxPeriod": "0",
+      "taxDocNumber": "0",
+      "taxDocDate": "0"
+    },
+    "ChangeStatus": {
+      "meaning": "1"
+    },
+    "supplierBillID": "0355071400000000000200000",
+    "billDate": "2019-07-02",
+    "validUntil": "2019-07-09",
+    "totalAmount": 100000,
+    "purpose": "Оплата за предоставление сведений ИАИС ОГД по заявке № СО-2019-01337 от 02.07.2019"
+  }
+}

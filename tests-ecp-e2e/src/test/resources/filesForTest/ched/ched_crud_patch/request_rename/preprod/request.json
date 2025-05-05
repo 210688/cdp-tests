@@ -1,0 +1,1 @@
+[{"op": "add", "path": "/downloadAsync/result/files", "value": {"filesResult": [{"store": "GU_DOCS", "status": {"status": "ERROR"}, "fileAlfId": "51ad28c2-0d24-45d7-8ac2-5ead27a8a753;1.0", "fileChedId": "83EB84B3-C240-4BC1-B612-4FA13A99E9F7"}]}}, {"op": "replace", "path": "/downloadAsync/result/status/status", "value": "ERROR"}]

@@ -1,0 +1,30 @@
+{
+  "id": "c79a3061-8f71-4fcf-b08a-08c8629639d1",
+  "uploadAsync": {
+    "documentID": "c79a3061-8f71-4fcf-b08a-08c8629639d1",
+    "upload": {
+      "docHeader": {
+        "system": "string",
+        "dateRequest": "2020-10-21T17:38:13.4"
+      },
+      "ssoid": "string",
+      "filesUpload": {
+        "store": "GU_DOCS",
+        "file": [
+          {
+            "fileId": "string",
+            "chedDocumentClass": "string",
+            "asgufCode": "string",
+            "externalId": "string"
+          }
+        ]
+      }
+    },
+    "result": {
+      "status": {
+        "status": "ERROR",
+        "errorText": "Error download Unknown external system code - STRING"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "folderId": "1e341b88-bb17-4b89-9f18-ef10277b4439",
+  "id": "35343099-ab18-4023-bed9-29c556ee08c7",
+  "request": {
+    "documentId": "35343099-ab18-4023-bed9-29c556ee08c7",
+    "documentNumber": "20",
+    "documentDate": "2022-02-08",
+    "status": {
+      "code": "done!",
+      "name": "Завершена!"
+    },
+    "author": {
+      "login": "ivanov_ii!",
+      "fio": "Иванов Иван Иванович!",
+      "organization": "Кронверк Лаб!",
+      "mail": "1fyrsovaau@comfortsoft.ru"
+    },
+    "extNumber": "21",
+    "access": [
+      {
+        "users": [
+          {
+            "login": "test_test1",
+            "fio": "Тест Тестов Тестович",
+            "organization": "Кронверк Лаб",
+            "mail": "test@reinform.ru"
+          }
+        ],
+        "roles": [
+          {
+            "code": "UGD_GZK_USER_ONS!",
+            "name": "Просмотр РГ по долгострою"
+          }
+        ],
+        "check": true
+      }
+    ]
+  }
+}

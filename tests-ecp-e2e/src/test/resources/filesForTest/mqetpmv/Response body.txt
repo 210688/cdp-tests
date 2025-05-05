@@ -1,0 +1,21 @@
+{
+  "exception": "ru.reinform.cdp.exception.RIValidationException",
+  "message": "Parameter systemCode is required",
+  "stackTrace": [
+    "Exception ru.reinform.cdp.exception.RIValidationException: Parameter systemCode is required",
+    "++  at ru.reinform.cdp.mqetpmv.service.EtpMessageService.sendMessage(EtpMessageService.java:176)",
+    "++  at ru.reinform.cdp.mqetpmv.controller.EtpMessageController.sendMessage(EtpMessageController.java:22)",
+    "...",
+    "--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)",
+    "++  at ru.reinform.cdp.utils.rest.filter.ThreadLocalContextFilter.doFilterInternal(ThreadLocalContextFilter.java:70)",
+    "...",
+    "--  at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:334)",
+    "++  at ru.reinform.cdp.security.security.JwtAuthenticationFilter.successfulAuthentication(JwtAuthenticationFilter.java:75)",
+    "...",
+    "--  at java.lang.Thread.run(Thread.java:748)"
+  ],
+  "userMessages": [
+    "Отправка сообщения в очередь ЕТПМВ: ошибочный запрос",
+    "Необходимо указать код системы ЕЦП"
+  ]
+}

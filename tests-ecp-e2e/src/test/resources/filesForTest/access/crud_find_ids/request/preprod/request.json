@@ -1,0 +1,38 @@
+{
+  "id": "4afa9c3f-56cb-49c6-a0ce-10dd0eff433a",
+  "request": {
+    "access": [
+      {
+        "roles": [
+          {
+            "code": "oasi_pkr_glavapuAnalisysDev!",
+            "name": "ГлавАпу. Разработчик анализа (ОАСИ. ПКР)"
+          }
+        ],
+        "users": [
+          {
+            "fio": "Тест Тестов Тестович",
+            "mail": "test@murphy.info",
+            "login": "test",
+            "organization": "Департамент информационных технологий города Москвы"
+          }
+        ]
+      }
+    ],
+    "author": {
+      "fio": "Реинформ Сваггер Тестирование!",
+      "mail": "1test@reinform-int.ru",
+      "login": "reinform_st!",
+      "organization": "Кронверк Лаб!"
+    },
+    "status": {
+      "code": "inwork!",
+      "name": "В работе!"
+    },
+    "extNumber": "2810/211",
+    "documentId": "4afa9c3f-56cb-49c6-a0ce-10dd0eff433a",
+    "documentDate": "2021-10-29",
+    "documentNumber": "11"
+  },
+  "folderId": "62f7afa7-912b-4786-a7ac-75c54f3d48da"
+}

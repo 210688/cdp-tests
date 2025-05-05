@@ -1,0 +1,22 @@
+{
+  "id": "e8a2996c-524a-4d9d-ac6a-9884d31e76d3",
+  "payment": {
+    "AccDoc": {
+      "accDocDate": "2024-06-18"
+    },
+    "amount": "2000000",
+    "chargeId": "f79f1b13-3be1-48cc-bf50-b6af2a0d9830",
+    "chargeUIN": "0316240000000000000613780",
+    "paymentId": "3303E1D1806202400000137135213159",
+    "timestamp": "2024-06-19T13:10:19.134",
+    "PaymentOrg": {
+      "UFK": "303E1D"
+    },
+    "documentId": "e8a2996c-524a-4d9d-ac6a-9884d31e76d3",
+    "sourceCode": "rinrif_mediator",
+    "paymentDate": "2024-06-18",
+    "ChangeStatus": {
+      "meaning": "1"
+    }
+  }
+}

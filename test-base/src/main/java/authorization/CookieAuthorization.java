@@ -2,7 +2,7 @@ package authorization;
 
 import io.restassured.response.ExtractableResponse;
 import io.restassured.response.Response;
-import models.LoadTestUser;
+import models.user.LoadTestUser;
 import org.jsoup.Jsoup;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,7 +37,6 @@ public class CookieAuthorization {
     private static final String DNT = "1";
     private static final String CONNECTION_UPGRADE = "Upgrade-Insecure-Requests";
 
-    //Получение ответа с авто закрытием
     private ExtractableResponse<Response> getAutocloseResponse() {
         logger.debug("Отправим запрос для получения авто закрытия страницы");
 

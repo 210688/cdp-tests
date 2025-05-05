@@ -1,0 +1,3 @@
+{
+  "SYS_COMMON_ACCESS": "cn=SYS_COMMON_ACCESS,ou=Доступ к сервисам ЕЦП,ou=Платформа,ou=Группы безопасности,dc=cdp,dc=local"
+}

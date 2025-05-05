@@ -3,7 +3,7 @@
 //import io.qameta.allure.Description;
 //import io.qameta.allure.Owner;
 //import io.restassured.response.Response;
-//import models.cdp.UserModelItem;
+//import models.cdp.user.UserModelItem;
 //import models.cdp.roles.RoleModelItem;
 //import org.junit.jupiter.api.*;
 //

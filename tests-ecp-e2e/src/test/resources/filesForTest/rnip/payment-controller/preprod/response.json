@@ -1,0 +1,476 @@
+[
+  {
+    "id": "03069c12-a08d-4f09-b964-5c35c118dff5",
+    "payment": {
+      "documentId": "03069c12-a08d-4f09-b964-5c35c118dff5",
+      "chargeId": "f0ea04e2-29de-4d27-8e87-d371d0450386",
+      "timestamp": "2019-07-06T00:30:07.479",
+      "paymentId": "10445259740000010507201925956430",
+      "paymentDate": "2019-07-05",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "АО \"Тинькофф Банк\"",
+          "bik": "044525974",
+          "correspondentBankAccount": "30101810145250000974"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "956430",
+        "accDocDate": "2019-07-05"
+      }
+    }
+  },
+  {
+    "id": "0e4464ec-9429-4a08-8b84-8c99421e522d",
+    "payment": {
+      "documentId": "0e4464ec-9429-4a08-8b84-8c99421e522d",
+      "chargeId": "da732ab7-fd1d-45a4-9ce1-8f8712d47922",
+      "timestamp": "2021-12-14T15:55:43.239",
+      "paymentId": "10005252320000682806201970779124",
+      "paymentDate": "2021-12-14",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО \"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "123456",
+        "accDocDate": "2021-12-14"
+      }
+    }
+  },
+  {
+    "id": "2444be9b-b1ba-46b8-9cb8-cbcb69bd41fa",
+    "payment": {
+      "documentId": "2444be9b-b1ba-46b8-9cb8-cbcb69bd41fa",
+      "chargeId": "e196847c-7600-4b84-bc4e-2fbb2274e676",
+      "timestamp": "2019-07-10T00:06:29.488",
+      "paymentId": "10429086120000170907201907203153",
+      "paymentDate": "2019-07-09",
+      "PaymentOrg": {
+        "Bank": {
+          "bik": "042908612"
+        }
+      },
+      "AccDoc": {
+        "accDocDate": "2019-07-09"
+      }
+    }
+  },
+  {
+    "id": "35720cea-82d2-4c5c-9c5f-34bf2016116b",
+    "payment": {
+      "documentId": "35720cea-82d2-4c5c-9c5f-34bf2016116b",
+      "chargeId": "4395a8e3-4d3b-4654-8ead-86f6471e83a2",
+      "timestamp": "2021-01-21T15:55:43.239",
+      "paymentId": "10005252320000682806201970779129",
+      "paymentDate": "2021-12-30",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО \"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "123456",
+        "accDocDate": "2021-12-30"
+      },
+      "sourceCode": "rinrif_mediator",
+      "amount": "5557",
+      "chargeUIN": "0316240000000000000605543"
+    }
+  },
+  {
+    "id": "4079da06-4f6a-4232-bd94-f9f31f78db24",
+    "payment": {
+      "documentId": "4079da06-4f6a-4232-bd94-f9f31f78db24",
+      "chargeId": "f1f070c3-3a65-4305-8971-52960230b111",
+      "timestamp": "2019-08-07T00:15:06.855",
+      "paymentId": "10445252250078130608201911157090",
+      "paymentDate": "2019-08-06",
+      "PaymentOrg": {
+        "Bank": {
+          "bik": "044525225"
+        }
+      },
+      "AccDoc": {
+        "accDocDate": "2019-08-06"
+      }
+    }
+  },
+  {
+    "id": "5c4fbe9f-cb21-4090-96ab-adb30ffc71aa",
+    "payment": {
+      "documentId": "5c4fbe9f-cb21-4090-96ab-adb30ffc71aa",
+      "chargeId": "1d85b240-9200-4814-a9fd-7ef3282d7665",
+      "timestamp": "2021-01-21T15:55:43.239",
+      "paymentId": "10005252320000682806201970779131",
+      "paymentDate": "2021-12-30",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО\"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "123456",
+        "accDocDate": "2021-12-30"
+      },
+      "sourceCode": "rinrif_mediator",
+      "amount": "5557",
+      "chargeUIN": "0316240000000000000605539"
+    }
+  },
+  {
+    "id": "5f675ad9-c323-40a4-ac9c-0ff929d8bc1f",
+    "payment": {
+      "documentId": "5f675ad9-c323-40a4-ac9c-0ff929d8bc1f",
+      "chargeId": "a9337cc5-ef7f-4196-8896-85b836d19b5b",
+      "timestamp": "2019-07-10T00:26:29.448",
+      "paymentId": "10445252320022680907201975013504",
+      "paymentDate": "2019-07-09",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО \"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "918328",
+        "accDocDate": "2019-07-09"
+      }
+    }
+  },
+  {
+    "id": "6474a732-200c-4f96-999e-bac5645cb2f6",
+    "payment": {
+      "documentId": "6474a732-200c-4f96-999e-bac5645cb2f6",
+      "chargeId": "a8d8b970-de80-4719-9bc3-83f3e820b6b6",
+      "timestamp": "2021-01-21T15:55:43.239",
+      "paymentId": "10005252320000682806201970779124",
+      "paymentDate": "2021-12-21",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО \"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "123456",
+        "accDocDate": "2021-12-15"
+      }
+    }
+  },
+  {
+    "id": "7ae33090-d9c3-4a0f-a603-773181d9aadb",
+    "payment": {
+      "documentId": "7ae33090-d9c3-4a0f-a603-773181d9aadb",
+      "chargeId": "402ec1db-9ca8-48d3-87f6-4407f0369c8e",
+      "timestamp": "2021-01-28T15:55:43.239",
+      "paymentId": "10005252320000682806201970000123",
+      "paymentDate": "2021-01-28",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО \"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "123456",
+        "accDocDate": "2021-01-28"
+      }
+    }
+  },
+  {
+    "id": "8568e94d-ab93-47c6-b591-040cafdbe42d",
+    "payment": {
+      "documentId": "8568e94d-ab93-47c6-b591-040cafdbe42d",
+      "chargeId": "5740a97c-6fa1-4d85-bbf5-44b4bd9c0477",
+      "timestamp": "2021-01-29T00:07:55.847",
+      "paymentId": "3303E1D2801202100000000000000801",
+      "paymentDate": "2021-01-28",
+      "PaymentOrg": {
+        "UFK": "303E1D"
+      },
+      "AccDoc": {
+        "accDocDate": "2021-01-11"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      }
+    }
+  },
+  {
+    "id": "aca59e58-1f43-4f7a-a55f-3472804b3389",
+    "payment": {
+      "documentId": "aca59e58-1f43-4f7a-a55f-3472804b3389",
+      "chargeId": "5012c699-113b-44e0-8c08-8f398fbdef3a",
+      "timestamp": "2021-01-21T15:55:43.239",
+      "paymentId": "10005252320000682806201970779127",
+      "paymentDate": "2021-12-30",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО \"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "123456",
+        "accDocDate": "2021-12-30"
+      }
+    }
+  },
+  {
+    "id": "b3432f3f-6ba9-411f-8304-3e62527614a3",
+    "payment": {
+      "documentId": "b3432f3f-6ba9-411f-8304-3e62527614a3",
+      "chargeId": "33b2ccd7-2e9d-429c-8932-93eb504aef13",
+      "timestamp": "2021-01-29T00:13:55.861",
+      "paymentId": "3303E1D2801202100000000000000802",
+      "paymentDate": "2021-01-28",
+      "PaymentOrg": {
+        "UFK": "303E1D"
+      },
+      "AccDoc": {
+        "accDocDate": "2021-01-11"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      }
+    }
+  },
+  {
+    "id": "b50ca28b-aba1-4241-aa68-6423e3d456a9",
+    "payment": {
+      "documentId": "b50ca28b-aba1-4241-aa68-6423e3d456a9",
+      "chargeId": "ac2a3b1d-27e3-420c-b329-5705cdffc934",
+      "timestamp": "2019-08-07T00:20:07.969",
+      "paymentId": "10445259740000010108201958207434",
+      "paymentDate": "2019-08-01",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "АО \"Тинькофф Банк\"",
+          "bik": "044525974",
+          "correspondentBankAccount": "30101810145250000974"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "207434",
+        "accDocDate": "2019-08-01"
+      }
+    }
+  },
+  {
+    "id": "b791037a-84aa-419d-8328-36e8fa2356cd",
+    "payment": {
+      "documentId": "b791037a-84aa-419d-8328-36e8fa2356cd",
+      "chargeId": "34771d49-a6f9-4a6e-900a-f33d139a7a44",
+      "timestamp": "2019-07-09T00:26:29.999",
+      "paymentId": "10445252320022680807201975010304",
+      "paymentDate": "2019-07-08",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО \"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "157269",
+        "accDocDate": "2019-07-08"
+      }
+    }
+  },
+  {
+    "id": "bab8e0b1-780b-44bc-9ef6-d1aa00c59e91",
+    "payment": {
+      "documentId": "bab8e0b1-780b-44bc-9ef6-d1aa00c59e91",
+      "chargeId": "dbd67050-ac82-4b48-a5f6-07292c14091e",
+      "timestamp": "2019-07-09T00:46:29.564",
+      "paymentId": "10445252320022680807201975005576",
+      "paymentDate": "2019-07-08",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО \"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "68357",
+        "accDocDate": "2019-07-08"
+      }
+    }
+  },
+  {
+    "id": "bc60bcce-b0a5-4414-8dae-a7847428f259",
+    "payment": {
+      "documentId": "bc60bcce-b0a5-4414-8dae-a7847428f259",
+      "chargeId": "8341a523-6efc-4e02-8d35-83146767c760",
+      "timestamp": "2023-06-05T17:27:08.092",
+      "paymentId": "3303E1D0506202300000137135742251",
+      "paymentDate": "2023-06-05",
+      "PaymentOrg": {
+        "UFK": "303E1D"
+      },
+      "AccDoc": {
+        "accDocNo": "257",
+        "accDocDate": "2022-10-10"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      },
+      "sourceCode": "rinrif_mediator",
+      "amount": "2000000",
+      "chargeUIN": "0316240000000000000613568"
+    }
+  },
+  {
+    "id": "bfe92249-4fd1-465c-94a8-dcf10807348d",
+    "payment": {
+      "documentId": "bfe92249-4fd1-465c-94a8-dcf10807348d",
+      "chargeId": "4395a8e3-4d3b-4654-8ead-86f6471e83a2",
+      "timestamp": "2021-01-21T15:55:43.239",
+      "paymentId": "10005252320000682806201970779128",
+      "paymentDate": "2021-12-30",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО \"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "123456",
+        "accDocDate": "2021-12-30"
+      }
+    }
+  },
+  {
+    "id": "c18dcfee-fb58-40c4-b029-8351a138358a",
+    "payment": {
+      "documentId": "c18dcfee-fb58-40c4-b029-8351a138358a",
+      "chargeId": "293f4933-2c82-4e2f-87e8-c26cfe282138",
+      "timestamp": "2019-08-07T00:25:07.147",
+      "paymentId": "10445252320022680608201999502145",
+      "paymentDate": "2019-08-06",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО \"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "453775",
+        "accDocDate": "2019-08-06"
+      }
+    }
+  },
+  {
+    "id": "c3a75741-6911-40e2-9a11-f19cc75ab0a5",
+    "payment": {
+      "documentId": "c3a75741-6911-40e2-9a11-f19cc75ab0a5",
+      "chargeId": "ffe38b16-6a56-4d45-985f-795d7fd15980",
+      "timestamp": "2019-08-07T00:45:06.793",
+      "paymentId": "10445252250079820108201910160090",
+      "paymentDate": "2019-08-01",
+      "PaymentOrg": {
+        "Bank": {
+          "bik": "044525225"
+        }
+      },
+      "AccDoc": {
+        "accDocDate": "2019-08-01"
+      }
+    }
+  },
+  {
+    "id": "dcacd74b-24b3-48ff-936d-5c272cb08514",
+    "payment": {
+      "documentId": "dcacd74b-24b3-48ff-936d-5c272cb08514",
+      "chargeId": "a81ead10-1cad-4895-a4c9-896dc7c1a707",
+      "timestamp": "2020-02-12T14:24:28.416",
+      "paymentId": "10445796780000003101202032599110",
+      "paymentDate": "2020-01-31",
+      "PaymentOrg": {
+        "Bank": {
+          "bik": "044579678"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "172",
+        "accDocDate": "2018-08-03"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      }
+    }
+  },
+  {
+    "id": "e8a2996c-524a-4d9d-ac6a-9884d31e76d3",
+    "payment": {
+      "documentId": "e8a2996c-524a-4d9d-ac6a-9884d31e76d3",
+      "chargeId": "f79f1b13-3be1-48cc-bf50-b6af2a0d9830",
+      "timestamp": "2024-06-19T13:10:19.134",
+      "paymentId": "3303E1D1806202400000137135213159",
+      "paymentDate": "2024-06-18",
+      "PaymentOrg": {
+        "UFK": "303E1D"
+      },
+      "AccDoc": {
+        "accDocDate": "2024-06-18"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      },
+      "sourceCode": "rinrif_mediator",
+      "amount": "2000000",
+      "chargeUIN": "0316240000000000000613780"
+    }
+  },
+  {
+    "id": "eaf63ef1-dfc3-4695-8326-c2716716297d",
+    "payment": {
+      "documentId": "eaf63ef1-dfc3-4695-8326-c2716716297d",
+      "chargeId": "86514414-3172-4f96-84b2-7e4c5fc4ab83",
+      "timestamp": "2019-08-07T00:35:07.406",
+      "paymentId": "10445252250078130608201911156956",
+      "paymentDate": "2019-08-06",
+      "PaymentOrg": {
+        "Bank": {
+          "bik": "044525225"
+        }
+      },
+      "AccDoc": {
+        "accDocDate": "2019-08-06"
+      }
+    }
+  },
+  {
+    "id": "f3f14c9e-4818-43dd-8796-70073e28ddf5",
+    "payment": {
+      "documentId": "f3f14c9e-4818-43dd-8796-70073e28ddf5",
+      "chargeId": "b1315222-22b0-4451-9de6-c5abefe452e1",
+      "timestamp": "2019-07-06T00:25:06.142",
+      "paymentId": "10445252250069010507201902852633",
+      "paymentDate": "2019-07-05",
+      "PaymentOrg": {
+        "Bank": {
+          "bik": "044525225"
+        }
+      },
+      "AccDoc": {
+        "accDocDate": "2019-07-05"
+      }
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "folderId": "f969a181-dfe0-4255-93d0-08e73a66f2ce",
+  "id": "28b70169-654b-4062-8cce-f191044090c6",
+  "Subscription": {
+    "folderGUID": "f969a181-dfe0-4255-93d0-08e73a66f2ce",
+    "documentID": "28b70169-654b-4062-8cce-f191044090c6",
+    "SubscriptionData": {
+      "subscriptionTypeCode": "TestsEventUgd2",
+      "subscriptionDate": "2020-10-08",
+      "subscriberCode": "UGD_PS",
+      "user": "ivanov_ii",
+      "reason": "1356",
+      "archive": true,
+      "archiveReason": "\"string\"",
+      "archiveDate": "2024-11-01T13:53:58.733",
+      "archiveUser": "gordienko_os"
+    }
+  }
+}

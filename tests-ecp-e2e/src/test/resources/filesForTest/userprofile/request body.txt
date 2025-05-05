@@ -1,0 +1,1 @@
+{"dn":"uid=test_generate,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи","changeAutorId":null,"password":""}

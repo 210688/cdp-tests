@@ -1,0 +1,8 @@
+{
+  "code": "EXCELCONFIG",
+  "name": "Конфигурация для загрузки документа из excel файла",
+  "typeClass": "ru.reinform.cdp.excel.model.ExcelConfigDocument",
+  "rootNodeClass": "ru.reinform.cdp.excel.model.ExcelConfig",
+  "schemaName": "excelConfig",
+  "virtual": false
+}

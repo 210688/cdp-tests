@@ -1,0 +1,8 @@
+[
+  {
+    "numFound": 0,
+    "type": "USERPROFILE",
+    "message": "ru.reinform.cdp.exception.RINotFoundException: Document type not found",
+    "userMessage": "Ошибка поиска по идентификаторам для типа документа USERPROFILE"
+  }
+]

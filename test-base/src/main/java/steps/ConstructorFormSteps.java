@@ -7,9 +7,9 @@ import models.constructor_form.FolderDto;
 import models.constructor_form.FormDto;
 import models.constructor_form.UserInfo;
 
-import static authorization.AuthorizationSpec.getAuthCookieForConstructorForm;
+import static authorization.spec.AuthSpec.getAuthCookieForConstructorForm;
 import static data.endpoints.ConstructorFormEndpoint.*;
-import static helper.BaseApiSteps.checkStatusCode;
+import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 
 public class ConstructorFormSteps {

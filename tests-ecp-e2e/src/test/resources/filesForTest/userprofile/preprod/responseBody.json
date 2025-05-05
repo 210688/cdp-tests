@@ -1,0 +1,18 @@
+[
+  {
+    "id": "17636188-37c4-4f90-9a04-07679b44a686",
+    "idDoc": "773db19f-88ca-4d21-b009-485e5fb420a7",
+    "docType": "USERPROFILE",
+    "dateEdit": "2023-11-27T13:52:29.12",
+    "userName": "soldatov_ks",
+    "jsonOnInsert": {
+      "id": "773db19f-88ca-4d21-b009-485e5fb420a7",
+      "userprofile": {
+        "login": "test_regression",
+        "documentId": "773db19f-88ca-4d21-b009-485e5fb420a7",
+        "departmentCode": "KRLB"
+      }
+    },
+    "notes": "Создание профиля нового пользователя LDAP"
+  }
+]

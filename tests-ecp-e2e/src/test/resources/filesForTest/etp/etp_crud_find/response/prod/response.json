@@ -1,0 +1,57 @@
+[
+  {
+    "ssoId": "f37279fc-7ce6-4f4b-81f2-bbbbb73f5ba3",
+    "note": "Выписка из ЕГРН об объекте недвижимости (на ОКС)",
+    "statusCode": 7705,
+    "version": "VERSION_6_1",
+    "documentType": {
+      "code": "STATUS-FOR-PGU-V61",
+      "name": "Отправка статуса на ПГУ v6.1",
+      "typeClass": "ru.reinform.cdp.etp.model.StatusForPguDocumentV6_1",
+      "rootNodeClass": "ru.reinform.cdp.etp.status.v61.StatusForPGUV61Doc",
+      "schemaName": "StatusForPGUV6_1Document",
+      "virtual": false
+    },
+    "system": "KGSN_SNOS",
+    "serviceNumber": "0001-9000120-107201-00006308/24",
+    "reasonCode": "2",
+    "service": "107201",
+    "id": "0000bdd7-606b-4f9c-ab65-67b64f8aacac",
+    "typeCode": "xmlStatusForPguEtpV6.1",
+    "statusForPguV6_1Doc": {
+      "id": "0000bdd7-606b-4f9c-ab65-67b64f8aacac",
+      "StatusForPGUV6_1": {
+        "docHeader": {
+          "SERVICE": "107201",
+          "DOC_ID": "69b1342a-662e-49fa-82cb-0d4ad35a5ea5",
+          "PSO_DATE": "2024-05-16T08:13:40.799",
+          "ssoId": "f37279fc-7ce6-4f4b-81f2-bbbbb73f5ba3",
+          "SYSTEM": "KGSN_SNOS"
+        },
+        "CoordinateStatusMessage": {
+          "CoordinateStatusDataMessage": {
+            "ResponseDate": "2024-05-16T08:13:40.799",
+            "PlanDate": "2024-05-27T00:00:00",
+            "Status": {
+              "StatusCode": 7705,
+              "StatusTitle": "Сведения на запрос в Росреестр получены",
+              "StatusDate": "2024-05-16T08:13:40.838"
+            },
+            "Responsible": {
+              "LastName": "Автоматически",
+              "FirstName": "Автоматически",
+              "MiddleName": "Автоматически",
+              "JobTitle": "Автоматически"
+            },
+            "Note": "Выписка из ЕГРН об объекте недвижимости (на ОКС)",
+            "ServiceNumber": "0001-9000120-107201-00006308/24",
+            "Reason": {
+              "Code": "2"
+            },
+            "Department": null
+          }
+        }
+      }
+    }
+  }
+]

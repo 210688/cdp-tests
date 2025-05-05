@@ -1,0 +1,29 @@
+[
+  {
+    "id": "00010a56-1b38-46e9-a484-948ba08d932e",
+    "payment": {
+      "documentId": "00010a56-1b38-46e9-a484-948ba08d932e",
+      "chargeId": "514e5f63-29e9-4a04-aaf9-c8c8e12eb215",
+      "timestamp": "2024-08-28T00:27:16.365",
+      "paymentId": "10445252257738902608202400029893",
+      "paymentDate": "2024-08-26",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО Сбербанк",
+          "bik": "044525225",
+          "correspondentBankAccount": "30101810400000000225"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "810",
+        "accDocDate": "2024-08-26"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      },
+      "sourceCode": "rinrif_mediator",
+      "amount": "1100000",
+      "chargeUIN": "0316240000000000001020851"
+    }
+  }
+]

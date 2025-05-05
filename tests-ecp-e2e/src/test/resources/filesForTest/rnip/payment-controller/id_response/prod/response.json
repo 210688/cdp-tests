@@ -1,0 +1,24 @@
+{
+              "id": "b0b0caf3-ea5e-4ee8-b3bb-0ce79e4cd508",
+              "payment": {
+                  "documentId": "b0b0caf3-ea5e-4ee8-b3bb-0ce79e4cd508",
+                  "chargeId": "3ec72ebb-2bbd-4dce-af92-ec84519fa28c",
+                  "timestamp": "2023-10-03T00:08:34.431",
+                  "paymentId": "10445252250069010210202311039301",
+                  "paymentDate": "2023-10-02",
+                  "PaymentOrg": {
+                      "Bank": {
+                          "bik": "044525225"
+                      }
+                  },
+                  "AccDoc": {
+                      "accDocDate": "2023-10-02"
+                  },
+                  "ChangeStatus": {
+                      "meaning": "1"
+                  },
+                  "sourceCode": "rinrif_mediator",
+                  "amount": "1200000",
+                  "chargeUIN": "0316240000000000000886972"
+              }
+          }

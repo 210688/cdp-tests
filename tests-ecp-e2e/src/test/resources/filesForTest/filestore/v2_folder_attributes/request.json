@@ -1,0 +1,7 @@
+{
+  "description": "string!",
+  "folderEntityID": "string!",
+  "folderIsHidden": false,
+  "folderSourceReference": "string!",
+  "folderTypeID": "string!"
+}

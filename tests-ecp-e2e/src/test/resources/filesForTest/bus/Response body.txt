@@ -1,0 +1,4 @@
+{
+  "description": "org.hibernate.id.IdentifierGenerationException: ids for this class must be manually assigned before calling save(): ru.reinform.cdp.bus.db.entity.ReceivedNotification",
+  "status": "1030"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "2c169d1b-9bd2-4b39-9ca0-9ede10c3ddb0",
+  "quittance": {
+    "documentId": "2c169d1b-9bd2-4b39-9ca0-9ede10c3ddb0",
+    "chargeId": "0489fdea-e9cb-4afe-b0e6-058c28adcde1",
+    "quittanceType": "FORCED",
+    "reconcileId": "R_087f6fd9-db2b-4813-8ba5-62cb923b9b25",
+    "documentStatus": "ERROR",
+    "documentStatusDate": "2023-05-18T16:37:25.208"
+  }
+}

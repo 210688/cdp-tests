@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+  <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0"
+           targetNamespace="http://ru.reinform.cdp.catalogs/">
+    <xs:complexType name="Catalog">
+      <xs:sequence>
+        <xs:element name="id" type="xs:string" form="qualified" minOccurs="0"/>
+        <xs:element name="code" type="xs:long" form="qualified"/>
+        <xs:element name="fullName" type="xs:string" form="qualified" minOccurs="0"/>
+        <xs:element name="technicalName" type="xs:string" form="qualified" minOccurs="0"/>
+        <xs:element name="shortName" type="xs:string" form="qualified" minOccurs="0"/>
+        <xs:element name="accountingObject" type="xs:string" form="qualified" minOccurs="0"/>
+        <xs:element name="keywords" type="xs:string" form="qualified" minOccurs="0"/>
+        <xs:element name="vid" type="xs:string" form="qualified" minOccurs="0"/>
+        <xs:element name="type" type="xs:string" form="qualified" minOccurs="0"/>
+        <xs:element name="period" type="xs:string" form="qualified" minOccurs="0"/>
+        <xs:element name="hasGeo" type="xs:boolean" form="qualified" minOccurs="0"/>
+        <xs:element name="categories" type="xs:string" form="qualified" minOccurs="0"/>
+        <xs:element name="oiv" type="xs:string" form="qualified" minOccurs="0"/>
+        <xs:element name="cntActiveObj" type="xs:int" form="qualified" minOccurs="0"/>
+        <xs:element name="cntDelObj" type="xs:int" form="qualified" minOccurs="0"/>
+        <xs:element name="cntNotSubscribe" type="xs:int" form="qualified" minOccurs="0"/>
+        <xs:element name="cntError" type="xs:int" form="qualified" minOccurs="0"/>
+        <xs:element name="cntGeoError" type="xs:int" form="qualified" minOccurs="0"/>
+        <xs:element name="sourceId" type="xs:string" form="qualified"/>
+        <xs:element name="sourceCode" type="xs:string" form="qualified"/>
+        <xs:element name="count" type="xs:long" form="qualified"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:schema>

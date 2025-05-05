@@ -1,0 +1,5718 @@
+[
+  {
+    "id": "getDSZNPrefCatData_10051",
+    "name": "Удостоверение инвалида о праве на льготы",
+    "documentTypeCode": "10051",
+    "parameterTypeCode": "1005101",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Физ.лица",
+    "requestParameters": [
+      {
+        "name": "birthdate",
+        "type": "DATETIME",
+        "description": "Дата рождения",
+        "required": false
+      },
+      {
+        "name": "doctype",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип документа",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "Паспорт гражданина РФ"
+          },
+          {
+            "value": "2",
+            "description": "Военный билет"
+          },
+          {
+            "value": "3",
+            "description": "Удостоверение личности офицера"
+          },
+          {
+            "value": "4",
+            "description": "Справка об освобождении из мест лишения свободы"
+          },
+          {
+            "value": "5",
+            "description": "Иностранный паспорт"
+          },
+          {
+            "value": "6",
+            "description": "Вид на жительство в РФ"
+          },
+          {
+            "value": "7",
+            "description": "Удостоверение беженцев РФ"
+          },
+          {
+            "value": "8",
+            "description": "Свидетельство о регистрации ходатайства иммигранта о признании его беженцем"
+          },
+          {
+            "value": "9",
+            "description": "Временное удостоверение личности гражданина РФ (по форме 2П)"
+          },
+          {
+            "value": "10",
+            "description": "Свидетельство о рождении"
+          },
+          {
+            "value": "11",
+            "description": "Свидетельство о рождении иностранного образца"
+          }
+        ]
+      },
+      {
+        "name": "firstname",
+        "type": "STRING",
+        "description": "Имя",
+        "required": false
+      },
+      {
+        "name": "group",
+        "type": "STRING_DICTIONARY",
+        "description": "Группа параметров",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "СНИЛС"
+          },
+          {
+            "value": "2",
+            "description": "Персональные данные"
+          }
+        ]
+      },
+      {
+        "name": "lastname",
+        "type": "STRING",
+        "description": "Фамилия",
+        "required": false
+      },
+      {
+        "name": "lgotakat",
+        "type": "STRING",
+        "description": "Код льготной категории",
+        "required": false
+      },
+      {
+        "name": "middlename",
+        "type": "STRING",
+        "description": "Отчество",
+        "required": false
+      },
+      {
+        "name": "passport",
+        "type": "STRING",
+        "description": "Номер",
+        "required": false
+      },
+      {
+        "name": "passport_serie",
+        "type": "STRING",
+        "description": "Серия",
+        "required": false
+      },
+      {
+        "name": "snils",
+        "type": "STRING",
+        "description": "СНИЛС",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getTuMoek_10090",
+    "name": "Предоставление технических условий на технологическое присоединение объектов капитального строительства к системе теплоснабжения ПАО МОЭК для целей ГПЗУ",
+    "documentTypeCode": "10090",
+    "parameterTypeCode": "1009001",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "building",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "contactemail",
+        "type": "STRING",
+        "description": "e-mail контактного ли ца из МКА",
+        "required": true,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "contactperson",
+        "type": "STRING",
+        "description": "ФИО контактного лица из МКА",
+        "required": true,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "contactphone",
+        "type": "STRING",
+        "description": "Телефон контактного лица из МКА",
+        "required": true,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "estimatedtotalarea",
+        "type": "DECIMAL",
+        "description": "Расчетная СПП (кв.м)",
+        "required": true,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "gpzunumber",
+        "type": "STRING",
+        "description": "Номер ГПЗУ",
+        "required": true,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "house",
+        "type": "STRING",
+        "description": "Дом",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "housing",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "landcadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер земельного участка",
+        "required": true,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "landname",
+        "type": "STRING",
+        "description": "Название участка",
+        "required": true,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "location",
+        "type": "STRING",
+        "description": "Местоположение",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "maxdevdensity",
+        "type": "STRING",
+        "description": "Предельная плотность застройки",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "maxheight",
+        "type": "DECIMAL",
+        "description": "Предельная высота (м.)",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "maxnumberoffloors",
+        "type": "DECIMAL",
+        "description": "Предельное количество этажей",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "resvolume",
+        "type": "STRING",
+        "description": "Планируемая величина необходимой подключаемой нагр",
+        "required": true,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "street",
+        "type": "STRING",
+        "description": "Улица",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "id_file_cxedlist",
+        "type": "ANON_COMPLEX_TYPE_SEQ",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "principal_permitted_uselist",
+        "type": "ANON_COMPLEX_TYPE_SEQ",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "id_file_cxed",
+        "type": "ANON_COMPLEX_TYPE_ALL",
+        "description": "Идентификатор файла ситуационного плана в ЦХЭД",
+        "required": true,
+        "maxOccurs": "-1",
+        "parentName": "id_file_cxedlist"
+      },
+      {
+        "name": "sitplanfileid",
+        "type": "STRING",
+        "description": "Идентификатор файла ситуационного плана в ЦХЭД",
+        "required": true,
+        "parentName": "id_file_cxed"
+      },
+      {
+        "name": "principal_permitted_use",
+        "type": "ANON_COMPLEX_TYPE_ALL",
+        "description": "Основные виды разрешенного использования",
+        "required": true,
+        "maxOccurs": "-1",
+        "parentName": "principal_permitted_uselist"
+      },
+      {
+        "name": "basicuse",
+        "type": "STRING",
+        "description": "Основные виды разрешенного использования",
+        "required": true,
+        "parentName": "principal_permitted_use"
+      }
+    ]
+  },
+  {
+    "id": "getObjectRightsData",
+    "name": "Справка о наличии или отсутствии зарегистрированных прав на жилое помещение",
+    "documentTypeCode": "10101",
+    "parameterTypeCode": "1010101",
+    "validityPeriod": 10,
+    "forRosreestr": true,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "address1",
+        "type": "STRING",
+        "description": "Тип дома",
+        "required": false
+      },
+      {
+        "name": "address2",
+        "type": "STRING",
+        "description": "Тип корпуса",
+        "required": false
+      },
+      {
+        "name": "address3",
+        "type": "STRING",
+        "description": "Тип строения",
+        "required": false
+      },
+      {
+        "name": "apartment",
+        "type": "STRING",
+        "description": "Тип квартиры",
+        "required": false
+      },
+      {
+        "name": "cadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": false
+      },
+      {
+        "name": "conditionalcadatralnumber",
+        "type": "STRING",
+        "description": "Условный номер",
+        "required": false
+      },
+      {
+        "name": "kind_name",
+        "type": "STRING",
+        "description": "Описание типа объекта недвижимости",
+        "required": false
+      },
+      {
+        "name": "locationapartment",
+        "type": "STRING",
+        "description": "Квартира",
+        "required": false
+      },
+      {
+        "name": "locationbuilding",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "locationdistrict",
+        "type": "STRING",
+        "description": "Наименование района в составе АТО",
+        "required": false
+      },
+      {
+        "name": "locationhouse",
+        "type": "STRING",
+        "description": "Дом",
+        "required": false
+      },
+      {
+        "name": "locationother",
+        "type": "STRING",
+        "description": "Неформальное описание",
+        "required": false
+      },
+      {
+        "name": "locationstreet",
+        "type": "STRING",
+        "description": "Улица",
+        "required": false
+      },
+      {
+        "name": "locationstructure",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "naselpunkt",
+        "type": "STRING",
+        "description": "Населенный пункт",
+        "required": true
+      },
+      {
+        "name": "okato",
+        "type": "STRING",
+        "description": "ОКАТО",
+        "required": false
+      },
+      {
+        "name": "rayon",
+        "type": "STRING",
+        "description": "Район",
+        "required": false
+      },
+      {
+        "name": "region",
+        "type": "STRING",
+        "description": "Регион",
+        "required": true,
+        "defaultValue": "77"
+      },
+      {
+        "name": "town",
+        "type": "STRING",
+        "description": "Город",
+        "required": false
+      },
+      {
+        "name": "typebuilding",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип здания",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "IsNondomestic",
+            "description": "Нежилое здание"
+          },
+          {
+            "value": "IsLiving",
+            "description": "Жилой дом"
+          }
+        ],
+        "defaultValue": "IsLiving"
+      },
+      {
+        "name": "typedistrict",
+        "type": "STRING",
+        "description": "Тип наименования района в составе АТО",
+        "required": false
+      },
+      {
+        "name": "typenaselpunkt",
+        "type": "STRING",
+        "description": "Тип населенного пункта",
+        "required": false
+      },
+      {
+        "name": "typeobject",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001001000",
+            "description": "Земельный участок"
+          },
+          {
+            "value": "002001002000",
+            "description": "Здание"
+          },
+          {
+            "value": "002001003000",
+            "description": "Помещение"
+          },
+          {
+            "value": "002001004000",
+            "description": "Сооружение"
+          },
+          {
+            "value": "002001005000",
+            "description": "Объект незавершенного строительства"
+          }
+        ],
+        "defaultValue": "002001003000"
+      },
+      {
+        "name": "typerayon",
+        "type": "STRING",
+        "description": "Тип района",
+        "required": false
+      },
+      {
+        "name": "typeroom",
+        "type": "STRING",
+        "description": "Помещение",
+        "required": false
+      },
+      {
+        "name": "typestreet",
+        "type": "STRING",
+        "description": "Тип улицы",
+        "required": false
+      },
+      {
+        "name": "typetown",
+        "type": "STRING",
+        "description": "Тип города",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getObjectCadastralData",
+    "name": "Кадастровый паспорт объекта недвижимости",
+    "documentTypeCode": "10103",
+    "parameterTypeCode": "1010301",
+    "validityPeriod": 10,
+    "forRosreestr": true,
+    "okatoRequired": true,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "okato",
+        "type": "STRING",
+        "description": "ОКАТО",
+        "required": true,
+        "defaultValue": "45000000000"
+      },
+      {
+        "name": "exist",
+        "type": "INTEGER",
+        "description": "Тип объекта",
+        "required": true,
+        "defaultValue": "1"
+      },
+      {
+        "name": "typeobject",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001001000",
+            "description": "Земельный участок"
+          },
+          {
+            "value": "002001002000",
+            "description": "Здание"
+          },
+          {
+            "value": "002001003000",
+            "description": "Помещение"
+          },
+          {
+            "value": "002001004000",
+            "description": "Сооружение"
+          },
+          {
+            "value": "002001005000",
+            "description": "Объект незавершенного строительства"
+          }
+        ],
+        "defaultValue": "002001002000"
+      },
+      {
+        "name": "cadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getDZRContractZU",
+    "name": "Договор безвозмездного срочного пользования для строительства объектов за счет средств бюджета города Москвы",
+    "documentTypeCode": "10117",
+    "parameterTypeCode": "1011701",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "address_oneline",
+        "type": "STRING",
+        "description": "Текстовое описание адреса",
+        "required": false
+      },
+      {
+        "name": "docdate",
+        "type": "DATETIME",
+        "description": "Дата документа",
+        "required": false
+      },
+      {
+        "name": "docnumber",
+        "type": "STRING",
+        "description": "Номер документа",
+        "required": false
+      },
+      {
+        "name": "kadnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": false
+      },
+      {
+        "name": "korpus",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "mosstreet",
+        "type": "STRING",
+        "description": "Улица",
+        "required": false
+      },
+      {
+        "name": "stroen",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "vladennum",
+        "type": "STRING",
+        "description": "Владение",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getDZRShemaZU",
+    "name": "Распоряжение Департамента земельных ресурсов города Москвы об утверждении схемы расположения земельного участка на кадастровой карте (плане) территории",
+    "documentTypeCode": "10119",
+    "parameterTypeCode": "1011901",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "address_oneline",
+        "type": "STRING",
+        "description": "Текстовое описание адреса",
+        "required": false
+      },
+      {
+        "name": "docdate",
+        "type": "DATETIME",
+        "description": "Дата документа",
+        "required": false
+      },
+      {
+        "name": "docnumber",
+        "type": "STRING",
+        "description": "Номер документа",
+        "required": false
+      },
+      {
+        "name": "kadnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": false
+      },
+      {
+        "name": "korpus",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "mosstreet",
+        "type": "STRING",
+        "description": "Улица",
+        "required": false
+      },
+      {
+        "name": "stroen",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "vladennum",
+        "type": "STRING",
+        "description": "Владение",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getRenovationResolution",
+    "name": "Решение о согласовании переустройства и (или) перепланировки помещения в многоквартирном доме",
+    "documentTypeCode": "10136",
+    "parameterTypeCode": "1013601",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "unom",
+        "type": "STRING",
+        "description": "УНОМ",
+        "required": false
+      },
+      {
+        "name": "address1_street",
+        "type": "STRING",
+        "description": "Улица",
+        "required": false
+      },
+      {
+        "name": "num_holog",
+        "type": "STRING",
+        "description": "Номер голограммы",
+        "required": false
+      },
+      {
+        "name": "address1_line4",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "address1_line2",
+        "type": "STRING",
+        "description": "Дом",
+        "required": false
+      },
+      {
+        "name": "address1_line3",
+        "type": "STRING",
+        "description": "Квартира",
+        "required": false
+      },
+      {
+        "name": "address1_city",
+        "type": "STRING",
+        "description": "Город",
+        "required": false
+      },
+      {
+        "name": " room ",
+        "type": "DATETIME",
+        "description": "Дата",
+        "required": false
+      },
+      {
+        "name": "room",
+        "type": "STRING",
+        "description": "Помещение N",
+        "required": false
+      },
+      {
+        "name": "address1_structure",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "num_mzhi",
+        "type": "STRING",
+        "description": "Номер заявления в МЖИ",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getLeaseContractForArea_10148",
+    "name": "Договор аренды земельного участка, заключаемый с правообладателями зданий, строений, сооружений, расположенных на участке",
+    "documentTypeCode": "10148",
+    "parameterTypeCode": "1014801",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "address_oneline",
+        "type": "STRING",
+        "description": "Текстовое описание адреса",
+        "required": false
+      },
+      {
+        "name": "docdate",
+        "type": "DATETIME",
+        "description": "Дата документа",
+        "required": false
+      },
+      {
+        "name": "docnumber",
+        "type": "STRING",
+        "description": "Номер документа",
+        "required": false
+      },
+      {
+        "name": "kadnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": false
+      },
+      {
+        "name": "korpus",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "mosstreet",
+        "type": "STRING",
+        "description": "Улица",
+        "required": false
+      },
+      {
+        "name": "stroen",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "vladennum",
+        "type": "STRING",
+        "description": "Владение",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEGRPNIData_10152",
+    "name": "Выписка из единого государственного реестра прав на недвижимое имущество и сделок с ним о правах отдельного лица на имеющиеся у него объекты недвижимого имущества",
+    "documentTypeCode": "10152",
+    "parameterTypeCode": "1015201",
+    "validityPeriod": 10,
+    "forRosreestr": true,
+    "okatoRequired": true,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "birthdate",
+        "type": "DATETIME",
+        "description": "Дата рождения",
+        "required": true
+      },
+      {
+        "name": "birthplace",
+        "type": "STRING",
+        "description": "Место рождения",
+        "required": true
+      },
+      {
+        "name": "divisioncode",
+        "type": "STRING",
+        "description": "Код подразделения",
+        "required": false
+      },
+      {
+        "name": "doctype",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип документа",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "21",
+            "description": "Паспорт гражданина Российской Федерации"
+          },
+          {
+            "value": "1",
+            "description": "Паспорт гражданина СССР"
+          },
+          {
+            "value": "10",
+            "description": "Паспорт гражданина иностранного государства"
+          },
+          {
+            "value": "22",
+            "description": "Общегражданский заграничный паспорт"
+          },
+          {
+            "value": "9",
+            "description": "Дипломатический паспорт"
+          },
+          {
+            "value": "26",
+            "description": "Паспорт моряка (удостоверение личности моряка)"
+          },
+          {
+            "value": "7",
+            "description": "Военный билет военнослужащего"
+          },
+          {
+            "value": "8",
+            "description": "Временное удостоверение, выданное взамен военного билета"
+          },
+          {
+            "value": "4",
+            "description": "Удостоверение личности офицера Министерства обороны Российской Федерации, Министерства внутренних дел Российской Федерации и других воинских формирований с приложением справки о прописке (регистрации) Ф-33"
+          },
+          {
+            "value": "3",
+            "description": "Свидетельство о рождении"
+          },
+          {
+            "value": "11",
+            "description": "Свидетельство о рассмотрении ходатайства о признании беженцем на территории Российской Федерации по существу"
+          },
+          {
+            "value": "12",
+            "description": "Вид на жительство иностранного гражданина или лица без гражданства"
+          },
+          {
+            "value": "5",
+            "description": "Справка об освобождении из мест лишения свободы"
+          },
+          {
+            "value": "14",
+            "description": "Временное удостоверение личности гражданина Российской Федерации"
+          },
+          {
+            "value": "15",
+            "description": "Разрешение на временное проживание в Российской Федерации"
+          },
+          {
+            "value": "13",
+            "description": "Удостоверение беженца в Российской Федерации"
+          },
+          {
+            "value": "18",
+            "description": "Свидетельство о предоставлении временного убежища на территории Российской Федерации"
+          },
+          {
+            "value": "91",
+            "description": "Иные документы, предусмотренные законодательством Российской Федерации или признаваемые в соответствии с международным договором Российской Федерации в качестве документов, удостоверяющих личность"
+          }
+        ]
+      },
+      {
+        "name": "firstname",
+        "type": "STRING",
+        "description": "Имя",
+        "required": true
+      },
+      {
+        "name": "gendercode",
+        "type": "STRING_DICTIONARY",
+        "description": "Пол",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "мужской"
+          },
+          {
+            "value": "2",
+            "description": "женский"
+          }
+        ]
+      },
+      {
+        "name": "lastname",
+        "type": "STRING",
+        "description": "Фамилия",
+        "required": true
+      },
+      {
+        "name": "middlename",
+        "type": "STRING",
+        "description": "Отчество",
+        "required": true
+      },
+      {
+        "name": "okato",
+        "type": "STRING",
+        "description": "ОКАТО",
+        "required": true
+      },
+      {
+        "name": "passport",
+        "type": "STRING",
+        "description": "Номер",
+        "required": true
+      },
+      {
+        "name": "passport_date",
+        "type": "DATETIME",
+        "description": "Дата выдачи",
+        "required": true
+      },
+      {
+        "name": "passport_place",
+        "type": "STRING",
+        "description": "Кем выдан",
+        "required": true
+      },
+      {
+        "name": "passport_serie",
+        "type": "STRING",
+        "description": "Серия",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getMVKTechSpecs",
+    "name": "Технические условия на присоединение к системам водоснабжения и канализации",
+    "documentTypeCode": "10202",
+    "parameterTypeCode": "1020201",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "land_cadastral_number",
+        "type": "STRING",
+        "description": "Кадастровый номер земельного участка",
+        "required": false
+      },
+      {
+        "name": "requestid",
+        "type": "STRING",
+        "description": "Единый номер обращения",
+        "required": false
+      },
+      {
+        "name": "technical_specification_date",
+        "type": "DATE",
+        "description": "Дата документа о технических условиях",
+        "required": false
+      },
+      {
+        "name": "technical_specification_number",
+        "type": "STRING",
+        "description": "Номер документа о технических условиях",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getConstructionWorksOrder",
+    "name": "Ордер на производство земляных работ, обустройство и содержание строительных площадок в городе Москве",
+    "documentTypeCode": "10206",
+    "parameterTypeCode": "1020601",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "ordnumber",
+        "type": "STRING",
+        "description": "Номер ордера",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getPassportStatus_10208",
+    "name": "Проверка действительности паспорта (расширенная)",
+    "documentTypeCode": "10208",
+    "parameterTypeCode": "1020801",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Физ.лица",
+    "requestParameters": [
+      {
+        "name": "address1_stateorprovince",
+        "type": "STRING",
+        "description": "Регион",
+        "required": false
+      },
+      {
+        "name": "birthdate",
+        "type": "DATETIME",
+        "description": "Дата рождения",
+        "required": true
+      },
+      {
+        "name": "divisioncode",
+        "type": "STRING",
+        "description": "Код выдавшего подразделения",
+        "required": true
+      },
+      {
+        "name": "firstname",
+        "type": "STRING",
+        "description": "Имя",
+        "required": true
+      },
+      {
+        "name": "lastname",
+        "type": "STRING",
+        "description": "Фамилия",
+        "required": true
+      },
+      {
+        "name": "middlename",
+        "type": "STRING",
+        "description": "Отчество",
+        "required": false
+      },
+      {
+        "name": "passport",
+        "type": "STRING",
+        "description": "Номер паспорта",
+        "required": true
+      },
+      {
+        "name": "passport_date",
+        "type": "DATETIME",
+        "description": "Дата выдачи паспорта",
+        "required": true
+      },
+      {
+        "name": "passport_serie",
+        "type": "STRING",
+        "description": "Серия паспорта",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getPassportData_10209",
+    "name": "Запрос паспортного досье по СНИЛС",
+    "documentTypeCode": "10209",
+    "parameterTypeCode": "1020901",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Физ.лица",
+    "requestParameters": [
+      {
+        "name": "snils",
+        "type": "STRING",
+        "description": "СНИЛС",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getMVDRegistration_10211",
+    "name": "Получение регистрации по месту жительства",
+    "documentTypeCode": "10211",
+    "parameterTypeCode": "1021101",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Физ.лица",
+    "requestParameters": [
+      {
+        "name": "address1_stateorprovince",
+        "type": "STRING",
+        "description": "Регион",
+        "required": true
+      },
+      {
+        "name": "birthdate",
+        "type": "DATETIME",
+        "description": "Дата рождения",
+        "required": true
+      },
+      {
+        "name": "doctype",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип документа",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "Паспорт гражданина РФ"
+          },
+          {
+            "value": "2",
+            "description": "Загранпаспорт гражданина РФ"
+          },
+          {
+            "value": "3",
+            "description": "Свидетельство о рождении"
+          }
+        ]
+      },
+      {
+        "name": "firstname",
+        "type": "STRING",
+        "description": "Имя",
+        "required": true
+      },
+      {
+        "name": "lastname",
+        "type": "STRING",
+        "description": "Фамилия",
+        "required": true
+      },
+      {
+        "name": "middlename",
+        "type": "STRING",
+        "description": "Отчество",
+        "required": false
+      },
+      {
+        "name": "passport",
+        "type": "STRING",
+        "description": "Номер",
+        "required": true
+      },
+      {
+        "name": "passport_date",
+        "type": "DATETIME",
+        "description": "Дата выдачи",
+        "required": true
+      },
+      {
+        "name": "passport_serie",
+        "type": "STRING",
+        "description": "Серия",
+        "required": true
+      },
+      {
+        "name": "snils",
+        "type": "STRING",
+        "description": "СНИЛС",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getMVDRegistration_10212",
+    "name": "Получение регистрации по месту пребывания",
+    "documentTypeCode": "10212",
+    "parameterTypeCode": "1021201",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Физ.лица",
+    "requestParameters": [
+      {
+        "name": "address1_stateorprovince",
+        "type": "STRING",
+        "description": "Регион",
+        "required": true
+      },
+      {
+        "name": "birthdate",
+        "type": "DATETIME",
+        "description": "Дата рождения",
+        "required": true
+      },
+      {
+        "name": "doctype",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип документа",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "Паспорт гражданина РФ"
+          },
+          {
+            "value": "2",
+            "description": "Загранпаспорт гражданина РФ"
+          },
+          {
+            "value": "3",
+            "description": "Свидетельство о рождении"
+          }
+        ]
+      },
+      {
+        "name": "firstname",
+        "type": "STRING",
+        "description": "Имя",
+        "required": true
+      },
+      {
+        "name": "lastname",
+        "type": "STRING",
+        "description": "Фамилия",
+        "required": true
+      },
+      {
+        "name": "middlename",
+        "type": "STRING",
+        "description": "Отчество",
+        "required": false
+      },
+      {
+        "name": "passport",
+        "type": "STRING",
+        "description": "Номер",
+        "required": true
+      },
+      {
+        "name": "passport_date",
+        "type": "DATETIME",
+        "description": "Дата выдачи",
+        "required": true
+      },
+      {
+        "name": "passport_serie",
+        "type": "STRING",
+        "description": "Серия",
+        "required": true
+      },
+      {
+        "name": "snils",
+        "type": "STRING",
+        "description": "СНИЛС",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getDZRPermittedUseZU_10232",
+    "name": "Документ, подтверждающий утвержденное разрешенное использование земельного участка",
+    "documentTypeCode": "10232",
+    "parameterTypeCode": "1023201",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "address1_city",
+        "type": "STRING",
+        "description": "Город",
+        "required": true
+      },
+      {
+        "name": "address1_line2",
+        "type": "STRING",
+        "description": "Дом",
+        "required": true
+      },
+      {
+        "name": "address1_line3",
+        "type": "STRING",
+        "description": "Квартира",
+        "required": false
+      },
+      {
+        "name": "address1_line4",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "address1_rayon",
+        "type": "STRING",
+        "description": "Район",
+        "required": true
+      },
+      {
+        "name": "address1_street",
+        "type": "STRING",
+        "description": "Улица",
+        "required": true
+      },
+      {
+        "name": "address1_structure",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "address1_town",
+        "type": "STRING",
+        "description": "Населенный пункт",
+        "required": true
+      },
+      {
+        "name": "address3_stateorprovince",
+        "type": "STRING",
+        "description": "Регион",
+        "required": true
+      },
+      {
+        "name": "area",
+        "type": "STRING",
+        "description": "Площадь земельного участка",
+        "required": true
+      },
+      {
+        "name": "kadnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEcologicalExpertiseReport",
+    "name": "Заключение экспертной комиссии государственной экологической экспертизы",
+    "documentTypeCode": "10329",
+    "parameterTypeCode": "1032901",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "adress",
+        "type": "STRING",
+        "description": "Адрес объекта",
+        "required": true
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "description": "Наименование объекта",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getComplexFloorPlan",
+    "name": "Комплексный запрос планов этажей здания (строения)",
+    "documentTypeCode": "10339",
+    "parameterTypeCode": "1033901",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "unom",
+        "type": "STRING",
+        "description": "Адрес по БТИ (UNOM)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getSNILS",
+    "name": "Запрос СНИЛС по фамильно-именной группе",
+    "documentTypeCode": "10477",
+    "parameterTypeCode": "1047701",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Физ.лица",
+    "requestParameters": [
+      {
+        "name": "birthdate",
+        "type": "DATETIME",
+        "description": "Дата рождения",
+        "required": true
+      },
+      {
+        "name": "firstname",
+        "type": "STRING",
+        "description": "Имя",
+        "required": true
+      },
+      {
+        "name": "gendercode",
+        "type": "STRING_DICTIONARY",
+        "description": "Пол",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "мужской"
+          },
+          {
+            "value": "2",
+            "description": "женский"
+          }
+        ]
+      },
+      {
+        "name": "lastname",
+        "type": "STRING",
+        "description": "Фамилия",
+        "required": true
+      },
+      {
+        "name": "middlename",
+        "type": "STRING",
+        "description": "Отчество",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getFSAData_10561",
+    "name": "Предоставление сведений из реестра аккредитованных лиц",
+    "documentTypeCode": "10561",
+    "parameterTypeCode": "1056101",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "accredited",
+        "type": "STRING",
+        "description": "Наименование аккредитованного лица",
+        "required": true
+      },
+      {
+        "name": "applicant",
+        "type": "STRING",
+        "description": "Наименование заявителя",
+        "required": false
+      },
+      {
+        "name": "number",
+        "type": "STRING",
+        "description": "Номер аттестата",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getBuildingTypeChangeAct",
+    "name": "Решение органа местного самоуправления о переводе жилого помещения в нежилое, нежилого помещения - в жилое",
+    "documentTypeCode": "10881",
+    "parameterTypeCode": "1088101",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "actdepartment",
+        "type": "STRING",
+        "description": "Наименование органа выдавшего акт",
+        "required": false
+      },
+      {
+        "name": "aktdata_zapros",
+        "type": "DATETIME",
+        "description": "Дата принятия акта",
+        "required": false
+      },
+      {
+        "name": "aktname_zapros",
+        "type": "STRING",
+        "description": "Наименование акта",
+        "required": false
+      },
+      {
+        "name": "aktnumber_zapros",
+        "type": "STRING",
+        "description": "Номер акта",
+        "required": false
+      },
+      {
+        "name": "apartment",
+        "type": "STRING",
+        "description": "Квартира",
+        "required": false
+      },
+      {
+        "name": "building",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "cadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": false
+      },
+      {
+        "name": "district",
+        "type": "STRING",
+        "description": "Район",
+        "required": false
+      },
+      {
+        "name": "house",
+        "type": "STRING",
+        "description": "Дом",
+        "required": false
+      },
+      {
+        "name": "locality",
+        "type": "STRING",
+        "description": "Населенный пункт",
+        "required": false
+      },
+      {
+        "name": "postalcode",
+        "type": "STRING",
+        "description": "Индекс",
+        "required": false
+      },
+      {
+        "name": "region",
+        "type": "STRING",
+        "description": "Регион",
+        "required": false
+      },
+      {
+        "name": "street",
+        "type": "STRING",
+        "description": "Улица",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getFSAData_11048",
+    "name": "Предоставление сведений из Реестра аккредитованных лиц",
+    "documentTypeCode": "11048",
+    "parameterTypeCode": "1104801",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "type",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип запрашиваемого аттестата",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "Реестр аккредитованных лиц"
+          },
+          {
+            "value": "2",
+            "description": "Реестр аккредитованных лиц в области обеспечения единства измерений"
+          }
+        ]
+      },
+      {
+        "name": "number",
+        "type": "STRING",
+        "description": "Номер аттестата",
+        "required": false
+      },
+      {
+        "name": "applicant",
+        "type": "STRING",
+        "description": "Наименование заявителя",
+        "required": false
+      },
+      {
+        "name": "accredited",
+        "type": "STRING",
+        "description": "Наименование аккредитованного лица",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEgrnExtractRealtyZU",
+    "name": "Выписка из ЕГРН об объекте недвижимости (ЗУ)",
+    "documentTypeCode": "11401",
+    "parameterTypeCode": "1140101",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Земельные участки",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000",
+    "requestParameters": [
+      {
+        "name": "dataAction",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип запроса",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractDataAction",
+            "description": "Запрос на предоставление данных по объекту недвижимости"
+          }
+        ],
+        "defaultValue": "extractDataAction"
+      },
+      {
+        "name": "extractDataType",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид запрашиваемых сведений по объекту недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractRealty",
+            "description": "Выписка из Единого государственного реестра объектов недвижимости об объекте недвижимости"
+          }
+        ],
+        "defaultValue": "extractRealty"
+      },
+      {
+        "name": "objectTypeCode",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001001000",
+            "description": "Земельный участок"
+          }
+        ],
+        "defaultValue": "002001001000"
+      },
+      {
+        "name": "cadastralNumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEgrnExtractRealty",
+    "name": "Выписка из ЕГРН об объекте недвижимости",
+    "documentTypeCode": "11401",
+    "parameterTypeCode": "1140101",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Объекты",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000",
+    "requestParameters": [
+      {
+        "name": "dataAction",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип запроса",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractDataAction",
+            "description": "Запрос на предоставление данных по объекту недвижимости"
+          }
+        ],
+        "defaultValue": "extractDataAction"
+      },
+      {
+        "name": "extractDataType",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид запрашиваемых сведений по объекту недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractRealty",
+            "description": "Выписка из Единого государственного реестра объектов недвижимости об объекте недвижимости"
+          }
+        ],
+        "defaultValue": "extractRealty"
+      },
+      {
+        "name": "objectTypeCode",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001002000",
+            "description": "Здание"
+          },
+          {
+            "value": "002001003000",
+            "description": "Помещение"
+          },
+          {
+            "value": "002001004000",
+            "description": "Сооружение"
+          },
+          {
+            "value": "002001005000",
+            "description": "Объект незавершенного строительства"
+          },
+          {
+            "value": "002001006000",
+            "description": "Предприятие как имущественный комплекс"
+          },
+          {
+            "value": "002001008000",
+            "description": "Единый недвижимый комплекс"
+          },
+          {
+            "value": "002001009000",
+            "description": "Машино-место"
+          },
+          {
+            "value": "002001010000",
+            "description": "Иной объект недвижимости"
+          }
+        ]
+      },
+      {
+        "name": "customObjectType",
+        "type": "STRING",
+        "description": "Описание вида объекта \"иное\"",
+        "required": false
+      },
+      {
+        "name": "cadastralNumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEgrnExtractRealtyList",
+    "name": "Выписка из ЕГРН о переходе прав на объект недвижимости",
+    "documentTypeCode": "11402",
+    "parameterTypeCode": "1140201",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Объекты",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000",
+    "requestParameters": [
+      {
+        "name": "dataAction",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип запроса",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractDataAction",
+            "description": "Запрос на предоставление данных по объекту недвижимости"
+          }
+        ],
+        "defaultValue": "extractDataAction"
+      },
+      {
+        "name": "extractDataType",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид запрашиваемых сведений по объекту недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractRealtyList",
+            "description": "Выписка из Единого государственного реестра объектов недвижимости о переходе прав на объект недвижимости"
+          }
+        ],
+        "defaultValue": "extractRealtyList"
+      },
+      {
+        "name": "objectTypeCode",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001002000",
+            "description": "Здание"
+          },
+          {
+            "value": "002001003000",
+            "description": "Помещение"
+          },
+          {
+            "value": "002001004000",
+            "description": "Сооружение"
+          },
+          {
+            "value": "002001005000",
+            "description": "Объект незавершенного строительства"
+          },
+          {
+            "value": "002001006000",
+            "description": "Предприятие как имущественный комплекс"
+          },
+          {
+            "value": "002001008000",
+            "description": "Единый недвижимый комплекс"
+          },
+          {
+            "value": "002001009000",
+            "description": "Машино-место"
+          },
+          {
+            "value": "002001010000",
+            "description": "Иной объект недвижимости"
+          }
+        ]
+      },
+      {
+        "name": "customObjectType",
+        "type": "STRING",
+        "description": "Описание вида объекта \"иное\"",
+        "required": false
+      },
+      {
+        "name": "cadastralNumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEgrnExtractRealtyListZU",
+    "name": "Выписка из ЕГРН о переходе прав на объект недвижимости (ЗУ)",
+    "documentTypeCode": "11402",
+    "parameterTypeCode": "1140201",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Земельные участки",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000",
+    "requestParameters": [
+      {
+        "name": "dataAction",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип запроса",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractDataAction",
+            "description": "Запрос на предоставление данных по объекту недвижимости"
+          }
+        ],
+        "defaultValue": "extractDataAction"
+      },
+      {
+        "name": "extractDataType",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид запрашиваемых сведений по объекту недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractRealtyList",
+            "description": "Выписка из Единого государственного реестра объектов недвижимости о переходе прав на объект недвижимости"
+          }
+        ],
+        "defaultValue": "extractRealtyList"
+      },
+      {
+        "name": "objectTypeCode",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001001000",
+            "description": "Земельный участок"
+          }
+        ],
+        "defaultValue": "002001001000"
+      },
+      {
+        "name": "cadastralNumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEgrnExtractIncapacity",
+    "name": "Выписка из ЕГРН о признании правообладателя недееспособным или ограниченно дееспособным",
+    "documentTypeCode": "11403",
+    "parameterTypeCode": "1140301",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Физ.лица",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000"
+  },
+  {
+    "id": "getEgrnExtractSubject",
+    "name": "Выписка из ЕГРН о правах отдельного лица на имевшиеся (имеющиеся) у него объекты недвижимости",
+    "documentTypeCode": "11404",
+    "parameterTypeCode": "1140401",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Физ.лица",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000"
+  },
+  {
+    "id": "getEgrnConstructionContract",
+    "name": "Выписка из ЕГРН о зарегистрированных договорах участия в долевом строительстве",
+    "documentTypeCode": "11405",
+    "parameterTypeCode": "1140501",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Объекты",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000",
+    "requestParameters": [
+      {
+        "name": "dataAction",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип запроса",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractDataAction",
+            "description": "Запрос на предоставление данных по объекту недвижимости"
+          }
+        ],
+        "defaultValue": "extractDataAction"
+      },
+      {
+        "name": "extractDataType",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид запрашиваемых сведений по объекту недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractEquityConstructionContract",
+            "description": "Выписка из Единого государственного реестра объектов недвижимости о зарегистрированных договорах участия в долевом строительстве"
+          }
+        ],
+        "defaultValue": "extractEquityConstructionContract"
+      },
+      {
+        "name": "objectTypeCode",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001002000",
+            "description": "Здание"
+          },
+          {
+            "value": "002001003000",
+            "description": "Помещение"
+          },
+          {
+            "value": "002001004000",
+            "description": "Сооружение"
+          },
+          {
+            "value": "002001005000",
+            "description": "Объект незавершенного строительства"
+          },
+          {
+            "value": "002001006000",
+            "description": "Предприятие как имущественный комплекс"
+          },
+          {
+            "value": "002001008000",
+            "description": "Единый недвижимый комплекс"
+          },
+          {
+            "value": "002001009000",
+            "description": "Машино-место"
+          },
+          {
+            "value": "002001010000",
+            "description": "Иной объект недвижимости"
+          }
+        ]
+      },
+      {
+        "name": "customObjectType",
+        "type": "STRING",
+        "description": "Описание вида объекта \"иное\"",
+        "required": false
+      },
+      {
+        "name": "cadastralNumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEgrnConstructionContractZU",
+    "name": "Выписка из ЕГРН о зарегистрированных договорах участия в долевом строительстве (ЗУ)",
+    "documentTypeCode": "11405",
+    "parameterTypeCode": "1140501",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Земельные участки",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000",
+    "requestParameters": [
+      {
+        "name": "dataAction",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип запроса",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractDataAction",
+            "description": "Запрос на предоставление данных по объекту недвижимости"
+          }
+        ],
+        "defaultValue": "extractDataAction"
+      },
+      {
+        "name": "extractDataType",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид запрашиваемых сведений по объекту недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractEquityConstructionContract",
+            "description": "Выписка из Единого государственного реестра объектов недвижимости о зарегистрированных договорах участия в долевом строительстве"
+          }
+        ],
+        "defaultValue": "extractEquityConstructionContract"
+      },
+      {
+        "name": "objectTypeCode",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001001000",
+            "description": "Земельный участок"
+          }
+        ],
+        "defaultValue": "002001001000"
+      },
+      {
+        "name": "cadastralNumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEgrnMainFeaturesRights",
+    "name": "Выписка из ЕГРН об основных характеристиках и зарегистрированных правах на объект недвижимости",
+    "documentTypeCode": "11406",
+    "parameterTypeCode": "1140601",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Объекты",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000",
+    "requestParameters": [
+      {
+        "name": "dataAction",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип запроса",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractDataAction",
+            "description": "Запрос на предоставление данных по объекту недвижимости"
+          }
+        ],
+        "defaultValue": "extractDataAction"
+      },
+      {
+        "name": "extractDataType",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид запрашиваемых сведений по объекту недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractObjectMainFeaturesRights",
+            "description": "Выписка из Единого государственного реестра объектов недвижимости об основных характеристиках и зарегистрированных правах на объект недвижимости"
+          }
+        ],
+        "defaultValue": "extractObjectMainFeaturesRights"
+      },
+      {
+        "name": "objectTypeCode",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001002000",
+            "description": "Здание"
+          },
+          {
+            "value": "002001003000",
+            "description": "Помещение"
+          },
+          {
+            "value": "002001004000",
+            "description": "Сооружение"
+          },
+          {
+            "value": "002001005000",
+            "description": "Объект незавершенного строительства"
+          },
+          {
+            "value": "002001006000",
+            "description": "Предприятие как имущественный комплекс"
+          },
+          {
+            "value": "002001008000",
+            "description": "Единый недвижимый комплекс"
+          },
+          {
+            "value": "002001009000",
+            "description": "Машино-место"
+          },
+          {
+            "value": "002001010000",
+            "description": "Иной объект недвижимости"
+          }
+        ]
+      },
+      {
+        "name": "customObjectType",
+        "type": "STRING",
+        "description": "Описание вида объекта \"иное\"",
+        "required": false
+      },
+      {
+        "name": "cadastralNumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEgrnMainFeaturesRightsZU",
+    "name": "Выписка из ЕГРН об основных характеристиках и зарегистрированных правах на объект недвижимости (ЗУ)",
+    "documentTypeCode": "11406",
+    "parameterTypeCode": "1140601",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Земельные участки",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000",
+    "requestParameters": [
+      {
+        "name": "dataAction",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип запроса",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractDataAction",
+            "description": "Запрос на предоставление данных по объекту недвижимости"
+          }
+        ],
+        "defaultValue": "extractDataAction"
+      },
+      {
+        "name": "extractDataType",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид запрашиваемых сведений по объекту недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractObjectMainFeaturesRights",
+            "description": "Выписка из Единого государственного реестра объектов недвижимости об основных характеристиках и зарегистрированных правах на объект недвижимости"
+          }
+        ],
+        "defaultValue": "extractObjectMainFeaturesRights"
+      },
+      {
+        "name": "objectTypeCode",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001001000",
+            "description": "Земельный участок"
+          }
+        ],
+        "defaultValue": "002001001000"
+      },
+      {
+        "name": "cadastralNumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEgrnExtractReceiptDate",
+    "name": "Выписка о дате получения органом регистрации прав заявления о государственном кадастровом учете и (или) государственной регистрации прав и прилагаемых к нему документов",
+    "documentTypeCode": "11407",
+    "parameterTypeCode": "1140701",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Объекты",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000",
+    "requestParameters": [
+      {
+        "name": "dataAction",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип запроса",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractDataAction",
+            "description": "Запрос на предоставление данных по объекту недвижимости"
+          }
+        ],
+        "defaultValue": "extractDataAction"
+      },
+      {
+        "name": "extractDataType",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид запрашиваемых сведений по объекту недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractStatementReceiptDate",
+            "description": "Выписка о дате получения органом регистрации прав заявления о государственном кадастровом учете и (или) государственной регистрации прав и прилагаемых к нему документов"
+          }
+        ],
+        "defaultValue": "extractStatementReceiptDate"
+      },
+      {
+        "name": "objectTypeCode",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001002000",
+            "description": "Здание"
+          },
+          {
+            "value": "002001003000",
+            "description": "Помещение"
+          },
+          {
+            "value": "002001004000",
+            "description": "Сооружение"
+          },
+          {
+            "value": "002001005000",
+            "description": "Объект незавершенного строительства"
+          },
+          {
+            "value": "002001006000",
+            "description": "Предприятие как имущественный комплекс"
+          },
+          {
+            "value": "002001008000",
+            "description": "Единый недвижимый комплекс"
+          },
+          {
+            "value": "002001009000",
+            "description": "Машино-место"
+          },
+          {
+            "value": "002001010000",
+            "description": "Иной объект недвижимости"
+          }
+        ]
+      },
+      {
+        "name": "customObjectType",
+        "type": "STRING",
+        "description": "Описание вида объекта \"иное\"",
+        "required": false
+      },
+      {
+        "name": "cadastralNumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEgrnExtractReceiptDateZU",
+    "name": "Выписка о дате получения органом регистрации прав заявления о государственном кадастровом учете и (или) государственной регистрации прав и прилагаемых к нему документов (ЗУ)",
+    "documentTypeCode": "11407",
+    "parameterTypeCode": "1140701",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Земельные участки",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000",
+    "requestParameters": [
+      {
+        "name": "dataAction",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип запроса",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractDataAction",
+            "description": "Запрос на предоставление данных по объекту недвижимости"
+          }
+        ],
+        "defaultValue": "extractDataAction"
+      },
+      {
+        "name": "extractDataType",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид запрашиваемых сведений по объекту недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "extractStatementReceiptDate",
+            "description": "Выписка о дате получения органом регистрации прав заявления о государственном кадастровом учете и (или) государственной регистрации прав и прилагаемых к нему документов"
+          }
+        ],
+        "defaultValue": "extractStatementReceiptDate"
+      },
+      {
+        "name": "objectTypeCode",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001001000",
+            "description": "Земельный участок"
+          }
+        ],
+        "defaultValue": "002001001000"
+      },
+      {
+        "name": "cadastralNumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEgrnExtractDocument",
+    "name": "Выписка о содержании правоустанавливающих документов",
+    "documentTypeCode": "11408",
+    "parameterTypeCode": "1140801",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Объекты",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000"
+  },
+  {
+    "id": "getEgrnExtractDocumentZU",
+    "name": "Выписка о содержании правоустанавливающих документов (ЗУ)",
+    "documentTypeCode": "11408",
+    "parameterTypeCode": "1140801",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Земельные участки",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000"
+  },
+  {
+    "id": "getEgrnAboutPersons",
+    "name": "Справка о лицах, получивших сведения об объекте недвижимого имущества за период",
+    "documentTypeCode": "11409",
+    "parameterTypeCode": "1140901",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Объекты",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000"
+  },
+  {
+    "id": "getEgrnAboutPersonsZU",
+    "name": "Справка о лицах, получивших сведения об объекте недвижимого имущества за период (ЗУ)",
+    "documentTypeCode": "11409",
+    "parameterTypeCode": "1140901",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Земельные участки",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000"
+  },
+  {
+    "id": "getEgrnExtractKSObject",
+    "name": "Выписка о кадастровой стоимости объекта недвижимости",
+    "documentTypeCode": "11410",
+    "parameterTypeCode": "1141001",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Объекты",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000"
+  },
+  {
+    "id": "getEgrnExtractKSObjectZU",
+    "name": "Выписка о кадастровой стоимости объекта недвижимости (ЗУ)",
+    "documentTypeCode": "11410",
+    "parameterTypeCode": "1141001",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Земельные участки",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630200000",
+    "egrnRequestType": "111300003000"
+  },
+  {
+    "id": "getEgrnCadastralPlanTerritory",
+    "name": "Кадастровый план территории",
+    "documentTypeCode": "11411",
+    "parameterTypeCode": "1141101",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Земельные участки",
+    "egrnActionCode": "659511111112",
+    "egrnStatementType": "558630400000",
+    "egrnRequestType": "111300018000"
+  },
+  {
+    "id": "getEgrnExtractArea",
+    "name": "Кадастровая выписка о территориальной зоне с особыми условиями использования территории",
+    "documentTypeCode": "11412",
+    "parameterTypeCode": "1141201",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Земельные участки",
+    "egrnActionCode": "659511111114",
+    "egrnStatementType": "558630400000",
+    "egrnRequestType": "111300011000"
+  },
+  {
+    "id": "getEgrnExtractBorder",
+    "name": "Кадастровая выписка о границах между субъектами РФ, границах муниципальных образований и границах населенных пунктов",
+    "documentTypeCode": "11413",
+    "parameterTypeCode": "1141301",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": true,
+    "subject": "Земельные участки",
+    "egrnActionCode": "659511111114",
+    "egrnStatementType": "558630400000",
+    "egrnRequestType": "111300011000"
+  },
+  {
+    "id": "getEGRZExtractPublic_11565",
+    "name": "Выписка из единого государственного Реестра заключений экспертизы проектной документации объектов капитального строительства (общедоступные сведения)",
+    "documentTypeCode": "11565",
+    "parameterTypeCode": "1156501",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "number",
+        "type": "STRING",
+        "description": "Номер заключения экспертизы",
+        "required": true
+      },
+      {
+        "name": "date",
+        "type": "DATETIME",
+        "description": "Дата заключения экспертизы",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEGRZExtractFull_11566",
+    "name": "Выписка из единого государственного Реестра заключений экспертизы проектной документации объектов капитального строительства",
+    "documentTypeCode": "11566",
+    "parameterTypeCode": "1156601",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "number",
+        "type": "STRING",
+        "description": "Номер заключения экспертизы",
+        "required": true
+      },
+      {
+        "name": "date",
+        "type": "DATETIME",
+        "description": "Дата заключения экспертизы",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getAGRData_11684",
+    "name": "Свидетельство об утверждении архитектурно-градостроительного решения",
+    "documentTypeCode": "11684",
+    "parameterTypeCode": "1168401",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "docnum",
+        "type": "STRING",
+        "description": "Номер Свидетельства",
+        "required": true
+      },
+      {
+        "name": "docdate",
+        "type": "DATETIME",
+        "description": "Дата Свидетельства",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEGRZArchiveVolume_11822",
+    "name": "Предоставление отдельного тома архива документов раздела реестра по идентификационным данным",
+    "documentTypeCode": "11822",
+    "parameterTypeCode": "1182201",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "requestParameters": [
+      {
+        "name": "number",
+        "type": "STRING",
+        "description": "Номер родительского сообщения",
+        "required": true
+      },
+      {
+        "name": "volume_id",
+        "type": "STRING",
+        "description": "Идентификатор запрашиваемого тома архива документов раздела реестра в ГИС ЕГРЗ",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEGRZSubscription_11823",
+    "name": "Подписка на предоставление уведомлений о регистрации разделов реестра в ГИС ЕГРЗ",
+    "documentTypeCode": "11823",
+    "parameterTypeCode": "1182301",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "requestParameters": [
+      {
+        "name": "broadcast",
+        "type": "BOOLEAN",
+        "description": "Выполнить подписку на уведомления из ГИС ЕГРЗ: false - отписаться от рассылки, true - выполнить подписку",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEGRZArchiveID_11824",
+    "name": "Предоставление идентификационных данных томов архива документов раздела реестра в ГИС ЕГРЗ",
+    "documentTypeCode": "11824",
+    "parameterTypeCode": "1182401",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "requestParameters": [
+      {
+        "name": "number",
+        "type": "STRING",
+        "description": "Номер заключения экспертизы",
+        "required": true
+      },
+      {
+        "name": "date",
+        "type": "DATETIME",
+        "description": "Дата заключения экспертизы",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEGRZArchiveProlongation_11825",
+    "name": "Прием запроса на дополнительный период для загрузки томов раздела реестра из ГИС ЕГРЗ",
+    "documentTypeCode": "11825",
+    "parameterTypeCode": "1182501",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "requestParameters": [
+      {
+        "name": "number",
+        "type": "STRING",
+        "description": "Номер родительского сообщения",
+        "required": true
+      },
+      {
+        "name": "prolongation_period",
+        "type": "INTEGER",
+        "description": "Период (в днях), на который требуется увеличить срок хранения томов",
+        "required": false
+      },
+      {
+        "name": "delete",
+        "type": "STRING",
+        "description": "Запрос на удаление томов",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getDebtRepaymentNotice_11859",
+    "name": "Сообщение о погашении задолженности по исполнительному документу",
+    "documentTypeCode": "11859",
+    "parameterTypeCode": "1185901",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "SenderOrgCode",
+        "type": "STRING",
+        "description": "Код отправителя",
+        "required": true
+      },
+      {
+        "name": "SenderDepCode",
+        "type": "STRING",
+        "description": "Код подразделения отправителя",
+        "required": false
+      },
+      {
+        "name": "IdExternalKey",
+        "type": "STRING",
+        "description": "Идентификатор документа отправителя",
+        "required": true
+      },
+      {
+        "name": "ReceiverOrgCode",
+        "type": "STRING",
+        "description": "Код получателя",
+        "required": true
+      },
+      {
+        "name": "ReceiverDepCode",
+        "type": "STRING",
+        "description": "Код подразделения получателя",
+        "required": false
+      },
+      {
+        "name": "DocType",
+        "type": "STRING",
+        "description": "Код типа документа",
+        "required": true
+      },
+      {
+        "name": "DocDate",
+        "type": "DATE",
+        "description": "Регистрационная дата документа",
+        "required": true
+      },
+      {
+        "name": "DocNumber",
+        "type": "STRING",
+        "description": "Регистрационный номер документа",
+        "required": true
+      },
+      {
+        "name": "FormatType",
+        "type": "STRING",
+        "description": "namespace структурированного формата обращения",
+        "required": true
+      },
+      {
+        "name": "IDBase",
+        "type": "BINARY",
+        "description": "Исполнительный документ",
+        "required": true
+      },
+      {
+        "name": "SignatureBase",
+        "type": "BINARY",
+        "description": "Подпись оператора исполнительного документа",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEGRULPublicData_13017",
+    "name": "Открытые сведения из ЕГРЮЛ по запросам органов государственной власти и организаций, зарегистрированных в СМЭВ",
+    "documentTypeCode": "13017",
+    "parameterTypeCode": "1301701",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "inn",
+        "type": "STRING",
+        "description": "ИНН юридического лица",
+        "required": false
+      },
+      {
+        "name": "ogrn",
+        "type": "STRING",
+        "description": "ОГРН юридического лица",
+        "required": false
+      },
+      {
+        "name": "doc_id",
+        "type": "STRING",
+        "description": "Идентификатор запроса, сформированный запрашивающей стороной (тестовый контур)",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEGRIPPublicData_13018",
+    "name": "Открытые сведения из ЕГРИП по запросам органов государственной власти и организаций, зарегистрированных в СМЭВ",
+    "documentTypeCode": "13018",
+    "parameterTypeCode": "1301801",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "inn",
+        "type": "STRING",
+        "description": "ИНН индивидуального предпринимателя",
+        "required": false
+      },
+      {
+        "name": "ogrnip",
+        "type": "STRING",
+        "description": "ОГРН индивидуального предпринимателя",
+        "required": false
+      },
+      {
+        "name": "doc_id",
+        "type": "STRING",
+        "description": "Идентификатор запроса, сформированный запрашивающей стороной (тестовый контур)",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEGRIPPrivateData_13020",
+    "name": "Закрытые сведения из ЕГРИП по запросам органов государственной власти, имеющих право на получение закрытых сведений",
+    "documentTypeCode": "13020",
+    "parameterTypeCode": "1302001",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "doc_id",
+        "type": "STRING",
+        "description": "Идентификатор документа",
+        "required": false
+      },
+      {
+        "name": "num",
+        "type": "STRING",
+        "description": "Номер дела, находящегося в производстве в суде или правоохранительном органе, участником которого является индивидуальный предприниматель, в отношении которого запрашивается выписка",
+        "required": false
+      },
+      {
+        "name": "ogrn_ip",
+        "type": "STRING",
+        "description": "Основной государственный регистрационный номер индивидуального предпринимателя",
+        "required": false
+      },
+      {
+        "name": "inn_ip",
+        "type": "STRING",
+        "description": "ИНН физического лица",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEGRULPublicData_13021",
+    "name": "Открытые сведения из ЕГРЮЛ (включая сведения, доступ к которым ограничен абзацем 3 пункта 1 статьи 6 Федерального закона от 08.08.2001 № 129-ФЗ) по запросам органов государственной власти",
+    "documentTypeCode": "13021",
+    "parameterTypeCode": "1302101",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "doc_id",
+        "type": "STRING",
+        "description": "Идентификатор документа",
+        "required": false
+      },
+      {
+        "name": "ogrn_ul",
+        "type": "STRING",
+        "description": "ОГРН организации",
+        "required": false
+      },
+      {
+        "name": "inn_ul",
+        "type": "STRING",
+        "description": "ИНН организации",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEGRIPPublicData_13022",
+    "name": "Сведения из ЕГРИП по запросам органов государственной власти (открытые сведения и сведения о рождении и адресе ИП)",
+    "documentTypeCode": "13022",
+    "parameterTypeCode": "1302201",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "doc_id",
+        "type": "STRING",
+        "description": "Идентификатор документа",
+        "required": false
+      },
+      {
+        "name": "ogrn_ip",
+        "type": "STRING",
+        "description": "Основной государственный регистрационный номер индивидуального предпринимателя",
+        "required": false
+      },
+      {
+        "name": "inn_ip",
+        "type": "STRING",
+        "description": "ИНН физического лица",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEISGSRegisterRNS_13075",
+    "name": "Размещение в ЕИСЖС разрешения на строительство и решения о внесении изменений в разрешение на строительство",
+    "documentTypeCode": "13075",
+    "parameterTypeCode": "1307501",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "Request",
+        "type": "XML",
+        "description": "Запрос на размещение сведений нового документа РНC или на размещение сведений документа РНC взамен",
+        "required": true,
+        "namespace": "urn://x-artefacts-uishc.domrf.ru/register-rns/1.0.10"
+      },
+      {
+        "name": "repositoryid",
+        "type": "STRING",
+        "description": "Репозиторий",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEISGSRegisterRNS_13075-TEST_ERROR_1",
+    "name": "Размещение в ЕИСЖС разрешения на строительство и решения о внесении изменений в разрешение на строительство",
+    "documentTypeCode": "13075-TE_1",
+    "parameterTypeCode": "1307501-TE_1",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "TEST_ERROR_1",
+    "requestParameters": [
+      {
+        "name": "Request",
+        "type": "XML",
+        "description": "Запрос на размещение сведений нового документа РНC (Разрешение на строительство) или на размещение сведений документа РНC взамен (Разрешение на строительство)",
+        "required": true,
+        "namespace": "urn://x-artefacts-uishc.domrf.ru/register-rns/1.0.10"
+      },
+      {
+        "name": "repositoryid",
+        "type": "STRING",
+        "description": "Репозиторий",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEISGSTerminateRNS_13076",
+    "name": "Размещение в единой информационной системе жилищного строительства решения о прекращении действия разрешения на строительство",
+    "documentTypeCode": "13076",
+    "parameterTypeCode": "1307601",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "Request",
+        "type": "XML",
+        "description": "Запрос на прекращение действия РНС",
+        "required": true,
+        "namespace": "urn://x-artefacts-uishc.domrf.ru/terminate-rns/1.0.2"
+      }
+    ]
+  },
+  {
+    "id": "getEISGSRegisterRnv_13077",
+    "name": "Размещение в единой информационной системе жилищного строительства разрешения на ввод в эксплуатацию",
+    "documentTypeCode": "13077",
+    "parameterTypeCode": "1307701",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "Request",
+        "type": "XML",
+        "description": "Запрос на регистрацию сведений о документе РНВ",
+        "required": true,
+        "namespace": "urn://x-artefacts-uishc.domrf.ru/register-rnv/1.0.8"
+      },
+      {
+        "name": "repositoryid",
+        "type": "STRING",
+        "description": "Репозиторий",
+        "required": true
+      },
+      {
+        "name": "storeid",
+        "type": "STRING",
+        "description": "Идентификатор файла в файловом хранилище",
+        "required": true
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "description": "Имя файла",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEISGSRegisterRnv_13077-TE_1",
+    "name": "Размещение в единой информационной системе жилищного строительства разрешения на ввод в эксплуатацию",
+    "documentTypeCode": "13077-TE_1",
+    "parameterTypeCode": "1307701-TE_1",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "Request",
+        "type": "XML",
+        "description": "Запрос на регистрацию сведений о документе РНВ",
+        "required": true,
+        "namespace": "urn://x-artefacts-uishc.domrf.ru/register-rnv/1.0.8"
+      },
+      {
+        "name": "repositoryid",
+        "type": "STRING",
+        "description": "Репозиторий",
+        "required": true
+      },
+      {
+        "name": "storeid",
+        "type": "STRING",
+        "description": "Идентификатор файла в файловом хранилище",
+        "required": true
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "description": "Имя файла",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEISGSRegisterRnv_13077-TE_2",
+    "name": "Размещение в единой информационной системе жилищного строительства разрешения на ввод в эксплуатацию",
+    "documentTypeCode": "13077-TE_2",
+    "parameterTypeCode": "1307701-TE_2",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "Request",
+        "type": "XML",
+        "description": "Запрос на размещение сведений нового документа РНC или на размещение сведений документа РНC взамен",
+        "required": true,
+        "namespace": "urn://x-artefacts-uishc.domrf.ru/register-rns/1.0.10"
+      },
+      {
+        "name": "repositoryid",
+        "type": "STRING",
+        "description": "Репозиторий",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEISGSRegisterRnv_13077-TE_3",
+    "name": "АРС-Размещение в единой информационной системе жилищного строительства разрешения на ввод в эксплуатацию",
+    "documentTypeCode": "13077-TE_3",
+    "parameterTypeCode": "1307701-TE_3",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "Request",
+        "type": "XML",
+        "description": "АРС-Запрос на размещение сведений нового документа РНC или на размещение сведений документа РНC взамен",
+        "required": true,
+        "namespace": "urn://x-artefacts-uishc.domrf.ru/register-rns/1.0.10"
+      },
+      {
+        "name": "repositoryid",
+        "type": "STRING",
+        "description": "Репозиторий",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getPassportStatus_13146",
+    "name": "Сведения о действительности паспорта гражданина Российской Федерации, предъявленного на определённое имя",
+    "documentTypeCode": "13146",
+    "parameterTypeCode": "1314601",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Физ.лица",
+    "requestParameters": [
+      {
+        "name": "lastname",
+        "type": "STRING",
+        "description": "Фамилия",
+        "required": true
+      },
+      {
+        "name": "firstname",
+        "type": "STRING",
+        "description": "Имя",
+        "required": true
+      },
+      {
+        "name": "middlename",
+        "type": "STRING",
+        "description": "Отчество",
+        "required": false
+      },
+      {
+        "name": "birthdate",
+        "type": "DATETIME",
+        "description": "Дата рождения",
+        "required": true
+      },
+      {
+        "name": "birthplace",
+        "type": "STRING",
+        "description": "Место рождения",
+        "required": false
+      },
+      {
+        "name": "series",
+        "type": "STRING",
+        "description": "Серия паспорта",
+        "required": true
+      },
+      {
+        "name": "number",
+        "type": "STRING",
+        "description": "Номер паспорта",
+        "required": true
+      },
+      {
+        "name": "issuedate",
+        "type": "DATETIME",
+        "description": "Дата выдачи паспорта",
+        "required": false
+      },
+      {
+        "name": "issuercode",
+        "type": "STRING",
+        "description": "Код выдавшего подразделения",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getPassportStatus_13584",
+    "name": "Проверка действительности паспорта (расширенная, ГИСМУ)",
+    "documentTypeCode": "13584",
+    "parameterTypeCode": "1358401",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Физ.лица",
+    "requestParameters": [
+      {
+        "name": "surname",
+        "type": "STRING",
+        "description": "Фамилия",
+        "required": true
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "description": "Имя",
+        "required": true
+      },
+      {
+        "name": "patronymic",
+        "type": "STRING",
+        "description": "Отчество",
+        "required": false
+      },
+      {
+        "name": "birthdate",
+        "type": "DATETIME",
+        "description": "Дата рождения",
+        "required": true
+      },
+      {
+        "name": "series",
+        "type": "STRING",
+        "description": "Серия паспорта",
+        "required": true
+      },
+      {
+        "name": "number",
+        "type": "STRING",
+        "description": "Номер паспорта",
+        "required": true
+      },
+      {
+        "name": "issuedate",
+        "type": "DATETIME",
+        "description": "Дата выдачи паспорта",
+        "required": true
+      },
+      {
+        "name": "issuercode",
+        "type": "STRING",
+        "description": "Код выдавшего подразделения",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getNewDataULIPList_14583",
+    "name": "Предоставление списка юридических лиц или индивидуальных предпринимателей, в отношении которых в заданную дату были включены новые сведения в ЕГРЮЛ или ЕГРИП",
+    "documentTypeCode": "14583",
+    "parameterTypeCode": "1458301",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "doc_id",
+        "type": "STRING",
+        "description": "Идентификатор документа",
+        "required": false
+      },
+      {
+        "name": "date_fbd",
+        "type": "DATETIME",
+        "description": "ДатаФБД",
+        "required": true
+      },
+      {
+        "name": "vid_reestr",
+        "type": "STRING_DICTIONARY",
+        "description": "ВидРеестр",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "Если предоставляется список юридических лиц, в отношении которых в указанную дату в ЕГРЮЛ включены новые сведения"
+          },
+          {
+            "value": "2",
+            "description": "Если предоставляется список индивидуальных предпринимателей, в отношении которых в указанную дату в ЕГРИП включены новые сведения"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "requestChangeData_14583",
+    "name": "Предоставление списка юридических лиц или индивидуальных предпринимателей, в отношении которых в заданную дату были включены новые сведения в ЕГРЮЛ или ЕГРИП",
+    "documentTypeCode": "14583",
+    "parameterTypeCode": "1458301",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "doc_id",
+        "type": "STRING",
+        "description": "Идентификатор документа",
+        "required": false
+      },
+      {
+        "name": "date_fbd",
+        "type": "DATETIME",
+        "description": "Дата включения сведений в ЕГРЮЛ или ЕГРИП",
+        "required": true
+      },
+      {
+        "name": "vid_reestr",
+        "type": "STRING_DICTIONARY",
+        "description": "Вид реестра",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "Если предоставляется список юридических лиц, в отношении которых в указанную дату в ЕГРЮЛ включены новые сведения"
+          },
+          {
+            "value": "2",
+            "description": "Если предоставляется список индивидуальных предпринимателей, в отношении которых в указанную дату в ЕГРИП включены новые сведения"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "getConstructionPermission_14593",
+    "name": "Разрешение на строительство объекта",
+    "documentTypeCode": "14593",
+    "parameterTypeCode": "1459301",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "docnum",
+        "type": "STRING",
+        "description": "Номер документа",
+        "required": false
+      },
+      {
+        "name": "docdate",
+        "type": "DATETIME",
+        "description": "Дата документа",
+        "required": false
+      },
+      {
+        "name": "cadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getDocumentDeliveryReceipt_2036",
+    "name": "Квитанция о доставке документа",
+    "documentTypeCode": "2036",
+    "parameterTypeCode": "203601",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "SenderOrgCode",
+        "type": "STRING",
+        "description": "Код отправителя",
+        "required": true
+      },
+      {
+        "name": "SenderDepCode",
+        "type": "STRING",
+        "description": "Код подразделения отправителя",
+        "required": false
+      },
+      {
+        "name": "IdExternalKey",
+        "type": "STRING",
+        "description": "Идентификатор документа отправителя",
+        "required": true
+      },
+      {
+        "name": "RefDocumentId",
+        "type": "STRING",
+        "description": "Идентификатор исходного документа отправителя",
+        "required": true
+      },
+      {
+        "name": "StateDate",
+        "type": "DATETIME",
+        "description": "Дата и время состояния документа",
+        "required": true
+      },
+      {
+        "name": "StateIdType",
+        "type": "STRING_DICTIONARY",
+        "description": "Состояние документа",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "90"
+          },
+          {
+            "value": "91"
+          },
+          {
+            "value": "92"
+          },
+          {
+            "value": "93"
+          },
+          {
+            "value": "94"
+          }
+        ]
+      },
+      {
+        "name": "MessageText",
+        "type": "STRING",
+        "description": "Сообщение",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getExecutiveDocumentRecall_2038",
+    "name": "Отзыв исполнительного документа",
+    "documentTypeCode": "2038",
+    "parameterTypeCode": "203801",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "SenderOrgCode",
+        "type": "STRING",
+        "description": "Код отправителя",
+        "required": true
+      },
+      {
+        "name": "SenderDepCode",
+        "type": "STRING",
+        "description": "Код подразделения отправителя",
+        "required": false
+      },
+      {
+        "name": "IdExternalKey",
+        "type": "STRING",
+        "description": "Идентификатор документа отправителя",
+        "required": true
+      },
+      {
+        "name": "DocCaseNumber",
+        "type": "STRING",
+        "description": "Регистрационный номер дела на стороне ФССП",
+        "required": true
+      },
+      {
+        "name": "ReceiverOrgCode",
+        "type": "STRING",
+        "description": "Код получателя",
+        "required": true
+      },
+      {
+        "name": "ReceiverDepCode",
+        "type": "STRING",
+        "description": "Код подразделения получателя",
+        "required": false
+      },
+      {
+        "name": "DocType",
+        "type": "STRING",
+        "description": "Код типа документа",
+        "required": true
+      },
+      {
+        "name": "DocDate",
+        "type": "DATE",
+        "description": "Регистрационная дата документа",
+        "required": true
+      },
+      {
+        "name": "DocNumber",
+        "type": "STRING",
+        "description": "Регистрационный номер документа",
+        "required": true
+      },
+      {
+        "name": "FormatType",
+        "type": "STRING",
+        "description": "namespace структурированного формата обращения",
+        "required": true
+      },
+      {
+        "name": "IDBase",
+        "type": "BINARY",
+        "description": "Исполнительный документ",
+        "required": true
+      },
+      {
+        "name": "SignatureBase",
+        "type": "BINARY",
+        "description": "Подпись оператора исполнительного документа",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getExecutiveDocument_2039",
+    "name": "Исполнительный документ",
+    "documentTypeCode": "2039",
+    "parameterTypeCode": "203901",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "SenderOrgCode",
+        "type": "STRING",
+        "description": "Код отправителя",
+        "required": true
+      },
+      {
+        "name": "SenderDepCode",
+        "type": "STRING",
+        "description": "Код подразделения отправителя",
+        "required": false
+      },
+      {
+        "name": "IdExternalKey",
+        "type": "STRING",
+        "description": "Идентификатор документа отправителя",
+        "required": true
+      },
+      {
+        "name": "ReceiverOrgCode",
+        "type": "STRING",
+        "description": "Код получателя",
+        "required": true
+      },
+      {
+        "name": "ReceiverDepCode",
+        "type": "STRING",
+        "description": "Код подразделения получателя",
+        "required": false
+      },
+      {
+        "name": "DocType",
+        "type": "STRING",
+        "description": "Код типа документа",
+        "required": true
+      },
+      {
+        "name": "DocDate",
+        "type": "DATE",
+        "description": "Регистрационная дата документа",
+        "required": true
+      },
+      {
+        "name": "DocNumber",
+        "type": "STRING",
+        "description": "Регистрационный номер документа",
+        "required": true
+      },
+      {
+        "name": "FormatType",
+        "type": "STRING",
+        "description": "namespace структурированного формата обращения",
+        "required": true
+      },
+      {
+        "name": "IDBase",
+        "type": "BINARY",
+        "description": "Исполнительный документ",
+        "required": true
+      },
+      {
+        "name": "SignatureBase",
+        "type": "BINARY",
+        "description": "Подпись оператора исполнительного документа",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getTechWater_2094",
+    "name": "Информация о технических условиях для подключения к сетям водоснабжения и водоотведения",
+    "documentTypeCode": "2094",
+    "parameterTypeCode": "209401",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "address",
+        "type": "STRING",
+        "description": "Адрес объекта",
+        "required": true,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "estimatedtotalarea",
+        "type": "STRING",
+        "description": "Расчетная СПП (кв.м.)",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "gpzunumber",
+        "type": "STRING",
+        "description": "Номер ГПЗУ",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "landcadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер земельного участка",
+        "required": true,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "landname",
+        "type": "STRING",
+        "description": "Название участка",
+        "required": true,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "maxdensity",
+        "type": "STRING",
+        "description": "Максимальная плотность (тыс.кв.м/га)",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "maxheight",
+        "type": "STRING",
+        "description": "Предельная высота (м.)",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "maxnumberoffloors",
+        "type": "STRING",
+        "description": "Предельное количество этажей",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "id_file_cxedlist",
+        "type": "ANON_COMPLEX_TYPE_SEQ",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "principal_permitted_uselist",
+        "type": "ANON_COMPLEX_TYPE_SEQ",
+        "required": false,
+        "parentName": "ServiceProperties"
+      },
+      {
+        "name": "id_file_cxed",
+        "type": "ANON_COMPLEX_TYPE_ALL",
+        "description": "Идентификатор файла ситуационного плана в ЦХЭД",
+        "required": true,
+        "maxOccurs": "-1",
+        "parentName": "id_file_cxedlist"
+      },
+      {
+        "name": "sitplanfileid",
+        "type": "STRING",
+        "description": "Идентификатор файла ситуационного плана в ЦХЭД",
+        "required": true,
+        "parentName": "id_file_cxed"
+      },
+      {
+        "name": "principal_permitted_use",
+        "type": "ANON_COMPLEX_TYPE_ALL",
+        "description": "Основные виды разрешенного использования",
+        "required": true,
+        "maxOccurs": "-1",
+        "parentName": "principal_permitted_uselist"
+      },
+      {
+        "name": "basicuse",
+        "type": "STRING",
+        "description": "Основные виды разрешенного использования",
+        "required": true,
+        "parentName": "principal_permitted_use"
+      }
+    ]
+  },
+  {
+    "id": "getMasterPlanSubterraneanDocs",
+    "name": "Исполнительная документация для Сводного плана подземных коммуникаций и сооружений в городе Москве",
+    "documentTypeCode": "2135",
+    "parameterTypeCode": "213501",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "doc_num",
+        "type": "STRING",
+        "description": "Номер документа",
+        "required": false
+      },
+      {
+        "name": "doc_date",
+        "type": "DATETIME",
+        "description": "Дата документа",
+        "required": false
+      },
+      {
+        "name": "doc_type",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип документа",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "Исполнительный чертеж",
+            "description": "Исполнительный чертеж"
+          },
+          {
+            "value": "Исполнительная схема",
+            "description": "Исполнительная схема"
+          }
+        ]
+      },
+      {
+        "name": "ops_num",
+        "type": "STRING",
+        "description": "Номер ОПС",
+        "required": false
+      },
+      {
+        "name": "ops_date",
+        "type": "DATETIME",
+        "description": "Дата ОПС",
+        "required": false
+      },
+      {
+        "name": "idlist",
+        "type": "BOOLEAN",
+        "description": "С перечнем ИД или нет",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getGPZUData_2137",
+    "name": "Градостроительный план земельного участка",
+    "documentTypeCode": "2137",
+    "parameterTypeCode": "213701",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "docnum",
+        "type": "STRING",
+        "description": "Регистрационный номер документа",
+        "required": false
+      },
+      {
+        "name": "cadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер земельного участка",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getAreaCadastralData",
+    "name": "Кадастровая выписка о земельном участке",
+    "documentTypeCode": "26203",
+    "parameterTypeCode": "2620301",
+    "validityPeriod": 10,
+    "forRosreestr": true,
+    "okatoRequired": true,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "address",
+        "type": "STRING",
+        "description": "Адрес электронной почты",
+        "required": false
+      },
+      {
+        "name": "cadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      },
+      {
+        "name": "code_ogrn",
+        "type": "STRING",
+        "description": "ОГРН",
+        "required": false
+      },
+      {
+        "name": "exist",
+        "type": "INTEGER",
+        "description": "Тип объекта",
+        "required": true,
+        "defaultValue": "1"
+      },
+      {
+        "name": "inn",
+        "type": "STRING",
+        "description": "ИНН",
+        "required": false
+      },
+      {
+        "name": "objectkind",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001001000",
+            "description": "Земельный участок"
+          },
+          {
+            "value": "002001002000",
+            "description": "Здание"
+          },
+          {
+            "value": "002001003000",
+            "description": "Помещение"
+          },
+          {
+            "value": "002001004000",
+            "description": "Сооружение"
+          },
+          {
+            "value": "002001005000",
+            "description": "Объект незавершенного строительства"
+          }
+        ],
+        "defaultValue": "002001001000"
+      },
+      {
+        "name": "okato",
+        "type": "STRING",
+        "description": "ОКАТО",
+        "required": true,
+        "defaultValue": "45000000000"
+      },
+      {
+        "name": "regdate",
+        "type": "DATETIME",
+        "description": "Дата регистрации",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getFloorPlan_31",
+    "name": "Поэтажный план",
+    "documentTypeCode": "31",
+    "parameterTypeCode": "3101",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "dpi",
+        "type": "INTEGER",
+        "description": "Разрешение",
+        "required": false
+      },
+      {
+        "name": "et",
+        "type": "INTEGER",
+        "description": "Номер этажа",
+        "required": true
+      },
+      {
+        "name": "export_type",
+        "type": "STRING",
+        "description": "Тип выгрузки",
+        "required": false
+      },
+      {
+        "name": "list_name",
+        "type": "STRING",
+        "description": "Имя листа",
+        "required": false
+      },
+      {
+        "name": "object_for_export",
+        "type": "STRING",
+        "description": "Номер помещения/набор комнат",
+        "required": false
+      },
+      {
+        "name": "page_format",
+        "description": "Формат листа",
+        "required": false
+      },
+      {
+        "name": "return_dwg_without_export",
+        "type": "BOOLEAN",
+        "description": "Признак получения документа",
+        "required": true
+      },
+      {
+        "name": "scale",
+        "type": "INTEGER",
+        "description": "Масштаб",
+        "required": false
+      },
+      {
+        "name": "source_is_aispp",
+        "type": "BOOLEAN",
+        "description": "Признак источника данных",
+        "required": false
+      },
+      {
+        "name": "tet",
+        "type": "STRING",
+        "description": "Код типа этажа",
+        "required": true
+      },
+      {
+        "name": "unom",
+        "type": "STRING",
+        "description": "Адрес по БТИ (UNOM)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getTechPassportExtract",
+    "name": "Выписка из технического паспорта здания (строения) (Форма 1а)",
+    "documentTypeCode": "38",
+    "parameterTypeCode": "3801",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "unom",
+        "type": "STRING",
+        "description": "Адрес по БТИ (UNOM)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEGRULData",
+    "name": "Выписка из ЕГРЮЛ (краткая)",
+    "documentTypeCode": "402",
+    "parameterTypeCode": "40201",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "inn",
+        "type": "STRING",
+        "description": "ИНН",
+        "required": false
+      },
+      {
+        "name": "ogrn",
+        "type": "STRING",
+        "description": "ОГРН",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getObjectRightsArchive_459",
+    "name": "Справка о зарегистрированных по состоянию на 31 января 1998 года правах на объект жилищного фонда",
+    "documentTypeCode": "459",
+    "parameterTypeCode": "45901",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "room",
+        "type": "STRING",
+        "description": "Номер комнаты",
+        "required": false
+      },
+      {
+        "name": "unom",
+        "type": "STRING",
+        "description": "УНОМ",
+        "required": false
+      },
+      {
+        "name": "bti_dopinfo",
+        "type": "STRING",
+        "description": "Доп.информация БТИ об адресе объекта запроса",
+        "required": false
+      },
+      {
+        "name": "address3_oneline",
+        "type": "STRING",
+        "description": "Адрес объекта запроса",
+        "required": true
+      },
+      {
+        "name": "office",
+        "type": "STRING",
+        "description": "Квартира",
+        "required": false
+      },
+      {
+        "name": "korpus",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "mosstreet",
+        "type": "STRING",
+        "description": "Улица",
+        "required": false
+      },
+      {
+        "name": "stroen",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "house",
+        "type": "STRING",
+        "description": "Дом",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getObjectRightsArchive_467",
+    "name": "Справка о переходе прав на объект жилищного фонда до 31 января 1998 года",
+    "documentTypeCode": "467",
+    "parameterTypeCode": "46701",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "room",
+        "type": "STRING",
+        "description": "Номер комнаты",
+        "required": false
+      },
+      {
+        "name": "unom",
+        "type": "STRING",
+        "description": "УНОМ",
+        "required": false
+      },
+      {
+        "name": "bti_dopinfo",
+        "type": "STRING",
+        "description": "Доп.информация БТИ об адресе объекта запроса",
+        "required": false
+      },
+      {
+        "name": "address3_oneline",
+        "type": "STRING",
+        "description": "Адрес объекта запроса",
+        "required": true
+      },
+      {
+        "name": "office",
+        "type": "STRING",
+        "description": "Квартира",
+        "required": false
+      },
+      {
+        "name": "korpus",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "mosstreet",
+        "type": "STRING",
+        "description": "Улица",
+        "required": false
+      },
+      {
+        "name": "stroen",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "house",
+        "type": "STRING",
+        "description": "Дом",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getObjectRightsArchive_482",
+    "name": "Справка о правах отдельного лица на объекты жилищного фонда по состоянию на 31 января 1998 года",
+    "documentTypeCode": "482",
+    "parameterTypeCode": "48201",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "name",
+        "type": "STRING",
+        "description": "Наименование организации",
+        "required": false
+      },
+      {
+        "name": "lastname",
+        "type": "STRING",
+        "description": "Фамилия",
+        "required": false
+      },
+      {
+        "name": "firstname",
+        "type": "STRING",
+        "description": "Имя",
+        "required": false
+      },
+      {
+        "name": "middlename",
+        "type": "STRING",
+        "description": "Отчество",
+        "required": false
+      },
+      {
+        "name": "address1_line2",
+        "type": "STRING",
+        "description": "Дом",
+        "required": false
+      },
+      {
+        "name": "address1_line4",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "address1_structure",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "address1_line3",
+        "type": "STRING",
+        "description": "Квартира",
+        "required": false
+      },
+      {
+        "name": "birthdate",
+        "type": "DATETIME",
+        "description": "Дата рождения",
+        "required": false
+      },
+      {
+        "name": "passport_serie",
+        "type": "STRING",
+        "description": "Серия",
+        "required": false
+      },
+      {
+        "name": "passport",
+        "type": "STRING",
+        "description": "Номер",
+        "required": false
+      },
+      {
+        "name": "passport_plase",
+        "type": "STRING",
+        "description": "Кем выдан",
+        "required": false
+      },
+      {
+        "name": "passport_date",
+        "type": "DATETIME",
+        "description": "Дата выдачи",
+        "required": false
+      },
+      {
+        "name": "orgname",
+        "type": "STRING",
+        "description": "Орган, осуществивший регистрацию",
+        "required": false
+      },
+      {
+        "name": "address_oneline",
+        "type": "STRING",
+        "description": "Адрес регистрации",
+        "required": true
+      },
+      {
+        "name": "inn",
+        "type": "STRING",
+        "description": "ИНН",
+        "required": false
+      },
+      {
+        "name": "ogrn",
+        "type": "STRING",
+        "description": "ОГРН",
+        "required": false
+      },
+      {
+        "name": "bti_dopinfo",
+        "type": "STRING",
+        "description": "Доп.информация БТИ об адресе объекта запроса",
+        "required": false
+      },
+      {
+        "name": "doctype",
+        "type": "INTEGER",
+        "description": "Тип документа",
+        "required": false
+      },
+      {
+        "name": "comment",
+        "type": "STRING",
+        "description": "Описание",
+        "required": false
+      },
+      {
+        "name": "unom",
+        "type": "STRING",
+        "description": "УНОМ",
+        "required": false
+      },
+      {
+        "name": "regnumber",
+        "type": "STRING",
+        "description": "Номер свидетельства о регистрации",
+        "required": false
+      },
+      {
+        "name": "regdate",
+        "type": "DATETIME",
+        "description": "Дата свидетельства о регистрации",
+        "required": false
+      },
+      {
+        "name": "room",
+        "type": "STRING",
+        "description": "Номер комнаты",
+        "required": false
+      },
+      {
+        "name": "address_oneline_yur",
+        "type": "STRING",
+        "description": "Юридический адрес",
+        "required": false
+      },
+      {
+        "name": "address_oneline_fak",
+        "type": "STRING",
+        "description": "Фактический адрес",
+        "required": false
+      },
+      {
+        "name": "address1_street",
+        "type": "STRING",
+        "description": "Улица",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getLeaseContractForArea",
+    "name": "Договор аренды земельного участка",
+    "documentTypeCode": "485",
+    "parameterTypeCode": "48501",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "address_oneline",
+        "type": "STRING",
+        "description": "Текстовое описание адреса",
+        "required": false
+      },
+      {
+        "name": "docdate",
+        "type": "DATETIME",
+        "description": "Дата документа",
+        "required": false
+      },
+      {
+        "name": "docnumber",
+        "type": "STRING",
+        "description": "Номер документа",
+        "required": false
+      },
+      {
+        "name": "kadnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": false
+      },
+      {
+        "name": "korpus",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "mosstreet",
+        "type": "STRING",
+        "description": "Код улицы по ОМК",
+        "required": false
+      },
+      {
+        "name": "stroen",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "vladennum",
+        "type": "STRING",
+        "description": "Владение",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getDKNProjectDocApproval_50018",
+    "name": "Согласование разделов проектной документации об обеспечении сохранности ОКН (Письмо о согласовании проектной документации или ее разделов)",
+    "documentTypeCode": "50018",
+    "parameterTypeCode": "5001801",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "documentdate",
+        "type": "DATETIME",
+        "description": "Дата согласования ДКН",
+        "required": true
+      },
+      {
+        "name": "documentnumber",
+        "type": "STRING",
+        "description": "Номер согласования",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getDZRData_539",
+    "name": "Распоряжение Департамента земельных ресурсов города Москвы",
+    "documentTypeCode": "539",
+    "parameterTypeCode": "53901",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "address_oneline",
+        "type": "STRING",
+        "description": "Текстовое описание\n адреса",
+        "required": true
+      },
+      {
+        "name": "docdate",
+        "type": "DATETIME",
+        "description": "Дата документа",
+        "required": true
+      },
+      {
+        "name": "docnumber",
+        "type": "STRING",
+        "description": "Номер документа",
+        "required": true
+      },
+      {
+        "name": "kadnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": true
+      },
+      {
+        "name": "korpus",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "mosstreet",
+        "type": "STRING",
+        "description": "Улица",
+        "required": true
+      },
+      {
+        "name": "stroen",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "vladennum",
+        "type": "STRING",
+        "description": "Владение",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getApartmentData",
+    "name": "Единый жилищный документ",
+    "documentTypeCode": "760",
+    "parameterTypeCode": "76001",
+    "validityPeriod": 5,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "snils",
+        "type": "STRING",
+        "description": "СНИЛС",
+        "required": false
+      },
+      {
+        "name": "address1_line3",
+        "type": "STRING",
+        "description": "Квартира",
+        "required": true
+      },
+      {
+        "name": "birthdate",
+        "type": "DATETIME",
+        "description": "Дата рождения",
+        "required": false
+      },
+      {
+        "name": "middlename",
+        "type": "STRING",
+        "description": "Отчество",
+        "required": false
+      },
+      {
+        "name": "firstname",
+        "type": "STRING",
+        "description": "Имя",
+        "required": false
+      },
+      {
+        "name": "lastname",
+        "type": "STRING",
+        "description": "Фамилия",
+        "required": false
+      },
+      {
+        "name": "passport_serie",
+        "type": "STRING",
+        "description": "Серия",
+        "required": false
+      },
+      {
+        "name": "passport",
+        "type": "STRING",
+        "description": "Номер",
+        "required": false
+      },
+      {
+        "name": "passport_date",
+        "type": "DATETIME",
+        "description": "Дата выдачи",
+        "required": false
+      },
+      {
+        "name": "doctype",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип удостоверения личности",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "Паспорт гражданина РФ"
+          },
+          {
+            "value": "2",
+            "description": "Военный билет"
+          },
+          {
+            "value": "3",
+            "description": "Удостоверение личности офицера"
+          },
+          {
+            "value": "4",
+            "description": "Справка об освобождении из мест лишения свободы"
+          },
+          {
+            "value": "5",
+            "description": "Иностранный паспорт"
+          },
+          {
+            "value": "7",
+            "description": "Вид на жительство в РФ"
+          },
+          {
+            "value": "8",
+            "description": "Удостоверение беженцев РФ"
+          },
+          {
+            "value": "9",
+            "description": "Свидетельство о регистрации ходатайства иммигранта о признании его беженцем"
+          },
+          {
+            "value": "10",
+            "description": "Временное удостоверение личности гражданина РФ (по форме 2П)"
+          },
+          {
+            "value": "11",
+            "description": "Разрешение на временное проживание"
+          },
+          {
+            "value": "12",
+            "description": "Документ, удостоверяющий личность лица без гражданства"
+          },
+          {
+            "value": "13",
+            "description": "Документ, удостоверяющий личность иностранного гражданина"
+          },
+          {
+            "value": "14",
+            "description": "Свидетельство о рождении"
+          },
+          {
+            "value": "15",
+            "description": "Паспорт СССР"
+          }
+        ]
+      },
+      {
+        "name": "request_id",
+        "type": "STRING",
+        "description": "Идентификатор запроса",
+        "required": false
+      },
+      {
+        "name": "passport_place",
+        "type": "STRING",
+        "description": "Кем выдан",
+        "required": false
+      },
+      {
+        "name": "unom",
+        "type": "STRING",
+        "description": "Адрес БТИ (UNOM)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getConclusionPDData_77135",
+    "name": "Положительное заключение государственной экспертизы проектной документации и результатов инженерных изысканий",
+    "documentTypeCode": "77135",
+    "parameterTypeCode": "7713501",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "date",
+        "type": "DATETIME",
+        "description": "Дата утверждения документа",
+        "required": true
+      },
+      {
+        "name": "regnumber",
+        "type": "STRING",
+        "description": "Реестровый номер заключения",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getConstructionPermission",
+    "name": "Разрешение на строительство объекта",
+    "documentTypeCode": "77143",
+    "parameterTypeCode": "7714301",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "docnumber",
+        "type": "STRING",
+        "description": "Номер разрешения",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "getEGRPNIDataZU",
+    "name": "Выписка из ЕГРПНИ (ЗУ)",
+    "documentTypeCode": "7729",
+    "parameterTypeCode": "772901",
+    "validityPeriod": 10,
+    "forRosreestr": true,
+    "okatoRequired": true,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "cadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": false
+      },
+      {
+        "name": "region",
+        "type": "STRING_DICTIONARY",
+        "description": "Регион",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "50",
+            "description": "Московская область"
+          },
+          {
+            "value": "77",
+            "description": "Москва"
+          }
+        ],
+        "defaultValue": "77"
+      },
+      {
+        "name": "typeobject",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001001000",
+            "description": "Земельный участок"
+          }
+        ],
+        "defaultValue": "002001001000"
+      }
+    ]
+  },
+  {
+    "id": "getEGRPNIData",
+    "name": "Выписка из ЕГРПНИ",
+    "documentTypeCode": "7729",
+    "parameterTypeCode": "772901",
+    "validityPeriod": 10,
+    "forRosreestr": true,
+    "okatoRequired": true,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "address1",
+        "type": "STRING",
+        "description": "Тип адрес.элеманта 1ур",
+        "required": false
+      },
+      {
+        "name": "address2",
+        "type": "STRING",
+        "description": "Тип адрес.элеманта 2ур",
+        "required": false
+      },
+      {
+        "name": "address3",
+        "type": "STRING",
+        "description": "Тип адрес.элеманта 3ур",
+        "required": false
+      },
+      {
+        "name": "adressother",
+        "type": "STRING",
+        "description": "Иное (Адрес)",
+        "required": false
+      },
+      {
+        "name": "apartment",
+        "type": "STRING",
+        "description": "Тип квартиры",
+        "required": false
+      },
+      {
+        "name": "areasunit",
+        "type": "STRING",
+        "description": "Основная площадь и другие площади Единица измерени",
+        "required": false
+      },
+      {
+        "name": "areasvalue",
+        "type": "DECIMAL",
+        "description": "Основная площадь и другие площади Значение площади",
+        "required": false
+      },
+      {
+        "name": "cadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": false
+      },
+      {
+        "name": "codekladr",
+        "type": "STRING",
+        "description": "КЛАДР",
+        "required": false
+      },
+      {
+        "name": "codeokato",
+        "type": "STRING_DICTIONARY",
+        "description": "ОКАТО",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "45000000000",
+            "description": "Город Москва"
+          }
+        ]
+      },
+      {
+        "name": "conditionalcadatralnumber",
+        "type": "STRING",
+        "description": "Условный номер",
+        "required": false
+      },
+      {
+        "name": "dopinfoname",
+        "type": "STRING",
+        "description": "Наименование объекта",
+        "required": false
+      },
+      {
+        "name": "email_subscription",
+        "type": "STRING",
+        "description": "Электронная почта",
+        "required": false
+      },
+      {
+        "name": "enable_subscription",
+        "type": "STRING_DICTIONARY",
+        "description": "Подписка по запросу",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "Включить подписку"
+          },
+          {
+            "value": "2",
+            "description": "Выключить подписку"
+          }
+        ]
+      },
+      {
+        "name": "iddbegrp",
+        "type": "STRING",
+        "description": "Идентификатор в базе данных ЕГПР",
+        "required": false
+      },
+      {
+        "name": "kind_name",
+        "type": "STRING",
+        "description": "Описание типа объекта недвижимости",
+        "required": false
+      },
+      {
+        "name": "locationapartment",
+        "type": "STRING",
+        "description": "Квартира",
+        "required": false
+      },
+      {
+        "name": "locationbuilding",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "locationdistrict",
+        "type": "STRING",
+        "description": "Наименование района в составе АТО",
+        "required": false
+      },
+      {
+        "name": "locationhouse",
+        "type": "STRING",
+        "description": "Дом",
+        "required": false
+      },
+      {
+        "name": "locationother",
+        "type": "STRING",
+        "description": "Неформальное описание",
+        "required": false
+      },
+      {
+        "name": "locationsoviet",
+        "type": "STRING",
+        "description": "Сельсовет",
+        "required": false
+      },
+      {
+        "name": "locationstreet",
+        "type": "STRING",
+        "description": "Улица",
+        "required": false
+      },
+      {
+        "name": "locationstructure",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "naselpunkt",
+        "type": "STRING",
+        "description": "Населенный пункт",
+        "required": false
+      },
+      {
+        "name": "postalcode",
+        "type": "STRING",
+        "description": "Почтовый индекс",
+        "required": false
+      },
+      {
+        "name": "rayon",
+        "type": "STRING",
+        "description": "Район",
+        "required": false
+      },
+      {
+        "name": "region",
+        "type": "STRING_DICTIONARY",
+        "description": "Регион",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "50",
+            "description": "Московская область"
+          },
+          {
+            "value": "77",
+            "description": "Москва"
+          }
+        ],
+        "defaultValue": "77"
+      },
+      {
+        "name": "town",
+        "type": "STRING",
+        "description": "Город",
+        "required": false
+      },
+      {
+        "name": "typebuilding",
+        "type": "STRING_DICTIONARY",
+        "description": "Здание",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "IsNondomestic",
+            "description": "Нежилое здание"
+          },
+          {
+            "value": "IsLiving",
+            "description": "Жилой дом"
+          }
+        ]
+      },
+      {
+        "name": "typedistrict",
+        "type": "STRING",
+        "description": "Тип наименования района в составе АТО",
+        "required": false
+      },
+      {
+        "name": "typenaselpunkt",
+        "type": "STRING",
+        "description": "Тип населенного пункта",
+        "required": false
+      },
+      {
+        "name": "typeobject",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип объекта недвижимости",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "002001001000",
+            "description": "Земельный участок"
+          },
+          {
+            "value": "002001002000",
+            "description": "Здание"
+          },
+          {
+            "value": "002001003000",
+            "description": "Помещение"
+          },
+          {
+            "value": "002001004000",
+            "description": "Сооружение"
+          },
+          {
+            "value": "002001005000",
+            "description": "Объект незавершенного строительства"
+          },
+          {
+            "value": "002001006000",
+            "description": "Предприятие как имущественный комплекс"
+          },
+          {
+            "value": "002001007000",
+            "description": "Участки недр"
+          }
+        ],
+        "defaultValue": "002001002000"
+      },
+      {
+        "name": "typeroom",
+        "type": "STRING_DICTIONARY",
+        "description": "Помещение",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "IsNondomestic",
+            "description": "Нежилое"
+          },
+          {
+            "value": "IsFlat",
+            "description": "Квартира"
+          },
+          {
+            "value": "IsRoom",
+            "description": "Комната"
+          }
+        ]
+      },
+      {
+        "name": "typesoviet",
+        "type": "STRING",
+        "description": "Тип сельсовета",
+        "required": false
+      },
+      {
+        "name": "typestreet",
+        "type": "STRING",
+        "description": "Тип улицы",
+        "required": false
+      },
+      {
+        "name": "typetown",
+        "type": "STRING",
+        "description": "Тип города",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEGRPNIData_77290",
+    "name": "Выписка из ЕГРПНИ 77290",
+    "documentTypeCode": "77290",
+    "parameterTypeCode": "7729001",
+    "validityPeriod": 10,
+    "forRosreestr": true,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "typeobject",
+        "type": "STRING",
+        "description": "Тип объекта недвижимости",
+        "required": true,
+        "defaultValue": "002001002000"
+      },
+      {
+        "name": "iddbegrp",
+        "type": "STRING",
+        "description": "Идентификатор в базе данных ЕГПР",
+        "required": false
+      },
+      {
+        "name": "cadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": false
+      },
+      {
+        "name": "areasunit",
+        "type": "STRING",
+        "description": "Основная площадь и другие площади Единица измерени",
+        "required": false
+      },
+      {
+        "name": "dopinfoname",
+        "type": "STRING",
+        "description": "Наименование объекта",
+        "required": false
+      },
+      {
+        "name": "typebuilding",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип здания",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "IsNondomestic",
+            "description": "Нежилое здание"
+          },
+          {
+            "value": "IsLiving",
+            "description": "Жилой дом"
+          }
+        ]
+      },
+      {
+        "name": "conditionalcadatralnumber",
+        "type": "STRING",
+        "description": "Условный номер",
+        "required": false
+      },
+      {
+        "name": "typeroom",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип помещения",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "IsNondomestic",
+            "description": "Нежилое"
+          },
+          {
+            "value": "IsFlat",
+            "description": "Квартира"
+          },
+          {
+            "value": "IsRoom",
+            "description": "Комната"
+          }
+        ]
+      },
+      {
+        "name": "region",
+        "type": "STRING",
+        "description": "Регион",
+        "required": true,
+        "defaultValue": "77"
+      },
+      {
+        "name": "codeokato",
+        "type": "STRING",
+        "description": "Код ОКАТО",
+        "required": false
+      },
+      {
+        "name": "codekladr",
+        "type": "STRING",
+        "description": "Код КЛАДР",
+        "required": false
+      },
+      {
+        "name": "postalcode",
+        "type": "STRING",
+        "description": "Почтовый индекс",
+        "required": false
+      },
+      {
+        "name": "locationdistrict",
+        "type": "STRING",
+        "description": "Район",
+        "required": false
+      },
+      {
+        "name": "typedistrict",
+        "type": "STRING",
+        "description": "Тип района",
+        "required": false
+      },
+      {
+        "name": "town",
+        "type": "STRING",
+        "description": "Муниципальное образование (например, Город)",
+        "required": false
+      },
+      {
+        "name": "typetown",
+        "type": "STRING",
+        "description": "Тип муниципального образования",
+        "required": false
+      },
+      {
+        "name": "rayon",
+        "type": "STRING",
+        "description": "Городской район",
+        "required": false
+      },
+      {
+        "name": "typerayon",
+        "type": "STRING",
+        "description": "Тип городского район",
+        "required": false
+      },
+      {
+        "name": "locationsoviet",
+        "type": "STRING",
+        "description": "Сельсовет",
+        "required": false
+      },
+      {
+        "name": "typesoviet",
+        "type": "STRING",
+        "description": "Тип сельсовета",
+        "required": false
+      },
+      {
+        "name": "naselpunkt",
+        "type": "STRING",
+        "description": "Населенный пункт",
+        "required": false
+      },
+      {
+        "name": "typenaselpunkt",
+        "type": "STRING",
+        "description": "Тип населенного пункта",
+        "required": false
+      },
+      {
+        "name": "locationstreet",
+        "type": "STRING",
+        "description": "Улица",
+        "required": false
+      },
+      {
+        "name": "typestreet",
+        "type": "STRING",
+        "description": "Тип улицы",
+        "required": false
+      },
+      {
+        "name": "locationhouse",
+        "type": "STRING",
+        "description": "Дом",
+        "required": false
+      },
+      {
+        "name": "address1",
+        "type": "STRING",
+        "description": "Тип дома",
+        "required": false
+      },
+      {
+        "name": "locationbuilding",
+        "type": "STRING",
+        "description": "Корпус",
+        "required": false
+      },
+      {
+        "name": "address2",
+        "type": "STRING",
+        "description": "Тип корпуса",
+        "required": false
+      },
+      {
+        "name": "locationstructure",
+        "type": "STRING",
+        "description": "Строение",
+        "required": false
+      },
+      {
+        "name": "address3",
+        "type": "STRING",
+        "description": "Тип строения",
+        "required": false
+      },
+      {
+        "name": "locationapartment",
+        "type": "STRING",
+        "description": "Квартира",
+        "required": false
+      },
+      {
+        "name": "apartment",
+        "type": "STRING",
+        "description": "Тип квартиры",
+        "required": false
+      },
+      {
+        "name": "adressother",
+        "type": "STRING",
+        "description": "Иное (Адрес)",
+        "required": false
+      },
+      {
+        "name": "locationother",
+        "type": "STRING",
+        "description": "Неформальное описание",
+        "required": false
+      },
+      {
+        "name": "email_subscription",
+        "type": "STRING",
+        "description": "Электронная почта",
+        "required": false
+      },
+      {
+        "name": "kind_name",
+        "type": "STRING",
+        "description": "Описание типа объекта недвижимости",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEGRPNIData_77290_ZU",
+    "name": "Выписка из ЕГРПНИ 77290 (ЗУ)",
+    "documentTypeCode": "77290",
+    "parameterTypeCode": "7729001",
+    "validityPeriod": 10,
+    "forRosreestr": true,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "typeobject",
+        "type": "STRING",
+        "description": "Тип объекта недвижимости",
+        "required": true,
+        "defaultValue": "002001001000"
+      },
+      {
+        "name": "cadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": false
+      },
+      {
+        "name": "region",
+        "type": "STRING",
+        "description": "Регион",
+        "required": true,
+        "defaultValue": "77"
+      }
+    ]
+  },
+  {
+    "id": "getGPZUData_7734",
+    "name": "Градостроительный план земельного участка",
+    "documentTypeCode": "7734",
+    "parameterTypeCode": "773401",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Земельные участки",
+    "requestParameters": [
+      {
+        "name": "docnum",
+        "type": "STRING",
+        "description": "Регистрационный номер документа",
+        "required": false
+      },
+      {
+        "name": "cadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер земельного участка",
+        "required": false
+      },
+      {
+        "name": "docdate",
+        "type": "DATETIME",
+        "description": "Дата регистрации документа",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getAGRData_7770",
+    "name": "Свидетельство об утверждении архитектурно-градостроительного решения",
+    "documentTypeCode": "7770",
+    "parameterTypeCode": "777001",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Объекты",
+    "requestParameters": [
+      {
+        "name": "docdate",
+        "type": "STRING",
+        "description": "Дата регистрации документа",
+        "required": false
+      },
+      {
+        "name": "docnum",
+        "type": "STRING",
+        "description": "Регистрационный номер документа",
+        "required": false
+      },
+      {
+        "name": "cadastralnumber",
+        "type": "STRING",
+        "description": "Кадастровый номер",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEGRIPData",
+    "name": "Выписка из ЕГРИП (краткая)",
+    "documentTypeCode": "783",
+    "parameterTypeCode": "78301",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "inn",
+        "type": "STRING",
+        "description": "ИНН",
+        "required": false
+      },
+      {
+        "name": "ogrn",
+        "type": "STRING",
+        "description": "ОГРН",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getSNILSExtended",
+    "name": "Предоставление СНИЛС застрахованного лица с учётом дополнительных сведений о месте рождения, документе, удостоверяющем личность",
+    "documentTypeCode": "8255",
+    "parameterTypeCode": "825501",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Физ.лица",
+    "requestParameters": [
+      {
+        "name": "birthdate",
+        "type": "DATETIME",
+        "description": "Дата рождения",
+        "required": true
+      },
+      {
+        "name": "firstname",
+        "type": "STRING",
+        "description": "Имя",
+        "required": true
+      },
+      {
+        "name": "gendercode",
+        "type": "STRING_DICTIONARY",
+        "description": "Пол",
+        "required": true,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "мужской"
+          },
+          {
+            "value": "2",
+            "description": "женский"
+          }
+        ]
+      },
+      {
+        "name": "lastname",
+        "type": "STRING",
+        "description": "Фамилия",
+        "required": true
+      },
+      {
+        "name": "middlename",
+        "type": "STRING",
+        "description": "Отчество",
+        "required": false
+      },
+      {
+        "name": "placetype",
+        "type": "STRING",
+        "description": "Тип места рождения",
+        "required": false
+      },
+      {
+        "name": "settlement",
+        "type": "STRING",
+        "description": "Город рождения",
+        "required": false
+      },
+      {
+        "name": "district",
+        "type": "STRING",
+        "description": "Район рождения",
+        "required": false
+      },
+      {
+        "name": "region",
+        "type": "STRING",
+        "description": "Регион рождения",
+        "required": false
+      },
+      {
+        "name": "country",
+        "type": "STRING",
+        "description": "Страна рождения",
+        "required": false
+      },
+      {
+        "name": "doc_type",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип документа",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "Паспорт гражданина РФ"
+          },
+          {
+            "value": "2",
+            "description": "Паспорт иностранного гражданина"
+          },
+          {
+            "value": "3",
+            "description": "Вид на жительство в РФ"
+          },
+          {
+            "value": "4",
+            "description": "Загранпаспорт"
+          },
+          {
+            "value": "5",
+            "description": "Военный билет"
+          },
+          {
+            "value": "6",
+            "description": "Паспорт моряка"
+          },
+          {
+            "value": "7",
+            "description": "Паспорт СССР"
+          },
+          {
+            "value": "8",
+            "description": "Свидетельство о рождении"
+          },
+          {
+            "value": "9",
+            "description": "Водительское удостоверение РФ"
+          },
+          {
+            "value": "10",
+            "description": "Справка об освобождении"
+          },
+          {
+            "value": "11",
+            "description": "Справка об утере паспорта"
+          },
+          {
+            "value": "12",
+            "description": "Справка о регистрации по форме 9"
+          },
+          {
+            "value": "13",
+            "description": "Временное удостоверение личности гражданина РФ по форме 2П"
+          }
+        ]
+      },
+      {
+        "name": "series",
+        "type": "STRING",
+        "description": "Серия",
+        "required": false
+      },
+      {
+        "name": "number",
+        "type": "STRING",
+        "description": "Номер",
+        "required": false
+      },
+      {
+        "name": "issuedate",
+        "type": "DATETIME",
+        "description": "Дата выдачи",
+        "required": false
+      },
+      {
+        "name": "issuer",
+        "type": "STRING",
+        "description": "Кем выдан",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEGRULData_2017",
+    "name": "Выписка из ЕГРЮЛ по запросам органов государственной власти (СМЭВ 3)",
+    "documentTypeCode": "89004",
+    "parameterTypeCode": "8900401",
+    "validityPeriod": 5,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "inn",
+        "type": "STRING",
+        "description": "ИНН",
+        "required": false
+      },
+      {
+        "name": "ogrn",
+        "type": "STRING",
+        "description": "ОГРН",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getEGRIPData_2017",
+    "name": "Выписка из ЕГРИП по запросам органов государственной власти (СМЭВ 3)",
+    "documentTypeCode": "89005",
+    "parameterTypeCode": "8900501",
+    "validityPeriod": 5,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "subject": "Организации",
+    "requestParameters": [
+      {
+        "name": "inn",
+        "type": "STRING",
+        "description": "ИНН",
+        "required": false
+      },
+      {
+        "name": "ogrnip",
+        "type": "STRING",
+        "description": "ОГРНИП",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "string",
+    "name": "string",
+    "documentTypeCode": "string",
+    "parameterTypeCode": "string",
+    "validityPeriod": 0,
+    "forRosreestr": true,
+    "okatoRequired": true,
+    "forRosreestr2018": true,
+    "subject": "string",
+    "egrnActionCode": "string",
+    "egrnStatementType": "string",
+    "egrnRequestType": "string",
+    "requestParameters": [
+      {
+        "name": "string",
+        "type": "STRING",
+        "description": "string",
+        "required": true,
+        "defaultValue": "string"
+      }
+    ]
+  }
+]

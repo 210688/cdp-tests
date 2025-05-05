@@ -1,0 +1,12 @@
+{
+  "id": "04b43261-3e26-43e2-9ecf-3b245e09cb90",
+  "parentId": "cad7cb65-162b-43c5-9cf2-4924a7fdd625",
+  "path": "/ИС АВТОТЕСТ (stage)/atr",
+  "name": "atr",
+  "attrs": {
+    "folderTypeID": "default",
+    "folderEntityID": "0",
+    "description": "TESTOV",
+    "folderIsHidden": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "ackDate": "2024-05-06T12:32:18.858Z",
+  "busMessageId": 0,
+  "documentTypeCode": "string",
+  "egrnRequest": "string",
+  "gfCode": "string",
+  "guCode": "string",
+  "id": "string",
+  "includeBinaryView": true,
+  "ochdBrFolderGuid": "string",
+  "ochdFolderGuid": "string",
+  "orgProfile": "string",
+  "requestDate": "2024-05-06T12:32:18.858Z",
+  "requestName": "string",
+  "requestNumber": "string",
+  "requestParameters": [
+    {
+      "description": "string",
+      "name": "string",
+      "value": "string",
+      "valueDescription": "string",
+      "valueXml": "string"
+    }
+  ],
+  "requestSubject": "string",
+  "requestType": "string",
+  "responseDate": "2024-05-06T12:32:18.858Z",
+  "responseOchdPosted": true,
+  "serviceNumber": "string",
+  "statusCode": 0,
+  "statusDescription": "string",
+  "taskNumber": "string",
+  "userFio": "string",
+  "userLogin": "string"
+}

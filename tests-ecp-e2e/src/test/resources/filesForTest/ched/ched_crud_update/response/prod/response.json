@@ -1,0 +1,87 @@
+{
+  "id": "00d8a7a3-b31b-41a0-9cdc-e93f20a2c74b",
+  "downloadAsync": {
+    "documentID": "00d8a7a3-b31b-41a0-9cdc-e93f20a2c74b",
+    "download": {
+      "docHeader": {
+        "system": "OASI",
+        "dateRequest": "2025-02-21T15:30:41.115"
+      },
+      "filesDownload": {
+        "store": "GU_DOCS",
+        "file": [
+          {
+            "fileId": "352a2820-44a3-4c06-80a8-ce8cb4248508",
+            "externalId": "b4eb106a-9678-4a62-9f98-286e44fcc6be"
+          },
+          {
+            "fileId": "b03e3641-5b18-49bb-b68d-980ddf637c5e",
+            "externalId": "b4eb106a-9678-4a62-9f98-286e44fcc6be"
+          },
+          {
+            "fileId": "ad5c7bc5-5607-4af4-a4b4-a5a085803bb6",
+            "externalId": "b4eb106a-9678-4a62-9f98-286e44fcc6be"
+          },
+          {
+            "fileId": "8fd1a174-2dfe-4324-959f-71ac2f0be138",
+            "externalId": "b4eb106a-9678-4a62-9f98-286e44fcc6be"
+          },
+          {
+            "fileId": "24537f3c-c6e3-40cc-ac30-5243765c0d64",
+            "externalId": "b4eb106a-9678-4a62-9f98-286e44fcc6be"
+          }
+        ],
+        "folderId": "772e13f8-3055-4eb8-855d-493e7c9fcc35"
+      }
+    },
+    "result": {
+      "status": {
+        "status": "SUCCESS"
+      },
+      "files": {
+        "filesResult": [
+          {
+            "status": {
+              "status": "SUCCESS"
+            },
+            "store": "GU_DOCS",
+            "fileChedId": "352a2820-44a3-4c06-80a8-ce8cb4248508",
+            "fileAlfId": "8414c684-392a-43ed-bed7-6dcbf55edaca;1.0"
+          },
+          {
+            "status": {
+              "status": "SUCCESS"
+            },
+            "store": "GU_DOCS",
+            "fileChedId": "b03e3641-5b18-49bb-b68d-980ddf637c5e",
+            "fileAlfId": "b1462334-6ca6-4f88-81fd-36a0499f2268;1.0"
+          },
+          {
+            "status": {
+              "status": "SUCCESS"
+            },
+            "store": "GU_DOCS",
+            "fileChedId": "ad5c7bc5-5607-4af4-a4b4-a5a085803bb6",
+            "fileAlfId": "89f5e393-fca9-4edd-8264-ef72157119e3;1.0"
+          },
+          {
+            "status": {
+              "status": "SUCCESS"
+            },
+            "store": "GU_DOCS",
+            "fileChedId": "8fd1a174-2dfe-4324-959f-71ac2f0be138",
+            "fileAlfId": "ba25b547-620c-455a-b3e1-5945dd355fc2;1.0"
+          },
+          {
+            "status": {
+              "status": "SUCCESS"
+            },
+            "store": "GU_DOCS",
+            "fileChedId": "24537f3c-c6e3-40cc-ac30-5243765c0d64",
+            "fileAlfId": "1a1eec19-5c0f-4d56-913d-bdc30bfcefc1;1.0"
+          }
+        ]
+      }
+    }
+  }
+}

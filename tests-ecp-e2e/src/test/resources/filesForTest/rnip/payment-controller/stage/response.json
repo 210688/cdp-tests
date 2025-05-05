@@ -1,0 +1,139 @@
+[
+  {
+    "id": "1125cb08-32b5-4bb4-bb2c-47dd6515d48e",
+    "payment": {
+      "documentId": "1125cb08-32b5-4bb4-bb2c-47dd6515d48e",
+      "chargeId": "8e205861-1f27-4a9b-abb7-0a60a8537229",
+      "timestamp": "2021-12-21T00:25:31.299",
+      "paymentId": "10005252320000682806201970777123",
+      "paymentDate": "2021-12-20",
+      "PaymentOrg": {
+        "UFK": "303E1D"
+      },
+      "AccDoc": {
+        "accDocDate": "2020-12-19"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      }
+    }
+  },
+  {
+    "id": "700d6de3-bef3-4799-bd32-322fd9cd81d0",
+    "payment": {
+      "documentId": "700d6de3-bef3-4799-bd32-322fd9cd81d0",
+      "chargeId": "8e205861-1f27-4a9b-abb7-0a60a8537229",
+      "timestamp": "2021-01-21T00:25:31.299",
+      "paymentId": "3303E1D2001202100000000000006145",
+      "paymentDate": "2021-01-20",
+      "PaymentOrg": {
+        "UFK": "303E1D"
+      },
+      "AccDoc": {
+        "accDocDate": "2020-12-19"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      }
+    }
+  },
+  {
+    "id": "741be2b9-c50f-4f92-9b5e-fa8f48a87a15",
+    "payment": {
+      "documentId": "741be2b9-c50f-4f92-9b5e-fa8f48a87a15",
+      "chargeId": "9671dff0-ed89-4804-9422-0d23b9fe9922",
+      "timestamp": "2021-12-21T00:25:31.299",
+      "paymentId": "10005252320000682806201970778123",
+      "paymentDate": "2021-12-20",
+      "PaymentOrg": {
+        "UFK": "303E1D"
+      },
+      "AccDoc": {
+        "accDocDate": "2020-12-19"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      }
+    }
+  },
+  {
+    "id": "7b1f9233-7f3b-40d1-a93b-064273208223",
+    "payment": {
+      "documentId": "7b1f9233-7f3b-40d1-a93b-064273208223",
+      "chargeId": "7255a304-8eee-4bf7-8b4a-4f5c5dcf3790",
+      "timestamp": "2021-01-21T00:19:31.259",
+      "paymentId": "3303E1D2001202100000000000001145",
+      "paymentDate": "2021-01-20",
+      "PaymentOrg": {
+        "UFK": "303E1D"
+      },
+      "AccDoc": {
+        "accDocDate": "2020-12-19"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      }
+    }
+  },
+  {
+    "id": "7ef4676f-091a-4786-846d-e80dc19aec56",
+    "payment": {
+      "documentId": "7ef4676f-091a-4786-846d-e80dc19aec56",
+      "chargeId": "8e205861-1f27-4a9b-abb7-0a60a8537229",
+      "timestamp": "2021-12-21T00:25:31.299",
+      "paymentId": "3303E1D2001202100000000000006145",
+      "paymentDate": "2021-12-20",
+      "PaymentOrg": {
+        "UFK": "303E1D"
+      },
+      "AccDoc": {
+        "accDocDate": "2020-12-19"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      }
+    }
+  },
+  {
+    "id": "ba003406-5d82-4793-8c71-97ae9831cd62",
+    "payment": {
+      "documentId": "ba003406-5d82-4793-8c71-97ae9831cd62",
+      "chargeId": "c2898bc5-c6b5-4a4d-aba7-0647b2cc94a3",
+      "timestamp": "2021-12-17T00:08:46.486",
+      "paymentId": "3303E1D1412202100000137135239001",
+      "paymentDate": "2021-12-14",
+      "PaymentOrg": {
+        "UFK": "303E1D"
+      },
+      "AccDoc": {
+        "accDocDate": "2021-10-12"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      },
+      "amount": "1823000",
+      "chargeUIN": "0355071400000000000200195"
+    }
+  },
+  {
+    "id": "fce3dc43-3cae-4080-8a69-45a4e97cf95c",
+    "payment": {
+      "documentId": "fce3dc43-3cae-4080-8a69-45a4e97cf95c",
+      "chargeId": "9671dff0-ed89-4804-9422-0d23b9fe9922",
+      "timestamp": "2021-01-21T15:55:43.239",
+      "paymentId": "10005252320000682806201970779123",
+      "paymentDate": "2021-12-21",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО \"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "123456",
+        "accDocDate": "2021-12-15"
+      }
+    }
+  }
+]

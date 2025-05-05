@@ -1,0 +1,37 @@
+{
+  "id": "e577ac9b-85d3-40a7-b131-bb42f6a99cfd",
+  "DOCUMENT": {
+    "documentId": "e577ac9b-85d3-40a7-b131-bb42f6a99cfd",
+    "status": {
+      "code": "new",
+      "name": "Заявка подана",
+      "color": "primary"
+    },
+    "systemCode": "COMMON",
+    "regNumber": 1332,
+    "regDate": "2023-10-05T17:26:00.455",
+    "regCreator": {
+      "fio": "Тестов Сергей Аркадьевич"
+    },
+    "regOrganization": {
+      "name": "ООО \"ТЕСТ-С.-ПЕТЕРБУРГ\"",
+      "inn": "7826172863",
+      "ogrn": "1037851060004",
+      "ldapCode": "TOIA",
+      "type": "ul"
+    },
+    "regUsers": [
+      {
+        "lastName": "Тестов",
+        "firstName": "Сергей",
+        "middleName": "Аркадьевич",
+        "snils": "96349335856",
+        "email": "udaltsovandrew@mos.ru",
+        "post": "бухгалтер",
+        "phone": "8921956094",
+        "login": "testov_sa"
+      }
+    ],
+    "regMethod": "login-password"
+  }
+}

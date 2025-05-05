@@ -1,0 +1,37 @@
+{
+  "id": "a6fed4d4-303d-4c4d-87f3-c47625f0c21b",
+  "DOCUMENT": {
+    "documentId": "a6fed4d4-303d-4c4d-87f3-c47625f0c21b",
+    "status": {
+      "code": "reject",
+      "name": "Отказано",
+      "color": "danger"
+    },
+    "systemCode": "COMMON",
+    "regNumber": 1195,
+    "regDate": "2020-09-11T15:44:58.133",
+    "regCreator": {
+      "fio": "Тест Регистрации Пользователя"
+    },
+    "regOrganization": {
+      "name": "Тестовая орг-я",
+      "inn": "5819723594",
+      "ogrn": "1172755768668",
+      "ldapCode": "TOIA"
+    },
+    "regUsers": [
+      {
+        "lastName": "Тест",
+        "firstName": "Регистрации",
+        "middleName": "Пользователя",
+        "snils": "07274183772",
+        "email": "cat9777@yandex.ru",
+        "post": "Тестовая",
+        "phone": "7986785678",
+        "login": "test_rp1",
+        "check": false,
+        "blockReason": "USERMAIL"
+      }
+    ]
+  }
+}

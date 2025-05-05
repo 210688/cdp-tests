@@ -1,0 +1,103 @@
+{
+  "id": "f3faaaca-527c-456a-896d-75cce83d5043",
+  "idDoc": "47f3be21-7a97-4f74-94dd-3b4411c2726b",
+  "docType": "DOWNLOAD",
+  "userName": "reinform_st",
+  "jsonOld": {
+    "id": "47f3be21-7a97-4f74-94dd-3b4411c2726b",
+    "downloadAsync": {
+      "result": {
+        "status": {
+          "status": "WORK"
+        }
+      },
+      "download": {
+        "docHeader": {
+          "system": "OASI",
+          "dateRequest": "2020-10-20T17:06:59.418"
+        },
+        "filesDownload": {
+          "file": [
+            {
+              "fileId": "83EB84B3-C240-4BC1-B612-4FA13A99E9F7",
+              "asgufCode": "11536",
+              "externalId": "54de5140-9d80-4b64-90b9-c82211a1d8f6",
+              "chedDocumentClass": "RefusalToAcceptDocuments"
+            }
+          ],
+          "store": "GU_DOCS",
+          "folderId": "40dfa402-36d8-4bbd-a0f5-7e906e131846"
+        }
+      },
+      "documentID": "47f3be21-7a97-4f74-94dd-3b4411c2726b"
+    }
+  },
+  "md5Old": "5a06fb58115e93fa18e08e1942403e59",
+  "jsonNew": {
+    "id": "47f3be21-7a97-4f74-94dd-3b4411c2726b",
+    "downloadAsync": {
+      "result": {
+        "files": {
+          "filesResult": [
+            {
+              "store": "GU_DOCS",
+              "status": {
+                "status": "SUCCESS"
+              },
+              "fileAlfId": "51ad28c2-0d24-45d7-8ac2-5ead27a8a753;1.0",
+              "fileChedId": "83EB84B3-C240-4BC1-B612-4FA13A99E9F7"
+            }
+          ]
+        },
+        "status": {
+          "status": "SUCCESS"
+        }
+      },
+      "download": {
+        "docHeader": {
+          "system": "OASI",
+          "dateRequest": "2020-10-20T17:06:59.418"
+        },
+        "filesDownload": {
+          "file": [
+            {
+              "fileId": "83EB84B3-C240-4BC1-B612-4FA13A99E9F7",
+              "asgufCode": "11536",
+              "externalId": "54de5140-9d80-4b64-90b9-c82211a1d8f6",
+              "chedDocumentClass": "RefusalToAcceptDocuments"
+            }
+          ],
+          "store": "GU_DOCS",
+          "folderId": "40dfa402-36d8-4bbd-a0f5-7e906e131846"
+        }
+      },
+      "documentID": "47f3be21-7a97-4f74-94dd-3b4411c2726b"
+    }
+  },
+  "md5New": "5c2cfddf25d6ba90077f67bd9819fda5",
+  "jsonPatch": [
+    {
+      "op": "add",
+      "path": "/downloadAsync/result/files",
+      "value": {
+        "filesResult": [
+          {
+            "store": "GU_DOCS",
+            "status": {
+              "status": "SUCCESS"
+            },
+            "fileAlfId": "51ad28c2-0d24-45d7-8ac2-5ead27a8a753;1.0",
+            "fileChedId": "83EB84B3-C240-4BC1-B612-4FA13A99E9F7"
+          }
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/downloadAsync/result/status/status",
+      "value": "SUCCESS"
+    }
+  ],
+  "dateEdit": "2020-10-21T17:32:14.243",
+  "notes": "Update async process"
+}

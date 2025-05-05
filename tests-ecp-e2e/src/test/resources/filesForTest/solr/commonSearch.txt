@@ -1,0 +1,18 @@
+{
+  "common": "string",
+  "fieldList": [
+    "string"
+  ],
+  "filterQuery": [
+    "string"
+  ],
+  "groupResultBy": "BY_CORES",
+  "jsonFacet": "string",
+  "page": 0,
+  "pageSize": 0,
+  "query": "string",
+  "sort": "string",
+  "types": [
+    "string"
+  ]
+}

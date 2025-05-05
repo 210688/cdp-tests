@@ -1,0 +1,13 @@
+{
+  "id": "cc5bf3de-9eb6-4df1-8a6e-ca8b0c326dd6",
+  "parentId": "cad7cb65-162b-43c5-9cf2-4924a7fdd625",
+  "path": "/ИС АВТОТЕСТ (stage)/autotesting7",
+  "name": "autotesting7",
+  "attrs": {
+    "folderTypeID": "string!",
+    "folderEntityID": "string!",
+    "folderSourceReference": "string!",
+    "description": "string!",
+    "folderIsHidden": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "code": "SUBSCRIPTION",
+  "name": "Подписка",
+  "typeClass": "ru.croc.cdp.eventmanager.model.SubscriptionDocument",
+  "rootNodeClass": "ru.croc.cdp.event_manager.Subscription",
+  "schemaName": "Subscription",
+  "virtual": false
+}

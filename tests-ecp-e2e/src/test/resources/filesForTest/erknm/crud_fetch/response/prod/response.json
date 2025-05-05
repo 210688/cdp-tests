@@ -1,0 +1,51 @@
+{
+  "erknmRequest": {
+    "taskId": "9c15804a-3b2c-49e3-805e-8e632abce9bd",
+    "taskNumber": "2048-9000227-010125-000000/22/20",
+    "taskDate": "2022-04-24T17:21:13.449",
+    "expirationDate": "2022-05-04",
+    "busMessageId": 17125664,
+    "orgProfile": "RINRIF",
+    "documentTypeCode": "100097",
+    "documentTypeName": "Корректировка паспорта КНМ в ФГИС ЕРКНМ",
+    "parentFolderId": "3f47208c-941b-4eef-8340-7a5297250de7",
+    "folderId": "11460079-bb5d-49e4-b628-fbeaef82ee43",
+    "includeBinaryView": true,
+    "relatedDocumentId": "70181e35-26b1-4401-b245-0aa92bdc644b",
+    "relatedDocumentTypeCode": "RINRIF_NADZOR_INSPECTIONACT",
+    "filesProcessed": true,
+    "requestDate": "2022-04-24T17:21:15.119",
+    "mqetpmvMessageId": "ID:414d512047553031514d202020202020927160628c5ba02a",
+    "requestParameterXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><ns2:Request xmlns:ns2=\"urn://ru.gov.proc.erknm.communication/6.0.2\" xmlns:ns1=\"urn://ru.gov.proc.erknm.communication/types/6.0.2\"><ns1:Set><ns1:UpdateInspection iGuid=\"52B7E880-8943-4BD6-A947-18C7CD3F881F\"><ns1:ISubjectActInsert numberAct=\"РСН-ТЕСТ-3/22-(0)-0\" creationActDateTime=\"2022-04-24T17:07:00\" holdingDateTime=\"2022-04-24T17:07:00\" fioSigner=\"Абдулбяров Ш.М.\" durationDays=\"1\" durationHours=\"6\" acquaintanceTypeId=\"1\" fioReader=\"Прораб Иванов И. И\" ISubjectGuid=\"2086c5b3-bc99-4c25-a71b-3cc3cc08844e\"><ns1:document documentTypeId=\"124\"><ns1:attachments guid=\"cb513874-c3d9-11ec-88e9-cb275f71f9cf\" fileName=\"Акт_выездной_проверки 65409328F1D74D428D8FCA7D98D0E91F.pdf\"/></ns1:document><ns1:titleSigner dictId=\"003D7CE8-C474-11EB-8529-0242AC130003\" dictVersionId=\"0ae953f7-7d96-1094-817d-e6740b414ef9\"/><ns1:knoInspectors fullName=\"Голованов К.А.\"><ns1:position dictId=\"003D7CE8-C474-11EB-8529-0242AC130003\" dictVersionId=\"0ae953f7-7d96-1094-817d-e64fca5c4c18\"/></ns1:knoInspectors></ns1:ISubjectActInsert></ns1:UpdateInspection></ns1:Set></ns2:Request>",
+    "attachmentFile": [
+      {
+        "fileId": "89de3cda-ee30-4e17-9835-5154c0cb120f",
+        "guid": "cb513874-c3d9-11ec-88e9-cb275f71f9cf",
+        "fileName": "Акт_выездной_проверки 65409328F1D74D428D8FCA7D98D0E91F.pdf",
+        "chedFileId": "ba8a5d01-6383-46a1-9bc7-f85098307b85",
+        "chedDocumentClass": "OtherDocuments"
+      }
+    ],
+    "erknmResponse": [
+      {
+        "messageId": "cd27f438-c3d9-11ec-b343-237dee2415b9",
+        "mqetpmvMessageId": "ID:414d512047553031514d202020202020927160620917a12a",
+        "statusCode": 1003,
+        "statusDate": "2022-04-24T17:21:16",
+        "filesProcessed": true,
+        "busMessageId": 17125666
+      },
+      {
+        "messageId": "cd27f438-c3d9-11ec-b343-237dee2415b9",
+        "mqetpmvMessageId": "ID:414d512047553031514d20202020202092716062c7919c2a",
+        "statusCode": 1004,
+        "statusDate": "2022-04-24T17:22:08",
+        "filesProcessed": true,
+        "busMessageId": 17125669,
+        "resultXmlView": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ns6:Response xmlns:ns6=\"urn://ru.gov.proc.erknm.communication/6.0.2\"><erknm_types:Set xmlns:erknm_types=\"urn://ru.gov.proc.erknm.communication/types/6.0.2\"><erknm_types:UpdateInspection guid=\"52B7E880-8943-4BD6-A947-18C7CD3F881F\"><erknm_types:RequestStatus>SUCCESS</erknm_types:RequestStatus><erknm_types:Inspection erknmId=\"77220927700001953510\" iGuid=\"52B7E880-8943-4BD6-A947-18C7CD3F881F\"><erknm_types:ISubjectActValidationResponse ISubjectGuid=\"2086C5B3-BC99-4C25-A71B-3CC3CC08844E\" guid=\"C0F2D2CF-022C-4335-8F2B-57C850DA839C\"/></erknm_types:Inspection></erknm_types:UpdateInspection></erknm_types:Set></ns6:Response>"
+      }
+    ]
+  },
+  "folderId": "11460079-bb5d-49e4-b628-fbeaef82ee43",
+  "id": "9c15804a-3b2c-49e3-805e-8e632abce9bd"
+}

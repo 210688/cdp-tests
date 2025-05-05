@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://ru.reinform.cdp.catalogs/publish" targetNamespace="http://ru.reinform.cdp.catalogs/publish">
+    <xs:element name="publish">
+      <xs:annotation>
+        <xs:documentation>Информация по процессам публикации</xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+        <xs:sequence>
+          <xs:element name="documentID" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Системный идентификатор документа</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="catalogSupplier" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Код источника для входящих данных</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="catalogRecipient" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Код источника для исходящих данных</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="catalogCode" type="xs:int">
+            <xs:annotation>
+              <xs:documentation>Код каталога</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="catalogName" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Наименование каталога</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="userGroup" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Группа пользователей</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="entryIds" type="xs:string" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>Список идентификаторов записей каталога</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="publishProcessId" type="xs:string" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>Ид процесса публикации</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="completed" type="xs:boolean" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>Завершен процесса публикации</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>

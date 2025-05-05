@@ -1,0 +1,19 @@
+{
+  "id": "7b1f9233-7f3b-40d1-a93b-064273208223",
+  "payment": {
+    "AccDoc": {
+      "accDocDate": "2020-12-19"
+    },
+    "chargeId": "7255a304-8eee-4bf7-8b4a-4f5c5dcf3790",
+    "paymentId": "3303E1D2001202100000000000001145",
+    "timestamp": "2021-01-21T00:19:31.259",
+    "PaymentOrg": {
+      "UFK": "303E1D"
+    },
+    "documentId": "7b1f9233-7f3b-40d1-a93b-064273208223",
+    "paymentDate": "2021-01-20",
+    "ChangeStatus": {
+      "meaning": "1"
+    }
+  }
+}

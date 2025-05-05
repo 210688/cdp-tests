@@ -1,0 +1,14 @@
+{
+  "id": "2c49988d-8519-409c-b31a-0f14621c4069",
+  "catalog": {
+    "documentId": "2c49988d-8519-409c-b31a-0f14621c4069",
+    "documentStatus": "ACTIVE",
+    "documentStatusDate": "2021-12-14T14:27:04.898",
+    "senderIdentifier": "362dfa",
+    "senderRole": "1",
+    "name": "Каталог государственных услуг Комитета по архитектуре и градостроительству города Москвы",
+    "revisionDate": "2021-12-14",
+    "version": "2.4.0",
+    "systemCode": "OASI"
+  }
+}

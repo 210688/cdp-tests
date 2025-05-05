@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified"
+		   xmlns="http://www.cdp.croc.ru/event-manager"
+		   targetNamespace="http://www.cdp.croc.ru/event-manager">
+    <xs:element name="Subscription">
+      <xs:annotation>
+        <xs:documentation>Сведения о подписке на событие</xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+        <xs:sequence>
+          <xs:element name="versionXSD" type="xs:string" fixed="1.0" nillable="false">
+            <xs:annotation>
+              <xs:documentation>Версия XSD схемы</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="folderGUID" type="xs:string" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>Идентификатор папки</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="documentID" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Системный идентификатор документа</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="SubscriptionData" type="subscriptionType"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:element>
+    <xs:complexType name="subscriptionType">
+      <xs:annotation>
+        <xs:documentation>Тип - Сведения о подписке на событие</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+        <xs:element name="subscriptionID" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>ID подписки</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="subscriptionTypeCode" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Код типа подписки из справочника</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="subscriptionDate" type="xs:date" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Дата подписки</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="subscriberCode" type="xs:string" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Код подписчика из справочника</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="approved" type="xs:boolean" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Флаг согласованности подписки</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="user" type="xs:string" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Логин пользователя, создавшего подписку</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="fileId" type="xs:string" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Id приложенного файла в filestore</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="reason" type="xs:string" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Обоснование</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="archive" type="xs:boolean">
+          <xs:annotation>
+            <xs:documentation>Архивная запись</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="archiveReason" type="xs:string" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Обоснование архивности</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="archiveDate" type="xs:dateTime" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Дата архивирования</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="archiveUser" type="xs:string" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Логин пользователя, заархивировавшего подписку</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:schema>

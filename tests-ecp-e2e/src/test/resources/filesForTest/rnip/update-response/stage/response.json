@@ -1,0 +1,29 @@
+{
+  "id": "cbe429e3-2c8c-4963-9c03-5bf9eae81874",
+  "charge": {
+    "documentId": "cbe429e3-2c8c-4963-9c03-5bf9eae81874",
+    "serviceId": "54742502-41b9-44eb-9eb0-df8af59360a2",
+    "documentStatus": "SEND_NEW",
+    "documentStatusDate": "2019-07-12T09:55:15.735",
+    "serviceCode": "AAAA362DFA0000102051",
+    "Payer": {
+      "payerIdentifier": "1140000000011329708745",
+      "payerName": "TEST CHARGE"
+    },
+    "BudgetIndex": {
+      "status": "24",
+      "paytReason": "0",
+      "taxPeriod": "0",
+      "taxDocNumber": "0",
+      "taxDocDate": "0"
+    },
+    "ChangeStatus": {
+      "meaning": "1"
+    },
+    "supplierBillID": "035",
+    "billDate": "2024-04-10",
+    "validUntil": "2024-04-10",
+    "totalAmount": 564,
+    "purpose": "Тестовое новое начисление"
+  }
+}

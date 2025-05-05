@@ -1,0 +1,19 @@
+{
+    "folderId": "0796d20c-8d66-4394-80f2-55998833b7d6",
+    "id": "63871a01-dd47-4586-aeb1-1de16d9be961",
+    "Subscription": {
+        "folderGUID": "0796d20c-8d66-4394-80f2-55998833b7d6",
+        "documentID": "63871a01-dd47-4586-aeb1-1de16d9be961",
+        "SubscriptionData": {
+            "subscriptionTypeCode": "oasi_agr_inwork",
+            "subscriptionDate": "2025-02-03",
+            "subscriberCode": "UGD_NSI",
+            "user": "serviceuser_autotest",
+            "reason": "Прием решений из агр",
+            "archive": true,
+            "archiveReason": "{}",
+            "archiveDate": "2025-02-03T22:03:38.182",
+            "archiveUser": "serviceuser_autotest"
+        }
+    }
+}

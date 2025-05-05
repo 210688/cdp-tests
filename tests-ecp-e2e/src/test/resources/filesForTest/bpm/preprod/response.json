@@ -1,0 +1,287 @@
+[
+    {
+      "id": "135471",
+      "url": "http://app.ingress.local/runtime/tasks/135471",
+        "owner": null,
+        "assignee": null,
+        "delegationState": null,
+      "name": "Согласовать права доступа",
+        "description": null,
+      "createTime": "2019-12-03T10:58:30.849+03:00",
+      "dueDate": "2019-12-06T15:45:00.000+03:00",
+        "priority": 50,
+        "suspended": false,
+      "taskDefinitionKey": "coordinateUserPermissions",
+        "tenantId": "",
+        "category": null,
+      "formKey": "coordinateUserPermissions",
+        "parentTaskId": null,
+        "parentTaskUrl": null,
+      "executionId": "135459",
+      "executionUrl": "http://app.ingress.local/runtime/executions/135459",
+      "processInstanceId": "135459",
+      "processInstanceUrl": "http://app.ingress.local/runtime/process-instances/135459",
+      "processDefinitionId": "sysaccess_SetUsersPermission:1:135008",
+      "processDefinitionUrl": "http://app.ingress.local/repository/process-definitions/sysaccess_SetUsersPermission:1:135008",
+        "variables": [
+            {
+                "name": "EntityIdVar",
+                "type": "string",
+              "value": "2fe65875-e945-4073-8772-308c08eb35f5",
+                "scope": "global"
+            },
+            {
+              "name": "ResponsibleVar",
+                "type": "string",
+              "value": "SYS_MANAGEMENT_ACCESS_OPERATOR_OASI",
+                "scope": "global"
+            },
+            {
+              "name": "Automatic",
+                "type": "boolean",
+                "value": true,
+                "scope": "global"
+            },
+            {
+                "name": "GroupTaskLocalVar",
+                "type": "string",
+              "value": "SYS_MANAGEMENT_ACCESS_OPERATOR_OASI",
+                "scope": "local"
+            }
+        ],
+        "myTask": true,
+        "delegators": null,
+        "delegator": null,
+        "delegatorFio": null,
+        "candidateUsers": null,
+        "candidateGroups": null
+    },
+    {
+      "id": "135624",
+      "url": "http://app.ingress.local/runtime/tasks/135624",
+        "owner": null,
+        "assignee": null,
+        "delegationState": null,
+      "name": "Согласовать права доступа",
+        "description": null,
+      "createTime": "2019-12-03T14:07:59.746+03:00",
+      "dueDate": "2019-12-06T15:45:00.000+03:00",
+        "priority": 50,
+        "suspended": false,
+      "taskDefinitionKey": "coordinateUserPermissions",
+        "tenantId": "",
+        "category": null,
+      "formKey": "coordinateUserPermissions",
+        "parentTaskId": null,
+        "parentTaskUrl": null,
+      "executionId": "135612",
+      "executionUrl": "http://app.ingress.local/runtime/executions/135612",
+      "processInstanceId": "135612",
+      "processInstanceUrl": "http://app.ingress.local/runtime/process-instances/135612",
+      "processDefinitionId": "sysaccess_SetUsersPermission:1:135008",
+      "processDefinitionUrl": "http://app.ingress.local/repository/process-definitions/sysaccess_SetUsersPermission:1:135008",
+        "variables": [
+            {
+                "name": "EntityIdVar",
+                "type": "string",
+              "value": "f8041c36-f112-45f6-9c55-3312bf7c053c",
+                "scope": "global"
+            },
+            {
+              "name": "ResponsibleVar",
+                "type": "string",
+              "value": "SYS_MANAGEMENT_ACCESS_OPERATOR_OASI",
+                "scope": "global"
+            },
+            {
+              "name": "Automatic",
+                "type": "boolean",
+                "value": true,
+                "scope": "global"
+            },
+            {
+                "name": "GroupTaskLocalVar",
+                "type": "string",
+              "value": "SYS_MANAGEMENT_ACCESS_OPERATOR_OASI",
+                "scope": "local"
+            }
+        ],
+        "myTask": true,
+        "delegators": null,
+        "delegator": null,
+        "delegatorFio": null,
+        "candidateUsers": null,
+        "candidateGroups": null
+    },
+    {
+      "id": "140849",
+      "url": "http://app.ingress.local/runtime/tasks/140849",
+        "owner": null,
+        "assignee": null,
+        "delegationState": null,
+      "name": "Согласовать права доступа",
+        "description": null,
+      "createTime": "2019-12-14T21:18:17.970+03:00",
+      "dueDate": "2019-12-18T17:00:00.000+03:00",
+        "priority": 50,
+        "suspended": false,
+      "taskDefinitionKey": "coordinateUserPermissions",
+        "tenantId": "",
+        "category": null,
+      "formKey": "coordinateUserPermissions",
+        "parentTaskId": null,
+        "parentTaskUrl": null,
+      "executionId": "140837",
+      "executionUrl": "http://app.ingress.local/runtime/executions/140837",
+      "processInstanceId": "140837",
+      "processInstanceUrl": "http://app.ingress.local/runtime/process-instances/140837",
+      "processDefinitionId": "sysaccess_SetUsersPermission:1:135008",
+      "processDefinitionUrl": "http://app.ingress.local/repository/process-definitions/sysaccess_SetUsersPermission:1:135008",
+        "variables": [
+            {
+                "name": "EntityIdVar",
+                "type": "string",
+              "value": "1f4b842d-4b1f-4f80-a2d0-014be201c508",
+                "scope": "global"
+            },
+            {
+              "name": "ResponsibleVar",
+                "type": "string",
+              "value": "SYS_MANAGEMENT_ACCESS_OPERATOR_OASI",
+                "scope": "global"
+            },
+            {
+              "name": "Automatic",
+                "type": "boolean",
+              "value": true,
+                "scope": "global"
+            },
+            {
+                "name": "GroupTaskLocalVar",
+                "type": "string",
+              "value": "SYS_MANAGEMENT_ACCESS_OPERATOR_OASI",
+                "scope": "local"
+            }
+        ],
+        "myTask": true,
+        "delegators": null,
+        "delegator": null,
+        "delegatorFio": null,
+        "candidateUsers": null,
+        "candidateGroups": null
+    },
+    {
+      "id": "157537",
+      "url": "http://app.ingress.local/runtime/tasks/157537",
+        "owner": null,
+        "assignee": null,
+        "delegationState": null,
+      "name": "Согласовать права доступа",
+        "description": null,
+      "createTime": "2020-02-03T16:32:12.422+03:00",
+        "dueDate": "2020-02-06T17:00:00.000+03:00",
+        "priority": 50,
+        "suspended": false,
+      "taskDefinitionKey": "coordinateUserPermissions",
+        "tenantId": "",
+        "category": null,
+      "formKey": "coordinateUserPermissions",
+        "parentTaskId": null,
+        "parentTaskUrl": null,
+      "executionId": "157525",
+      "executionUrl": "http://app.ingress.local/runtime/executions/157525",
+      "processInstanceId": "157525",
+      "processInstanceUrl": "http://app.ingress.local/runtime/process-instances/157525",
+      "processDefinitionId": "sysaccess_SetUsersPermission:1:135008",
+      "processDefinitionUrl": "http://app.ingress.local/repository/process-definitions/sysaccess_SetUsersPermission:1:135008",
+        "variables": [
+            {
+                "name": "EntityIdVar",
+                "type": "string",
+              "value": "9feb8126-525a-41ab-addd-bbc76b9c1a84",
+                "scope": "global"
+            },
+            {
+              "name": "ResponsibleVar",
+                "type": "string",
+              "value": "SYS_MANAGEMENT_ACCESS_OPERATOR_OASI",
+                "scope": "global"
+            },
+            {
+              "name": "Automatic",
+                "type": "boolean",
+                "value": true,
+                "scope": "global"
+            },
+            {
+                "name": "GroupTaskLocalVar",
+                "type": "string",
+              "value": "SYS_MANAGEMENT_ACCESS_OPERATOR_OASI",
+                "scope": "local"
+            }
+        ],
+        "myTask": true,
+        "delegators": null,
+        "delegator": null,
+        "delegatorFio": null,
+        "candidateUsers": null,
+        "candidateGroups": null
+    },
+    {
+      "id": "157561",
+      "url": "http://app.ingress.local/runtime/tasks/157561",
+        "owner": null,
+        "assignee": null,
+        "delegationState": null,
+      "name": "Согласовать права доступа",
+        "description": null,
+      "createTime": "2020-02-03T17:01:18.298+03:00",
+      "dueDate": "2020-02-06T17:00:00.000+03:00",
+        "priority": 50,
+        "suspended": false,
+      "taskDefinitionKey": "coordinateUserPermissions",
+        "tenantId": "",
+        "category": null,
+      "formKey": "coordinateUserPermissions",
+        "parentTaskId": null,
+        "parentTaskUrl": null,
+      "executionId": "157549",
+      "executionUrl": "http://app.ingress.local/runtime/executions/157549",
+      "processInstanceId": "157549",
+      "processInstanceUrl": "http://app.ingress.local/runtime/process-instances/157549",
+      "processDefinitionId": "sysaccess_SetUsersPermission:1:135008",
+      "processDefinitionUrl": "http://app.ingress.local/repository/process-definitions/sysaccess_SetUsersPermission:1:135008",
+        "variables": [
+            {
+                "name": "EntityIdVar",
+                "type": "string",
+              "value": "590e2abb-903e-460d-a648-f54b83290136",
+                "scope": "global"
+            },
+            {
+              "name": "ResponsibleVar",
+                "type": "string",
+              "value": "SYS_MANAGEMENT_ACCESS_OPERATOR_OASI",
+                "scope": "global"
+            },
+            {
+              "name": "Automatic",
+                "type": "boolean",
+                "value": true,
+                "scope": "global"
+            },
+            {
+                "name": "GroupTaskLocalVar",
+                "type": "string",
+              "value": "SYS_MANAGEMENT_ACCESS_OPERATOR_OASI",
+                "scope": "local"
+            }
+        ],
+        "myTask": true,
+        "delegators": null,
+        "delegator": null,
+        "delegatorFio": null,
+        "candidateUsers": null,
+        "candidateGroups": null
+    }
+]

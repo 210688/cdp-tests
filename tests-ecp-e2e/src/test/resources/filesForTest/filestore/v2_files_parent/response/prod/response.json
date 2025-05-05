@@ -1,0 +1,12 @@
+{
+  "id": "1819245c-2422-43d2-881f-46b5ab0d1a19",
+  "parentId": "841ed15e-d736-404a-a543-ac242e9f3e30",
+  "path": "/ИС АВТОТЕСТ (prod)/asc",
+  "name": "asc",
+  "attrs": {
+    "folderTypeID": "default",
+    "folderEntityID": "0",
+    "description": "Тестов",
+    "folderIsHidden": false
+  }
+}

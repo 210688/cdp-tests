@@ -1,0 +1,61 @@
+{
+  "charge": {
+    "BudgetIndex": {
+      "paytReason": "string",
+      "status": "string",
+      "taxDocDate": "string",
+      "taxDocNumber": "string",
+      "taxPeriod": "string"
+    },
+    "ChangeStatus": {
+      "Reason": "string",
+      "changeDate": {
+        "day": 0,
+        "eon": 0,
+        "eonAndYear": 0,
+        "fractionalSecond": 0,
+        "hour": 0,
+        "millisecond": 0,
+        "minute": 0,
+        "month": 0,
+        "second": 0,
+        "timezone": 0,
+        "valid": true,
+        "xmlschemaType": {
+          "localPart": "string",
+          "namespaceURI": "string",
+          "prefix": "string"
+        },
+        "year": 0
+      },
+      "meaning": "string"
+    },
+    "DiscountCdp": {
+      "Expiry": "string",
+      "Value": "string",
+      "type": "string"
+    },
+    "Payer": {
+      "payerAccount": "string",
+      "payerIdentifier": "string",
+      "payerName": "string"
+    },
+    "billDate": "string",
+    "busRequest": {
+      "messageId": "string",
+      "systemCode": "string"
+    },
+    "documentId": "string",
+    "documentStatus": "string",
+    "documentStatusDate": "2024-04-11T13:54:46.296Z",
+    "purpose": "string",
+    "serviceCode": "string",
+    "serviceId": "string",
+    "sourceCode": "string",
+    "supplierBillID": "string",
+    "totalAmount": 0,
+    "validUntil": "string"
+  },
+  "folderId": "string",
+  "id": "string"
+}

@@ -1,0 +1,27 @@
+{
+  "exception": "ru.reinform.cdp.exception.RINotFoundException",
+  "message": "error on PrepareSolrDataService.prepareCommonSearch(commonSearch: CommonSearch(common=string, groupResultBy=BY_CORES))",
+  "stackTrace": [
+    "Exception ru.reinform.cdp.exception.RINotFoundException: error on PrepareSolrDataService.prepareCommonSearch(commonSearch: CommonSearch(common=string, groupResultBy=BY_CORES))",
+    "Caused by ru.reinform.cdp.exception.RINotFoundException: Document type not found",
+    "++  at ru.reinform.cdp.search.config.model.SearchSettings.checkUserAccess(SearchSettings.java:150)",
+    "++  at ru.reinform.cdp.search.config.model.SearchSettings.checkUserAccess(SearchSettings.java:166)",
+    "++  at ru.reinform.cdp.search.service.PrepareSolrDataService.lambda$checkUserAccessForSearch$34(PrepareSolrDataService.java:511)",
+    "--  at java.util.ArrayList.forEach(ArrayList.java:1259)",
+    "++  at ru.reinform.cdp.search.service.PrepareSolrDataService.checkUserAccessForSearch(PrepareSolrDataService.java:511)",
+    "++  at ru.reinform.cdp.search.service.PrepareSolrDataService.prepareCommonSearch(PrepareSolrDataService.java:241)",
+    "++  at ru.reinform.cdp.search.controller.SearchController.commonSearch(SearchController.java:72)",
+    "...",
+    "--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)",
+    "++  at ru.reinform.cdp.utils.rest.filter.ThreadLocalContextFilter.doFilterInternal(ThreadLocalContextFilter.java:70)",
+    "...",
+    "--  at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:334)",
+    "++  at ru.reinform.cdp.security.security.JwtAuthenticationFilter.successfulAuthentication(JwtAuthenticationFilter.java:75)",
+    "...",
+    "--  at java.lang.Thread.run(Thread.java:748)"
+  ],
+  "userMessages": [
+    "Общий поиск: ресурс не найден",
+    "Ошибка подготовки данных для поиска документов через общий поиск"
+  ]
+}

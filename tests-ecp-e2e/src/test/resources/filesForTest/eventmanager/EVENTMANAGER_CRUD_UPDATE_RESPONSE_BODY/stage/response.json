@@ -1,0 +1,16 @@
+{
+  "folderId": "49479569-9249-4277-b885-29d1cd1646d9",
+  "id": "c6b94609-d1c7-4e89-adcf-faa04d29fd96",
+  "Subscription": {
+    "folderGUID": "49479569-9249-4277-b885-29d1cd1646d9",
+    "documentID": "c6b94609-d1c7-4e89-adcf-faa04d29fd96",
+    "SubscriptionData": {
+      "subscriptionTypeCode": "troitsk_rs_prolonged",
+      "subscriptionDate": "2022-10-25",
+      "subscriberCode": "UGD_DOCS",
+      "user": "mikliaev_d",
+      "reason": "Тестирование взаимодействия Троицк.РС->УГД",
+      "archive": false
+    }
+  }
+}

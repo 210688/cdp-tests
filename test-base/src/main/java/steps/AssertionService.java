@@ -1,8 +1,8 @@
 package steps;
 
 import io.qameta.allure.Param;
-import models.LoadTestUser;
-import models.cdp.UserModelItem;
+import models.user.LoadTestUser;
+import models.cdp.user.UserModelItem;
 import models.cdp.roles.RoleModelItem;
 import models.constructor_form.FolderDto;
 import models.constructor_form.FormDto;

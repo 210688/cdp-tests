@@ -1,0 +1,26 @@
+[
+  {
+    "id": "35720cea-82d2-4c5c-9c5f-34bf2016116b",
+    "payment": {
+      "documentId": "35720cea-82d2-4c5c-9c5f-34bf2016116b",
+      "chargeId": "4395a8e3-4d3b-4654-8ead-86f6471e83a2",
+      "timestamp": "2021-01-21T15:55:43.239",
+      "paymentId": "10005252320000682806201970779129",
+      "paymentDate": "2021-12-30",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ПАО \"МТС-БАНК\"",
+          "bik": "044525232",
+          "correspondentBankAccount": "30101810600000000232"
+        }
+      },
+      "AccDoc": {
+        "accDocNo": "123456",
+        "accDocDate": "2021-12-30"
+      },
+      "sourceCode": "rinrif_mediator",
+      "amount": "5557",
+      "chargeUIN": "0316240000000000000605543"
+    }
+  }
+]

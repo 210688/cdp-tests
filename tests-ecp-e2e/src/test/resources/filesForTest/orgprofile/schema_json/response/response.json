@@ -1,0 +1,29 @@
+{
+  "name": "orgprofile",
+  "description": "Профиль организации",
+  "isComplex": true,
+  "arity": "1-1",
+  "attributes": [
+    {
+      "name": "documentId",
+      "description": "Идентификатор организации",
+      "isComplex": false,
+      "arity": "1-1",
+      "type": "string"
+    },
+    {
+      "name": "parentCode",
+      "description": "Код основной организации",
+      "isComplex": false,
+      "arity": "1-1",
+      "type": "string"
+    },
+    {
+      "name": "code",
+      "description": "Код организации",
+      "isComplex": false,
+      "arity": "1-1",
+      "type": "string"
+    }
+  ]
+}

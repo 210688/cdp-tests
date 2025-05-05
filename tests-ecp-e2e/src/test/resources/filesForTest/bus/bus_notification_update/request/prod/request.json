@@ -1,0 +1,11 @@
+{
+  "createdDate": "2024-09-30T19:11:24.994Z",
+  "description": "Тестовое описание №2",
+  "processed": true,
+  "queued": false,
+  "receivedNotificationId": "73901879-7a06-4da3-98cf-96ea7c4f0240",
+  "recipient": "test",
+  "recipientGroup": null,
+  "sendCount": 1,
+  "status": "1075"
+}

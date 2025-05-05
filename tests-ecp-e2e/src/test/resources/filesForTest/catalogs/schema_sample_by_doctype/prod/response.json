@@ -1,0 +1,17 @@
+{
+          "id": "documentID_110",
+          "publish": {
+              "documentID": "documentID_110",
+              "catalogSupplier": "catalogSupplier_31",
+              "catalogRecipient": "catalogRecipient_68",
+              "catalogCode": 76,
+              "catalogName": "catalogName_86",
+              "userGroup": "userGroup_73",
+              "entryIds": [
+                  "entryIds_25",
+                  "entryIds_6"
+              ],
+              "publishProcessId": "publishProcessId_9",
+              "completed": false
+          }
+      }

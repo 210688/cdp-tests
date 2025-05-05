@@ -1,0 +1,48 @@
+{
+    "system": "OASI_AGR",
+    "note": "К сожалению, произошел технический сбой и заявление не может быть доставлено в ведомство. Просим вас отправить заявление повторно.",
+    "documentType": {
+      "code": "STATUS-FOR-PGU-V61",
+      "name": "Отправка статуса на ПГУ v6.1",
+      "typeClass": "ru.reinform.cdp.etp.model.StatusForPguDocumentV6_1",
+      "rootNodeClass": "ru.reinform.cdp.etp.status.v61.StatusForPGUV61Doc",
+      "schemaName": "StatusForPGUV6_1Document",
+      "virtual": false
+    },
+    "serviceNumber": "0001-9300120-100501-00001152/24",
+    "statusCode": 103099,
+    "version": "VERSION_6_1",
+    "service": "100501",
+    "id": "002bfa02-8b1d-44dd-bfbc-3d779a5f579a",
+    "typeCode": "xmlStatusForPguEtpV6.1",
+    "statusForPguV6_1Doc": {
+      "id": "002bfa02-8b1d-44dd-bfbc-3d779a5f579a",
+      "StatusForPGUV6_1": {
+        "docHeader": {
+          "SERVICE": "100501",
+          "PSO_DATE": "2024-08-14T11:14:11.592",
+          "SYSTEM": "OASI_AGR"
+        },
+        "CoordinateStatusMessage": {
+          "CoordinateStatusDataMessage": {
+            "ResponseDate": "2024-08-14T11:14:11.653",
+            "PlanDate": null,
+            "Status": {
+              "StatusCode": 103099,
+              "StatusTitle": "Технический сбой",
+              "StatusDate": "2024-08-14T11:14:11.653"
+            },
+            "Responsible": {
+              "LastName": "Автоматически",
+              "FirstName": "Автоматически",
+              "MiddleName": "Автоматически",
+              "JobTitle": "Автоматически"
+            },
+            "Note": "К сожалению, произошел технический сбой и заявление не может быть доставлено в ведомство. Просим вас отправить заявление повторно.",
+            "ServiceNumber": "0001-9300120-100501-00001152/24",
+            "Department": null
+          }
+        }
+      }
+    }
+  }

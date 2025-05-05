@@ -1,0 +1,21 @@
+[
+  {
+    "id": "c63232e3-7bfd-4799-a06b-b7d736550816",
+    "dateCreate": "2025-02-11T15:40:58.000+00:00",
+    "deleted": 0,
+    "dateDeleted": null,
+    "note": null,
+    "sortValue": "1",
+    "parentId": null,
+    "attributes": [
+      {
+        "id": "6cf723f1-d299-435a-a4b3-7cea53dc1aed",
+        "nick": "Code",
+        "value": "123",
+        "deleted": 0,
+        "dateDelete": null,
+        "orders": 0
+      }
+    ]
+  }
+]
