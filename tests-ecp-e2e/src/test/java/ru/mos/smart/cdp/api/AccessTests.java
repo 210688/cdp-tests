@@ -29,6 +29,8 @@ import static utils.SoftAssertUtils.assertAll;
 @Story("ACCESS")
 public class AccessTests {
 
+    AccessSteps accessSteps = new AccessSteps();
+
 
 
     @Test

@@ -1,21 +1,16 @@
 package api.steps.cdp.access;
 
-import authorization.spec.AuthSpec;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
-import models.cdp.access.RolesList;
 import models.cdp.access.RolesList.RolesListItem;
-import models.cdp.access.UserProfile;
 import models.cdp.access.UserProfile.UserProfileItem;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.Arrays;
-import java.util.List;
 
 import static authorization.spec.AuthSpec.getSpecWithUser;
 import static data.endpoints.AccessEndpoint.*;
@@ -151,11 +146,11 @@ public class AccessSteps {
     }
 
     public static Response searchForDocumentIdentifiersOfTheGivenTypeRequestByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
-            String filePath = getDocumentValue("ACCESS_CRUD_FIND_IDS_REQUEST");
-            String requestBody = getRequestBodyFromFile(filePath);
-            String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode;
-            return sendRequest("Поиск идентификатора документов заданного типа \"REQUEST\"",
-                    "POST", url, requestBody, httpStatusCode);
+        String filePath = getDocumentValue("ACCESS_CRUD_FIND_IDS_REQUEST");
+        String requestBody = getRequestBodyFromFile(filePath);
+        String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode;
+        return sendRequest("Поиск идентификатора документов заданного типа \"REQUEST\"",
+                "POST", url, requestBody, httpStatusCode);
     }
 
     public static Response updateDocumentDataOfTheGivenTypeRequestViaJsonPatchTruePartialPatch(String anyDocumentTypeCode, String id,
