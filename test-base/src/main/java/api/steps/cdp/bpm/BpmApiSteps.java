@@ -1,0 +1,180 @@
+package api.steps.cdp.bpm;
+
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+
+import java.io.File;
+
+import static authorization.spec.AuthSpec.getSpecWithUser;
+import static data.endpoints.BpmEndpoint.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static helpers.BaseApiSteps.checkStatusCode;
+import static io.qameta.allure.Allure.step;
+import static io.restassured.RestAssured.given;
+import static org.assertj.core.api.Assertions.assertThat;
+import static utils.FileUtils.readStringFromFile;
+
+public class BpmApiSteps {
+    private static final RequestSpecification specAuthUser = getSpecWithUser(27);
+
+    private static RequestSpecification givenAuthUser() {
+        return given(specAuthUser);
+    }
+    
+    public static Response getUserTasksAreComingTakingIntoAccountDelegation(String login, int httpStatusCode) {
+        return step("Получить все задачи пользователя, учитывая делегирование", () -> {
+            String endpoint = BPM_GET_ALL_TASKS_USER.getUrl().replace("{user}", login);
+            Response response = givenAuthUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void assignATaskToAUser(String taskId, int httpStatusCode) {
+        step("Назначить задачу пользователю", () -> {
+            String endpoint = BPM_RUNTIME_TASKS_TASK_ID.getUrl() + taskId;
+            String requestMessage = readStringFromFile(getDocumentValue("BPM_RUNTIME_TASKS_TASK_ID_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestMessage)
+                    .post(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response takeTheTaskIntoWorkAccordingToTheProcess(String taskId, int httpStatusCode) {
+        return step("Взять задачу в работу по процессу", () -> {
+            String endpoint = BPM_TASKS_TAKEON_TASK_ID.getUrl() + taskId;
+            Response response = givenAuthUser()
+                    .post(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkResponseNotNull(Response response) {
+        step("Проверить, что задача взята в работу по процессу", () -> {
+            assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
+        });
+    }
+    public static void checkThatTheResponseContainsTheCurrentVersionOfTheBpmApplication(Response response, String expectedValue) {
+        step("Проверить, что приходит в ответе актуальная версия BPM-приложения", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должно приходить числовое значение")
+                    .isEqualTo(expectedValue);
+        });
+    }
+
+    public static void returningATaskToWork(String taskId, int httpStatusCode) {
+        step("Возврат задачи в работу, которая не назначена исполнителем", () -> {
+            String endpoint = BPM_TASK_TAKEOFF_TASK_ID.getUrl() + taskId;
+            Response response = givenAuthUser()
+                    .post(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response reRequestToReturnATaskToWork(String taskId, int httpStatusCode) {
+        return step("Повторный запрос возврата задачи в работу", () -> {
+            String endpoint = BPM_TASK_TAKEOFF_TASK_ID.getUrl() + taskId;
+            Response response = givenAuthUser()
+                    .post(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getTheBpmApplicationServerVersion(int httpStatusCode) {
+        return step("Получить версию сервера BPM-приложения", () -> {
+            String endpoint = BPM_INFO_SERVER_VERSION.getUrl();
+            Response response = givenAuthUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getBpVersionsByBpDefinitionKey(int httpStatusCode) {
+        return step("Получить версии БП", () -> {
+            String endpoint = BPM_BP_DEFINITIONS_VERSIONS_INFO.getUrl();
+            Response response = givenAuthUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getBpByBpDefinitionId(String processDefinitionId, int httpStatusCode) {
+        return step("Получить БП по идентификатору", () -> {
+            String endpoint = BPM_BP_DEFINITIONS_INFO.getUrl() + processDefinitionId + "/info";
+            Response response = givenAuthUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getBpmnDescriptionsOfABpByBpDefinitionId(String processDefinitionId, int httpStatusCode) {
+        return step("Получить BPMN-описания БП по идентификатору определения БП", () -> {
+            String endpoint = BPM_BP_DEFINITIONS_BPMN.getUrl() + processDefinitionId + "/bpmn";
+            Response response = givenAuthUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response updateListOfAllowedBpPrefixesFromMdm(int httpStatusCode) {
+        return step("Обновить список разрешенных префиксов БП из МДМ", () -> {
+            String endpoint = BPM_BP_DEFINITIONS_PREFIXES_RELOAD.getUrl();
+            Response response = givenAuthUser()
+                    .post(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response searchForBpByPartOfTheKeySysregLibsReturnsTheLatestVersions(String processDefinitionKeyLike, int httpStatusCode) {
+        return step("Поиск БП по части ключа \"sysreg_Libs\" (возвращает последние версии)", () -> {
+            String endpoint = BPM_BP_DEFINITIONS_QUERY.getUrl() + processDefinitionKeyLike + "&suppressErrors=true";
+            Response response = givenAuthUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+}

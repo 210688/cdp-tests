@@ -1,0 +1,117 @@
+package ru.mos.smart.cdp.api;
+
+import api.steps.cdp.dssign.DssSignApiSteps;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import helpers.junit.annotations.Layer;
+import io.qameta.allure.*;
+import io.restassured.response.Response;
+import models.cdp.dssign.DssSignProfile;
+import models.cdp.dssign.DssignData;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+
+import static api.steps.cdp.dssign.DssSignApiSteps.*;
+import static data.enums.ResponseFromServer.DOCUMENT_INFO;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.*;
+import static utils.FileUtils.readStringFromFile;
+
+
+@Epic("OASI")
+@Feature("CDP")
+@Story("DSSSIGN")
+public class DssSignTests {
+
+    @Test
+    @AllureId("21315")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @DisplayName("Получить данные пользователя из профиля для подписи")
+    @Description("Проверить, что при получении данных профиля пользователя в ответе приходит тело ответа 'username': 'serviceuser_autotest' ")
+    void getUserDataFromSignProfile() {
+        DssSignProfile profile = getSignUser(SC_OK);
+        checkUsernameInDssSignProfile(profile, "serviceuser_autotest");
+        checkDssEnabledInDssSignProfile(profile, false);
+    }
+
+    @Test
+    @AllureId("20381")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить операцию подписания")
+    @Description("Проверить, что запрос отрабатывает с 200 кодом и приходит ответ от сервера json")
+    void sendRequestApiV1AdminSignTransactionId() {
+        DssignData userMessage = getSigningOperation("1", SC_OK);
+        bodyCheck(userMessage, String.valueOf(DOCUMENT_INFO)); //TODO переделать на модель
+    }
+
+    @Test
+    @AllureId("21899")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Профиль для подписи с методом POST")
+    @Description("Проверить, что метод POST не поддерживается")
+    void signatureProfileWithPostMethod() {
+        DssignData errorMessage = getUserProfileForSignatureWithPostMethod(SC_INTERNAL_SERVER_ERROR);
+        requestMethodPostNotSupported(errorMessage, POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("21900")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Запросить операцию подписания с невалидным ID")
+    @Description("Проверить, что в ответе приходит сообщение об ошибке \"operation not found\" при id=0")
+    void sendRequestApiV1AdminSignTransactionIdWithNonExistentId() {
+        DssignData errorMessage = getSigningOperation("0", SC_NOT_FOUND);
+        checkMessageFromServer(errorMessage, OPERATION_NOT_FOUND_ERROR.content);
+        checkUserMessageError(errorMessage, DSSIGN_ERROR_USER_MESSAGE.content);
+    }
+
+    @Test
+    @AllureId("25029")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Изменить данные провайдера myDSS")
+    @Description("Проверить, что изменены данные провайдера myDSS")
+    void changeMyDSSProviderDetails() throws JsonProcessingException {
+        DssSignApiSteps.changeMyDSSProviderDetails(getDocumentValue("DSSSIGN_API_V1_USER_ID"), SC_OK);
+        String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_USER_RESPONSE"));
+        Response response = DssSignApiSteps.getUserById(getDocumentValue("DSSSIGN_API_V1_USER_ID"), SC_OK);
+        DssSignApiSteps.checkThatMyDssProviderDataHasBeenChanged(expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("25024")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Изменить провайдер")
+    @Description("Проверить, что изменяняется провайдер")
+    void changeProvider() throws JsonProcessingException {
+        DssSignApiSteps.changeProvider(getDocumentValue("DSSSIGN_API_V1_ADMIN_ID"), SC_OK);
+        String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_RESPONSE"));
+        Response response = DssSignApiSteps.getProviderById(getDocumentValue("DSSSIGN_API_V1_ADMIN_ID"), SC_OK);
+        DssSignApiSteps.checkThatTheProviderIsChanging(expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("25035")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Мой профиль для подписи")
+    @Description("Проверить, что приходит мой профиль для подписи")
+    void mySignatureProfile() throws JsonProcessingException {
+        String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_PROFILE_RESPONSE"));
+        Response response = DssSignApiSteps.mySignatureProfile(SC_OK);
+        DssSignApiSteps.checkThatMyProfileIsComingForSignature(expectedResponse, response);
+    }
+}

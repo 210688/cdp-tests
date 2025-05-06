@@ -5,11 +5,10 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.ResourceValidation;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.cdp.access.RolesList;
 import models.cdp.access.RolesList.RolesListItem;
-import models.cdp.access.UserProfile;
 import models.cdp.access.UserProfile.UserProfileItem;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -85,6 +84,7 @@ public class AccessTests {
             @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch (частичное) через PUT")
     @Description("Проверить, что обновляются данные документа заданного типа со значением true с JSON Patch (частичное) через PUT")
+    @ResourceValidation
     void updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut() throws JsonProcessingException {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_TRUE"));
         Response response = AccessSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutTrue("REQUEST",
@@ -167,6 +167,7 @@ public class AccessTests {
             @Tag("platform")})
     @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON")
     @Description("Получить поиск документов заданного типа \"REQUEST\" по узлам JSON")
+    @ResourceValidation
     void searchForDocumentsOfTheGivenTypeRequestByJsonNodes() {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_RESPONSE"));
         Response response = AccessSteps.searchForDocumentsOfTheGivenTypeRequestByJsonNodes("REQUEST", SC_OK);

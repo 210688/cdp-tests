@@ -1,0 +1,196 @@
+package ru.mos.smart.cdp.api;
+
+import io.qameta.allure.*;
+import io.restassured.response.Response;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+import ru.mos.smart.api.steps.cdp.orgprofile.OrgprofileApiSteps;
+import ru.mos.smart.helpers.annotations.Defect;
+import ru.mos.smart.helpers.annotations.Layer;
+import ru.mos.smart.helpers.annotations.OnPreprodAndStageOnly;
+import ru.mos.smart.models.orgprofile.OrgprofileAtribut;
+import ru.mos.smart.models.orgprofile.OrgprofileUpdate;
+
+import static org.apache.http.HttpStatus.SC_OK;
+import static ru.mos.smart.data.enums.DocumentValueProvider.getDocumentValue;
+import static ru.mos.smart.helpers.utils.FileUtils.readStringFromFile;
+import static ru.mos.smart.testutils.AssertionJsonUtils.JsonAssertions.checkJsonEquality;
+import static ru.mos.smart.testutils.AssertionJsonUtils.JsonAssertions.checkXmlEquality;
+
+@Epic("OASI")
+@Feature("CDP")
+@Story("ORGPROFILE")
+public class OrgprofileTests {
+    @Test
+    @Defect({"https://itpm.mos.ru/browse/CDP-1484"})
+    @OnPreprodAndStageOnly
+    @AllureId("24858")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
+            @Tag("platform")})
+    @DisplayName("Cоздать профиль по организациям из LDAP")
+    @Description("Проверить, что создаётся профиль по организациям из LDAP")
+    void createAProfileByOrganizationFromLdap() {
+        OrgprofileApiSteps.checkThatProfileIsCreatedForOrganizationsFromLdap(SC_OK);
+    }
+
+    @Test
+    @AllureId("24828")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа \"ORGPROFILE\" через JSON Patch (частичное) PATCH")
+    @Description("Проверить, что обновляются данные документа заданного типа \"ORGPROFILE\" через JSON Patch (частичное) PATCH")
+    void updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPatch() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_RESPONSE"));
+        Response response = OrgprofileApiSteps.updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPatch
+                ("ORGPROFILE", getDocumentValue("ORGPROFILE_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"ORGPROFILE\" через" +
+                " JSON Patch (частичное) PATCH", expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_RESPONSE_PARENTCODE"));
+        Response responses = OrgprofileApiSteps.updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPatchParentCode
+                ("ORGPROFILE", getDocumentValue("ORGPROFILE_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"ORGPROFILE\" через" +
+                " JSON Patch (частичное) PATCH c изменённым значением parentCode", expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24827")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа \"ORGPROFILE\" через метод PUT с изменнём параметром parentCode \"AO_AEREKO!\"")
+    @Description("Проверить, что обновляются данные документа заданного типа \"ORGPROFILE\" через метод PUT с изменнём параметром parentCode \"AO_AEREKO!\"")
+    void updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPut() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_RESPONSE"));
+        Response response = OrgprofileApiSteps.updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPut
+                ("ORGPROFILE", getDocumentValue("ORGPROFILE_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"ORGPROFILE\" через метод PUT с изменнём параметром parentCode \"AO_AEREKO!\"", expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_RESPONSE_PARENTCODE"));
+        Response responses = OrgprofileApiSteps.updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPutParentCode
+                ("ORGPROFILE", getDocumentValue("ORGPROFILE_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"ORGPROFILE\" через" +
+                " метод PUT с изменнём параметром parentCode \"123\"", expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24863")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить xsd-схемы по имени схемы \"orgprofile\"")
+    @Description("Проверить, что получаем xsd-схемы по имени схемы \"orgprofile\"")
+    void getXsdSchemasBySchemaNameOrgprofile() {
+        String expectedResponses = readStringFromFile(getDocumentValue("ORGPROFILE_SCHEMA_BY_XSD_RESPONSE"));
+        Response responses = OrgprofileApiSteps.getXsdSchemasBySchemaNameOrgprofile("orgprofile", SC_OK);
+        checkXmlEquality("Проверить, что получаем xsd-схемы по имени схемы \"orgprofile\"", expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24852")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"ORGPROFILE\" по узлам JSON")
+    @Description("Получить поиск документов заданного типа \"ORGPROFILE\" по узлам JSON")
+    void searchForDocumentsOfTheSpecifiedTypeOrgprofileByJsonNodes() {
+        String expectedResponses = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_FIND_RESPONSE"));
+        Response responses = OrgprofileApiSteps.searchForDocumentsOfTheSpecifiedTypeOrgprofileByJsonNodes("ORGPROFILE", SC_OK);
+        checkJsonEquality("Проверить, что получаем поиск документов заданного типа \"ORGPROFILE\" по узлам" +
+                " JSON", expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24867")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить данные профиля организации по имени схемы \"orgprofile\"")
+    @Description("Проверить, что получаем данные профиля организации по имени схемы \"orgprofile\"")
+    void getOrGenerateJsonExampleBySchemaName() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_SCHEMA_SAMPLE_BY_XSD_RESPONSE"));
+        Response responses = OrgprofileApiSteps.getOrGenerateJsonExampleBySchemaName("orgprofile", SC_OK);
+        checkJsonEquality("Проверить, что получаем данные профиля организации по имени схемы \"orgprofile\"",
+                expectedResponse, responses);
+    }
+
+    @Test
+    @AllureId("24864")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить описание xsd-схемы в json-формате по типу документа \"ORGPROFILE\"")
+    @Description("Проверить, что получаем описание xsd-схемы в json-формате по типу документа \"ORGPROFILE\"")
+    void getOrGenerateXsdSchemaDescriptionInJsonFormatByDocumentTypeOrgprofile() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_SCHEMA_JSON_REPRESENTATION_RESPONSE"));
+        Response response = OrgprofileApiSteps.getOrGenerateXsdSchemaDescriptionInJsonFormatByDocumentTypeOrgprofile("ORGPROFILE", SC_OK);
+        checkJsonEquality("Проверить, что получаем описание xsd-схемы в json-формате по типу документа \"ORGPROFILE\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24865")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить описание xsd-схемы в json-формате по имени схемы \"orgprofile\"")
+    @Description("Проверить, что получаем описание xsd-схемы в json-формате по имени схемы \"orgprofile\"")
+    void getOrGenerateXsdSchemaDescriptionInJsonFormatBySchemaNameOrgprofile() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_SCHEMA_JSON_REPRESENTATION_RESPONSE"));
+        Response response = OrgprofileApiSteps.getOrGenerateXsdSchemaDescriptionInJsonFormatBySchemaNameOrgprofile("orgprofile", SC_OK);
+        checkJsonEquality("Проверить, что получаем описание xsd-схемы в json-формате по имени схемы \"orgprofile\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24866")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить json-пример по типу документа \"ORGPROFILE\"")
+    @Description("Проверить, что получаем json-пример по типу документа \"ORGPROFILE\"")
+    void getOrGenerateJsonExampleByDocumentTypeOrgprofile() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_SCHEMA_JSON_REPRESENTATION_RESPONSE"));
+        Response response = OrgprofileApiSteps.getOrGenerateJsonExampleByDocumentTypeOrgprofile("ORGPROFILE", SC_OK);
+        checkJsonEquality("Проверить, что получаем json-пример по типу документа \"ORGPROFILE\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24829")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа \"ORGPROFILE\" (полное)")
+    @Description("Проверить, что обновляем документ заданного типа \"ORGPROFILE\" (полное) с изменнёным параметром code")
+    void refactoringUpdateDocumentOfSpecifiedTypeOrgprofileFull() {
+        String documentId = getDocumentValue("ORGPROFILE_CRUD_UPDATE_ID");
+        updateDocumentAndCheck(documentId, "ORGPROFILE_CRUD_UPDATE_CODE", "ORGPROFILE_CRUD_UPDATE_RESPONSE",
+                "Проверить, что обновляем документ заданного типа \"ORGPROFILE\" (полное)");
+        updateDocumentAndCheck(documentId, "ORGPROFILE_CRUD_UPDATE_CODE_RENAME", "ORGPROFILE_CRUD_UPDATE_RESPONSE_RENAME",
+                "Проверить, что обновляем документ заданного типа \"ORGPROFILE\" (полное) с изначальным параметром code");
+    }
+    private void updateDocumentAndCheck(String documentId, String codeKey, String responseFileKey, String checkMessage) {
+        OrgprofileAtribut orgprofileAttribute = createOrgprofileAtribut(documentId, getDocumentValue(codeKey));
+        performUpdateAndCheck(orgprofileAttribute, responseFileKey, checkMessage, documentId);
+    }
+    private OrgprofileAtribut createOrgprofileAtribut(String documentId, String code) {
+        OrgprofileUpdate orgprofileUpdate = new OrgprofileUpdate()
+                .setDocumentId(documentId)
+                .setCode(code);
+        return new OrgprofileAtribut()
+                .setOrgprofile(orgprofileUpdate)
+                .setId(documentId);
+    }
+    private void performUpdateAndCheck(OrgprofileAtribut orgprofileAtribut, String responseFileKey, String checkMessage, String documentId) {
+        String expectedResponse = readStringFromFile(getDocumentValue(responseFileKey));
+        OrgprofileAtribut response = OrgprofileApiSteps.updateDocumentOfSpecifiedTypeOrgprofileFull(
+                orgprofileAtribut, "ORGPROFILE", documentId, 200
+        );
+        checkJsonEquality(checkMessage, expectedResponse, response);
+    }
+}
+

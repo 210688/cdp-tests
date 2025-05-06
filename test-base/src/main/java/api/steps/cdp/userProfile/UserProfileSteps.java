@@ -1,0 +1,592 @@
+package api.steps.cdp.userProfile;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import helpers.BaseApiSteps;
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+import models.cdp.profileUser.UserAccountGroups;
+import models.cdp.profileUser.UserAttributes;
+
+
+import java.io.File;
+import java.nio.file.Files;
+import java.util.Arrays;
+import java.util.List;
+
+import static data.endpoints.MdmEndpoint.MDM_OPENLDAP_ENDPOINT;
+import static data.endpoints.MdmEndpoint.MDM_USER;
+import static io.qameta.allure.Allure.step;
+import static java.lang.String.format;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+
+public class UserProfileSteps extends BaseApiSteps {
+
+
+    /**
+     * Метод получения информации о пользователе.
+     *
+     * @param user Ожидаемые данные профиля пользователя.
+     */
+
+    public static UserAttributes requestUserInfo(String user, int httpStatusCode) {
+        return step(format("Получить информацию о пользователе '%s' ", user), () -> {
+            Response response = getAuthorizationTokenNotServiceUser()
+                    .get(MDM_USER.getPath() + user)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(UserAttributes.class);
+        });
+    }
+
+    /**
+     * Метод для блокировки пользователя.
+     *
+     * @param expectedData Ожидаемые данные для блокировки.
+     */
+    public static void blockUserAccount(UserAttributes expectedData, int httpStatusCode) {
+        step("Заблокировать учетную запись " + expectedData.getDn(), () -> {
+            Response response = getAuthorizationTokenNotServiceUser()
+                    .body(expectedData)
+                    .post(MDM_BLOCK_ACCOUNT.getPath())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+    public static void unblockUserAccount(UserAttributes expectedData, int httpStatusCode) {
+
+        step("Разблокировать пользователя", () -> {
+            Response response = getAuthorizationTokenNotServiceUser()
+                    .body(expectedData)
+                    .post(UNBLOCK_USER_ENDPOINT.getUrl())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+    public static void addGroupUser(UserAccountGroups userGroupUser, int httpStatusCode) {
+        String fullDn = userGroupUser.getDn();
+        String str = fullDn.split(",")[0];
+        RequestSpecification requestSpecification = getAuthorizationTokenNotServiceUser();
+        step(format("Назначить группу доступа пользователю %s", str), () -> {
+            Response response = requestSpecification
+                    .body(userGroupUser)
+                    .post(MDM_OPENLDAP_ENDPOINT.getPath() + "saveUserGroups")
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+    public static void removeGroupUser(UserAccountGroups userGroupUser, int httpStatusCode) {
+        String fullDn = userGroupUser.getDn();
+        String str = fullDn.split(",")[0];
+        RequestSpecification requestSpecification = getAuthorizationTokenNotServiceUser();
+        step(format("Снять группу доступа пользователю %s", str), () -> {
+            Response response = requestSpecification
+                    .body(userGroupUser)
+                    .post(MDM_OPENLDAP_ENDPOINT.getPath() + "saveUserGroups")
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+
+    public static UserAccountGroups getUserGroups(UserAccountGroups userGroups, int httpStatusCode) {
+        String fullDn = userGroups.getDn();
+        String login = fullDn.split(",")[0];
+        return step(format("Получить группы пользователя '%s' ", login), () -> {
+            Response response = getAuthorizationTokenNotServiceUser()
+                    .body(userGroups)
+                    .post(MDM_OPENLDAP_ENDPOINT.getPath() + "userWithGroups")
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(UserAccountGroups.class);
+        });
+    }
+
+    public static UserAttributes checkUserGroup(int httpStatusCode) {
+        RequestSpecification requestSpecification = getAuthorizationToken();
+        return step("Проверить назначенные группы доступа пользователю kutest_k", () -> {
+            Response response = requestSpecification
+                    .get(CHECK_USER_GROUP.getUrl() + "kutest_k")
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(UserAttributes.class);
+
+        });
+    }
+
+    public void removingUserGroup(UserAttributes actualData, int httpStatusCode) {
+        String fullDn = actualData.getDn();
+        String str = fullDn.split(",")[0];
+        RequestSpecification requestSpecification = getAuthorizationToken();
+        step(format("Снять группу доступа пользователю %s", str), () -> {
+
+            Response response = requestSpecification
+                    .body(actualData)
+                    .post(GROUP_ADD_ENDPOINT.getUrl())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+    public String[] checkRemoveUserGroup(int httpStatusCode) {
+        RequestSpecification requestSpecification = getTokenBearer();
+        return step("Проверить снятие групп доступа с пользователя block_test_user", () -> {
+            Response response = requestSpecification
+                    .get(CHECK_USER_GROUP.getUrl() + "block_test_user")
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(String[].class);
+        });
+    }
+
+    /**
+     * Запрос на получение информации о пользователе
+     */
+
+    public static UserAttributes getUserProfileInfo(int httpStatusCode) {
+        return step("Получить информацию о пользователе из под которого выполняется запрос", () -> {
+            Response response = givenServiceUser()
+                    .get(AUTH_ENDPOINT)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(UserAttributes.class);
+        });
+    }
+
+    public static void changeUserInformationInProfile(UserAttributes dataUserBody, int httpStatusCode) {
+        String login = dataUserBody.getUid();
+        step(format("Изменить данные пользователя %s в карточке ", login), () -> {
+            Response response = getAuthorizationTokenNotServiceUser()
+                    .body(dataUserBody)
+                    .post(MDM_EDIT_DATA_USER_ENDPOINT.getPath())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+    public static Response getListUserGroups(int httpStatusCode) {
+        return (step("Получить список всех групп доступа", () -> {
+            Response response = getAuthorizationTokenNotServiceUser()
+                    .get(GET_GROUPS_FROM_LDAP)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        }));
+    }
+
+    public static void createUser(UserAttributes registrationAttributes, int httpStatusCode) {
+        step("Зарегистрировать пользователя", () -> {
+            Response response = getAuthorizationTokenNotServiceUser()
+                    .body(registrationAttributes)
+                    .post(MDM_SAVE_USER.getPath())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+    public static MessageErrorUserRegistration errorMessageCreateUser(UserAttributes registrationAttributes, int httpStatusCode) {
+        return (step("Зарегистрировать пользователя", () -> {
+            Response response = getAuthorizationTokenNotServiceUser()
+                    .body(registrationAttributes)
+                    .post(MDM_SAVE_USER.getPath())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return (response.as(MessageErrorUserRegistration.class));
+        }));
+    }
+
+    public static void checkUserData(UserAttributes userAttributes, String expectedDisplayName, String expectedAccountName,
+                                     String expectedMail, String expectedTitle, String expectedSnils) {
+        step("Проверить данные пользователя", () -> {
+            checkDisplayNameUser(userAttributes, expectedDisplayName);
+            checkAccountNameUser(userAttributes, expectedAccountName);
+            checkMailUser(userAttributes, expectedMail);
+            checkTitleUser(userAttributes, expectedTitle);
+            checkSnilsUser(userAttributes, expectedSnils);
+        });
+    }
+
+
+    public static void checkDisplayNameUser(UserAttributes userAttributes, String expectedDisplayName) {
+        step("Проверить, что отображаемое ФИО пользователя соответствует ожидаемому значению: " + expectedDisplayName, () -> {
+            String actualDisplayName = userAttributes.getDisplayName();
+            softAssertions()
+                    .assertThat(actualDisplayName)
+                    .as("Проверить отображаемое ФИО")
+                    .withFailMessage(format("Ожидаемое отображаемое ФИО - %s, Фактическое - %s", expectedDisplayName, actualDisplayName))
+                    .isEqualTo(expectedDisplayName);
+        });
+    }
+
+    public static void checkAccountNameUser(UserAttributes userAttributes, String expectedAccountName) {
+        step("Проверить, что отображаемое имя аккаунта пользователя соответствует ожидаемому значению: " + expectedAccountName, () -> {
+            String actualAccountName = userAttributes.getUid();
+            softAssertions()
+                    .assertThat(actualAccountName)
+                    .as("Проверить отображаемое имя аккаунта")
+                    .withFailMessage(format("Ожидаемое отображаемое имя аккаунта - %s, Фактическое - %s", expectedAccountName, actualAccountName))
+                    .isEqualTo(expectedAccountName);
+        });
+    }
+
+    public static void checkMailUser(UserAttributes userAttributes, String expectedMail) {
+        step("Проверить, что отображаемая эл. почта пользователя соответствует ожидаемому значению: " + expectedMail, () -> {
+            String actualMail = userAttributes.getMail();
+            softAssertions()
+                    .assertThat(actualMail)
+                    .as("Проверить отображаемую эл. почту")
+                    .withFailMessage(format("Ожидаемая отображаемая эл. почта - %s, Фактическая - %s", expectedMail, actualMail))
+                    .isEqualTo(expectedMail);
+        });
+    }
+
+    public static void checkTitleUser(UserAttributes userAttributes, String expectedTitle) {
+        step("Проверить, что отображаемое место работы пользователя соответствует ожидаемому значению: " + expectedTitle, () -> {
+            String actualTitle = userAttributes.getTitle();
+            softAssertions()
+                    .assertThat(actualTitle)
+                    .as("Проверить отображаемое место работы")
+                    .withFailMessage(format("Ожидаемое отображаемое место работы - %s, Фактическое - %s", expectedTitle, actualTitle))
+                    .isEqualTo(expectedTitle);
+        });
+    }
+
+    public static void checkSnilsUser(UserAttributes actualSnils, String expectedSnils) {
+        step("Проверить что отображаемый номер СНИЛС пользователя соответствует ожидаемому значению: " + expectedSnils, () -> {
+            String actualSnilsValue = actualSnils.getSnils();
+            softAssertions()
+                    .assertThat(actualSnilsValue)
+                    .as("Проверить отображаемый СНИЛС")
+                    .withFailMessage("Ожидаемый номер снилс - %s, фактический номер снилс - %s", expectedSnils, actualSnilsValue)
+                    .isEqualTo(expectedSnils);
+        });
+    }
+
+    public static void getListsOfRolesToGrantAccessRights(String roleName, int httpStatusCode) {
+        step("Получить списки ролей для предоставления прав доступа", () -> {
+            Response response = givenServiceUser()
+                    .get(REQUEST_AVAILLABLEFOR_TS_ROLES_LIST.getUrl() + roleName)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+    public static void checkCnGroupsUser(List<UserGroups> groupsList, String expectedGroupsCn) {
+        step("Проверить соответствие группы в ответе ожидаемой группе доступа " + expectedGroupsCn, () -> {
+            String actualGroups = groupsList.get(0).getCn();
+            assertThat(actualGroups)
+                    .as("Ожидаемая группа доступа - %s, фактическая - %s", expectedGroupsCn, actualGroups)
+                    .isEqualTo(expectedGroupsCn);
+        });
+    }
+
+    public static void checkAddGroupsUser(UserAccountGroups userGroup, String expectedCn, String expectedGroupsUser) {
+        step("Проверить, что пользователю " + expectedCn + " назначены права " + expectedGroupsUser, () -> {
+            String actualCn = userGroup.getCn();
+            assertThat(actualCn)
+                    .as("Ожидаемое значение CN: %s, фактическое значение CN: %s", expectedCn, actualCn)
+                    .isEqualTo(expectedCn);
+            UserGroups actualGroupsUser = userGroup.getGroups()[1];
+            assertThat(actualGroupsUser.getCn())
+                    .as("Ожидаемое значение : %s, фактическое значение DN: %s", expectedGroupsUser, actualGroupsUser.getCn())
+                    .isEqualTo(expectedGroupsUser);
+        });
+    }
+
+    public static void checkRemoveGroupsUser(UserAccountGroups userGroup, String expectedCn, String expectedGroupsUser) {
+        step("Проверить, что c пользователя " + expectedCn + " была снята группа доступа " + expectedGroupsUser, () -> {
+            String actualCn = userGroup.getCn();
+            assertThat(actualCn)
+                    .as("Ожидаемое значение CN: %s, фактическое значение CN: %s", expectedCn, actualCn)
+                    .isEqualTo(expectedCn);
+            UserGroups actualGroupsUser = userGroup.getGroups()[0];
+            assertThat(actualGroupsUser.getCn())
+                    .as("Ожидаемое значение : %s, фактическое значение DN: %s", expectedGroupsUser, actualGroupsUser.getCn())
+                    .isEqualTo(expectedGroupsUser);
+        });
+    }
+
+
+    public static void checkRegisterWithRequiredFieldEmail(MessageErrorUserRegistration emailList, String expectedEmail) {
+        step("Проверить наличие ожидаемого сообщения об ошибке: " + expectedEmail, () -> {
+            List<String> actualEmail = emailList.getUserMessages();
+            assertThat(actualEmail)
+                    .as("Ожидаемое сообщение: %s, фактическое сообщение: %s", expectedEmail, actualEmail)
+                    .contains(expectedEmail);
+        });
+    }
+
+    public static void checkRegisterWithRequiredFieldFio(MessageErrorUserRegistration fio, String expectedFio) {
+        step("Проверить наличие ожидаемого сообщения об ошибке: " + expectedFio, () -> {
+            List<String> actualFio = fio.getUserMessages();
+            assertThat(actualFio)
+                    .as("Ожидаемое сообщение: %s, фактическое сообщение: %s", expectedFio, actualFio)
+                    .contains(expectedFio);
+        });
+    }
+
+    public static void checkRegisterWithRequiredFieldSnils(MessageErrorUserRegistration snils, String expectedSnils) {
+        step("Проверить наличие ожидаемого сообщения об ошибке: " + expectedSnils, () -> {
+            List<String> actualSnils = snils.getUserMessages();
+            assertThat(actualSnils)
+                    .as("Ожидаемое сообщение: %s, фактическое сообщение: %s", expectedSnils, actualSnils)
+                    .contains(expectedSnils);
+        });
+    }
+
+    public static void checkRegisterWithRequiredFieldJob(MessageErrorUserRegistration job, String expectedJob) {
+        step("Проверить наличие ожидаемого сообщения об ошибке: " + expectedJob, () -> {
+            List<String> actualJob = job.getUserMessages();
+            assertThat(actualJob)
+                    .as("Ожидаемое сообщение: %s, фактическое сообщение: %s", expectedJob, actualJob)
+                    .contains(expectedJob);
+        });
+    }
+
+    public static void checkRegisterWithRequiredFieldPhone(MessageErrorUserRegistration phone, String expectedPhone) {
+        step("Проверить наличие ожидаемого сообщения об ошибке: " + expectedPhone, () -> {
+            List<String> actualPhone = phone.getUserMessages();
+            assertThat(actualPhone)
+                    .as("Ожидаемое сообщение: %s, фактическое сообщение: %s", expectedPhone, actualPhone)
+                    .contains(expectedPhone);
+        });
+    }
+
+    public static void checkRegisterWithRequiredFieldUid(MessageErrorUserRegistration uid, String expectedUid) {
+        step("Проверить наличие ожидаемого сообщения об ошибке: " + expectedUid, () -> {
+            List<String> actualUid = uid.getUserMessages();
+            assertThat(actualUid)
+                    .as("Ожидаемое сообщение: %s, фактическое сообщение: %s", expectedUid, actualUid)
+                    .contains(expectedUid);
+        });
+    }
+
+    public static void checkRegisterWithRequiredField(MessageErrorUserRegistration messageList, String expectedMessage) {
+        step("Проверить наличие ожидаемого сообщения об ошибке: " + expectedMessage, () -> {
+            List<String> actualMessages = messageList.getUserMessages();
+            assertThat(actualMessages)
+                    .as("Ожидаемое сообщение: %s, фактические сообщения: %s", expectedMessage, actualMessages)
+                    .contains(expectedMessage);
+        });
+    }
+
+    public static MdmListItem[] checkMinimumNumberOfUsers(int httpStatusCode) {
+        File requestMessage = new File("src/test/resources/filesForTest/mdm/requestBody/requestBody.json");
+        return step("Проверить минимальное количество пользователей", () -> {
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .post(MDM_FIND_USERS_MIN.getPath())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(MdmListItem[].class);
+        });
+    }
+
+    public static void checkLdap(MdmListItem[] actualRolesProfiles, String expectedRolesProfilesJson) {
+        step("Проверить, что тело ответа содержит ожидаемую модель дынных профиля" + expectedRolesProfilesJson, () -> {
+            List<MdmListItem> expectedRolesProfiles = jsonStringToListObjects(expectedRolesProfilesJson, MdmListItem.class);
+            assertThat(actualRolesProfiles)
+                    .as("Ожидаемая модель - %s, фактическая модель - %s", expectedRolesProfiles, actualRolesProfiles)
+                    .containsExactlyElementsOf(expectedRolesProfiles);
+        });
+    }
+    public static Response getTheHistoryOfChangesToAUserProfileByTheirLogin(String login, String ASC, int httpStatusCode) {
+       return step("Получить историю изменений профиля пользователя по его логину", () -> {
+            Response response = givenServiceUser()
+                    .get(USERPROFILE_LOG_BY_LOGIN + login + "/" + ASC)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static void checkingTheResponseFromTheServer(String expectedResponse, Response response) {
+        step("Проверить, что приходит ответ от сервера json и происходит получение истории изменений профиля" +
+                " пользователя по его логину", () -> {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode expectedJson = mapper.readTree(expectedResponse);
+            JsonNode actualJson = mapper.readTree(response.getBody().asString());
+            assertEquals(expectedJson, actualJson);
+        });
+    }
+
+    public static Response updateDocumentData(String id, int httpStatusCode) {
+        return step("Обновить данные документа", () -> {
+            File requestMessage = new File(getDocumentValue("USERPROFILE_ID_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(USERPROFILE_ID + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheDocumentDataIsBeingUpdatedPut(String expectedResponse, Response response) {
+        step("Проверить, что происходит обновление данных документа через PUT", () -> {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode expectedJson = mapper.readTree(expectedResponse);
+            JsonNode actualJson = mapper.readTree(response.getBody().asString());
+            assertEquals(expectedJson, actualJson);
+        });
+    }
+
+    public static Response updateDocumentDataPatch(String id, int httpStatusCode) {
+        return step("Обновить данные документа через PATCH", () -> {
+            File requestMessage = new File(getDocumentValue("USERPROFILE_ID_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(USERPROFILE_ID + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheDocumentDataIsBeingUpdatedPatch(String expectedResponse, Response response) {
+        step("Проверить, что происходит обновление данных документа через PATCH", () -> {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode expectedJson = mapper.readTree(expectedResponse);
+            JsonNode actualJson = mapper.readTree(response.getBody().asString());
+            assertEquals(expectedJson, actualJson);
+        });
+    }
+    public static Response updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPatch
+            (String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить данные документа заданного типа \"USERPROFILE\" через JSON Patch (частичное) PATCH", () -> {
+            File requestMessage = new File(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(USERPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPatchWithADifferentDepartmentCodeParameter
+            (String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить данные документа заданного типа \"USERPROFILE\" через JSON Patch (частичное) PATCH с другим пареметром departmentCode", () -> {
+            File requestMessage = new File(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST_DEPARTAMENTCODE"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(USERPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response updateDocumentDataOfTheGivenTypeUserprofileViaJsonPatchPartialPut
+            (String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить данные документа заданного типа USERPROFILE через метод PUT c изменённым departmentCode \"KRLB\"", () -> {
+            String filePath = getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST");
+            File requestMessage = new File(filePath);
+            String requestBody = Files.readString(requestMessage.toPath());
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .put(USERPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPutWithADifferentDepartmentCodeParameter
+            (String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить данные документа заданного типа USERPROFILE через метод PUT c изменённым departmentCode \"KRLB!\"", () -> {
+            String filePath = getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST_DEPARTAMENTCODE");
+            File requestMessage = new File(filePath);
+            String requestBody = Files.readString(requestMessage.toPath());
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .put(USERPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response updateDocumentOfSpecifiedTypeUserprofileFull(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа \"USERPROFILE\" (полное)", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", USERPROFILE_CRUD_UPDATE_ID, anyDocumentTypeCode, id);
+            String filePath = getDocumentValue("USERPROFILE_CRUD_UPDATE_ID_REQUEST");
+            File requestMessage = new File(filePath);
+            String requestBody = Files.readString(requestMessage.toPath());
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .put(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response updateDocumentOfSpecifiedTypeUserprofileFullDepartmentCode(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа \"USERPROFILE\" (полное) c изменнённым параметром departmentCode", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", USERPROFILE_CRUD_UPDATE_ID, anyDocumentTypeCode, id);
+            String filePath = getDocumentValue("USERPROFILE_CRUD_UPDATE_ID_REQUEST_CODE");
+            File requestMessage = new File(filePath);
+            String requestBody = Files.readString(requestMessage.toPath());
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .put(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response searchForDocumentsOfTheSpecifiedTypeUserprofileByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Поиск документов заданного типа \"USERPROFILE\" по узлам JSON", () -> {
+            String filePath = getDocumentValue("USERPROFILE_CRUD_FIND_REQUEST");
+            File requestMessage = new File(filePath);
+            String requestBody = Files.readString(requestMessage.toPath());
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(USERPROFILE_CRUD_FIND + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+}
+
+

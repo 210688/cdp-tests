@@ -1,0 +1,219 @@
+package ru.mos.smart.cdp.api;
+
+import api.steps.cdp.addresses.AddressesSteps;
+import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.OnPreprodAndStageOnly;
+import io.qameta.allure.*;
+import io.restassured.response.Response;
+import models.cdp.addresses.AddressesModel;
+import models.cdp.addresses.addressesUpdate.AddressesAtribut;
+import models.cdp.addresses.addressesUpdate.BuildingUpdate;
+import models.cdp.addresses.doc.Address;
+import models.cdp.addresses.doc.CreateAddressDocument;
+import models.cdp.unom.UnomDoc;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+
+
+import static api.steps.cdp.addresses.AddressesSteps.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.SC_OK;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.FileUtils.readStringFromFile;
+
+@Epic("OASI")
+@Feature("CDP")
+@Story("ADDRESSES")
+public class AddressesTests {
+
+    @Test
+    @AllureId("21158")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("negative")})
+    @DisplayName("Поиск документов по невалидному номеру \"unom\"")
+    @Description("Проверить, что отправке номера \"5067830000\", приходит пустой массив")
+    void functionalityOfReceivingListsOfUsers() {
+        UnomDoc[] document = getAddressesDocument("5067830000", SC_OK);
+        getAnEmptyArray(document);
+    }
+
+    @Test
+    @AllureId("20371")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Поиск документов по номеру \"unom\"")
+    @Description("Проверить, что сервис отдает запись документа о предоставляемом в запросе дома по номеру \"unom\"")
+    void checkServiceUnom(){
+        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/addresses/response/unomResponseBody.json");
+        UnomDoc[] document = getAddressesDocument("5067830", SC_OK);
+        checkDoc(document, expectedResponse);
+        checkUnom(document, "5067830");
+    }
+
+
+    @Test
+    @OnPreprodAndStageOnly
+    @Comment("Запрещено создание документов на продуктивной среде")
+    @AllureId("22308")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("onlyStageAndPreprod")})
+    @DisplayName("Получить документ")
+    @Description("Проверить, что при отправке документа в ответе id документа")
+    void getDocument() {
+        Address address = new Address();
+        CreateAddressDocument regRequestDataDocuments = new CreateAddressDocument()
+                .setAddress(address)
+                .setFolderId("")
+                .setId("");
+        AddressesModel createdDocument = createDocument(regRequestDataDocuments, SC_OK);
+        String createdDocumentId = createdDocument.getId();
+        AddressesModel addressesModel = AddressesSteps.getDocument(createdDocumentId, SC_OK);
+        checkWhatsComingId(addressesModel, createdDocumentId);
+    }
+
+    @Test
+    @AllureId("22312")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить описание типа документа")
+    @Description("Проверить, что приходит ответ всех типов документов")
+    void getDocumentTypeDescription() {
+        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/addresses/addressesDocumentTypesAllTest.json");
+        Response response = getAllDocumentType(SC_OK);
+        checkingResponseAllTypeDocument(expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24974")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Импорт документов адресов из ресурса")
+    @Description("Проверить, что происходит импорт документов адресов из ресурса")
+    void importingAddressDocumentsFromAResource() {
+        Response response = AddressesSteps.importingAddressDocumentsFromAResource(SC_OK);
+        AddressesSteps.checkThatTheImportOfAddressDocumentsFromTheResourceIsInProgress(String.valueOf(response));
+    }
+
+    @Test
+    @AllureId("24947")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Обновить данные документа \"911760359\"")
+    @Description("Проверить, что обновляются данные документы \"911760359\" с value \"Тест\"")
+    void updateDocumentData() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_RESPONSE"));
+        Response response = AddressesSteps.updateDocumentData("911760359", SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документы \"911760359\" с value \"Тест\"",
+                expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT"));
+        Response responses = AddressesSteps.updateDocumentDataAgain("911760359", SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные  документы \"911760359\" с value \"внутригородская" +
+                        " территория поселение Краснопахорское\"",
+                expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24956")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Обновить данные документа через building")
+    @Description("Проверить, что обновляются данные документы value дата через building")
+    void updateDocumentDataViaBuilding() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE"));
+        Response response = AddressesSteps.updateDocumentDataViaBuilding("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
+        AddressesSteps.checkThatTheseDocumentsAreUpdatedValueDateViaBuilding(expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE_YEAR"));
+        Response responses = AddressesSteps.refreshDocumentDataViaBuildingAgain("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
+        AddressesSteps.checkThatTheseConstructionYearDocumentsAreUpdatedViaBuilding(expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24977")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа \"ADDRESS\" через JSON Patch (частичное) Patch в addresses")
+    @Description("Проверить, что обновляются документа заданного типа \"ADDRESS\" для wkt через JSON Patch (частичное) Patch")
+    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAddresses() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKT"));
+        Response response = AddressesSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch("ADDRESS", "645668116", SC_OK);
+        AddressesSteps.checkThatDocumentsOfAGivenWktTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKID"));
+        Response responses = AddressesSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAgain("ADDRESS", "645668116", SC_OK);
+        AddressesSteps.checkThatDocumentsOfAGivenWkidTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24995")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"BUILDING\" по узлам JSON")
+    @Description("Получить поиск документов заданного типа \"BUILDING\" по узлам JSON")
+    void searchForDocumentsOfTheGivenTypeBuildingByJsonNodes() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_RESPONSE"));
+        Response response = AddressesSteps.searchForDocumentsOfTheGivenTypeBuildingByJsonNodes("BUILDING", SC_OK);
+        checkJsonEquality("Проверить, что происходит поиск документов заданного типа \"BUILDING\" по узлам JSON",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24952")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Поиск документов \"ADDRESS\" по номеру БТИ")
+    @Description("Проверить, что происходит поиск документов \"ADDRESS\" по номеру БТИ")
+    void searchForDocumentsAddressesByBtiNumber() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_FIND_BY_UNOM_RESPONSE"));
+        Response response = AddressesSteps.searchForDocumentsAddressesByBtiNumber("67205", SC_OK);
+        checkJsonEquality("Проверить, что происходит поиск документов \"ADDRESS\" по номеру БТИ",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24978")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа \"BUILDING\" (полное)")
+    @Description("Проверить, что обновляется документ заданного типа \"BUILDING\" (полное)")
+    void updateDocumentOfSpecifiedTypeBuildingFull() {
+        String documentId1 = "2ed4f600-0205-44ae-8f54-a26558d99d77";
+        String unom1 = "5038112";
+        updateBuildingDocumentAndCheck(documentId1, unom1, "ADDRESSES_CRUD_UPDATE_RESPONSE",
+                "Проверить, что обновляется документ заданного типа \"BUILDING\" (полное)");
+        String documentId2 = "02fde784-3668-42bf-b309-d827dfdc5f92";
+        String unom2 = "5110928";
+        updateBuildingDocumentAndCheck(documentId2, unom2, "ADDRESSES_CRUD_UPDATE_RESPONSE_RENAME",
+                "Проверить, что обновляется документ заданного типа \"BUILDING\" (полное) с другим телом запроса");
+    }
+    private AddressesAtribut createAddressesAtribut(String documentId, String unom) {
+        BuildingUpdate buildingUpdate = new BuildingUpdate()
+                .setDocumentId(documentId)
+                .setUnom(unom);
+
+        return new AddressesAtribut()
+                .setId(documentId)
+                .setBuilding(buildingUpdate);
+    }
+    private void updateBuildingDocumentAndCheck(String documentId, String unom, String responseFileKey, String checkMessage) {
+        AddressesAtribut addressesAtribut = createAddressesAtribut(documentId, unom);
+        AddressesAtribut response = AddressesSteps.updateDocumentOfSpecifiedTypeBuildingFull(
+                addressesAtribut, "BUILDING", documentId, 200
+        );
+        String expectedResponse = readStringFromFile(getDocumentValue(responseFileKey));
+        checkJsonEquality(checkMessage, expectedResponse, response);
+    }
+}
+

@@ -16,6 +16,7 @@ import static config.ConfigHelper.getWebUrl;
 import static io.restassured.RestAssured.given;
 import static io.restassured.filter.log.LogDetail.*;
 import static io.restassured.http.ContentType.JSON;
+import static io.restassured.http.ContentType.MULTIPART;
 
 
 public class AuthSpec {
@@ -23,6 +24,12 @@ public class AuthSpec {
     public static final String APPLICATION_URL = getApplicationUrl();
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String WEB_URL = getWebUrl();
+
+    private static final RequestSpecification specServiceUser = getSpecWithUser(4);
+
+    public static RequestSpecification givenServiceUser() {
+        return given(specServiceUser);
+    }
 
 
     private static RequestSpecification ConstructorFormSpec(String baseUrl) {

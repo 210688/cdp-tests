@@ -1,0 +1,417 @@
+package ru.mos.smart.cdp.api;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import io.qameta.allure.*;
+import io.restassured.response.Response;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+import ru.mos.smart.api.steps.cdp.mdm.UsersCountApiSteps;
+import ru.mos.smart.helpers.annotations.Comment;
+import ru.mos.smart.helpers.annotations.Defect;
+import ru.mos.smart.helpers.annotations.Layer;
+import ru.mos.smart.helpers.annotations.OnPreprodAndStageOnly;
+import ru.mos.smart.models.mdm.MessageErrorUserRegistration;
+import ru.mos.smart.models.mdm.UsersCountItem;
+import ru.mos.smart.utils.FileDownloadManager;
+
+import java.util.List;
+
+import static org.apache.http.HttpStatus.*;
+import static ru.mos.smart.api.steps.cdp.mdm.MdmSteps.*;
+import static ru.mos.smart.api.steps.cdp.mdm.UsersCountApiSteps.*;
+import static ru.mos.smart.data.enums.DocumentValueProvider.getDocumentValue;
+import static ru.mos.smart.helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static ru.mos.smart.helpers.utils.FileUtils.readStringFromFile;
+import static ru.mos.smart.testutils.AssertionJsonUtils.JsonAssertions.checkJsonEquality;
+import static ru.mos.smart.utils.ErrorMessage.CREATE_DATE_FORM_REQUIRED;
+
+@Epic("OASI")
+@Feature("CDP")
+@Story("MDM")
+public class MdmTests {
+
+    @Test
+    @AllureId("20122")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить количество созданий пользователей за указанный период")
+    @Description("Проверить, что приходит ответ с количеством созданных пользователей за указанный период")
+    void checkCreateUsersCount() {
+        UsersCountApiSteps usersCountApiSteps = new UsersCountApiSteps();
+        List<UsersCountItem> usersCount = UsersCountApiSteps.getUserCreateDate(SC_OK);
+        //usersCountApiSteps.checkCountUserList(usersCount, 4); //TODO количество пользователей
+    }
+
+    @Test
+    @AllureId("21225")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить количество созданий пользователей за указанный период с пустыми полями")
+    @Description("Проверить, что при отправке запроса с пустыми полями - приходит 400 код с ошибкой: Required String" +
+            " parameter 'createDateFrom' is not present")
+    void queryApiV1StatsUsersCountWithEmptyFields() {
+        MessageErrorUserRegistration errorMessage = UsersCountApiSteps
+                .getTheNumberOfUserCreationsForASpecifiedPeriodWithEmptyFields(SC_BAD_REQUEST);
+        checkMessageFromServer(errorMessage, CREATE_DATE_FORM_REQUIRED.content); //TODO посмотреть ошибки
+    }
+
+    @Test
+    @Comment("На проде нельзя создавать элементы и удалять")
+    @AllureId("24447")
+    @Owner("Gordienko")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("access"), @Tag("platform")})
+    @DisplayName("Сохранить и удалить элемент по коду")
+    @Description("Проверить, что происходит сохранение и удаление элемента по коду")
+    void saveAndDeleteElementByCode() {
+        String expectedResponse = "OK";
+        Response response = saveItem(SC_OK);
+        checkThatTheRequestIsSavedElementAndComesInTheResponseOk(response, expectedResponse);
+        permanentlyDeleteAnElementByCode("autotests25", "777", SC_OK);
+        String expectedResponses = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_DELETE_RESPONSE"));
+        Response element = resendingADeletionFromTheDirectory("autotests25", "777", SC_INTERNAL_SERVER_ERROR);
+        checkThatTheElementIsRemovedFromTheDirectory(expectedResponses, element);
+    }
+
+    @Test
+    @AllureId("24345")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("cdp"), @Tag("mdm")})
+    @DisplayName("Нерабочий день недели")
+    @Description("Проверить, что введенная дата является нерабочим днем")
+    void checkTheDateWeek() {
+        Response response = checkThatDateHasWeekStatus("2025-05-08", 200);
+        checkResponseDate(response, "true");
+    }
+
+    @Test
+    @AllureId("13798")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Проксирование запросов через gatekeeper извне для получения данных пользователя")
+    @Description("Проверить, gatekeeper для проксирования запросов получения данных пользователя извне")
+    void checkInfoUser() {
+        Response response = getUserInfo(200);
+        checkUserInfo(response, "test_regression");
+    }
+
+    @Test
+    @AllureId("27618")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Проксирование запросов через gatekeeper извне для получения групп пользователя")
+    @Description("Проверить, gatekeeper для проксирования запросов получения групп пользователя извне")
+    void checkGroupUser() {
+        Response response = getUserGroup(401);
+        //checkUserGroup(response, "test_regression");
+    }
+
+    @Test
+    @AllureId("24427")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Инкрементальный экспорт справочника")
+    @Description("Проверить, что происходит инкрементальный экспорт справочника")
+    void incrementalExportOfTheDirectory() {
+        String expectedResponses = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_INCREMENT_RESPONSE"));
+        Response response = UsersCountApiSteps.incrementalExportOfTheDirectory(SC_OK);
+        UsersCountApiSteps.checkThatIncrementalExportOfTheDirectoryOccurs(expectedResponses, response);
+    }
+
+    @Test
+    @AllureId("24342")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Интервал рабочего времени между заданными моментами времени")
+    @Description("Проверить, что происходит интервал рабочего времени между заданными моментами времени")
+    void theIntervalOfWorkingTimeBetweenSpecifiedPointsInTime() throws JsonProcessingException {
+        String expectedResponse = getDocumentValue("MDM_API_V1_BUSINESSCALENDAR_RESPONSE");
+        Response response = UsersCountApiSteps.theIntervalOfWorkingTimeBetweenSpecifiedPointsInTime("2023-12-03T10:15:30",
+                "2023-12-03T10:15:30", SC_OK);
+        UsersCountApiSteps.checkThatTheWorkingTimeIntervalOccursBetweenTheSpecifiedTimePoints(expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23986")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Поиск пользователей по группе, департаменту и должности")
+    @Description("Проверить, что происходит поиск пользователей по группе, департаменту и должности")
+    void searchUsersByGroupDepartmentAndPosition() {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_RESPONSE"));
+        Response response = UsersCountApiSteps.searchUsersByGroupDepartmentAndPosition("KRLB",
+                "тестовая учетная запись  мэп для автотестов", SC_OK);
+        checkJsonEquality("Проверить, что происходит поиск пользователей по группе, департаменту и должности",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24385")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Поиск пользователей по логину \"test_regression\"")
+    @Description("Проверить, что происходит поиск пользователей по логину \"test_regression\"")
+    void searchForUsersByLogin() {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_FILTER_RESPONSE"));
+        Response response = UsersCountApiSteps.searchForUsersByLogin(List.of("test_regression"), SC_OK);
+        checkJsonEquality("Проверить, что происходит поиск пользователей по логину \"test_regression\"", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24400")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Поиск пользователей по логину \"test_regression\" v2")
+    @Description("Проверить, что происходит поиск пользователей по логину \"test_regression\" v2")
+    void searchForUsersByLoginV2() {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V2_USERS_FILTER_RESPONSE"));
+        Response response = UsersCountApiSteps.searchForUsersByLoginV2(List.of("test_regression"), SC_OK);
+        checkJsonEquality("Проверить, что происходит поиск пользователей по логину \"test_regression\" v2", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24383")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Поиск пользователей по параметрам")
+    @Description("Проверить, что происходит поиск пользователей по параметрам")
+    void searchUsersByParameters() {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_PARAMETRS_RESPONSE"));
+        Response response = UsersCountApiSteps.searchUsersByParameters(SC_OK);
+        checkJsonEquality("Проверить, что происходит поиск пользователей по параметрам", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24396")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Поиск пользователей по параметрам v2")
+    @Description("Проверить, что происходит поиск пользователей по параметрам v2")
+    void searchUsersByParametersV2() {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V2_USERS_PARAMETRS_RESPONSE"));
+        Response response = UsersCountApiSteps.searchUsersByParametersV2(SC_OK);
+        checkJsonEquality("Проверить, что происходит поиск пользователей по параметрам v2", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24423")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Поиск элементов справочника \"autotests24\"")
+    @Description("Проверить, что происходит поиск элементов справочника \"autotests24\"")
+    void searchForElementsOfTheDirectoryAutotests24() {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_ELEMENTS_RESPONSE"));
+        Response response = UsersCountApiSteps.searchForElementsOfTheDirectoryAutotests24("autotests24", SC_OK);
+        checkJsonEquality("Проверить, что происходит поиск элементов справочника \"autotests24\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-1714")
+    @AllureId("24441")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Поиск списка справочника \"AUTOTEST\" по параметрам (иерархические/неиерархические/все)")
+    @Description("Проверить, что происходит поиск списка справочника \"AUTOTEST\" по параметрам (иерархические/неиерархические/все)")
+    void searchTheListOfTheAutotestDirectoryByParameters() {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_META_DICT_RESPONSE"));
+        Response response = UsersCountApiSteps.searchTheListOfTheAutotestDirectoryByParameters("AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что происходит поиск списка справочника \"AUTOTEST\" по параметрам" +
+                        " (иерархические/неиерархические/все)",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24378")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Поиск элементов в справочнике \"autotests24\" по идентификатору")
+    @Description("Проверить, что происходит поиск элементов в справочнике \"autotests24\" по идентификатору")
+    void searchForElementsInTheAutotests24DirectoryByIdentifiers() {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS_RESPONSE"));
+        Response response = UsersCountApiSteps.searchForElementsInTheAutotests24DirectoryByIdentifiers
+                (List.of(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS")), "autotests24", SC_OK);
+        checkJsonEquality("Проверить, что происходит поиск элементов в справочнике \"autotests24\" по идентификатору",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24382")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Поиск элементов в справочнике \"autotests24\" по идентификатору v2")
+    @Description("Проверить, что происходит поиск элементов в справочнике \"autotests24\" по идентификатору v2")
+    void searchForElementsInTheAutotests24DirectoryByIdentifiersV2() {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS_RESPONSE"));
+        Response response = UsersCountApiSteps.searchForElementsInTheAutotests24DirectoryByIdentifiersV2
+                (List.of(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS")), "autotests24", SC_OK);
+        checkJsonEquality("Проверить, что происходит поиск элементов в справочнике \"autotests24\" по идентификатору v2",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24425")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить Excel справочника \"autotests24\"")
+    @Description("Проверить, что получаем Excel справочника \"autotests24\"")
+    void getExcelOfTheAutotests24Directory() {
+        final String TEMP_PATH = "src/test/resources/filesForTest/directoryForTempFiles";
+        final String FILE_NAME = "autotests24.xlsx";
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        Response response = UsersCountApiSteps.getExcelOfTheAutotests24Directory("autotests24", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        clearTempDirectory(TEMP_PATH);
+
+    }
+
+    @Test
+    @AllureId("24387")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Поиск групп по ID")
+    @Description("Получить поиск групп по ID")
+    void searchGroupsById() {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_GROUPS_RESPONSE"));
+        Response response = UsersCountApiSteps.searchGroupsById(List.of("SYS_COMMON_ACCESS"), SC_OK);
+        checkJsonEquality("Получить поиск групп по ID",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24386")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Поиск групп по ID через метод GET")
+    @Description("Проверить, что получаем поиск групп по ID через метод GET")
+    void searchGroupsByIdViaGetMethod() {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_GROUP_RESPONSE"));
+        Response response = UsersCountApiSteps.searchGroupsByIdViaGetMethod("SYS_COMMON_ACCESS", SC_OK);
+        checkThatWeGetASearchForGroupsByIdViaTheGetMethod(expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23982")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Перевод Date в LocalDateTime")
+    @Description("Проверить, что происходит перевод Date \"2023-12-03T10:15:30\" в LocalDateTime")
+    void convertDateToLocalDateTime() {
+        String expectedResponse = "2023-12-03T10:15:30";
+        Response response = UsersCountApiSteps.convertDateToLocalDateTime("1701587730000", SC_OK);
+        UsersCountApiSteps.checkThatDateIsConvertedToLocalDateTime(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("24350")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Перевод Date в ZonedDateTime")
+    @Description("Проверить, что происходит перевод Date \"1701587730000\" в ZonedDateTime \"2023-12-03T10:15:30+03:00[Europe/Moscow]\"")
+    void convertDateToZonedDateTime() {
+        String expectedResponse = "2023-12-03T10:15:30+03:00[Europe/Moscow]";
+        Response response = UsersCountApiSteps.convertDateToZonedDateTime("1701587730000", SC_OK);
+        UsersCountApiSteps.checkThatDateIsBeingConvertedToZonedDateTime(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("24354")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Перевод ZonedDateTime в LocalDateTime")
+    @Description("Проверить, что происходит перевод ZonedDateTime \"2011-12-03T10:15:30+01:00\" в LocalDateTime \"2011-12-03T13:15:30\"")
+    void convertZonedDateTimeToLocalDateTime() {
+        String expectedResponse = "2011-12-03T13:15:30";
+        Response response = UsersCountApiSteps.convertZonedDateTimeToLocalDateTime("2011-12-03T10:15:30+01:00", SC_OK);
+        UsersCountApiSteps.checkThatZonedDateTimeTranslationIsInProgress(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("24352")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Перевод LocalDateTime в Date")
+    @Description("Проверить, что происходит перевод LocalDateTime \"1701587730000\" в Date \"2023-12-03T10:15:30\"")
+    void convertLocalDateTimeToDate() {
+        String expectedResponse = "1701587730000";
+        Response response = UsersCountApiSteps.convertLocalDateTimeToDate("2023-12-03T10:15:30", SC_OK);
+        UsersCountApiSteps.checkThatLocalDateTimeIsConvertedToDate(response, expectedResponse);
+
+    }
+
+    @Test
+    @AllureId("24353")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Перевод ZonedDateTime в Date")
+    @Description("Проверить, что происходит перевод ZonedDateTime \"1322903730000\" в Date \"2011-12-03T10:15:30+01:00\"")
+    void convertZonedDateTimeToDate() {
+        String expectedResponse = "1322903730000";
+        Response response = UsersCountApiSteps.convertZonedDateTimeToDate("2011-12-03T10:15:30+01:00", SC_OK);
+        UsersCountApiSteps.checkThatZonedDateTimeIsConvertedToDate(response, expectedResponse);
+    }
+
+
+    @Test
+    @AllureId("24343")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Определить ближайший будущий рабочий день относительно текущей даты")
+    @Description("Проверить, что приходит ближайший будущий рабочий день относительно текущей даты")
+    void nearestWorkingDayForTheCurrentDay() {
+        Response response = UsersCountApiSteps.nearestWorkingDayForTheCurrentDay(SC_OK);
+        UsersCountApiSteps.checkThatTheNearestWorkingDayIsComingToTheCurrentDay(response);
+    }
+}
+
+

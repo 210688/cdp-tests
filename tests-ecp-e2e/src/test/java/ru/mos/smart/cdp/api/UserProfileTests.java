@@ -1,0 +1,304 @@
+package ru.mos.smart.cdp.api;
+
+import io.qameta.allure.*;
+import io.restassured.response.Response;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+import ru.mos.smart.api.steps.cdp.userProfile.UserProfileSteps;
+import ru.mos.smart.helpers.annotations.Comment;
+import ru.mos.smart.helpers.annotations.Layer;
+import ru.mos.smart.models.mdm.MdmList.MdmListItem;
+import ru.mos.smart.models.profileUser.UserAccountGroups;
+import ru.mos.smart.models.profileUser.UserAttributes;
+import ru.mos.smart.models.profileUser.UserData;
+import ru.mos.smart.models.profileUser.UserGroups;
+
+import static org.apache.http.HttpStatus.SC_OK;
+import static ru.mos.smart.api.steps.cdp.userProfile.UserProfileSteps.*;
+import static ru.mos.smart.data.enums.DocumentValueProvider.getDocumentValue;
+import static ru.mos.smart.helpers.UserLoader.getUserLogin;
+import static ru.mos.smart.helpers.utils.FileUtils.readStringFromFile;
+import static ru.mos.smart.pages.cdp.UserPage.*;
+import static ru.mos.smart.testutils.AssertionJsonUtils.JsonAssertions.checkJsonEquality;
+import static ru.mos.smart.utils.ProfileMessage.*;
+import static ru.mos.smart.utils.SoftAssertUtils.assertAll;
+
+@Epic("OASI")
+@Feature("CDP")
+@Story("USERPROFILE")
+public class UserProfileTests {
+    UserData userData = new UserData();
+    String displayName = userData.getDisplayName();
+    String mail = userData.getMail();
+    String job = userData.getJob();
+    String snils = userData.getSnils();
+    String telephone = userData.getTelephone();
+    String userLogin = getUserLogin(27);
+    String user_dn = "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
+
+    @Test
+    @Comment("Слетели права на стейдже, в работе")
+    @AllureId("21154")
+    @Owner("Soldatov")
+    @Layer("api")
+    @DisplayName("Изменить данные в профиле пользователя")
+    @Description("Проверить, что в профиле пользователя отображаются измененные данные")
+    @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("platform"),
+            @Tag("userprofile")})
+    void checkChangedDataInUserProfile() {
+        UserAttributes changedUserData = new UserAttributes()
+                .setDn(user_dn)
+                .setUid(userLogin)
+                .setDisplayName(displayName)
+                .setCn(displayName)
+                .setGivenName(displayName)
+                .setSn(displayName)
+                .setTitle(job)
+                .setSnils(snils)
+                .setMail(mail)
+                .setTelephoneNumber(telephone);
+        changeUserInformationInProfile(changedUserData, SC_OK);
+        UserAttributes userAttributes = requestUserInfo(userLogin, SC_OK);
+        checkUserData(userAttributes, displayName, userLogin, mail, job, snils);
+        assertAll();
+    }
+
+    @Test
+    @AllureId("20084")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("mdm"), @Tag("userprofile")})
+    @DisplayName("Группы доступа")
+    @Description("Проверить, что отображается список групп")
+    void checkDisplayUserGroups() {
+        String expectedResponse = readStringFromFile(getDocumentValue("GET_GROUPS_FROM_LDAP_RESPONSE"));
+        Response groupsResponse = getListUserGroups(SC_OK);
+        checkJsonEquality("Проверить, что отображается список групп", expectedResponse, groupsResponse);
+    }
+
+    @Test
+    @Comment("Слетели права на стейдже, в работе")
+    @AllureId("21653")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("user"), @Tag("platform"),
+            @Tag("auth"), @Tag("userprofile"), @Tag("gateway"), @Tag("ldap"), @Tag("block")})
+    @DisplayName("Заблокировать аккаунт пользователя")
+    @Description("Проверить блокировку аккаунта пользователя")
+    void checkBlockUserTest() {
+        String user = "block_test_user";
+        final String BLOCKED_USER_DN = "uid=block_test_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
+        UserAttributes blockedUser = new UserAttributes()
+                .setDn(BLOCKED_USER_DN)
+                .setLockCode(LOCK_CODE);
+        UserProfileSteps.blockUserAccount(blockedUser, SC_OK);
+        UserAttributes blockUserInfo = requestUserInfo(user, SC_OK);
+        checkAccountState(blockUserInfo, true);
+        checkMessageBlockAccountUser(blockUserInfo, "Учетная запись заблокирована");
+        UserAttributes unblockUser = new UserAttributes()
+                .setDn(BLOCKED_USER_DN);
+        unblockUserAccount(unblockUser, SC_OK);
+        UserAttributes unblockUserInfo = requestUserInfo(user, SC_OK);
+        checkAccountState(unblockUserInfo, false);
+    }
+
+    @Test
+    @AllureId("20366")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("user"), @Tag("auth"),
+            @Tag("userprofile"), @Tag("gateway"), @Tag("ldap"), @Tag("unlock"), @Tag("platform")})
+    @DisplayName("Назначить и снять группы доступа пользователю")
+    @Description("Проверить, что пользователю можно назначить группу доступа и потом снять данную группу доступа")
+    void checkAddUserGroup() {
+        UserGroups group = new UserGroups()
+                .setCn("DEMO_VIEW")
+                .setDn(USER_GROUP);
+        UserAccountGroups expectedAddUserGroup = new UserAccountGroups()
+                .setDn(USER_LOGIN)
+                .setGroups(new UserGroups[]{group});
+        addGroupUser(expectedAddUserGroup, SC_OK);
+        UserAccountGroups getUserGroup = new UserAccountGroups()
+                .setDn(USER_LOGIN);
+        UserAccountGroups userAddGroup = getUserGroups(getUserGroup, SC_OK);
+        checkAddGroupsUser(userAddGroup, "Тестовая учетная запись для блокировки и разблокировки пользователя", "DEMO_VIEW");
+
+        UserAccountGroups expectedRemoveUserGroup = new UserAccountGroups()
+                .setDn(USER_LOGIN)
+                .setGroups(new UserGroups[]{});
+        removeGroupUser(expectedRemoveUserGroup, SC_OK);
+    }
+
+    @Test
+    @AllureId("20519")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("auth"), @Tag("preprod"), @Tag("prod"), @Tag("user"), @Tag("auth"), @Tag("userprofile"), @Tag("gateway")})
+    @DisplayName("Получить актуальные данные из карточки пользователя")
+    @Description("Проверить, что в ответе отдаются данные пользователя из карточки")
+    void userForAuthServer() {
+        UserAttributes user = getUserProfileInfo(SC_OK);
+        verifyAccountName(user, "serviceuser_autotest");
+    }
+
+    @Test
+    @AllureId("19886")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("ldap"), @Tag("preprod"), @Tag("prod"),
+            @Tag("user"), @Tag("platform"), @Tag("auth"), @Tag("userprofile"), @Tag("gateway")})
+    @DisplayName("Получить данные сервиса пользователей по параметрам")
+    @Description("Проверить, что получаем данные пользователей сервиса по параметрам")
+    void getUserServiceDataByParameters() {
+        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/mdm/responseBody/responseBody.json");
+        MdmListItem[] mdmListItems = checkMinimumNumberOfUsers(SC_OK);
+        checkLdap(mdmListItems, expectedResponse);
+    }
+
+    @Test
+    @AllureId("23522")
+    @Comment("Через апи не получается сделать, разбираемся")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile")})
+    @DisplayName("Переместить пользователя в другую организацию через редактирование")
+    @Description("Проверить, что происходит осуществление перевода пользователя в другую организацию, " +
+            "новая организация отображается в карточке пользователя")
+    void checkUserOrganizationChange() {
+        String userLogin = getUserLogin(24);
+        String userDnKrlb = "uid=prava_test_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
+        String userDnN = "uid=prava_test_user,ou=NewOrg,ou=Организация,ou=Пользователи";
+        String organizationKrlb = "ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
+        String organizationN = "ou=NewOrg,ou=Организация,ou=Пользователи";
+
+        UserAttributes changedUserData = new UserAttributes()
+                .setDn(userDnN)
+                .setOrgDn(organizationN);
+        changeUserInformationInProfile(changedUserData, SC_OK);
+        UserAttributes userAttributes = requestUserInfo(userLogin, SC_OK);
+
+    }
+
+    @Test
+    @AllureId("19845")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить историю изменений профиля пользователя по его логину")
+    @Description("Проверить, что происходит получение истории изменений профиля пользователя по его логину")
+    void getTheHistoryOfChangesToAUserProfileByTheirLogin() {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_LOG_BY_LOGIN"));
+        Response response = UserProfileSteps
+                .getTheHistoryOfChangesToAUserProfileByTheirLogin("test_regression", "ASC", SC_OK);
+        UserProfileSteps.checkingTheResponseFromTheServer(expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24560")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа через PUT")
+    @Description("Проверить, что происходит обновление данных документа через PUT")
+    void updateDocumentDataPut() {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_ID_RESPONSE"));
+        Response response = UserProfileSteps.updateDocumentData(getDocumentValue("USERPROFILE_ID"), SC_OK);
+        UserProfileSteps.checkThatTheDocumentDataIsBeingUpdatedPut(expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24561")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа через PATCH")
+    @Description("Проверить, что происходит обновление данных документа через PATCH")
+    void updateDocumentDataPatch() {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_ID_RESPONSE"));
+        Response response = UserProfileSteps.updateDocumentDataPatch(getDocumentValue("USERPROFILE_ID"), SC_OK);
+        UserProfileSteps.checkThatTheDocumentDataIsBeingUpdatedPatch(expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24537")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа \"USERPROFILE\" через JSON Patch (частичное) PATCH")
+    @Description("Проверить, что обновляются данные документа заданного типа \"USERPROFILE\" через JSON Patch (частичное) PATCH")
+    void updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPatch() {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_RESPONSE"));
+        Response response = UserProfileSteps.updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPatch
+                ("USERPROFILE", getDocumentValue("USERPROFILE_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"USERPROFILE\"" +
+                " через JSON Patch (частичное) PATCH", expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_RESPONSE_DEPARTAMENTCODE"));
+        Response responses = UserProfileSteps.updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPatchWithADifferentDepartmentCodeParameter
+                ("USERPROFILE", getDocumentValue("USERPROFILE_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"USERPROFILE\"" +
+                " через JSON Patch (частичное) PATCH с другим пареметром departmentCode", expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24536")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа USERPROFILE через метод PUT c изменённым departmentCode \"KRLB\"")
+    @Description("Проверить, что обновляются данные документа заданного типа \"USERPROFILE\" через метод PUT c изменённым departmentCode \"KRLB\"")
+    void updateDocumentDataOfTheGivenTypeUserprofileViaJsonPatchPartialPut() {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_RESPONSE"));
+        Response response = UserProfileSteps.updateDocumentDataOfTheGivenTypeUserprofileViaJsonPatchPartialPut
+                ("USERPROFILE", getDocumentValue("USERPROFILE_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"USERPROFILE\" через метод PUT c изменённым departmentCode \"KRLB\"", expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_RESPONSE_DEPARTAMENTCODE"));
+        Response responses = UserProfileSteps.
+                updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPutWithADifferentDepartmentCodeParameter
+                        ("USERPROFILE", getDocumentValue("USERPROFILE_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"USERPROFILE\" через метод PUT c изменённым departmentCode \"KRLB!\"", expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24538")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа \"USERPROFILE\" (полное)")
+    @Description("Проверить, что обновляется документ заданного типа \"USERPROFILE\" (полное)")
+    void updateDocumentOfSpecifiedTypeUserprofileFull() {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_UPDATE_ID_RESPONSE"));
+        Response response = UserProfileSteps.updateDocumentOfSpecifiedTypeUserprofileFull("USERPROFILE",
+                getDocumentValue("USERPROFILE_CRUD_UPDATE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляется документ заданного типа \"USERPROFILE\" (полное)",
+                expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_UPDATE_ID_RESPONSE_CODE"));
+        Response responses = UserProfileSteps.updateDocumentOfSpecifiedTypeUserprofileFullDepartmentCode("USERPROFILE",
+                getDocumentValue("USERPROFILE_CRUD_UPDATE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляется документ заданного типа \"USERPROFILE\" (полное) c" +
+                        " изменнённым параметром departmentCode и login",
+                expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24552")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"USERPROFILE\" по узлам JSON")
+    @Description("Получить поиск документов заданного типа \"USERPROFILE\" по узлам JSON")
+    void searchForDocumentsOfTheSpecifiedTypeUserprofileByJsonNodes() {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_FIND_RESPONSE"));
+        Response response = UserProfileSteps.searchForDocumentsOfTheSpecifiedTypeUserprofileByJsonNodes("USERPROFILE", SC_OK);
+        checkJsonEquality("Получить поиск документов заданного типа \"USERPROFILE\" по узлам JSON",
+                expectedResponse, response);
+    }
+}

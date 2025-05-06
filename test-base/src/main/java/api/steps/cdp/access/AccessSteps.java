@@ -8,8 +8,6 @@ import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
 import java.util.Arrays;
 
 import static authorization.spec.AuthSpec.getSpecWithUser;
@@ -20,6 +18,7 @@ import static io.qameta.allure.Allure.step;
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.softAssertions;
 
 
@@ -31,14 +30,6 @@ public class AccessSteps {
         return given(specAuthUser);
     }
 
-    public static String getRequestBodyFromFile(String filePath) {
-        File requestMessage = new File(filePath);
-        try {
-            return Files.readString(requestMessage.toPath());
-        } catch (IOException e) {
-            throw new RuntimeException("Ошибка чтения файла: " + filePath, e);
-        }
-    }
 
     public static Response sendRequest(String stepName, String method, String url, String requestBody, int httpStatusCode) {
         return step(stepName, () -> {
@@ -80,10 +71,12 @@ public class AccessSteps {
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutTrue(String anyDocumentTypeCode, String id,
                                                                                        int httpStatusCode) {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
-            File requestMessage = new File(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE"));
+
+            String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE");
+            String requestMessage = readStringFromFile(filePath);
             Response response = givenAuthUser()
                     .body(requestMessage)
-                    .put(ACCESS_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -94,7 +87,7 @@ public class AccessSteps {
 
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutFalse(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
-            File requestMessage = new File(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_FALSE"));
+            String requestMessage = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_FALSE"));
             Response response = givenAuthUser()
                     .body(requestMessage)
                     .put(ACCESS_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
@@ -109,7 +102,7 @@ public class AccessSteps {
     public static Response updateDocumentDataOfTheGivenTypeRequestViaJsonPatchPartialPatch(String anyDocumentTypeCode, String id,
                                                                                            int httpStatusCode) {
         String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST");
-        String requestBody = getRequestBodyFromFile(filePath);
+        String requestBody = readStringFromFile(filePath);
         String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
         return sendRequest("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch (частичное) PATCH",
                 "PUT", url, requestBody, httpStatusCode);
@@ -117,7 +110,7 @@ public class AccessSteps {
 
     public static Response updateDocumentOfSpecifiedTypeRequestFull(String anyDocumentTypeCode, String id, int httpStatusCode) {
         String filePath = getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST");
-        String requestBody = getRequestBodyFromFile(filePath);
+        String requestBody = readStringFromFile(filePath);
         String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
         return sendRequest("Обновить документ заданного типа \"REQUEST\"(полное) с изменённым параметром code",
                 "PUT", url, requestBody, httpStatusCode);
@@ -125,7 +118,7 @@ public class AccessSteps {
 
     public static Response updateDocumentOfSpecifiedTypeRequestFullCode(String anyDocumentTypeCode, String id, int httpStatusCode) {
         String filePath = getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST_CODE");
-        String requestBody = getRequestBodyFromFile(filePath);
+        String requestBody = readStringFromFile(filePath);
         String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
         return sendRequest("Обновить документ заданного типа \"REQUEST\"(полное) с изменённым параметром code",
                 "PUT", url, requestBody, httpStatusCode);
@@ -133,7 +126,7 @@ public class AccessSteps {
 
     public static Response searchForDocumentsOfTheGivenTypeRequestByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
         String filePath = getDocumentValue("ACCESS_CRUD_FIND_REQUEST");
-        String requestBody = getRequestBodyFromFile(filePath);
+        String requestBody = readStringFromFile(filePath);
         String url = ACCESS_CRUD_FIND.getUrl() + anyDocumentTypeCode;
         return sendRequest("Поиск документов заданного типа \"REQUEST\" по узлам JSON",
                 "POST", url, requestBody, httpStatusCode);
@@ -141,7 +134,7 @@ public class AccessSteps {
 
     public static Response searchForDocumentIdentifiersOfTheGivenTypeRequestByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
         String filePath = getDocumentValue("ACCESS_CRUD_FIND_IDS_REQUEST");
-        String requestBody = getRequestBodyFromFile(filePath);
+        String requestBody = readStringFromFile(filePath);
         String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode;
         return sendRequest("Поиск идентификатора документов заданного типа \"REQUEST\"",
                 "POST", url, requestBody, httpStatusCode);
@@ -150,7 +143,7 @@ public class AccessSteps {
     public static Response updateDocumentDataOfTheGivenTypeRequestViaJsonPatchTruePartialPatch(String anyDocumentTypeCode, String id,
                                                                                                int httpStatusCode) {
         String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_TRUE_REQUEST");
-        String requestBody = getRequestBodyFromFile(filePath);
+        String requestBody = readStringFromFile(filePath);
         String url = ACCESS_CRUD_PATCH_ID_PATCH + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
         return sendRequest("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch со значением true PATCH",
                 "PATCH", url, requestBody, httpStatusCode);
