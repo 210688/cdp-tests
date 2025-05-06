@@ -31,7 +31,6 @@ public class AccessSteps {
         return given(specAuthUser);
     }
 
-
     public static String getRequestBodyFromFile(String filePath) {
         File requestMessage = new File(filePath);
         try {
@@ -44,7 +43,6 @@ public class AccessSteps {
     public static Response sendRequest(String stepName, String method, String url, String requestBody, int httpStatusCode) {
         return step(stepName, () -> {
             Response response = givenAuthUser()
-                    .header("Host", "smart.stage-dc-cloud2.passport.local")
                     .body(requestBody)
                     .request(method, url)
                     .then()
@@ -58,7 +56,6 @@ public class AccessSteps {
     public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
         return step("Получить список пользователей по части ФИО", () -> {
             Response response = givenAuthUser()
-                    .header("Host", "smart.stage-dc-cloud2.passport.local")
                     .get(USER_LIST.getUrl() + fio)
                     .then()
                     .extract()
@@ -71,7 +68,6 @@ public class AccessSteps {
     public static RolesListItem[] getListsOfRoles(String roleName, int httpStatusCode) {
         return step("Получить списки ролей для предоставления прав доступа", () -> {
             Response response = givenAuthUser()
-                    .header("Host", "smart.stage-dc-cloud2.passport.local")
                     .get(ROLES_LIST.getUrl() + roleName)
                     .then()
                     .extract()
@@ -86,7 +82,6 @@ public class AccessSteps {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
             File requestMessage = new File(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE"));
             Response response = givenAuthUser()
-                    .header("Host", "smart.stage-dc-cloud2.passport.local")
                     .body(requestMessage)
                     .put(ACCESS_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
@@ -101,7 +96,6 @@ public class AccessSteps {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
             File requestMessage = new File(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_FALSE"));
             Response response = givenAuthUser()
-                    .header("Host", "smart.stage-dc-cloud2.passport.local")
                     .body(requestMessage)
                     .put(ACCESS_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
