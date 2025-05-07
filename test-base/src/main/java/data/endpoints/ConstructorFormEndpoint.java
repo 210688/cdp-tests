@@ -12,8 +12,6 @@ public enum ConstructorFormEndpoint {
     USER_INFO_ENDPOINT("app/cdpmain/ecp-subjects/api/Authorization/UserInfo"),
     GET_USER_ROLES_ENDPOINT("app/cdpmain/ecp-subjects/api/Subjects/GetRoles");
 
-
-
     private final String url;
 
     ConstructorFormEndpoint(String url) {

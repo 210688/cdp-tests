@@ -16,9 +16,9 @@ public enum EventmanagerEndpoint {
     EVENTMANAGER_ARCHIVE_SUBSCRIPTION("app/sys/eventmanager/archiveSubscriptions/"),
     EVENTMANAGER_CRUD_DELETE_SUBSCRIPTION("app/sys/eventmanager/crud/delete/");
 
-    private final String path;
+    private final String url;
 
-    EventmanagerEndpoint(String path) {
-        this.path = path;
+    EventmanagerEndpoint(String url) {
+        this.url = url;
     }
 }

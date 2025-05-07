@@ -2,27 +2,34 @@ package api.steps.cdp.userProfile;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import helpers.BaseApiSteps;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import models.cdp.mdm.MdmList.MdmListItem;
+import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.profileUser.UserAccountGroups;
 import models.cdp.profileUser.UserAttributes;
+import models.cdp.profileUser.UserGroups;
 
 
 import java.io.File;
 import java.nio.file.Files;
-import java.util.Arrays;
 import java.util.List;
 
-import static data.endpoints.MdmEndpoint.MDM_OPENLDAP_ENDPOINT;
-import static data.endpoints.MdmEndpoint.MDM_USER;
+import static authorization.spec.AuthSpec.givenAuthUser;
+import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.Endpoints.*;
+import static data.endpoints.MdmEndpoint.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.JsonUtils.jsonStringToListObjects;
+import static utils.SoftAssertUtils.softAssertions;
 
 
-public class UserProfileSteps extends BaseApiSteps {
+public class UserProfileSteps {
 
 
     /**
@@ -33,8 +40,8 @@ public class UserProfileSteps extends BaseApiSteps {
 
     public static UserAttributes requestUserInfo(String user, int httpStatusCode) {
         return step(format("Получить информацию о пользователе '%s' ", user), () -> {
-            Response response = getAuthorizationTokenNotServiceUser()
-                    .get(MDM_USER.getPath() + user)
+            Response response = givenServiceUser()
+                    .get(MDM_USER.getUrl() + user)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -49,9 +56,9 @@ public class UserProfileSteps extends BaseApiSteps {
      */
     public static void blockUserAccount(UserAttributes expectedData, int httpStatusCode) {
         step("Заблокировать учетную запись " + expectedData.getDn(), () -> {
-            Response response = getAuthorizationTokenNotServiceUser()
+            Response response = givenServiceUser()
                     .body(expectedData)
-                    .post(MDM_BLOCK_ACCOUNT.getPath())
+                    .post(MDM_BLOCK_ACCOUNT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -61,9 +68,9 @@ public class UserProfileSteps extends BaseApiSteps {
     public static void unblockUserAccount(UserAttributes expectedData, int httpStatusCode) {
 
         step("Разблокировать пользователя", () -> {
-            Response response = getAuthorizationTokenNotServiceUser()
+            Response response = givenServiceUser()
                     .body(expectedData)
-                    .post(UNBLOCK_USER_ENDPOINT.getUrl())
+                    .post(MDM_UNBLOCK_ACCOUNT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -73,11 +80,11 @@ public class UserProfileSteps extends BaseApiSteps {
     public static void addGroupUser(UserAccountGroups userGroupUser, int httpStatusCode) {
         String fullDn = userGroupUser.getDn();
         String str = fullDn.split(",")[0];
-        RequestSpecification requestSpecification = getAuthorizationTokenNotServiceUser();
+        RequestSpecification requestSpecification = givenServiceUser();
         step(format("Назначить группу доступа пользователю %s", str), () -> {
             Response response = requestSpecification
                     .body(userGroupUser)
-                    .post(MDM_OPENLDAP_ENDPOINT.getPath() + "saveUserGroups")
+                    .post(MDM_OPENLDAP_ENDPOINT.getUrl() + "saveUserGroups")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -87,11 +94,11 @@ public class UserProfileSteps extends BaseApiSteps {
     public static void removeGroupUser(UserAccountGroups userGroupUser, int httpStatusCode) {
         String fullDn = userGroupUser.getDn();
         String str = fullDn.split(",")[0];
-        RequestSpecification requestSpecification = getAuthorizationTokenNotServiceUser();
+        RequestSpecification requestSpecification = givenAuthUser();
         step(format("Снять группу доступа пользователю %s", str), () -> {
             Response response = requestSpecification
                     .body(userGroupUser)
-                    .post(MDM_OPENLDAP_ENDPOINT.getPath() + "saveUserGroups")
+                    .post(MDM_OPENLDAP_ENDPOINT.getUrl() + "saveUserGroups")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -103,9 +110,9 @@ public class UserProfileSteps extends BaseApiSteps {
         String fullDn = userGroups.getDn();
         String login = fullDn.split(",")[0];
         return step(format("Получить группы пользователя '%s' ", login), () -> {
-            Response response = getAuthorizationTokenNotServiceUser()
+            Response response = givenServiceUser()
                     .body(userGroups)
-                    .post(MDM_OPENLDAP_ENDPOINT.getPath() + "userWithGroups")
+                    .post(MDM_OPENLDAP_ENDPOINT.getUrl() + "userWithGroups")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -171,9 +178,9 @@ public class UserProfileSteps extends BaseApiSteps {
     public static void changeUserInformationInProfile(UserAttributes dataUserBody, int httpStatusCode) {
         String login = dataUserBody.getUid();
         step(format("Изменить данные пользователя %s в карточке ", login), () -> {
-            Response response = getAuthorizationTokenNotServiceUser()
+            Response response = givenAuthUser()
                     .body(dataUserBody)
-                    .post(MDM_EDIT_DATA_USER_ENDPOINT.getPath())
+                    .post(MDM_EDIT_DATA_USER_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -182,7 +189,7 @@ public class UserProfileSteps extends BaseApiSteps {
 
     public static Response getListUserGroups(int httpStatusCode) {
         return (step("Получить список всех групп доступа", () -> {
-            Response response = getAuthorizationTokenNotServiceUser()
+            Response response = givenAuthUser()
                     .get(GET_GROUPS_FROM_LDAP)
                     .then()
                     .extract().response();
@@ -193,9 +200,9 @@ public class UserProfileSteps extends BaseApiSteps {
 
     public static void createUser(UserAttributes registrationAttributes, int httpStatusCode) {
         step("Зарегистрировать пользователя", () -> {
-            Response response = getAuthorizationTokenNotServiceUser()
+            Response response = givenAuthUser()
                     .body(registrationAttributes)
-                    .post(MDM_SAVE_USER.getPath())
+                    .post(MDM_SAVE_USER.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -205,9 +212,9 @@ public class UserProfileSteps extends BaseApiSteps {
 
     public static MessageErrorUserRegistration errorMessageCreateUser(UserAttributes registrationAttributes, int httpStatusCode) {
         return (step("Зарегистрировать пользователя", () -> {
-            Response response = getAuthorizationTokenNotServiceUser()
+            Response response = givenAuthUser()
                     .body(registrationAttributes)
-                    .post(MDM_SAVE_USER.getPath())
+                    .post(MDM_SAVE_USER.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -396,7 +403,7 @@ public class UserProfileSteps extends BaseApiSteps {
         return step("Проверить минимальное количество пользователей", () -> {
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(MDM_FIND_USERS_MIN.getPath())
+                    .post(MDM_FIND_USERS_MIN.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

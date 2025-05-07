@@ -1,22 +1,25 @@
 package ru.mos.smart.cdp.api;
 
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
+import models.cdp.profileUser.UserAttributes;
+import models.cdp.profileUser.UserData;
 import org.junit.jupiter.api.*;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.models.profileUser.UserAttributes;
-import ru.mos.smart.models.profileUser.UserData;
 
+
+import static api.steps.cdp.userProfile.UserProfileSteps.*;
 import static org.apache.http.HttpStatus.SC_OK;
-import static ru.mos.smart.api.steps.cdp.userProfile.UserProfileSteps.*;
-import static ru.mos.smart.pages.cdp.UserPage.checkAccountState;
-import static ru.mos.smart.pages.cdp.UserPage.checkMessageBlockAccountUser;
-import static ru.mos.smart.utils.ProfileMessage.LOCK_CODE;
-import static ru.mos.smart.utils.SoftAssertUtils.assertAll;
+import static pages.cdp.UserPage.checkAccountState;
+import static pages.cdp.UserPage.checkMessageBlockAccountUser;
+import static utils.ProfileMessage.LOCK_CODE;
+import static utils.SoftAssertUtils.assertAll;
+
 
 @Epic("OASI")
 @Feature("CDP")
 @Story("IDP-REG")
 public class UserRegistrationTest {
+
     UserData userData = new UserData();
     String login = userData.getLogin();
     String displayName = userData.getDisplayName();

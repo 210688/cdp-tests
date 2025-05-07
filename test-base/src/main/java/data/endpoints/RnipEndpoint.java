@@ -39,10 +39,11 @@ public enum RnipEndpoint {
     RNIP_QUITTANCE_RNIP_PAYMENT("rnip/quittance/rnip/payment/"),
     RNIP_QUITTANCE_PAYER("rnip/quittance/payer/"),
     RNIP_QUITTANCE_CHARGE_UIN("rnip/quittance/charge/uin/");
-    private final String path;
 
-    RnipEndpoint(String path) {
-        this.path = path;
+    private final String url;
+
+    RnipEndpoint(String url) {
+        this.url = url;
     }
 }
 

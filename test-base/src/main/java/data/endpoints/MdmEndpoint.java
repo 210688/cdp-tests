@@ -4,6 +4,7 @@ import lombok.Getter;
 
 @Getter
 public enum MdmEndpoint {
+
     GET_ELEMENT_DICT("mdm/api/v2/dictionary/dto/"),
     SAVE_OR_EDIT_DICT("app/sys/mdm/api/v1/nsi/meta/dict/save"),
     INFO_AS_DICT("app/sys/mdm/api/v1/nsi/dict/{dict_code}"),
@@ -20,16 +21,16 @@ public enum MdmEndpoint {
     MDM_OPENLDAP_ENDPOINT("mdm/api/v1/openldap/"),
     MDM_FIND_USERS_MIN("app/sys/mdm/api/v1/openldap/findUsersMin"),
     MDM_API_V1_STATUS_USERS_COUNT("app/sys/mdm/api/v1/stats/usersCount"),
-    MDM_USER_COUNT_ENDPOINT("app/sys/mdm/api/v1/stats/usersCount?createDateFrom=2024-04-10&createDateTo=2024-04-15"),
+    MDM_USER_COUNT_ENDPOINT("app/sys/mdm/api/v1/stats/usersCount?createDateFrom(2024-04-10&createDateTo(2024-04-15"),
     MDM_API_V1_NSI_DICT_REMOVE("app/sys/mdm/api/v1/nsi/dict/remove/"),
     MDM_API_V1_NSI_DICT_SAVE("app/sys/mdm/api/v1/nsi/dict/save/"),
     MDM_API_V1_NSI_DICT_INCREMENT("app/sys/mdm/api/v1/nsi/dict/increment/export"),
     MDM_API_V1_BUSINESSCALENDAR("app/sys/mdm/api/v1/businessCalendar/calcDuration/"),
     MDM_API_V1_DELEGATE_RULES_ACTUAL("app/sys/mdm/api/v1/delegate/rules/to/"),
     MDM_API_V1_USERS("app/sys/mdm/api/v1/users"),
-    MDM_API_V1_USERS_FILTER("app/sys/mdm/api/v1/users/filter?attrs="),
-    MDM_API_V2_USERS_FILTER("app/sys/mdm/api/v2/users/filter?suppressErrors=false"),
-    MDM_API_V1_USERS_PARAMETRS("app/sys/mdm/api/v1/users?attrs="),
+    MDM_API_V1_USERS_FILTER("app/sys/mdm/api/v1/users/filter?attrs("),
+    MDM_API_V2_USERS_FILTER("app/sys/mdm/api/v2/users/filter?suppressErrors(false"),
+    MDM_API_V1_USERS_PARAMETRS("app/sys/mdm/api/v1/users?attrs("),
     MDM_API_V2_USERS_PARAMETRS("app/sys/mdm/api/v2/users"),
     MDM_API_V1_NSI_DICT_ELEMENTS("app/sys/mdm/api/v1/nsi/dict/elements/"),
     MDM_API_V1_NSI_META_DICT("app/sys/mdm/api/v1/nsi/meta/dict/"),
@@ -43,13 +44,16 @@ public enum MdmEndpoint {
     MDM_API_V1_DATE_TIME_TO_ZONE_DATE_TIME("app/sys/mdm/api/v1/datetime/zonedDateTime/"),
     MDM_API_V1_DATE_TIME_LOCAL("app/sys/mdm/api/v1/datetime/localDateTime/"),
     MDM_API_V1_DATE_TIME_ZONE("app/sys/mdm/api/v1/datetime/zonedDateTime/"),
-    MDM_API_V1_BUSINESS_CALENDAR("app/sys/mdm/api/v1/businessCalendar/closestWorkDay/");
+    MDM_UNBLOCK_ACCOUNT("mdm/api/v1/openldap/unblockAccount"),
+    MDM_API_V1_BUSINESS_CALENDAR("app/sys/mdm/api/v1/businessCalendar/closestWorkDay/"),
+    MDM_CHECK_USER_GROUP("app/sys/mdm/api/v1/users/userGroups/"),
+    MDM_OPEN_LDAP("mdm/api/v1/openldap/user/test_generate/");
 
 
+    private final String url;
 
-    private final String path;
-
-    MdmEndpoint(String path) {
-        this.path = path;
+    MdmEndpoint(String url) {
+        this.url = url;
     }
+
 }

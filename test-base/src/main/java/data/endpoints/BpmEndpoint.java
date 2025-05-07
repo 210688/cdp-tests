@@ -4,7 +4,7 @@ import lombok.Getter;
 
 @Getter
 public enum BpmEndpoint {
-    BPM_GET_ALL_TASKS_USER("app/sys/bpm/user/tasks?login={user}"),
+    BPM_GET_ALL_TASKS_USER("app/sys/bpm/user/tasks?login({user}"),
     BPM_RUNTIME_TASKS_TASK_ID("app/sys/bpm/runtime/tasks/"),
     BPM_TASKS_TAKEON_TASK_ID("app/sys/bpm/tasks/takeon/"),
     BPM_TASK_TAKEOFF_TASK_ID("app/sys/bpm/tasks/takeoff/"),
@@ -13,7 +13,8 @@ public enum BpmEndpoint {
     BPM_BP_DEFINITIONS_INFO("app/sys/bpm/bpdefinitions/"),
     BPM_BP_DEFINITIONS_BPMN("app/sys/bpm/bpdefinitions/"),
     BPM_BP_DEFINITIONS_PREFIXES_RELOAD("app/sys/bpm/bpdefinitions/prefixes/reload"),
-    BPM_BP_DEFINITIONS_QUERY("app/sys/bpm/bpdefinitions/query?processDefinitionKeyLike=");
+    BPM_BP_DEFINITIONS_QUERY("app/sys/bpm/bpdefinitions/query?processDefinitionKeyLike("),
+    BPM_MANAGER_BPMYTASKS ( "app/sys/bpm-manager/bpmytasks/recompile/apgr");
 
     private final String url;
 

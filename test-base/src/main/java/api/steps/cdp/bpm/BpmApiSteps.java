@@ -3,9 +3,7 @@ package api.steps.cdp.bpm;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 
-import java.io.File;
-
-import static authorization.spec.AuthSpec.getSpecWithUser;
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static data.endpoints.BpmEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -15,11 +13,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static utils.FileUtils.readStringFromFile;
 
 public class BpmApiSteps {
-    private static final RequestSpecification specAuthUser = getSpecWithUser(27);
 
-    private static RequestSpecification givenAuthUser() {
-        return given(specAuthUser);
-    }
     
     public static Response getUserTasksAreComingTakingIntoAccountDelegation(String login, int httpStatusCode) {
         return step("Получить все задачи пользователя, учитывая делегирование", () -> {

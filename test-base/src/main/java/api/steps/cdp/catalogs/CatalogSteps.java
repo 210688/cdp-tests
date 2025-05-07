@@ -12,7 +12,7 @@ import org.assertj.core.api.Assertions;
 import java.io.File;
 import java.nio.file.Files;
 
-import static authorization.spec.AuthSpec.getSpecWithUser;
+import static authorization.spec.AuthSpec.createSpecForUser;
 import static data.endpoints.CatalogsEndpoint.*;
 import static data.endpoints.ChedEndpoint.CHED_CRUD_PATCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -27,13 +27,13 @@ import static utils.SoftAssertUtils.softAssertions;
 
 public class CatalogSteps {
 
-    private static final RequestSpecification specServiceUser = getSpecWithUser(4);
+    private static final RequestSpecification specServiceUser = createSpecForUser(4);
 
     private static RequestSpecification givenServiceUser() {
         return given(specServiceUser);
     }
 
-    private static final RequestSpecification specAuthUser = getSpecWithUser(4);
+    private static final RequestSpecification specAuthUser = createSpecForUser(4);
 
     private static RequestSpecification givenAuthUser() {
         return given(specAuthUser);
@@ -589,7 +589,7 @@ public class CatalogSteps {
             String filePath = getDocumentValue("CHED_CRUD_PATCH_REQUEST_RENAME");
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getPath(), anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(requestBody)
                     .patch(url)

@@ -12,9 +12,9 @@ public enum ExelEndpoint {
     EXEL_IMPORT_CRUD_COUNT("app/sys/excel-import/crud/count/"),
     EXEL_IMPORT_CRUD_FETCH("app/sys/excel-import/crud/fetch/");
 
-    private final String path;
+    private final String url;
 
-    ExelEndpoint(String path) {
-        this.path = path;
+    ExelEndpoint(String url) {
+        this.url = url;
     }
 }

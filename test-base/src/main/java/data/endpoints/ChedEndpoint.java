@@ -14,9 +14,9 @@ public enum ChedEndpoint {
     CHED_CRUD_UPDATE("app/sys/ched/crud/update/");
 
 
-    private final String path;
+    private final String url;
 
-    ChedEndpoint(String path) {
-        this.path = path;
+    ChedEndpoint(String url) {
+        this.url = url;
     }
 }

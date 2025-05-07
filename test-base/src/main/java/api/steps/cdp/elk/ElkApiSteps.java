@@ -14,7 +14,7 @@ import static java.lang.String.format;
 
 public class ElkApiSteps {
     public static Response checkThatTheRequestIsProcessedByCode200(int httpStatusCode, String inn) {
-        String url = format("%sorg?inn=%s", MDM_ELK_MDM_SSOID_ORG.getPath(), inn);
+        String url = format("%sorg?inn=%s", MDM_ELK_MDM_SSOID_ORG.getUrl(), inn);
         return step("Проверить, что запрос отправляется и приходит код 200", () -> {
             Response response = givenServiceUser()
                     .accept(TEXT)

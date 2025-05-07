@@ -1,5 +1,6 @@
 package api.steps.cdp.addresses;
 
+import authorization.spec.AuthSpec;
 import io.qameta.allure.Param;
 import io.qameta.allure.internal.shadowed.jackson.databind.JsonNode;
 import io.qameta.allure.internal.shadowed.jackson.databind.ObjectMapper;
@@ -14,8 +15,8 @@ import org.assertj.core.api.AssertionsForClassTypes;
 import java.io.File;
 import java.util.List;
 
-import static authorization.spec.AuthSpec.getSpecWithUser;
-import static data.endpoints.Endpoints.*;
+import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.AddressesEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -30,16 +31,11 @@ import static utils.JsonUtils.jsonStringToListObjects;
 public class AddressesSteps {
 
     private static final ObjectMapper mapper = new ObjectMapper();
-    private static final RequestSpecification specServiceUser = getSpecWithUser(4);
-
-    private static RequestSpecification givenServiceUser() {
-        return given(specServiceUser);
-    }
 
     public static AddressesModel getDocument(String id, int httpStatusCode) {
         return step("Получить документ", () -> {
             Response response = givenServiceUser()
-                    .get(ADDRESSES_ENDPOINT + "/address/" + id)
+                    .get(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id)
                     .then()
                     .extract()
                     .response();
@@ -52,7 +48,7 @@ public class AddressesSteps {
         return step("Создать документ", () -> {
             Response response = givenServiceUser()
                     .body(regRequestDataDocuments)
-                    .post(ADDRESSES_ENDPOINT + "/address/create")
+                    .post(ADDRESSES_ENDPOINT.getUrl() + "/address/create")
                     .then()
                     .extract()
                     .response();
@@ -145,7 +141,7 @@ public class AddressesSteps {
     public static Response importingAddressDocumentsFromAResource(int expectedHttpStatusCode) {
         return step("Импорт документов адресов из ресурса", () -> {
             Response response = givenServiceUser()
-                    .post(ADDRESSES_IMPORTER_ADDRESS)
+                    .post(ADDRESSES_IMPORTER_ADDRESS.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -168,7 +164,7 @@ public class AddressesSteps {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_UPDATE_ID + "/" + id + "?reindex=true&skipUnchanged=false")
+                    .patch(ADDRESSES_UPDATE_ID.getUrl() + "/" + id + "?reindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -180,7 +176,7 @@ public class AddressesSteps {
     public static Response updateDocumentDataAgain(String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа \"911760359\" повторно", () -> {
             File requestMessage = new File(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
-            Response response = givenServiceUser()
+            Response response = AuthSpec.givenServiceUser()
                     .body(requestMessage)
                     .patch(ADDRESSES_UPDATE_ID + "/" + id + "?reindex=true&skipUnchanged=false")
                     .then()

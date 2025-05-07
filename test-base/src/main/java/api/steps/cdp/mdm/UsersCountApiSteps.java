@@ -7,12 +7,8 @@ import io.restassured.response.Response;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
 
-import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 
@@ -22,9 +18,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static groovyjarjarantlr4.v4.runtime.misc.Utils.writeFile;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
-import static java.nio.file.Files.createDirectory;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
@@ -33,7 +27,7 @@ public class UsersCountApiSteps {
     public static List<UsersCountItem> getUserCreateDate(int httpStatusCode) {
         return (step("Получить количество созданий пользователей за указанный период", () -> {
             Response response = givenServiceUser()
-                    .get(MDM_USER_COUNT_ENDPOINT.getPath())
+                    .get(MDM_USER_COUNT_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -55,7 +49,7 @@ public class UsersCountApiSteps {
         return step("Получить количество созданий пользователей за указанный период с пустыми полями", () -> {
             Response response = givenServiceUser()
                     .body("")
-                    .get(MDM_API_V1_STATUS_USERS_COUNT.getPath())
+                    .get(MDM_API_V1_STATUS_USERS_COUNT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -76,7 +70,7 @@ public class UsersCountApiSteps {
             File requestMessage = new File(getDocumentValue("MDM_API_V1_NSI_DICT_SAVE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(MDM_API_V1_NSI_DICT_SAVE.getPath())
+                    .post(MDM_API_V1_NSI_DICT_SAVE.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -96,7 +90,7 @@ public class UsersCountApiSteps {
     public static Response permanentlyDeleteAnElementByCode(String nickDict, String code, int httpStatusCode) {
         return step("Безвозвратное удаление элемента по коду", () -> {
             Response response = givenServiceUser()
-                    .delete(MDM_API_V1_NSI_DICT_REMOVE.getPath() + nickDict + "/byCode/" + code)
+                    .delete(MDM_API_V1_NSI_DICT_REMOVE.getUrl() + nickDict + "/byCode/" + code)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -107,7 +101,7 @@ public class UsersCountApiSteps {
     public static Response resendingADeletionFromTheDirectory(String nickDict, String code, int httpStatusCode) {
         return step("Повторная отправка удаления из справочника", () -> {
             Response response = givenServiceUser()
-                    .delete(MDM_API_V1_NSI_DICT_REMOVE.getPath() + nickDict + "/byCode/" + code)
+                    .delete(MDM_API_V1_NSI_DICT_REMOVE.getUrl() + nickDict + "/byCode/" + code)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -129,7 +123,7 @@ public class UsersCountApiSteps {
             File requestMessage = new File(getDocumentValue("MDM_API_V1_NSI_DICT_INCREMENT_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(MDM_API_V1_NSI_DICT_INCREMENT.getPath())
+                    .post(MDM_API_V1_NSI_DICT_INCREMENT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -149,7 +143,7 @@ public class UsersCountApiSteps {
     public static Response theIntervalOfWorkingTimeBetweenSpecifiedPointsInTime(String fromLocalDateTime, String toLocalDateTime, int httpStatusCode) {
         return step("Интервал рабочего времени между заданными моментами времени", () -> {
             Response response = givenServiceUser()
-                    .get(MDM_API_V1_BUSINESSCALENDAR.getPath() + "/" + fromLocalDateTime + "/" + toLocalDateTime)
+                    .get(MDM_API_V1_BUSINESSCALENDAR.getUrl() + "/" + fromLocalDateTime + "/" + toLocalDateTime)
                     .then()
                     .extract()
                     .response();
@@ -168,7 +162,7 @@ public class UsersCountApiSteps {
     public static Response searchUsersByGroupDepartmentAndPosition(String department, String post, int httpStatusCode) {
         return step("Поиск пользователей по группе, департаменту и должности", () -> {
             Response response = givenServiceUser()
-                    .get(MDM_API_V1_USERS.getPath() + "?department=" + department + "&post=" + post)
+                    .get(MDM_API_V1_USERS.getUrl() + "?department=" + department + "&post=" + post)
                     .then()
                     .extract()
                     .response();
@@ -181,7 +175,7 @@ public class UsersCountApiSteps {
         return step("Поиск пользователей по логину \"test_regression\"" + login, () -> {
             Response response = givenServiceUser()
                     .body(login)
-                    .post(MDM_API_V1_USERS_FILTER.getPath())
+                    .post(MDM_API_V1_USERS_FILTER.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -195,7 +189,7 @@ public class UsersCountApiSteps {
         return step("Поиск пользователей по логину \"test_regression\" v2" + login, () -> {
             Response response = givenServiceUser()
                     .body(login)
-                    .post(MDM_API_V2_USERS_FILTER.getPath())
+                    .post(MDM_API_V2_USERS_FILTER.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -211,7 +205,7 @@ public class UsersCountApiSteps {
             String requestBody = Files.readString(requestMessage.toPath());
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .post(MDM_API_V1_USERS_PARAMETRS.getPath())
+                    .post(MDM_API_V1_USERS_PARAMETRS.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -227,7 +221,7 @@ public class UsersCountApiSteps {
             String requestBody = Files.readString(requestMessage.toPath());
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .post(MDM_API_V2_USERS_PARAMETRS.getPath())
+                    .post(MDM_API_V2_USERS_PARAMETRS.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -243,7 +237,7 @@ public class UsersCountApiSteps {
             String requestBody = Files.readString(requestMessage.toPath());
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .post(MDM_API_V1_NSI_DICT_ELEMENTS.getPath() + nickDict + "?deleted=true&expandLinksMode=DEEP")
+                    .post(MDM_API_V1_NSI_DICT_ELEMENTS.getUrl() + nickDict + "?deleted=true&expandLinksMode=DEEP")
                     .then()
                     .extract()
                     .response();
@@ -255,7 +249,7 @@ public class UsersCountApiSteps {
     public static Response searchTheListOfTheAutotestDirectoryByParameters(String subsystemCode, int httpStatusCode) {
         return step("Поиск списка справочника \"AUTOTEST\" по параметрам (иерархические/неиерархические/все)", () -> {
             Response response = givenServiceUser()
-                    .get(MDM_API_V1_NSI_META_DICT.getPath() + subsystemCode)
+                    .get(MDM_API_V1_NSI_META_DICT.getUrl() + subsystemCode)
                     .then()
                     .extract()
                     .response();
@@ -269,7 +263,7 @@ public class UsersCountApiSteps {
         return step("Поиск элементов в справочнике \"autotests25\" по идентификатору" + ids, () -> {
             Response response = givenServiceUser()
                     .body(ids)
-                    .post(MDM_API_V1_DICTIONARY_DTO_BY_IDS.getPath() + nickDict + "/" + "byIds?deleted=false&expandLinksMode=DEEP&linkAsArray=true")
+                    .post(MDM_API_V1_DICTIONARY_DTO_BY_IDS.getUrl() + nickDict + "/" + "byIds?deleted=false&expandLinksMode=DEEP&linkAsArray=true")
                     .then()
                     .extract()
                     .response();
@@ -282,7 +276,7 @@ public class UsersCountApiSteps {
         return step("Поиск элементов в справочнике \"autotests24\" по идентификатору v2" + ids, () -> {
             Response response = givenServiceUser()
                     .body(ids)
-                    .post(MDM_API_V2_DICTIONARY_DTO_BY_IDS.getPath() + nickDict + "/" + "byIds?deleted=false&expandLinksMode=DEEP&linkAsArray=true")
+                    .post(MDM_API_V2_DICTIONARY_DTO_BY_IDS.getUrl() + nickDict + "/" + "byIds?deleted=false&expandLinksMode=DEEP&linkAsArray=true")
                     .then()
                     .extract()
                     .response();
@@ -294,7 +288,7 @@ public class UsersCountApiSteps {
     public static Response getExcelOfTheAutotests24Directory(String nickDict, int httpStatusCode) {
         return step("Получить Excel справочника \"autotests24\"", () -> {
             Response response = givenServiceUser()
-                    .get(MDM_API_V1_DICT_EXEL.getPath() + nickDict)
+                    .get(MDM_API_V1_DICT_EXEL.getUrl() + nickDict)
                     .then()
                     .extract()
                     .response();
@@ -307,7 +301,7 @@ public class UsersCountApiSteps {
         return step("Поиск групп по ID" + groupIds, () -> {
             Response response = givenServiceUser()
                     .body(groupIds)
-                    .post(MDM_API_V1_USERS_GROUPS.getPath())
+                    .post(MDM_API_V1_USERS_GROUPS.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -319,7 +313,7 @@ public class UsersCountApiSteps {
     public static Response searchGroupsByIdViaGetMethod(String groupId, int httpStatusCode) {
         return step("Поиск групп по ID через метод GET", () -> {
             Response response = givenServiceUser()
-                    .get(MDM_API_V1_USERS_GROUP.getPath() + groupId)
+                    .get(MDM_API_V1_USERS_GROUP.getUrl() + groupId)
                     .then()
                     .extract()
                     .response();
@@ -337,7 +331,7 @@ public class UsersCountApiSteps {
 
     public static Response convertDateToLocalDateTime(String date, int httpStatusCode) {
         return step("Перевод Date в LocalDateTime", () -> {
-            String url = String.format("%s/%s/toLocalDateTime", MDM_API_V1_DATE_TIME.getPath(), date);
+            String url = String.format("%s/%s/toLocalDateTime", MDM_API_V1_DATE_TIME.getUrl(), date);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -359,7 +353,7 @@ public class UsersCountApiSteps {
 
     public static Response convertDateToZonedDateTime(String date, int httpStatusCode) {
         return step("Перевод Date в ZonedDateTime", () -> {
-            String url = String.format("%s/%s/toZonedDateTime", MDM_API_V1_DATE_TIME_TO_ZONED.getPath(), date);
+            String url = String.format("%s/%s/toZonedDateTime", MDM_API_V1_DATE_TIME_TO_ZONED.getUrl(), date);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -381,7 +375,7 @@ public class UsersCountApiSteps {
 
     public static Response convertZonedDateTimeToLocalDateTime(String zonedDateTime, int httpStatusCode) {
         return step("Перевод ZonedDateTime в LocalDateTime", () -> {
-            String url = String.format("%s/%s/toLocalDateTime", MDM_API_V1_DATE_TIME_TO_ZONE_DATE_TIME.getPath(), zonedDateTime);
+            String url = String.format("%s/%s/toLocalDateTime", MDM_API_V1_DATE_TIME_TO_ZONE_DATE_TIME.getUrl(), zonedDateTime);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -395,7 +389,7 @@ public class UsersCountApiSteps {
 
     public static Response convertLocalDateTimeToDate(String localDateTime, int httpStatusCode) {
         return step("Перевод LocalDateTime в Date", () -> {
-            String url = String.format("%s/%s/toDate", MDM_API_V1_DATE_TIME_LOCAL.getPath(), localDateTime);
+            String url = String.format("%s/%s/toDate", MDM_API_V1_DATE_TIME_LOCAL.getUrl(), localDateTime);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -428,7 +422,7 @@ public class UsersCountApiSteps {
 
     public static Response convertZonedDateTimeToDate(String zonedDateTime, int httpStatusCode) {
         return step("Перевод ZonedDateTime в Date", () -> {
-            String url = String.format("%s/%s/toDate", MDM_API_V1_DATE_TIME_ZONE.getPath(), zonedDateTime);
+            String url = String.format("%s/%s/toDate", MDM_API_V1_DATE_TIME_ZONE.getUrl(), zonedDateTime);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -451,7 +445,7 @@ public class UsersCountApiSteps {
 
     public static Response nearestWorkingDayForTheCurrentDay(int httpStatusCode) {
         return step("Определить ближайший будущий рабочий день относительно текущей даты", () -> {
-            String url = String.format("%s/", MDM_API_V1_BUSINESS_CALENDAR.getPath());
+            String url = String.format("%s/", MDM_API_V1_BUSINESS_CALENDAR.getUrl());
             Response response = givenServiceUser()
                     .get(url)
                     .then()

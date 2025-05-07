@@ -1,6 +1,5 @@
 package api.steps.cdp.ched;
 
-import authorization.spec.AuthSpec;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -29,7 +28,7 @@ public class ChedSteps {
         return step("Получить документ", () -> {
             Response response = givenServiceUser()
                     //.accept("text/html;charset=utf-8")
-                    .get(CHED_ENDPOINT.getPath() + "/async/" + id + "/downloads/")
+                    .get(CHED_ENDPOINT.getUrl() + "/async/" + id + "/downloads/")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -62,7 +61,7 @@ public class ChedSteps {
     public static Response uploadDocument(String id, int httpStatusCode) {
         return step("Загрузить документ с типом \"UPLOAD\"", () -> {
             Response response = givenServiceUser()
-                    .get(CHED_ASYNC_ID_UPLOAD.getPath() + id + "/upload")
+                    .get(CHED_ASYNC_ID_UPLOAD.getUrl() + id + "/upload")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -72,7 +71,7 @@ public class ChedSteps {
     public static Response getADocumentWithTheTypeDownload(String id, int httpStatusCode) {
         return step("Получить документ с типом \"DOWNLOAD", () -> {
             Response response = givenServiceUser()
-                    .get(CHED_ASYNC_ID_DOWNLOAD.getPath() + id + "/download")
+                    .get(CHED_ASYNC_ID_DOWNLOAD.getUrl() + id + "/download")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -82,7 +81,7 @@ public class ChedSteps {
     public static Response requestForDownloadStatusesWithTypeDownload(String id, int httpStatusCode) {
         return step("Получить статус загрузки файла с типом \"DOWNLOAD\"", () -> {
             Response response = givenServiceUser()
-                    .get(CHED_ASYNC_STATUS_ID_DOWNLOAD.getPath() + id + "/download")
+                    .get(CHED_ASYNC_STATUS_ID_DOWNLOAD.getUrl() + id + "/download")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -93,7 +92,7 @@ public class ChedSteps {
     public static Response requestForDownloadStatusesWithTypeUpload(String id, int httpStatusCode) {
         return step("Запрос статусов загрузки с типом \"DOWNLOAD\"", () -> {
             Response response = givenServiceUser()
-                    .get(CHED_ASYNC_STATUS_ID_UPLOAD.getPath() + id + "/upload")
+                    .get(CHED_ASYNC_STATUS_ID_UPLOAD.getUrl() + id + "/upload")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -104,7 +103,7 @@ public class ChedSteps {
         return step("Получить полную информацию записи лога документа \"DOWNLOAD\" виртуальной сущности" +
                 " (включая состояние документа до и после внесения изменений)", () -> {
             Response response = givenServiceUser()
-                    .get(CHED_LOG_ROW_LOGID.getPath() + logId)
+                    .get(CHED_LOG_ROW_LOGID.getUrl() + logId)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -117,7 +116,7 @@ public class ChedSteps {
             String filePath = getDocumentValue("CHED_CRUD_PATCH_REQUEST");
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getPath(), anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(requestBody)
                     .patch(url)
@@ -133,7 +132,7 @@ public class ChedSteps {
             String filePath = getDocumentValue("CHED_CRUD_PATCH_REQUEST_RENAME");
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getPath(), anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(requestBody)
                     .patch(url)
@@ -149,7 +148,7 @@ public class ChedSteps {
             String filePath = getDocumentValue("CHED_CRUD_PATCH_REQUEST");
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getPath(), anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(requestBody)
                     .put(url)
@@ -165,7 +164,7 @@ public class ChedSteps {
             String filePath = getDocumentValue("CHED_CRUD_PATCH_REQUEST_RENAME");
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getPath(), anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(requestBody)
                     .put(url)
@@ -181,7 +180,7 @@ public class ChedSteps {
             String filePath = getDocumentValue("CHED_CRUD_UPDATE_REQUEST");
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_UPDATE.getPath(), anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_UPDATE.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(requestBody)
                     .put(url)
@@ -197,7 +196,7 @@ public class ChedSteps {
             String filePath = getDocumentValue("CHED_CRUD_UPDATE_REQUEST_RENAME");
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_UPDATE.getPath(), anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_UPDATE.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(requestBody)
                     .put(url)

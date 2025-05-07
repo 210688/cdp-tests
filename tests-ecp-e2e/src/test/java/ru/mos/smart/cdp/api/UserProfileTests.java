@@ -1,34 +1,38 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.userProfile.UserProfileSteps;
+import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.mdm.MdmList;
+import models.cdp.mdm.MdmList.MdmListItem;
+import models.cdp.profileUser.UserAccountGroups;
+import models.cdp.profileUser.UserAttributes;
+import models.cdp.profileUser.UserData;
+import models.cdp.profileUser.UserGroups;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.api.steps.cdp.userProfile.UserProfileSteps;
-import ru.mos.smart.helpers.annotations.Comment;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.models.mdm.MdmList.MdmListItem;
-import ru.mos.smart.models.profileUser.UserAccountGroups;
-import ru.mos.smart.models.profileUser.UserAttributes;
-import ru.mos.smart.models.profileUser.UserData;
-import ru.mos.smart.models.profileUser.UserGroups;
 
+
+import static api.steps.cdp.userProfile.UserProfileSteps.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static helpers.UserLoader.getUserLogin;
 import static org.apache.http.HttpStatus.SC_OK;
-import static ru.mos.smart.api.steps.cdp.userProfile.UserProfileSteps.*;
-import static ru.mos.smart.data.enums.DocumentValueProvider.getDocumentValue;
-import static ru.mos.smart.helpers.UserLoader.getUserLogin;
-import static ru.mos.smart.helpers.utils.FileUtils.readStringFromFile;
-import static ru.mos.smart.pages.cdp.UserPage.*;
-import static ru.mos.smart.testutils.AssertionJsonUtils.JsonAssertions.checkJsonEquality;
-import static ru.mos.smart.utils.ProfileMessage.*;
-import static ru.mos.smart.utils.SoftAssertUtils.assertAll;
+import static pages.cdp.UserPage.*;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.FileUtils.readStringFromFile;
+import static utils.ProfileMessage.*;
+import static utils.SoftAssertUtils.assertAll;
+
 
 @Epic("OASI")
 @Feature("CDP")
 @Story("USERPROFILE")
 public class UserProfileTests {
+
     UserData userData = new UserData();
     String displayName = userData.getDisplayName();
     String mail = userData.getMail();

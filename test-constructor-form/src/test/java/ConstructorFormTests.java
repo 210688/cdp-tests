@@ -15,7 +15,6 @@ import java.util.Arrays;
 import java.util.List;
 
 import static helpers.DataValueProvider.getDataValues;
-import static java.lang.Thread.sleep;
 import static steps.AssertionService.checkDictionarySizeAndContents;
 import static steps.AssertionService.checkUserLogin;
 import static steps.ConstructorFormSteps.*;

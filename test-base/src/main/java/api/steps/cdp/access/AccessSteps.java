@@ -3,19 +3,16 @@ package api.steps.cdp.access;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
-import io.restassured.specification.RequestSpecification;
 import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
 
-import java.io.File;
 import java.util.Arrays;
 
-import static authorization.spec.AuthSpec.getSpecWithUser;
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static data.endpoints.AccessEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
-import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static utils.FileUtils.readStringFromFile;
@@ -23,12 +20,6 @@ import static utils.SoftAssertUtils.softAssertions;
 
 
 public class AccessSteps {
-
-    private static final RequestSpecification specAuthUser = getSpecWithUser(27);
-
-    private static RequestSpecification givenAuthUser() {
-        return given(specAuthUser);
-    }
 
 
     public static Response sendRequest(String stepName, String method, String url, String requestBody, int httpStatusCode) {
@@ -150,9 +141,7 @@ public class AccessSteps {
     }
 
     public static void checkEmptyArrayFromServer(UserProfileItem[] responseBody) {
-        step("Проверить, что в ответе на запрос приходит пустой список", () -> {
-            assertThat(responseBody).isEmpty();
-        });
+        step("Проверить, что в ответе на запрос приходит пустой список", () -> assertThat(responseBody).isEmpty());
     }
 
     public static void checkRolesInList(RolesListItem[] actualRoleList, String expectedName,

@@ -15,7 +15,7 @@ public class MdmSteps {
 
     public static Response checkThatDateHasWeekStatus(String weekDate, int httpStatusCode) {
         return step("Проверить, что дата имеет статус выходного дня", () -> {
-            String endpoint = WEEK_STATUS_DATE.getPath().replace("{weekDate}", weekDate);
+            String endpoint = WEEK_STATUS_DATE.getUrl().replace("{weekDate}", weekDate);
             Response response = givenServiceUser()
                     .get(endpoint)
                     .then()

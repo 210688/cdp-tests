@@ -9,9 +9,9 @@ public enum SearchEndpoint {
     QUERY_SEARCH_IN_SOLR("app/sys/search/v1/solr/query"),
     SEARCH_V1_SOLR_BY_IDS("app/sys/search/v1/solr/byIds");
 
-    private final String path;
+    private final String url;
 
-    SearchEndpoint(String path) {
-        this.path = path;
+    SearchEndpoint(String url) {
+        this.url = url;
     }
 }

@@ -5,7 +5,12 @@ import lombok.Getter;
 @Getter
 public enum EtpEndpoint {
 
-    ETP_CRUD_FIND("app/sys/etp/crud/find/");
+    ETP_CRUD_FIND("app/sys/etp/crud/find/"),
+    ETP_CRUD_PATCH_ID_CONTROLLER("app/sys/etp/crud/patch/"),
+    ETP_CRUD_UPDATE_ID("app/sys/etp/crud/update/"),
+    ETP_CRUD_PATCH_ID("app/sys/etp/crud/patch/"),
+    ETP_ENDPOINT( "app/sys/etp");
+
     private final String url;
 
     EtpEndpoint(String url) {
