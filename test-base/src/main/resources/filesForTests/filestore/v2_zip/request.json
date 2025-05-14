@@ -1,0 +1,12 @@
+{
+  "fileIds": [
+    "test"
+  ],
+  "zipDestination": {
+    "splitArchive": true,
+    "zipFileDocEntityID": "test",
+    "zipFileDocTypeID": "test",
+    "zipFileFolderId": "test",
+    "zipFileNameWithoutExt": "test"
+  }
+}

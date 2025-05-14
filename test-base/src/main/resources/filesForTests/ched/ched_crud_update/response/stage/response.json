@@ -1,0 +1,41 @@
+{
+  "id": "61ab8d78-c5cb-4596-b0d9-4ca28e604c7b",
+  "downloadAsync": {
+    "documentID": "61ab8d78-c5cb-4596-b0d9-4ca28e604c7b",
+    "download": {
+      "docHeader": {
+        "system": "OASI",
+        "dateRequest": "2020-10-20T17:06:59.418"
+      },
+      "filesDownload": {
+        "store": "GU_DOCS",
+        "file": [
+          {
+            "fileId": "21b160db-b482-44f1-b5cd-812d0ae2b1c9",
+            "chedDocumentClass": "RefusalToAcceptDocuments",
+            "asgufCode": "11536",
+            "externalId": "235a237d-04f2-441e-b0bd-53e48549e631"
+          }
+        ],
+        "folderId": "38f9f6fa-4869-41b4-9e20-d39867cbbaae"
+      }
+    },
+    "result": {
+      "status": {
+        "status": "SUCCESS"
+      },
+      "files": {
+        "filesResult": [
+          {
+            "status": {
+              "status": "SUCCESS"
+            },
+            "store": "GU_DOCS",
+            "fileChedId": "21b160db-b482-44f1-b5cd-812d0ae2b1c9",
+            "fileAlfId": "e08ee3ce-5abd-4c15-95b4-88ad7ccc4f4a;1.0"
+          }
+        ]
+      }
+    }
+  }
+}

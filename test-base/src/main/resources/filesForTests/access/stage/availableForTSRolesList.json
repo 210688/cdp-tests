@@ -1,0 +1,46 @@
+[
+  {
+    "code": "MYDISTRICT_GUEST_MP",
+    "name": "Мой район - Гость по планам работ"
+  },
+  {
+    "code": "MYDISTRICT_GUEST_INS_DEC",
+    "name": "Мой район - Гость по поручениям решениям"
+  },
+  {
+    "code": "MYDISTRICT_USER _ANALYTICS",
+    "name": "Мой район - Гость с доступом к аналитике"
+  },
+  {
+    "code": "MYDISTRICT_USER_ANOKRR",
+    "name": "Мой район - АНО КРР Исполнитель"
+  },
+  {
+    "code": "MYDISTRICT_USER_ COORDINATOR",
+    "name": "Мой район - Координатор АМиПМ/АНО КРР"
+  },
+  {
+    "code": "MYDISTRICT_USER_MOSRU",
+    "name": "Мой район - Редакция mos.ru"
+  },
+  {
+    "code": "MYDISTRICT_USER_EXECUTOR",
+    "name": "Мой район - Исполнитель ОИВ по формированию заявок "
+  },
+  {
+    "code": "MYDISTRICT_ADMIN",
+    "name": "Мой район - Администратор"
+  },
+  {
+    "code": "MYDISTRICT_OGH_VIEW",
+    "name": "Мой район - Просмотр ОГХ"
+  },
+  {
+    "code": "MYDISTRICT_USER_ANOMR",
+    "name": "Мой район - Исполнитель АМиПМ"
+  },
+  {
+    "code": "MYDISTRICT_OGH_EDIT",
+    "name": "Мой район - Изменение ОГХ"
+  }
+]

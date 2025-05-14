@@ -1,0 +1,19 @@
+{
+    "id": "58e566c4-d256-43a8-8fdc-3a5a56db41b3",
+    "quittance": {
+      "documentId": "58e566c4-d256-43a8-8fdc-3a5a56db41b3",
+      "chargeId": "9671dff0-ed89-4804-9422-0d23b9fe9922",
+      "quittanceType": "AUTO",
+      "documentStatus": "ACTIVE",
+      "documentStatusDate": "2024-05-30T12:07:51.836",
+      "supplierBillID": "0355071400000000000203721",
+      "totalAmount": 850000,
+      "creationDate": "2022-08-02T13:20:16",
+      "billStatus": "1",
+      "balance": 0,
+      "paymentId": "10445257450000001107202244985321",
+      "amountPayment": 765000,
+      "payerIdentifier": "1210000000652067048657",
+      "isRevoked": false
+    }
+  }

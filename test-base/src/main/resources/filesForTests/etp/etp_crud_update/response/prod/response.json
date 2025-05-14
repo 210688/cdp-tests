@@ -1,0 +1,16 @@
+{
+  "id": "5ffe9a72-96dd-4a99-9c44-d886c2823920",
+  "statusForPguState": {
+    "documentID": "5ffe9a72-96dd-4a99-9c44-d886c2823920",
+    "statusForPguStateData": {
+      "status": "Prepared",
+      "documentType": "STATUS-FOR-PGU-V61",
+      "documentId": "2193d36c-3696-46ec-9d93-38cf140731ec",
+      "maxAttempts": 5,
+      "delay": 60000,
+      "multiplier": 4,
+      "currentAttemptNumber": 1,
+      "shouldMakeAttempt": true
+    }
+  }
+}

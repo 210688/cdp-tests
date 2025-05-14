@@ -1,0 +1,1 @@
+[{"op": "replace", "path": "/charge/documentStatus", "value": "SEND_NEW"}, {"op": "replace", "path": "/charge/documentStatusDate", "value": "2019-07-12T09:55:15.735"}]

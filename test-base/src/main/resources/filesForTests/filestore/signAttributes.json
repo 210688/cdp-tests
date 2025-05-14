@@ -1,0 +1,47 @@
+[
+  {
+    "id": "22383379-035c-4e3c-9633-de26934544c0;1.0",
+    "versionSeriesId": "22383379-035c-4e3c-9633-de26934544c0",
+    "name": "Проверка списка ЭП.pdf.sig",
+    "size": 15264,
+    "mimeType": "text/plain",
+    "dateCreated": "2024-10-19T16:26:05.706",
+    "dateLastModified": "2024-10-19T16:26:05.916",
+    "attrs": {
+      "certAttrs": [
+        {
+          "certSerialNumber": "137cdb000d0b087a947ffc2aa10eacac2",
+          "certThumbprint": "4a761cf6c6c95d8c5318b9e83620d59af52e37bb",
+          "certSignatureAlgorithm": "GOST3411_2012_256",
+          "certValidTo": "2024-12-06T10:43:43.000+00:00",
+          "certSubject": "1.2.643.100.5=304375636081132,1.2.643.100.3=00000020200,1.2.643.3.131.1.1=565613612130,E=test_000-000-202@pflbmail.hopto.org,C=RU,ST=77 г. Москва,L=Москва,O=ИП Тестовааатм Тестааатн Тестовичааато,CN=ИП Тестовааатм Тестааатн Тестовичааато,STREET=Улица Новая Басманная\\, 10,T=Индивидуальный предприниматель,GIVENNAME=Тестааатн Тестовичааато,SURNAME=Тестовааатм",
+          "certIssuer": "1.2.643.100.1=1027707013806,1.2.643.3.131.1.1=007707314029,C=RU,ST=77 г. Москва,L=Москва,E=support@e-moskva.ru,STREET=Б.Сухаревский пер.\\, д.11\\, стр.1\\, оф.6,OU=Удостоверяющий центр,O=АО \\\"Электронная Москва\\\",CN=Тестовый УЦ 2.0 АО «Электронная Москва»",
+          "signDate": "2024-10-11T05:42:18.000+00:00",
+          "signTimestampDate": "2024-10-11T05:43:23.779+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "eabe47d6-5fe6-4585-89c3-0eb6abfc9e15;1.0",
+    "versionSeriesId": "eabe47d6-5fe6-4585-89c3-0eb6abfc9e15",
+    "name": "Проверка списка ЭП.pdf_2.sig",
+    "size": 2946,
+    "mimeType": "text/plain",
+    "dateCreated": "2024-10-19T16:26:28.102",
+    "dateLastModified": "2024-10-19T16:26:28.259",
+    "attrs": {
+      "certAttrs": [
+        {
+          "certSerialNumber": "12006497391596e7c92de6c5a3000200649739",
+          "certThumbprint": "01dffcff2a30977562b7889ac422bc9ea7c5e771",
+          "certSignatureAlgorithm": "GOST3411_2012_256",
+          "certValidTo": "2024-09-22T20:02:33.000+00:00",
+          "certSubject": "CN=Тестовый сертификат,O=КРЛБ",
+          "certIssuer": "E=support@cryptopro.ru,C=RU,L=Moscow,O=CRYPTO-PRO LLC,CN=CRYPTO-PRO Test Center 2",
+          "signDate": "2024-07-22T20:21:08.000+00:00"
+        }
+      ]
+    }
+  }
+]

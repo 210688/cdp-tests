@@ -1,0 +1,10 @@
+[
+  {
+    "code": "MESSAGE",
+    "name": "Запрос об отправке уведомления в ЕЛК",
+    "typeClass": "ru.reinform.cdp.elk.model.ElkMessageDocument",
+    "rootNodeClass": "ru.reinform.cdp.elk.document.message.ElkMessage",
+    "schemaName": "ElkMessageDocument",
+    "virtual": false
+  }
+]

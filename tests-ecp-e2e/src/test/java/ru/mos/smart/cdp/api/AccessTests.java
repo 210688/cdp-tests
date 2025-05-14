@@ -1,0 +1,183 @@
+package ru.mos.smart.cdp.api;
+
+import api.steps.cdp.access.AccessSteps;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.ResourceValidation;
+import io.qameta.allure.*;
+import io.restassured.response.Response;
+import models.cdp.access.RolesList.RolesListItem;
+import models.cdp.access.UserProfile.UserProfileItem;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+
+import static api.steps.cdp.access.AccessSteps.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.SC_OK;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.FileUtils.readStringFromFile;
+import static utils.SoftAssertUtils.assertAll;
+
+
+@Epic("OASI")
+@Feature("CDP")
+@Story("ACCESS")
+public class AccessTests {
+
+
+
+    @Test
+    @AllureId("20197")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform"),
+            @Tag("miss")})
+    @DisplayName("Получить список пользователей для предоставления прав доступа")
+    @Description("Проверить, что в ответе приходит JSON cо списком данных пользователей, содержащих часть фамилии которая была отправлена в запросе")
+    void getListUsersToGrantAccess() {
+        UserProfileItem[] userProfiles = getUserGrantAccessRight("Тестовая", SC_OK);
+        checkUserInList(userProfiles,
+                "test_generate",
+                "3232as@krlb.ru",
+                "Кронверк Лаб",
+                "Тестовая для автотестов генерации пароля");
+        assertAll();
+    }
+
+    @Test
+    @Comment("Получение списка пользователей")
+    @OnPreprodAndStageOnly
+    @AllureId("21192")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"), @Tag("onlyStageAndPreprod"),})
+    @DisplayName("Получить списки пользователей для предоставления прав доступа для несуществующего пользователя")
+    @Description("Проверить, что при запросе списка пользователей с несуществующей фамилией, приходит пустой массив от сервера")
+    void getNonExistentUserList() {
+        UserProfileItem[] userProfiles = getUserGrantAccessRight("Пржевальский", SC_OK);
+        checkEmptyArrayFromServer(userProfiles);
+    }
+
+    @Test
+    @AllureId("22212")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"),
+            @Tag("miss")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа")
+    @Description("Проверить, что в ответе приходит JSON cо списком имен ролей, содержащих часть роли которая была отправлена в запросе")
+    void getListsOfRolesToGrantAccessRights() {
+        RolesListItem[] listRoles = getListsOfRoles("Район", SC_OK);
+        checkRolesInList(listRoles, "Мой район - АНО КРР Исполнитель", "MYDISTRICT_USER_ANOKRR");
+    }
+
+    @Test
+    @AllureId("24583")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch (частичное) через PUT")
+    @Description("Проверить, что обновляются данные документа заданного типа со значением true с JSON Patch (частичное) через PUT")
+    @ResourceValidation
+    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut() throws JsonProcessingException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_TRUE"));
+        Response response = AccessSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutTrue("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
+        AccessSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchPartialViaPut(expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_FALSE"));
+        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutFalse("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
+        AccessSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaFalseJsonPatchPartialViaPut(expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24585")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch (частичное) PATCH")
+    @Description("Проверить, что обновляются данные документа заданного типа \"REQUEST\" через JSON Patch со значением false (частичное) PATCH")
+    void updateDocumentDataOfTheGivenTypeRequestViaJsonPatchPartialPatch() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE"));
+        Response response = AccessSteps.updateDocumentDataOfTheGivenTypeRequestViaJsonPatchPartialPatch
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"REQUEST\" через JSON" +
+                        " Patch со значением false (частичное) PATCH",
+                expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_TRUE_RESPONSE"));
+        Response responses = updateDocumentDataOfTheGivenTypeRequestViaJsonPatchTruePartialPatch
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"REQUEST\" через JSON" +
+                        " Patch со значением true PATCH",
+                expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24587")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа \"REQUEST\"(полное)")
+    @Description("Проверить, что обновляется документ заданного типа \"REQUEST\"(полное)")
+    void updateDocumentOfSpecifiedTypeRequestFull() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_RESPONSE"));
+        Response response = AccessSteps.updateDocumentOfSpecifiedTypeRequestFull("REQUEST",
+                getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляется документ заданного типа \"REQUEST\"(полное)",
+                expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_RESPONSE_CODE"));
+        Response responses = AccessSteps.updateDocumentOfSpecifiedTypeRequestFullCode("REQUEST",
+                getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляется документ заданного типа \"REQUEST\"(полное) с" +
+                        " изменённым параметром code, documentNumber, documentDate, code, name, login, fio, organization, " +
+                        "mail, extNumber",
+                expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24622")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\"")
+    @Description("Проверить, что получаем поиск идентификатора \"4afa9c3f-56cb-49c6-a0ce-10dd0eff433a\" документов" +
+            " заданного типа \"REQUEST\" по параметру \"json_data\"")
+    void searchForDocumentIdentifiersOfTheGivenTypeRequestByJsonNodes() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_IDS_RESPONSE"));
+        Response response = AccessSteps.searchForDocumentIdentifiersOfTheGivenTypeRequestByJsonNodes("REQUEST", SC_OK);
+        checkJsonEquality("Проверить, что получаем поиск идентификатора" +
+                " \"4afa9c3f-56cb-49c6-a0ce-10dd0eff433a\" документов заданного типа \"REQUEST\" по параметру" +
+                " \"json_data\"", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24619")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON")
+    @Description("Получить поиск документов заданного типа \"REQUEST\" по узлам JSON")
+    @ResourceValidation
+    void searchForDocumentsOfTheGivenTypeRequestByJsonNodes() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_RESPONSE"));
+        Response response = AccessSteps.searchForDocumentsOfTheGivenTypeRequestByJsonNodes("REQUEST", SC_OK);
+        checkJsonEquality("Получить поиск документов заданного типа \"REQUEST\" по узлам JSON",
+                expectedResponse, response);
+    }
+}
+
+
+
+
+
+

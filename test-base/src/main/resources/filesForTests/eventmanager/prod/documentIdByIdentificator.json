@@ -1,0 +1,16 @@
+{
+  "id": "146a526a-f18f-46e5-9297-f4986d457b02",
+  "folderId": "6ea3f905-b61d-4e56-90ce-b7fa5c3baf9e",
+  "Subscription": {
+    "folderGUID": "6ea3f905-b61d-4e56-90ce-b7fa5c3baf9e",
+    "documentID": "146a526a-f18f-46e5-9297-f4986d457b02",
+    "SubscriptionData": {
+      "subscriptionTypeCode": "rinrif_IzvStartSMR_positive",
+      "subscriptionDate": "2023-08-24",
+      "subscriberCode": "UGD_PS",
+      "user": "krendeleva_ev",
+      "reason": "Создание подписки для получения Извещений о начале СМР в модуле ugd_ps",
+      "archive": false
+    }
+  }
+}

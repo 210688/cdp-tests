@@ -1,0 +1,13 @@
+<getEgrnExtractRealty>
+    <serviceNumber>2048-9000227-084401-0000056/21</serviceNumber>
+    <serviceTypeCode>084401</serviceTypeCode>
+    <ochdFolderGuid>887c116b-7e20-44b5-a32f-166cf623f8c6</ochdFolderGuid>
+    <orgProfile>OASI</orgProfile>
+    <includeBinaryView>true</includeBinaryView>
+    <ServiceProperties>
+        <dataAction>extractDataAction</dataAction>
+        <extractDataType>extractRealty</extractDataType>
+        <objectTypeCode>002001002000</objectTypeCode>
+        <cadastralNumber>77:17:0120308:258</cadastralNumber>
+    </ServiceProperties>
+</getEgrnExtractRealty>

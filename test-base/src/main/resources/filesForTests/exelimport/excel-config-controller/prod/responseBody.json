@@ -1,0 +1,488 @@
+{
+  "id": "d672e1d9-37b8-468d-845e-64ae073d2ca6",
+  "excelConfig": {
+    "documentId": "d672e1d9-37b8-468d-845e-64ae073d2ca6",
+    "docType": "MR_PROGRAM_WORK",
+    "rules": [
+      {
+        "jsonPath": "work.documentId",
+        "excelKey": "WorkDocumentId",
+        "appContext": "/app/mr/program",
+        "isDocId": true,
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.objectId",
+        "excelKey": "ObjectDocumentId",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.documentDate",
+        "constValue": "current_date",
+        "valueType": "DATE"
+      },
+      {
+        "jsonPath": "work.type.code",
+        "dictionaries": [
+          "mr_program_WorkTypes"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.type.name",
+        "resultField": "code",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.type.name",
+        "excelKey": "WorkTypeName",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.name",
+        "excelKey": "WorkName",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.organization.code",
+        "dictionaries": [
+          "mr_program_ResponsibleOrganizations"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.organization.name",
+        "resultField": "code",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.organization.name",
+        "excelKey": "WorkOrganizationName",
+        "dictionaries": [
+          "mr_program_ResponsibleOrganizations"
+        ],
+        "searchFields": [
+          "name",
+          "fullName",
+          "shortName",
+          "synonyms"
+        ],
+        "resultField": "name",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.stateCustomer.code",
+        "dictionaries": [
+          "mr_program_StateCustomers"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.stateCustomer.name",
+        "resultField": "code",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.stateCustomer.name",
+        "excelKey": "WorkStateCustomerName",
+        "dictionaries": [
+          "mr_program_StateCustomers"
+        ],
+        "searchFields": [
+          "name",
+          "synonyms"
+        ],
+        "resultField": "name",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.public",
+        "excelKey": "WorkPublic",
+        "valueType": "BOOLEAN"
+      },
+      {
+        "jsonPath": "work.comment",
+        "excelKey": "WorkComment",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.mos.comment",
+        "excelKey": "WorkMosComment",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.risk",
+        "excelKey": "WorkRisk",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.execution.start",
+        "excelKey": "WorkExecutionStart",
+        "valueType": "INT"
+      },
+      {
+        "jsonPath": "work.execution.finish",
+        "excelKey": "WorkExecutionFinish",
+        "valueType": "INT"
+      },
+      {
+        "jsonPath": "work.status.code",
+        "dictionaries": [
+          "mr_program_WorkStatuses"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.status.name",
+        "resultField": "code",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.status.name",
+        "excelKey": "WorkStatusName",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.general",
+        "excelKey": "WorkGeneral",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.finance[%s].source.name",
+        "excelKey": "WorkFinanceSourceName",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.finance[%s].source.code",
+        "dictionaries": [
+          "mr_instruction_SupportTypes"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.finance[%s].source.name",
+        "resultField": "code",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.finance[%s].general",
+        "excelKey": "WorkFinanceGeneral",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.finance[%s].financed",
+        "excelKey": "WorkFinanceFinanced",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.masterplanNumber",
+        "excelKey": "WorkMasterplanNumber",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.mos.name",
+        "excelKey": "WorkMosName",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.mos.execution",
+        "excelKey": "WorkMosExecution",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.mos.status",
+        "excelKey": "WorkMosStatus",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.mos.risk",
+        "excelKey": "WorkMosRisk",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.mos.public",
+        "excelKey": "WorkMosPublic",
+        "valueType": "BOOLEAN"
+      },
+      {
+        "jsonPath": "work.specific[%s].specificCode",
+        "dictionaries": [
+          "mr_program_SpecificWork"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.specific[%s].specificName",
+        "resultField": "code",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.specific[%s].specificName",
+        "excelKey": "WorkSpecificSpecificName",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.specific[%s].specificValue",
+        "excelKey": "WorkSpecificSpecificValue",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].stage.code",
+        "dictionaries": [
+          "mr_program_WorkStatuses"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.progress[%s].stage.name",
+        "resultField": "code",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].stage.name",
+        "excelKey": "WorkProgressStageName",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].bargainNumberEaist",
+        "excelKey": "WorkProgressBargainNumberEaist",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].registryNumberEaist",
+        "excelKey": "WorkProgressRegistryNumberEaist",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].itemNumber",
+        "excelKey": "WorkProgressItemNumber",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].comment",
+        "excelKey": "WorkProgressComment",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].executionFactStart",
+        "excelKey": "WorkExecutionFactStart",
+        "valueType": "DATE",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].executionFactFinish",
+        "excelKey": "WorkExecutionFactFinish",
+        "valueType": "DATE",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].reason",
+        "excelKey": "WorkProgressReason",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].documentsExecution[%s].type.code",
+        "dictionaries": [
+          "mr_program_WorkDocTypes",
+          "mr_program_WorkDocTypesCanceled"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.progress[%s].documentsExecution[%s].type.name",
+        "resultField": "code",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].documentsExecution[%s].type.name",
+        "excelKey": "WorkProgressDocumentsExecutionTypeName",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].documentsExecution[%s].status.code",
+        "dictionaries": [
+          "mr_program_approveDocStatus"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.progress[%s].documentsExecution[%s].status.name",
+        "resultField": "code",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].documentsExecution[%s].status.name",
+        "excelKey": "WorkProgressDocumentsExecutionStatusName",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].documentsExecution[%s].date",
+        "excelKey": "WorkProgressDocumentsExecutionDate",
+        "valueType": "DATE",
+        "valueFormat": "dd.MM.yyyy",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].documentsExecution[%s].number",
+        "excelKey": "WorkProgressDocumentsExecutionNumber",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].cancelReason.code",
+        "dictionaries": [
+          "mr_program_WorkCancelReasons"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.progress[%s].cancelReason.name",
+        "resultField": "code",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].cancelReason.name",
+        "excelKey": "WorkExecutionCancelReason",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].executor.login",
+        "excelKey": "WorkProgressExecutorLogin",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].executor.fio",
+        "excelKey": "WorkProgressExecutorFio",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].executor.date",
+        "excelKey": "WorkProgressExecutorDate",
+        "valueType": "DATE",
+        "valueFormat": "dd.MM.yyyy",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.progress[%s].executor.organization",
+        "excelKey": "WorkProgressExecutorOrganization",
+        "valueType": "STRING",
+        "isMulti": true
+      },
+      {
+        "jsonPath": "work.approveAg.code",
+        "dictionaries": [
+          "mr_program_approveAgStatus"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.approveAg.name",
+        "resultField": "code",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.approveAg.name",
+        "excelKey": "WorkAgreementAG",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.approveMunicipalDep.code",
+        "dictionaries": [
+          "mr_program_approveMunicipalStatus"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.approveMunicipalDep.name",
+        "resultField": "code",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.approveMunicipalDep.name",
+        "excelKey": "WorkAgreementMD",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.addressId",
+        "excelKey": "WorkAddressId",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.address",
+        "excelKey": "WorkAddress",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.budget",
+        "excelKey": "WorkBudget",
+        "valueType": "BOOLEAN"
+      },
+      {
+        "jsonPath": "work.stateProgram.code",
+        "dictionaries": [
+          "mr_program_StatePrograms"
+        ],
+        "searchFields": [
+          "name"
+        ],
+        "searchJsonPath": "work.stateProgram.name",
+        "resultField": "code",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.stateProgram.name",
+        "excelKey": "WorkStateProgram",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.odopm.odopmDatasetId",
+        "excelKey": "WorkOdopmDatasetId",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.odopm.odopmId",
+        "excelKey": "WorkOdopmId",
+        "valueType": "STRING"
+      },
+      {
+        "jsonPath": "work.masterplanWork",
+        "excelKey": "WorkMasterplan",
+        "valueType": "BOOLEAN"
+      },
+      {
+        "jsonPath": "work.execution.startDate",
+        "excelKey": "WorkExecutionStartDate",
+        "valueType": "DATE",
+        "valueFormat": "dd.MM.yyyy"
+      },
+      {
+        "jsonPath": "work.execution.finishDate",
+        "excelKey": "WorkExecutionFinishDate",
+        "valueType": "DATE",
+        "valueFormat": "dd.MM.yyyy"
+      }
+    ]
+  }
+}

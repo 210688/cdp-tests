@@ -1,0 +1,16 @@
+{
+  "id": "3add7e11-86ce-4991-8705-da05a75f8b2c",
+  "excelConfig": {
+    "documentId": "3add7e11-86ce-4991-8705-da05a75f8b2c",
+    "docType": "MR_PROGRAM_EXCELCONFIG",
+    "rules": [
+      {
+        "jsonPath": "work.documentId",
+        "excelKey": "WorkDocumentId",
+        "appContext": "/app/mr/program",
+        "isDocId": true,
+        "valueType": "STRING"
+      }
+    ]
+  }
+}

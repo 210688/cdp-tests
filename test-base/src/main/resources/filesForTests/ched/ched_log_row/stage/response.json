@@ -1,0 +1,36 @@
+{
+  "id": "5e76df07-9e92-441b-bec6-76ac620dbb15",
+  "idDoc": "b4e3f2d9-b06c-4f21-98b1-d3678ae61baf",
+  "docType": "DOWNLOAD",
+  "userName": "shikevich_an",
+  "jsonNew": {
+    "id": "b4e3f2d9-b06c-4f21-98b1-d3678ae61baf",
+    "downloadAsync": {
+      "result": {
+        "status": {
+          "status": "WORK"
+        }
+      },
+      "download": {
+        "docHeader": {
+          "system": "UGD"
+        },
+        "filesDownload": {
+          "file": [
+            {
+              "fileId": "null",
+              "asgufCode": "7770",
+              "chedDocumentClass": "OtherDocuments"
+            }
+          ],
+          "store": "GU_DOCS",
+          "folderId": "b076453a-9615-4f42-95bd-98665e5ded1d"
+        }
+      },
+      "documentID": "b4e3f2d9-b06c-4f21-98b1-d3678ae61baf"
+    }
+  },
+  "md5New": "b0af23f0144e8572f4fb74b0bee639ec",
+  "dateEdit": "2023-08-07T16:29:56.992",
+  "notes": "Create async document download"
+}

@@ -1,0 +1,19 @@
+package data.endpoints;
+
+import lombok.Getter;
+
+@Getter
+public enum UserProfileEndpoint {
+
+    USERPROFILE_LOG_BY_LOGIN("app/sys/userprofile/userprofile/logBylogin/"),
+    USERPROFILE_ID("app/sys/userprofile/userprofile/"),
+    USERPROFILE_CRUD_UPDATE_ID("app/sys/userprofile/crud/update/"),
+    USERPROFILE_CRUD_FIND("app/sys/userprofile/crud/find/"),
+    USERPROFILE_CRUD_PATCH_ID("app/sys/userprofile/crud/patch/");
+
+    private final String url;
+
+    UserProfileEndpoint(String url) {
+        this.url = url;
+    }
+}

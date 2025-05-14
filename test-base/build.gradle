@@ -13,6 +13,7 @@ buildscript {
         lombokVersion = '1.18.30'
         awaitilityVersion = '4.2.0'
         selenideVersion = '6.19.0'
+        fasterxmlVersion = "2.14.0"
     }
 }
 
@@ -55,6 +56,8 @@ dependencies {
     implementation "io.qameta.allure:allure-selenide:${allureVersion}"
     // WEB
     implementation "com.codeborne:selenide-selenoid:${selenideVersion}"
+    //XML
+    implementation "com.fasterxml.jackson.dataformat:jackson-dataformat-xml:${fasterxmlVersion}"
     // Utils
     implementation "org.aeonbits.owner:owner:${ownerVersion}"
     implementation "org.assertj:assertj-core:${assertjVersion}"

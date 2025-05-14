@@ -1,0 +1,20 @@
+{
+  "id": "sysreg_Libs:1:47504",
+  "key": "sysreg_Libs",
+  "version": "1",
+  "releaseNum": "3",
+  "releaseDateTime": "2018-11-20T17:15:01",
+  "name": "Библиотеки регистрации пользователей",
+  "description": "Библиотеки регистрации пользователей",
+  "startFormDefined": false,
+  "suspended": false,
+  "deployment": {
+    "id": "47501",
+    "name": "sysreg_Libs.bpmn",
+    "deploymentTime": "2018-12-28T17:09:52.414"
+  },
+  "resourceName": "sysreg_Libs.bpmn",
+  "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+  "deploymentId": "47501",
+  "hasStartEvent": false
+}

@@ -1,0 +1,546 @@
+package ru.mos.smart.cdp.api;
+
+import io.qameta.allure.*;
+import io.restassured.response.Response;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+import ru.mos.smart.api.steps.cdp.reporter.ReporterSteps;
+import ru.mos.smart.helpers.annotations.Layer;
+import ru.mos.smart.models.filestore.FileFolderData;
+import ru.mos.smart.models.filestore.reporter.ConverterData;
+import ru.mos.smart.models.filestore.reporter.ConverterDataSave;
+import ru.mos.smart.models.filestore.reporter.ConverterDataSave.FilenetDestination;
+import ru.mos.smart.models.reporter.MorpherRequest;
+import ru.mos.smart.models.reporter.ReporterModel;
+import ru.mos.smart.models.reporter.document.Documents;
+import ru.mos.smart.models.reporter.fileInfo.FileInfoResponse;
+import ru.mos.smart.models.reporter.pdf.*;
+import ru.mos.smart.models.reporter.pdf.appendPages.AppendedPdfPageResponse;
+import ru.mos.smart.models.reporter.word.WordText;
+import ru.mos.smart.pages.cdp.RequestReporter;
+import ru.mos.smart.utils.FileDownloadManager;
+
+import java.util.Collections;
+import java.util.Map;
+
+import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
+import static org.apache.http.HttpStatus.SC_OK;
+import static org.junit.jupiter.api.Assertions.*;
+import static ru.mos.smart.api.AuthorizationRequestToken.getAuthorizationToken;
+import static ru.mos.smart.api.steps.cdp.fileStore.FileStoreSteps.getLinkFileDownloading;
+import static ru.mos.smart.api.steps.cdp.reporter.ReporterSteps.*;
+import static ru.mos.smart.data.enums.DocumentValueProvider.getDocumentValue;
+import static ru.mos.smart.data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
+import static ru.mos.smart.helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static ru.mos.smart.helpers.filestore.FileStoreHelper.setFileIdRequestData;
+import static ru.mos.smart.helpers.utils.FileUtils.readStringFromFile;
+import static ru.mos.smart.testutils.AssertionJsonUtils.JsonAssertions.checkJsonEquality;
+import static ru.mos.smart.utils.ErrorMessage.REPORTER_WORD_ERROR;
+import static ru.mos.smart.utils.MorpherDataUtils.createFioFromIofData;
+import static ru.mos.smart.utils.MorpherDataUtils.createSpellNumberData;
+
+@Epic("OASI")
+@Feature("CDP")
+@Story("REPORTER")
+public class ReporterTests {
+
+    private static final int EXPECTED_FILE_SIZE = 19606;
+    private static final String TEMP_PATH = "src/test/resources/filesForTest/directoryForTempFiles";
+    private static final String FILE_NAME = "Для reporter.pdf";
+    private static final String SYSTEM_CODE = "AUTOTEST";
+
+    @Test
+    @AllureId("20368")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("user"), @Tag("reporter"), @Tag("printforms"), @Tag("positive"), @Tag("cdp")})
+    @DisplayName("Запросить документы для проверки работы reporter-modules")
+    @Description("Проверить получение документа и возможность его скачивания")
+    void checkPreviewWordForReporter() {
+        RequestReporter requestReporter = new RequestReporter();
+        try {
+            byte[] downloadedBytes = downloadFile(requestReporter);
+            assertNotNull(downloadedBytes, "Содержимое файла не должно быть пустым");
+            assertTrue(downloadedBytes.length > 0, "Размер файла должен быть больше нуля");
+            assertNotNull(requestReporter.getJson(), "JSON запроса не должен быть пустым");
+        } catch (Exception e) {
+            fail("Ошибка при скачивании файла: " + e.getMessage());
+        }
+    }
+
+    private byte[] downloadFile(RequestReporter requestReporter) {
+        Response response = givenServiceUser()
+                .body(requestReporter.getJson())
+                .post("app/sys/reporter/v1/wordReporter/nsi2preview");
+
+        // Проверка, что запрос завершился успешно
+        if (response.statusCode() != 200) {
+            throw new AssertionError("Не удалось скачать файл. Код ответа: " + response.statusCode());
+        }
+
+        if (response.body().asString().isEmpty()) {
+            throw new AssertionError("Получено пустое тело ответа. Скачивание файла не удалось.");
+        }
+
+        return response.asByteArray();
+    }
+
+    @Test
+    @AllureId("21242")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("user"), @Tag("reporter"), @Tag("printforms"), @Tag("negative"), @Tag("cdp")})
+    @DisplayName("Вставка документа Word (Html, Rtf) в исходный документ Word (Html, Rtf) и запись результата" +
+            " в хранилище с пустым телом \"request\"")
+    @Description("Проверить, что при отправке запроса с пустым телом \"request\" получаем 500 код с ошибкой: Вставка документа Word (Html, Rtf) " +
+            "в исходный документ Word (Html, Rtf) и запись результата в хранилище: внутренняя ошибка сервера")
+    void executeRequestV1WordInsertDocumentWithEmptyBodyRequest() {
+        ReporterModel errorMessage = insertingAWordDocument(SC_INTERNAL_SERVER_ERROR);
+        checkUserMessageError(errorMessage, REPORTER_WORD_ERROR.content);
+    }
+
+
+    @Test
+    @AllureId("20301")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Превью результата конвертации Html")
+    @Description("Проверить, что создаётся файл на превью результата конвертации html")
+    void previewResultConverterFromHtml() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        ConverterData converterData = new ConverterData()
+                .setDstFileFormat("pdf")
+                .setDstFileName("Для reporter.pdf")
+                .setHtml("Проверка работы конвертации html");
+        Response response = converterFromHtmlRequest(converterData, SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkPdfFileContent(FILE_NAME, "Проверка работы конвертации html");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("20274")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Конвертация Html с сохранением результатов")
+    @Description("Проверить, что создаётся конвертация Html с сохранением результатов")
+    void checkCreationHtmlAndSavingResults() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "saveHtmlResult.pdf");
+        FilenetDestination filenetDestination = FilenetDestination.builder()
+                .fileName("saveHtmlResult.pdf")
+                .fileType("string")
+                .folderGuid(getIdValue("FOLDER_ID_REPORTER"))
+                .versionSeriesGuid(getIdValue("FILE_ID_HTML_SAVE"))
+                .build();
+
+        ConverterDataSave converterData = ConverterDataSave.builder()
+                .dstFileFormat("PDF")
+                .html("<b>проверка сохранения результата</b>")
+                .filenetDestination(filenetDestination)
+                .build();
+
+        FileInfoResponse fileInfoResponse = saveResultConverterHtml(converterData, SC_OK);
+        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
+        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+
+        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkPdfFileContent("saveHtmlResult.pdf", "проверка сохранения результата\n");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("20297")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Конвертация документа Word (Html, Rtf) с сохранением результатов")
+    @Description("Проверить, что происходит конвертация документа Word (Html, Rtf) с сохранением результатов")
+    void checkCreationWordAndSavingResults() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "saveWordResult.pdf");
+        FilenetDestination filenetDestination = FilenetDestination.builder()
+                .fileName("saveWordResult.pdf")
+                .fileType("string")
+                .folderGuid(getIdValue("FOLDER_ID_REPORTER"))
+                .build();
+
+        ConverterDataSave converterData = ConverterDataSave.builder()
+                .dstFileFormat("PDF")
+                .filenetDestination(filenetDestination)
+                .srcVersionSeriesGuid(getIdValue("FILE_ID_CONVERTER"))
+                .build();
+
+        FileInfoResponse fileInfoResponse = saveResultConverterWord(converterData, SC_OK);
+        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
+        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkPdfFileContent("saveWordResult.pdf", "Проверка конвертации doc\n");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("20290")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp")})
+    @DisplayName("Добавление номеров страниц или надписей на страницы pdf-файла и запись результата в хранилище")
+    @Description("Проверить, что создаётся добавление номеров страниц или надписей на страницы pdf-файла и запись результата в хранилище")
+    void checkAddPdfPageNumberOrLabel() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "addPdfPageNumber.pdf");
+        AddPdfPageNumberOrLabel addPdfPageNumberOrLabel = AddPdfPageNumberOrLabel.builder()
+                .filenetDestination(AddPdfPageNumberOrLabel.FilenetDestination.builder()
+                        .fileAttrs(Collections.singletonList(
+                                AddPdfPageNumberOrLabel.FilenetDestination.FileAttr.builder()
+                                        .attrName("string")
+                                        .attrNameRu("string")
+                                        .attrValues(Collections.singletonList("string"))
+                                        .build()
+                        ))
+                        .fileName("addPdfPageNumber.pdf")
+                        .fileType("default")
+                        .folderGuid(getIdValue("FOLDER_ID_REPORTER"))
+                        .versionSeriesGuid(getIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW"))
+                        .build()
+                )
+                .fontDefinition(AddPdfPageNumberOrLabel.FontDefinition.builder()
+                        .color("#C0C0C0")
+                        .family("times new roman")
+                        .size(90)
+                        .style("NORMAL")
+                        .build()
+                )
+                .pageNumberOrLabelTemplate("стр. 1 из 2")
+                .position(AddPdfPageNumberOrLabel.Position.builder()
+                        .anchor("LEFT_TOP")
+                        .marginX(20)
+                        .marginY(30)
+                        .build()
+                )
+                .skipFirstPages(0)
+                .skipLastPages(0)
+                .startFrom(0)
+                .versionSeriesGuid(getIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW"))
+                .build();
+
+        FileInfoResponse fileInfoResponse = savePdfWithPageNumbersOrLabels(addPdfPageNumberOrLabel, SC_OK);
+        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
+        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkPdfFileContent("addPdfPageNumber.pdf", " стр. 1 из 2");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+
+    @Test
+    @AllureId("20273")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Превью результата конвертации текста")
+    @Description("Проверить, что создаётся файл для превью результата конвертации текста")
+    void previewResultConverterFromText() {
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "Для текста.docx");
+        ConverterData converterData = new ConverterData()
+                .setDstFileFormat("docx")
+                .setDstFileName("Для текста.docx")
+                .setText("Проверка работы конвертации текста");
+        Response response = converterFromTextRequest(converterData, SC_OK);
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkDocxFileContent("Для текста.docx", "Проверка работы конвертации текста");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("20252")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp")})
+    @DisplayName("Превью результата конвертации Word (Html, Rtf)")
+    @Description("Проверить, что создаётся файл для превью результата конвертации Word (Html, Rtf)")
+    void previewResultConverterFromDoc() {
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "Для теста.pdf");
+        ConverterData converterData = new ConverterData()
+                .setDstFileFormat("pdf")
+                .setDstFileName("Для теста.pdf")
+                .setSrcVersionSeriesGuid(getIdValue("FILE_ID_CONVERTER"));
+        Response response = converterFromWordRequest(converterData, SC_OK);
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkPdfFileContent("Для теста.pdf", "Проверка конвертации doc");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("20272")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
+    @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
+    void checkCreateAddPdfPageNumberOrLabelFile() {
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "addPdfPageNumber.pdf");
+        PdfPageResponse pdfPageResponse = PdfPageResponse.builder()
+                .fontDefinition(FontDefinition.builder()
+                        .color("#0d0d0d")
+                        .family("times new roman")
+                        .size(12)
+                        .style("NORMAL")
+                        .build())
+                .pageNumberOrLabelTemplate("Страница 1 из 2")
+                .position(Position.builder()
+                        .anchor("RIGHT_TOP")
+                        .marginX(30)
+                        .marginY(40)
+                        .build())
+                .resFileName("addPdfPageNumber.pdf")
+                .skipFirstPages(0)
+                .skipLastPages(0)
+                .startFrom(0)
+                .versionSeriesGuid(getIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW"))
+                .build();
+
+        Response response = previewResultAddPage(pdfPageResponse, SC_OK);
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkPdfFileContent("addPdfPageNumber.pdf", "Страница 1 из 2");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("20263")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Превью результата добавления страниц в pdf-файл")
+    @Description("Проверить, что создаётся файл превью результата добавления страниц в pdf-файл")
+    void checkResultAddPdfPageToFile() {
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "appendedPageToFile.pdf");
+        AppendedPdfPageResponse appendedPdfPageResponse = AppendedPdfPageResponse.builder()
+                .appendedVersionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_1"))
+                .fromAppendedPdfPageNum(1)
+                .resFileName("appendedPageToFile.pdf")
+                .toAppendedPdfPageNum(1)
+                .versionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_2"))
+                .build();
+
+        Response response = previewAppendedPdfPage(appendedPdfPageResponse, SC_OK);
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkPdfFileContent("appendedPageToFile.pdf",
+                "Добавление страницы \n" + "Добавление страницы проверка что добавилась");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("24932")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Превью результата вставки Html в документ Word (Html, Rtf)")
+    @Description("Проверить, что создаётся файл превью результата добавления вставки Html в документ Word (Html, Rtf)")
+    void checkResultAddHtmlInWordFile() {
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "blank_document.docx");
+        WordText insertHtmlText = WordText.builder()
+                .substitution(WordText.Substitution.builder()
+                        .html("<b>Проверка добавления записи в документ</b>")
+                        .placeholder("{pp{html}pp}")
+                        .build())
+                .resFileName("blank_document.docx")
+                .versionSeriesGuid(getIdValue("FILE_ID_BLANK_DOCUMENT"))
+                .build();
+
+        Response response = previewInsertHtmlTextToWord(insertHtmlText, SC_OK);
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkDocxFileContent("blank_document.docx", "Проверка добавления записи в документ");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("26668")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Вставить Html в документ Word (Html, Rtf) и записать результат в хранилище")
+    @Description("Проверить, что создаётся файл с добавленной записью и происходит запись результата в хранилище")
+    void checkResultAddHtmlToWordFile() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "document.docx");
+        Documents documents = Documents.builder()
+                .filenetDestination(Documents.FilenetDestination.builder()
+                        .fileAttrs(Collections.singletonList(
+                                Documents.FilenetDestination.FileAttr.builder()
+                                        .attrName("string")
+                                        .attrNameRu("string")
+                                        .attrValues(Collections.singletonList("string"))
+                                        .build()
+                        ))
+                        .fileName("blank_document.docx")
+                        .fileType("default")
+                        .folderGuid(getIdValue("FOLDER_ID_REPORTER"))
+                        .versionSeriesGuid(getIdValue("FILE_ID_BLANK_DOCUMENT"))
+                        .build()
+                )
+                .substitution(Documents.Substitution.builder()
+                        .html("<b>Проверка добавления записи в документ</b>")
+                        .placeholder("{pp{html}pp}")
+                        .build()
+                )
+                .versionSeriesGuid(getIdValue("FILE_ID_BLANK_DOCUMENT"))
+                .build();
+
+        FileInfoResponse fileInfoResponse = saveResultAddingHtmlToWordFile(documents, SC_OK);
+        checkFileName(fileInfoResponse, "blank_document.docx");
+        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
+        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkDocxFileContent("document.docx",
+                "Проверка добавления записи в документ");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("20300")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Добавление страниц в pdf-файл и запись результата в хранилище")
+    @Description("Проверить, что создаётся добавление страниц в pdf-файл и запись результата в хранилище")
+    void checkResultAppendPdfPages() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "appendedPagesToFile.pdf");
+        Documents appendedPdfPages = Documents.builder()
+                .appendedVersionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_1"))
+                .filenetDestination(Documents.FilenetDestination.builder()
+                        .fileAttrs(Collections.singletonList(
+                                Documents.FilenetDestination.FileAttr.builder()
+                                        .attrName("string")
+                                        .attrNameRu("string")
+                                        .attrValues(Collections.singletonList("string"))
+                                        .build()
+                        ))
+                        .fileName("appendedPagesToFile.pdf")
+                        .fileType("default")
+                        .folderGuid(getIdValue("FOLDER_ID_REPORTER"))
+                        .build()
+                )
+                .fromAppendedPdfPageNum(1)
+                .toAppendedPdfPageNum(1)
+                .versionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_2"))
+                .build();
+        FileInfoResponse fileInfoResponse = saveResultAppendedPdfPage(appendedPdfPages, SC_OK);
+        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
+        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkPdfFileContent("appendedPagesToFile.pdf",
+                "Добавление страницы Добавление страницы проверка что добавилась");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("20262")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Добавить страницы в pdf-файл и обновить файл в хранилище")
+    @Description("Проверить, что создаётся добавление страниц в pdf-файл и обновить файл хранилища")
+    void checkResultAppendPdfPagesAndUpdateFileInStorages() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "appendedPageToFile2.pdf");
+        PdfPageRequest pdfPageResponse = PdfPageRequest.builder()
+                .appendedVersionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_1"))
+                .fromAppendedPdfPageNum(1)
+                .resFileName("appendedPageToFile2.pdf")
+                .toAppendedPdfPageNum(1)
+                .versionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_2"))
+                .build();
+
+        FileInfoResponse fileInfoResponse = addPagesToFileUpdateFileToStorage(pdfPageResponse, SC_OK);
+        checkFileName(fileInfoResponse, "appendedPageToFile2.pdf");
+        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
+        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkPdfFileContent("appendedPageToFile2.pdf",
+                "Добавление страницы Добавление страницы проверка что добавилась");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("24891")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Возвратить числительное прописью")
+    @Description("Проверить, что числовое значение возвращается прописью")
+    void checkSpellNumberTest() {
+        Map<String, Object> spellNumberData = createSpellNumberData(254, "и");
+
+        Response response = converterSpellNumber(spellNumberData, SC_OK);
+        checkPhrase(response, "двести пятьдесят четыре");
+        checkParsed(response);
+    }
+
+    @Test
+    @AllureId("24883")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Возвращение фамилии И.О. из Имя Отчество Фамилия")
+    @Description("Проверить, что возвращается фамилия И.О.")
+    void checkFioFromIof() {
+        Map<String, Object> fioData = createFioFromIofData("Василий Иванович Иванов");
+
+        Response response = converterFioFromIof(fioData, SC_OK);
+        checkPhrase(response, "Иванов В.И.");
+        checkParsed(response);
+    }
+
+    @Test
+    @AllureId("24878")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Конвертация текста с сохранением результатов")
+    @Description("Проверить, что происходит конвертация текста с сохранением результатов")
+    void checkCreationTextAndSavingResults() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "saveTxtResult.pdf");
+        FilenetDestination filenetDestination = FilenetDestination.builder()
+                .fileName("saveTxtResult.pdf")
+                .fileType("default")
+                .folderGuid(getIdValue("FOLDER_ID_REPORTER"))
+                .versionSeriesGuid(getIdValue("FILE_ID_PDF_SAVE"))
+                .build();
+
+        ConverterDataSave converterData = ConverterDataSave.builder()
+                .dstFileFormat("PDF")
+                .filenetDestination(filenetDestination)
+                .text("Проверка конвертации текста")
+                .build();
+
+        FileInfoResponse fileInfoResponse = saveResultConverterText(converterData, SC_OK);
+        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
+        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkPdfFileContent("saveTxtResult.pdf", "Проверка конвертации текста");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("24884")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Морфологические преобразования в ИОФ краткое")
+    @Description("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"")
+    void morphologicalTransformationsInIofBriefly() {
+        MorpherRequest morpherRequest = new MorpherRequest()
+                .setPhrase("Тест Тестович Петренко");
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE"));
+        Response response = ReporterSteps.morphologicalTransformationsInIofBriefly(morpherRequest, SC_OK);
+        checkJsonEquality("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"",
+                expectedResponse, response);
+    }
+}

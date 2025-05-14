@@ -1,0 +1,14 @@
+{
+  "actionId": "b1218d1e-2d40-4f1b-8a9a-d01cb8c19547",
+  "actionType": "EXPORT",
+  "createDate": "2024-10-31T10:38:28.015Z",
+  "docId": "e17a284b-a8ac-4a6a-a4ed-4c471f7c50ca",
+  "docType": "CHARGE",
+  "id": "4d6af3c4-8c36-4ec0-bf89-27cb7926ba84",
+  "nodeId": "rnip_cdp_predprod",
+  "prevRequestId": "fe6247fb-8467-4e56-963c-131b75b11081",
+  "request": "xml",
+  "sendingStage": "GET_STATUS",
+  "sendingStatus": "OK",
+  "systemCode": "OASI"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "b4e3f2d9-b06c-4f21-98b1-d3678ae61baf",
+  "downloadAsync": {
+    "documentID": "b4e3f2d9-b06c-4f21-98b1-d3678ae61baf",
+    "download": {
+      "docHeader": {
+        "system": "UGD"
+      },
+      "filesDownload": {
+        "store": "GU_DOCS",
+        "file": [
+          {
+            "fileId": "null",
+            "chedDocumentClass": "OtherDocuments",
+            "asgufCode": "7770"
+          }
+        ],
+        "folderId": "b076453a-9615-4f42-95bd-98665e5ded1d"
+      }
+    },
+    "result": {
+      "status": {
+        "status": "SUCCESS",
+        "errorText": "Failed request. Could not async download document."
+      },
+      "files": {
+        "filesResult": [
+          {
+            "status": {
+              "status": "SUCCESS",
+              "errorText": "Failed to get document with documentId=null from CHED (endpoint=http://stage-doc-upload.mos.ru/custom-api-2.0/CustomWebService2). Details:  exception: unislabs.btf.ejb.FilenetEJBException message: Document not found (wrong id format):ru.reinform.cdp.ched.interaction.utils.ChedInteractionException"
+            },
+            "store": "GU_DOCS",
+            "fileChedId": "null!"
+          }
+        ]
+      }
+    }
+  }
+}

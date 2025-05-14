@@ -1,0 +1,25 @@
+[
+  {
+    "id": "0e94d034-ce13-4ed7-b451-f78e349264f3;1.0",
+    "versionSeriesId": "0e94d034-ce13-4ed7-b451-f78e349264f3",
+    "name": "testInfo.txt.sig",
+    "size": 17064,
+    "mimeType": "text/plain",
+    "dateCreated": "2024-12-20T02:49:53.483",
+    "dateLastModified": "2024-12-20T02:49:53.606",
+    "attrs": {
+      "certAttrs": [
+        {
+          "certSerialNumber": "338a8c72d9f49045b5d5fbab85bef449",
+          "certThumbprint": "e3c5c63cbbc60a55616a2a81c56ace036fd5cafc",
+          "certSignatureAlgorithm": "GOST3411_2012_256",
+          "certValidTo": "2025-08-08T09:21:36.000+00:00",
+          "certSubject": "C=RU,ST=г. Москва,STREET=Триумфальная пл.\\, д. 1,L=Москва,O=КОМИТЕТ ПО АРХИТЕКТУРЕ И ГРАДОСТРОИТЕЛЬСТВУ ГОРОДА МОСКВЫ,1.2.643.100.1=1027739900836,1.2.643.100.4=7710145589,E=knyazhevskayayvl@mos.ru,CN=КОМИТЕТ ПО АРХИТЕКТУРЕ И ГРАДОСТРОИТЕЛЬСТВУ ГОРОДА МОСКВЫ",
+          "certIssuer": "E=uc_fk@roskazna.ru,ST=77 Москва,1.2.643.100.4=7710568760,1.2.643.100.1=1047797019830,STREET=Большой Златоустинский переулок\\, д. 6\\, строение 1,L=г. Москва,C=RU,O=Казначейство России,CN=Казначейство России",
+          "signDate": "2024-11-18T05:20:22.000+00:00",
+          "signTimestampDate": "2024-11-18T05:20:22.383+00:00"
+        }
+      ]
+    }
+  }
+]

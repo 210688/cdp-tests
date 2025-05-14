@@ -1,0 +1,36 @@
+[
+  {
+    "id": "6141f79c-2c23-4873-8a2a-b7728897728c",
+    "fromUser": "desiatkov_vn",
+    "toUser": "mishanin_vd",
+    "startDate": 1593723600000,
+    "endDate": 1594328400000,
+    "systemPrefix": "mgzprojects",
+    "delegationTaskBeans": [
+      {
+        "id": "85d4913e-066e-4229-a85d-dbda990a8a06",
+        "name": "TlaSignOrder"
+      },
+      {
+        "id": "89bdac91-f985-4b3b-ae36-017e1fdff612",
+        "name": "ApproveProjectParticipantsListFirstEx"
+      },
+      {
+        "id": "e18daf2b-f15e-42b6-b45d-d53824e6f7de",
+        "name": "Approve"
+      },
+      {
+        "id": "a5bcb6e2-f79e-420c-9a50-411704d14f01",
+        "name": "ApproveVOPRAndCalendarPlan"
+      },
+      {
+        "id": "da9d0c07-86f0-4332-800f-4841a79ca597",
+        "name": "ApproveDMM"
+      },
+      {
+        "id": "91d3306d-0ec1-4743-a38e-a7ade48f954e",
+        "name": "approvePIR"
+      }
+    ]
+  }
+]

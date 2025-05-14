@@ -1,0 +1,20 @@
+{
+  "erknmRequest": {
+    "taskId": "483fe74a-0cf8-4df8-b42d-2fb16881242f",
+    "taskNumber": "2048-9000227-010125-000001/20/40",
+    "taskDate": "2021-10-28T09:35:22.796",
+    "expirationDate": "2021-11-07",
+    "busMessageId": 5102380,
+    "orgProfile": "RINRIF",
+    "documentTypeCode": "100002",
+    "documentTypeName": "Первичное размещение паспорта КНМ в ФГИС ЕРП",
+    "parentFolderId": "ac5d31f8-2740-407f-86ae-69603642d90a",
+    "folderId": "7c93cbde-2613-45ec-83aa-08f2a71d834d",
+    "includeBinaryView": true,
+    "relatedDocumentId": "88cd3cd3-9899-4459-aacf-94d6d2f31571",
+    "filesProcessed": true,
+    "requestParameterXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><erknm:Request xmlns:erknm=\"urn://ru.gov.proc.erknm.communication/6.0.1\" xmlns:erknm_types=\"urn://ru.gov.proc.erknm.communication/types/6.0.1\"><erknm_types:Set><erknm_types:CreateInspection><erknm_types:Inspection guid=\"521F2A85-5910-4C79-840F-E88ADA453DFF\" typeCode=\"0\" startDate=\"2021-05-11\" prosecutorOrganizationCode=\"100000001\" districtId=\"32\"><erknm_types:knm><erknm_types:knoOrganization dictId=\"520F2A85-5910-4C79-840F-E88ADA452FFF\" dictVersionId=\"521F2A85-5910-4C79-840F-E88ADA452FFF\"/><erknm_types:decision dateTimeDecision=\"2020-06-05T12:00:00\" numberDecision=\"123\" placeDecision=\"город\" fioSigner=\"Иван Иванов\"><erknm_types:titleSigner dictId=\"524F2A85-5910-4C79-840F-E88ADA452FFF\" dictVersionId=\"523F2A85-5910-4C79-840F-E88ADA452FFF\"/></erknm_types:decision><erknm_types:kindControl dictId=\"525F2A85-5910-4C79-840F-E88ADA452FFF\" dictVersionId=\"526F2A85-5910-4C79-840F-E88ADA452FFF\"/><erknm_types:kind dictId=\"528F2A85-5910-4C79-840F-E88ADA452FFF\" dictVersionId=\"527F2A85-5910-4C79-840F-E88ADA452FFF\"/><erknm_types:approve approveRequired=\"NON_REQUIRED\"/><erknm_types:organizations inn=\"1235678912\" organizationName=\"название\"/><erknm_types:serviceDocument guid=\"540F2A85-5910-4C79-840F-E88ADA452FFF\" description=\"результаты экспертизы\"/></erknm_types:knm></erknm_types:Inspection></erknm_types:CreateInspection></erknm_types:Set></erknm:Request>"
+  },
+  "id": "483fe74a-0cf8-4df8-b42d-2fb16881242f",
+  "folderId": "7c93cbde-2613-45ec-83aa-08f2a71d834d"
+}

@@ -2,7 +2,6 @@ import io.qameta.allure.AllureId;
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
 import io.restassured.response.Response;
-import models.LoadTestUser;
 import models.constructor_form.UserInfo;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
@@ -10,15 +9,12 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import pages.cdp2.LoginPage;
 import utils.FileDownloadManager;
 
 import java.util.Arrays;
 import java.util.List;
 
-import static authorization.AuthorizationSpec.getAuthCookieForConstructorForm;
-import static helper.DataValueProvider.getDataValues;
-import static java.lang.Thread.sleep;
+import static helpers.DataValueProvider.getDataValues;
 import static steps.AssertionService.checkDictionarySizeAndContents;
 import static steps.AssertionService.checkUserLogin;
 import static steps.ConstructorFormSteps.*;

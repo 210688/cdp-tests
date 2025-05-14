@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sysreg_Libs:12:247504",
+    "key": "sysreg_Libs",
+    "version": "12",
+    "releaseNum": "84",
+    "releaseDateTime": "2021-12-02T13:16:33",
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "247501",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2022-01-26T09:30:18.988"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "247501",
+    "hasStartEvent": false
+  }
+]

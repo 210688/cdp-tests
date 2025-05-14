@@ -1,0 +1,21 @@
+{
+  "id": "03069c12-a08d-4f09-b964-5c35c118dff5",
+  "payment": {
+    "documentId": "03069c12-a08d-4f09-b964-5c35c118dff5",
+    "chargeId": "f0ea04e2-29de-4d27-8e87-d371d0450386",
+    "timestamp": "2019-07-06T00:30:07.479",
+    "paymentId": "10445259740000010507201925956430",
+    "paymentDate": "2019-07-05",
+    "PaymentOrg": {
+      "Bank": {
+        "name": "АО \"Тинькофф Банк\"",
+        "bik": "044525974",
+        "correspondentBankAccount": "30101810145250000974"
+      }
+    },
+    "AccDoc": {
+      "accDocNo": "956430",
+      "accDocDate": "2019-07-05"
+    }
+  }
+}

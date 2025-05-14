@@ -1,0 +1,28 @@
+[
+  {
+    "displayName": "Тестовая для автотестов карты",
+    "accountName": "test_map",
+    "distinguishedName": "uid=test_map,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "test_map",
+    "mail": "sa@krlb.ru",
+    "ou": null,
+    "post": "тестовая учетная запись  мэп для автотестов",
+    "snils": "59283944654",
+    "snilsDate": null,
+    "userSessionsNumber": null,
+    "departmentFullName": "Кронверк Лаб",
+    "departmentCode": "KRLB",
+    "telephoneNumber": "344",
+    "otherPhone": null,
+    "fioShort": null,
+    "iofShort": null,
+    "lockCode": null,
+    "lock": false,
+    "roomNumber": null,
+    "groups": null,
+    "gender": null,
+    "birthDate": null,
+    "employmentDate": null,
+    "mobile": null
+  }
+]

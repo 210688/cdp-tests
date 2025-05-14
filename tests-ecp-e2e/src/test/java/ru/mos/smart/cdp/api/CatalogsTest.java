@@ -1,0 +1,594 @@
+package ru.mos.smart.cdp.api;
+
+import api.steps.cdp.catalogs.CatalogSteps;
+import helpers.junit.annotations.*;
+import io.qameta.allure.*;
+import io.restassured.response.Response;
+import models.cdp.catalog.CatalogDoc;
+import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
+import models.cdp.catalog.catalogCrudUpdate.CatalogDictionary;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+
+
+import static api.steps.cdp.catalogs.CatalogSteps.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.SC_OK;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.AssertionUtils.JsonAssertions.checkXmlEquality;
+import static utils.FileUtils.readStringFromFile;
+import static utils.SoftAssertUtils.assertAll;
+
+
+@Epic("OASI")
+@Feature("CDP")
+@Story("CATALOGS")
+public class CatalogsTest {
+    @Test
+    @AllureId("20367")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию о каталоге по его коду и источнику данных")
+    @Description("Проверить, что в ответе содержится информация о запрошенном каталоге")
+    void getCatalogSpec() {
+        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/catalogs/CatalogDoc.json");
+        CatalogDoc document = getCatalogDocument("EHD", 147, SC_OK);
+        checkCatalogModelJson(document, expectedResponse);
+        checkCatalogData(document, 147, "EHD", "Органы записи актов гражданского состояния " +
+                "(структурные подразделения Управления ЗАГС Москвы)");
+        assertAll();
+    }
+
+    @Test
+    @Comment("На проде нельзя запускать автоматические процессы")
+    @AllureId("24792")
+    @Owner("Gordienko")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Запустить автоматический процесс публикации данных каталога в ОДОПМ")
+    @Description("Проверить, что отображается запущенный автоматический процесс публикации данных каталога в ОДОПМ")
+    void startTheAutomaticProcessOfPublishingCatalogDataInOdpms() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_ODOPM_START_AUTO_PROCESS_RESPONSE"));
+        Response response = CatalogSteps.startTheAutomaticProcessOfPublishingCatalogDataInOdpms("MKA", "337", SC_OK);
+        verifyThatTheRunningAutomaticProcessOfPublishingCatalogDataInOdpsIsDisplayed(expectedResponse, response);
+    }
+
+    @Test
+    @Comment("На проде нельзя запускать бизнес-процесс")
+    @AllureId("24793")
+    @Owner("Gordienko")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Запустить бизнес-процесс публикации данных каталога в ОДОПМ")
+    @Description("Проверить, что запустился бизнес-процесс публикации данных каталога в ОДОПМ")
+    void launchTheBusinessProcessOfPublishingCatalogDataInOdpm() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_ODOPM_START_BPM_PROCESS_RESPONSE"));
+        Response response = CatalogSteps.launchTheBusinessProcessOfPublishingCatalogDataInOdpm("MKA", "337", SC_OK);
+        checkJsonEquality("Проверить, что запустился бизнес-процесс публикации данных каталога в ОДОПМ",
+                expectedResponse, response);
+    }
+
+    @Test
+    @Comment("На проде нельзя запускать генерацию csv файлов")
+    @AllureId("24141")
+    @Owner("Gordienko")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Запустить генерацию csv файлов для загрузки код каталога и код источника из архива")
+    @Description("Проверить, что запустилась генерация csv файлов для загрузки код каталога и код источника из архива")
+    void startGeneratingCsvFilesToDownloadTheCatalogFromTheArchive() {
+        CsvBuild builds = CatalogSteps.startGeneratingCsvFilesToDownloadTheCatalogFromTheArchive("EHD", "4235", SC_OK);
+        checkThatTheGenerationOfCsvFilesForLoadingTheCatalogFromTheArchiveHasStarted
+                (builds, "EHD", "4235");
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку каталогов. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24778")
+    @Owner("Gordienko")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку всех связанных с указанным каталогом справочников из внешнего ЕХД")
+    @Description("Проверить, что запустилась загрузка всех связанных с указанным каталогом справочников из внешнего ЕХД")
+    void startDownloadingAllReferenceBooksAssociatedWithTheSpecifiedDirectoryFromAnExternalExd() {
+        Response response = CatalogSteps.startDownloadingAllReferenceBooksAssociatedWithTheSpecifiedDirectoryFromAnExternalExd
+                ("EHD", "4235", SC_OK);
+        CatalogSteps.checkThatTheDownloadOfAllReferenceBooksAssociatedWithTheSpecifiedDirectoryFrom(response.getBody().asString());
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку каталогов. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24689")
+    @Owner("Gordienko")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку/обновление информации обо всех справочниках ЕХД для указанного источника")
+    @Description("Проверить, что запустилась загрузка/обновления информации обо всех справочниках ЕХД для указанного источника")
+    void startDownloadingUpdatingInformationAboutAllEhdDirectoriesForTheSpecifiedSource() {
+        Response response = CatalogSteps.startDownloadingUpdatingInformationAboutAllEhdDirectoriesForTheSpecifiedSource("EHD", SC_OK);
+        CatalogSteps.checkThatTheDownloadUpdateOfInformationAboutAll(response.getBody().asString());
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку каталогов. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24780")
+    @Owner("Gordienko")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку всех связанных с указанным каталогом справочников из внешнего ЕХД(ehd)")
+    @Description("Проверить, что запустилась загрузка всех связанных с указанным каталогом справочников из внешнего ЕХД")
+    void startDownloadingAllReferenceBooksAssociatedWithTheSpecifiedDirectoryFromAnExternal() {
+        Response response = CatalogSteps.startDownloadingAllReferenceBooksAssociatedWithTheSpecifiedDirectoryFromAnExternal("4235", SC_OK);
+        CatalogSteps.checkThatTheDownloadOfAllReferenceBooksAssociatedWithTheSpecifiedDirectory(response.getBody().asString());
+    }
+
+    @Test
+    @Comment("На проде нельзя запускать загрузку каталога из архива")
+    @AllureId("24775")
+    @Owner("Gordienko")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку каталога из архива")
+    @Description("Проверить, что запустилась загрузка каталога из архива")
+    void startDownloadingTheCatalogFromTheArchive() {
+        CatalogSteps.startDownloadingTheCatalogFromTheArchive("4235", SC_OK);
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку каталогов. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24785")
+    @Owner("Gordienko")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку/обновление данных геометрии")
+    @Description("Проверить, что запустилась загрузка/обновлениий данных геометрии")
+    void startLoadingUpdatingGeometryData() {
+        Response response = CatalogSteps.startLoadingUpdatingGeometryData("EHD", "4235", SC_OK);
+        CatalogSteps.checkThatGeometryDataLoadingUpdatesHaveStarted(response.getBody().asString());
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку данных геометрий. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24786")
+    @Owner("Gordienko")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку/обновление данных геометрии(srid)")
+    @Description("Проверить, что запустилась загрузка/обновлениий данных геометрии(srid)")
+    void startLoadingUpdatingGeometryDataSrid() {
+        Response response = CatalogSteps.startLoadingUpdatingGeometryDataSrid("EHD", "4235", "1", SC_OK);
+        checkThatTheDownloadUpdateOfInformationStarted("Проверить, что запустилась загрузка/обновлений данных геометрии(srid)",
+                response.getBody().asString());
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку обо всех каталогах. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24806")
+    @Owner("Gordienko")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку/обновление информации обо всех каталогах ЕХД")
+    @Description("Проверить, что запустилась загрузка/обновлений информации обо всех каталогах ЕХД")
+    void startDownloadingUpdatingInformationAboutAllEhdDirectories() {
+        Response response = CatalogSteps.startDownloadingUpdatingInformationAboutAllEhdDirectories(SC_OK);
+        checkThatTheDownloadUpdateOfInformationStarted("Проверить, что запустилась загрузка/обновлений информации обо всех каталогах ЕХД",
+                response.getBody().asString());
+    }
+
+    @Test
+    @AllureId("24702")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT")
+    @Description("Проверить, что обновляются данные документа заданного типа со значением 20 с JSON Patch (частичное) через PUT")
+    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_20"));
+        Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut20("CATALOGSPEC",
+                "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+        CatalogSteps.checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_15"));
+        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut15("CATALOGSPEC",
+                "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+        CatalogSteps.checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку обо всех справочниках. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24783")
+    @Owner("Soldatov")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку/обновление информации обо всех справочниках ЕХД")
+    @Description("Проверить, что запустилась загрузка/обновлений информации обо всех справочниках ЕХД")
+    void startDownloadingUpdatingInformationAboutAllEhdCatalogs() {
+        Response response = CatalogSteps.startDownloadingUpdatingInformationAboutAllEhdCatalogs(SC_OK);
+        checkThatTheDownloadUpdateOfInformationStarted("Проверить, что запустилась загрузка/обновлений информации обо всех справочниках ЕХД",
+                response.getBody().asString());
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24690")
+    @Owner("Soldatov")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку/обновление справочника из внешнего ЕХД")
+    @Description("Проверить, что запустилась загрузка/обновление справочника из внешнего ЕХД")
+    void checkLoadUpdatingDictExternalEhd() {
+        Response response = startLoadAndUpdateDictFromExternalEhd("EHD", 1996, 200);
+        checkThatTheDownloadUpdateOfInformationStarted("Проверить, что запустилась загрузка/обновлений справочника из внешнего ЕХД",
+                response.getBody().asString());
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24148")
+    @Owner("Soldatov")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod")})
+    @Component("Справочники")
+    @DisplayName("Запустить обновление справочной информации в каталогах")
+    @Description("Проверить, что запустилось обновление справочной информации в каталоге справочник районов")
+    void checkLoadDictDataFromEhd() {
+        Response response = startUpdateInformationCatalogs("EHD", 61, 200);
+        checkThatTheDownloadUpdateOfInformationStarted(
+                "Проверить, что запустилось обновление справочной информации в каталоге справочник районов",
+                response.getBody().asString());
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24779")
+    @Owner("Soldatov")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку/обновление справочника из внешнего EHD")
+    @Description("Проверить, что запустилась загрузка/обновление справочника из внешнего ЕХД")
+    void checkLoadUpdatingDictFromExternalEhd() {
+        Response response = startLoadAndUpdateDictFromEhd(61, 200);
+        checkThatTheDownloadUpdateOfInformationStarted("Проверить, что запустилась загрузка/обновлений справочника из внешнего EHD",
+                response.getBody().asString());
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24781")
+    @Owner("Soldatov")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку/обновление информации обо всех справочниках и каталогах ЕХД")
+    @Description("Проверить, что запустилась загрузка/обновление информации обо всех справочниках и каталогах ЕХД")
+    void checkLoadUpdatingCatalogAndDictFromEhd() {
+        Response response = startLoadAndUpdateInformationDictAndCatalogEhd(200);
+        checkThatTheDownloadUpdateOfInformationStarted("Проверить, что запустилась загрузка/обновление информации " +
+                        "обо всех справочниках и каталогах ЕХД",
+                response.getBody().asString());
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24776")
+    @Owner("Soldatov")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку/обновление каталога из внешнего ЕХД")
+    @Description("Проверить, что запустилась загрузка/обновление каталога из внешнего ЕХД")
+    void checkLoadUpdatingCatalogFromEhd() {
+        Response response = startLoadAndUpdateCatalogFromEhd(61, 200);
+        checkThatTheDownloadUpdateOfInformationStarted("Проверить, что запустилась загрузка/обновление информации " +
+                        "обо всех справочниках и каталогах ЕХД",
+                response.getBody().asString());
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24777")
+    @Owner("Soldatov")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку/обновление каталога из внешнего ЕХД по коду источника")
+    @Description("Проверить, что запустилась загрузка/обновление каталога из внешнего ЕХД по коду источника")
+    void checkLoadUpdatingCatalogFromExternalEhd() {
+        Response response = startLoadAndUpdateCatalogFromExternalEhd("EHD", 61, 200);
+        checkThatTheDownloadUpdateOfInformationStarted("Проверить, что запустилась загрузка/обновление каталога " +
+                        "из внешнего ЕХД по коду источника",
+                response.getBody().asString());
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @AllureId("24782")
+    @Owner("Soldatov")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку спецификации каталога ЕХД")
+    @Description("Проверить, что запустилась загрузка спецификации каталога ЕХД")
+    void checkDownloadingUpdatingSpecificationCatalogEhd() {
+        Response response = startDownloadingUpdatingSpecificationCatalogEhd(61, 200);
+        checkThatTheDownloadUpdateOfInformationStarted("Проверить, что запустилась загрузка спецификации каталога ЕХД",
+                response.getBody().asString());
+    }
+
+    @Test
+    @Defect({
+            "https://itpm.mos.ru/browse/CDP-1532",
+            "https://itpm.mos.ru/browse/CDP-1533"
+    })
+    @Comment("На проде нельзя запускать загрузку, Заведены дефекты мы не знаем правильный ответ от сервера")
+    @AllureId("24805")
+    @Owner("Soldatov")
+    @Layer("api")
+    @OnPreprodAndStageOnly
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+    @Component("Справочники")
+    @DisplayName("Запустить загрузку/обновление спецификации каталога ЕХД")
+    @Description("Проверить, что запустилась загрузка/обновление спецификации каталога ЕХД")
+    void checkDownloadingUpdatingSpecificationSpecsCatalogEhd() {
+        Response response = startLoadAndUpdateCatalogFromExternalEhd("EHD", 61, 200);
+        checkThatTheDownloadUpdateOfInformationStarted("Проверить, что запустилась загрузка/обновление спецификации каталога ЕХД",
+                response.getBody().asString());
+    }
+
+    @Test
+    @AllureId("24722")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Обновить данные документа заданного типа \"CATALOGSPEC\" через JSON Patch (частичное) Patch в catalogs")
+    @Description("Проверить, что обновляются данные документа заданного типа \"CATALOGSPEC\" со значением 20 с JSON Patch (частичное) через Patch")
+    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchCatalogs() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_20"));
+        Response response = CatalogSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch20("CATALOGSPEC", "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+        CatalogSteps.checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_15"));
+        Response responses = CatalogSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch15("CATALOGSPEC", "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+        CatalogSteps.checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("24800")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить xsd-схему по имени схемы \"publish\"")
+    @Description("Проверить, что получаем xsd-схему по имени схемы \"publish\"")
+    void getXsdSchemaBySchemaNamePublish() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SCHEMA_BYXSD_RESPONSE"));
+        Response responses = CatalogSteps.getXsdSchemaBySchemaNamePublish("publish", SC_OK);
+        checkXmlEquality("Проверить, что получаем xsd-схему по имени схемы \"publish\"", expectedResponse, responses);
+    }
+
+    @Test
+    @AllureId("24798")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить xsd-схему по типу документа \"CATALOG\"")
+    @Description("Проверить, что получаем xsd-схему по типу документа \"CATALOG\"")
+    void getXsdSchemaForDocumentTypeCatalog() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SCHEMA_BY_DOCTYPE_RESPONSE"));
+        Response responses = CatalogSteps.getXsdSchemaForDocumentTypeCatalog("CATALOG", SC_OK);
+        checkXmlEquality("Проверить, что получаем xsd-схему по типу документа \"CATALOG\"", expectedResponse, responses);
+    }
+
+    @Test
+    @AllureId("24862")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Структура JSON по типу документа \"PUBLISH\"")
+    @Description("Проверить структуру JSON-ответа для документа типа \"PUBLISH\"")
+    void getOrGenerateJsonExampleByDocumentTypePublish() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SCHEMA_SAMPLE_BY_DOCTYPE_RESPONSE"));
+        Response responses = CatalogSteps.getOrGenerateJsonExampleByDocumentTypePublish("PUBLISH", SC_OK);
+        checkJsonEquality("Проверить, что в ответе получаем данные по типу документа" +
+                " \"PUBLISH\"", expectedResponse, responses);
+    }
+
+    @Test
+    @AllureId("24771")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Поиск документов заданного типа \"DICTIONARY\" по узлам JSON")
+    @Description("Получить поиск документов заданного типа \"DICTIONARY\" по узлам JSON")
+    void searchForDocumentsOfTheGivenTypeDictionaryByJsonNodes() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FIND_RESPONSE"));
+        Response responses = CatalogSteps.searchForDocumentsOfTheGivenTypeDictionaryByJsonNodes("DICTIONARY", SC_OK);
+        checkJsonEquality("Получить поиск документов заданного типа \"DICTIONARY\" по узлам JSON",
+                expectedResponse, responses);
+    }
+
+    @Test
+    @AllureId("24772")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Поиск идентификаторов документов заданного типа \"DICTIONARY\" по узлам JSON")
+    @Description("Получить поиск идентификаторов документов заданного типа \"DICTIONARY\" по узлам JSON")
+    void searchForDocumentIdentifiersOfTheGivenTypeDictionaryByJsonNodes() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FIND_IDS_RESPONSE"));
+        Response response = CatalogSteps.searchForDocumentIdentifiersOfTheGivenTypeDictionaryByJsonNodes("DICTIONARY", SC_OK);
+        checkJsonEquality("Получить поиск идентификаторов документов заданного типа \"DICTIONARY\" по узлам JSON",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24723")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Обновить документ заданного типа \"DICTIONARY\" (полное)")
+    @Description("Проверить, что обновляется документ заданного типа \"DICTIONARY\" (полное)")
+    void updateDocumentOfSpecifiedTypeDictionaryFull() {
+        String documentId = getDocumentValue("CATALOGS_CRUD_UPDATE_ID");
+        updateDocumentAndCheck(documentId, 61, "Справочник районов", 146, "EHD",
+                "CATALOGS_CRUD_UPDATE_RESPONSE",
+                "Проверить, что обновляется документ заданного типа \"DICTIONARY\" (полное)"
+        );
+        updateDocumentAndCheck(documentId, 611, "Справочник районов!", 1461, "EHD!",
+                "CATALOGS_CRUD_UPDATE_RESPONSE_RENAME",
+                "Проверить, что обновляется документ заданного типа \"DICTIONARY\" (полное) с изменёнными" +
+                        " параметрами code, name, total, sourceId"
+        );
+    }
+
+    private CatalogAttributs createCatalogAttributs(String documentId, int code, String name, int total, String sourceId) {
+        CatalogDictionary catalogDictionary = new CatalogDictionary()
+                .setId(documentId)
+                .setCode(code)
+                .setName(name)
+                .setTotal(total)
+                .setSourceId(sourceId);
+        return new CatalogAttributs()
+                .setId(documentId)
+                .setDictionary(catalogDictionary);
+    }
+
+
+    private void updateDocumentAndCheck(String documentId, int code, String name, int total, String sourceId, String responseFileKey, String checkMessage) {
+        CatalogAttributs catalogAttributs = createCatalogAttributs(documentId, code, name, total, sourceId);
+        performUpdateAndCheck(catalogAttributs, responseFileKey, checkMessage);
+    }
+
+
+    private void performUpdateAndCheck(CatalogAttributs catalogAttributs, String responseFileKey, String checkMessage) {
+        CatalogAttributs response = CatalogSteps.updateDocumentOfSpecifiedTypeDictionaryFull(
+                catalogAttributs, "DICTIONARY", catalogAttributs.getId(), SC_OK);
+
+        String expectedResponse = readStringFromFile(getDocumentValue(responseFileKey));
+        checkJsonEquality(checkMessage, expectedResponse, response);
+    }
+}
+
+
+

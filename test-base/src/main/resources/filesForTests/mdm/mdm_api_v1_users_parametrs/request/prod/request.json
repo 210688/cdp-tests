@@ -1,0 +1,12 @@
+{
+  "department": [
+    "KRLB"
+  ],
+  "fio": "тестовая учетная запись для автотестов по платформе",  
+  "mail": "auto@krlb.ru",
+  "onlyActiveUsers": true,
+  "post": [
+    "Для автотестов"
+  ],
+  "snils": "57225337894"
+}

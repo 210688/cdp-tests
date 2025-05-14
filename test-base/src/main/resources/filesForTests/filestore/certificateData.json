@@ -1,0 +1,14 @@
+{
+  "attrs": {
+    "certAttrs": [
+      {
+        "certSerialNumber": "12006497391596e7c92de6c5a3000200649739",
+        "certThumbprint": "01dffcff2a30977562b7889ac422bc9ea7c5e771",
+        "certSignatureAlgorithm": "GOST3411_2012_256",
+        "certValidTo": "2024-09-22T20:02:33.000+00:00",
+        "certSubject": "CN=Тестовый сертификат,O=КРЛБ",
+        "certIssuer": "E=support@cryptopro.ru,C=RU,L=Moscow,O=CRYPTO-PRO LLC,CN=CRYPTO-PRO Test Center 2"
+      }
+    ]
+  }
+}

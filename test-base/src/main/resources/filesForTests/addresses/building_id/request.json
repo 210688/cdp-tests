@@ -1,0 +1,17 @@
+[
+  {
+    "op": "add",
+    "path": "/building/constructionYear",
+    "value": 0
+  },
+  {
+    "op": "add",
+    "path": "/building/documentDate",
+    "value": "2023-11-20"
+  },
+  {
+    "op": "add",
+    "path": "/building/isDeleted",
+    "value": false
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": "2538a070-3e4e-46bc-ac14-09da7ef9dbe7",
+  "parentId": "841ed15e-d736-404a-a543-ac242e9f3e30",
+  "path": "/ИС АВТОТЕСТ (prod)/string!!!",
+  "name": "string!!!",
+  "attrs": {
+    "folderTypeID": "string",
+    "folderEntityID": "string",
+    "folderSourceReference": "string",
+    "description": "string",
+    "folderIsHidden": true
+  }
+}

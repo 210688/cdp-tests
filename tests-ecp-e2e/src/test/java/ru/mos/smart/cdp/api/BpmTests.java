@@ -1,0 +1,149 @@
+package ru.mos.smart.cdp.api;
+
+import api.steps.cdp.bpm.BpmApiSteps;
+import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.OnPreprodAndStageOnly;
+import io.qameta.allure.*;
+import io.restassured.response.Response;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+
+import static api.steps.cdp.bpm.BpmApiSteps.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
+import static org.apache.http.HttpStatus.SC_OK;
+import static utils.AssertionUtils.JsonAssertions.*;
+import static utils.FileUtils.readStringFromFile;
+
+@Epic("OASI")
+@Feature("CDP")
+@Story("BPM")
+public class BpmTests {
+
+    @Test
+    @AllureId("23916")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @DisplayName("Список задач пользователя, учитывая делегирование")
+    @Description("Проверить получение конкретной задачи в списке всех задач пользователя (с учётом делегирования)")
+    void userTasksConsideringDelegation() {
+        String login = "auth_test";
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_USER_TASKS_ID_RESPONSE"));
+        Response response = getUserTasksAreComingTakingIntoAccountDelegation(login, SC_OK);
+        checkJsonBlockEquality("Проверить, что в ответе присутвует задача 'Проверить пользователя' ",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("BPM_USER_TASKS_ID"));
+    }
+
+    @Test
+    @Comment("На проде нельзя брать задачи в работу")
+    @AllureId("23915")
+    @Owner("Gordienko")
+    @OnPreprodAndStageOnly
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Взять задачу в работу")
+    @Description("Проверить, что задача берётся в работу")
+    void takeOnTheTask() {
+        BpmApiSteps.assignATaskToAUser(getDocumentValue("BPM_TASK_ID"), SC_OK);
+        Response response = takeTheTaskIntoWorkAccordingToTheProcess(getDocumentValue("BPM_TASK_ID_TAKEON"), SC_OK);
+        checkResponseNotNull(response);
+        returningATaskToWork(getDocumentValue("BPM_TASK_TAKEOFF_TASK_ID"), SC_OK);
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_TASK_ID_TAKEON_RESPONSE"));
+        Response work = reRequestToReturnATaskToWork(getDocumentValue("BPM_TASK_TAKEOFF_TASK_ID"), SC_INTERNAL_SERVER_ERROR);
+        checkJsonEquality("Проверить что возвращается задача в работу", expectedResponse, work);
+    }
+
+    @Test
+    @AllureId("23910")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить актуальную версию сервера BPM-приложения")
+    @Description("Проверить, что приходит в ответе актуальная версия BPM-приложения")
+    void getTheBpmApplicationServerVersion() {
+        String expectedResponse = "5.0.8";
+        Response response = BpmApiSteps.getTheBpmApplicationServerVersion(SC_OK);
+        BpmApiSteps.checkThatTheResponseContainsTheCurrentVersionOfTheBpmApplication(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("24194")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить версии БП по ключу определения БП")
+    @Description("Проверить, что приходят версии БП по ключу определения БП")
+    void getBpVersionsByBpDefinitionKey() {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_VERSIONS_INFO_RESPONSE"));
+        Response response = BpmApiSteps.getBpVersionsByBpDefinitionKey(SC_OK);
+        checkJsonEquality("Проверить, что приходят версии БП по ключу определения БП", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23859")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить БП по идентификатору определения БП")
+    @Description("Проверить, что получаем БП по идентификатору определения БП(напр. demo_Demo_prc:6:40014)")
+    void getBpByBpDefinitionId() {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_INFO_ID_RESPONSE"));
+        Response response = BpmApiSteps.getBpByBpDefinitionId(getDocumentValue("BPM_BP_DEFINITIONS_INFO_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем БП по идентификатору определения БП(напр. demo_Demo_prc:6:40014)", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23852")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить BPMN-описания БП по идентификатору определения БП")
+    @Description("Проверить, что получаем BPMN-описания БП по идентификатору определения БП(напр. demo_Demo_prc:6:40014)")
+    void getBpmnDescriptionsOfABpByBpDefinitionId() {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_BPMN_ID_RESPONSE"));
+        Response response = BpmApiSteps.getBpmnDescriptionsOfABpByBpDefinitionId(getDocumentValue("BPM_BP_DEFINITIONS_BPMN_ID"), SC_OK);
+        checkXmlEquality("Проверить, что получаем BPMN-описания БП по идентификатору определения БП(напр. demo_Demo_prc:6:40014)", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23872")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Обновить список разрешенных префиксов БП из МДМ")
+    @Description("Проверить, что обновляется список разрешенных префиксов БП из МДМ")
+    void updateListOfAllowedBpPrefixesFromMdm() {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_PREFIXES_RELOAD_RESPONSE"));
+        Response response = BpmApiSteps.updateListOfAllowedBpPrefixesFromMdm(SC_OK);
+        checkJsonEquality("Проверить, что обновляется список разрешенных префиксов БП из МДМ",
+                expectedResponse,
+                response);
+    }
+
+    @Test
+    @AllureId("24197")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Поиск БП по части ключа \"sysreg_Libs\" (возвращает последние версии)")
+    @Description("Проверить, что если ввести часть ключа БП \"sysreg_Libs\" то приходит информация о самом БП")
+    void searchForBpByPartOfTheKeySysregLibsReturnsTheLatestVersions() {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_QUERY_RESPONSE"));
+        Response response = BpmApiSteps.searchForBpByPartOfTheKeySysregLibsReturnsTheLatestVersions("sysreg_Libs", SC_OK);
+        checkJsonEquality("Проверить, что если ввести часть ключа БП \"sysreg_Libs\" то приходит информация о самом БП",
+                expectedResponse,
+                response);
+    }
+}

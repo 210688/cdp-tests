@@ -1,0 +1,242 @@
+[
+  {
+    "id": "sysreg_Libs:1:40306",
+    "key": "sysreg_Libs",
+    "version": "1",
+    "releaseNum": null,
+    "releaseDateTime": null,
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "40303",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2018-11-08T12:03:37.167"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "40303",
+    "hasStartEvent": false
+  },
+  {
+    "id": "sysreg_Libs:2:40485",
+    "key": "sysreg_Libs",
+    "version": "2",
+    "releaseNum": null,
+    "releaseDateTime": null,
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "40482",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2018-11-13T15:43:12.416"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "40482",
+    "hasStartEvent": false
+  },
+  {
+    "id": "sysreg_Libs:3:40489",
+    "key": "sysreg_Libs",
+    "version": "3",
+    "releaseNum": null,
+    "releaseDateTime": null,
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "40486",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2018-11-13T15:51:56.378"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "40486",
+    "hasStartEvent": false
+  },
+  {
+    "id": "sysreg_Libs:4:60047",
+    "key": "sysreg_Libs",
+    "version": "4",
+    "releaseNum": "3",
+    "releaseDateTime": "2018-11-20T17:15:01",
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "60044",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2018-11-30T12:06:35.202"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "60044",
+    "hasStartEvent": false
+  },
+  {
+    "id": "sysreg_Libs:5:130004",
+    "key": "sysreg_Libs",
+    "version": "5",
+    "releaseNum": "34",
+    "releaseDateTime": "2019-07-29T17:57:32",
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "130001",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2019-09-05T18:08:16.029"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "130001",
+    "hasStartEvent": false
+  },
+  {
+    "id": "sysreg_Libs:6:132648",
+    "key": "sysreg_Libs",
+    "version": "6",
+    "releaseNum": "37",
+    "releaseDateTime": "2019-10-03T10:18:31",
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "132645",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2019-10-04T18:33:51.167"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "132645",
+    "hasStartEvent": false
+  },
+  {
+    "id": "sysreg_Libs:7:135125",
+    "key": "sysreg_Libs",
+    "version": "7",
+    "releaseNum": "61",
+    "releaseDateTime": "2019-10-16T15:26:17",
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "135122",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2019-10-16T17:12:56.976"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "135122",
+    "hasStartEvent": false
+  },
+  {
+    "id": "sysreg_Libs:8:145036",
+    "key": "sysreg_Libs",
+    "version": "8",
+    "releaseNum": "64",
+    "releaseDateTime": "2019-11-25T15:53:57",
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "145033",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2019-11-26T16:43:31.462"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "145033",
+    "hasStartEvent": false
+  },
+  {
+    "id": "sysreg_Libs:9:190004",
+    "key": "sysreg_Libs",
+    "version": "9",
+    "releaseNum": "67",
+    "releaseDateTime": "2020-05-19T12:31:45",
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "190001",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2020-10-07T15:10:53.105"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "190001",
+    "hasStartEvent": false
+  },
+  {
+    "id": "sysreg_Libs:10:207510",
+    "key": "sysreg_Libs",
+    "version": "10",
+    "releaseNum": "82",
+    "releaseDateTime": "2020-12-30T14:38:40",
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "207507",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2021-03-31T14:13:33.841"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "207507",
+    "hasStartEvent": false
+  },
+  {
+    "id": "sysreg_Libs:11:235008",
+    "key": "sysreg_Libs",
+    "version": "11",
+    "releaseNum": "83",
+    "releaseDateTime": "2021-06-08T12:24:01",
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "235005",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2021-10-14T16:31:57.713"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "235005",
+    "hasStartEvent": false
+  },
+  {
+    "id": "sysreg_Libs:12:247504",
+    "key": "sysreg_Libs",
+    "version": "12",
+    "releaseNum": "84",
+    "releaseDateTime": "2021-12-02T13:16:33",
+    "name": "Библиотеки регистрации пользователей",
+    "description": "Библиотеки регистрации пользователей",
+    "startFormDefined": false,
+    "suspended": false,
+    "deployment": {
+      "id": "247501",
+      "name": "sysreg_Libs.bpmn",
+      "deploymentTime": "2022-01-26T09:30:18.988"
+    },
+    "resourceName": "sysreg_Libs.bpmn",
+    "diagramResourceName": "sysreg_Libs.sysreg_Libs.png",
+    "deploymentId": "247501",
+    "hasStartEvent": false
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "code": "REQUEST",
+    "name": "Запрос о предоставлении сведений из ФГИС ЕРП/ЕРКНМ",
+    "typeClass": "ru.reinform.cdp.erknm.model.ErknmRequestDocument",
+    "rootNodeClass": "ru.reinform.cdp.erknm.document.request.ErknmRequest",
+    "schemaName": "ErknmRequestDocument",
+    "virtual": false
+  }
+]

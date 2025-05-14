@@ -1,0 +1,19 @@
+{
+  "id": 16,
+  "status": "ACTIVE",
+  "name": "string",
+  "clientId": "string",
+  "clientSecret": "string",
+  "accessTokenResource": "string",
+  "accessTokenServiceUrl": "string",
+  "certificatesServiceUrl": "string",
+  "transactionsServiceUrl": "string",
+  "confirmationServiceUrl": "string",
+  "restApiServiceUrl": "string",
+  "documentsServiceUrl": "string",
+  "authenticationMode": "PASSWORD",
+  "dssIamClientId": "string",
+  "dssIamClientSecret": "string",
+  "createdAt": "2025-01-10T09:40:09.370+00:00",
+  "updatedAt": "2025-01-10T09:40:09.370+00:00"
+}

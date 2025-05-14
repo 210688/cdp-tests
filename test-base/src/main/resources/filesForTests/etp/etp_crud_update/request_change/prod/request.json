@@ -1,0 +1,17 @@
+{
+  "id": "5ffe9a72-96dd-4a99-9c44-d886c2823920",
+  "statusForPguState": {
+    "documentID": "5ffe9a72-96dd-4a99-9c44-d886c2823920",
+    "statusForPguStateData": {
+      "status": "Prepared",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<ns3:StatusForPGUV6_1 xmlns:ns2=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\">\n    <ns3:docHeader>\n        <ns3:SERVICE>101501</ns3:SERVICE>\n        <ns3:DOC_ID>ccb296e9-4b4e-4925-997d-6ecfb232c178</ns3:DOC_ID>\n        <ns3:PSO_DATE>2023-11-08T13:09:15.741</ns3:PSO_DATE>\n        <ns3:ssoId>c1aa8492-d728-4d9d-8763-e914af15c968</ns3:ssoId>\n        <ns3:SYSTEM>TROITSK</ns3:SYSTEM>\n    </ns3:docHeader>\n    <ns2:CoordinateStatusMessage>\n        <ns2:CoordinateStatusDataMessage>\n            <ns2:ResponseDate>2023-11-08T13:09:15.741</ns2:ResponseDate>\n            <ns2:PlanDate>2023-10-11T00:00:00</ns2:PlanDate>\n            <ns2:Status>\n                <ns2:StatusCode>1075</ns2:StatusCode>\n                <ns2:StatusTitle>Услуга оказана. Решение положительное</ns2:StatusTitle>\n                <ns2:StatusDate>2023-11-08T13:09:15.741</ns2:StatusDate>\n            </ns2:Status>\n            <ns2:Responsible>\n                <ns2:LastName>Автоматически</ns2:LastName>\n                <ns2:FirstName>Автоматически</ns2:FirstName>\n                <ns2:MiddleName>Автоматически</ns2:MiddleName>\n                <ns2:JobTitle>Автоматически</ns2:JobTitle>\n            </ns2:Responsible>\n            <ns2:Documents>\n                <ns2:ServiceDocument>\n                    <ns2:DocKind>\n                        <ns2:Code>7734</ns2:Code>\n                    </ns2:DocKind>\n                    <ns2:DocDate>2023-10-26T00:00:00</ns2:DocDate>\n                    <ns2:DocFiles>\n                        <ns2:CoordinateFileReference>\n                            <ns2:Id>3dd67a5e-b452-4d36-8825-502d8ecac6e9</ns2:Id>\n                            <ns2:FileName>-проект-ГПЗУ.pdf</ns2:FileName>\n                        </ns2:CoordinateFileReference>\n                    </ns2:DocFiles>\n                </ns2:ServiceDocument>\n            </ns2:Documents>\n            <ns2:Note>Направляется Градостроительный план земельного участка № ГПЗУ-0297/2023 от 13.09.2023.</ns2:Note>\n            <ns2:ServiceNumber>0001-9100003-066401-0000012/19</ns2:ServiceNumber>\n            <ns2:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n        </ns2:CoordinateStatusDataMessage>\n        <ns2:Files>\n            <ns2:CoordinateFile>\n                <ns2:Id>3dd67a5e-b452-4d36-8825-502d8ecac6e9</ns2:Id>\n                <ns2:FileIdInStore>3dd67a5e-b452-4d36-8825-502d8ecac6e9</ns2:FileIdInStore>\n                <ns2:FileName>-проект-ГПЗУ.pdf</ns2:FileName>\n            </ns2:CoordinateFile>\n        </ns2:Files>\n    </ns2:CoordinateStatusMessage>\n</ns3:StatusForPGUV6_1>",
+      "documentType": "STATUS-FOR-PGU-V61!",
+      "documentId": "2193d36c-3696-46ec-9d93-38cf140731ec!",
+      "maxAttempts": 50,
+      "delay": 600000,
+      "multiplier": 40,
+      "currentAttemptNumber": 20,
+      "shouldMakeAttempt": false
+    }
+  }
+}

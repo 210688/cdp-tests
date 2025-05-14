@@ -1,0 +1,16 @@
+{
+    "exception": "org.springframework.web.HttpRequestMethodNotSupportedException",
+    "message": "org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported",
+    "stackTrace": [
+        "Exception org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported",
+        "--  at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.handleNoMatch(RequestMappingInfoHandlerMapping.java:213)",
+        "...",
+        "--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)",
+        "++  at ru.reinform.cdp.utils.rest.filter.ThreadLocalContextFilter.doFilterInternal(ThreadLocalContextFilter.java:70)",
+        "...",
+        "--  at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:334)",
+        "++  at ru.reinform.cdp.security.security.JwtAuthenticationFilter.successfulAuthentication(JwtAuthenticationFilter.java:75)",
+        "...",
+        "--  at java.lang.Thread.run(Thread.java:748)"
+    ]
+}

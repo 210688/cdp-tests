@@ -1,0 +1,254 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "array",
+  "items": [
+    {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "typeClass": {
+          "type": "string"
+        },
+        "rootNodeClass": {
+          "type": "string"
+        },
+        "schemaName": {
+          "type": "string"
+        },
+        "virtual": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "typeClass",
+        "rootNodeClass",
+        "schemaName",
+        "virtual"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "typeClass": {
+          "type": "string"
+        },
+        "rootNodeClass": {
+          "type": "string"
+        },
+        "schemaName": {
+          "type": "string"
+        },
+        "virtual": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "typeClass",
+        "rootNodeClass",
+        "schemaName",
+        "virtual"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "typeClass": {
+          "type": "string"
+        },
+        "rootNodeClass": {
+          "type": "string"
+        },
+        "schemaName": {
+          "type": "string"
+        },
+        "virtual": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "typeClass",
+        "rootNodeClass",
+        "schemaName",
+        "virtual"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "typeClass": {
+          "type": "string"
+        },
+        "rootNodeClass": {
+          "type": "string"
+        },
+        "schemaName": {
+          "type": "string"
+        },
+        "virtual": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "typeClass",
+        "rootNodeClass",
+        "schemaName",
+        "virtual"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "typeClass": {
+          "type": "string"
+        },
+        "rootNodeClass": {
+          "type": "string"
+        },
+        "schemaName": {
+          "type": "string"
+        },
+        "virtual": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "typeClass",
+        "rootNodeClass",
+        "schemaName",
+        "virtual"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "typeClass": {
+          "type": "string"
+        },
+        "rootNodeClass": {
+          "type": "string"
+        },
+        "schemaName": {
+          "type": "string"
+        },
+        "virtual": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "typeClass",
+        "rootNodeClass",
+        "schemaName",
+        "virtual"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "typeClass": {
+          "type": "string"
+        },
+        "rootNodeClass": {
+          "type": "string"
+        },
+        "schemaName": {
+          "type": "string"
+        },
+        "virtual": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "typeClass",
+        "rootNodeClass",
+        "schemaName",
+        "virtual"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "typeClass": {
+          "type": "string"
+        },
+        "rootNodeClass": {
+          "type": "string"
+        },
+        "schemaName": {
+          "type": "string"
+        },
+        "virtual": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "typeClass",
+        "rootNodeClass",
+        "schemaName",
+        "virtual"
+      ]
+    }
+  ]
+}

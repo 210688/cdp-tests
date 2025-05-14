@@ -1,0 +1,218 @@
+[
+  {
+    "login": "testovaia_tt",
+    "mail": "test123@krlb.ru",
+    "organization": "КАЗЕННОЕ ПРЕДПРИЯТИЕ ГОРОДА МОСКВЫ БОЛЬШАЯ СПОРТИВНАЯ АРЕНА ЛУЖНИКИ",
+    "fio": "Тестовая Теста Тестовна"
+  },
+  {
+    "login": "testovaia_pr",
+    "mail": "skoblovdi000@krlb.ru",
+    "organization": "КРОК",
+    "fio": "Тестовая Попытка Регистрации"
+  },
+  {
+    "login": "testovaia_uz1",
+    "mail": "pidacac843@kingsready.com",
+    "organization": "Тестовая орг-я",
+    "fio": "Тестовая Учётная Запись"
+  },
+  {
+    "login": "testovaia_uz2",
+    "mail": "opolesik@reinform.ru",
+    "organization": "ООО КРОНВЕРК ЛАБ",
+    "fio": "Тестовая Учетная Запись"
+  },
+  {
+    "login": "testovaia_pr1",
+    "mail": "testovaya@test.ru",
+    "organization": "Тестовая проверка регистрации организации",
+    "fio": "Тестовая Проверка Регистрации"
+  },
+  {
+    "login": "create_users",
+    "mail": "asa@vb.com",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая учетка"
+  },
+  {
+    "login": "testovaia_uz",
+    "mail": "fexopew663@trufilth.com",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая Учётная Запись"
+  },
+  {
+    "login": "user_tests",
+    "mail": "as@gm.com",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая учетная запись для регрессионных автотестов"
+  },
+  {
+    "login": "login_drone_test",
+    "mail": "dssd@cn.com",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая учетная запись для Дронов"
+  },
+  {
+    "login": "bala_ma",
+    "mail": "bala_ma@test.ru",
+    "organization": "ЗАО КРОК инкорпорейтед",
+    "fio": "Тестовая Учётная Запись Менеджер событий"
+  },
+  {
+    "login": "mr_autotests",
+    "mail": "asas@sds.com",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для МР"
+  },
+  {
+    "login": "test_rin_rinrif",
+    "mail": "tt21323754@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для РиН и РинРиФ"
+  },
+  {
+    "login": "test_3309",
+    "mail": "test3309@test.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая Учётная Записьдва"
+  },
+  {
+    "login": "block_test_user",
+    "mail": "ae@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая учетная запись для блокировки и разблокировки пользователя"
+  },
+  {
+    "login": "test_regression",
+    "mail": "dsfa@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов платформы"
+  },
+  {
+    "login": "test_oasi",
+    "mail": "dgrf@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов оаси"
+  },
+  {
+    "login": "test_mydistrict_user_coordinator",
+    "mail": "765@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов майдистрикт юзер координатор"
+  },
+  {
+    "login": "test_mydistrict_user_mosru",
+    "mail": "878os@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов майдистрикт юзер мосру"
+  },
+  {
+    "login": "test_mydistrict_user_executor",
+    "mail": "g23s@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов майдистрикт юзер эксекьютор"
+  },
+  {
+    "login": "test_mydistrict_user_executor_test",
+    "mail": "g3434os@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов майдистрикт юзер эксекьютор тест"
+  },
+  {
+    "login": "test_mydistrict_user_anomr",
+    "mail": "31s@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов майдистрикт юзер аномр"
+  },
+  {
+    "login": "test_rinrif",
+    "mail": "454@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов ринриф"
+  },
+  {
+    "login": "lcs_autotests",
+    "mail": "545@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов лцс автотесты"
+  },
+  {
+    "login": "test_mydistrict_user_anokrr",
+    "mail": "3232oos@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов майдистрикт юзер анокр"
+  },
+  {
+    "login": "test_oasirx",
+    "mail": "3434@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов оасирикс"
+  },
+  {
+    "login": "test_drone",
+    "mail": "87s@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов дронов"
+  },
+  {
+    "login": "test_map",
+    "mail": "3232@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов мэп"
+  },
+  {
+    "login": "test_mkapmii",
+    "mail": "2121s@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов мкапмии"
+  },
+  {
+    "login": "test_mkasdprv",
+    "mail": "4545@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов мкасдпрв"
+  },
+  {
+    "login": "test_ugd",
+    "mail": "2121as@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов угд"
+  },
+  {
+    "login": "test_mkaopugd",
+    "mail": "4334gh@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов мкаопугд"
+  },
+  {
+    "login": "test_rayon",
+    "mail": "897545@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов район"
+  },
+  {
+    "login": "test_mrgp",
+    "mail": "65897@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов мргп"
+  },
+  {
+    "login": "reestr_tests",
+    "mail": "sa@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая учетка для реестров"
+  },
+  {
+    "login": "cdpmain_test",
+    "mail": "12897@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов сдпмэин"
+  },
+  {
+    "login": "test_generate",
+    "mail": "3232as@krlb.ru",
+    "organization": "Кронверк Лаб",
+    "fio": "Тестовая для автотестов генерации пароля"
+  }
+]

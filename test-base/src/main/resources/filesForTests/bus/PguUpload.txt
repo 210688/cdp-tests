@@ -1,0 +1,27 @@
+<ns3:StatusForPGUV6_1 xmlns:ns3="http://pgu.reinform/status/v6.1" xmlns:ns2="http://asguf.mos.ru/rkis_gu/coordinate/v6_1/">
+    <ns3:docHeader>
+        <ns3:SERVICE>test</ns3:SERVICE>
+        <ns3:DOC_ID>00000000-0000-0000-0000-000000000324</ns3:DOC_ID>
+        <ns3:PSO_DATE>2024-07-17T00:14:04.338</ns3:PSO_DATE>
+        <ns3:ssoId>00000000-0000-0000-0000-000000000000</ns3:ssoId>
+        <ns3:SYSTEM>TS</ns3:SYSTEM>
+    </ns3:docHeader>
+    <ns2:CoordinateStatusMessage>
+        <ns2:CoordinateStatusDataMessage>
+            <ns2:ResponseDate>2024-07-25T00:14:04.338</ns2:ResponseDate>
+            <ns2:PlanDate>2024-08-02T00:00:00</ns2:PlanDate>
+            <ns2:Status>
+                <ns2:StatusCode>1050</ns2:StatusCode>
+                <ns2:StatusDate>2024-07-25T00:14:04.408</ns2:StatusDate>
+            </ns2:Status>
+            <ns2:Responsible>
+                <ns2:LastName>Тестовый</ns2:LastName>
+                <ns2:FirstName>Пользователь</ns2:FirstName>
+                <ns2:MiddleName>Тестович</ns2:MiddleName>
+                <ns2:JobTitle>Тестировщик</ns2:JobTitle>
+            </ns2:Responsible>
+            <ns2:ServiceNumber>{SERVICE_NUMBER}</ns2:ServiceNumber>
+            <ns2:Department xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true"/>
+        </ns2:CoordinateStatusDataMessage>
+    </ns2:CoordinateStatusMessage>
+</ns3:StatusForPGUV6_1>

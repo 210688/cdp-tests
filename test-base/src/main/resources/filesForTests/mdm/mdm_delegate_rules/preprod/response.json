@@ -1,0 +1,130 @@
+[
+  {
+    "id": "971fb6bf-505f-4d41-8745-62d2f4d10730",
+    "fromUser": "ivanov_ii2",
+    "toUser": "reinform_st1",
+    "startDate": 1601556705000,
+    "endDate": 1603198305000,
+    "systemPrefix": null,
+    "delegationTaskBeans": []
+  },
+  {
+    "id": "ba7579db-006c-4350-9eb7-1ca86a8340bf",
+    "fromUser": "reinform_st",
+    "toUser": "reinform_st1",
+    "startDate": 1601559695000,
+    "endDate": 1604151695000,
+    "systemPrefix": "mrinstruction",
+    "delegationTaskBeans": []
+  },
+  {
+    "id": "1e2003ee-c84f-478f-a455-075fd2ae6502",
+    "fromUser": "ivanov_gis",
+    "toUser": "reinform_st1",
+    "startDate": 1604215786000,
+    "endDate": 1606721386000,
+    "systemPrefix": null,
+    "delegationTaskBeans": []
+  },
+  {
+    "id": "421dad19-24dc-4978-b34a-690233015891",
+    "fromUser": "reinform_st",
+    "toUser": "reinform_st1",
+    "startDate": 1604216276000,
+    "endDate": 1606721876000,
+    "systemPrefix": "mrinstruction",
+    "delegationTaskBeans": []
+  },
+  {
+    "id": "9e171b6c-7d99-4bc6-92f1-aef430175611",
+    "fromUser": "reinform_st",
+    "toUser": "reinform_st1",
+    "startDate": 1604218206000,
+    "endDate": 1606770000000,
+    "systemPrefix": "sherbrv",
+    "delegationTaskBeans": []
+  },
+  {
+    "id": "6a8565fe-d11e-4cc9-8f66-a80c078c97e0",
+    "fromUser": "reinform_st",
+    "toUser": "reinform_st1",
+    "startDate": 1606850540000,
+    "endDate": 1609448400000,
+    "systemPrefix": "mrinstruction",
+    "delegationTaskBeans": []
+  },
+  {
+    "id": "e6b9fe9e-0c98-44d1-8279-6d87a295e676",
+    "fromUser": "reinform_st",
+    "toUser": "reinform_st1",
+    "startDate": 1606852834000,
+    "endDate": 1609448400000,
+    "systemPrefix": "oasisit",
+    "delegationTaskBeans": []
+  },
+  {
+    "id": "3e801303-0f60-429f-8b4a-3270de0a0c39",
+    "fromUser": "reinform_st",
+    "toUser": "reinform_st1",
+    "startDate": 1601499600000,
+    "endDate": 1604178000000,
+    "systemPrefix": "oasisit",
+    "delegationTaskBeans": []
+  },
+  {
+    "id": "0a8f7ac2-39dc-4f2e-beee-f4b9b85a57cd",
+    "fromUser": "reinform_st",
+    "toUser": "reinform_st1",
+    "startDate": 1606822743000,
+    "endDate": 1614546000000,
+    "systemPrefix": "oasisit",
+    "delegationTaskBeans": [
+      {
+        "id": "fe2e21ea-bce9-43b6-81c2-cff1979c6528",
+        "name": "CheckApplicationData"
+      }
+    ]
+  },
+  {
+    "id": "b5dc42d3-2211-4889-953a-3cd5b3d6f02d",
+    "fromUser": "reinform_st",
+    "toUser": "reinform_st1",
+    "startDate": 1574110800000,
+    "endDate": 1588194000000,
+    "systemPrefix": "oasiagr",
+    "delegationTaskBeans": [
+      {
+        "id": "88398bb5-ef1a-498d-bf4f-80f46761027f",
+        "name": "oasisitCheckApplicationData"
+      }
+    ]
+  },
+  {
+    "id": "29697ac0-8673-4713-b488-92542f0417c5",
+    "fromUser": "reinform_st",
+    "toUser": "reinform_st1",
+    "startDate": 1606830636000,
+    "endDate": 1609422636000,
+    "systemPrefix": "oasiconcept",
+    "delegationTaskBeans": [
+      {
+        "id": "3e4f8513-e0d4-4b7e-856c-a9bb86bdec23",
+        "name": "AppointResponsible"
+      }
+    ]
+  },
+  {
+    "id": "95867fc8-b73a-4091-93a5-e1109ec677b9",
+    "fromUser": "reinform_st",
+    "toUser": "reinform_st1",
+    "startDate": 1606830904000,
+    "endDate": 1609422904000,
+    "systemPrefix": "troitskrs",
+    "delegationTaskBeans": [
+      {
+        "id": "89d6f06c-42cd-40b8-9be4-964eaa60e1eb",
+        "name": "makeDecisionDoc"
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+package data.endpoints;
+
+import lombok.Getter;
+
+@Getter
+public enum OrgProfileEndpoint {
+
+    ORGPROFILE_CRUD_FIND("app/sys/orgprofile/crud/find/"),
+    ORGPROFILE_SCHEMA_SAMPLE_BY_XSD("app/sys/orgprofile/schema/sampleByXsd/"),
+    ORGPROFILE_SCHEMA_JSON_REPRESENTATION("app/sys/orgprofile/schema/jsonRepresentationByDocType/"),
+    ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_XSD("app/sys/orgprofile/schema/jsonRepresentationByXsd/"),
+    ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_DOCTYPE("app/sys/orgprofile/schema/jsonRepresentationByDocType/"),
+    ORGPROFILE_CRUD_UPDATE("app/sys/orgprofile/crud/update/"),
+    ORGPROFILE_SCHEMA_BY_XSD("app/sys/orgprofile/schema/byXsd/"),
+    ORGPROFILE_CRUD_PATCH_ID("app/sys/orgprofile/crud/patch/");
+
+
+    private final String url;
+
+    OrgProfileEndpoint(String url) {
+        this.url = url;
+    }
+}

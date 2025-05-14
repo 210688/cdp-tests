@@ -1,0 +1,26 @@
+{
+  "fileVerifyInfos": [
+    {
+      "signId": "0e94d034-ce13-4ed7-b451-f78e349264f3",
+      "success": false,
+      "errorMessage": "[0] данные не соответствую значению хэша, указанного в signedAttributes::messageDigest "
+    }
+  ],
+  "signInfos": [
+    {
+      "signId": "0e94d034-ce13-4ed7-b451-f78e349264f3",
+      "version": 0,
+      "serialNumber": "338a8c72d9f49045b5d5fbab85bef449",
+      "issuer": {
+        "originDn": "E=uc_fk@roskazna.ru,ST=77 Москва,1.2.643.100.4=7710568760,1.2.643.100.1=1047797019830,STREET=Большой Златоустинский переулок\\, д. 6\\, строение 1,L=г. Москва,C=RU,O=Казначейство России,CN=Казначейство России",
+        "commonName": "Казначейство России",
+        "organization": "Казначейство России",
+        "email": "uc_fk@roskazna.ru",
+        "validDate": false,
+        "fio": "Казначейство России"
+      }
+    }
+  ],
+  "errorMessage": "[0] данные не соответствую значению хэша, указанного в signedAttributes::messageDigest ",
+  "success": false
+}

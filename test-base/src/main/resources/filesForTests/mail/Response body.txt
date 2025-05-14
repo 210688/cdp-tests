@@ -1,0 +1,27 @@
+{
+  "exception": "ru.reinform.cdp.exception.RIValidationException",
+  "message": "error on RICodesUtils.briefDocumentTypeCode(systemCode: SYS, anySubsystemCode: SYS_MAIL, anyDocumentTypeCode: 1)",
+  "stackTrace": [
+    "Exception ru.reinform.cdp.exception.RIValidationException: error on RICodesUtils.briefDocumentTypeCode(systemCode: SYS, anySubsystemCode: SYS_MAIL, anyDocumentTypeCode: 1)",
+    "Caused by ru.reinform.cdp.exception.RIValidationException: error on RICodesUtils.checkBriefDocumentTypeCode(briefDocumentTypeCode: 1)",
+    "Caused by ru.reinform.cdp.exception.RIValidationException: invalid code (1) against pattern (^[A-Z]([A-Z0-9-]*[A-Z0-9]|)$)",
+    "++  at ru.reinform.cdp.utils.platform.RICodesUtils.checkCode(RICodesUtils.java:27)",
+    "++  at ru.reinform.cdp.utils.platform.RICodesUtils.checkBriefDocumentTypeCode(RICodesUtils.java:83)",
+    "++  at ru.reinform.cdp.utils.platform.RICodesUtils.briefDocumentTypeCode(RICodesUtils.java:183)",
+    "++  at ru.reinform.cdp.backend.service.AppIdentity.briefDocumentTypeCode(AppIdentity.java:170)",
+    "++  at ru.reinform.cdp.document.controller.DocumentReadController.fetchDocument(DocumentReadController.java:32)",
+    "...",
+    "--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)",
+    "++  at ru.reinform.cdp.utils.rest.filter.ThreadLocalContextFilter.doFilterInternal(ThreadLocalContextFilter.java:70)",
+    "...",
+    "--  at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:334)",
+    "++  at ru.reinform.cdp.security.security.JwtAuthenticationFilter.successfulAuthentication(JwtAuthenticationFilter.java:75)",
+    "...",
+    "--  at java.lang.Thread.run(Thread.java:748)"
+  ],
+  "userMessages": [
+    "Получение документа заданного типа по идентификатору: ошибочный запрос",
+    "Ошибка вычисления краткого кода типа документа",
+    "Некорректный краткий код типа документа: 1"
+  ]
+}

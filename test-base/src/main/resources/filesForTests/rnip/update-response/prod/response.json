@@ -1,0 +1,29 @@
+{
+  "id": "af45da76-52b5-4ac2-a549-ca5499f00b5a",
+  "charge": {
+    "documentId": "af45da76-52b5-4ac2-a549-ca5499f00b5a",
+    "serviceId": "54742502-41b9-44eb-9eb0-df8af59360a2",
+    "documentStatus": "SEND_NEW",
+    "documentStatusDate": "2024-05-02T19:50:23.703",
+    "serviceCode": "AAAA362DFA0000102051",
+    "Payer": {
+      "payerIdentifier": "1140000000002219219817",
+      "payerName": "Солдатов Сергей Александрович"
+    },
+    "BudgetIndex": {
+      "status": "24",
+      "paytReason": "0",
+      "taxPeriod": "0",
+      "taxDocNumber": "0",
+      "taxDocDate": "0"
+    },
+    "ChangeStatus": {
+      "meaning": "1"
+    },
+    "supplierBillID": "0355071400000000000200013",
+    "billDate": "2019-07-01",
+    "validUntil": "2019-07-09",
+    "totalAmount": 110000,
+    "purpose": "Оплата за предоставление сведений ИАИС ОГД по заявке СО-2019-01333 от 2019-07-01"
+  }
+}

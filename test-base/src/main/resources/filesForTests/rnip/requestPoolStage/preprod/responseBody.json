@@ -1,0 +1,12 @@
+{
+  "id": "7e46e00b-e33a-453f-83e5-f5b0d48e6690",
+  "docType": "PAYMENT",
+  "docId": "0489fdea-e9cb-4afe-b0e6-058c28adcde1",
+  "prevRequestId": "4270eacf-c4fa-4546-b9a5-98c404235cad",
+  "actionId": "7ecbe670-438c-4668-b5b0-0285881c2670",
+  "actionType": "IMPORT",
+  "sendingStage": "GET_STATUS",
+  "sendingStatus": "NEW",
+  "createDate": "2021-12-22T00:01:45.067",
+  "systemCode": "OASI"
+}

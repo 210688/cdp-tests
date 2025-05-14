@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ba003406-5d82-4793-8c71-97ae9831cd62",
+    "payment": {
+      "documentId": "ba003406-5d82-4793-8c71-97ae9831cd62",
+      "chargeId": "c2898bc5-c6b5-4a4d-aba7-0647b2cc94a3",
+      "timestamp": "2021-12-17T00:08:46.486",
+      "paymentId": "3303E1D1412202100000137135239001",
+      "paymentDate": "2021-12-14",
+      "PaymentOrg": {
+        "UFK": "303E1D"
+      },
+      "AccDoc": {
+        "accDocDate": "2021-10-12"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      },
+      "amount": "1823000",
+      "chargeUIN": "0355071400000000000200195"
+    }
+  }
+]

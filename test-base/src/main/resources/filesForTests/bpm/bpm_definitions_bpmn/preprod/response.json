@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <definitions expressionLanguage="http://www.w3.org/1999/XPath"
+    targetNamespace="http://www.activiti.org/sysaccess_SetUsersPermission"
+    typeLanguage="http://www.w3.org/2001/XMLSchema"
+    xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:activiti="http://activiti.org/bpmn"
+    xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+    xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC"
+    xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <process id="sysaccess_SetUsersPermission" isExecutable="true" name="Установление прав доступа пользователей">
+      <documentation>Установление прав доступа пользователей</documentation>
+      <startEvent
+            activiti:formKey="startsysaccess_SetUsersPermission_frm"
+            id="startsysaccess_SetUsersPermission" name="Start">
+        <extensionElements>
+          <activiti:formProperty id="EntityIdVar"
+                    name="Идентификатор заявки" required="true"
+                    type="string" variable="EntityIdVar"/>
+          <activiti:formProperty id="EntityDescriptionVar"
+                    name="Описание заявки" type="string" variable="EntityDescriptionVar"/>
+          <activiti:formProperty id="ResponsibleVar"
+                    name="Оператор прикладной системы" required="true"
+                    type="string" variable="ResponsibleVar"/>
+          <activiti:formProperty id="Automatic"
+                    name="Автоматически установить права доступа"
+                    required="true" type="boolean" variable="Automatic"/>
+        </extensionElements>
+      </startEvent>
+      <userTask activiti:candidateGroups="${ResponsibleVar}"
+            activiti:dueDate="P3D"
+            activiti:formKey="coordinateUserPermissions"
+            id="coordinateUserPermissions" name="Согласовать права доступа">
+        <extensionElements>
+          <activiti:formProperty id="IsApproved"
+                    name="Согласовано" required="true" type="boolean" variable="IsApproved"/>
+          <activiti:taskListener
+                    class="org.activiti.engine.impl.bpmn.listener.ScriptTaskListener" event="create">
+            <activiti:field name="script">
+              <activiti:expression><![CDATA[evaluate(ru.reinform.activiti.utils.ScriptUtils.calc(task,'Err,Assign,DueDate',"calcAssignees(task);setDueDate(task);"))]]></activiti:expression>
+            </activiti:field>
+            <activiti:field name="language">
+              <activiti:string><![CDATA[groovy]]></activiti:string>
+            </activiti:field>
+          </activiti:taskListener>
+        </extensionElements>
+      </userTask>
+      <endEvent id="endevent22" name="End"/>
+      <scriptTask activiti:autoStoreVariables="false"
+            id="SetStatusdone_ID" name="Статус Исполнено" scriptFormat="groovy">
+        <script>def status = 'done'
+evaluate(ru.reinform.activiti.utils.ScriptUtils.calc(execution,'Err,Status,Mdm',"setStatus(execution,'${status}');"))
+</script>
+      </scriptTask>
+      <sequenceFlow id="flow443"
+            sourceRef="startsysaccess_SetUsersPermission" targetRef="coordinateUserPermissions"/>
+      <scriptTask activiti:autoStoreVariables="false"
+            id="setStatusreject" name="Статус Отказано" scriptFormat="groovy">
+        <script>def status = 'reject'
+evaluate(ru.reinform.activiti.utils.ScriptUtils.calc(execution,'Err,Status,Mdm',"setStatus(execution,'${status}');"))
+</script>
+      </scriptTask>
+      <exclusiveGateway id="exclusivegateway52" name="Exclusive Gateway"/>
+      <sequenceFlow id="flow467" sourceRef="coordinateUserPermissions" targetRef="exclusivegateway52"/>
+      <scriptTask activiti:autoStoreVariables="false"
+            id="ScrptSendRefuseUserRulesNotification"
+            name="Отправить уведомление об отказе в предоставлении прав доступа" scriptFormat="groovy">
+        <script>evaluate(ru.reinform.activiti.utils.ScriptUtils.calc(execution,'Err,Access',"sendNotAccessMail(execution);"))
+</script>
+      </scriptTask>
+      <sequenceFlow id="flow468" sourceRef="exclusivegateway52" targetRef="ScrptSendRefuseUserRulesNotification">
+        <conditionExpression xsi:type="tFormalExpression"><![CDATA[${IsApproved == false}]]></conditionExpression>
+      </sequenceFlow>
+      <sequenceFlow id="flow469"
+            sourceRef="ScrptSendRefuseUserRulesNotification" targetRef="setStatusreject"/>
+      <endEvent id="endevent24" name="End"/>
+      <sequenceFlow id="flow470" sourceRef="setStatusreject" targetRef="endevent24"/>
+      <scriptTask activiti:autoStoreVariables="false"
+            id="scrSetUserPermissAccordingToRequest"
+            name="Установить права доступа автоматически в соответствии с заявкой" scriptFormat="groovy">
+        <script>evaluate(ru.reinform.activiti.utils.ScriptUtils.calc(execution,'Err,Access',"setAccess(execution);"))
+</script>
+      </scriptTask>
+      <exclusiveGateway id="exclusivegateway53" name="Exclusive Gateway"/>
+      <sequenceFlow id="flow472" sourceRef="exclusivegateway52" targetRef="exclusivegateway53">
+        <conditionExpression xsi:type="tFormalExpression"><![CDATA[${IsApproved == true}]]></conditionExpression>
+      </sequenceFlow>
+      <userTask activiti:candidateGroups="USER_TECHSUPPORT"
+            activiti:dueDate="P3D" activiti:formKey="setUserPermissions"
+            id="setUserPermissions" name="Установить права доступа">
+        <extensionElements>
+          <activiti:taskListener
+                    class="org.activiti.engine.impl.bpmn.listener.ScriptTaskListener" event="create">
+            <activiti:field name="script">
+              <activiti:expression><![CDATA[evaluate(ru.reinform.activiti.utils.ScriptUtils.calc(task,'Err,Assign,DueDate',"calcAssignees(task);setDueDate(task);"))]]></activiti:expression>
+            </activiti:field>
+            <activiti:field name="language">
+              <activiti:string><![CDATA[groovy]]></activiti:string>
+            </activiti:field>
+          </activiti:taskListener>
+        </extensionElements>
+      </userTask>
+      <sequenceFlow id="flow473" sourceRef="exclusivegateway53" targetRef="setUserPermissions">
+        <conditionExpression xsi:type="tFormalExpression"><![CDATA[${Automatic == false}]]></conditionExpression>
+      </sequenceFlow>
+      <sequenceFlow id="flow474" sourceRef="exclusivegateway53" targetRef="scrSetUserPermissAccordingToRequest">
+        <conditionExpression xsi:type="tFormalExpression"><![CDATA[${Automatic == true}]]></conditionExpression>
+      </sequenceFlow>
+      <exclusiveGateway id="exclusivegateway54" name="Exclusive Gateway"/>
+      <sequenceFlow id="flow475"
+            sourceRef="scrSetUserPermissAccordingToRequest" targetRef="exclusivegateway54"/>
+      <sequenceFlow id="flow476" sourceRef="setUserPermissions" targetRef="exclusivegateway54"/>
+      <scriptTask activiti:autoStoreVariables="false"
+            id="scrptSendSetUserRulesNotification"
+            name="Отправить уведомление о предоставлении прав доступа" scriptFormat="groovy">
+        <script>evaluate(ru.reinform.activiti.utils.ScriptUtils.calc(execution,'Err,Access',"sendAccessMail(execution);"))
+</script>
+      </scriptTask>
+      <sequenceFlow id="flow477" sourceRef="exclusivegateway54" targetRef="scrptSendSetUserRulesNotification"/>
+      <sequenceFlow id="flow478"
+            sourceRef="scrptSendSetUserRulesNotification" targetRef="SetStatusdone_ID"/>
+      <endEvent id="endevent25" name="End"/>
+      <sequenceFlow id="flow479" sourceRef="SetStatusdone_ID" targetRef="endevent25"/>
+      <textAnnotation id="revannotation">
+        <text>релиз: 7; от: 2019-11-25 12:41:33;</text>
+      </textAnnotation>
+    </process>
+    <bpmndi:BPMNDiagram id="BPMNDiagram_sysaccess_SetUsersPermission">
+      <bpmndi:BPMNPlane bpmnElement="sysaccess_SetUsersPermission" id="BPMNPlane_sysaccess_SetUsersPermission">
+        <bpmndi:BPMNShape
+                bpmnElement="startsysaccess_SetUsersPermission" id="BPMNShape_startsysaccess_SetUsersPermission">
+          <omgdc:Bounds height="35.0" width="35.0" x="3.0" y="548.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="coordinateUserPermissions" id="BPMNShape_coordinateUserPermissions">
+          <omgdc:Bounds height="62.0" width="191.0" x="90.0" y="535.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="endevent22" id="BPMNShape_endevent22">
+          <omgdc:Bounds height="35.0" width="35.0" x="2510.0" y="687.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="SetStatusdone_ID" id="BPMNShape_SetStatusdone_ID">
+          <omgdc:Bounds height="55.0" width="185.0" x="1165.0" y="640.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="setStatusreject" id="BPMNShape_setStatusreject">
+          <omgdc:Bounds height="55.0" width="185.0" x="751.0" y="456.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="exclusivegateway52" id="BPMNShape_exclusivegateway52">
+          <omgdc:Bounds height="40.0" width="40.0" x="326.0" y="547.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape
+                bpmnElement="ScrptSendRefuseUserRulesNotification" id="BPMNShape_ScrptSendRefuseUserRulesNotification">
+          <omgdc:Bounds height="55.0" width="256.0" x="445.0" y="456.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="endevent24" id="BPMNShape_endevent24">
+          <omgdc:Bounds height="35.0" width="35.0" x="1000.0" y="466.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape
+                bpmnElement="scrSetUserPermissAccordingToRequest" id="BPMNShape_scrSetUserPermissAccordingToRequest">
+          <omgdc:Bounds height="55.0" width="256.0" x="450.0" y="640.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="exclusivegateway53" id="BPMNShape_exclusivegateway53">
+          <omgdc:Bounds height="40.0" width="40.0" x="327.0" y="647.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="setUserPermissions" id="BPMNShape_setUserPermissions">
+          <omgdc:Bounds height="62.0" width="191.0" x="445.0" y="731.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="exclusivegateway54" id="BPMNShape_exclusivegateway54">
+          <omgdc:Bounds height="40.0" width="40.0" x="751.0" y="648.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape
+                bpmnElement="scrptSendSetUserRulesNotification" id="BPMNShape_scrptSendSetUserRulesNotification">
+          <omgdc:Bounds height="55.0" width="256.0" x="841.0" y="640.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="endevent25" id="BPMNShape_endevent25">
+          <omgdc:Bounds height="35.0" width="35.0" x="1395.0" y="650.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="revannotation" id="BPMNShape_revannotation">
+          <omgdc:Bounds height="50.0" width="750.0" x="60.0" y="20.0"/>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNEdge bpmnElement="flow443" id="BPMNEdge_flow443">
+          <omgdi:waypoint x="38.0" y="565.0"/>
+          <omgdi:waypoint x="90.0" y="566.0"/>
+        </bpmndi:BPMNEdge>
+        <bpmndi:BPMNEdge bpmnElement="flow467" id="BPMNEdge_flow467">
+          <omgdi:waypoint x="281.0" y="566.0"/>
+          <omgdi:waypoint x="326.0" y="567.0"/>
+        </bpmndi:BPMNEdge>
+        <bpmndi:BPMNEdge bpmnElement="flow468" id="BPMNEdge_flow468">
+          <omgdi:waypoint x="346.0" y="547.0"/>
+          <omgdi:waypoint x="346.0" y="483.0"/>
+          <omgdi:waypoint x="445.0" y="483.0"/>
+        </bpmndi:BPMNEdge>
+        <bpmndi:BPMNEdge bpmnElement="flow469" id="BPMNEdge_flow469">
+          <omgdi:waypoint x="701.0" y="483.0"/>
+          <omgdi:waypoint x="751.0" y="483.0"/>
+        </bpmndi:BPMNEdge>
+        <bpmndi:BPMNEdge bpmnElement="flow470" id="BPMNEdge_flow470">
+          <omgdi:waypoint x="936.0" y="483.0"/>
+          <omgdi:waypoint x="1000.0" y="483.0"/>
+        </bpmndi:BPMNEdge>
+        <bpmndi:BPMNEdge bpmnElement="flow472" id="BPMNEdge_flow472">
+          <omgdi:waypoint x="346.0" y="587.0"/>
+          <omgdi:waypoint x="347.0" y="647.0"/>
+        </bpmndi:BPMNEdge>
+        <bpmndi:BPMNEdge bpmnElement="flow473" id="BPMNEdge_flow473">
+          <omgdi:waypoint x="347.0" y="687.0"/>
+          <omgdi:waypoint x="347.0" y="762.0"/>
+          <omgdi:waypoint x="445.0" y="762.0"/>
+        </bpmndi:BPMNEdge>
+        <bpmndi:BPMNEdge bpmnElement="flow474" id="BPMNEdge_flow474">
+          <omgdi:waypoint x="367.0" y="667.0"/>
+          <omgdi:waypoint x="450.0" y="667.0"/>
+        </bpmndi:BPMNEdge>
+        <bpmndi:BPMNEdge bpmnElement="flow475" id="BPMNEdge_flow475">
+          <omgdi:waypoint x="706.0" y="667.0"/>
+          <omgdi:waypoint x="751.0" y="668.0"/>
+        </bpmndi:BPMNEdge>
+        <bpmndi:BPMNEdge bpmnElement="flow476" id="BPMNEdge_flow476">
+          <omgdi:waypoint x="636.0" y="762.0"/>
+          <omgdi:waypoint x="771.0" y="762.0"/>
+          <omgdi:waypoint x="771.0" y="688.0"/>
+        </bpmndi:BPMNEdge>
+        <bpmndi:BPMNEdge bpmnElement="flow477" id="BPMNEdge_flow477">
+          <omgdi:waypoint x="791.0" y="668.0"/>
+          <omgdi:waypoint x="841.0" y="667.0"/>
+        </bpmndi:BPMNEdge>
+        <bpmndi:BPMNEdge bpmnElement="flow478" id="BPMNEdge_flow478">
+          <omgdi:waypoint x="1097.0" y="667.0"/>
+          <omgdi:waypoint x="1165.0" y="667.0"/>
+        </bpmndi:BPMNEdge>
+        <bpmndi:BPMNEdge bpmnElement="flow479" id="BPMNEdge_flow479">
+          <omgdi:waypoint x="1350.0" y="667.0"/>
+          <omgdi:waypoint x="1395.0" y="667.0"/>
+        </bpmndi:BPMNEdge>
+      </bpmndi:BPMNPlane>
+    </bpmndi:BPMNDiagram>
+  </definitions>

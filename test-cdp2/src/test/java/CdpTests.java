@@ -1,14 +1,11 @@
-import helper.junit.annotations.Layer;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
-import models.LoadTestUser;
+import models.user.LoadTestUser;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import pages.cdp2.LoginPage;
-import pages.cdp2.MainPage;
-import pages.cdp2.SidebarPage;
-import utils.CdpTestBaseTest;
+import utils.testBase.CdpTestBase;
 
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
@@ -17,7 +14,8 @@ import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 @Epic("ОАСИ")
 @Feature("CDP2")
 @Story("AUTOTEST")
-public class CdpTests extends CdpTestBaseTest {
+
+public class CdpTests extends CdpTestBase {
 
     LoadTestUser user = new LoadTestUser(29);
 

@@ -1,0 +1,39 @@
+{
+  "id": "89763ee3-6c51-48e6-93a5-8795569e685e",
+  "uploadAsync": {
+    "documentID": "89763ee3-6c51-48e6-93a5-8795569e685e",
+    "upload": {
+      "docHeader": {
+        "system": "UGD"
+      },
+      "ssoid": "1234567890",
+      "filesUpload": {
+        "store": "GU_DOCS",
+        "file": [
+          {
+            "fileId": "5e5b4884-f196-4119-b980-848f3cf73f97",
+            "chedDocumentClass": "OtherDocuments",
+            "asgufCode": "7770"
+          }
+        ]
+      }
+    },
+    "result": {
+      "status": {
+        "status": "SUCCESS"
+      },
+      "files": {
+        "filesResult": [
+          {
+            "status": {
+              "status": "SUCCESS"
+            },
+            "store": "GU_DOCS",
+            "fileChedId": "2f5ece07-6e36-432b-bec2-b2b587a3a5df",
+            "fileAlfId": "5e5b4884-f196-4119-b980-848f3cf73f97"
+          }
+        ]
+      }
+    }
+  }
+}

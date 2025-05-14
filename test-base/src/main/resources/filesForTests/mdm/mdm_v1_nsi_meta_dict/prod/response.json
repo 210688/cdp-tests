@@ -1,0 +1,1150 @@
+[
+  {
+    "label": "Тестовый справочник без обязательных полей",
+    "value": "auto_test_directory_without_required_fields"
+  },
+  {
+    "label": "Тестовыйй",
+    "value": "autotests24"
+  },
+  {
+    "label": "Создание и удаление элементов",
+    "value": "autotest_editing"
+  },
+  {
+    "label": "Тестовыйй",
+    "value": "autotests25"
+  },
+  {
+    "label": "Производственный календарь",
+    "value": "Business Days Calendar"
+  },
+  {
+    "label": "Статусы регистрации пользователей",
+    "value": "UserRegistrationStatus"
+  },
+  {
+    "label": "Причины блокировки пользователей",
+    "value": "UserBlockReason"
+  },
+  {
+    "label": "Тип инфраструктуры",
+    "value": "ref_gp_infr_types"
+  },
+  {
+    "label": "Тип территории",
+    "value": "ref_gp_types"
+  },
+  {
+    "label": "Тип изысканий",
+    "value": "ref_ii_survey_types"
+  },
+  {
+    "label": "Статусы для ПГУ",
+    "value": "StatusForPgu"
+  },
+  {
+    "label": "Бизнес процессы",
+    "value": "SYS_BPM_Processes"
+  },
+  {
+    "label": "Категории регистрируемых пользователей",
+    "value": "UserRegistrationCategory"
+  },
+  {
+    "label": "Тип объекта",
+    "value": "ref_ikop_object_types"
+  },
+  {
+    "label": "Статус ЗУ",
+    "value": "ref_zu_states"
+  },
+  {
+    "label": "Мета информация по справочникам ЕХД",
+    "value": "EhdDictMeta"
+  },
+  {
+    "label": "Округа",
+    "value": "Prefect"
+  },
+  {
+    "label": "Типы полей подсистемы поиска",
+    "value": "SearchFieldTypes"
+  },
+  {
+    "label": "Типы поиска по полям",
+    "value": "SearchRules"
+  },
+  {
+    "label": "Загружаемые справочники и каталоги ЕХД",
+    "value": "EhdCatalogDict"
+  },
+  {
+    "label": "Вид территории",
+    "value": "ref_ikop_territory_types"
+  },
+  {
+    "label": "Статус ПМТ",
+    "value": "ref_pmt_status"
+  },
+  {
+    "label": "Статус ПП",
+    "value": "ref_ppt_status"
+  },
+  {
+    "label": "Тип ПП",
+    "value": "ref_ppt_types"
+  },
+  {
+    "label": "Стадии взаимодействия с РНиП",
+    "value": "sys_rnip_stage"
+  },
+  {
+    "label": "Статусы РНиП",
+    "value": "sys_rnip_status"
+  },
+  {
+    "label": "Статусы запросов БР",
+    "value": "BrRequestStatus"
+  },
+  {
+    "label": "Разновидности государственных услуг",
+    "value": "StateServiceType"
+  },
+  {
+    "label": "Запрещенные почтовые домены",
+    "value": "BannedEmailDomains"
+  },
+  {
+    "label": "Типы информационных объектов",
+    "value": "InformationObjectTypes"
+  },
+  {
+    "label": "Статусы квитирования",
+    "value": "sys_rnip_QuittanceStatues"
+  },
+  {
+    "label": "Информация о сертификате пользователя для подписания DSS",
+    "value": "DssSignInfo"
+  },
+  {
+    "label": "Функциональное назначение объекта ( Используется в ЕХД)",
+    "value": "fno_ehd"
+  },
+  {
+    "label": "Виды разрешенного использования в соответствии с Приказом Минэкономразвития № 540 от 01.09.2014",
+    "value": "sys_geodata_vid_razr_ispolz"
+  },
+  {
+    "label": "Раскраска по функции",
+    "value": "sys_geodata_fun_color"
+  },
+  {
+    "label": "Категория объекта природного комплекса",
+    "value": "sys_geodata_kat_obj_prir_komp"
+  },
+  {
+    "label": "Территории с особыми требованиями",
+    "value": "sys_geodata_vid_zon_ouit"
+  },
+  {
+    "label": "Статусы начисления",
+    "value": "sys_rnip_ChargeChangeStatues"
+  },
+  {
+    "label": "Статусы оплаты начисления",
+    "value": "sys_rnip_payment"
+  },
+  {
+    "label": "Типы документов градостроительной деятельности",
+    "value": "OgdDocumentTypes"
+  },
+  {
+    "label": "Функциональное назначение объектов капитального строительства",
+    "value": "sys_geodata_funkc_OKS"
+  },
+  {
+    "label": "Подписчики изменений каталогов",
+    "value": "CatalogsSubscribers"
+  },
+  {
+    "label": "Категория СЗЗ",
+    "value": "sys_geodata_cat_szz"
+  },
+  {
+    "label": "Объекты транспортной инфраструктуры",
+    "value": "sys_geodata_obj_transport"
+  },
+  {
+    "label": "Типовые серии домов ",
+    "value": "sys_geodata_ser_domov"
+  },
+  {
+    "label": "Статус установления ЛГР",
+    "value": "sys_geodata_status_ust_lgr"
+  },
+  {
+    "label": "Аэропорты",
+    "value": "sys_geodata_aeroports"
+  },
+  {
+    "label": "Этапность, очередность мероприятия",
+    "value": "sys_geodata_etapn_meropr"
+  },
+  {
+    "label": "Функциональное назначение нормируемой территории",
+    "value": "sys_geodata_fun_nazn_terr"
+  },
+  {
+    "label": "Глубина залегания грунтовых вод",
+    "value": "sys_geodata_glubina_vod"
+  },
+  {
+    "label": "Изменения на участке",
+    "value": "sys_geodata_izmen_uchast"
+  },
+  {
+    "label": "Капитальность строения",
+    "value": "sys_geodata_kapit_stroen"
+  },
+  {
+    "label": "Категория подтопления",
+    "value": "sys_geodata_kat_podtopl"
+  },
+  {
+    "label": "Категория загрязнения почвенного покрова",
+    "value": "sys_geodata_kat_zagr_pochv"
+  },
+  {
+    "label": "Код вещества",
+    "value": "sys_geodata_kod_vesch"
+  },
+  {
+    "label": "Материал стен",
+    "value": "sys_geodata_mat_sten"
+  },
+  {
+    "label": "Мероприятия по защите от шума",
+    "value": "sys_geodata_meropr_zash_shum"
+  },
+  {
+    "label": "Предлагаемые мероприятия",
+    "value": "sys_geodata_predp_meropr"
+  },
+  {
+    "label": "Статус объекта",
+    "value": "sys_geodata_status_obyekta"
+  },
+  {
+    "label": "Тип дороги",
+    "value": "sys_geodata_t_dorogi"
+  },
+  {
+    "label": "Информация по загрузке данных в каталоги ОДОПМ",
+    "value": "OdopmPublishCatalogs"
+  },
+  {
+    "label": "Справочные поля слоев ППТ",
+    "value": "sys_geodata_apgr_dic_fields_v2"
+  },
+  {
+    "label": "Тип инженерных сетей",
+    "value": "sys_geodata_t_inzh_set"
+  },
+  {
+    "label": "Тип квартала",
+    "value": "sys_geodata_t_kvartal"
+  },
+  {
+    "label": "Тип мероприятия по санации и рекультивации загрязнённых почв",
+    "value": "sys_geodata_t_meropr_rekult"
+  },
+  {
+    "label": "Тип мероприятия по защите геологической среды",
+    "value": "sys_geodata_t_meropr_zach"
+  },
+  {
+    "label": "Тип парковки",
+    "value": "sys_geodata_t_parking"
+  },
+  {
+    "label": "Тип пешеходного перехода",
+    "value": "sys_geodata_t_pesh_per"
+  },
+  {
+    "label": "Тип зоны по дБА",
+    "value": "sys_geodata_t_zon_db"
+  },
+  {
+    "label": "Территория карстово-суффозионных процессов",
+    "value": "sys_geodata_terr_karst_proc"
+  },
+  {
+    "label": "Виды ЛГР",
+    "value": "sys_geodata_v_lgr"
+  },
+  {
+    "label": "Вид городского транспорта",
+    "value": "sys_geodata_vid_gor_trans"
+  },
+  {
+    "label": "Вид источника финансирования",
+    "value": "sys_geodata_vid_istochn_fin"
+  },
+  {
+    "label": "Состояние объекта недвижимости",
+    "value": "sys_geodata_vid_obj_reliz"
+  },
+  {
+    "label": "Вид парковки ",
+    "value": "sys_geodata_vid_parking"
+  },
+  {
+    "label": "Вид территории поверхностей благоустройства",
+    "value": "sys_geodata_vid_plan_elem"
+  },
+  {
+    "label": "Вид поверхности благоустройства",
+    "value": "sys_geodata_vid_poverhn"
+  },
+  {
+    "label": "Вид права на здание, строение, сооружение, земельный участок",
+    "value": "sys_geodata_vid_prava"
+  },
+  {
+    "label": "Вид светофора",
+    "value": "sys_geodata_vid_svetof"
+  },
+  {
+    "label": "Вид водозабора",
+    "value": "sys_geodata_vid_vodozab"
+  },
+  {
+    "label": "Время суток, для которого устанавливается зона",
+    "value": "sys_geodata_vremia_sutok"
+  },
+  {
+    "label": "Зоны предупреждения",
+    "value": "sys_geodata_zon_predupr"
+  },
+  {
+    "label": "Актуальность ",
+    "value": "sys_geodata_actual"
+  },
+  {
+    "label": "Административные Округа Москвы",
+    "value": "sys_geodata_adm_okruga"
+  },
+  {
+    "label": "Территория охвата",
+    "value": "sys_geodata_admarea"
+  },
+  {
+    "label": "Адресная инвестиционная программа города Москвы на 2018-2021 годы",
+    "value": "sys_geodata_adr_inv_progr"
+  },
+  {
+    "label": "Категории земель",
+    "value": "sys_geodata_cat_zemel"
+  },
+  {
+    "label": "Данные Мосгосэкспертизы",
+    "value": "sys_geodata_data_mge"
+  },
+  {
+    "label": "Тип обновления",
+    "value": "sys_geodata_dataupdate"
+  },
+  {
+    "label": "Управления МКА",
+    "value": "sys_geodata_departments"
+  },
+  {
+    "label": "Оператор, ответственный за ведение справочника DicHolder (ДИТ, МКА)",
+    "value": "sys_geodata_dicholder"
+  },
+  {
+    "label": "Статус действия документов",
+    "value": "sys_geodata_documentstatus"
+  },
+  {
+    "label": "Обеспечение доступности для маломобильных групп населения",
+    "value": "sys_geodata_dost_malomob_grup"
+  },
+  {
+    "label": "Виды государственных функций, исполняемых МКА в рамках оказания государственных услуг иными ОИВ",
+    "value": "sys_geodata_functiontypeoiv"
+  },
+  {
+    "label": "Функциональное назначение строящихся объектов капитального строительства",
+    "value": "sys_geodata_funkc_nazn_stroyasc_obyekt_kap_stroi"
+  },
+  {
+    "label": "Голосование",
+    "value": "sys_geodata_golosovanie"
+  },
+  {
+    "label": "Границы кварталов",
+    "value": "sys_geodata_granicy_kvart"
+  },
+  {
+    "label": "Загрузка справочника в ОАСИ",
+    "value": "sys_geodata_importoasi"
+  },
+  {
+    "label": "Инженерные сети",
+    "value": "sys_geodata_inzh_seti"
+  },
+  {
+    "label": "Инженерные изыскания",
+    "value": "sys_geodata_inzhen_izysk"
+  },
+  {
+    "label": "Тип финансирования",
+    "value": "sys_geodata_istoch_finans"
+  },
+  {
+    "label": "Категория озеленённой территории",
+    "value": "sys_geodata_kat_ozel_terr"
+  },
+  {
+    "label": "Категория в программе реновации",
+    "value": "sys_geodata_kat_renov"
+  },
+  {
+    "label": "Категория технического состояния здания",
+    "value": "sys_geodata_kat_ts_zdan"
+  },
+  {
+    "label": "Категория особоохраняемой природной территории ",
+    "value": "sys_geodata_kateg_oopt"
+  },
+  {
+    "label": "Категория значения объекта",
+    "value": "sys_geodata_kateg_znach_obj"
+  },
+  {
+    "label": "Вид объекта культурного наследия",
+    "value": "sys_geodata_katistobj"
+  },
+  {
+    "label": "Категория значимости исторического объекта",
+    "value": "sys_geodata_katznach"
+  },
+  {
+    "label": "Класс строения ",
+    "value": "sys_geodata_kl_str"
+  },
+  {
+    "label": "Класс опасности предприятия",
+    "value": "sys_geodata_klass_opasn"
+  },
+  {
+    "label": "Линии границ территории (для 301)",
+    "value": "sys_geodata_lin_gran_terr"
+  },
+  {
+    "label": "Линии Московского метрополитена",
+    "value": "sys_geodata_line_metropoliten"
+  },
+  {
+    "label": "Отделка фасада",
+    "value": "sys_geodata_mat_facade"
+  },
+  {
+    "label": "Материал кровли",
+    "value": "sys_geodata_mat_krov"
+  },
+  {
+    "label": "Первоочередные мероприятия по размещению, реконструкции линейных и иных объектов улично-дорожной сети в Генплане",
+    "value": "sys_geodata_meropr_lin_obj"
+  },
+  {
+    "label": "Экологозащитные мероприятия",
+    "value": "sys_geodata_meropr_zash_ekol"
+  },
+  {
+    "label": "Способ обновления",
+    "value": "sys_geodata_methodupdate"
+  },
+  {
+    "label": "Метродепо",
+    "value": "sys_geodata_metro_depo"
+  },
+  {
+    "label": "Станции метро",
+    "value": "sys_geodata_metro_stanc"
+  },
+  {
+    "label": "Месяц года",
+    "value": "sys_geodata_month"
+  },
+  {
+    "label": "Наименование объекта ",
+    "value": "sys_geodata_na"
+  },
+  {
+    "label": "Кадастровые районы",
+    "value": "sys_geodata_na_cad_raj"
+  },
+  {
+    "label": "Объекты социальной инфраструктуры",
+    "value": "sys_geodata_na_obj"
+  },
+  {
+    "label": "Специализации нестационарных торговых объектов",
+    "value": "sys_geodata_nestac_torg_obj"
+  },
+  {
+    "label": "Ценные дендрологические объекты",
+    "value": "sys_geodata_obj_dendrolog"
+  },
+  {
+    "label": "Объект хранения автотранспортных средств",
+    "value": "sys_geodata_obj_hran_avto"
+  },
+  {
+    "label": "Объекты и территории, представляющие культурно-историческую ценность",
+    "value": "sys_geodata_obj_i_terr_kult"
+  },
+  {
+    "label": "Объекты ИТМ ГО",
+    "value": "sys_geodata_obj_itmgo"
+  },
+  {
+    "label": "Периоды размещения нестационарных торговых объектов",
+    "value": "sys_geodata_periody_razmesch"
+  },
+  {
+    "label": "Результат рассмотрения проектной документации",
+    "value": "sys_geodata_result_rassm_doc"
+  },
+  {
+    "label": "Слой, определющий области развития (Мой район)",
+    "value": "sys_geodata_sloi_obl_razvitia"
+  },
+  {
+    "label": "Состояние ГПЗУ",
+    "value": "sys_geodata_sost_gpzu"
+  },
+  {
+    "label": "Жизненный цикл объекта капитального строительства и недвижимости",
+    "value": "sys_geodata_sost_soorusz"
+  },
+  {
+    "label": "Статус по результатам Межведомственной комиссии",
+    "value": "sys_geodata_st_mezhved_komisii"
+  },
+  {
+    "label": "Стадия установления особоохраняемых природных территорий, природных и озеленённых территорий",
+    "value": "sys_geodata_stad_ust_oopt"
+  },
+  {
+    "label": "Платформы и станции",
+    "value": "sys_geodata_stanc_platform"
+  },
+  {
+    "label": "Статус разработки изменений в ПЗЗ",
+    "value": "sys_geodata_stat_izm_pzz"
+  },
+  {
+    "label": "Статус СЗЗ",
+    "value": "sys_geodata_stat_szz"
+  },
+  {
+    "label": "Виды государственных функций МКА",
+    "value": "sys_geodata_statefunctiontype"
+  },
+  {
+    "label": "Госуслуга города Москвы Согласование дизайн-проекта размещения вывески",
+    "value": "sys_geodata_stateserviceproject"
+  },
+  {
+    "label": "Статус оформления колористического паспорта",
+    "value": "sys_geodata_status_kolor_passport"
+  },
+  {
+    "label": "Статусы согласования документов",
+    "value": "sys_geodata_status_soglas_doc"
+  },
+  {
+    "label": "Статус заявок",
+    "value": "sys_geodata_status_zayavok"
+  },
+  {
+    "label": "Статус ГПЗУ",
+    "value": "sys_geodata_statusgpzu"
+  },
+  {
+    "label": "Тип изменения параметров",
+    "value": "sys_geodata_t_izm_param"
+  },
+  {
+    "label": "Тип конечной станции внеуличного транспорта",
+    "value": "sys_geodata_t_kon_stan"
+  },
+  {
+    "label": "Объекты картосновы",
+    "value": "sys_geodata_t_obj_map"
+  },
+  {
+    "label": "Тип СВТ",
+    "value": "sys_geodata_t_ost_pu"
+  },
+  {
+    "label": "Тип мероприятия по решению конфликта",
+    "value": "sys_geodata_t_razresh_konfl"
+  },
+  {
+    "label": "Типы функционального назначения функциональных зон",
+    "value": "sys_geodata_t_zon_funk_nazn"
+  },
+  {
+    "label": "Тип изменения записи в базе данных",
+    "value": "sys_geodata_tip_izmen_zapisi_bd"
+  },
+  {
+    "label": "Вид исторического объекта",
+    "value": "sys_geodata_tipistobj"
+  },
+  {
+    "label": "ТПУ",
+    "value": "sys_geodata_tpu_name"
+  },
+  {
+    "label": "Тип объекта озеленения",
+    "value": "sys_geodata_typ_ob_ozel"
+  },
+  {
+    "label": "Типы классов пространственных объектов",
+    "value": "sys_geodata_typegeometry"
+  },
+  {
+    "label": "Уровень конфликтности",
+    "value": "sys_geodata_uroven_konfl"
+  },
+  {
+    "label": "Условия доступа",
+    "value": "sys_geodata_uslov_dostupa"
+  },
+  {
+    "label": "Виды использования земель",
+    "value": "sys_geodata_v_isp_zemel"
+  },
+  {
+    "label": "Вид образовательного учреждения",
+    "value": "sys_geodata_v_obrazovat_uchrezhd"
+  },
+  {
+    "label": "Объекты, обеспечивающие государственные интересы РФ на территории города Москвы в Генплане",
+    "value": "sys_geodata_obj_gos_bezopasn"
+  },
+  {
+    "label": "Организации",
+    "value": "sys_geodata_organiz"
+  },
+  {
+    "label": "Пояс ЗСО",
+    "value": "sys_geodata_poias_zso"
+  },
+  {
+    "label": "Принадлежность пром зоны",
+    "value": "sys_geodata_prinadl_prom_zoni"
+  },
+  {
+    "label": "Размер СЗЗ",
+    "value": "sys_geodata_razmer_szz"
+  },
+  {
+    "label": "Название Блока, к которому относится Сервис",
+    "value": "sys_geodata_serviceblocname"
+  },
+  {
+    "label": "Слои по земельным участкам с выданными АРИ",
+    "value": "sys_geodata_sloi_zu_vid_ari"
+  },
+  {
+    "label": "Стадии установления СЗЗ",
+    "value": "sys_geodata_stad_ust_szz"
+  },
+  {
+    "label": "Виды Государственных услуг",
+    "value": "sys_geodata_stateservicetype"
+  },
+  {
+    "label": "Статус записи в базе данных",
+    "value": "sys_geodata_status_zapisi_bd"
+  },
+  {
+    "label": "Статус согласования сервиса",
+    "value": "sys_geodata_statusapproval"
+  },
+  {
+    "label": "Тип объекта культурного наследия",
+    "value": "sys_geodata_t_obj_kult_nasl"
+  },
+  {
+    "label": "Тип объекта развития МЦД и МЦК",
+    "value": "sys_geodata_t_obj_mcd_mck"
+  },
+  {
+    "label": "Тип организации",
+    "value": "sys_geodata_t_organiz"
+  },
+  {
+    "label": "Тип ОРП",
+    "value": "sys_geodata_t_orp"
+  },
+  {
+    "label": "Тип НГПТ",
+    "value": "sys_geodata_t_ost_p"
+  },
+  {
+    "label": "Тип парка",
+    "value": "sys_geodata_t_parka"
+  },
+  {
+    "label": "Тип станции  ",
+    "value": "sys_geodata_t_station"
+  },
+  {
+    "label": "Вид территории ОКН",
+    "value": "sys_geodata_terokn"
+  },
+  {
+    "label": "Тип линиейных объектов",
+    "value": "sys_geodata_tip_lin"
+  },
+  {
+    "label": "Тип застройки",
+    "value": "sys_geodata_typ_zastrojki"
+  },
+  {
+    "label": "Виды передвижных туалетов",
+    "value": "sys_geodata_type_moving_wc"
+  },
+  {
+    "label": "Вид документа",
+    "value": "sys_geodata_typedocument"
+  },
+  {
+    "label": "Формат вывески",
+    "value": "sys_geodata_typesignboard"
+  },
+  {
+    "label": "Тип и вид ландшафтного назначения территории (629-ППМ)",
+    "value": "sys_geodata_v_land_nazn_terr"
+  },
+  {
+    "label": "Вид зоны акустического дискомфорта",
+    "value": "sys_geodata_v_zon_acust_disk"
+  },
+  {
+    "label": "Вид оформления фасадов",
+    "value": "sys_geodata_vid_facade"
+  },
+  {
+    "label": "Виды проектов межевания территории",
+    "value": "sys_geodata_vid_poj_mej_ter"
+  },
+  {
+    "label": "Виды религии",
+    "value": "sys_geodata_vid_religii"
+  },
+  {
+    "label": "Вид дороги",
+    "value": "sys_geodata_vid_road"
+  },
+  {
+    "label": "Вид путей",
+    "value": "sys_geodata_vid_way"
+  },
+  {
+    "label": "Вид железнодорожного транспорта",
+    "value": "sys_geodata_vid_zd_transp"
+  },
+  {
+    "label": "Функциональные зоны в Генплане",
+    "value": "sys_geodata_zon_funk_vgp"
+  },
+  {
+    "label": "Зоны ИТМ ГО",
+    "value": "sys_geodata_zon_itmgo"
+  },
+  {
+    "label": "Объекты развития транспортной инфраструктуры",
+    "value": "sys_geodata_obj_razv_transp_infr"
+  },
+  {
+    "label": "Существующие и проектируемые объекты ИТМ ГО. (полигоны)",
+    "value": "sys_geodata_obj_sp_itmgo"
+  },
+  {
+    "label": "Реализация колористического решения",
+    "value": "sys_geodata_realiz_kolor_resh"
+  },
+  {
+    "label": "Объекты социальной инфраструктуры, планируемые к размещению в составе первоочередных мероприятий",
+    "value": "sys_geodata_soc_oks_genplan"
+  },
+  {
+    "label": "Состояние объекта культурного наследия",
+    "value": "sys_geodata_sostjanie_okn"
+  },
+  {
+    "label": "Статус постановки на кадастровый учет",
+    "value": "sys_geodata_st_postan_na_kad_uchet"
+  },
+  {
+    "label": "Статус оказания услуг",
+    "value": "sys_geodata_status_us"
+  },
+  {
+    "label": "Охранный статус исторического объекта",
+    "value": "sys_geodata_statusohranistobj"
+  },
+  {
+    "label": "Тип развития дорожной сети",
+    "value": "sys_geodata_t_razv_dor_sety"
+  },
+  {
+    "label": "Территории зон развития",
+    "value": "sys_geodata_terr_razvit"
+  },
+  {
+    "label": "Вид растительности",
+    "value": "sys_geodata_vid_frst"
+  },
+  {
+    "label": "Вид ППТ",
+    "value": "sys_geodata_vid_ppt"
+  },
+  {
+    "label": "Вид территории",
+    "value": "sys_geodata_vid_terr"
+  },
+  {
+    "label": "Вид водного объекта",
+    "value": "sys_geodata_vid_wat_obj"
+  },
+  {
+    "label": "Территориальные зоны ИЦ Сколково",
+    "value": "sys_geodata_zony_skolkovo"
+  },
+  {
+    "label": "Общероссийский классификатор органов государственной власти и управления",
+    "value": "sys_geodata_okogu"
+  },
+  {
+    "label": "Принадлежность к Старой или Новой Москве",
+    "value": "sys_geodata_old_new_msk"
+  },
+  {
+    "label": "Статус разработки проекта (сервиса)",
+    "value": "sys_geodata_projectstatus"
+  },
+  {
+    "label": "Районы Москвы",
+    "value": "sys_geodata_raioni"
+  },
+  {
+    "label": "Особенности расположения объектов автосервиса",
+    "value": "sys_geodata_raspol_autoserv"
+  },
+  {
+    "label": "Режим доступа на объект",
+    "value": "sys_geodata_regim_dostupa"
+  },
+  {
+    "label": "Статус проекта компенсационного озеленения",
+    "value": "sys_geodata_status_proj_komp_ozel"
+  },
+  {
+    "label": "Тип формирования объекта ППТ",
+    "value": "sys_geodata_t_formir_obj_ppt"
+  },
+  {
+    "label": "Тип линии",
+    "value": "sys_geodata_t_svt"
+  },
+  {
+    "label": "Типы файлов проектной документации",
+    "value": "sys_geodata_type_files_proj"
+  },
+  {
+    "label": "Форма поступления данных",
+    "value": "sys_geodata_typerequest"
+  },
+  {
+    "label": "Виды согласования дизайн-проектов информационных конструкций",
+    "value": "sys_geodata_typesignproject"
+  },
+  {
+    "label": "Строительство и реконструкция магистральных объектов",
+    "value": "sys_geodata_uds_line_nek"
+  },
+  {
+    "label": "Вид функционально-планировочного образования",
+    "value": "sys_geodata_vid_fpo"
+  },
+  {
+    "label": "Виды инфраструктуры",
+    "value": "sys_geodata_vid_infra"
+  },
+  {
+    "label": "Вид постройки",
+    "value": "sys_geodata_vid_pav"
+  },
+  {
+    "label": "Вид платформы",
+    "value": "sys_geodata_vid_plat"
+  },
+  {
+    "label": "ЗОУИТ (Росреестр)",
+    "value": "sys_geodata_zon_zouit"
+  },
+  {
+    "label": "Ответственный от МКА",
+    "value": "sys_geodata_otvetst_mka"
+  },
+  {
+    "label": "Подзоны приаэродромной территории",
+    "value": "sys_geodata_podzon_aeroport"
+  },
+  {
+    "label": "Специализация для нестационарных торговых объектов",
+    "value": "sys_geodata_spec_nestac_torg_obj"
+  },
+  {
+    "label": "Статус земельного участка",
+    "value": "sys_geodata_status_zu"
+  },
+  {
+    "label": "Степень важности конфликта на конфликтной карте",
+    "value": "sys_geodata_step_vazhn_konfl"
+  },
+  {
+    "label": "Тип строительства и реконструкции",
+    "value": "sys_geodata_t_obj"
+  },
+  {
+    "label": "Тип озеленения",
+    "value": "sys_geodata_t_ozelen"
+  },
+  {
+    "label": "Тип помещения",
+    "value": "sys_geodata_t_pomesc"
+  },
+  {
+    "label": "Тип пунктов",
+    "value": "sys_geodata_t_punktov"
+  },
+  {
+    "label": "Тип номера дома",
+    "value": "sys_geodata_type_num_doma"
+  },
+  {
+    "label": "Вид функции офиса госуслуг",
+    "value": "sys_geodata_v_f_gosuslug"
+  },
+  {
+    "label": "Вид размещения объекта",
+    "value": "sys_geodata_v_razmesc_obj"
+  },
+  {
+    "label": "Вид использования",
+    "value": "sys_geodata_vid_isp"
+  },
+  {
+    "label": "Вид специальной территории",
+    "value": "sys_geodata_vid_ter"
+  },
+  {
+    "label": "Фильтры логов",
+    "value": "SYS_LOG_Filters"
+  },
+  {
+    "label": "Рабочее время",
+    "value": "Timetable"
+  },
+  {
+    "label": "Периодичность обновления",
+    "value": "sys_geodata_periodupdate"
+  },
+  {
+    "label": "Поверхности ограничения препятствий аэропорта",
+    "value": "sys_geodata_poverhn_aeroport"
+  },
+  {
+    "label": "Признак изменения зоны в ППТ",
+    "value": "sys_geodata_priz_izm_zony"
+  },
+  {
+    "label": "Среда разработки данных",
+    "value": "sys_geodata_software"
+  },
+  {
+    "label": "Статусы проектов планировки территории",
+    "value": "sys_geodata_status"
+  },
+  {
+    "label": "Согласование границ территорий объектов культурного наследия",
+    "value": "sys_geodata_status_sogl_ter_okn"
+  },
+  {
+    "label": "Тип перекрытий",
+    "value": "sys_geodata_t_perekr"
+  },
+  {
+    "label": "Типы опасных геологических процессов",
+    "value": "sys_geodata_t_struit"
+  },
+  {
+    "label": "Тип территории",
+    "value": "sys_geodata_tip_terr"
+  },
+  {
+    "label": "Тип границы территории объекта культурного наследия",
+    "value": "sys_geodata_type_borders_ter_okn"
+  },
+  {
+    "label": "Справочник типов слоёв",
+    "value": "sys_geodata_typelayer"
+  },
+  {
+    "label": "Вид объекта инженерной инфраструктуры при проектировании ППТ",
+    "value": "sys_geodata_v_obj_ing_infrstr"
+  },
+  {
+    "label": "Вид работ по размещению нестационарных торговых объектов",
+    "value": "sys_geodata_v_razmesch"
+  },
+  {
+    "label": "Вид хордовой магистрали",
+    "value": "sys_geodata_vid_hord_magistr"
+  },
+  {
+    "label": "Вид пристани",
+    "value": "sys_geodata_vid_land"
+  },
+  {
+    "label": "Вид подземного помещения",
+    "value": "sys_geodata_vid_pod_pom"
+  },
+  {
+    "label": "Наличие XML",
+    "value": "sys_geodata_xml_data"
+  },
+  {
+    "label": "Вид реализации товара",
+    "value": "sys_geodata_v_realiz_tovara"
+  },
+  {
+    "label": "Вид застройки территории (629-ППМ)",
+    "value": "sys_geodata_v_zastr_terr"
+  },
+  {
+    "label": "Верхний уровень здания или сооружения",
+    "value": "sys_geodata_verhn_uroven"
+  },
+  {
+    "label": "Виды инженерных изысканий",
+    "value": "sys_geodata_vid_inzh"
+  },
+  {
+    "label": "Вид мероприятия",
+    "value": "sys_geodata_vid_meropr"
+  },
+  {
+    "label": "Гидрография линейная",
+    "value": "sys_geodata_vid_wat"
+  },
+  {
+    "label": "Вид здания",
+    "value": "sys_geodata_vid_zd"
+  },
+  {
+    "label": "Водоснабжение",
+    "value": "sys_geodata_vodosnabzh"
+  },
+  {
+    "label": "Вид разрешённого использования по 120-ПП",
+    "value": "sys_geodata_vri_120_pp"
+  },
+  {
+    "label": "Жилая застройка (типы зданий)",
+    "value": "sys_geodata_zhil_zastr"
+  },
+  {
+    "label": "Статус подписки на событие",
+    "value": "sys_eventmanager_SubscriptionStatus"
+  },
+  {
+    "label": "Почтовые домены пользователей внутреннего СУДИР",
+    "value": "InternalSudirEmailDomains"
+  },
+  {
+    "label": "Статусы заявок системных бизнес-процессов",
+    "value": "RequestStatuses"
+  },
+  {
+    "label": "Административные группы прав доступа",
+    "value": "AdminGroupsList"
+  },
+  {
+    "label": "Тип участника ИСД",
+    "value": "sys_organization_OrganizationType"
+  },
+  {
+    "label": "Функциональное назначение объекта",
+    "value": "FNO"
+  },
+  {
+    "label": "Районы",
+    "value": "District_v2_31_12_2024"
+  },
+  {
+    "label": "Реестры информации (dataset)",
+    "value": "DynamicRegistries"
+  },
+  {
+    "label": "Районы",
+    "value": "District"
+  },
+  {
+    "label": "Статусы организаций на основании сведений ЕГРЮЛ/ЕГРИП",
+    "value": "sys_organization_OrgStatus"
+  },
+  {
+    "label": "Документы удостоверяющие личность",
+    "value": "sys_organization_PersonalDocumentTypes"
+  },
+  {
+    "label": "Вид участника ИСД",
+    "value": "sys_organization_OrganizationKind"
+  },
+  {
+    "label": "Статус записи об участнике ИСД",
+    "value": "sys_organization_OrganizationRecordStatus"
+  },
+  {
+    "label": "Тип группы компаний",
+    "value": "sys_organization_CompaniesGroupType"
+  },
+  {
+    "label": "Регионы Российской Федерации",
+    "value": "sys_organization_Regions"
+  },
+  {
+    "label": "Страны мира",
+    "value": "sys_organization_Country"
+  },
+  {
+    "label": "Атрибуты участника ИСД",
+    "value": "sys_organization_OrgCatalogPositionAttributes"
+  },
+  {
+    "label": "Районы",
+    "value": "District_v1_30_12_2030"
+  }
+]

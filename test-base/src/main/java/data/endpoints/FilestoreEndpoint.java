@@ -1,0 +1,25 @@
+package data.endpoints;
+
+import lombok.Getter;
+
+@Getter
+public enum FilestoreEndpoint {
+
+    FILESTORE_V2_FOLDER_SYSTEM_CODE("filestore/v2/folder/systemCode/"),
+    FILESTORE_V2_FILES_SYSTEM_CODE("filestore/v2/files/systemCode/"),
+    FILESTORE_V2_ZIP_ZIP_FILES("filestore/v2/zip/zipFiles/async?systemCode"),
+    FILESTORE_V2_FOLDER_CREATE_FOLDER("filestore/v2/folder/createFolder"),
+    FILESTORE_V2_FOLDER_RENAME_FOLDER("filestore/v2/folder/renameFolder/"),
+    FILESTORE_V2_FOLDER_MOVE_FOLDER("filestore/v2/folder/moveFolder/"),
+    FILESTORE_V2_FOLDER_REMOVE("filestore/v2/folder/removeFolder/"),
+    FILESTORE_V2_FILES_PARENT_FOLDER("filestore/v2/files/parentFolder/"),
+    FILESTORE_V2_SIGN_ALL("filestore/v2/sign/"),
+    FILESTORE_V2_FOLDER("filestore/v2/folder/changeFolderAttributes/"),
+    FILESTORE_ENDPOINT("filestore/");
+
+    private final String url;
+
+    FilestoreEndpoint(String url) {
+        this.url = url;
+    }
+}

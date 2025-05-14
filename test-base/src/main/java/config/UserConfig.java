@@ -2,7 +2,9 @@ package config;
 
 import org.aeonbits.owner.Config;
 
-@Config.LoadPolicy(Config.LoadType.MERGE)
+import static org.aeonbits.owner.Config.LoadType.MERGE;
+
+@Config.LoadPolicy(MERGE)
 @Config.Sources({
         "classpath:config/users_${environment}.properties",
         "file:/opt/platform/config/users_${environment}.properties"

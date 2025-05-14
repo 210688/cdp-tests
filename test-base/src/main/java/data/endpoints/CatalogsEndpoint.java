@@ -1,0 +1,40 @@
+package data.endpoints;
+
+import lombok.Getter;
+
+@Getter
+public enum CatalogsEndpoint {
+
+    CATALOG_ENDPOINT("catalogs/catalog"),
+    CATALOGS_ODOPM_START_AUTO_PROCESS("catalogs/odopm/startAutoProcess/"),
+    CATALOGS_ODOPM_START_BPM_PROCESS("catalogs/odopm/startBpmProcess/"),
+    CATALOGS_CSV_BUILD_CATALOG("catalogs/csv/build/catalog/"),
+    CATALOGS_LOAD_DICT("catalogs/load/dict/catalog/"),
+    CATALOGS_LOAD_DICT_DATA("catalogs/load/ehd/dict/"),
+    CATALOGS_LOAD_DICT_ONE_DATA("catalogs/load/dict/one/data/"),
+    CATALOGS_LOAD_DICT_META_DATA("catalogs/load/dict/metaData/dicts/"),
+    CATALOGS_LOAD_EHD_DICTS("catalogs/load/ehd/dicts/catalog/"),
+    CATALOGS_LOAD_EHD_ARCHIVE("catalogs/load/ehd/archive/catalog/"),
+    CATALOGS_LOAD_GEO("catalogs/load/geo/"),
+    CATALOGS_LOAD_GEO_SRID("catalogs/load/geo/"),
+    CATALOGS_LOAD_EHD_META_DATA_CATALOGS("catalogs/load/ehd/metaData/catalogs/"),
+    CATALOGS_LOAD_EHD_META_DATA_CATALOG("catalogs/load/ehd/metaData/catalog/"),
+    CATALOGS_LOAD_EHD_META_DATA_DICTS("catalogs/load/ehd/metaData/dicts"),
+    CATALOGS_LOAD_EHD_METADATA("catalogs/load/ehd/metaData"),
+    CATALOGS_LOAD_EHD_CATALOGS("catalogs/load/ehd/catalog/"),
+    CATALOGS_CRUD_PATCH_ID("catalogs/crud/patch/"),
+    CATALOGS_CRUD_PATCH_ID_PATCH("catalogs/crud/patch/"),
+    CATALOGS_SCHEMA_BYXSD("catalogs/schema/byXsd/"),
+    CATALOGS_SCHEMA_BY_DOCTYPE("catalogs/schema/byDocType/"),
+    CATALOGS_SCHEMA_SAMPLE_BY_DOCTYPE("catalogs/schema/sampleByDocType/"),
+    CATALOGS_CRUD_FIND("catalogs/crud/find/"),
+    CATALOGS_CRUD_FIND_IDS("catalogs/crud/findIds/"),
+    CATALOGS_CRUD_UPDATE("catalogs/crud/update/");
+
+
+    private final String url;
+
+    CatalogsEndpoint(String url) {
+        this.url = url;
+    }
+}

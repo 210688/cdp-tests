@@ -1,0 +1,602 @@
+package api.steps.cdp.catalogs;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+import models.cdp.catalog.CatalogDoc;
+import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
+import models.cdp.catalog.catalogCsv.CsvBuild;
+import org.assertj.core.api.Assertions;
+
+import java.io.File;
+import java.nio.file.Files;
+
+import static authorization.spec.AuthSpec.createSpecForUser;
+import static data.endpoints.CatalogsEndpoint.*;
+import static data.endpoints.ChedEndpoint.CHED_CRUD_PATCH;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static helpers.BaseApiSteps.checkStatusCode;
+import static io.qameta.allure.Allure.step;
+import static io.restassured.RestAssured.given;
+import static java.lang.String.format;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.JsonUtils.jsonStringToObject;
+import static utils.SoftAssertUtils.softAssertions;
+
+public class CatalogSteps {
+
+    private static final RequestSpecification specServiceUser = createSpecForUser(4);
+
+    private static RequestSpecification givenServiceUser() {
+        return given(specServiceUser);
+    }
+
+    private static final RequestSpecification specAuthUser = createSpecForUser(4);
+
+    private static RequestSpecification givenAuthUser() {
+        return given(specAuthUser);
+    }
+
+    /**
+     * Запрос на получение информации о каталоге
+     *
+     * @param sourceCode  код источника
+     * @param catalogCode код каталога
+     * @return информация о каталоге
+     */
+
+    public static CatalogDoc getCatalogDocument(String sourceCode, long catalogCode, int httpStatusCode) {
+        return step(format("Получить информацию об источнике каталога '%s' и код каталога '%s'", sourceCode, catalogCode), () -> {
+            Response response = givenServiceUser()
+                    .get(CATALOG_ENDPOINT.getUrl() + "/{sourceCode}/{catalogCode}", sourceCode, catalogCode)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(CatalogDoc.class);
+        });
+    }
+
+    public static void checkCatalogModelJson(CatalogDoc actualCatalogModel, String expectedCatalogModelJson) {
+        step("Проверить, что тело ответа содержит ожидаемую модель каталога EHD " + expectedCatalogModelJson, () -> {
+            CatalogDoc expectedAddressesModel = jsonStringToObject(expectedCatalogModelJson, CatalogDoc.class);
+            assertThat(actualCatalogModel)
+                    .as("Ожидаемый - %s, фактический  - %s", expectedAddressesModel, actualCatalogModel)
+                    .isEqualTo(expectedAddressesModel);
+        });
+    }
+
+    public static void checkCatalogData(CatalogDoc catalogAttributes, Integer expectedCatalogCode,
+                                        String expectedSourceCode, String expectedSourceFullNameCode) {
+        step("Проверить данные каталога", () -> {
+            checkCatalogCode(catalogAttributes, expectedCatalogCode);
+            checkSourceCode(catalogAttributes, expectedSourceCode);
+            checkFullNameCode(catalogAttributes, expectedSourceFullNameCode);
+        });
+    }
+
+
+    public static void checkCatalogCode(CatalogDoc actualCatalogCode, Integer expectedCatalogCode) {
+        step("Проверить, что тело ответа содержит ожидаемый код каталога " + expectedCatalogCode, () -> {
+            Integer actualCatalogCodeValue = actualCatalogCode.catalog().code();
+            softAssertions()
+                    .assertThat(actualCatalogCodeValue)
+                    .as("Проверить код каталога")
+                    .withFailMessage("Ожидаемый код каталога - %s, фактический - %s", expectedCatalogCode, actualCatalogCodeValue)
+                    .isEqualTo(expectedCatalogCode);
+        });
+    }
+
+    public static void checkSourceCode(CatalogDoc actualSourceCode, String expectedSourceCode) {
+        step("Проверить, что тело ответа содержит ожидаемый источник данных " + expectedSourceCode, () -> {
+            String actualSourceValue = actualSourceCode.catalog().sourceCode();
+            softAssertions()
+                    .assertThat(actualSourceValue)
+                    .as("Проверить источник данных")
+                    .withFailMessage("Ожидаемый  источник данных - %s, фактический - %s", expectedSourceCode, actualSourceValue)
+                    .isEqualTo(expectedSourceCode);
+        });
+
+    }
+
+    public static void checkFullNameCode(CatalogDoc actualFullNameCode, String expectedSourceFullNameCode) {
+        step("Проверить, что тело ответа содержит ожидаемый источник данных " + expectedSourceFullNameCode, () -> {
+            String actualSourceValue = actualFullNameCode.catalog().fullName();
+            softAssertions()
+                    .assertThat(actualSourceValue)
+                    .as("Ожидаемый  источник данных - %s, фактический - %s",
+                            expectedSourceFullNameCode, actualSourceValue)
+                    .isEqualTo(expectedSourceFullNameCode);
+        });
+    }
+
+    public static Response startTheAutomaticProcessOfPublishingCatalogDataInOdpms(String catalogCode, String sourceCode, int httpStatusCode) {
+        return step("Запустить автоматический процесс публикации данных каталога в ОДОПМ", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_ODOPM_START_AUTO_PROCESS.getUrl() + catalogCode + "/" + sourceCode)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatTheRunningAutomaticProcessOfPublishingCatalogDataInOdpsIsDisplayed(String expectedResponse, Response response) {
+        step("Проверить, что отображается запущенный автоматический процесс публикации данных каталога в ОДОПМ", () -> {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode expectedJson = mapper.readTree(expectedResponse);
+            JsonNode actualJson = mapper.readTree(response.asString());
+            assertEquals(expectedJson, actualJson);
+        });
+    }
+
+    public static Response launchTheBusinessProcessOfPublishingCatalogDataInOdpm(String catalogCode, String sourceCode, int httpStatusCode) {
+        return step("Запустить бизнес-процесс публикации данных каталога в ОДОПМ", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_ODOPM_START_BPM_PROCESS.getUrl() + catalogCode + "/" + sourceCode)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static CsvBuild startGeneratingCsvFilesToDownloadTheCatalogFromTheArchive(String catalogCode, String sourceCode, int httpStatusCode) {
+        return step("Запустить генерацию csv файлов для загрузки код каталога и код источника из архива", () -> {
+            File file = new File("src/test/resources/filesForTest/catalogs/catalog_csv_build/test.csv");
+            Response response = givenAuthUser()
+                    .given()
+                    .contentType("multipart/form-data")
+                    .multiPart("file", file, "text/csv")
+                    .post(CATALOGS_CSV_BUILD_CATALOG.getUrl() + catalogCode + "/" + sourceCode)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(CsvBuild.class);
+        });
+    }
+
+    public static void checkWhatSourceCodeComesWithToGenerateFiles(CsvBuild actualCsvBuildSend, String
+            expectedSourceCodeSend) {
+        step("Проверить, что приходит sourceCode на генерацию файлов" + expectedSourceCodeSend, () -> {
+            String actualSourceCodeValue = actualCsvBuildSend.getSourceCode();
+            Assertions.assertThat(actualSourceCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSourceCodeSend, actualSourceCodeValue)
+                    .isEqualTo(expectedSourceCodeSend);
+        });
+    }
+
+    public static void checkWhatCatalogCodeComesWithToGenerateFiles(CsvBuild actualCsvBuildSend, String
+            expectedCatalogCodeSend) {
+        step("Проверить, что приходит catalogCode на генерацию файлов" + expectedCatalogCodeSend, () -> {
+            String actualCatalogCodeValue = String.valueOf(actualCsvBuildSend.getCatalogCode());
+            Assertions.assertThat(actualCatalogCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedCatalogCodeSend, actualCatalogCodeValue)
+                    .isEqualTo(expectedCatalogCodeSend);
+        });
+    }
+
+    public static void checkThatTheGenerationOfCsvFilesForLoadingTheCatalogFromTheArchiveHasStarted(CsvBuild actualCsvBuildSend, String
+            expectedSourceCodeSend, String expectedCatalogCodeSend) {
+        step("Проверить, что запустилась генерация csv файлов для загрузки код каталога и код источника из архива", () -> {
+            checkWhatSourceCodeComesWithToGenerateFiles(actualCsvBuildSend, expectedSourceCodeSend);
+            checkWhatCatalogCodeComesWithToGenerateFiles(actualCsvBuildSend, expectedCatalogCodeSend);
+
+        });
+    }
+
+    public static Response startDownloadingAllReferenceBooksAssociatedWithTheSpecifiedDirectoryFromAnExternalExd(String catalogCode, String sourceCode, int httpStatusCode) {
+        return step("Запустить загрузку всех связанных с указанным каталогом справочников из внешнего ЕХД", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_DICT.getUrl() + catalogCode + "/" + sourceCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response startUpdateInformationCatalogs(String sourceCode, int catalogCode, int httpStatusCode) {
+        return step("Запустить обновление справочной информации в каталогах", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_DICT.getUrl() + sourceCode + "/" + catalogCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheDownloadOfAllReferenceBooksAssociatedWithTheSpecifiedDirectoryFrom(String response) {
+        step("Проверить, что запустилась загрузка всех связанных с указанным каталогом справочников из внешнего ЕХД", () -> {
+            boolean isValid = response.matches("^[A-Z]{5}$");
+            assertThat(response)
+                    .as("В ответе должно приходить большие латинские буквы из пяти штук" + response, isValid)
+                    .isNotNull();
+        });
+    }
+
+    public static Response startDownloadingUpdatingInformationAboutAllEhdDirectoriesForTheSpecifiedSource(String sourceCode, int httpStatusCode) {
+        return step("Запустить загрузку/обновление информации обо всех справочниках ЕХД для указанного источника", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_DICT_META_DATA.getUrl() + "/" + sourceCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheDownloadUpdateOfInformationAboutAll(String response) {
+        step("Проверить, что запустилась загрузка/обновления информации обо всех справочниках ЕХД для указанного источника", () -> {
+            boolean isValid = response.matches("^[A-Z]{5}$");
+            assertThat(response)
+                    .as("В ответе должно приходить большие латинские буквы из пяти штук" + response, isValid)
+                    .isNotNull();
+        });
+    }
+
+    public static Response startDownloadingAllReferenceBooksAssociatedWithTheSpecifiedDirectoryFromAnExternal(String catalogCode, int httpStatusCode) {
+        return step("Запустить загрузку/обновление информации обо всех справочниках ЕХД для указанного источника", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_EHD_DICTS.getUrl() + catalogCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheDownloadOfAllReferenceBooksAssociatedWithTheSpecifiedDirectory(String response) {
+        step("Проверить, что запустилась загрузка всех связанных с указанным каталогом справочников из внешнего ЕХД", () -> {
+            boolean isValid = response.matches("^[A-Z]{5}$");
+            assertThat(response)
+                    .as("В ответе должно приходить большие латинские буквы из пяти штук" + response, isValid)
+                    .isNotNull();
+        });
+    }
+
+    public static Response startDownloadingTheCatalogFromTheArchive(String catalogCode, int httpStatusCode) {
+        return step("Запустить загрузку каталога из архива", () -> {
+            File file = new File("src/test/resources/filesForTest/catalogs/catalog_csv_build/test.csv");
+            Response response = givenAuthUser()
+                    .given()
+                    .accept("multipart/form-data")
+                    .contentType("multipart/form-data")
+                    .multiPart("file", file, "text/csv")
+                    .post(CATALOGS_LOAD_EHD_ARCHIVE.getUrl() + catalogCode + "?isReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response startLoadingUpdatingGeometryData(String sourceCode, String catalogCode, int httpStatusCode) {
+        return step("Запустить загрузку/обновление данных геометрии", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_GEO.getUrl() + sourceCode + "/" + catalogCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response startLoadingUpdatingGeometryDataSrid(String sourceCode, String catalogCode, String srid,
+                                                                int httpStatusCode) {
+        return step("Запустить загрузку/обновление данных геометрии(srid)", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_GEO_SRID.getUrl() + sourceCode + "/" + catalogCode + "/" + srid)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response startDownloadingUpdatingInformationAboutAllEhdDirectories(int httpStatusCode) {
+        return step("Запустить загрузку/обновление данных геометрии(srid)", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_EHD_META_DATA_CATALOGS.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response startDownloadingUpdatingSpecificationCatalogEhd(int catalogCode, int httpStatusCode) {
+        return step("Запустить загрузку спецификации каталога ЕХД", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_EHD_META_DATA_CATALOG.getUrl() + catalogCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut15(String anyDocumentTypeCode, String id,
+                                                                                     int httpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
+            File requestMessage = new File(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_15"));
+            Response response = givenAuthUser()
+                    .body(requestMessage)
+                    .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut20(String anyDocumentTypeCode, String id,
+                                                                                     int httpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
+            File requestMessage = new File(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_20"));
+            Response response = givenAuthUser()
+                    .body(requestMessage)
+                    .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response startDownloadingUpdatingInformationAboutAllEhdCatalogs(int httpStatusCode) {
+        return step("Загрузка/обновление информации обо всех справочниках ЕХД", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_EHD_META_DATA_DICTS.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response startLoadAndUpdateDictFromExternalEhd(String sourceCode, int catalogCode, int httpStatusCode) {
+        return step("Запустить загрузку/обновление справочника из внешнего ЕХД", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_DICT_ONE_DATA.getUrl() + sourceCode + "/" + catalogCode)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response startLoadAndUpdateCatalogFromExternalEhd(String sourceCode, int catalogCode, int httpStatusCode) {
+        return step("Запустить загрузку/обновление каталога из внешнего ЕХД по коду источника", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_EHD_CATALOGS.getUrl() + sourceCode + "/" + catalogCode)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response startLoadAndUpdateDictFromEhd(int catalogCode, int httpStatusCode) {
+        return step("Запустить загрузку/обновление справочника из внешнего EHD", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_DICT_DATA.getUrl() + catalogCode)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response startLoadAndUpdateCatalogFromEhd(int catalogCode, int httpStatusCode) {
+        return step("Запустить загрузку/обновление каталога из внешнего ЕХД", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_EHD_CATALOGS.getUrl() + catalogCode)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response startLoadAndUpdateInformationDictAndCatalogEhd(int httpStatusCode) {
+        return step("Запустить загрузку/обновление информации обо всех справочниках и каталогах ЕХД", () -> {
+            Response response = givenAuthUser()
+                    .post(CATALOGS_LOAD_EHD_METADATA.getUrl())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+
+    public static void checkThatGeometryDataLoadingUpdatesHaveStarted(String response) {
+        step("Проверить, что запустилась загрузка/обновлений данных геометрии", () -> {
+            boolean isValid = response.matches("^[A-Z]{5}$");
+            assertThat(response)
+                    .as("В ответе должно приходить большие латинские буквы из пяти штук" + response, isValid)
+                    .isNotNull();
+        });
+    }
+
+    public static void checkThatTheDocumentDataWithValue20PartialIsUpdated(String expectedResponse, Response response) {
+        step("Проверить, что обновляются данные документа заданного типа \"CATALOGSPEC\" со значением 20 с JSON Patch (частичное) через PUT", () -> {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode expectedJson = mapper.readTree(expectedResponse);
+            JsonNode actualJson = mapper.readTree(response.asString());
+            assertEquals(expectedJson, actualJson);
+        });
+    }
+
+    public static void checkThatTheDocumentDataWithValue15PartialIsUpdated(String expectedResponse, Response response) {
+        step("Проверить, что обновляются данные документа заданного типа \"CATALOGSPEC\" со значением 15 с JSON Patch (частичное) через PUT", () -> {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode expectedJson = mapper.readTree(expectedResponse);
+            JsonNode actualJson = mapper.readTree(response.asString());
+            assertEquals(expectedJson, actualJson);
+        });
+    }
+
+    public static void checkThatGeometryDataLoadingUpdatesHaveStartedSrid(String response) {
+        step("Проверить, что запустилась загрузка/обновлений данных геометрии(srid)", () -> {
+            boolean isValid = response.matches("^[A-Z]{5}$");
+            assertThat(response)
+                    .as("В ответе должно приходить большие латинские буквы из пяти штук" + response, isValid)
+                    .isNotNull();
+        });
+    }
+
+    public static void checkThatTheDownloadUpdateOfInformationStarted(String stepName, String response) {
+        step(stepName, () -> {
+            assertThat(response)
+                    .as("В ответе должны приходить 5 заглавных латинских букв, получен: " + (response == null ? "null" : response))
+                    .isNotNull()
+                    .matches("^[A-Z]{5}$");
+        });
+    }
+
+    public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch20(String anyDocumentTypeCode, String id,
+                                                                                    int httpStatusCode) {
+        return step("Обновить данные документа заданного типа \"CATALOGSPEC\" через JSON Patch (частичное) Patch", () -> {
+            File requestMessage = new File(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_20"));
+            Response response = givenAuthUser()
+                    .body(requestMessage)
+                    .patch(CATALOGS_CRUD_PATCH_ID_PATCH.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch15(String anyDocumentTypeCode, String id,
+                                                                                    int httpStatusCode) {
+        return step("Обновить данные документа заданного типа \"CATALOGSPEC\" через JSON Patch (частичное) Patch", () -> {
+            File requestMessage = new File(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_15"));
+            Response response = givenAuthUser()
+                    .body(requestMessage)
+                    .patch(CATALOGS_CRUD_PATCH_ID_PATCH.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getXsdSchemaBySchemaNamePublish(String xsdSchemaName, int httpStatusCode) {
+        return step("Получить xsd-схему по имени схемы \"publish\"", () -> {
+            Response response = givenAuthUser()
+                    .get(CATALOGS_SCHEMA_BYXSD.getUrl() + xsdSchemaName)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getXsdSchemaForDocumentTypeCatalog(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить xsd-схему по типу документа \"CATALOG\"", () -> {
+            Response response = givenAuthUser()
+                    .get(CATALOGS_SCHEMA_BY_DOCTYPE.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getOrGenerateJsonExampleByDocumentTypePublish(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить данные по типу документа \"PUBLISH\"", () -> {
+            Response response = givenAuthUser()
+                    .get(CATALOGS_SCHEMA_SAMPLE_BY_DOCTYPE.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response searchForDocumentsOfTheGivenTypeDictionaryByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Поиск документов заданного типа \"DICTIONARY\" по узлам JSON", () -> {
+            String filePath = getDocumentValue("CATALOGS_CRUD_FIND_REQUEST");
+            File requestMessage = new File(filePath);
+            String requestBody = Files.readString(requestMessage.toPath());
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(CATALOGS_CRUD_FIND.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response searchForDocumentIdentifiersOfTheGivenTypeDictionaryByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Поиск идентификаторов документов заданного типа \"DICTIONARY\" по узлам JSON", () -> {
+            String filePath = getDocumentValue("CATALOGS_CRUD_FIND_REQUEST");
+            File requestMessage = new File(filePath);
+            String requestBody = Files.readString(requestMessage.toPath());
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(CATALOGS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static CatalogAttributs updateDocumentOfSpecifiedTypeDictionaryFull(CatalogAttributs attributsCatalog, String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа \"DICTIONARY\" (полное)", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CATALOGS_CRUD_UPDATE.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenAuthUser()
+                    .body(attributsCatalog)
+                    .put(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(CatalogAttributs.class);
+        });
+    }
+
+    public static Response updateDocumentDataOfTheSpecifiedTypeDownloadPartialPatchRename(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить данные документа заданного типа \"DOWNLOAD\" (частичное) PATCH c изменнёнными параметрами value, status", () -> {
+            String filePath = getDocumentValue("CHED_CRUD_PATCH_REQUEST_RENAME");
+            File requestMessage = new File(filePath);
+            String requestBody = Files.readString(requestMessage.toPath());
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .patch(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "2910ad6b-a8ef-42c2-80f6-4dd9f5ec3392",
+  "statusForPguState": {
+    "documentID": "2910ad6b-a8ef-42c2-80f6-4dd9f5ec3392",
+    "statusForPguStateData": {
+      "status": "Prepared",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>101401</SERVICE>\n        <DOC_ID>7a0fa81a-2e5a-4940-81db-04bc1d29bd65</DOC_ID>\n        <PSO_DATE>2023-10-02T15:36:01.03</PSO_DATE>\n        <ssoId>6456cce4-794f-4929-8161-ebd1a02c1369</ssoId>\n        <SYSTEM>OASIRXCS</SYSTEM>\n    </docHeader>\n    <ns2:CoordinateStatusMessage>\n        <ns2:CoordinateStatusDataMessage>\n            <ResponseDate xmlns=\"\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\">2023-10-02T15:36:01.03</ResponseDate>\n            <ns2:Status>\n                <ns2:StatusCode>7704</ns2:StatusCode>\n                <ns2:StatusTitle>Запрос сведений по МВ направлен</ns2:StatusTitle>\n                <ns2:StatusDate>2023-10-02T15:36:01.03</ns2:StatusDate>\n            </ns2:Status>\n            <ns2:Responsible>\n                <ns2:LastName>Автоматически</ns2:LastName>\n                <ns2:FirstName>Автоматически</ns2:FirstName>\n                <ns2:MiddleName>Автоматически</ns2:MiddleName>\n                <ns2:JobTitle>Автоматически</ns2:JobTitle>\n            </ns2:Responsible>\n            <ns2:Documents>\n                <ns2:ServiceDocument>\n                    <ns2:DocNumber>ГПЗУ-0962-2023</ns2:DocNumber>\n                    <DocDate xmlns=\"\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\">2023-10-02T15:36:01.03</DocDate>\n                </ns2:ServiceDocument>\n            </ns2:Documents>\n            <ns2:Note></ns2:Note>\n            <ns2:ServiceNumber>0001-9300120-101401-00001624/23</ns2:ServiceNumber>\n            <ns2:Reason>\n                <ns2:Code>1</ns2:Code>\n            </ns2:Reason>\n            <ns2:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n        </ns2:CoordinateStatusDataMessage>\n    </ns2:CoordinateStatusMessage>\n</StatusForPGUV6_1>\n",
+      "documentType": "STATUS-FOR-PGU-V61!",
+      "documentId": "a65dcb31-0c0e-4af2-ad0e-535877d377a9!",
+      "maxAttempts": 51,
+      "delay": 600000,
+      "multiplier": 30,
+      "currentAttemptNumber": 11,
+      "shouldMakeAttempt": false
+    }
+  }
+}

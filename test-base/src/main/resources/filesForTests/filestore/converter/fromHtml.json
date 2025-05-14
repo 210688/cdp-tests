@@ -1,0 +1,33 @@
+{
+  "filenetDestination": {
+    "fileAttrs": [
+      {
+        "attrName": "string",
+        "attrNameRu": "string",
+        "attrValues": [
+          "string"
+        ]
+      }
+    ],
+    "fileName": "Для reporter.pdf",
+    "fileType": "default",
+    "folderGuid": "887c116b-7e20-44b5-a32f-166cf623f8c6",
+    "versionSeriesGuid": "ee7176ae-54f2-41f9-aa60-3f97fa145309"
+  },
+  "fontDefinition": {
+    "color": "#C0C0C0",
+    "family": "times new roman",
+    "size": 90,
+    "style": "NORMAL"
+  },
+  "pageNumberOrLabelTemplate": "стр. 1 из 2",
+  "position": {
+    "anchor": "LEFT_TOP",
+    "marginX": 20,
+    "marginY": 30
+  },
+  "skipFirstPages": 0,
+  "skipLastPages": 0,
+  "startFrom": 0,
+  "versionSeriesGuid": "ee7176ae-54f2-41f9-aa60-3f97fa145309"
+}

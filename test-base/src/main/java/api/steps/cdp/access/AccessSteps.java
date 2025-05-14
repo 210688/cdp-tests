@@ -1,0 +1,225 @@
+package api.steps.cdp.access;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import io.restassured.response.Response;
+import models.cdp.access.RolesList.RolesListItem;
+import models.cdp.access.UserProfile.UserProfileItem;
+
+import java.util.Arrays;
+
+import static authorization.spec.AuthSpec.givenAuthUser;
+import static data.endpoints.AccessEndpoint.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static helpers.BaseApiSteps.checkStatusCode;
+import static io.qameta.allure.Allure.step;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.FileUtils.readStringFromFile;
+import static utils.SoftAssertUtils.softAssertions;
+
+
+public class AccessSteps {
+
+
+    public static Response sendRequest(String stepName, String method, String url, String requestBody, int httpStatusCode) {
+        return step(stepName, () -> {
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .request(method, url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
+        return step("Получить список пользователей по части ФИО", () -> {
+            Response response = givenAuthUser()
+                    .get(USER_LIST.getUrl() + fio)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(UserProfileItem[].class);
+        });
+    }
+
+    public static RolesListItem[] getListsOfRoles(String roleName, int httpStatusCode) {
+        return step("Получить списки ролей для предоставления прав доступа", () -> {
+            Response response = givenAuthUser()
+                    .get(ROLES_LIST.getUrl() + roleName)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RolesListItem[].class);
+        });
+    }
+
+    public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutTrue(String anyDocumentTypeCode, String id,
+                                                                                       int httpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
+
+            String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE");
+            String requestMessage = readStringFromFile(filePath);
+            Response response = givenAuthUser()
+                    .body(requestMessage)
+                    .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutFalse(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_FALSE"));
+            Response response = givenAuthUser()
+                    .body(requestMessage)
+                    .put(ACCESS_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response updateDocumentDataOfTheGivenTypeRequestViaJsonPatchPartialPatch(String anyDocumentTypeCode, String id,
+                                                                                           int httpStatusCode) {
+        String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST");
+        String requestBody = readStringFromFile(filePath);
+        String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+        return sendRequest("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch (частичное) PATCH",
+                "PUT", url, requestBody, httpStatusCode);
+    }
+
+    public static Response updateDocumentOfSpecifiedTypeRequestFull(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        String filePath = getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST");
+        String requestBody = readStringFromFile(filePath);
+        String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+        return sendRequest("Обновить документ заданного типа \"REQUEST\"(полное) с изменённым параметром code",
+                "PUT", url, requestBody, httpStatusCode);
+    }
+
+    public static Response updateDocumentOfSpecifiedTypeRequestFullCode(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        String filePath = getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST_CODE");
+        String requestBody = readStringFromFile(filePath);
+        String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+        return sendRequest("Обновить документ заданного типа \"REQUEST\"(полное) с изменённым параметром code",
+                "PUT", url, requestBody, httpStatusCode);
+    }
+
+    public static Response searchForDocumentsOfTheGivenTypeRequestByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
+        String filePath = getDocumentValue("ACCESS_CRUD_FIND_REQUEST");
+        String requestBody = readStringFromFile(filePath);
+        String url = ACCESS_CRUD_FIND.getUrl() + anyDocumentTypeCode;
+        return sendRequest("Поиск документов заданного типа \"REQUEST\" по узлам JSON",
+                "POST", url, requestBody, httpStatusCode);
+    }
+
+    public static Response searchForDocumentIdentifiersOfTheGivenTypeRequestByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
+        String filePath = getDocumentValue("ACCESS_CRUD_FIND_IDS_REQUEST");
+        String requestBody = readStringFromFile(filePath);
+        String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode;
+        return sendRequest("Поиск идентификатора документов заданного типа \"REQUEST\"",
+                "POST", url, requestBody, httpStatusCode);
+    }
+
+    public static Response updateDocumentDataOfTheGivenTypeRequestViaJsonPatchTruePartialPatch(String anyDocumentTypeCode, String id,
+                                                                                               int httpStatusCode) {
+        String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_TRUE_REQUEST");
+        String requestBody = readStringFromFile(filePath);
+        String url = ACCESS_CRUD_PATCH_ID_PATCH + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+        return sendRequest("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch со значением true PATCH",
+                "PATCH", url, requestBody, httpStatusCode);
+    }
+
+    public static void checkEmptyArrayFromServer(UserProfileItem[] responseBody) {
+        step("Проверить, что в ответе на запрос приходит пустой список", () -> assertThat(responseBody).isEmpty());
+    }
+
+    public static void checkRolesInList(RolesListItem[] actualRoleList, String expectedName,
+                                        String expectedCode) {
+        step("Проверить, что тело ответа содержит роль " + expectedName + ", код роли " + expectedCode, () -> {
+
+            RolesListItem foundRoles = Arrays.stream(actualRoleList)
+                    .filter(roles -> roles.name().equals(expectedName))
+                    .findFirst()
+                    .orElseThrow(() -> new AssertionError("Роль доступа '" + expectedName + "' не найдена в списке"));
+
+            softAssertions()
+                    .assertThat(foundRoles.code())
+                    .as("Ожидаемое имя роли для кода %s - %s, фактическая роль - %s", expectedCode, expectedName,
+                            foundRoles.code())
+                    .isEqualTo(expectedCode);
+
+        });
+    }
+
+    public static void checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaFalseJsonPatchPartialViaPut(String expectedResponse, Response response) {
+        step("Проверить, что обновляются данные документа заданного типа со значением false с JSON Patch (частичное) через PUT", () -> {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode expectedJson = mapper.readTree(expectedResponse);
+            JsonNode actualJson = mapper.readTree(response.asString());
+            assertEquals(expectedJson, actualJson);
+        });
+    }
+
+    public static void checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchPartialViaPut(String expectedResponse, Response response) {
+        step("Проверить, что обновляются данные документа заданного типа со значением true с JSON Patch (частичное) через PUT", () -> {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode expectedJson = mapper.readTree(expectedResponse);
+            JsonNode actualJson = mapper.readTree(response.asString());
+            assertEquals(expectedJson, actualJson);
+        });
+    }
+
+    public static void checkUserInList(UserProfileItem[] actualUserList, String expectedLogin,
+                                       String expectedMail, String expectedOrganization, String expectedFio) {
+        step("Проверить, что тело ответа содержит пользователя с логином " + expectedLogin + ", почтой " + expectedMail + ", " +
+                "организацией " + expectedOrganization + " и ФИО " + expectedFio, () -> {
+
+            UserProfileItem foundUser = Arrays.stream(actualUserList)
+                    .filter(user -> user.login().equals(expectedLogin))
+                    .findFirst()
+                    .orElseThrow(() -> new AssertionError("Пользователь с логином '" + expectedLogin + "' не найден"));
+
+            softAssertions()
+                    .assertThat(foundUser.mail())
+                    .as("Ожидаемая почта для логина %s - %s, фактическая почта - %s", expectedLogin, expectedMail, foundUser.mail())
+                    .isEqualTo(expectedMail);
+
+            softAssertions()
+                    .assertThat(foundUser.organization())
+                    .as("Ожидаемая организация для логина %s - %s, фактическая организация - %s", expectedLogin, expectedOrganization,
+                            foundUser.organization())
+                    .isEqualTo(expectedOrganization);
+
+            softAssertions()
+                    .assertThat(foundUser.fio())
+                    .as("Ожидаемое ФИО для логина %s - %s, фактическое ФИО - %s", expectedLogin, expectedFio, foundUser.fio())
+                    .isEqualTo(expectedFio);
+
+            long mailCount = Arrays.stream(actualUserList)
+                    .filter(user -> user.mail().equals(expectedMail))
+                    .count();
+
+            softAssertions()
+                    .assertThat(mailCount)
+                    .as("Почта %s должна быть уникальной среди всех пользователей, но она встречается %d раз", expectedMail, mailCount)
+                    .isEqualTo(1);
+        });
+    }
+}
+
+
+
+
+
+

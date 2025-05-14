@@ -1,0 +1,12 @@
+[
+  {
+    "id": "8b33a4a3-a4ce-483c-be6a-ab99a64a091c",
+    "dictionary": {
+      "id": "8b33a4a3-a4ce-483c-be6a-ab99a64a091c",
+      "code": 66,
+      "name": "Дни недели",
+      "total": 7,
+      "sourceId": "EHD"
+    }
+  }
+]

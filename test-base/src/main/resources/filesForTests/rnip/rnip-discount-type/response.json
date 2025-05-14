@@ -1,0 +1,14 @@
+[
+  {
+    "type": "DiscountFixed",
+    "description": "Фиксированная сумма скидки"
+  },
+  {
+    "type": "DiscountSize",
+    "description": "Скидка в процентах"
+  },
+  {
+    "type": "MultiplierSize",
+    "description": "Скидка с применением понижающего размер коэффициента"
+  }
+]

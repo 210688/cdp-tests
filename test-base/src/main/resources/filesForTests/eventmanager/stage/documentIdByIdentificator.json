@@ -1,0 +1,16 @@
+{
+  "folderId": "7065c976-d932-4073-a2b8-b87ef2e6c25c",
+  "id": "2c5a82e1-1b8d-4e1c-bb4b-df75edf6a3da",
+  "Subscription": {
+    "folderGUID": "7065c976-d932-4073-a2b8-b87ef2e6c25c",
+    "documentID": "2c5a82e1-1b8d-4e1c-bb4b-df75edf6a3da",
+    "SubscriptionData": {
+      "subscriptionTypeCode": "rinrif_IzvStartSMR_refused",
+      "subscriptionDate": "2023-07-26",
+      "subscriberCode": "UGD_PS",
+      "user": "borodin_dg",
+      "reason": "ИТ",
+      "archive": false
+    }
+  }
+}

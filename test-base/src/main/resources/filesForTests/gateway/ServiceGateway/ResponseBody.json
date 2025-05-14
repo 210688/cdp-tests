@@ -1,0 +1,34 @@
+[
+    {
+        "sortValue": "005",
+        "deleted": 0,
+        "code": "new",
+        "color": "primary",
+        "name": "Заявка подана",
+        "id": "2079aa39-3276-470a-9c77-e0d43a277615"
+    },
+    {
+        "sortValue": "010",
+        "deleted": 0,
+        "code": "inwork",
+        "color": "primary",
+        "name": "В работе",
+        "id": "12af6d19-53ab-4376-be3c-057e34c95b73"
+    },
+    {
+        "sortValue": "020",
+        "deleted": 0,
+        "code": "reject",
+        "color": "danger",
+        "name": "Отказано",
+        "id": "293e3417-d502-4bd7-935c-209d49189448"
+    },
+    {
+        "sortValue": "030",
+        "deleted": 0,
+        "code": "done",
+        "color": "success",
+        "name": "Исполнено",
+        "id": "d5c2fa47-0778-4456-bb35-6845e56228a8"
+    }
+]

@@ -1,0 +1,42 @@
+{
+  "folderId": "24621d34-cdf3-4077-9dcc-50a4a4573e7d",
+  "id": "e47f3c50-9b66-487d-8929-eb27473f135c",
+  "request": {
+    "documentId": "e47f3c50-9b66-487d-8929-eb27473f135c",
+    "documentNumber": "5",
+    "documentDate": "2021-10-28",
+    "status": {
+      "code": "done",
+      "name": "Завершена"
+    },
+    "author": {
+      "login": "reinform_st1",
+      "fio": "Реинформ Тестирование Первый",
+      "organization": "Реинформ",
+      "mail": "reinform_st1@reinform.ru"
+    },
+    "extNumber": "2810/22",
+    "files": [
+      "dc761d8a-8a87-4c1b-96f7-96d5dfb7a3f5"
+    ],
+    "access": [
+      {
+        "users": [
+          {
+            "login": "test_1",
+            "fio": "Тест Тестов Тестовия",
+            "organization": "Департамент информационных технологий города Москвы",
+            "mail": "test@murphy.info"
+          }
+        ],
+        "roles": [
+          {
+            "code": "oasi_pkr_oo",
+            "name": "Служба ОО (ОАСИ.ПКР)"
+          }
+        ],
+        "check": false
+      }
+    ]
+  }
+}

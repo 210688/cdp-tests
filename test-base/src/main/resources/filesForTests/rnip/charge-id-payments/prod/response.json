@@ -1,0 +1,27 @@
+[
+  {
+    "id": "89b457ec-8b78-4258-bc50-70d417e0617c",
+    "payment": {
+      "documentId": "89b457ec-8b78-4258-bc50-70d417e0617c",
+      "chargeId": "00011669-6d02-4846-9713-6ebfa1f21236",
+      "timestamp": "2023-10-27T00:23:55.24",
+      "paymentId": "10445254440000002610202322840146",
+      "paymentDate": "2023-10-26",
+      "PaymentOrg": {
+        "Bank": {
+          "name": "ООО НКО ЮМани",
+          "bik": "044525444"
+        }
+      },
+      "AccDoc": {
+        "accDocDate": "2023-10-26"
+      },
+      "ChangeStatus": {
+        "meaning": "1"
+      },
+      "sourceCode": "rinrif_mediator",
+      "amount": "3500000",
+      "chargeUIN": "0316240000000000000876519"
+    }
+  }
+]

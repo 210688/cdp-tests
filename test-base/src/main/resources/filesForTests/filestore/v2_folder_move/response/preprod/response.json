@@ -1,0 +1,12 @@
+{
+  "id": "a64346fe-105e-44b1-802a-a6a528972f8e",
+  "parentId": "4e6371d4-67d5-4061-9531-c1fa0bbb9739",
+  "path": "/ИС АВТОТЕСТ (predprod)/api",
+  "name": "api",
+  "attrs": {
+    "folderTypeID": "default",
+    "folderEntityID": "0",
+    "description": "Описание папки",
+    "folderIsHidden": false
+  }
+}

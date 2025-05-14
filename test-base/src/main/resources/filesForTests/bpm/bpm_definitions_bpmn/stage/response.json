@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/sysreg_Libs">
+    <process id="sysreg_Libs" name="Библиотеки регистрации пользователей" isExecutable="true">
+      <documentation>Библиотеки регистрации пользователей</documentation>
+      <scriptTask id="ErrLibId" name="Err Lib" scriptFormat="groovy" activiti:autoStoreVariables="false">
+        <script>import groovy.json.JsonSlurper
+
+public class RESTServiceException extends Exception {
+    public static class Response {
+        String briefErrorMessage;
+        String completeErrorMessage;
+    }
+
+    public static Response parseResponse(URLConnection conn) {
+        def responseCode = conn.responseCode;
+        def responseMessage = conn.responseMessage;
+
+        def errorStreamText = conn.errorStream?.text;
+        def errorStreamMessage = null;
+        try {
+            if(errorStreamText) errorStreamMessage = new JsonSlurper().parseText(errorStreamText).message;
+        } catch(e) {}
+
+        def briefErrorMessage = "$responseCode $responseMessage";
+        def completeErrorMessage = briefErrorMessage;
+        //calc briefErrorMessage
+        if(errorStreamMessage) {
+            briefErrorMessage += " ($errorStreamMessage)";
+        } else if(errorStreamText) {
+            briefErrorMessage += ' (see log for details)';
+        }
+        //calc completeErrorMessage
+        if(errorStreamText) {
+            completeErrorMessage += " ($errorStreamText)";
+        }
+        return new Response(briefErrorMessage: briefErrorMessage, completeErrorMessage: completeErrorMessage);
+    }
+
+    private String completeErrorMessage;
+
+    RESTServiceException(RESTServiceException.Response parsedResponse) {
+        super(parsedResponse.briefErrorMessage.toString());
+        completeErrorMessage = parsedResponse.completeErrorMessage.toString();
+    }
+
+    public String toString() {
+        String s = getClass().getName();
+        return (completeErrorMessage != null) ? (s + ": " + completeErrorMessage) : ((message != null) ? (s + ": " + message):s);
+    }
+}
+</script>
+      </scriptTask>
+      <scriptTask id="DueDateLibId" name="DueDate Lib" scriptFormat="groovy" activiti:autoStoreVariables="false">
+        <script>import java.time.Duration
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+
+
+def setDueDate(task, cfgProps) {
+    def execution = task.getExecution();
+    try {
+        def localDateTime = DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(LocalDateTime.now());
+        def shiftDuration = task.getTaskDefinition().getDueDateExpression().toString()
+        if(shiftDuration.startsWith('$')) {
+            shiftDuration = (new GroovyShell(this.binding)).evaluate('"'+shiftDuration+'"')
+        }
+        def addr;
+        if(shiftDuration.startsWith('PT')) {
+            addr = "http://${cfgProps.nsiHost}/mdm/api/v1/businessCalendar/addWorkHours/${localDateTime}/${shiftDuration}"
+        } else {
+            def shiftDays = Duration.parse(shiftDuration).toDays()
+            addr = "http://${cfgProps.nsiHost}/mdm/api/v1/businessCalendar/addWorkDays/${localDateTime}/${shiftDays}"
+        }
+        def authString = "${cfgProps.sysregUserName}:${cfgProps.sysregPassword}".getBytes().encodeBase64().toString()
+        def conn = addr.toURL().openConnection()
+        conn.setRequestMethod('GET')
+        conn.setRequestProperty('Accept', 'application/json')
+        if (authString.length() &gt; 0) {
+            conn.setRequestProperty('Authorization', "Basic ${authString}")
+        }
+
+        if (conn.responseCode != 200) {
+            throw new RESTServiceException(RESTServiceException.parseResponse(conn));
+        }
+
+        LocalDateTime localDueDate = LocalDateTime.parse(conn.content.text)
+        ZonedDateTime zonedDueDate = localDueDate.atZone(ZoneId.systemDefault());
+        Date dueDate = Date.from(zonedDueDate.toInstant())
+        task.setDueDate(dueDate)
+    } catch (exception) {
+        def errorDescr = "on ${execution?.processDefinition?.id}:${execution?.processDefinition?.name}/${task?.taskDefinition?.key}:${task?.name}/DueDate.setDueDate(processInstanceId: ${task?.processInstanceId}, taskId: ${task?.id}, EntityIdVar: ${execution?.getVariable('EntityIdVar')}) =&gt; ${exception.getMessage()}"
+        java.util.logging.Logger.getLogger('org.activiti').log(java.util.logging.Level.SEVERE, errorDescr, exception)
+        throw new Exception(errorDescr, exception)
+    }
+}
+
+def setDueDateVar(execution, cfgProps, shiftDuration, varName) {
+    try {
+        def localDateTime = DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(LocalDateTime.now());
+        def addr;
+        if(shiftDuration.startsWith('PT')) {
+            addr = "http://${cfgProps.nsiHost}/mdm/api/v1/businessCalendar/addWorkHours/${localDateTime}/${shiftDuration}"
+        } else {
+            def shiftDays = Duration.parse(shiftDuration).toDays()
+            addr = "http://${cfgProps.nsiHost}/mdm/api/v1/businessCalendar/addWorkDays/${localDateTime}/${shiftDays}"
+        }
+        def authString = "${cfgProps.sysregUserName}:${cfgProps.sysregPassword}".getBytes().encodeBase64().toString()
+        def conn = addr.toURL().openConnection()
+        conn.setRequestMethod('GET')
+        conn.setRequestProperty('Accept', 'application/json')
+        if (authString.length() &gt; 0) {
+            conn.setRequestProperty('Authorization', "Basic ${authString}")
+        }
+
+        if (conn.responseCode != 200) {
+            throw new RESTServiceException(RESTServiceException.parseResponse(conn));
+        }
+
+        LocalDateTime localDueDate = LocalDateTime.parse(conn.content.text)
+        ZonedDateTime zonedDueDate = localDueDate.atZone(ZoneId.systemDefault());
+        Date dueDate = Date.from(zonedDueDate.toInstant())
+        execution.setVariable(varName,dueDate)
+    } catch (exception) {
+        def errorDescr = "on ${execution?.processDefinition?.id}:${execution?.processDefinition?.name}/${execution?.activityId}:${execution?.currentActivityName}/DueDate.setDueDateVar(processInstanceId: ${execution?.processInstanceId}, EntityIdVar: ${execution?.getVariable('EntityIdVar')}, shiftDuration: ${shiftDuration}) =&gt; ${exception.getMessage()}"
+        java.util.logging.Logger.getLogger('org.activiti').log(java.util.logging.Level.SEVERE, errorDescr, exception)
+        throw new Exception(errorDescr, exception)
+    }
+}
+
+</script>
+      </scriptTask>
+      <scriptTask id="AssignLibId" name="Assign Lib" scriptFormat="groovy" activiti:autoStoreVariables="false">
+        <script>import groovy.json.JsonSlurper
+
+def calcAssignees(task, cfgProps) {
+    def execution = task.getExecution();
+    try {
+        def isAlreadyAssigned = task.getCandidates().any { it.userId != null };
+        if (isAlreadyAssigned) return;
+        def candidateGroup = task.getCandidates().find { it.type == 'candidate' &amp;&amp; it.groupId != null }.groupId;
+
+        task.addCandidateGroup(cfgProps.isogdAdminsGroup)
+        task.deleteCandidateGroup(candidateGroup)
+        task.setVariableLocal('GroupTaskLocalVar', candidateGroup)
+
+        def addr = "http://${cfgProps.nsiHost}/mdm/api/v1/users?group=${candidateGroup}"
+        def authString = "${cfgProps.sysregUserName}:${cfgProps.sysregPassword}".getBytes().encodeBase64().toString()
+        def conn = addr.toURL().openConnection()
+        conn.setRequestProperty('Accept', 'application/json')
+        if (authString.length() &gt; 0) {
+            conn.setRequestProperty('Authorization', "Basic ${authString}")
+        }
+        if (conn.responseCode != 200) {
+            throw new RESTServiceException(RESTServiceException.parseResponse(conn));
+        }
+
+        def slurper = new JsonSlurper()
+        def parsedRes = slurper.parseText(conn.content.text)
+        if (parsedRes.size == 0) throw new Exception('assignees not found');
+        def isCandidates = (/*parsedRes.asSuperuser || */parsedRes.size &gt; 1);
+        parsedRes.forEach {
+            if (isCandidates) {
+                task.addCandidateUser(it.accountName)
+            } else {
+                task.setAssignee(it.accountName)
+            }
+        }
+        /*if (isCandidates) {
+            notifyCandidates(task, cfgProps)
+        }*/
+    } catch (exception) {
+        def errorDescr = "on ${execution?.processDefinition?.id}:${execution?.processDefinition?.name}/${task?.taskDefinition?.key}:${task?.name}/Assign.calcAssignees(processInstanceId: ${task?.processInstanceId}, taskId: ${task?.id}, EntityIdVar: ${execution?.getVariable('EntityIdVar')}) =&gt; ${exception.getMessage()}"
+        java.util.logging.Logger.getLogger('org.activiti').log(java.util.logging.Level.SEVERE, errorDescr, exception)
+        throw new Exception(errorDescr, exception)
+    }
+}
+
+</script>
+      </scriptTask>
+      <scriptTask id="RegUserStatusLibId" name="RegUserStatus Lib" scriptFormat="groovy" activiti:autoStoreVariables="false">
+        <script>def setStatus(execution, cfgProps, status) {
+    try {
+        def sysregGuid = execution.getVariable('EntityIdVar')
+        def addr = "http://${cfgProps.sysregHost}/mngmt/api/document/user-reg-request/status/${sysregGuid}/${status}"
+        def authString = "${cfgProps.sysregUserName}:${cfgProps.sysregPassword}".getBytes().encodeBase64().toString()
+        def jsonRequest = "[{\"path\":\"condition\",\"value\":\"$status\"}]"
+        def conn = addr.toURL().openConnection()
+        conn.setRequestProperty('Content-Type', 'application/json;charset=UTF-8')
+        conn.setRequestProperty('Accept', 'application/json')
+        if (authString.length() &gt; 0) {
+            conn.setRequestProperty('Authorization', "Basic ${authString}")
+        }
+        conn.setDoOutput(true)
+        conn.outputStream.withWriter { Writer writer -&gt; writer &lt;&lt; jsonRequest }
+
+        if (conn.responseCode != 200) {
+            throw new RESTServiceException(RESTServiceException.parseResponse(conn));
+        }
+    } catch (exception) {
+        def errorDescr = "on ${execution?.processDefinition?.id}:${execution?.processDefinition?.name}/${execution?.activityId}:${execution?.currentActivityName}/RegUserStatus.setStatus(processInstanceId: ${execution?.processInstanceId}, EntityIdVar: ${execution?.getVariable('EntityIdVar')}, status: ${status}) =&gt; ${exception.getMessage()}"
+        java.util.logging.Logger.getLogger('org.activiti').log(java.util.logging.Level.SEVERE, errorDescr, exception)
+        throw new Exception(errorDescr, exception)
+    }
+}
+
+</script>
+      </scriptTask>
+      <scriptTask id="LockAccountLibId" name="LockAccount Lib" scriptFormat="groovy" activiti:autoStoreVariables="false">
+        <script>def lockAccnt(execution, cfgProps, reason) {
+   try {
+        def sysregGuid = execution.getVariable('EntityIdVar')
+        def addr = "http://${cfgProps.sysregHost}/mngmt/api/lock/inline?id=${sysregGuid}&amp;operation=LOCK&amp;lockReason=${reason}"
+        def authString = "${cfgProps.sysregUserName}:${cfgProps.sysregPassword}".getBytes().encodeBase64().toString()
+        def conn = addr.toURL().openConnection()
+        conn.setRequestProperty('Accept', 'application/json')
+        if (authString.length() &gt; 0) {
+            conn.setRequestProperty('Authorization', "Basic ${authString}")
+        }
+        conn.setDoOutput(true)
+        conn.outputStream.withWriter { Writer writer -&gt; writer &lt;&lt; '' }
+
+        if (conn.responseCode != 200) {
+            throw new RESTServiceException(RESTServiceException.parseResponse(conn));
+        }
+    } catch (exception) {
+        def errorDescr = "on ${execution?.processDefinition?.id}:${execution?.processDefinition?.name}/${execution?.activityId}:${execution?.currentActivityName}/LockAccount.lockAccnt(processInstanceId: ${execution?.processInstanceId}, EntityIdVar: ${execution?.getVariable('EntityIdVar')}"
+        java.util.logging.Logger.getLogger('org.activiti').log(java.util.logging.Level.SEVERE, errorDescr, exception)
+        throw new Exception(errorDescr, exception)
+    }
+}
+
+
+def unlockAccnt(execution, cfgProps) {
+   try {
+        def sysregGuid = execution.getVariable('EntityIdVar')
+        def addr = "http://${cfgProps.sysregHost}/mngmt/api/lock/check-lock-and-notify?id=${sysregGuid}"
+        def authString = "${cfgProps.sysregUserName}:${cfgProps.sysregPassword}".getBytes().encodeBase64().toString()
+        def conn = addr.toURL().openConnection()
+        conn.setRequestProperty('Accept', 'application/json')
+        if (authString.length() &gt; 0) {
+            conn.setRequestProperty('Authorization', "Basic ${authString}")
+        }
+        conn.setDoOutput(true)
+        conn.outputStream.withWriter { Writer writer -&gt; writer &lt;&lt; '' }
+
+        if (conn.responseCode != 200) {
+            throw new RESTServiceException(RESTServiceException.parseResponse(conn));
+        }
+    } catch (exception) {
+        def errorDescr = "on ${execution?.processDefinition?.id}:${execution?.processDefinition?.name}/${execution?.activityId}:${execution?.currentActivityName}/LockAccount.unlockAccnt(processInstanceId: ${execution?.processInstanceId}, EntityIdVar: ${execution?.getVariable('EntityIdVar')}"
+        java.util.logging.Logger.getLogger('org.activiti').log(java.util.logging.Level.SEVERE, errorDescr, exception)
+        throw new Exception(errorDescr, exception)
+    }
+}
+
+</script>
+      </scriptTask>
+      <scriptTask id="SendNotificationLibId" name="SendNotification Lib" scriptFormat="groovy" activiti:autoStoreVariables="false">
+        <script>def sendLockMail(execution, cfgProps, reason) {
+   try {
+        def sysregGuid = execution.getVariable('EntityIdVar')
+        def addr = "http://${cfgProps.sysregHost}/mngmt/api/lock/notifications/inline?id=${sysregGuid}&amp;operation=LOCK&amp;lockReason=${reason}"
+        def authString = "${cfgProps.sysregUserName}:${cfgProps.sysregPassword}".getBytes().encodeBase64().toString()
+        def conn = addr.toURL().openConnection()
+        conn.setRequestProperty('Accept', 'application/json')
+        if (authString.length() &gt; 0) {
+            conn.setRequestProperty('Authorization', "Basic ${authString}")
+        }
+        conn.setDoOutput(true)
+        conn.outputStream.withWriter { Writer writer -&gt; writer &lt;&lt; '' }
+
+        if (conn.responseCode != 200) {
+            throw new RESTServiceException(RESTServiceException.parseResponse(conn));
+        }
+    } catch (exception) {
+        def errorDescr = "on ${execution?.processDefinition?.id}:${execution?.processDefinition?.name}/${execution?.activityId}:${execution?.currentActivityName}/SendNotification.sendLockMail(processInstanceId: ${execution?.processInstanceId}, EntityIdVar: ${execution?.getVariable('EntityIdVar')}"
+        java.util.logging.Logger.getLogger('org.activiti').log(java.util.logging.Level.SEVERE, errorDescr, exception)
+        throw new Exception(errorDescr, exception)
+    }
+}
+
+def sendUnlockMail(execution, cfgProps) {
+   try {
+        def sysregGuid = execution.getVariable('EntityIdVar')
+        def addr = "http://${cfgProps.sysregHost}/mngmt/api/lock/notifications/inline?id=${sysregGuid}&amp;operation=UNLOCK"
+        def authString = "${cfgProps.sysregUserName}:${cfgProps.sysregPassword}".getBytes().encodeBase64().toString()
+        def conn = addr.toURL().openConnection()
+        conn.setRequestProperty('Accept', 'application/json')
+        if (authString.length() &gt; 0) {
+            conn.setRequestProperty('Authorization', "Basic ${authString}")
+        }
+        conn.setDoOutput(true)
+        conn.outputStream.withWriter { Writer writer -&gt; writer &lt;&lt; '' }
+
+        if (conn.responseCode != 200) {
+            throw new RESTServiceException(RESTServiceException.parseResponse(conn));
+        }
+    } catch (exception) {
+        def errorDescr = "on ${execution?.processDefinition?.id}:${execution?.processDefinition?.name}/${execution?.activityId}:${execution?.currentActivityName}/SendNotification.sendUnlockMail(processInstanceId: ${execution?.processInstanceId}, EntityIdVar: ${execution?.getVariable('EntityIdVar')}"
+        java.util.logging.Logger.getLogger('org.activiti').log(java.util.logging.Level.SEVERE, errorDescr, exception)
+        throw new Exception(errorDescr, exception)
+    }
+}
+</script>
+      </scriptTask>
+    </process>
+    <bpmndi:BPMNDiagram id="BPMNDiagram_sysreg_Libs">
+      <bpmndi:BPMNPlane bpmnElement="sysreg_Libs" id="BPMNPlane_sysreg_Libs">
+        <bpmndi:BPMNShape bpmnElement="ErrLibId" id="BPMNShape_ErrLibId">
+          <omgdc:Bounds height="55.0" width="105.0" x="118.0" y="253.0">
+          </omgdc:Bounds>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="DueDateLibId" id="BPMNShape_DueDateLibId">
+          <omgdc:Bounds height="55.0" width="105.0" x="260.0" y="250.0">
+          </omgdc:Bounds>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="AssignLibId" id="BPMNShape_AssignLibId">
+          <omgdc:Bounds height="55.0" width="105.0" x="400.0" y="253.0">
+          </omgdc:Bounds>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="RegUserStatusLibId" id="BPMNShape_RegUserStatusLibId">
+          <omgdc:Bounds height="55.0" width="141.0" x="540.0" y="250.0">
+          </omgdc:Bounds>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="LockAccountLibId" id="BPMNShape_LockAccountLibId">
+          <omgdc:Bounds height="55.0" width="141.0" x="710.0" y="250.0">
+          </omgdc:Bounds>
+        </bpmndi:BPMNShape>
+        <bpmndi:BPMNShape bpmnElement="SendNotificationLibId" id="BPMNShape_SendNotificationLibId">
+          <omgdc:Bounds height="55.0" width="141.0" x="880.0" y="250.0">
+          </omgdc:Bounds>
+        </bpmndi:BPMNShape>
+      </bpmndi:BPMNPlane>
+    </bpmndi:BPMNDiagram>
+  </definitions>

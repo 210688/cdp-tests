@@ -1,0 +1,12 @@
+{
+  "id": "214a34a5-78bd-42be-b659-d1676524d40c",
+  "quittance": {
+    "documentId": "214a34a5-78bd-42be-b659-d1676524d40c",
+    "chargeId": "63be15c3-4ca1-4433-9a92-bf0be5de81ae",
+    "quittanceType": "FORCED",
+    "reconcileId": "R_087f6fd9-db2b-4813-8ba5-62cb923b9b25",
+    "documentStatus": "ERROR",
+    "documentStatusDate": "2024-12-04T15:28:30.289",
+    "paymentId": "тест"
+  }
+}

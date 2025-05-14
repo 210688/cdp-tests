@@ -1,0 +1,20 @@
+{
+  "folderId": "36431e0b-7388-4cfb-a956-4fb93917ddfd",
+  "id": "e53a5aa1-3ab0-4747-8e6d-8d5ef2210edb",
+  "Subscription": {
+    "folderGUID": "36431e0b-7388-4cfb-a956-4fb93917ddfd",
+    "documentID": "e53a5aa1-3ab0-4747-8e6d-8d5ef2210edb",
+    "SubscriptionData": {
+      "subscriptionTypeCode": "code_lrsp",
+      "subscriptionDate": "2020-11-16",
+      "subscriberCode": "UGD_UPSD",
+      "user": "bala_ma",
+      "fileId": "8fd60b14-a8ce-4ebb-bfeb-3ba71cb64855",
+      "reason": "Обоснование",
+      "archive": true,
+      "archiveReason": "Обоснование",
+      "archiveDate": "2020-11-16T16:14:09.236",
+      "archiveUser": "bala_ma"
+    }
+  }
+}

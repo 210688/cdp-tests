@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <!-- edited with XMLSpy v2011 rel. 2 (http://www.altova.com) by TeaM DJiNN (TeaM DJiNN) -->
+  <xs:schema xmlns="http://reinform.ru/sys/orgprofile/model/orgprofile" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://reinform.ru/sys/orgprofile/model/orgprofile" elementFormDefault="qualified" attributeFormDefault="unqualified">
+    <xs:element name="orgprofile">
+      <xs:annotation>
+        <xs:documentation>Профиль организации</xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+        <xs:sequence>
+          <xs:element name="documentId" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Идентификатор организации</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="parentCode" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Код основной организации</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="code" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Код организации</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
