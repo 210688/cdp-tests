@@ -1,4 +1,4 @@
-import helper.TestBase;
+import utils.ConstructorFormTestBaseTest;
 import io.qameta.allure.*;
 import models.constructor_form.FormDto;
 import org.junit.jupiter.api.DisplayName;
@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 @Feature("LCS")
 @Story("Создать объекты")
 @Owner("Soldatov")
-public class CreateFormsInConstructorFormTests extends TestBase {
+public class CreateTestFormsInConstructorFormTests extends ConstructorFormTestBaseTest {
 
     @Test
     @AllureId("20835")

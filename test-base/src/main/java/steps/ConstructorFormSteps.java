@@ -81,7 +81,6 @@ public class ConstructorFormSteps {
             Response response = authCookieConstructorForm
                     .get(GET_USER_ROLES_ENDPOINT.getUrl())
                     .then()
-                    .log().body()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;

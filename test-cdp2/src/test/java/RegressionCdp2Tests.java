@@ -1,4 +1,4 @@
-//import helper.junit.Annotation;
+//import helper.junit.annotations.Annotation;
 //import io.qameta.allure.AllureId;
 //import io.qameta.allure.Description;
 //import io.qameta.allure.Owner;

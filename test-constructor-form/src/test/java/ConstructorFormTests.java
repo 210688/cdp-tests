@@ -28,19 +28,6 @@ import static utils.JsonUtils.checkingJsonResponseFromServer;
 
 public class ConstructorFormTests {
 
-    LoginPage loginPage = new LoginPage();
-
-    @Test
-    @Owner("Soldatov")
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("miss")})
-    @DisplayName("Скачать и сохранить справочник в формате JSON")
-    @Description("Проверить успешное скачивание и сохранение справочника в формате JSON")
-    void checkExportSystemDictionary() throws InterruptedException {
-        LoadTestUser user = new LoadTestUser(29);
-        loginPage.openAutorizationPageWithGosSudir();
-        loginPage.authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
-        sleep(50000);
-    }
 
     @Test
     @AllureId("20728")
@@ -130,8 +117,8 @@ public class ConstructorFormTests {
     @DisplayName("Скачать файл с расширение .jpg")
     @Description("Проверить, что файл с расширением '.jpg' скачивается")
     public void checkDownloadFileWithExtensionJpg() {
-        String downloadPath = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
-        String fileName = "1.jpg";
+        String downloadPath  = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
+        String fileName  = "1.jpg";
         FileDownloadManager fileDownloadManager = new FileDownloadManager(downloadPath, fileName);
         Response response = getDownloadImage(200);
         fileDownloadManager.downloadAndValidateFile(response);
@@ -144,8 +131,8 @@ public class ConstructorFormTests {
     @DisplayName("Скачать файл с расширение .pdf")
     @Description("Проверить, что файл с расширением '.pdf' скачивается")
     public void checkDownloadFileWithExtensionPdf() {
-        String downloadPath = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
-        String fileName = "tet.pdf";
+        String downloadPath  = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
+        String fileName  = "tet.pdf";
         FileDownloadManager fileDownloadManager = new FileDownloadManager(downloadPath, fileName);
         Response response = getDownloadPdf(200);
         fileDownloadManager.downloadAndValidateFile(response);

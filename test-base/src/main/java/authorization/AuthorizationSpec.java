@@ -19,7 +19,7 @@ import static io.restassured.RestAssured.given;
 public class AuthorizationSpec {
 
     private static final String AUTHORIZATION_HEADER = "Authorization";
-    private static final String redirectUrl = getAuthorizationUrlEcp();
+    private static final String redirectUrl = getWebUrlCdp2();
 
     private static void setCookies(Map<String, String> cookiesMap) {
         //open("/reg/favicon.ico");
