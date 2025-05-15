@@ -27,7 +27,7 @@ public class TokenProvider {
 
     public static String getBearerTokenForUser(int userId) {
         if (!tokenCache.containsKey(userId)) {
-            tokenCache.put(userId, getUserLogin(userId));
+            tokenCache.put(userId, loadTokenForUser(userId));
         } else {
             logger.info("Возвращение существующего токена для пользователя с ID {}", userId);
         }
