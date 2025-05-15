@@ -1,7 +1,5 @@
 package data.enums;
 
-import lombok.Getter;
-
 public enum  TestUser {
     SERVICE_USER(4),
     AUTH_USER(27);
