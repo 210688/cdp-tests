@@ -98,7 +98,7 @@ public class AuthSpec {
         RequestSpecification spec = new RequestSpecBuilder()
                 .setBaseUri(APPLICATION_URL)
                 .setContentType(JSON)
-                .log(ALL)
+                .log(URI)
                 .addHeader(AUTHORIZATION_HEADER, getBearerTokenForUser(userId))
                 .build();
 
