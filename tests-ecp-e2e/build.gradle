@@ -2,21 +2,16 @@ buildscript {
     ext {
         junitVersion = '5.9.3'
         junitengineVersion = '1.9.2'
-        junitVersion = '4.13.1'
         jsoupVersion = '1.15.4'
         allureVersion = '2.17.2'
-        selenideVersion = '6.19.0'
         restAssuredVersion = '5.4.0'
         ownerVersion = '1.0.12'
         assertjVersion = '3.24.2'
         logbackVersion = '1.4.7'
         slf4jVersion = '2.0.5'
         javafakerVersion = '1.0.2'
+        lombokVersion = '1.18.30'
         awaitilityVersion = '4.2.0'
-        postgresqlVersion = "42.7.3"
-        fasterxmlVersion = "2.14.0"
-        pdfboxVersion = "2.0.9"
-        poiOoxmlVersion = "5.3.0"
     }
 }
 
@@ -50,31 +45,22 @@ dependencies {
     // JUnit
     testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
     testImplementation "org.junit.platform:junit-platform-engine:${junitengineVersion}"
-    testImplementation "junit:junit:${junitVersion}"
     // REST
     testImplementation "io.rest-assured:rest-assured:${restAssuredVersion}"
     testImplementation "io.rest-assured:json-schema-validator:${restAssuredVersion}"
     // Allure
     testImplementation "io.qameta.allure:allure-rest-assured:${allureVersion}"
-    testImplementation "io.qameta.allure:allure-selenide:${allureVersion}"
     testImplementation "io.qameta.allure:allure-junit5:${allureVersion}"
-    // WEB
-    testImplementation "com.codeborne:selenide-selenoid:${selenideVersion}"
     // Utils
     testImplementation "org.aeonbits.owner:owner:${ownerVersion}"
     testImplementation "org.assertj:assertj-core:${assertjVersion}"
     testImplementation "com.github.javafaker:javafaker:${javafakerVersion}"
     testImplementation "org.jsoup:jsoup:${jsoupVersion}"
     testImplementation "org.awaitility:awaitility:${awaitilityVersion}"
-    testImplementation "org.apache.pdfbox:pdfbox:${pdfboxVersion}"
-    testImplementation "org.apache.poi:poi-ooxml:${poiOoxmlVersion}"
-    //BD
-    testImplementation "org.postgresql:postgresql:${postgresqlVersion}"
-    //XML
-    testImplementation "com.fasterxml.jackson.dataformat:jackson-dataformat-xml:${fasterxmlVersion}"
-    testImplementation "net.javacrumbs.json-unit:json-unit-assertj:2.37.0"
+    // Lombok
+    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
     implementation project(":test-base")
-
 }
 
 compileJava {
@@ -83,12 +69,11 @@ compileJava {
 compileTestJava {
     options.encoding = 'UTF-8'
 }
-
 tasks.withType(Test) {
     if (System.getProperty("environment") == null) {
         //System.setProperty("environment", "stage")
-        //System.setProperty("environment", "prod")
-        System.setProperty("environment", "preprod")
+        System.setProperty("environment", "prod")
+        //System.setProperty("environment", "preprod")
     }
 
     systemProperties(System.getProperties())

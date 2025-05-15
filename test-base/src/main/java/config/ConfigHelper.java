@@ -5,6 +5,7 @@ import org.aeonbits.owner.ConfigFactory;
 public class ConfigHelper {
 
     private static AppConfig appconfig() {
+        System.out.println(System.getProperties());
         return ConfigFactory.newInstance()
                 .create(AppConfig.class, System.getProperties());
     }

@@ -32,6 +32,7 @@ out/
 logs/
 target/
 **/src/test/resources/config/
+**/src/maim/resources/config/
 .classpath
 .project
 .settings
