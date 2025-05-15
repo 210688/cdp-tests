@@ -46,7 +46,6 @@ public class BusData {
     public BusData setStatus(String status) {
         this.status = status;
         return this;
-
     }
 }
 

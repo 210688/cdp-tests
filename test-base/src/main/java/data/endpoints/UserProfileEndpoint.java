@@ -9,6 +9,7 @@ public enum UserProfileEndpoint {
     USERPROFILE_ID("app/sys/userprofile/userprofile/"),
     USERPROFILE_CRUD_UPDATE_ID("app/sys/userprofile/crud/update/"),
     USERPROFILE_CRUD_FIND("app/sys/userprofile/crud/find/"),
+    GET_GROUPS_FROM_LDAP("mdm/api/v1/openldap/userGroups"),
     USERPROFILE_CRUD_PATCH_ID("app/sys/userprofile/crud/patch/");
 
     private final String url;

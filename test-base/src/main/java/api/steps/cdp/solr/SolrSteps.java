@@ -13,7 +13,6 @@ import java.io.File;
 import java.nio.file.Files;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.Endpoints.SEARCH_CORES_TYPE_ENDPOINT;
 import static data.endpoints.SearchEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -38,7 +37,7 @@ public class SolrSteps {
     public static CoresAndTypes getCoresAndTypes(int httpStatusCode) {
         return step("Получить список ядер и типов документов", () -> {
             Response response = givenServiceUser()
-                    .get(SEARCH_CORES_TYPE_ENDPOINT)
+                    .get(SEARCH_CORES_TYPE_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -61,7 +60,7 @@ public class SolrSteps {
     public static Response checkThatTheRequestForTheDateOfTheLastConfigurationUpdateIsReceived(int httpStatusCode) {
         return step("Проверить, что обновляется запрос даты последнего обновления конфигурации", () -> {
             Response response = givenServiceUser()
-                    .get(SEARCH_SOLR_ADMIN_LAST_UPDATE_DATA.getPath())
+                    .get(SEARCH_SOLR_ADMIN_LAST_UPDATE_DATA.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -73,7 +72,7 @@ public class SolrSteps {
         return step("Осуществить общий поиск документов по заданному типу ядра", () -> {
             Response response = givenServiceUser()
                     .body(generalSearchData)
-                    .post(GENERAL_SEARCH_IN_SOLR.getPath())
+                    .post(GENERAL_SEARCH_IN_SOLR.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -85,7 +84,7 @@ public class SolrSteps {
         return step("Запрос через синтаксис \"*БСА* AND *Лужники*\" подсистемы поиска DRONE", () -> {
             Response response = givenServiceUser()
                     .body(generalSearchData)
-                    .post(QUERY_SEARCH_IN_SOLR.getPath())
+                    .post(QUERY_SEARCH_IN_SOLR.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -145,7 +144,7 @@ public class SolrSteps {
     public static SearchData searchV1SolrAdminCoresAndTypes(int httpStatusCode) {
         return step("Запрос списка ядер и типов документов через метод POST", () -> {
             Response response = givenServiceUser()
-                    .post(SEARCH_CORES_TYPE_ENDPOINT)
+                    .post(SEARCH_CORES_TYPE_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -176,7 +175,7 @@ public class SolrSteps {
             String requestBody = Files.readString(requestMessage.toPath());
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .post(SEARCH_V1_SOLR_BY_IDS.getPath())
+                    .post(SEARCH_V1_SOLR_BY_IDS.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

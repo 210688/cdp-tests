@@ -2,7 +2,7 @@ package models.cdp.bus;
 
 import lombok.Getter;
 
-import static ru.mos.smart.helpers.utils.RandomUtils.getRandomInt;
+import static utils.RandomUtils.getRandomInt;
 
 
 @Getter

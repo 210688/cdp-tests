@@ -6,6 +6,7 @@ import models.cdp.mqetpmv.MqetpmvModel;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.MQETPMV_ENDPOINT;
+import static data.endpoints.Endpoints.MQETPMV_MESSAGE_SEND;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
@@ -17,7 +18,7 @@ public class MqetpmvSteps {
         step("Отправить сообщения в очередь ЕТПМВ", () -> {
             Response response = givenServiceUser()
                     .body(etpMessage)
-                    .post(MQETPMV_ENDPOINT)
+                    .post(MQETPMV_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

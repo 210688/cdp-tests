@@ -21,7 +21,9 @@ import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEqualityExcludingFields;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessage.ERKNM_ERROR;
 import static utils.FileUtils.readStringFromFile;
+import static utils.RandomUtils.randomUUIDGenerator;
 
 @Epic("OASI")
 @Feature("CDP")

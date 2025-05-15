@@ -5,7 +5,7 @@ import models.cdp.bus.NotificationData;
 import models.cdp.bus.NotificationRequest;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.Endpoints.BUS_NOTIFICATION_REGISTER;
+import static data.endpoints.BusEndpoint.BUS_NOTIFICATION_REGISTER;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -15,7 +15,7 @@ public record NotificationmanagerApiSteps() {
         return step("Проверить, что запрос отправляется и приходит код 200", () -> {
             Response response = givenServiceUser()
                     .body(informationNotification)
-                    .post(BUS_NOTIFICATION_REGISTER)
+                    .post(BUS_NOTIFICATION_REGISTER.getUrl())
                     .then()
                     .extract()
                     .response();

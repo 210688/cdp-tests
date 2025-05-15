@@ -50,5 +50,9 @@ public class ConfigHelper {
     public static String getClientSecretEcp() {
         return appconfig().clientSecretEcp();
     }
+
+    public static String getDbUrl() {
+        return appconfig().dbUrl();
+    }
 }
 

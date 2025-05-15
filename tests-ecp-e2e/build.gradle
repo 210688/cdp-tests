@@ -12,7 +12,6 @@ buildscript {
         logbackVersion = '1.4.7'
         slf4jVersion = '2.0.5'
         javafakerVersion = '1.0.2'
-        lombokVersion = '1.18.30'
         awaitilityVersion = '4.2.0'
         postgresqlVersion = "42.7.3"
         fasterxmlVersion = "2.14.0"
@@ -69,9 +68,6 @@ dependencies {
     testImplementation "org.awaitility:awaitility:${awaitilityVersion}"
     testImplementation "org.apache.pdfbox:pdfbox:${pdfboxVersion}"
     testImplementation "org.apache.poi:poi-ooxml:${poiOoxmlVersion}"
-    // Lombok
-    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
-    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
     //BD
     testImplementation "org.postgresql:postgresql:${postgresqlVersion}"
     //XML

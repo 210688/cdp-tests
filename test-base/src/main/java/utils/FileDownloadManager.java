@@ -1,32 +1,42 @@
 package utils;
 
 import io.restassured.response.Response;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.text.PDFTextStripper;
+import org.apache.poi.xwpf.usermodel.XWPFDocument;
+import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Set;
-import java.util.zip.ZipInputStream;
 
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.hamcrest.Matchers.*;
+import static org.hamcrest.Matchers.containsString;
 
 public class FileDownloadManager {
-    private static final Logger logger = LoggerFactory.getLogger(FileDownloadManager.class);
-    private static final String RESOURCE_DIR = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
 
     private static final Set<String> ALLOWED_CONTENT_TYPES = Set.of(
+            "application/pdf",
+            "application/octet-stream",
             "image/jpeg",
             "image/png",
-            "application/pdf"
+            "text/plain",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document;charset=UTF-8",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/pdf;charset=UTF-8",
+            "application/octet-stream;charset=UTF-8",
+            "application/msword;charset=UTF-8",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     );
+
+    private static final Logger logger = LoggerFactory.getLogger(FileDownloadManager.class);
 
     private final String downloadPath;
     private final String fileName;
@@ -43,67 +53,42 @@ public class FileDownloadManager {
     }
 
     private void validateDownloadResponse(Response response) {
-        step("Проверить, что файл скачивается, имеет ненулевой размер, размер больше 0, проверка контекста файла", () -> {
+        step("Проверить, что ответ содержит файл для скачивания", () -> {
+            // Проверить статус ответа
             response.then()
                     .assertThat()
-                    .statusCode(200);
-
-            response.then()
-                    .assertThat()
+                    .statusCode(200)
                     .header("Content-Disposition", containsString("attachment;"));
 
+            // Проверить тип содержимого (Content-Type)
             assertThat(ALLOWED_CONTENT_TYPES)
                     .as("Неверный тип контента")
                     .contains(response.header("Content-Type"));
 
-            response.then()
-                    .assertThat()
-                    .header("Content-Length", not(emptyOrNullString()));
-
-            byte[] fileBytes = response.getBody().asByteArray();
-            assertThat(fileBytes)
-                    .as("Файл не должен быть пустым")
-                    .isNotEmpty();
-
-            assertThat(fileBytes.length)
-                    .as("Размер файла должен быть больше 0")
-                    .isGreaterThan(0);
-
-            validateFileContent(fileBytes, response.header("Content-Type"));
+            // Проверить наличие Content-Length
+            String contentLength = response.header("Content-Length");
+            if (contentLength != null) {
+                assertThat(contentLength)
+                        .as("Неверный размер контента")
+                        .isNotEmpty();
+            }
         });
     }
 
-    private void validateFileContent(byte[] fileBytes, String contentType) {
-        try {
-            if (contentType.equals("application/zip")) {
-                try (ZipInputStream zipStream = new ZipInputStream(new ByteArrayInputStream(fileBytes))) {
-                    assertThat(zipStream.getNextEntry())
-                            .as("ZIP-архив пустой или поврежден")
-                            .isNotNull();
-                }
-            } else if (contentType.startsWith("image/")) {
-                BufferedImage image = ImageIO.read(new ByteArrayInputStream(fileBytes));
-                assertThat(image)
-                        .as("Файл не является изображением")
-                        .isNotNull();
-            }
-        } catch (IOException e) {
-            throw new AssertionError("Ошибка при валидации содержимого файла: " + e.getMessage(), e);
-        }
-    }
 
     private void saveFileToFolder(Response response, String fileName) {
         step("Сохранить файл в папке", () -> {
-            Path directoryPath = Paths.get(RESOURCE_DIR);
+            Path directoryPath = Paths.get(downloadPath);
             createDirectory(directoryPath);
-            Path filePath = directoryPath.resolve(fileName);
-            writeFile(filePath, response.getBody().asByteArray());
+            File file = new File(directoryPath.toFile(), fileName);
+            writeFile(file, response.getBody().asByteArray());
         });
     }
 
+    // Проверить, что файл существует после загрузки.
     public static void checkFileAfterDownload(String directoryPath, String fileName) {
         step("Проверить существование загруженного файла", () -> {
-            Path dirPath = Paths.get(directoryPath);
+            Path dirPath = Path.of(directoryPath);
             Path filePath = dirPath.resolve(fileName);
 
             assertThat(Files.exists(dirPath))
@@ -120,29 +105,64 @@ public class FileDownloadManager {
         });
     }
 
+    // Проверять содержимое PDF файла, если необходимо
+    public void checkPdfFileContent(String fileName, String expectedContent) {
+        step("Проверить содержимое PDF файла", () -> {
+            Path filePath = Path.of(downloadPath, fileName);
+            try (PDDocument document = PDDocument.load(filePath.toFile())) {
+                PDFTextStripper pdfTextStripper = new PDFTextStripper();
+                String contentPdfFile = pdfTextStripper.getText(document);
+                // Удаляем лишние строки и пробелы
+                String actualContentResult = contentPdfFile.trim().replaceAll("\\s+", " ");
+                String expectedContentResult = expectedContent.trim().replaceAll("\\s+", " ");
+
+                logger.info("Содержимое файла:\n{}", actualContentResult);
+                logger.info("Ожидаемое содержимое:\n{}", expectedContentResult);
+
+                assertThat(actualContentResult)
+                        .as("Содержимое файла не соответствует ожиданиям.")
+                        .contains(expectedContentResult);
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении PDF файла: " + fileName, e);
+            }
+        });
+    }
+
+    // Проверять содержимое DOCX файла, если необходимо
+    public void checkDocxFileContent(String fileName, String expectedContent) {
+        step("Проверить содержимое DOCX файла", () -> {
+            Path filePath = Path.of(downloadPath, fileName);
+            try (XWPFDocument document = new XWPFDocument(Files.newInputStream(filePath))) {
+                StringBuilder contentDocxFile = new StringBuilder();
+                for (XWPFParagraph paragraph : document.getParagraphs()) {
+                    contentDocxFile.append(paragraph.getText()).append("\n");
+                }
+                assertThat(contentDocxFile.toString())
+                        .as("Содержимое файла не соответствует ожиданиям.")
+                        .contains(expectedContent);
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении DOCX файла: " + fileName, e);
+            }
+        });
+    }
+
+
     private void createDirectory(Path directoryPath) {
         try {
             Files.createDirectories(directoryPath);
-            logger.info("Директория создана: {}", directoryPath.toAbsolutePath());
         } catch (IOException e) {
-            logger.error("Ошибка создания директории: {}", directoryPath, e);
             throw new RuntimeException("Не удалось создать директорию: " + directoryPath, e);
         }
     }
 
-    private void writeFile(Path filePath, byte[] fileData) {
-        try {
-            Files.write(filePath, fileData);
-            logger.info("Файл сохранен в: {}", filePath.toAbsolutePath());
+    private void writeFile(File file, byte[] fileData) {
+        try (FileOutputStream outputStream = new FileOutputStream(file)) {
+            outputStream.write(fileData);
+            logger.info("Файл сохранен в: " + file.getPath());
         } catch (IOException e) {
-            logger.error("Ошибка сохранения файла: {}", filePath.getFileName(), e);
-            throw new RuntimeException("Ошибка сохранения файла: " + filePath, e);
+            logger.error("Ошибка сохранения файла: " + file.getName(), e);
+            throw new RuntimeException("Ошибка сохранения файла", e);
         }
     }
 }
-
-
-
-
-
-

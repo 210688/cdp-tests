@@ -16,6 +16,7 @@ import static api.steps.cdp.dssign.DssSignApiSteps.*;
 import static data.enums.ResponseFromServer.DOCUMENT_INFO;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
+import static utils.ErrorMessage.*;
 import static utils.FileUtils.readStringFromFile;
 
 

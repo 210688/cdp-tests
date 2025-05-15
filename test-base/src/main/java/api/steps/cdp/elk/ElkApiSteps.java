@@ -3,8 +3,8 @@ package api.steps.cdp.elk;
 import io.restassured.response.Response;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.Endpoints.ELK_DOCUMENT_TYPES;
-import static data.endpoints.Endpoints.ELK_DOCUMENT_TYPES_ALL;
+import static data.endpoints.ElkEndpoint.ELK_DOCUMENT_TYPES;
+import static data.endpoints.ElkEndpoint.ELK_DOCUMENT_TYPES_ALL;
 import static data.endpoints.MdmEndpoint.MDM_ELK_MDM_SSOID_ORG;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -41,7 +41,7 @@ public class ElkApiSteps {
     public static Response getDescriptionsOfAllDocumentTypes(int httpStatusCode) {
         return step("Получить описания всех типов документов", () -> {
             Response response = givenServiceUser()
-                    .get(ELK_DOCUMENT_TYPES_ALL)
+                    .get(ELK_DOCUMENT_TYPES_ALL.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -54,7 +54,7 @@ public class ElkApiSteps {
     public static Response getDescriptionsOfDocumentTypeMessage(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить описания типа документа \"MESSAGE\"", () -> {
             Response response = givenServiceUser()
-                    .get(ELK_DOCUMENT_TYPES + anyDocumentTypeCode)
+                    .get(ELK_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();

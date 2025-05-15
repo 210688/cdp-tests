@@ -10,6 +10,7 @@ import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.*;
+import static data.endpoints.ErknmEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -76,7 +77,7 @@ public class ErknmApiSteps {
         return step("Выполнить прием входящих сообщений ПСО", () -> {
             Response response = givenServiceUser()
                     .body("{}")
-                    .post(RECEIVING_INCOMING_PSO_MESSAGES, messageId, messageType)
+                    .post(RECEIVING_INCOMING_PSO_MESSAGES.getUrl(), messageId, messageType)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -136,7 +137,7 @@ public class ErknmApiSteps {
     public static Response getDescriptionsOfAllDocumentTypes(int httpStatusCode) {
         return step("Получить описания всех типов документов", () -> {
             Response response = givenServiceUser()
-                    .get(ERKNM_DOCUMENT_TYPES_ALL)
+                    .get(ERKNM_DOCUMENT_TYPES_ALL.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

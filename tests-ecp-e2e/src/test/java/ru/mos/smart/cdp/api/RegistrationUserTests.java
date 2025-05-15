@@ -1,23 +1,25 @@
 package ru.mos.smart.cdp.api;
 
+import helpers.junit.annotations.Defect;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
+import models.cdp.mdm.MessageErrorUserRegistration;
+import models.cdp.profileUser.UserAttributes;
+import models.cdp.profileUser.UserData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.helpers.annotations.Defect;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.models.mdm.MessageErrorUserRegistration;
-import ru.mos.smart.models.profileUser.UserAttributes;
-import ru.mos.smart.models.profileUser.UserData;
 
+
+import static api.steps.cdp.userProfile.UserProfileSteps.checkRegisterWithRequiredField;
+import static api.steps.cdp.userProfile.UserProfileSteps.errorMessageCreateUser;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
-import static ru.mos.smart.api.steps.cdp.userProfile.UserProfileSteps.checkRegisterWithRequiredField;
-import static ru.mos.smart.api.steps.cdp.userProfile.UserProfileSteps.errorMessageCreateUser;
-import static ru.mos.smart.utils.DataUtils.generateRandomEmailAddress;
-import static ru.mos.smart.utils.DataUtils.generateRandomPhoneNumber;
-import static ru.mos.smart.utils.ErrorMessageApi.*;
-import static ru.mos.smart.utils.RandomSnils.generateRandomSnils;
+import static utils.DataUtils.generateRandomEmailAddress;
+import static utils.DataUtils.generateRandomPhoneNumber;
+import static utils.ErrorMessageApi.*;
+import static utils.RandomSnils.generateRandomSnils;
+
 
 @Epic("OASI")
 @Feature("CDP")

@@ -15,7 +15,7 @@ public class ExelImportApiSteps {
     public static Response getDocumentTypes(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить описание типа документа", () -> {
             Response response = givenServiceUser()
-                    .get(EXEL_IMPORT_DOCUMENT_TYPES.getPath() + anyDocumentTypeCode)
+                    .get(EXEL_IMPORT_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
@@ -27,7 +27,7 @@ public class ExelImportApiSteps {
     public static Response getTheConfigurationForTheSpecifiedDocumentType(int httpStatusCode) {
         return step("Получить конфигурацию для указанного типа документа", () -> {
             Response response = givenServiceUser()
-                    .get(EXEL_CONFIG_CONTROLLER.getPath() + "?docType=" + "WORK&subsystem=" + "MR_PROGRAM&system=MR")
+                    .get(EXEL_CONFIG_CONTROLLER.getUrl() + "?docType=" + "WORK&subsystem=" + "MR_PROGRAM&system=MR")
                     .then()
                     .extract()
                     .response();
@@ -42,7 +42,7 @@ public class ExelImportApiSteps {
             String requestBody = FileUtils.readStringFromFile(getDocumentValue("EXEL_RULES"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .put(EXEL_CONFIG_UPDATE.getPath() + "?docType=" + docType + "&subsystem=" + subsystem + "&system=" + system)
+                    .put(EXEL_CONFIG_UPDATE.getUrl() + "?docType=" + docType + "&subsystem=" + subsystem + "&system=" + system)
                     .then()
                     .extract()
                     .response();
@@ -54,7 +54,7 @@ public class ExelImportApiSteps {
     public static Response getTheNumberOfDocumentsWithTheGivenTypeReport(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить количество документов с заданным типом \"REPORT\"", () -> {
             Response response = givenServiceUser()
-                    .get(EXEL_IMPORT_CRUD_COUNT.getPath() + anyDocumentTypeCode)
+                    .get(EXEL_IMPORT_CRUD_COUNT.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
@@ -65,7 +65,7 @@ public class ExelImportApiSteps {
 
     public static Response getDocumentOfTheSpecifiedTypeReportByIdentifier(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Получить документ заданного типа \"REPORT\" по идентификатору", () -> {
-            String url = String.format("%s/%s/%s", EXEL_IMPORT_CRUD_FETCH.getPath(), anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s", EXEL_IMPORT_CRUD_FETCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .get(url)
                     .then()

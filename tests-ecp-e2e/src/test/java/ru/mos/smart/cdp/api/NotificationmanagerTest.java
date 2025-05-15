@@ -1,21 +1,22 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.notificationmanager.NotificationmanagerApiSteps;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
+import models.cdp.bus.NotificationData;
+import models.cdp.bus.NotificationRequest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.api.steps.cdp.notificationmanager.NotificationmanagerApiSteps;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.models.bus.NotificationData;
-import ru.mos.smart.models.bus.NotificationRequest;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import static api.steps.cdp.notificationmanager.NotificationmanagerApiSteps.checkThatTheRequestIsProcessedByCode200;
 import static org.apache.http.HttpStatus.SC_OK;
-import static ru.mos.smart.api.steps.cdp.notificationmanager.NotificationmanagerApiSteps.checkThatTheRequestIsProcessedByCode200;
+
 
 @Epic("OASI")
 @Feature("CDP")

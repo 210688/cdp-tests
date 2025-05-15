@@ -15,7 +15,7 @@ import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.*;
-import static data.endpoints.EtpEndpoint.ETP_CRUD_FIND;
+import static data.endpoints.EtpEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -54,7 +54,7 @@ public class EtpSteps {
         return step("Поиск сообщений заданного типа по узлам JSON", () -> {
             Response response = givenServiceUser()
                     .body(pguAttributes)
-                    .post(MSGLOG_ENDPOINT + "/event/findEvents/{messageType}", messageType)
+                    .post(MSGLOG_ENDPOINT.getUrl() + "/event/findEvents/{messageType}", messageType)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

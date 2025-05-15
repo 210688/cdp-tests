@@ -1,23 +1,23 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.gatekeeperUi.GatekeeperRestApi;
+import api.steps.cdp.serviceGatawey.ServiceGataweyApi;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.api.steps.cdp.gatekeeperUi.GatekeeperRestApi;
-import ru.mos.smart.api.steps.cdp.serviceGatawey.ServiceGataweyApi;
-import ru.mos.smart.helpers.annotations.Comment;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.models.filestore.FilestoreData;
-import ru.mos.smart.models.gatekeeperUi.GatekeeperUi;
+import models.cdp.filestore.FilestoreData;
+import models.cdp.gatekeeperUi.GatekeeperUi;
 
+import static api.steps.cdp.fileStore.FileStoreSteps.checkFile;
+import static api.steps.cdp.gatekeeperUi.GatekeeperRestApi.*;
 import static org.apache.http.HttpStatus.*;
-import static ru.mos.smart.api.steps.cdp.fileStore.FileStoreSteps.checkFile;
-import static ru.mos.smart.api.steps.cdp.gatekeeperUi.GatekeeperRestApi.*;
-import static ru.mos.smart.helpers.utils.FileUtils.readStringFromFile;
+import static utils.FileUtils.readStringFromFile;
 
 @Epic("OASI")
 @Feature("CDP")

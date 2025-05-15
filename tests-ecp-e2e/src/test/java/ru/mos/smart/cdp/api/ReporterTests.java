@@ -1,45 +1,47 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.reporter.ReporterSteps;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
+import models.cdp.reporter.word.WordText;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.api.steps.cdp.reporter.ReporterSteps;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.models.filestore.FileFolderData;
-import ru.mos.smart.models.filestore.reporter.ConverterData;
-import ru.mos.smart.models.filestore.reporter.ConverterDataSave;
-import ru.mos.smart.models.filestore.reporter.ConverterDataSave.FilenetDestination;
-import ru.mos.smart.models.reporter.MorpherRequest;
-import ru.mos.smart.models.reporter.ReporterModel;
-import ru.mos.smart.models.reporter.document.Documents;
-import ru.mos.smart.models.reporter.fileInfo.FileInfoResponse;
-import ru.mos.smart.models.reporter.pdf.*;
-import ru.mos.smart.models.reporter.pdf.appendPages.AppendedPdfPageResponse;
-import ru.mos.smart.models.reporter.word.WordText;
-import ru.mos.smart.pages.cdp.RequestReporter;
-import ru.mos.smart.utils.FileDownloadManager;
+
+import models.cdp.filestore.FileFolderData;
+import models.cdp.filestore.reporter.ConverterData;
+import models.cdp.filestore.reporter.ConverterDataSave;
+import models.cdp.filestore.reporter.ConverterDataSave.FilenetDestination;
+import models.cdp.reporter.MorpherRequest;
+import models.cdp.reporter.ReporterModel;
+import models.cdp.reporter.document.Documents;
+import models.cdp.reporter.fileInfo.FileInfoResponse;
+import models.cdp.reporter.pdf.*;
+import pages.cdp.RequestReporter;
+import utils.FileDownloadManager;
 
 import java.util.Collections;
 import java.util.Map;
 
+import static api.steps.cdp.erknm.ErknmApiSteps.checkUserMessageError;
+import static api.steps.cdp.fileStore.FileStoreSteps.getLinkFileDownloading;
+import static api.steps.cdp.reporter.ReporterSteps.*;
+import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static helpers.filestore.FileStoreHelper.setFileIdRequestData;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.*;
-import static ru.mos.smart.api.AuthorizationRequestToken.getAuthorizationToken;
-import static ru.mos.smart.api.steps.cdp.fileStore.FileStoreSteps.getLinkFileDownloading;
-import static ru.mos.smart.api.steps.cdp.reporter.ReporterSteps.*;
-import static ru.mos.smart.data.enums.DocumentValueProvider.getDocumentValue;
-import static ru.mos.smart.data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
-import static ru.mos.smart.helpers.filestore.FileStoreHelper.clearTempDirectory;
-import static ru.mos.smart.helpers.filestore.FileStoreHelper.setFileIdRequestData;
-import static ru.mos.smart.helpers.utils.FileUtils.readStringFromFile;
-import static ru.mos.smart.testutils.AssertionJsonUtils.JsonAssertions.checkJsonEquality;
-import static ru.mos.smart.utils.ErrorMessage.REPORTER_WORD_ERROR;
-import static ru.mos.smart.utils.MorpherDataUtils.createFioFromIofData;
-import static ru.mos.smart.utils.MorpherDataUtils.createSpellNumberData;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessage.REPORTER_WORD_ERROR;
+import static utils.FileUtils.readStringFromFile;
+import static utils.MorpherDataUtils.createFioFromIofData;
+import static utils.MorpherDataUtils.createSpellNumberData;
 
 @Epic("OASI")
 @Feature("CDP")
@@ -98,7 +100,7 @@ public class ReporterTests {
             "в исходный документ Word (Html, Rtf) и запись результата в хранилище: внутренняя ошибка сервера")
     void executeRequestV1WordInsertDocumentWithEmptyBodyRequest() {
         ReporterModel errorMessage = insertingAWordDocument(SC_INTERNAL_SERVER_ERROR);
-        checkUserMessageError(errorMessage, REPORTER_WORD_ERROR.content);
+        ReporterSteps.checkUserMessageError(errorMessage, REPORTER_WORD_ERROR.content);
     }
 
 

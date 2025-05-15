@@ -2,7 +2,6 @@ package data.endpoints;
 
 import lombok.Getter;
 
-@Getter
 public enum BusEndpoint {
     BUS_ENDPOINT("app/sys/bus"),
     BUS_NOTIFICATION_REGISTER("app/sys/bus/v2/notification/register"),
@@ -15,5 +14,9 @@ public enum BusEndpoint {
 
     BusEndpoint(String url) {
         this.url = url;
+    }
+
+    public String getUrl() {
+        return url;
     }
 }

@@ -8,6 +8,7 @@ import java.nio.file.Files;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.*;
+import static data.endpoints.OrgProfileEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;

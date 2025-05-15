@@ -19,6 +19,7 @@ import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.*;
 import static data.endpoints.MdmEndpoint.*;
+import static data.endpoints.UserProfileEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -121,7 +122,7 @@ public class UserProfileSteps {
     }
 
     public static UserAttributes checkUserGroup(int httpStatusCode) {
-        RequestSpecification requestSpecification = getAuthorizationToken();
+        RequestSpecification requestSpecification = givenAuthUser();
         return step("Проверить назначенные группы доступа пользователю kutest_k", () -> {
             Response response = requestSpecification
                     .get(CHECK_USER_GROUP.getUrl() + "kutest_k")
@@ -136,7 +137,7 @@ public class UserProfileSteps {
     public void removingUserGroup(UserAttributes actualData, int httpStatusCode) {
         String fullDn = actualData.getDn();
         String str = fullDn.split(",")[0];
-        RequestSpecification requestSpecification = getAuthorizationToken();
+        RequestSpecification requestSpecification = givenAuthUser();
         step(format("Снять группу доступа пользователю %s", str), () -> {
 
             Response response = requestSpecification
@@ -149,7 +150,7 @@ public class UserProfileSteps {
     }
 
     public String[] checkRemoveUserGroup(int httpStatusCode) {
-        RequestSpecification requestSpecification = getTokenBearer();
+        RequestSpecification requestSpecification = givenServiceUser();
         return step("Проверить снятие групп доступа с пользователя block_test_user", () -> {
             Response response = requestSpecification
                     .get(CHECK_USER_GROUP.getUrl() + "block_test_user")
@@ -167,7 +168,7 @@ public class UserProfileSteps {
     public static UserAttributes getUserProfileInfo(int httpStatusCode) {
         return step("Получить информацию о пользователе из под которого выполняется запрос", () -> {
             Response response = givenServiceUser()
-                    .get(AUTH_ENDPOINT)
+                    .get(AUTH_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -190,7 +191,7 @@ public class UserProfileSteps {
     public static Response getListUserGroups(int httpStatusCode) {
         return (step("Получить список всех групп доступа", () -> {
             Response response = givenAuthUser()
-                    .get(GET_GROUPS_FROM_LDAP)
+                    .get(GET_GROUPS_FROM_LDAP.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

@@ -2,6 +2,7 @@ package api.steps.cdp.mdm;
 
 import io.restassured.response.Response;
 
+import static authorization.spec.AuthSpec.getAuthCookieForConstructorForm;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.MdmEndpoint.WEEK_STATUS_DATE;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -34,7 +35,7 @@ public class MdmSteps {
 
     public static Response getUserInfo(int httpStatusCode) {
         return step("Проверить, что в ответе приходят данные пользователя", () -> {
-            Response response = getTokenLcs()
+            Response response = getAuthCookieForConstructorForm()
                     .get("/srv/mdm/api/v1/users/")
                     .then()
                     .extract().response();
@@ -55,7 +56,7 @@ public class MdmSteps {
 
     public static Response getUserGroup(int httpStatusCode) {
         return step("Проверить, что в ответе приходят данные пользователя", () -> {
-            Response response = getTokenLcs()
+            Response response = getAuthCookieForConstructorForm()
                     .get("/srv/mdm/api/v1/users/userGroups/test_regression")
                     .then()
                     .extract().response();

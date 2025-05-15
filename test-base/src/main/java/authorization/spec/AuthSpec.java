@@ -4,6 +4,7 @@ import authorization.CookieAuthorization;
 import data.enums.TestUser;
 import io.qameta.allure.Step;
 import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.filter.log.LogDetail;
 import io.restassured.specification.RequestSpecification;
 
 import java.util.concurrent.ExecutionException;
@@ -18,6 +19,7 @@ import static data.enums.TestUser.SERVICE_USER;
 import static io.restassured.RestAssured.given;
 import static io.restassured.filter.log.LogDetail.*;
 import static io.restassured.http.ContentType.JSON;
+import static io.restassured.http.ContentType.MULTIPART;
 
 
 public class AuthSpec {
@@ -26,15 +28,70 @@ public class AuthSpec {
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String WEB_URL = getWebUrl();
 
-    private static final RequestSpecification specServiceUser = createSpecForUser(SERVICE_USER.getUserId());
-    private static final RequestSpecification specAuthUser = createSpecForUser(AUTH_USER.getUserId());
+    private static RequestSpecification specServiceUser;
+    private static RequestSpecification specAuthUser;
+    private static RequestSpecification specServiceUserMultipart;
+    private static RequestSpecification specNoAuth;
 
+    /**
+     * Возвращает спецификацию запроса с авторизацией сервисного пользователя.
+     * Можно использовать для вызовов, где требуется токен сервисного юзера.
+     *
+     * @return спецификация запроса с авторизацией
+     */
     public static RequestSpecification givenServiceUser() {
+        if (specServiceUser == null) {
+            specServiceUser = createSpecForUser(SERVICE_USER.getUserId());
+        }
         return given(specServiceUser);
     }
 
+    /**
+     * Возвращает спецификацию запроса с авторизацией пользователя.
+     * Можно использовать для вызовов, где требуется токен пользователя.
+     *
+     * @return спецификация запроса с авторизацией
+     */
     public static RequestSpecification givenAuthUser() {
+        if (specAuthUser == null) {
+            specAuthUser = createSpecForUser(AUTH_USER.getUserId());
+        }
         return given(specAuthUser);
+    }
+
+    /**
+     * Возвращает спецификацию запроса с авторизацией сервисного пользователя.
+     * Можно использовать для вызовов, где требуется токен сервисного юзера, c contentType MULTIPART.
+     *
+     * @return спецификация запроса с авторизацией
+     */
+    public static RequestSpecification givenServiceUserMultipart() {
+        if (specServiceUserMultipart == null) {
+            specServiceUserMultipart  = createSpecForUser(SERVICE_USER.getUserId())
+             .contentType(MULTIPART);
+        }
+        return given(specServiceUserMultipart);
+    }
+
+    /**
+     * Возвращает спецификацию запроса без авторизации.
+     * Можно использовать для вызовов, где не требуется авторизация.
+     *
+     * @return спецификация запроса без авторизации
+     */
+    public static RequestSpecification givenNoAuth() {
+        if (specNoAuth == null) {
+            specNoAuth = createSpecWithoutAuth();
+        }
+        return given(specNoAuth);
+    }
+
+    public static RequestSpecification createSpecWithoutAuth() {
+        RequestSpecification spec = new RequestSpecBuilder()
+                .log(URI)
+                .build();
+
+        return baseSpec(spec);
     }
 
     private static RequestSpecification createSpecForUser(int userId) {
@@ -47,7 +104,6 @@ public class AuthSpec {
 
         return baseSpec(spec);
     }
-
 
     private static RequestSpecification ConstructorFormSpec(String baseUrl) {
         var spec = new RequestSpecBuilder()

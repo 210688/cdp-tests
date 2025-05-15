@@ -1,23 +1,24 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.mail.MailSteps;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.mail.MailData;
+import models.cdp.mail.MailModel;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.api.steps.cdp.mail.MailSteps;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.models.mail.MailData;
-import ru.mos.smart.models.mail.MailModel;
 
+import static api.steps.cdp.mail.MailSteps.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
-import static ru.mos.smart.api.steps.cdp.mail.MailSteps.*;
-import static ru.mos.smart.data.enums.DocumentValueProvider.getDocumentValue;
-import static ru.mos.smart.helpers.utils.FileUtils.readStringFromFile;
-import static ru.mos.smart.testutils.AssertionJsonUtils.JsonAssertions.checkJsonEquality;
-import static ru.mos.smart.utils.SoftAssertUtils.assertAll;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.FileUtils.readStringFromFile;
+import static utils.SoftAssertUtils.assertAll;
+
 
 @Epic("OASI")
 @Feature("CDP")

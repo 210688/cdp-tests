@@ -1,21 +1,23 @@
 package ru.mos.smart.cdp.api;
 
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
+import models.cdp.gateway.GatewayData;
+import models.cdp.profileUser.UserAttributes;
 import org.apache.http.HttpStatus;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.models.gateway.GatewayData;
-import ru.mos.smart.models.profileUser.UserAttributes;
 
+
+import static api.steps.cdp.gateway.GatewaySteps.*;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_UNAUTHORIZED;
-import static ru.mos.smart.api.steps.cdp.gateway.GatewaySteps.*;
-import static ru.mos.smart.utils.ErrorMessage.POST_NOT_SUPPORTED;
-import static ru.mos.smart.utils.ErrorMessageApi.AUTHENTICATION_REQUIRED;
-import static ru.mos.smart.utils.SoftAssertUtils.assertAll;
+import static utils.ErrorMessage.POST_NOT_SUPPORTED;
+import static utils.ErrorMessageApi.AUTHENTICATION_REQUIRED;
+import static utils.SoftAssertUtils.assertAll;
+
 
 @Epic("OASI")
 @Feature("CDP")

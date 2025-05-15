@@ -15,6 +15,7 @@ import java.io.File;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.Endpoints.CREATING_AN_ACCRUAL;
 import static data.endpoints.RnipEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -31,7 +32,7 @@ public class RnipSteps {
     public static RnipCatalog getCatalogRnip(int httpStatusCode) {
         return step("Отправить id каталога в рнип", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_CATALOG_ENDPOINT.getPath() + "2c49988d-8519-409c-b31a-0f14621c4069")
+                    .get(RNIP_CATALOG_ENDPOINT.getUrl() + "2c49988d-8519-409c-b31a-0f14621c4069")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -94,7 +95,7 @@ public class RnipSteps {
     public static RnipResponseItem[] getRequestQueueEntries(int httpStatusCode) {
         return step("Получить записи очереди запросов для заданного документа", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_REQUEST_POOL_DOCUMENT.getPath() + "2c49988d-8519-409c-b31a-0f14621c4069")
+                    .get(RNIP_REQUEST_POOL_DOCUMENT.getUrl() + "2c49988d-8519-409c-b31a-0f14621c4069")
                     .then()
                     .extract()
                     .response();
@@ -115,7 +116,7 @@ public class RnipSteps {
     public static Response getRequestQueueRecords(int httpStatusCode) {
         return step("Получить записи очереди запросов для заданного документа", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_REQUEST_POOL_STAGE.getPath() + "status" + "/NEW")
+                    .get(RNIP_REQUEST_POOL_STAGE.getUrl() + "status" + "/NEW")
                     .then()
                     .extract()
                     .response();
@@ -127,7 +128,7 @@ public class RnipSteps {
     public static RnipService getService(String id, int httpStatusCode) {
         return step("Получить услугу", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_SERVICE_ID.getPath() + id)
+                    .get(RNIP_SERVICE_ID.getUrl() + id)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -252,7 +253,7 @@ public class RnipSteps {
     public static RnipService clearCatalogData(String id, int httpStatusCode) {
         return step("Очистить информацию об обновлении данных каталога", () -> {
             Response response = givenServiceUser()
-                    .post(RNIP_SERVICE_UPDATE.getPath() + id + "/update" + "/clear")
+                    .post(RNIP_SERVICE_UPDATE.getUrl() + id + "/update" + "/clear")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -320,7 +321,7 @@ public class RnipSteps {
             File requestMessage = new File("src/test/resources/filesForTest/rnip/request-poolUpdate/request-poolUpdate.json");
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(RNIP_REQUEST_POOL_UPDATE.getPath())
+                    .post(RNIP_REQUEST_POOL_UPDATE.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -332,7 +333,7 @@ public class RnipSteps {
     public static void resendMessageInRequestQueue(String poolId, int httpStatusCode) {
         step("Переотправить сообщение в очереди запросов", () -> {
             Response response = givenServiceUser()
-                    .post(RNIP_REQUEST_POOL_RESEND.getPath() + poolId)
+                    .post(RNIP_REQUEST_POOL_RESEND.getUrl() + poolId)
                     .then()
                     .extract()
                     .response();
@@ -343,7 +344,7 @@ public class RnipSteps {
     public static Response getAllAccruals(int httpStatusCode) {
         return (step("Получить все начисления", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_CHARGE_CONTROLLER.getPath())
+                    .get(RNIP_CHARGE_CONTROLLER.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -355,7 +356,7 @@ public class RnipSteps {
     public static Response getInformationAboutAllPayments(int httpStatusCode) {
         return step("Получить информацию обо всех платежах", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_PAYMENT_CONTROLLER.getPath())
+                    .get(RNIP_PAYMENT_CONTROLLER.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -368,7 +369,7 @@ public class RnipSteps {
             (String uin, int httpStatusCode) {
         return step("Получить информацию обо всех платежах с заданным уникальным идентификатором начисления(УИН)", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_PAYMENT_CHARGE_UIN.getPath() + uin)
+                    .get(RNIP_PAYMENT_CHARGE_UIN.getUrl() + uin)
                     .then()
                     .extract()
                     .response();
@@ -380,7 +381,7 @@ public class RnipSteps {
     public static Response getInformationAboutAllTypesOfDiscountingWithTheirDescription(int httpStatusCode) {
         return step("Получить информацию обо всех типах дисконтирования с их описанием", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_DISCOUNT_TYPE.getPath())
+                    .get(RNIP_DISCOUNT_TYPE.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -392,7 +393,7 @@ public class RnipSteps {
     public static Response getInformationAboutAllTypesOfAcknowledgementWithTheirDescription(int httpStatusCode) {
         return step("Получить информацию обо всех типах квитирования с их описанием", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_QUITTANCE_TYPE.getPath())
+                    .get(RNIP_QUITTANCE_TYPE.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -404,7 +405,7 @@ public class RnipSteps {
     public static Response getReceiptInformation(String id, int httpStatusCode) {
         return step("Получить информацию о квитанции", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_QUITTANCE_ID.getPath() + id)
+                    .get(RNIP_QUITTANCE_ID.getUrl() + id)
                     .then()
                     .extract()
                     .response();
@@ -416,7 +417,7 @@ public class RnipSteps {
     public static Response getSenderCatalog(String senderId, int httpStatusCode) {
         return step("Получить каталог отправителя", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_CATALOG_SENDER.getPath() + senderId)
+                    .get(RNIP_CATALOG_SENDER.getUrl() + senderId)
                     .then()
                     .extract()
                     .response();
@@ -493,7 +494,7 @@ public class RnipSteps {
     public static Response getASetOfProfilesSupportedByTheEcpRnip(int httpStatusCode) {
         return step("Получить набор профилей поддерживаемых ЕЦП РНИП", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_PROFILES.getPath())
+                    .get(RNIP_PROFILES.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -514,7 +515,7 @@ public class RnipSteps {
     public static Response getAccrualsById(String id, int httpStatusCode) {
         return step("Получить начисления по id", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_CHARGE_ID.getPath() + id)
+                    .get(RNIP_CHARGE_ID.getUrl() + id)
                     .then()
                     .extract()
                     .response();
@@ -535,7 +536,7 @@ public class RnipSteps {
     public static Response generateAnAccrualIdentifierBasedOnTheSenderIdentifierAndAccrualNumber(int httpStatusCode) {
         return step("Формировать идентификатор начисления по идентификатору отправителя и номеру начисления", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_IDENTIFIER_SENDER.getPath())
+                    .get(RNIP_IDENTIFIER_SENDER.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -554,7 +555,7 @@ public class RnipSteps {
     public static Response getInformationAboutPaymentsOnAccrual(String id, int httpStatusCode) {
         return step("Получить информацию о платежах по начислению", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_CHARGE_ID_PAYMENTS.getPath() + id + "/payments")
+                    .get(RNIP_CHARGE_ID_PAYMENTS.getUrl() + id + "/payments")
                     .then()
                     .extract()
                     .response();
@@ -575,7 +576,7 @@ public class RnipSteps {
     public static Response getPaymentInformation(String id, int httpStatusCode) {
         return step("Получить информацию о платеже", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_PAYMENT_ID.getPath() + id)
+                    .get(RNIP_PAYMENT_ID.getUrl() + id)
                     .then()
                     .extract()
                     .response();
@@ -596,7 +597,7 @@ public class RnipSteps {
     public static Response getCatalogId(String id, int httpStatusCode) {
         return step("Получить каталог с наименованием \"Каталог государственных услуг Комитета по архитектуре и градостроительству города Москвы\"", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_CATALOG_ID.getPath() + id)
+                    .get(RNIP_CATALOG_ID.getUrl() + id)
                     .then()
                     .extract()
                     .response();
@@ -619,7 +620,7 @@ public class RnipSteps {
             File requestMessage = new File(getDocumentValue("RNIP_UPDATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(RNIP_UPDATE_CHARGE_ID.getPath() + id)
+                    .patch(RNIP_UPDATE_CHARGE_ID.getUrl() + id)
                     .then()
                     .extract()
                     .response();
@@ -640,7 +641,7 @@ public class RnipSteps {
     public static Response generateAccrualIdentifierBasedOnSenderIdentifier(String sender_id, int httpStatusCode) {
         return step("Формировать идентификатор начисления по идентификатору отправителя", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_INDENTIFIER_SENDER.getPath() + "sender/" + sender_id + "/bill")
+                    .get(RNIP_INDENTIFIER_SENDER.getUrl() + "sender/" + sender_id + "/bill")
                     .then()
                     .extract()
                     .response();
@@ -664,7 +665,7 @@ public class RnipSteps {
     public static Response generateServiceIdentifierBasedOnSenderIdentifier(String sender_id, int httpStatusCode) {
         return step("Формировать идентификатор услуги по идентификатору отправителя", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_INDENTIFIER_SENDER_SERVICE.getPath() + sender_id + "/service")
+                    .get(RNIP_INDENTIFIER_SENDER_SERVICE.getUrl() + sender_id + "/service")
                     .then()
                     .extract()
                     .response();
@@ -694,7 +695,7 @@ public class RnipSteps {
             File requestMessage = new File(getDocumentValue("RNIP_PATCH_QUITTANCE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(RNIP_PATCH_QUITTANCE_ID.getPath() + id)
+                    .patch(RNIP_PATCH_QUITTANCE_ID.getUrl() + id)
                     .then()
                     .extract()
                     .response();
@@ -715,7 +716,7 @@ public class RnipSteps {
     public static Response clearCatalogDataUpdateInformationController(String id, int httpStatusCode) {
         return step("Очистить информацию об обновлении данных каталога по системе кода", () -> {
             Response response = givenServiceUser()
-                    .post(RNIP_CATALOG_UPDATE_CLEAR.getPath() + id + "/update" + "/clear")
+                    .post(RNIP_CATALOG_UPDATE_CLEAR.getUrl() + id + "/update" + "/clear")
                     .then()
                     .extract()
                     .response();
@@ -738,7 +739,7 @@ public class RnipSteps {
             File requestMessage = new File(getDocumentValue("RNIP_QUITTANCE_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(RNIP_QUITTANCE_CREATE.getPath())
+                    .post(RNIP_QUITTANCE_CREATE.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -794,7 +795,7 @@ public class RnipSteps {
             File requestMessage = new File(getDocumentValue("RNIP_CHARGE_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(RNIP_CHARGE_CREATE.getPath())
+                    .post(RNIP_CHARGE_CREATE.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -850,7 +851,7 @@ public class RnipSteps {
             File requestMessage = new File(getDocumentValue("RNIP_PAYMENT_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(RNIP_PAYMENT_CREATE.getPath())
+                    .post(RNIP_PAYMENT_CREATE.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -904,7 +905,7 @@ public class RnipSteps {
     public static Response generateARequestInTheRnipIsToReceiveAReceiptForAGivenAccrual(String id, int httpStatusCode) {
         return step("Формировать запрос в ИС РНИП для получение квитанции для заданного начисления", () -> {
             Response response = givenServiceUser()
-                    .post(RNIP_CHARGE_ID_ACKNOWLEDGMENT.getPath() + id + "/acknowledgment")
+                    .post(RNIP_CHARGE_ID_ACKNOWLEDGMENT.getUrl() + id + "/acknowledgment")
                     .then()
                     .extract()
                     .response();
@@ -916,7 +917,7 @@ public class RnipSteps {
     public static Response generateARequestInTheRnipIsToExportAReceipt(String id, int httpStatusCode) {
         return step("Формировать запрос в ИС РНИП на экспорт квитанции", () -> {
             Response response = givenServiceUser()
-                    .post(RNIP_QUITTANCE_ID_EXPORT.getPath() + id + "/export")
+                    .post(RNIP_QUITTANCE_ID_EXPORT.getUrl() + id + "/export")
                     .then()
                     .extract()
                     .response();
@@ -928,7 +929,7 @@ public class RnipSteps {
     public static Response getInformationAboutAllReceipts(int httpStatusCode) {
         return step("Получить информацию документов обо всех квитанциях в системе рнип", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_QUITTANCE.getPath())
+                    .get(RNIP_QUITTANCE.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -940,7 +941,7 @@ public class RnipSteps {
     public static Response getInformationAboutAllReceiptsWithAGivenAccrualId(String chargeId, int httpStatusCode) {
         return step("Получить информацию документов обо всех квитанциях с заданным идентификатором начисления в системе рнип", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_QUITTANCE_CHARGE.getPath() + chargeId)
+                    .get(RNIP_QUITTANCE_CHARGE.getUrl() + chargeId)
                     .then()
                     .extract()
                     .response();
@@ -952,7 +953,7 @@ public class RnipSteps {
     public static Response getInformationAboutAllReceiptsWithAGivenPaymentIdentifierInTheRnipSystem(String paymentId, int httpStatusCode) {
         return step("Получить информацию документов обо всех квитанциях с заданным идентификатором платежа в системе РНИП", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_QUITTANCE_RNIP_PAYMENT.getPath() + paymentId)
+                    .get(RNIP_QUITTANCE_RNIP_PAYMENT.getUrl() + paymentId)
                     .then()
                     .extract()
                     .response();
@@ -964,7 +965,7 @@ public class RnipSteps {
     public static Response getInformationAboutAllReceiptsWithAGivenPayerId(String payerIdentifier, int httpStatusCode) {
         return step("Получить информацию документов обо всех квитанциях с заданным идентификатором плательщика в системе рнип", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_QUITTANCE_PAYER.getPath() + payerIdentifier)
+                    .get(RNIP_QUITTANCE_PAYER.getUrl() + payerIdentifier)
                     .then()
                     .extract()
                     .response();
@@ -976,7 +977,7 @@ public class RnipSteps {
     public static Response getInformationAboutAllReceiptsWithASpecifiedUniqueAccrualIdentifierUin(String uin, int httpStatusCode) {
         return step("Получить информацию документов обо всех квитанциях с заданным уникальным идентификатором начисления(УИН) в системе рнип", () -> {
             Response response = givenServiceUser()
-                    .get(RNIP_QUITTANCE_CHARGE_UIN.getPath() + uin)
+                    .get(RNIP_QUITTANCE_CHARGE_UIN.getUrl() + uin)
                     .then()
                     .extract()
                     .response();

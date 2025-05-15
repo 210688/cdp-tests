@@ -1,7 +1,7 @@
 package helpers.junit.annotations;
 
+import helpers.junit.DefectExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
-import ru.mos.smart.helpers.junit.DefectExtension;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

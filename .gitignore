@@ -31,7 +31,7 @@ bin/
 out/
 logs/
 target/
-src/test/resources/config/
+**/src/test/resources/config/
 .classpath
 .project
 .settings

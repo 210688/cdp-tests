@@ -1,17 +1,19 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.idpReg.IdpRegApiSteps;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.api.steps.cdp.idpReg.IdpRegApiSteps;
-import ru.mos.smart.helpers.annotations.Layer;
 
+
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
-import static ru.mos.smart.data.enums.DocumentValueProvider.getDocumentValue;
-import static ru.mos.smart.helpers.utils.FileUtils.readStringFromFile;
+import static utils.FileUtils.readStringFromFile;
+
 
 @Epic("OASI")
 @Feature("CDP")

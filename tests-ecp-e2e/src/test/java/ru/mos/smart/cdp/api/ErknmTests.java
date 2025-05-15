@@ -17,6 +17,7 @@ import static api.steps.cdp.erknm.ErknmApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessage.*;
 import static utils.FileUtils.readStringFromFile;
 
 

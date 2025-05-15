@@ -2,7 +2,6 @@ package data.endpoints;
 
 import lombok.Getter;
 
-@Getter
 public enum DsssignEndpoint {
 
     DSSSIGN_API_V1_USER("app/sys/dsssign/api/v1/admin/user/"),
@@ -17,4 +16,7 @@ public enum DsssignEndpoint {
     DsssignEndpoint(String url) {
         this.url = url;
     }
+    public String getUrl() {
+        return url;
     }
+}

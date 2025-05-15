@@ -7,6 +7,8 @@ import models.cdp.mail.MailModel;
 import java.io.File;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.Endpoints.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;

@@ -1,5 +1,6 @@
 package ru.mos.smart.cdp.api;
 
+import helpers.dictionary.DictionaryHelper;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
@@ -17,10 +18,12 @@ import java.io.File;
 
 import static api.steps.cdp.bus.BusApiSteps.checkErrorMessageDict;
 import static api.steps.cdp.bus.BusApiSteps.navigatorDirectoryViaThePOSTMethod;
+import static api.steps.cdp.dictionary.DictionarySteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static models.cdp.dicts.DictionaryDataResponse.*;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
+import static utils.ErrorMessage.REQUIRED_REQUEST_BODY_IS_EMPTY;
 import static utils.SoftAssertUtils.assertAll;
 
 

@@ -5,8 +5,7 @@ import models.cdp.gateway.GatewayData;
 import models.cdp.profileUser.UserAttributes;
 import org.assertj.core.api.SoftAssertions;
 
-import static authorization.spec.AuthSpec.APPLICATION_URL;
-import static authorization.spec.AuthSpec.givenServiceUser;
+import static authorization.spec.AuthSpec.*;
 import static data.endpoints.Endpoints.AUTH_ENDPOINT;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -19,7 +18,7 @@ public class GatewaySteps {
     public static UserAttributes getCurrentUserInformation(int httpStatusCode) {
         return (step("Получить информацию о текущем пользователе", () -> {
             Response response = givenServiceUser()
-                    .get(AUTH_ENDPOINT)
+                    .get(AUTH_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -30,7 +29,7 @@ public class GatewaySteps {
     public static GatewayData getCurrentUserInformationWithPostMethod(int httpStatusCode) {
         return step("Получить информацию о текущем пользователе", () -> {
             Response response = givenServiceUser()
-                    .post(AUTH_ENDPOINT)
+                    .post(AUTH_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -40,9 +39,9 @@ public class GatewaySteps {
 
     public static GatewayData checkTheActuatorWithoutAuthorization(int httpStatusCode) {
         return step("Проверить актуатор без авторизации", () -> {
-            Response response = requestWithoutAuthorization()
+            Response response = givenNoAuth()
                     .baseUri(APPLICATION_URL)
-                    .get(AUTH_ENDPOINT)
+                    .get(AUTH_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

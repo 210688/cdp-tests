@@ -3,7 +3,6 @@ package api.steps.cdp.catalogs;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
-import io.restassured.specification.RequestSpecification;
 import models.cdp.catalog.CatalogDoc;
 import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
 import models.cdp.catalog.catalogCsv.CsvBuild;
@@ -12,13 +11,13 @@ import org.assertj.core.api.Assertions;
 import java.io.File;
 import java.nio.file.Files;
 
-import static authorization.spec.AuthSpec.createSpecForUser;
+import static authorization.spec.AuthSpec.givenAuthUser;
+import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.*;
 import static data.endpoints.ChedEndpoint.CHED_CRUD_PATCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
-import static io.restassured.RestAssured.given;
 import static java.lang.String.format;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -27,17 +26,6 @@ import static utils.SoftAssertUtils.softAssertions;
 
 public class CatalogSteps {
 
-    private static final RequestSpecification specServiceUser = createSpecForUser(4);
-
-    private static RequestSpecification givenServiceUser() {
-        return given(specServiceUser);
-    }
-
-    private static final RequestSpecification specAuthUser = createSpecForUser(4);
-
-    private static RequestSpecification givenAuthUser() {
-        return given(specAuthUser);
-    }
 
     /**
      * Запрос на получение информации о каталоге

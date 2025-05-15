@@ -1,12 +1,13 @@
 package api.steps.cdp.jdbc;
 
+import helpers.postgres.ConnectPostgresql;
 import org.junit.jupiter.api.Assertions;
-import ru.mos.smart.helpers.postgres.ConnectPostgresql;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+
 import static io.qameta.allure.Allure.step;
 
 

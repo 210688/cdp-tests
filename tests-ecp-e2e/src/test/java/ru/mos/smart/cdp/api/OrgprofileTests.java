@@ -1,23 +1,24 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.orgprofile.OrgprofileApiSteps;
+import helpers.junit.annotations.Defect;
+import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.orgprofile.OrgprofileAtribut;
+import models.cdp.orgprofile.OrgprofileUpdate;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.api.steps.cdp.orgprofile.OrgprofileApiSteps;
-import ru.mos.smart.helpers.annotations.Defect;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.helpers.annotations.OnPreprodAndStageOnly;
-import ru.mos.smart.models.orgprofile.OrgprofileAtribut;
-import ru.mos.smart.models.orgprofile.OrgprofileUpdate;
 
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
-import static ru.mos.smart.data.enums.DocumentValueProvider.getDocumentValue;
-import static ru.mos.smart.helpers.utils.FileUtils.readStringFromFile;
-import static ru.mos.smart.testutils.AssertionJsonUtils.JsonAssertions.checkJsonEquality;
-import static ru.mos.smart.testutils.AssertionJsonUtils.JsonAssertions.checkXmlEquality;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.AssertionUtils.JsonAssertions.checkXmlEquality;
+import static utils.FileUtils.readStringFromFile;
+
 
 @Epic("OASI")
 @Feature("CDP")

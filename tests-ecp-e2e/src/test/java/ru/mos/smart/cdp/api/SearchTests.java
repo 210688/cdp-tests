@@ -1,27 +1,28 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.solr.SolrSteps;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.api.steps.cdp.solr.SolrSteps;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.models.search.GeneralSearchRequest;
-import ru.mos.smart.models.search.SearchData;
-import ru.mos.smart.models.solr.CoresAndTypes;
+
+import models.cdp.search.GeneralSearchRequest;
+import models.cdp.search.SearchData;
+import models.cdp.solr.CoresAndTypes;
 
 import java.util.List;
 
+import static api.steps.cdp.solr.SolrSteps.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
-import static ru.mos.smart.api.steps.cdp.solr.SolrSteps.*;
-import static ru.mos.smart.data.enums.DocumentValueProvider.getDocumentValue;
-import static ru.mos.smart.helpers.utils.FileUtils.readStringFromFile;
-import static ru.mos.smart.testutils.AssertionJsonUtils.JsonAssertions.checkJsonEquality;
-import static ru.mos.smart.utils.ErrorMessage.POST_NOT_SUPPORTED;
-import static ru.mos.smart.utils.SoftAssertUtils.assertAll;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessage.POST_NOT_SUPPORTED;
+import static utils.FileUtils.readStringFromFile;
+import static utils.SoftAssertUtils.assertAll;
 
 @Epic("OASI")
 @Feature("CDP")

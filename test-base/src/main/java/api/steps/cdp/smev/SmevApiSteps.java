@@ -5,17 +5,19 @@ import models.cdp.smev.SmevModel;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.*;
+import static data.endpoints.SmevEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.FileUtils.readFileToString;
 
 
 public class SmevApiSteps {
     public static void checkListSmevDocuments(int httpStatusCode) {
         step("Получить список поддерживаемых типов запросов", () -> {
             Response response = givenServiceUser()
-                    .get(SMEV_ENDPOINT)
+                    .get(SMEV_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -26,7 +28,7 @@ public class SmevApiSteps {
         return step("Создать запрос БР", () -> {
             Response response = givenServiceUser()
                     .body("src/test/resources/filesForTest/smev")
-                    .post(SMEV_REQUESTS_CREATE)
+                    .post(SMEV_REQUESTS_CREATE.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -46,7 +48,7 @@ public class SmevApiSteps {
     public static SmevModel getAListOfSupportedRequestTypesWithThePostMethod(int httpStatusCode) {
         return step("Получить список поддерживаемых типов запросов с методом POST", () -> {
             Response response = givenServiceUser()
-                    .post(SMEV_ENDPOINT)
+                    .post(SMEV_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

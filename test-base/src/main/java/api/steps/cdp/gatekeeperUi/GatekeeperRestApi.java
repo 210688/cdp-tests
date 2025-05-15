@@ -6,9 +6,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.gatekeeperUi.GatekeeperUi;
 
+import static authorization.spec.AuthSpec.givenNoAuth;
 import static config.ConfigHelper.getApplicationUrl;
 import static config.ConfigHelper.getWebUrl;
-import static data.endpoints.Endpoints.SG_ACTUATOR_INFO;
+import static data.endpoints.Endpoints.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -20,7 +21,7 @@ public class GatekeeperRestApi {
 
     public static Response getExecuteARequestWithoutAuthorization(int httpStatusCode) {
         return step("Получение статусов регистрации пользователей", () -> {
-            Response response = requestWithoutAuthorization()
+            Response response = givenNoAuth()
                     .baseUri(WEB_URL)
                     .get(EXECUTIONG_A_REQUEST_WITHOUT_AUTHORIZATION.getUrl())
                     .then()
@@ -33,7 +34,7 @@ public class GatekeeperRestApi {
 
     public static GatekeeperUi acceptanceOfPSUSExecutingARequestWithoutAuthorization(int httpStatusCode) {
         return step("Выполнить запрос без авторизации", () -> {
-            Response response = requestWithoutAuthorization()
+            Response response = givenNoAuth()
                     .baseUri(WEB_URL)
                     .post(EXECUTIONG_A_REQUEST_WITHOUT_AUTHORIZATION.getUrl())
                     .then()
@@ -53,7 +54,7 @@ public class GatekeeperRestApi {
 
     public static GatekeeperUi domainAuthUserRequestWithoutAuthorization(int httpStatusCode) {
         return step("Выполнить запрос без авторизации", () -> {
-            Response response = requestWithoutAuthorization()
+            Response response = givenNoAuth()
                     .baseUri(APPLICATION_URL)
                     .get(DOMAIN_AUTH_USER.getUrl())
                     .then()
@@ -74,8 +75,8 @@ public class GatekeeperRestApi {
 
     public static void checkTheFunctionalityOfTheServiceGatewayService(int httpStatusCode) {
         step("Проверить работоспособность сервиса service-gateway", () -> {
-            Response response = getAuthorizationBase64()
-                    .get(SG_ACTUATOR_INFO)
+            Response response = givenNoAuth()
+                    .get(SG_ACTUATOR_INFO.getUrl())
                     .then()
                     .extract()
                     .response();

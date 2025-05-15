@@ -16,6 +16,8 @@ import org.junit.jupiter.api.Test;
 import static api.steps.cdp.bus.BusApiSteps.*;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
+import static utils.ErrorMessage.REQUIRED_REQUEST_BODY_IS_EMPTY;
+import static utils.ErrorMessageApi.PUBMESSAGE_NOT_FOUND;
 
 @Epic("OASI")
 @Feature("CDP")

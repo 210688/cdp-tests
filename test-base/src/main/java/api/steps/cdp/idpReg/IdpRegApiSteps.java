@@ -9,15 +9,12 @@ import static data.endpoints.Endpoints.IDP_REG_FIRST_LOGIN_FLOW;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static ru.mos.smart.api.AuthorizationRequestToken.getAuthorizationToken;
-import static ru.mos.smart.api.steps.base.BaseApiSteps.checkStatusCode;
-import static ru.mos.smart.data.endpoints.Endpoints.IDP_REG_FIRST_LOGIN_FLOW;
 
 public class IdpRegApiSteps {
     public static Response firstLoginFlow(int httpStatusCode) {
         return step("Первый поток входа в систему", () -> {
             Response response = givenServiceUser()
-                    .get(IDP_REG_FIRST_LOGIN_FLOW)
+                    .get(IDP_REG_FIRST_LOGIN_FLOW.getUrl())
                     .then()
                     .extract()
                     .response();

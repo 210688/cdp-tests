@@ -27,7 +27,7 @@ public class EventmanagerApiSteps {
     public static Response getXsdSchema(int httpStatusCode) {
         return step("Получить xsd-схему по типу документа", () -> {
             Response response = givenServiceUser()
-                    .get(EVENTMANAGER_SCHEMA_DOCTYPE.getPath() + "SUBSCRIPTION")
+                    .get(EVENTMANAGER_SCHEMA_DOCTYPE.getUrl() + "SUBSCRIPTION")
                     .then()
                     .extract()
                     .response();
@@ -50,7 +50,7 @@ public class EventmanagerApiSteps {
             String requestBody = FileUtils.readStringFromFile(getDocumentValue("EVENTMANAGER_BODY_JSON"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .post(EVENTMANAGER_CRUD_CREATE.getPath() + "SUBSCRIPTION" + "?flagReindex=true")
+                    .post(EVENTMANAGER_CRUD_CREATE.getUrl() + "SUBSCRIPTION" + "?flagReindex=true")
                     .then()
                     .extract()
                     .response();
@@ -62,7 +62,7 @@ public class EventmanagerApiSteps {
     public static EventmanagerCrud deleteDocumentOfSpecifiedType(String eventId, int httpStatusCode) {
         return step("Удалить документ заданного типа", () -> {
             Response response = givenServiceUser()
-                    .delete(EVENTMANAGER_CRUD_DELETE.getPath() + eventId + "?flagReindex=true")
+                    .delete(EVENTMANAGER_CRUD_DELETE.getUrl() + eventId + "?flagReindex=true")
                     .then()
                     .extract()
                     .response();
@@ -126,7 +126,7 @@ public class EventmanagerApiSteps {
         return step("Заархивировать подписку", () -> {
             Response response = givenServiceUser()
                     .body(subscriptionId)
-                    .put(EVENTMANAGER_ARCHIVESUBSCRIPTIONS.getPath() + subscriptionId)
+                    .put(EVENTMANAGER_ARCHIVESUBSCRIPTIONS.getUrl() + subscriptionId)
                     .then()
                     .extract()
                     .response();
@@ -179,7 +179,7 @@ public class EventmanagerApiSteps {
             String requestBody = FileUtils.readStringFromFile(getDocumentValue("EVENTMANAGER_СRUD_UPDATE_BODY"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .put(EXEL_CRUD_UPDATE.getPath() + anyDocumentTypeCode + "/" + id + "?flagReindex=" + "true&skipUnchanged=false")
+                    .put(EXEL_CRUD_UPDATE.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=" + "true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -191,7 +191,7 @@ public class EventmanagerApiSteps {
     public static Response getTheNumberOfDocumentsWithTheGivenType(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить количество документов с заданным типом \"SUBSCRIPTION\"", () -> {
             Response response = givenServiceUser()
-                    .get(EVENTMANAGER_CRUD_COUNT.getPath() + anyDocumentTypeCode)
+                    .get(EVENTMANAGER_CRUD_COUNT.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
@@ -213,7 +213,7 @@ public class EventmanagerApiSteps {
     public static Response getTheReceiveDocumentSpecifiedByIdentifier(String anyDocumentTypeCode, String documentId, int httpStatusCode) {
         return step("Проверить, что получаем документ \"SUBSCRIPTION\" заданного типа по идентификатору", () -> {
             Response response = givenServiceUser()
-                    .get(DOCUMENT_SPECIFIED_BY_IDENTIFIER.getPath() + anyDocumentTypeCode + "/" + documentId)
+                    .get(DOCUMENT_SPECIFIED_BY_IDENTIFIER.getUrl() + anyDocumentTypeCode + "/" + documentId)
                     .then()
                     .extract()
                     .response();
@@ -222,11 +222,10 @@ public class EventmanagerApiSteps {
         });
     }
 
-
     public static Response getDescriptionsOfAllDocumentTypes(int httpStatusCode) {
         return step("Получить описания всех типов документов", () -> {
             Response response = givenServiceUser()
-                    .get(EVENTMANAGER_DOCUMENT_TYPES_ALL.getPath())
+                    .get(EVENTMANAGER_DOCUMENT_TYPES_ALL.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -238,7 +237,7 @@ public class EventmanagerApiSteps {
     public static Response getDescriptionsOfDocumentTypeSubscription(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить описания типа документа \"SUBSCRIPTION\"", () -> {
             Response response = givenServiceUser()
-                    .get(EVENTMANAGER_DOCUMENT_TYPES_ANY_DOCUMENT_TYPE_CODE.getPath() + anyDocumentTypeCode)
+                    .get(EVENTMANAGER_DOCUMENT_TYPES_ANY_DOCUMENT_TYPE_CODE.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
@@ -252,7 +251,7 @@ public class EventmanagerApiSteps {
             File requestMessage = new File(getDocumentValue("EVENTMANAGER_CREATE_SUBSCRIPTION_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(EVENTMANAGER_CREATE_SUBSCRIPTION.getPath())
+                    .post(EVENTMANAGER_CREATE_SUBSCRIPTION.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -265,7 +264,7 @@ public class EventmanagerApiSteps {
         return step("Создать объект подписки", () -> {
             Response response = givenServiceUser()
                     .body(regAttributesSubscription)
-                    .post(EVENTMANAGER_CREATE_SUBSCRIPTION.getPath())
+                    .post(EVENTMANAGER_CREATE_SUBSCRIPTION.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -336,7 +335,7 @@ public class EventmanagerApiSteps {
         return step("Заархивировать подписку", () -> {
             Response response = givenServiceUser()
                     .body("{}")
-                    .put(EVENTMANAGER_ARCHIVE_SUBSCRIPTION.getPath() + subscriptionId)
+                    .put(EVENTMANAGER_ARCHIVE_SUBSCRIPTION.getUrl() + subscriptionId)
                     .then()
                     .extract()
                     .response();
@@ -348,7 +347,7 @@ public class EventmanagerApiSteps {
     public static EventmanagerCrud deleteADocumentOfTheSpecifiedTypeSubscription(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Удалить документ заданного типа \"SUBSCRIPTION\"", () -> {
             Response response = givenServiceUser()
-                    .delete(EVENTMANAGER_CRUD_DELETE_SUBSCRIPTION.getPath() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .delete(EVENTMANAGER_CRUD_DELETE_SUBSCRIPTION.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
                     .then()
                     .extract()
                     .response();
@@ -370,7 +369,7 @@ public class EventmanagerApiSteps {
     public static FilestoreData deleteDocumentOfSpecifiedTypeAgainSubscription(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Удалить документ заданного типа повторно \"SUBSCRIPTION\"", () -> {
             Response response = givenServiceUser()
-                    .delete(EVENTMANAGER_CRUD_DELETE_SUBSCRIPTION.getPath() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .delete(EVENTMANAGER_CRUD_DELETE_SUBSCRIPTION.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
                     .then()
                     .extract()
                     .response();
@@ -382,7 +381,7 @@ public class EventmanagerApiSteps {
     public static void checkDeleteDocumentOfSpecifiedTypeById(String documentTypeCode, String id, int httpStatusCode) {
         Response response = step("Поиск документа заданного типа по идентификатору после удаления", () ->
                 givenServiceUser()
-                        .get(String.format("%s%s/%s", DOCUMENT_SPECIFIED_BY_IDENTIFIER.getPath(), documentTypeCode, id))
+                        .get(String.format("%s%s/%s", DOCUMENT_SPECIFIED_BY_IDENTIFIER.getUrl(), documentTypeCode, id))
                         .then()
                         .extract()
                         .response()

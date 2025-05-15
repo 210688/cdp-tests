@@ -1,8 +1,5 @@
 package data.endpoints;
 
-import lombok.Getter;
-
-@Getter
 public enum AccessEndpoint {
 
     USER_LIST("app/sys/access/request/availableForTSUserList/"),
@@ -12,11 +9,15 @@ public enum AccessEndpoint {
     ACCESS_CRUD_UPDATE_ID("app/sys/access/crud/update/"),
     ACCESS_CRUD_PATCH_ID("app/sys/access/crud/patch/"),
     ACCESS_CRUD_PATCH_ID_PATCH("app/sys/access/crud/patch/"),
-    ACCESS_ROLENAME ( "app/sys/access/request/availableForTSRolesList/");
+    ACCESS_ROLENAME("app/sys/access/request/availableForTSRolesList/");
 
     private final String url;
 
     AccessEndpoint(String url) {
         this.url = url;
+    }
+
+    public String getUrl() {
+        return url;
     }
 }

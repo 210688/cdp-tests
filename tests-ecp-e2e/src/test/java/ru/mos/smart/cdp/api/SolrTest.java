@@ -1,21 +1,23 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.solr.SolrSteps;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.api.steps.cdp.solr.SolrSteps;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.models.solr.SolrModel;
-import ru.mos.smart.pages.cdp.api.SolrPage;
 
+import models.cdp.solr.SolrModel;
+import pages.cdp.api.SolrPage;
+
+
+import static api.steps.cdp.solr.SolrSteps.checkGeneralSearch;
+import static api.steps.cdp.solr.SolrSteps.checkMessageFromServer;
+import static data.enums.ResponseFromServer.JSON_PARSE_ERROR;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
-import static ru.mos.smart.api.steps.cdp.solr.SolrSteps.checkGeneralSearch;
-import static ru.mos.smart.api.steps.cdp.solr.SolrSteps.checkMessageFromServer;
-import static ru.mos.smart.data.enums.ResponseFromServer.JSON_PARSE_ERROR;
 
 @Epic("OASI")
 @Feature("CDP")

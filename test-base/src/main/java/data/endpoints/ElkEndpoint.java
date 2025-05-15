@@ -2,7 +2,7 @@ package data.endpoints;
 
 import lombok.Getter;
 
-@Getter
+
 public enum ElkEndpoint {
 
     ELK_DOCUMENT_TYPES_ALL("app/sys/elk/documentTypes/all/"),
@@ -12,5 +12,9 @@ public enum ElkEndpoint {
 
     ElkEndpoint(String url) {
         this.url = url;
+    }
+
+    public String getUrl() {
+        return url;
     }
 }

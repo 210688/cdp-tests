@@ -1,8 +1,7 @@
 package api.steps.cdp.management;
 
 import io.restassured.response.Response;
-import ru.mos.smart.models.management.ManagementAttribute;
-import ru.mos.smart.models.management.ManagementDocument;
+import models.cdp.management.ManagementAttribute;
 
 import javax.mail.Folder;
 import javax.mail.Message;
@@ -12,15 +11,11 @@ import java.io.File;
 import java.util.Properties;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.Endpoints.MANAGEMENT_CRUD_PATCH_ID;
-import static data.endpoints.Endpoints.MANAGEMENT_CRUD_UODATE;
+
+import static data.endpoints.ManagementEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
-import static ru.mos.smart.api.AuthorizationRequestToken.getAuthorizationToken;
-import static ru.mos.smart.api.steps.base.BaseApiSteps.checkStatusCode;
-import static ru.mos.smart.data.endpoints.Endpoints.*;
-import static ru.mos.smart.data.enums.DocumentValueProvider.getDocumentValue;
 
 public class ManagementApiSteps {
     public static Response updateDocumentDataOfAGivenTypeViaPartial(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
@@ -53,7 +48,7 @@ public class ManagementApiSteps {
 
     public static ManagementAttribute updateDocumentOfSpecifiedTypeUserRegRequestFull(ManagementAttribute atributManagement, String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить документ заданного типа \"USER-REG-REQUEST\" (полное)", () -> {
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", MANAGEMENT_CRUD_UODATE, anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", MANAGEMENT_CRUD_UPDATE, anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(atributManagement)
                     .put(url)

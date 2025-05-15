@@ -1,31 +1,34 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.mdm.UsersCountApiSteps;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Defect;
+import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.mdm.MessageErrorUserRegistration;
+import models.cdp.mdm.UsersCountItem;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.api.steps.cdp.mdm.UsersCountApiSteps;
-import ru.mos.smart.helpers.annotations.Comment;
-import ru.mos.smart.helpers.annotations.Defect;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.helpers.annotations.OnPreprodAndStageOnly;
-import ru.mos.smart.models.mdm.MessageErrorUserRegistration;
-import ru.mos.smart.models.mdm.UsersCountItem;
-import ru.mos.smart.utils.FileDownloadManager;
+import utils.FileDownloadManager;
+
 
 import java.util.List;
 
+import static api.steps.cdp.mail.MailSteps.checkMessageFromServer;
+import static api.steps.cdp.mdm.MdmSteps.*;
+import static api.steps.cdp.mdm.UsersCountApiSteps.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static org.apache.http.HttpStatus.*;
-import static ru.mos.smart.api.steps.cdp.mdm.MdmSteps.*;
-import static ru.mos.smart.api.steps.cdp.mdm.UsersCountApiSteps.*;
-import static ru.mos.smart.data.enums.DocumentValueProvider.getDocumentValue;
-import static ru.mos.smart.helpers.filestore.FileStoreHelper.clearTempDirectory;
-import static ru.mos.smart.helpers.utils.FileUtils.readStringFromFile;
-import static ru.mos.smart.testutils.AssertionJsonUtils.JsonAssertions.checkJsonEquality;
-import static ru.mos.smart.utils.ErrorMessage.CREATE_DATE_FORM_REQUIRED;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessage.CREATE_DATE_FORM_REQUIRED;
+import static utils.FileUtils.readStringFromFile;
+
 
 @Epic("OASI")
 @Feature("CDP")
@@ -58,7 +61,7 @@ public class MdmTests {
     void queryApiV1StatsUsersCountWithEmptyFields() {
         MessageErrorUserRegistration errorMessage = UsersCountApiSteps
                 .getTheNumberOfUserCreationsForASpecifiedPeriodWithEmptyFields(SC_BAD_REQUEST);
-        checkMessageFromServer(errorMessage, CREATE_DATE_FORM_REQUIRED.content); //TODO посмотреть ошибки
+       UsersCountApiSteps.checkMessageFromServer(errorMessage, CREATE_DATE_FORM_REQUIRED.content); //TODO посмотреть ошибки
     }
 
     @Test

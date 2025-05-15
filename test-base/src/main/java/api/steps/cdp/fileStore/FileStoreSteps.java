@@ -1,14 +1,19 @@
 package api.steps.cdp.fileStore;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
-import models.cdp.filestore.FileFolderData;
+import models.cdp.filestore.*;
+import models.cdp.filestore.fileAttrs.DeltaFileAttrs;
+import models.cdp.filestore.fileAttrs.FileAttrsResponse;
+import models.cdp.filestore.fileInfo.FilesInfoListResponse;
+import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
+import models.cdp.filestore.historyChangeFile.VersionHistoryResponse;
+import models.cdp.filestore.sign.attributes.CertAttrsItem;
+import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
+import models.cdp.filestore.sign.folderAttributes.FolderAttrResponse;
+import models.cdp.filestore.sign.infoForSign.SignAttrResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 
 import java.io.File;
 import java.nio.file.Files;
@@ -16,16 +21,24 @@ import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
 
+import static authorization.spec.AuthSpec.*;
+import static data.endpoints.FilestoreEndpoint.*;
+import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static helpers.BaseApiSteps.checkStatusCode;
+import static helpers.filestore.FilestoreEndpoints.Endpoints.*;
+import static helpers.filestore.FilestoreEndpoints.UrlGenerator.generateFullUrl;
+import static helpers.filestore.FilestoreEndpoints.UrlType.*;
+import static helpers.filestore.FilestoreGenerateEndpoints.*;
 import static io.qameta.allure.Allure.step;
-import static io.restassured.http.ContentType.MULTIPART;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
+import static utils.SoftAssertUtils.softAssertions;
 
 public class FileStoreSteps {
     private static final Logger logger = LoggerFactory.getLogger(FileStoreSteps.class);
-
 
 
     public static void getFileModificationHistory(FileFolderData fileAttributes, int httpStatusCode) {
@@ -73,7 +86,7 @@ public class FileStoreSteps {
             params.put("folderId", fileAttributes.getFolderId());
             params.put("systemCode", fileAttributes.getSystemCode());
 
-            RequestSpecification requestSpec = multipartRequestSpecification();
+            RequestSpecification requestSpec = givenServiceUserMultipart();
             Response response = requestSpec
                     .multiPart("file", file)
                     .multiPart("signature", signature)
@@ -91,7 +104,7 @@ public class FileStoreSteps {
     public static SignAttrResponseItem createSign(FileFolderData fileAttributes, File signature, int expectedStatusCode) {
         return step("Создать подпись", () -> {
             String createSign = generateFullUrl(SIGN, CREATE_SIGN, fileAttributes);
-            RequestSpecification requestSpec = multipartRequestSpecification();
+            RequestSpecification requestSpec = givenServiceUserMultipart();
             Response response = requestSpec
                     .multiPart("signature", signature)
                     .post(FILESTORE_ENDPOINT + createSign)
@@ -105,7 +118,7 @@ public class FileStoreSteps {
     public static SignAttrResponseItem saveSignature(FileFolderData fileAttributes, File signature, int httpStatusCode) {
         return step("Сохранить ЭП", () -> {
             String saveSignUrl = generateFullUrl(SIGN, SAVE_SIGN, fileAttributes);
-            RequestSpecification requestSpec = multipartRequestSpecification();
+            RequestSpecification requestSpec = givenServiceUserMultipart();
             Response response = requestSpec
                     .multiPart("signature", signature)
                     .post(FILESTORE_ENDPOINT + saveSignUrl)
@@ -148,7 +161,7 @@ public class FileStoreSteps {
             params.put("folderId", fileAttributes.getFolderId());
             params.put("systemCode", fileAttributes.getSystemCode());
 
-            RequestSpecification requestSpec = multipartRequestSpecification();
+            RequestSpecification requestSpec = givenServiceUserMultipart();
             Response response = requestSpec
                     .multiPart("file", file)
                     .multiPart("metadata", fileAttributes, "application/json")
@@ -164,7 +177,7 @@ public class FileStoreSteps {
     public static FilesInfoWrapperResponse getFindFileForParameters(FileFolderData fileAttributes, int httpStatusCode) {
         return step("Поиск файлов в папке по типу файлов", () -> {
             String findFiles = generateFullUrl(FILES, FIND_FILES_IN_FOLDER_BY_FILE_TYPE, fileAttributes);
-            RequestSpecification requestSpec = multipartRequestSpecification();
+            RequestSpecification requestSpec = givenServiceUserMultipart();
             Response response = requestSpec
                     .multiPart("metadata", fileAttributes, "application/json")
                     .get(FILESTORE_ENDPOINT + findFiles)
@@ -264,7 +277,7 @@ public class FileStoreSteps {
     public static Documents updateFile(FileFolderData fileAttributes, File file, int expectedStatusCode) {
         return step("Обновить файл в папке с существующем именем", () -> {
             String endpoint = generateUrlUpdateFile(fileAttributes);
-            RequestSpecification requestSpec = multipartRequestSpecification();
+            RequestSpecification requestSpec = givenServiceUserMultipart();
             Response response = requestSpec
                     .multiPart("file", file)
                     .post(FILESTORE_ENDPOINT + endpoint)
@@ -382,7 +395,7 @@ public class FileStoreSteps {
     public static Response getAllSignFiles(FileFolderData fileAttributes, int httpStatusCode) {
         return step("Получить все ЭП файла)", () -> {
             String endpoint = generateFullUrl(SIGN, VERIFY_SIGN_ALL, fileAttributes);
-            Response allSignFilesResponse = getAuthorizationToken()
+            Response allSignFilesResponse = givenAuthUser()
                     .get(FILESTORE_ENDPOINT + endpoint)
                     .then()
                     .extract().response();
@@ -394,7 +407,7 @@ public class FileStoreSteps {
     public static Response getListSignFiles(FileFolderData fileAttributes, int httpStatusCode) {
         return step("Получение списка ЭП файла)", () -> {
             String endpoint = generateFullUrl(SIGN, GET_LIST_SIGN_FILE, fileAttributes);
-            Response listSignFilesResponse = getAuthorizationToken()
+            Response listSignFilesResponse = givenAuthUser()
                     .get(FILESTORE_ENDPOINT + endpoint)
                     .then()
                     .extract().response();
@@ -905,6 +918,7 @@ public class FileStoreSteps {
             return response;
         });
     }
+
     public static Response deleteApiFolder(String folderId, String systemCode, int httpStatusCode) {
         return step("Удалить папку api", () -> {
             String url = String.format("%s/%s?errorIfNotEmpty=true&systemCode=%s", FILESTORE_V2_FOLDER_REMOVE, folderId, systemCode);

@@ -1,18 +1,17 @@
 package api.steps.cdp.reporter;
 
 import io.restassured.response.Response;
-import models.cdp.filestore.Documents;
 import models.cdp.filestore.reporter.ConverterData;
 import models.cdp.filestore.reporter.ConverterDataSave;
-import models.cdp.reporter.MorpherRequest;
 import models.cdp.reporter.ReporterModel;
+import models.cdp.reporter.document.Documents;
 import models.cdp.reporter.fileInfo.FileInfoResponse;
+import models.cdp.reporter.MorpherRequest;
 import models.cdp.reporter.pdf.AddPdfPageNumberOrLabel;
-import models.cdp.reporter.pdf.PdfPageRequest;
 import models.cdp.reporter.pdf.PdfPageResponse;
+import models.cdp.reporter.pdf.PdfPageRequest;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
-
 
 import java.util.List;
 import java.util.Map;

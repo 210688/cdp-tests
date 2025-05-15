@@ -2,10 +2,10 @@ package models.cdp.profileUser;
 
 import lombok.Getter;
 
-import static ru.mos.smart.utils.DataUtils.*;
-import static ru.mos.smart.utils.RandomSnils.generateRandomSnils;
-import static ru.mos.smart.utils.RandomUtils.getRandomStringText;
-import static ru.mos.smart.utils.RandomUtils.getRandomStringTextUi;
+import static utils.DataUtils.*;
+import static utils.RandomSnils.generateRandomSnils;
+import static utils.RandomUtils.getRandomStringText;
+import static utils.RandomUtils.getRandomStringTextUi;
 
 @Getter
 public class UserData {

@@ -13,6 +13,7 @@ import java.io.File;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.DsssignEndpoint.*;
 import static data.endpoints.Endpoints.*;
 import static data.enums.ResponseFromServer.DOCUMENT_INFO;
 import static data.enums.ResponseFromServer.OPERATION_NOT_FOUND;
@@ -29,7 +30,7 @@ public class DssSignApiSteps {
     public static DssSignProfile getSignUser(int httpStatusCode) {
         return (step("Получить данные из профиля пользователя для подписи", () -> {
             Response response = givenServiceUser()
-                    .get(DSSSIGN_ENDPOINT + "api/v1/profile")
+                    .get(DSSSIGN_ENDPOINT.getUrl() + "api/v1/profile")
                     .then()
                     .extract()
                     .response();
@@ -41,7 +42,7 @@ public class DssSignApiSteps {
     public static DssignData getSigningOperation(String id, int httpStatusCode) {
         return step("Получить операцию подписания", () -> {
             Response response = givenServiceUser()
-                    .get(DSSSIGN_ENDPOINT + "api/v1/admin/sign-transaction/" + id)
+                    .get(DSSSIGN_ENDPOINT.getUrl() + "api/v1/admin/sign-transaction/" + id)
                     .then()
                     .extract()
                     .response();
@@ -203,7 +204,7 @@ public class DssSignApiSteps {
     public static Response getUserById(String id, int httpStatusCode) {
         return step("Получить пользователя по id", () -> {
             Response response = givenServiceUser()
-                    .get(DSSSIGN_API_V1_ADMIN_USER_ID + id)
+                    .get(DSSSIGN_API_V1_ADMIN_USER_ID.getUrl() + id)
                     .then()
                     .extract()
                     .response();
@@ -234,7 +235,7 @@ public class DssSignApiSteps {
     }
 
     public static void checkThatTheProviderIsChanging(String expectedResponse, Response response) throws JsonProcessingException {
-        step("Проверить, что изменяняется провайдер", () -> {
+        step("Проверить, что изменяется провайдер", () -> {
             ObjectMapper mapper = new ObjectMapper();
             JsonNode expectedJson = mapper.readTree(expectedResponse);
             JsonNode actualJson = mapper.readTree(response.asString());
@@ -245,7 +246,7 @@ public class DssSignApiSteps {
     public static Response mySignatureProfile(int httpStatusCode) {
         return step("Мой профиль для подписи", () -> {
             Response response = givenServiceUser()
-                    .get(DSSSIGN_API_V1_PROFILE)
+                    .get(DSSSIGN_API_V1_PROFILE.getUrl())
                     .then()
                     .extract()
                     .response();
