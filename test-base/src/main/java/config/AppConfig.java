@@ -6,7 +6,7 @@ import org.aeonbits.owner.Config;
 @Config.Sources({
         "system:properties",
         "classpath:config/${environment}.properties",
-        "file:/opt/platform/config/${environment}.properties"
+        "file:/opt/platform/config/${environment}.properties",
 })
 
 public interface AppConfig extends Config {

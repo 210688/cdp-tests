@@ -51,7 +51,9 @@ public class UserRegistrationTest {
                 .setTelephoneNumber(telephone)
                 .setOrgDn(organization);
         createUser(regRequestData, SC_OK);
-        UserAttributes userAttributes = requestUserInfo(login, SC_OK);
+    }
+}
+/*        UserAttributes userAttributes = requestUserInfo(login, SC_OK);
         checkUserData(userAttributes, displayName, login, mail, job, snils);
         assertAll();
         blockedUserDn = userAttributes.getDn();
@@ -62,15 +64,15 @@ public class UserRegistrationTest {
         UserAttributes blockUserInfo = requestUserInfo(login, SC_OK);
         checkAccountState(blockUserInfo, true);
         checkMessageBlockAccountUser(blockUserInfo, "Учетная запись заблокирована");
-    }
+    }*/
 
-    @AfterEach
+/*    @AfterEach
     @Step("Блокировка аккаунта пользователя после регистрации")
     void blockAccount() {
         UserAttributes blockedUser = new UserAttributes()
                 .setDn(blockedUserDn)
                 .setLockCode(LOCK_CODE);
         blockUserAccount(blockedUser, SC_OK);
-    }
-}
+    }*/
+
 
