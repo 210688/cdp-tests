@@ -32,7 +32,7 @@ out/
 logs/
 target/
 **/src/test/resources/config/
-**/src/maim/resources/config/
+**/src/main/resources/config/
 .classpath
 .project
 .settings
