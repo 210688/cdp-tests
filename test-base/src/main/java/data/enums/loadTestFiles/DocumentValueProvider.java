@@ -315,6 +315,9 @@ public class DocumentValueProvider {
         stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
         stageValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         stageValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
+        stageValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTest/catalogs/catalog_document_types_all/response.json");
+        stageValues.put("ACCESS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/access/access_document_types_all/response.json");
+        stageValues.put("USERPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTest/userprofile/userprofile_document_types_all/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -617,6 +620,9 @@ public class DocumentValueProvider {
         preProdValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
         preProdValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         preProdValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
+        preProdValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTest/catalogs/catalog_document_types_all/response.json");
+        preProdValues.put("ACCESS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTest/access/access_document_types_all/response.json");
+        preProdValues.put("USERPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/userprofile/userprofile_document_types_all/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -883,6 +889,9 @@ public class DocumentValueProvider {
         prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
         prodValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         prodValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
+        prodValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/catalogs/catalog_document_types_all/response.json");
+        prodValues.put("ACCESS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTest/access/access_document_types_all/response.json");
+        prodValues.put("USERPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTest/userprofile/userprofile_document_types_all/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

@@ -563,6 +563,22 @@ public class CatalogsTest {
         );
     }
 
+    @Test
+    @AllureId("24774")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить описание всех типов документов \"CATALOGS\"")
+    @Description("Проверить получение описания всех типов документов \"CATALOGS\"")
+    void getDescriptionAllTypesOfDocumentsCatalogs () {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE"));
+        Response response = CatalogSteps.getDescriptionAllTypesOfDocumentsCatalogs(SC_OK);
+        checkJsonEquality("Проверить получение описания всех типов документов \"CATALOGS\"",
+                expectedResponse, response);
+    }
+
     private CatalogAttributs createCatalogAttributs(String documentId, int code, String name, int total, String sourceId) {
         CatalogDictionary catalogDictionary = new CatalogDictionary()
                 .setId(documentId)
