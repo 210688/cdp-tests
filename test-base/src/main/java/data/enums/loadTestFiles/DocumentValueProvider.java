@@ -313,7 +313,7 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_SIGN_ALL_ID", "c5d5fef9-c266-49ef-a0b3-1694905f597e");
         stageValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/stage/response.json");
         stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
-        stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTest/reporter/v1_morpher_abbr/response.json");
+        stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTest/reporter/v1_morpher_abbr/response/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
