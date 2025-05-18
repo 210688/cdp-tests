@@ -1,0 +1,270 @@
+package ru.mos.smart.cdp.ui;
+
+import data.enums.QuickLinksBlock;
+import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.UserParameter;
+import io.qameta.allure.*;
+import models.user.LoadTestUser;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+import ru.mos.smart.helpers.annotations.Comment;
+import ru.mos.smart.helpers.annotations.Layer;
+import ru.mos.smart.helpers.annotations.UserParameter;
+import ru.mos.smart.models.LoadTestUser;
+import ru.mos.smart.tests.TestBase;
+import utils.testBase.CdpTestBase;
+
+import static data.enums.QuickLinksBlock.LINKS;
+import static data.enums.QuickLinksBlock.NAME;
+import static ru.mos.smart.data.enums.QuickLinksBlock.LINKS;
+import static ru.mos.smart.data.enums.QuickLinksBlock.NAME;
+import static ru.mos.smart.utils.DataUtils.generateRandomNegativePassword;
+import static ru.mos.smart.utils.DataUtils.generateRandomUsername;
+import static ru.mos.smart.utils.ErrorMessage.*;
+import static utils.DataUtils.generateRandomNegativePassword;
+import static utils.DataUtils.generateRandomUsername;
+import static utils.ErrorMessage.*;
+
+@Epic("OASI")
+@Feature("CDP")
+@Story("AUTH")
+public class LoginTests extends CdpTestBase {
+    @Test()
+    @Comment("Ждём новую тестовую учетную запись СУДИР")
+    @AllureId("21204")
+    @Owner("Soldatov")
+    @Layer("ui")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
+    @DisplayName("Авторизоваться как госслужащий c неверным  логином")
+    @Description("Проверить, что при вводе неправильного логина приходит сообщение \"Введен некорректный логин или" +
+            " пароль или ваша учетная запись заблокирована\"")
+    void checkAuthorizationWrongLogin() {
+        String username = generateRandomUsername();
+        String password = "Sudir123";
+        loginPage.openAutorizationPageWithGosSudir()
+                .mainAuthInSudirGos(username, password)
+                .checkMessageWrongPasswordOrName(WRONG_NAME_OR_PASSWORD_SUDIR.content);
+    }
+
+    @Test()
+    @AllureId("21227")
+    @Owner("Soldatov")
+    @Layer("ui")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
+    @DisplayName("Авторизоваться как госслужащий c неверным паролем")
+    @Description("Проверить, что с неверным паролем приходит сообщение \"Введен некорректный логин или пароль или ваша" +
+            " учетная запись заблокирована\"")
+    void checkAuthorizationWrongPassword() {
+        String username = "79449440513";
+        String password = generateRandomNegativePassword();
+        loginPage.openAutorizationPageWithGosSudir()
+                .mainAuthInSudirGos(username, password)
+                .checkMessageWrongPasswordOrName(WRONG_NAME_OR_PASSWORD_SUDIR.content);
+
+    }
+
+    @Test()
+    @AllureId("21122")
+    @Owner("Soldatov")
+    @Layer("ui")
+    @UserParameter(24)
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
+    @DisplayName("Авторизоваться на портале с отсутствием любых прав на портале")
+    @Description("Проверить, что при авторизации если пользователь не имеет  любые права, " +
+            "то появляется сообщение -  \"Пользователь не имеет прав Read на объект репозитория с идентификатором 201\"")
+    void checkNotLoadFormMainPage() {
+        mainPage
+                .checkMessageErrorMainPage();
+    }
+
+    @Test
+    @AllureId("21179")
+    @Owner("Gordienko")
+    @Layer("ui")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
+    @DisplayName("Авторизоваться как госслужащий c пустым полем пароля")
+    @Description("Проверить, что при авторизации, если нажимаем кнопку \"Войти\" с пустым полем пароля возникает ошибка" +
+            " \"Введите пароль\"")
+    void checkAuthorizationWithEmptyPassword() {
+        String username = generateRandomUsername();
+        loginPage.openAutorizationPageWithGosSudir()
+                .mainAuthSudirWithoutPassword(username)
+                .checkMessageEnterPassword(ENTER_PASSWORD.content);
+
+    }
+
+    @Test
+    @AllureId("21177")
+    @Owner("Gordienko")
+    @Layer("ui")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth")})
+    @DisplayName("Авторизоваться с неверным логином в форме \"Восстановление пароля\"")
+    @Description("Проверить, что при авторизации ввода неверного логина выдаёт ошибку \"Пользователь не найден\"")
+    void checkingPasswordRecoveryWithIncorrectLogin() {
+        String login = "1";
+        loginPage
+                .openAutorizationPageWithLoginAndPassword()
+                .checkLoginPage()
+                .enterButtonLoginAndPassword()
+                .clickOnTheRecoverPasswordButton()
+                .enterAnIncorrectLoginInThePasswordRecoveryField(login)
+                .clickTheRestoreButton()
+                .checkTheErrorMessage(USER_IS_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("21174")
+    @Owner("Gordienko")
+    @Layer("ui")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
+    @DisplayName("Авторизоваться на странице авторизации с пустыми полями")
+    @Description("Проверить, что пользователь при авторизации с пустыми полями," +
+            " получает ошибку  \"Неправильное имя пользователя или пароль.\"")
+    void loginOnLoginPageWithEmptyFields() {
+        loginPage.openAutorizationPageWithLoginAndPassword()
+                .enterButtonLoginAndPassword()
+                .submitButtonErrorCredentials()
+                .checkErrorIncorrectUsernameOrPassword(WRONG_NAME_OR_PASSWORD.content);
+    }
+
+    @Test
+    @AllureId("21176")
+    @Owner("Gordienko")
+    @Layer("ui")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
+    @DisplayName("Авторизоваться на странице авторизации только c паролем")
+    @Description("Проверить, что при авторизации с одним паролем - пользователь получает ошибку" +
+            " \"Неправильное имя пользователя или пароль.\"")
+    void loginToTheAuthorizationPageWithAPasswordOnly() {
+        String password = "*****";
+        loginPage.openAutorizationPageWithLoginAndPassword()
+                .logInToTheLoginPageWithAPasswordOnly(password)
+                .checkErrorIncorrectUsernameOrPassword(WRONG_NAME_OR_PASSWORD.content);
+    }
+
+    @Test
+    @AllureId("21175")
+    @Owner("Gordienko")
+    @Layer("ui")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
+    @DisplayName("Авторизоваться на страницу авторизации только с логином")
+    @Description("Проверить, что при авторизации с одним логином - пользователь получает ошибку" +
+            " \"Неправильное имя пользователя или пароль.\"")
+    void loginToTheAuthorizationPageOnlyWithLogin() {
+        String username = "79449440513";
+        String password = "";
+        loginPage.openAutorizationPageWithLoginAndPassword()
+                .logInToTheLoginPageUsingOnlyYourLogin(username, password)
+                .checkErrorIncorrectUsernameOrPassword(WRONG_NAME_OR_PASSWORD.content);
+    }
+    @Test
+    @AllureId("20607")
+    @Comment("Добавить слипы без них тест падает")
+    @Owner("Gordienko")
+    @Layer("ui")
+    @UserParameter(1)
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("stage_preprod"), @Tag("platform")})
+    @DisplayName("Добавить быстрые ссылки в блок")
+    @Description("Проверить возможность добавления быстрых ссылок")
+    void quickLinksBlockShouldBeDisplayedAfterSuccessLogin() {
+        mainPage
+                .checkLoadBlockFormQuickLinks()
+                .clickOnThePencilButtonInTheQuickLinksBlock()
+                .fillInTheLinkField(LINKS)
+                .fillInTheNameField(NAME)
+                .clickTheSaveButton()
+                .clickTheCloseButton()
+                .waitForFormMainPage()
+                .checkTheLoadingOfTheBlockNamedName();
+
+    }
+
+    @Test
+    @AllureId("21259")
+    @Owner("Gordienko")
+    @Layer("ui")
+    @UserParameter(1)
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
+    @DisplayName("Удалить ссылку в блоке \"Быстрые ссылки\"")
+    @Description("Проверить, что удаляется ранее созданная ссылка и наименование ссылки")
+    void deleteALinkInTheQuickLinksBlock() {
+        mainPage
+                .checkLoadBlockFormQuickLinks()
+                .clickOnThePencilButtonInTheQuickLinksBlock()
+                .clickTheDeleteElementButton()
+                .clickTheYesDeleteButton()
+                .clickTheSaveButton()
+                .clickTheCloseButton()
+                .checkTheDisplayOfRecordsInABlock();
+    }
+
+    @Test
+    @AllureId("21260")
+    @Owner("Gordienko")
+    @Layer("ui")
+    @UserParameter(1)
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Добавить некорректные ссылки в блок \"Быстрые ссылки\"")
+    @Description("Проверить, что при добавлении некорректных ссылок - всплывает ошибка об предупреждении: \"Внимание\n" +
+            "Сохранение заблокировано формулами контроля: \"Ссылка на внешние ресурсы недопустима.\"")
+    void addIncorrectLinksToTheQuickLinksBlock() {
+        mainPage
+                .checkLoadBlockFormQuickLinks()
+                .clickOnThePencilButtonInTheQuickLinksBlock()
+                .enterAnIncorrectLinkInTheLinkField()
+                .clickTheSaveButton()
+                .checkTheErrorSavingIsBlockedByControlFormulas();
+    }
+
+    @Test
+    @AllureId("20335")
+    @Owner("Gordienko")
+    @Layer("ui")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
+            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform")})
+    @DisplayName("Авторизация на портале как госслужащий")
+    @Description("Проверить, что авторизация как гос. служащий проходит успешно!")
+    void authorizationOnThePortalAsACivilServant() {
+        LoadTestUser user = new LoadTestUser(29);
+        loginPage.openAutorizationPageWithGosSudir();
+        loginPage.mainAuthInSudirGos(user.getLogin(), user.getPassword());
+        loginSmsVerificationPage.verifyBySms(user.getPhone());
+        trustBrowserPage.trustBrowser();
+        loginPage.checkLoadMainPage();
+    }
+
+    @Test
+    @AllureId("20346")
+    @Owner("Gordienko")
+    @Layer("ui")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
+            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform")})
+    @DisplayName("Функции Back-channel Logout для внутреннего контура")
+    @Description("Проверить функцию Back-channel Logout для внутреннего контура")
+    void backchannelLogoutFunctionsForInnerLoop() {
+        LoadTestUser user = new LoadTestUser(29);
+        loginPage.openAutorizationPageWithGosSudir();
+        loginPage.mainAuthInSudirGos(user.getLogin(), user.getPassword());
+        loginSmsVerificationPage.verifyBySms(user.getPhone());
+        trustBrowserPage.trustBrowser();
+        loginPage.checkLoadMainPage();
+        loginPage.clickTheLogoutButtonOnTheMainPage();
+        loginPage.checkThatTheUserIsLoggedOutFromTheMainPage();
+    }
+}
+
+
