@@ -292,6 +292,22 @@ public class ReporterSteps {
         return step("Морфологические преобразования в ИОФ краткое", () -> {
             String endpoint = V1_MORPHER_ABBR_IOF.getUrl();
             Response response = givenServiceUser()
+                    .header("Host", "smart.test-dc-cloud2.passport.local")
+                    .body(morpherRequest)
+                    .post(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response morphologicalTransformationsOfTheIofBrieflyFromTheFio(MorpherRequest morpherRequest, int httpStatusCode) {
+        return step("Морфологические преобразования ИОФ кратко из ФИО", () -> {
+            String endpoint = V1_MORPHER_ABBR_IOF_ROM_FIO.getUrl();
+            Response response = givenServiceUser()
+                    .header("Host", "smart.test-dc-cloud2.passport.local")
                     .body(morpherRequest)
                     .post(endpoint)
                     .then()

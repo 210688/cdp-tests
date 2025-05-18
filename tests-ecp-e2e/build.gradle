@@ -71,8 +71,8 @@ compileTestJava {
 }
 tasks.withType(Test) {
     if (System.getProperty("environment") == null) {
-        //System.setProperty("environment", "stage")
-        System.setProperty("environment", "prod")
+        System.setProperty("environment", "stage")
+        //System.setProperty("environment", "prod")
         //System.setProperty("environment", "preprod")
     }
 
