@@ -26,7 +26,7 @@ import static utils.ErrorMessageApi.PUBMESSAGE_NOT_FOUND;
 @Story("BUS")
 public class BusTest {
 
-    private static final String TEMP_PATH = "C:/Users/gordi/IdeaProjects/cdp-tests/test-base/src/test/resources/filesForTest/directoryForTempFiles";
+    private static final String TEMP_PATH = "src/test/resources/filesForTests/directoryForTempFiles";
     private static final String FILE_NAME = "subscrMessagesReport_2025-05-07-07-39.xlsx";
 
     @Test
