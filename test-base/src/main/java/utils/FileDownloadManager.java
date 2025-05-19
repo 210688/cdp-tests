@@ -3,6 +3,8 @@ package utils;
 import io.restassured.response.Response;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 import org.slf4j.Logger;
@@ -143,6 +145,45 @@ public class FileDownloadManager {
                         .contains(expectedContent);
             } catch (IOException e) {
                 throw new RuntimeException("Ошибка при чтении DOCX файла: " + fileName, e);
+            }
+        });
+    }
+    // Проверять содержимое XLSX файла, если необходимо
+    public void checkXlsxFileContent(String fileName, String expectedContent) {
+        step("Проверить содержимое XLSX файла", () -> {
+            Path filePath = Path.of(downloadPath, fileName);
+            try (Workbook workbook = new XSSFWorkbook(filePath.toFile())) {
+                StringBuilder actualContentBuilder = new StringBuilder();
+
+                // Проходим по всем листам в рабочей книге
+                for (int i = 0; i < workbook.getNumberOfSheets(); i++) {
+                    Sheet sheet = workbook.getSheetAt(i);
+
+                    // Проходим по всем строкам в листе
+                    for (Row row : sheet) {
+                        for (Cell cell : row) {
+                            // Получаем текстовое содержимое ячейки
+                            if (cell.getCellType() == CellType.STRING) {
+                                actualContentBuilder.append(cell.getStringCellValue()).append(" ");
+                            }
+                        }
+                    }
+                }
+
+                // Удаляем лишние строки и пробелы
+                String actualContentResult = actualContentBuilder.toString().trim().replaceAll("\\s+", " ");
+                String expectedContentResult = expectedContent.trim().replaceAll("\\s+", " ");
+
+                logger.info("Содержимое файла:\n{}", actualContentResult);
+                logger.info("Ожидаемое содержимое:\n{}", expectedContentResult);
+
+                // Обновите проверку, если ожидаемое содержимое изменилось
+                assertThat(actualContentResult)
+                        .as("Содержимое файла не соответствует ожиданиям.")
+                        .contains(expectedContentResult);
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении XLSX файла: " + fileName, e);
             }
         });
     }

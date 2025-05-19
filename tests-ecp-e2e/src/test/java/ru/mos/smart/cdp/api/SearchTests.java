@@ -12,11 +12,13 @@ import org.junit.jupiter.api.Test;
 import models.cdp.search.GeneralSearchRequest;
 import models.cdp.search.SearchData;
 import models.cdp.solr.CoresAndTypes;
+import utils.FileDownloadManager;
 
 import java.util.List;
 
 import static api.steps.cdp.solr.SolrSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
@@ -28,6 +30,9 @@ import static utils.SoftAssertUtils.assertAll;
 @Feature("CDP")
 @Story("SEARCH")
 public class SearchTests {
+
+    private static final String TEMP_PATH = "src/main/resources/filesForTests/directoryForTempFiles";
+    private static final String FILE_NAME = "searchSettings_2025-05-06T12:00:45.709.xlsx";
 
     @Test
     @AllureId("21945")
@@ -132,5 +137,21 @@ public class SearchTests {
         Response response = SolrSteps.searchDocumentsByTypeUserprofileAndIdentifier(SC_OK);
         checkJsonEquality("Проверить, что получаем поиск документов по типу \"USERPROFILE\" и идентификатору",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24002")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp")})
+    @DisplayName("Выгрузить отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
+    @Description("Проверить, что  выгрузжается отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
+    void downloadReportOnSettingsOfDocumentType() {
+        String sanitizedFileName = SolrSteps.sanitize(SearchTests.FILE_NAME);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
+        Response response = SolrSteps.downloadReportOnSettingsOfDocumentType("EXTRAS_MANAGEMENT_USER-REG-REQUEST", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkXlsxFileContent(sanitizedFileName, "Код поля Имя поля в SOLR Тип поля Множественность Индексировать");
+        clearTempDirectory(TEMP_PATH);
     }
 }
