@@ -31,7 +31,7 @@ import static utils.SoftAssertUtils.assertAll;
 @Story("SEARCH")
 public class SearchTests {
 
-    private static final String TEMP_PATH = "src/main/resources/filesForTests/directoryForTempFiles";
+    private static final String TEMP_PATH = "C:/Users/gordi/IdeaProjects/cdp-tests/test-base/src/main/resources/filesForTests/directoryForTempFiles";
     private static final String FILE_NAME = "searchSettings_2025-05-06T12:00:45.709.xlsx";
 
     @Test
