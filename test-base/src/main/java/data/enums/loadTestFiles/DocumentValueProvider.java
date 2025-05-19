@@ -614,7 +614,7 @@ public class DocumentValueProvider {
         preProdValues.put("FILESTORE_V2_SIGN_ALL_ID", "1581c593-ad54-4c76-a75b-aff9fc3f779e");
         preProdValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/preprod/response.json");
         preProdValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
-        preProdValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTest/reporter/v1_morpher_abbr/response.json");
+        preProdValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -879,7 +879,7 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_SIGN_ALL_ID", "3aeb81c4-c36d-4bbf-bf05-63f2602bfb87");
         prodValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/prod/response.json");
         prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
-        prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTest/reporter/v1_morpher_abbr/response.json");
+        prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
