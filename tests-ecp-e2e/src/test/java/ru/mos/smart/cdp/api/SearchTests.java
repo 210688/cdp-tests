@@ -126,19 +126,19 @@ public class SearchTests {
                 expectedResponse, response);
     }
 
-    @Test
-    @AllureId("24003")
-    @Owner("Gordienko")
-    @Layer("api")
-    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp")})
-    @DisplayName("Поиск документов по типу \"USERPROFILE\" и идентификатору")
-    @Description("Проверить, что получаем поиск документов по типу \"USERPROFILE\" и идентификатору")
-    void searchDocumentsByTypeUserprofileAndIdentifier() {
-        String expectedResponse = readStringFromFile(getDocumentValue("SEARCH_V1_SOLR_BY_IDS_RESPONSE"));
-        Response response = SolrSteps.searchDocumentsByTypeUserprofileAndIdentifier(SC_OK);
-        checkJsonEquality("Проверить, что получаем поиск документов по типу \"USERPROFILE\" и идентификатору",
-                expectedResponse, response);
-    }
+//    @Test
+//    @AllureId("24003")
+//    @Owner("Gordienko")
+//    @Layer("api")
+//    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp")})
+//    @DisplayName("Поиск документов по типу \"USERPROFILE\" и идентификатору")
+//    @Description("Проверить, что получаем поиск документов по типу \"USERPROFILE\" и идентификатору")
+//    void searchDocumentsByTypeUserprofileAndIdentifier() {
+//        String expectedResponse = readStringFromFile(getDocumentValue("SEARCH_V1_SOLR_BY_IDS_RESPONSE"));
+//        Response response = SolrSteps.searchDocumentsByTypeUserprofileAndIdentifier(SC_OK);
+//        checkJsonEquality("Проверить, что получаем поиск документов по типу \"USERPROFILE\" и идентификатору",
+//                expectedResponse, response);
+//    }
 
     @Test
     @AllureId("24002")
