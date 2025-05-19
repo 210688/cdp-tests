@@ -40,7 +40,8 @@ public class SearchTests {
     @Layer("api")
     @DisplayName("Запросить список ядер подсистем")
     @Description("Проверить, что в ответ приходит список ядер подсистем")
-    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("search")})
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("search"),
+            @Tag("platform")})
     void checkListOfCoresAndDocumentTypes() {
         CoresAndTypes coresAndType = getCoresAndTypes(SC_OK);
         checkAttrCores(coresAndType,
@@ -81,7 +82,7 @@ public class SearchTests {
     @AllureId("24464")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
+    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search")})
     @DisplayName("Общий поиск по параметрам")
     @Description("Проверить, что возвращаются результаты поиска")
     @Link("https://smart-predprod.mos.ru/app/sys/search/swagger-ui.html#/search-controller/commonSearchUsingPOST")
@@ -106,7 +107,7 @@ public class SearchTests {
     @AllureId("24465")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform")})
+    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search")})
     @DisplayName("Запрос через синтаксис \"*БСА* AND *Лужники*\" подсистемы поиска DRONE")
     @Description("Проверить, что возвращаются результаты поиска")
     @Link("https://smart-predprod.mos.ru/app/sys/search/swagger-ui.html#/search-controller/querySearchUsingPOST")
@@ -143,7 +144,8 @@ public class SearchTests {
     @AllureId("24002")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp")})
+    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp"),
+            @Tag("platform")})
     @DisplayName("Выгрузить отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
     @Description("Проверить, что  выгрузжается отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
     void downloadReportOnSettingsOfDocumentType() {
