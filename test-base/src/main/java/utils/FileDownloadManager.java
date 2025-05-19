@@ -80,9 +80,17 @@ public class FileDownloadManager {
 
     private void saveFileToFolder(Response response, String fileName) {
         step("Сохранить файл в папке", () -> {
-            Path directoryPath = Paths.get(downloadPath);
+            Path currentRelativePath = Paths.get("");
+            String basePath = currentRelativePath.toAbsolutePath().toString() + "/test-base/src/main/resources/filesForTests/directoryForTempFiles";
+            Path directoryPath = Paths.get(basePath);
             createDirectory(directoryPath);
             File file = new File(directoryPath.toFile(), fileName);
+
+            // Проверка на существование файла
+            if (file.exists()) {
+                logger.warn("Файл уже существует: " + file.getPath());
+            }
+
             writeFile(file, response.getBody().asByteArray());
         });
     }
