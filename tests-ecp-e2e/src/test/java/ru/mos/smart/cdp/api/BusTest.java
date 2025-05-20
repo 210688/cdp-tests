@@ -172,6 +172,25 @@ public class BusTest {
         fileDownloadManager.checkXlsxFileContent(sanitizedFileName, "Тип сообщения Время отправки Тело сообщения Тип события Информация о событии");
         clearTempDirectory(TEMP_PATH);
     }
+
+    @Test
+    @AllureId("24686")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bus"), @Tag("stage"), @Tag("preprod"),
+            @Tag("prod"), @Tag("cdp"), @Tag("ldap"), @Tag("notificationmanager"), @Tag("platform")})
+    @DisplayName("Найти количество сообщений, отправленных подписчику за указанный период")
+    @Description("Проверить, что получаем количество сообщиний по подсистеме mkapidspp, отправленные подписчику за указанный период" +
+            " \"2024-08-10-00-00&2024-08-15-12-00\"")
+    void findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod() {
+        String sanitizedFileName = BusApiSteps.sanitize(BusTest.FILE_NAME);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
+        Response response = BusApiSteps.findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod("mka_PidsppRequestPgu",
+                "2024-08-10-00-00&2024-08-15-12-00", "mkapidspp", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkXlsxFileContent(sanitizedFileName, "Тип сообщения Количество сообщений");
+        clearTempDirectory(TEMP_PATH);
+    }
 }
 
 
