@@ -14,6 +14,7 @@ import java.nio.file.Files;
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.*;
+import static data.endpoints.ChedEndpoint.CATALOGS_DICT;
 import static data.endpoints.ChedEndpoint.CHED_CRUD_PATCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -548,7 +549,6 @@ public class CatalogSteps {
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
             Response response = givenAuthUser()
-                    .header("Host", "smart.test-dc-cloud2.passport.local")
                     .body(requestBody)
                     .post(CATALOGS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode)
                     .then()
@@ -585,6 +585,19 @@ public class CatalogSteps {
                     .patch(url)
                     .then()
                     .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getInformationAboutDirectoryByItsCodeAndDataSource(String dictCode, String sourceCode, int httpStatusCode) {
+        return step("Получить информацию о справочнике по его коду и источнику данных", () -> {
+            String url = String.format("%s/%s/%s", CATALOGS_DICT.getUrl(), sourceCode, dictCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });

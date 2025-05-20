@@ -589,6 +589,22 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue(responseFileKey));
         checkJsonEquality(checkMessage, expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24150")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию о справочнике по его коду и источнику данных")
+    @Description("Проверить, что получаем информацию о справочнике по его коду и источнику данных")
+    void getInformationAboutDirectoryByItsCodeAndDataSource() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutDirectoryByItsCodeAndDataSource("1961", "EHD", SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию о справочнике по его коду и источнику данных",
+                expectedResponse, response);
+    }
 }
 
 
