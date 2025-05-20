@@ -1,24 +1,25 @@
 package ru.mos.smart.cdp.ui;
 
+import helpers.junit.annotations.Component;
+import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.UserParameter;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.helpers.annotations.Component;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.helpers.annotations.UserParameter;
-import ru.mos.smart.tests.TestBase;
+import utils.testBase.CdpTestBase;
 
-import static ru.mos.smart.data.enums.RegistersList.ADDRESSES;
-import static ru.mos.smart.data.enums.RegistersList.DIT;
-import static ru.mos.smart.data.enums.Sidebar.INFORMATION;
-import static ru.mos.smart.data.enums.Sidebar.REGISTERS;
+import static data.enums.RegistersList.ADDRESSES;
+import static data.enums.RegistersList.DIT;
+import static data.enums.Sidebar.INFORMATION;
+import static data.enums.Sidebar.REGISTERS;
 
 @Epic("OASI")
 @Feature("CDP")
 @Story("CATALOGS")
-public class RegistersTests extends TestBase {
+public class RegistersTests extends CdpTestBase {
+
     @Test
     @Component("Реестры")
     @AllureId("21325")

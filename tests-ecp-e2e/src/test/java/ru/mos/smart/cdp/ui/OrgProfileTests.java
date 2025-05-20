@@ -1,5 +1,8 @@
 package ru.mos.smart.cdp.ui;
 
+import helpers.junit.annotations.Defect;
+import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.UserParameter;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -7,18 +10,15 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.mos.smart.helpers.annotations.Defect;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.helpers.annotations.UserParameter;
-import ru.mos.smart.tests.TestBase;
+import utils.testBase.CdpTestBase;
 
-import static ru.mos.smart.data.enums.RegistersList.ORGPROFILE;
-import static ru.mos.smart.data.enums.Sidebar.*;
+import static data.enums.RegistersList.ORGPROFILE;
+import static data.enums.Sidebar.*;
 
 @Epic("OASI")
 @Feature("CDP")
 @Story("ORGPROFILE")
-public class OrgProfileTests extends TestBase {
+public class OrgProfileTests extends CdpTestBase {
 
     private static final Logger logger = LoggerFactory.getLogger(OrgProfileTests.class);
     @Test

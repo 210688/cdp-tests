@@ -1,25 +1,25 @@
 package ru.mos.smart.cdp.ui;
 
+import data.enums.HeaderTableInRegisters;
+import helpers.junit.annotations.*;
 import io.qameta.allure.*;
+import models.cdp.profileUser.UserData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.data.enums.HeaderTableInRegisters;
-import ru.mos.smart.helpers.annotations.*;
-import ru.mos.smart.models.profileUser.UserData;
-import ru.mos.smart.tests.TestBase;
+import utils.testBase.CdpTestBase;
 
-import static ru.mos.smart.data.enums.HeaderTableInRegisters.*;
-import static ru.mos.smart.data.enums.Sidebar.*;
-import static ru.mos.smart.utils.DataUtils.*;
+import static data.enums.HeaderTableInRegisters.*;
+import static data.enums.Sidebar.*;
+import static utils.DataUtils.*;
 
 @Epic("OASI")
 @Feature("CDP")
 @Story("USERPROFILE")
 @Layer("ui")
 @UserParameter(26)
-public class UserProfileTest extends TestBase {
+public class UserProfileTest extends CdpTestBase {
     private final UserData userData = new UserData();
 
     private final String login = userData.getLoginUi();

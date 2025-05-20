@@ -10,20 +10,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import ru.mos.smart.helpers.annotations.Comment;
-import ru.mos.smart.helpers.annotations.Layer;
-import ru.mos.smart.helpers.annotations.UserParameter;
-import ru.mos.smart.models.LoadTestUser;
-import ru.mos.smart.tests.TestBase;
+
 import utils.testBase.CdpTestBase;
 
 import static data.enums.QuickLinksBlock.LINKS;
 import static data.enums.QuickLinksBlock.NAME;
-import static ru.mos.smart.data.enums.QuickLinksBlock.LINKS;
-import static ru.mos.smart.data.enums.QuickLinksBlock.NAME;
-import static ru.mos.smart.utils.DataUtils.generateRandomNegativePassword;
-import static ru.mos.smart.utils.DataUtils.generateRandomUsername;
-import static ru.mos.smart.utils.ErrorMessage.*;
 import static utils.DataUtils.generateRandomNegativePassword;
 import static utils.DataUtils.generateRandomUsername;
 import static utils.ErrorMessage.*;
