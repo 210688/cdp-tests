@@ -345,4 +345,17 @@ public class ReporterSteps {
             return response;
         });
     }
+    public static Response determineTheGrammaticalGenderOfNounPhrase(RequestParametr requestParametr, int httpStatusCode) {
+        return step("Определить грамматический род существительного словосочетания", () -> {
+            String endpoint = REPORTER_V1_MORPHER_GET_GENDER.getUrl();
+            Response response = givenServiceUser()
+                    .body(requestParametr)
+                    .post(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

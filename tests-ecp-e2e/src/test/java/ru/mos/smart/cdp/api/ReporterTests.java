@@ -592,4 +592,20 @@ public class ReporterTests {
         checkJsonEquality("Проверить, что приходит ответ с нужным полом в зависимости от словосочетания",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24888")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Определить грамматический род существительного словосочетания")
+    @Description("Проверить, что приходит ответ с нужным родом в зависимости от словосочетания")
+    void determineTheGrammaticalGenderOfNounPhrase() {
+        RequestParametr requestParametr = new RequestParametr()
+                .setPhrase("утверждаемое документа");
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE"));
+        Response response = ReporterSteps.determineTheGrammaticalGenderOfNounPhrase(requestParametr, SC_OK);
+        checkJsonEquality("Проверить, что приходит ответ с нужным родом в зависимости от словосочетания",
+                expectedResponse, response);
+    }
 }
