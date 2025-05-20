@@ -4,6 +4,7 @@ import io.restassured.response.Response;
 import models.cdp.filestore.reporter.ConverterData;
 import models.cdp.filestore.reporter.ConverterDataSave;
 import models.cdp.reporter.ReporterModel;
+import models.cdp.reporter.RequestParametr;
 import models.cdp.reporter.document.Documents;
 import models.cdp.reporter.fileInfo.FileInfoResponse;
 import models.cdp.reporter.MorpherRequest;
@@ -323,6 +324,20 @@ public class ReporterSteps {
             String endpoint = REPORTER_V1_MATCH_PARSE_RUB_KOP.getUrl() + amount;
             Response response = givenServiceUser()
                     .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response determineTheGenderOfTheNounPhrase(RequestParametr requestParametr, int httpStatusCode) {
+        return step("Определить пол существительного словосочетания", () -> {
+            String endpoint = REPORTER_V1_MORPHER_GET_SEX.getUrl();
+            Response response = givenServiceUser()
+                    .body(requestParametr)
+                    .post(endpoint)
                     .then()
                     .extract()
                     .response();
