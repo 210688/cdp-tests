@@ -464,5 +464,27 @@ public class UsersCountApiSteps {
 
         });
     }
+
+    public static Response endOfCalendarDayForTasksReceivedDuringWorkingHoursOrEnd(String localDateTime, int httpStatusCode) {
+        return step("Конец календарного дня для задач, пришедших в рабочее время, или конец календарного дня следующего рабочего дня", () -> {
+            String url = String.format("%s/", MDM_API_V1_BUSINESS_CALENDAR_WORKING_DATE_2400.getUrl() + localDateTime);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheDateArrivesAtTheEndOfTheCalendarDayOfTheNextWorkingDay(Response response, String expectedResponse) {
+        step("Проверить, что приходит дата в конце календарного дня следующего рабочего дня", () -> {
+            String actualResponse = response.asString().trim();
+            assertThat(actualResponse)
+                    .as("Ожидаемое значение '%s', фактическое '%s' ", expectedResponse, actualResponse)
+                    .isEqualTo(expectedResponse);
+        });
+    }
 }
 

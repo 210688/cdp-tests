@@ -46,9 +46,11 @@ public enum MdmEndpoint {
     MDM_API_V1_DATE_TIME_ZONE("app/sys/mdm/api/v1/datetime/zonedDateTime/"),
     MDM_UNBLOCK_ACCOUNT("mdm/api/v1/openldap/unblockAccount"),
     MDM_API_V1_BUSINESS_CALENDAR("app/sys/mdm/api/v1/businessCalendar/closestWorkDay/"),
-    MDM_CHECK_USER_GROUP("app/sys/mdm/api/v1/users/userGroups/"),
-    MDM_OPEN_LDAP("mdm/api/v1/openldap/user/test_generate/");
+    MDM_API_V1_BUSINESS_CALENDAR_WORKING_DATE_2400("app/sys/mdm/api/v1/businessCalendar/workingDate2400/"),
 
+    MDM_CHECK_USER_GROUP("app/sys/mdm/api/v1/users/userGroups/"),
+
+    MDM_OPEN_LDAP("mdm/api/v1/openldap/user/test_generate/");
 
     private final String url;
 
