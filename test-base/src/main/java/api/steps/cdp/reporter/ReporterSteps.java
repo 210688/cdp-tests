@@ -317,4 +317,17 @@ public class ReporterSteps {
             return response;
         });
     }
+
+    public static Response adetermineThePartsOfDecimalFraction(String amount, int httpStatusCode) {
+        return step("Определить части десятичной дроби", () -> {
+            String endpoint = REPORTER_V1_MATCH_PARSE_RUB_KOP.getUrl() + amount;
+            Response response = givenServiceUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

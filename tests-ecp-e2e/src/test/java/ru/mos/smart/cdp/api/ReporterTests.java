@@ -561,4 +561,18 @@ public class ReporterTests {
         checkJsonEquality("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24881")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Определить части десятичной дроби")
+    @Description("Проверить, что приходит ответ с разделёнными частями дроби")
+    void determineThePartsOfDecimalFraction() {
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MATCH_PARSE_RUB_KOP"));
+        Response response = ReporterSteps.adetermineThePartsOfDecimalFraction("3.62", SC_OK);
+        checkJsonEquality("Проверить, что приходит ответ с разделёнными частями дроби",
+                expectedResponse, response);
+    }
 }

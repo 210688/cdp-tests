@@ -21,7 +21,8 @@ public enum ReporterEndpoint {
     MORPHER_SPELLNUMBER("app/sys/reporter/v1/morpher/spellNumber"),
     V1_MORPHER_ABBR_IOF("app/sys/reporter/v1/morpher/abbrIOF"),
     V1_MORPHER_ABBR_IOF_ROM_FIO("app/sys/reporter/v1/morpher/abbrIOFFromFIO"),
-    MORPHER_FIO_FROM_IOF("app/sys/reporter/v1/morpher/abbrFIOFromIOF");
+    MORPHER_FIO_FROM_IOF("app/sys/reporter/v1/morpher/abbrFIOFromIOF"),
+    REPORTER_V1_MATCH_PARSE_RUB_KOP("app/sys/reporter/v1/math/parseRubKop/");
 
     private final String url;
 
