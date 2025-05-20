@@ -12,6 +12,7 @@ public enum ChedEndpoint {
     CHED_LOG_ROW_LOGID("app/sys/ched/log/row/"),
     CHED_CRUD_PATCH("app/sys/ched/crud/patch/"),
     CATALOGS_DICT("catalogs/dict/"),
+    CATALOGS_DICT_ENTRIES("catalogs/dict/entries/"),
     CHED_CRUD_UPDATE("app/sys/ched/crud/update/");
 
 

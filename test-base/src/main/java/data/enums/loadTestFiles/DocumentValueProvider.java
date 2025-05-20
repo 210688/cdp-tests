@@ -317,6 +317,7 @@ public class DocumentValueProvider {
         stageValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP", "filesForTests/reporter/v1_match_parse/response.json");
         stageValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
         stageValues.put("CATALOGS_DICT_RESPONSE", "filesForTests/catalogs/catalogs_dict/response.json");
+        stageValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -621,6 +622,7 @@ public class DocumentValueProvider {
         preProdValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP", "filesForTests/reporter/v1_match_parse/response.json");
         preProdValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
         preProdValues.put("CATALOGS_DICT_RESPONSE", "filesForTests/catalogs/catalogs_dict/response.json");
+        preProdValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -889,6 +891,7 @@ public class DocumentValueProvider {
         prodValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP", "filesForTests/reporter/v1_match_parse/response.json");
         prodValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
         prodValues.put("CATALOGS_DICT_RESPONSE", "filesForTests/catalogs/catalogs_dict/response.json");
+        prodValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

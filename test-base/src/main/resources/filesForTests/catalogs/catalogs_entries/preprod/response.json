@@ -1,0 +1,18 @@
+[
+  {
+    "id": "07532b72-b6d2-4966-8e4c-27d319e10e9c",
+    "code": "1",
+    "name": "мужской",
+    "dictId": "3570fe6a-d454-4725-bd68-97a8d894ecad",
+    "dateEdit": "2019-07-16T14:01:26.955329",
+    "deleted": false
+  },
+  {
+    "id": "f3c7ca6a-a7b7-410f-9989-8fe7701202d9",
+    "code": "2",
+    "name": "женский",
+    "dictId": "3570fe6a-d454-4725-bd68-97a8d894ecad",
+    "dateEdit": "2019-07-16T14:01:26.955329",
+    "deleted": false
+  }
+]
