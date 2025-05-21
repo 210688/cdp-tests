@@ -292,11 +292,9 @@ public class ReporterSteps {
         return step("Морфологические преобразования в ИОФ краткое", () -> {
             String endpoint = V1_MORPHER_ABBR_IOF.getUrl();
             Response response = givenServiceUser()
-                    .log().all()
                     .body(morpherRequest)
                     .post(endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
