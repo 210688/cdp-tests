@@ -28,10 +28,8 @@ public class AccessSteps {
         return step(stepName, () -> {
             Response response = givenAuthUser()
                     .body(requestBody)
-                    .log().all()
                     .request(method, url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

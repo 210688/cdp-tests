@@ -106,7 +106,6 @@ public class AccessTests {
     @DisplayName("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch (частичное) PATCH")
     @Description("Проверить, что обновляются данные документа заданного типа \"REQUEST\" через JSON Patch со значением false (частичное) PATCH")
     void updateDocumentDataOfTheGivenTypeRequestViaJsonPatchPartialPatch() {
-
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE"));
         Response response = AccessSteps.updateDocumentDataOfTheGivenTypeRequestViaJsonPatchPartialPatch
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
