@@ -5,10 +5,40 @@ package data.enums;
  */
 public enum Sidebar {
 
-    MAIN_PAGE("Главная"),
     SERVICES_AND_FUNCTION("Госуслуги и функции"),
+    TASK("Задачи"),
     OPPORTUNITIES("Возможности"),
-    TASK("Задачи");
+
+    INFORMATION("Информация"),
+    MAP("Карта"),
+    MAPS3D("Цифровой двойник"),
+
+    REGISTERS("Реестры"),
+    SETTINGS("Настройки"),
+    REFERENCE_BOOKS("Справочники"),
+    USER("Пользователи"),
+    REFERENCE_DICTIONARY("Системные справочники"),
+    SEARCH_MANAGEMENT(" Управление поиском"),
+    SD("СД"),
+    EOO("ЭОО"),
+    FCD("Фасады"),
+    PMT("ПМТ"),
+    SB("Самострой"),
+    ITMKA("Управление ИТ МКА"),
+    SZZ("СЗЗ"),
+    PKL("ПКЛ"),
+    HEARINGS("Публичные слушания"),
+    ELMA("Соответствие СП (МГГТ)"),
+    SPRIT("СПРИТ"),
+    VIOLATION("Нарушения ОГД"),
+    VRI("ВРИ"),
+    MY_RAYON("Мой район"),
+    REGISTERS_OBJECTS("Реестр объектов"),
+    SHOWCASE_DESIGNER("Конструктор витрин"),
+    APGR("АПГР"),
+    PAT("ПАТ"),
+    BUSINESS_PROCESS_CONFIGURATION("Конфигурации бизнес-процессов"),
+    REGISTRY_OF_INFORMATION_OBJECTS("Реестр информационных объектов");
 
     private final String value;
 
