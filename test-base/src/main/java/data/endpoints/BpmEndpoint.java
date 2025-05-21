@@ -13,7 +13,7 @@ public enum BpmEndpoint {
     BPM_BP_DEFINITIONS_INFO("app/sys/bpm/bpdefinitions/"),
     BPM_BP_DEFINITIONS_BPMN("app/sys/bpm/bpdefinitions/"),
     BPM_BP_DEFINITIONS_PREFIXES_RELOAD("app/sys/bpm/bpdefinitions/prefixes/reload"),
-    BPM_BP_DEFINITIONS_QUERY("app/sys/bpm/bpdefinitions/query?processDefinitionKeyLike("),
+    BPM_BP_DEFINITIONS_QUERY("app/sys/bpm/bpdefinitions/query?processDefinitionKeyLike="),
     BPM_MANAGER_BPMYTASKS("app/sys/bpm-manager/bpmytasks/recompile/apgr");
 
     private final String url;

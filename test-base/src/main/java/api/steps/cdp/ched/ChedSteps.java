@@ -19,7 +19,7 @@ import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
+import static utils.FileUtils.readStringFromFile;
 
 
 public class ChedSteps {
@@ -113,9 +113,7 @@ public class ChedSteps {
 
     public static Response updateDocumentDataOfTheSpecifiedTypeDownloadPartialPatch(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"DOWNLOAD\" (частичное) PATCH", () -> {
-            String filePath = getDocumentValue("CHED_CRUD_PATCH_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("CHED_CRUD_PATCH_REQUEST"));
             String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(requestBody)
@@ -129,10 +127,8 @@ public class ChedSteps {
 
     public static Response updateDocumentDataOfTheSpecifiedTypeDownloadPartialPatchRename(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"DOWNLOAD\" (частичное) PATCH", () -> {
-            String filePath = getDocumentValue("CHED_CRUD_PATCH_REQUEST_RENAME");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
+            String requestBody = readStringFromFile(getDocumentValue("CHED_CRUD_PATCH_REQUEST_RENAME"));
+            String url = String.format("%s/%s/%s", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(requestBody)
                     .patch(url)
@@ -145,10 +141,8 @@ public class ChedSteps {
 
     public static Response updateDocumentDataOfTheSpecifiedTypeDownloadPartialPut(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"DOWNLOAD\" (частичное) PUT", () -> {
-            String filePath = getDocumentValue("CHED_CRUD_PATCH_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
+            String requestBody = readStringFromFile(getDocumentValue("CHED_CRUD_PATCH_REQUEST"));
+            String url = String.format("%s/%s/%s", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(requestBody)
                     .put(url)
@@ -161,10 +155,8 @@ public class ChedSteps {
 
     public static Response updateDocumentDataOfTheSpecifiedTypeDownloadPartialPutRename(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"DOWNLOAD\" (частичное) PUT", () -> {
-            String filePath = getDocumentValue("CHED_CRUD_PATCH_REQUEST_RENAME");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
+            String requestBody = readStringFromFile(getDocumentValue("CHED_CRUD_PATCH_REQUEST_RENAME"));
+            String url = String.format("%s/%s/%s", CHED_CRUD_PATCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(requestBody)
                     .put(url)
@@ -177,9 +169,7 @@ public class ChedSteps {
 
     public static Response updateDocumentDataOfTheSpecifiedTypeDownloadFull(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"DOWNLOAD\" (полное)", () -> {
-            String filePath = getDocumentValue("CHED_CRUD_UPDATE_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("CHED_CRUD_UPDATE_REQUEST"));
             String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_UPDATE.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(requestBody)
@@ -193,12 +183,10 @@ public class ChedSteps {
 
     public static Response updateDocumentDataOfTheSpecifiedTypeDownloadFullRename(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"DOWNLOAD\" (полное)", () -> {
-            String filePath = getDocumentValue("CHED_CRUD_UPDATE_REQUEST_RENAME");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestMessage = readStringFromFile(getDocumentValue("CHED_CRUD_UPDATE_REQUEST_RENAME"));
             String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CHED_CRUD_UPDATE.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
-                    .body(requestBody)
+                    .body(requestMessage)
                     .put(url)
                     .then()
                     .extract().response();

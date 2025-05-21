@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static helpers.EnvironmentHelper.*;
+import static java.util.Collections.emptyMap;
 
 
 public class DocumentValueProvider {
@@ -15,6 +16,7 @@ public class DocumentValueProvider {
     private static final String DEFAULT_KEY_VALUE = "DEFAULT_KEY_VALUE";
 
     private static final Map<String, Map<String, String>> documentValuesMap = new HashMap<>();
+    private static String loggedEnvironment = null;
 
     static {
         Map<String, String> stageValues = new HashMap<>();
@@ -884,22 +886,32 @@ public class DocumentValueProvider {
 
     public static String getDocumentValue(String key) {
         String environmentKey = getCurrentEnvironmentKey();
-        return documentValuesMap.getOrDefault(environmentKey, Collections.emptyMap())
+        return documentValuesMap.getOrDefault(environmentKey, emptyMap())
                 .getOrDefault(key, DEFAULT_KEY_VALUE);
     }
 
     private static String getCurrentEnvironmentKey() {
         if (IS_STAGE) {
-            logger.info("Текущее окружение: STAGE");
+            logOnce("STAGE");
             return "STAGE";
         } else if (IS_PREPROD) {
-            logger.info("Текущее окружение: PREPROD");
+            logOnce("PREPROD");
             return "PREPROD";
         } else if (IS_PROD) {
-            logger.info("Текущее окружение: PROD");
+            logOnce("PROD");
             return "PROD";
         }
-        logger.warn("Неизвестное окружение, возвращаем значение по умолчанию.");
+        if (loggedEnvironment == null) {
+            logger.warn("Неизвестное окружение, возвращаем значение по умолчанию.");
+            loggedEnvironment = "UNKNOWN_ENVIRONMENT";
+        }
         return "UNKNOWN_ENVIRONMENT";
+    }
+
+    private static void logOnce(String environment) {
+        if (!environment.equals(loggedEnvironment)) {
+            logger.info("Текущее окружение: {}", environment);
+            loggedEnvironment = environment;
+        }
     }
 }

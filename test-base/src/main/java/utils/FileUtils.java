@@ -18,19 +18,17 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 
 public class FileUtils {
 
-/*    public static byte[] readBytesFromFile(String filePath) {
-        File file = new File(filePath);
-        try {
-            return Files.readAllBytes(Paths.get(file.getAbsolutePath()));
+    public static String readStringFromFile(String resourcePath) {
+        ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+        try (InputStream inputStream = classLoader.getResourceAsStream(resourcePath)) {
+            if (inputStream == null) {
+                throw new RuntimeException("Файл не найден в resources: " + resourcePath);
+            }
+            return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Ошибка чтения файла: " + resourcePath, e);
         }
-        return new byte[]{};
-    }*/
-
-/*    public static String readStringFromFile(String filePath) {
-        return new String(readBytesFromFile(filePath), UTF_8);
-    }*/
+    }
 
     public static String readStringFromResource(String resourcePath) {
         try (InputStream inputStream =
@@ -41,18 +39,6 @@ public class FileUtils {
             return new String(inputStream.readAllBytes(), UTF_8);
         } catch (IOException e) {
             throw new RuntimeException("Не удалось прочитать ресурс: " + resourcePath, e);
-        }
-    }
-
-    public static String readStringFromFile(String resourcePath) {
-        ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-        try (InputStream inputStream = classLoader.getResourceAsStream(resourcePath)) {
-            if (inputStream == null) {
-                throw new RuntimeException("Файл не найден в resources: " + resourcePath);
-            }
-            return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
-        } catch (IOException e) {
-            throw new RuntimeException("Ошибка чтения файла: " + resourcePath, e);
         }
     }
 

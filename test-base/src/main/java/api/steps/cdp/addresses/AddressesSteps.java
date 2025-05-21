@@ -14,6 +14,7 @@ import org.assertj.core.api.AssertionsForClassTypes;
 
 import java.io.File;
 import java.util.List;
+import java.util.function.Function;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.AddressesEndpoint.*;
@@ -37,6 +38,7 @@ public class AddressesSteps {
             Response response = givenServiceUser()
                     .get(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -60,7 +62,7 @@ public class AddressesSteps {
     public static Response getAllDocumentType(int expectedHttpStatusCode) {
         return step("Получить все типы описания документов", () -> {
             Response response = givenServiceUser()
-                    .get(ADDRESSES_ENDPOINT + "documentTypes/all")
+                    .get(ADDRESSES_ENDPOINT.getUrl() + "documentTypes/all")
                     .then()
                     .extract()
                     .response();
@@ -72,7 +74,7 @@ public class AddressesSteps {
     public static UnomDoc[] getAddressesDocument(String numberBti, int httpStatusCode) {
         return step(format("Получить информацию о документе по номеру БТИ '%s'", numberBti), () -> {
             Response response = givenServiceUser()
-                    .get(ADDRESSES_ENDPOINT + "/address/findByUnom/{numberBti}", numberBti)
+                    .get(ADDRESSES_ENDPOINT.getUrl() + "/address/findByUnom/{numberBti}", numberBti)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -164,7 +166,7 @@ public class AddressesSteps {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_UPDATE_ID.getUrl() + "/" + id + "?reindex=true&skipUnchanged=false")
+                    .patch(ADDRESSES_UPDATE_ID.getUrl() + "/" + id)
                     .then()
                     .extract()
                     .response();
@@ -175,10 +177,12 @@ public class AddressesSteps {
 
     public static Response updateDocumentDataAgain(String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа \"911760359\" повторно", () -> {
-            File requestMessage = new File(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
-            Response response = AuthSpec.givenServiceUser()
+            String filePath = getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT");
+            String requestMessage = readStringFromFile(filePath);
+            new File(getDocumentValue(""));
+            Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_UPDATE_ID + "/" + id + "?reindex=true&skipUnchanged=false")
+                    .patch(ADDRESSES_UPDATE_ID.getUrl() + "/" + id)
                     .then()
                     .extract()
                     .response();
@@ -189,10 +193,10 @@ public class AddressesSteps {
 
     public static Response updateDocumentDataViaBuilding(String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа через building", () -> {
-            File requestMessage = new File(getDocumentValue("ADDRESSES_BUILDING_ID_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_BUILDING_ID + "/" + id + "?reindex=true&skipUnchanged=false")
+                    .patch(ADDRESSES_BUILDING_ID.getUrl() + "/" + id)
                     .then()
                     .extract()
                     .response();
@@ -212,10 +216,10 @@ public class AddressesSteps {
 
     public static Response refreshDocumentDataViaBuildingAgain(String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа через building повторно", () -> {
-            File requestMessage = new File(getDocumentValue("ADDRESSES_BUILDING_ID_REQUEST_YEAR"));
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_REQUEST_YEAR"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_BUILDING_ID + "/" + id + "?reindex=true&skipUnchanged=false")
+                    .patch(ADDRESSES_BUILDING_ID.getUrl() + "/" + id + "?reindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -235,10 +239,10 @@ public class AddressesSteps {
 
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа заданного типа \"ADDRESS\" через JSON Patch (частичное) Patch", () -> {
-            File requestMessage = new File(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .patch(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
                     .extract()
                     .response();
@@ -258,10 +262,10 @@ public class AddressesSteps {
 
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAgain(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа заданного типа \"ADDRESS\" через JSON Patch (частичное) Patch повторно", () -> {
-            File requestMessage = new File(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKID"));
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKID"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .patch(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
                     .extract()
                     .response();
@@ -281,10 +285,10 @@ public class AddressesSteps {
 
     public static Response searchForDocumentsOfTheGivenTypeBuildingByJsonNodes(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа \"BUILDING\" по узлам JSON", () -> {
-            File requestMessage = new File(getDocumentValue("ADDRESSES_CRUD_FIND_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(ADDRESSES_CRUD_FIND + anyDocumentTypeCode)
+                    .post(ADDRESSES_CRUD_FIND.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
@@ -296,7 +300,7 @@ public class AddressesSteps {
     public static Response searchForDocumentsAddressesByBtiNumber(String unom, int expectedHttpStatusCode) {
         return step("Поиск документов \"ADDRESS\" по номеру БТИ", () -> {
             Response response = givenServiceUser()
-                    .get(ADDRESSES_FIND_BY_UNOM + unom)
+                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
                     .then()
                     .extract()
                     .response();
@@ -309,7 +313,7 @@ public class AddressesSteps {
         return step("Обновить документ заданного типа \"BUILDING\" (полное)", () -> {
             Response response = givenServiceUser()
                     .body(updateAtribut)
-                    .put(ADDRESSES_CRUD_UPDATE + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ADDRESSES_CRUD_UPDATE.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
                     .extract()
                     .response();
@@ -331,4 +335,3 @@ public class AddressesSteps {
         });
     }
 }
-

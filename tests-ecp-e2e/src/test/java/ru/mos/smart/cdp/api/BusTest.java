@@ -99,7 +99,7 @@ public class BusTest {
     @Description("Проверить, что получаем от системы-источника информации об инициации процесса формирования пользовательского уведомления")
     void receiveInformationFromTheSourceSystemAboutTheInitiationOfTheProcessOfGeneratingAUserNotification() {
         Response response = BusApiSteps.receiveInformationFromTheSourceSystemAboutTheInitiationOfTheProcessOfGeneratingAUserNotification(SC_OK);
-        BusApiSteps.checkWhatWeReceiveFromTheSourceSystemAbouTheInitiationOfTheProcessOfGeneratingUserNotification(response);
+        checkWhatWeReceiveFromTheSourceSystemAbouTheInitiationOfTheProcessOfGeneratingUserNotification(response);
     }
 
     @Test
@@ -131,7 +131,7 @@ public class BusTest {
     @Description("Проверить, что получаем сообщение \"mr_ReindexDocument\" в числовом виде")
     void processingMessageMrReindexDocumentInAsynchronousMode() {
         Response response = BusApiSteps.processingMessageMrReindexDocumentInAsynchronousMode(SC_OK);
-        BusApiSteps.checkThatWeReceiveTheProcessingOfTheMessage(response);
+        checkThatWeReceiveTheProcessingOfTheMessage(response);
     }
 
     @Test
@@ -146,7 +146,7 @@ public class BusTest {
     @Description("Проверить, что получаем сообщение \"oasi_AgrRequestPgu\" в числовом виде(V2)")
     void processingOasiAgrRequestPguMessageInAsynchronousModeV2() {
         Response response = BusApiSteps.processingOasiAgrRequestPguMessageInAsynchronousModeV2("oasi_AgrRequestPgu", "sys_etp", SC_OK);
-        BusApiSteps.checkThatWeReceiveProcessingOfTheMessageOasiAgrRequestPguInAsynchronousModeV2(response);
+        checkThatWeReceiveProcessingOfTheMessageOasiAgrRequestPguInAsynchronousModeV2(response);
     }
 }
 

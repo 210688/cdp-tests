@@ -16,7 +16,10 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import static api.steps.cdp.access.AccessSteps.*;
+import static authorization.spec.AuthSpec.givenAuthUser;
+import static data.endpoints.AccessEndpoint.ACCESS_CRUD_PATCH_ID;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static helpers.BaseApiSteps.checkStatusCode;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
@@ -83,15 +86,15 @@ public class AccessTests {
     @DisplayName("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch (частичное) через PUT")
     @Description("Проверить, что обновляются данные документа заданного типа со значением true с JSON Patch (частичное) через PUT")
     @ResourceValidation
-    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut() throws JsonProcessingException {
+    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut() {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_TRUE"));
-        Response response = AccessSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutTrue("REQUEST",
+        Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutTrue("REQUEST",
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
-        AccessSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchPartialViaPut(expectedResponse, response);
+        checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchPartialViaPut(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_FALSE"));
         Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutFalse("REQUEST",
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
-        AccessSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaFalseJsonPatchPartialViaPut(expectedResponses, responses);
+        checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaFalseJsonPatchPartialViaPut(expectedResponses, responses);
     }
 
     @Test
@@ -103,6 +106,7 @@ public class AccessTests {
     @DisplayName("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch (частичное) PATCH")
     @Description("Проверить, что обновляются данные документа заданного типа \"REQUEST\" через JSON Patch со значением false (частичное) PATCH")
     void updateDocumentDataOfTheGivenTypeRequestViaJsonPatchPartialPatch() {
+
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE"));
         Response response = AccessSteps.updateDocumentDataOfTheGivenTypeRequestViaJsonPatchPartialPatch
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
@@ -111,7 +115,7 @@ public class AccessTests {
                 expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_TRUE_RESPONSE"));
         Response responses = updateDocumentDataOfTheGivenTypeRequestViaJsonPatchTruePartialPatch
-                ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
+        ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"REQUEST\" через JSON" +
                         " Patch со значением true PATCH",
                 expectedResponses, responses);

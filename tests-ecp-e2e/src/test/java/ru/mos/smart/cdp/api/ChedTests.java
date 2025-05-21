@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import static api.steps.cdp.ched.ChedSteps.receivingADocument;
+import static api.steps.cdp.ched.ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadFullRename;
 import static api.steps.cdp.userProfile.UserProfileSteps.checkingTheResponseFromTheServer;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
@@ -177,7 +178,7 @@ public class ChedTests {
         checkJsonEquality("Проверить, что обновляем данные документа заданного типа \"DOWNLOAD\" (полное)",
                 expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("CHED_CRUD_UPDATE_RESPONSE_RENAME"));
-        Response responses = ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadFullRename("DOWNLOAD",
+        Response responses = updateDocumentDataOfTheSpecifiedTypeDownloadFullRename("DOWNLOAD",
                 getDocumentValue("CHED_CRUD_UPDATE_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляем данные документа заданного типа \"DOWNLOAD\" (полное)" +
                         "c изменнёными параметрами status, fileAlfId, fileChedId, system, dateRequest, fileId, asgufCode," +
