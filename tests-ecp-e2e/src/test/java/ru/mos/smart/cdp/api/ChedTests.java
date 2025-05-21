@@ -137,7 +137,7 @@ public class ChedTests {
         Response responses = ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadPartialPatchRename("DOWNLOAD",
                 getDocumentValue("CHED_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляем данные документа заданного типа \"DOWNLOAD\" (частичное) PATCH" +
-                        "c изменнёнными параметрами value, status",
+                        "c изменёнными параметрами value, status",
                 expectedResponses, responses);
     }
 
