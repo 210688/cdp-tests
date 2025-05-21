@@ -198,6 +198,20 @@ public class AddressesTests {
         updateBuildingDocumentAndCheck(documentId2, unom2, "ADDRESSES_CRUD_UPDATE_RESPONSE_RENAME",
                 "Проверить, что обновляется документ заданного типа \"BUILDING\" (полное) с другим телом запроса");
     }
+
+    @Test
+    @AllureId("24996")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"ADDRESSES\"")
+    @Description("Проверить получение описания типа документа \"ADDRESSES\"")
+    void getDescriptionOfDocumentTypeAddresses () {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_DOCUMENT_TYPES_BUILDING_RESPONSE"));
+        Response response = AddressesSteps.getDescriptionOfDocumentTypeAddresses(SC_OK);
+        checkingResponseAllTypeDocument(expectedResponse, response);
+    }
+
     private AddressesAtribut createAddressesAtribut(String documentId, String unom) {
         BuildingUpdate buildingUpdate = new BuildingUpdate()
                 .setDocumentId(documentId)

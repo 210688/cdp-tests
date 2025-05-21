@@ -187,6 +187,20 @@ public class AccessTests {
         checkJsonEquality("Проверить получение описания всех типов документов \"ACCESS\"",
                 expectedResponse, response);
     }
+    @Test
+    @AllureId("24624")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"ACCESS\"")
+    @Description("Проверить получение описания типа документа \"ACCESS\"")
+    void getDescriptionOfDocumentTypeAccess (){
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_DOCUMENT_TYPES_REQUEST_RESPONSE"));
+        Response response = AccessSteps.getDescriptionOfDocumentTypeAccess(SC_OK);
+        checkJsonEquality("Проверить получение описания типа документа \"ACCESS\"",
+                expectedResponse, response);
+    }
 }
 
 

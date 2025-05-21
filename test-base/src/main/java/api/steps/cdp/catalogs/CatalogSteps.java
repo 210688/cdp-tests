@@ -599,4 +599,16 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getDescriptionOfDocumentTypeCatalogspec (int httpStatusCode) {
+        return step("Получить описание типа документа \"CATALOGS\"", () -> {
+            Response response = givenAuthUser()
+                    .get(CATALOGS_DOCUMENT_TYPES_CATALOGSPEC.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
