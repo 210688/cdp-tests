@@ -1,6 +1,6 @@
 package pages.cdp;
 
-import authorization.Authorization;
+import authorization.CookieAuthorization;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Cookie;
@@ -225,7 +225,7 @@ public class LoginPage {
     public static void openUrlWithAuthorizationAPI(String login, String password) {
         step("Авторизоваться на портале используя учетную запись", (step) -> {
             step.parameter("Login", login);
-            Authorization authorization = new Authorization();
+            CookieAuthorization authorization = new CookieAuthorization();
             setCookies(authorization.getAuthCookie(login, password));
         });
     }
