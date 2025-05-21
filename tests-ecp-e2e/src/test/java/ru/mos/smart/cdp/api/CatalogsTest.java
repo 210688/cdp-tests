@@ -580,7 +580,7 @@ public class CatalogsTest {
     }
 
     @Test
-    @AllureId("24624")
+    @AllureId("24773")
     @Owner("Kozlov")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
