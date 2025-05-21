@@ -38,7 +38,6 @@ public class AccessSteps {
     public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
         return step("Получить список пользователей по части ФИО", () -> {
             Response response = givenAuthUser()
-                    .header("Host", "smart.test-dc-cloud2.passport.local")
                     .get(USER_LIST.getUrl() + fio)
                     .then()
                     .extract()

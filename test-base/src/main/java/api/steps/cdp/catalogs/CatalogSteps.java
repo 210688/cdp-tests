@@ -548,7 +548,6 @@ public class CatalogSteps {
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
             Response response = givenAuthUser()
-                    .header("Host", "smart.test-dc-cloud2.passport.local")
                     .body(requestBody)
                     .post(CATALOGS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode)
                     .then()
