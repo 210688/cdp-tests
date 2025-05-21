@@ -588,15 +588,4 @@ public class CatalogSteps {
         });
     }
 
-    public static Response getDescriptionAllTypesOfDocumentsCatalogs (int httpStatusCode) {
-        return step("Получить описание всех типов документов \"CATALOGS\"", () -> {
-            Response response = givenAuthUser()
-                    .get(CATALOGS_DOCUMENT_TYPES_ALL.getUrl())
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
 }

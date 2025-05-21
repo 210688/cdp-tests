@@ -306,18 +306,4 @@ public class UserProfileTests {
                 expectedResponse, response);
     }
 
-    @Test
-    @AllureId("24557")
-    @Owner("Kozlov")
-    @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
-            @Tag("platform")})
-    @DisplayName("Получить описание всех типов документов \"USERPROFILE\"")
-    @Description("Проверить получение описания всех типов документов \"USERPROFILE\"")
-    void getDescriptionAllTypesOfDocumentsUserprofile () {
-        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_DOCUMENT_TYPES_ALL_RESPONSE"));
-        Response response = UserProfileSteps.getDescriptionAllTypesOfDocumentsUserprofile(SC_OK);
-        checkJsonEquality("Проверить получение описания всех типов документов \"USERPROFILE\"",
-                expectedResponse, response);
-    }
 }

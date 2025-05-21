@@ -216,18 +216,6 @@ public class AccessSteps {
                     .isEqualTo(1);
         });
     }
-
-    public static Response getDescriptionAllTypesOfDocumentsAccess (int httpStatusCode) {
-        return step("Получить описание всех типов документов \"ACCESS\"", () -> {
-            Response response = givenAuthUser()
-                    .get(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
 }
 
 

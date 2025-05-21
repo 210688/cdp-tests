@@ -596,17 +596,6 @@ public class UserProfileSteps {
         });
     }
 
-    public static Response getDescriptionAllTypesOfDocumentsUserprofile (int httpStatusCode) {
-        return step("Получить описание всех типов документов \"USERPROFILE\"", () -> {
-            Response response = givenServiceUser()
-                    .get(USERPROFILE_DOCUMENT_TYPES_ALL.getUrl())
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
 }
 
 
