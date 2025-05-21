@@ -5,6 +5,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import utils.testBase.Cdp2TestBase;
 import utils.testBase.CdpTestBase;
 
 import static data.enums.Sidebar.OPPORTUNITIES;
@@ -15,7 +16,7 @@ import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 @Feature("CDP2")
 @Story("AUTOTEST")
 
-public class CdpTests extends CdpTestBase {
+public class CdpTests extends Cdp2TestBase {
 
     LoadTestUser user = new LoadTestUser(29);
 
@@ -61,7 +62,7 @@ public class CdpTests extends CdpTestBase {
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleSidebar();
-        sidebar
+        sidebarPage
                 .shouldSeeMenuItem(SERVICES_AND_FUNCTION)
                 .clickSidebarMenu(SERVICES_AND_FUNCTION)
                 .goToSubMenu(SERVICES_AND_FUNCTION, OPPORTUNITIES)

@@ -27,6 +27,6 @@ public interface ProjectConfig extends Config {
     String browserSize();
 
     @Key("threads")
-    @DefaultValue("1")
+    @DefaultValue("2")
     Integer threads();
 }
