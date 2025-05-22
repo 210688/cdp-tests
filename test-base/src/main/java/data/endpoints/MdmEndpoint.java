@@ -21,7 +21,7 @@ public enum MdmEndpoint {
     MDM_OPENLDAP_ENDPOINT("mdm/api/v1/openldap/"),
     MDM_FIND_USERS_MIN("app/sys/mdm/api/v1/openldap/findUsersMin"),
     MDM_API_V1_STATUS_USERS_COUNT("app/sys/mdm/api/v1/stats/usersCount"),
-    MDM_USER_COUNT_ENDPOINT("app/sys/mdm/api/v1/stats/usersCount?createDateFrom(2024-04-10&createDateTo(2024-04-15"),
+    MDM_USER_COUNT_ENDPOINT("app/sys/mdm/api/v1/stats/usersCount?createDateFrom=2024-04-10&createDateTo=2024-04-15"),
     MDM_API_V1_NSI_DICT_REMOVE("app/sys/mdm/api/v1/nsi/dict/remove/"),
     MDM_API_V1_NSI_DICT_SAVE("app/sys/mdm/api/v1/nsi/dict/save/"),
     MDM_API_V1_NSI_DICT_INCREMENT("app/sys/mdm/api/v1/nsi/dict/increment/export"),

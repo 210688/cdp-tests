@@ -29,7 +29,7 @@ public class EtpSteps {
         return step("Прием статуса ПГУ по версии 6.1 с некорректным телом сообщения", () -> {
             Response response = givenServiceUser()
                     .body("d")
-                    .post(ETP_ENDPOINT + "/status/upload/sys_StatusForPgu6.1/{messageId}", messageId)
+                    .post(ETP_ENDPOINT.getUrl() + "/status/upload/sys_StatusForPgu6.1/{messageId}", messageId)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -43,7 +43,7 @@ public class EtpSteps {
             requestMessage = requestMessage.replace("{SERVICE_NUMBER}", serviceNumber);
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(ETP_ENDPOINT + "/status/upload/sys_StatusForPgu6.1/{messageId}", messageId)
+                    .post(ETP_ENDPOINT.getUrl() + "/status/upload/sys_StatusForPgu6.1/{messageId}", messageId)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -115,7 +115,7 @@ public class EtpSteps {
         return step("Частично обновить документ типа \"STATUS-FOR-PGU-V61\" методом Patch", () -> {
             Response response = givenServiceUser()
                     .body(attributesEtp)
-                    .patch(ETP_CRUD_PATCH_ID_CONTROLLER + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .patch(ETP_CRUD_PATCH_ID_CONTROLLER.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();

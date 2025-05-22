@@ -35,7 +35,7 @@ public class EtpTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Прием статуса ПГУ по версии 6.1 c идентификатор сообщения ПСО \"PGU-STATUS-V61\" и c телом документа \"d\" ")
+    @DisplayName("Прием статуса ПГУ по версии 6.1 c идентификатор сообщения ПСО \"PGU-STATUS-V61\" и c телом документа \"d\"")
     @Description("Проверить, что в ответе на запрос c идентификатором сообщения ПСО \"PGU-STATUS-V61\" и c телом документа \"d\" получаем ошибку: " +
             " \"Ошибка обработки XML объекта.javax.xml.bind.UnmarshalException\" ")
     void completeTheRequestMessageInSynchronousMode() {

@@ -85,7 +85,7 @@ public class OrgprofileApiSteps {
     public static Response getXsdSchemasBySchemaNameOrgprofile(String xsdSchemaName, int expectedHttpStatusCode) {
         return step("Получить xsd-схемы по имени схемы \"orgprofile\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_BY_XSD + xsdSchemaName)
+                    .get(ORGPROFILE_SCHEMA_BY_XSD.getUrl() + xsdSchemaName)
                     .then()
                     .extract()
                     .response();
@@ -113,7 +113,7 @@ public class OrgprofileApiSteps {
     public static Response getOrGenerateJsonExampleBySchemaName(String xsdSchemaName, int expectedHttpStatusCode) {
         return step("Получить данные профиля организации по имени схемы \"orgprofile\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_SAMPLE_BY_XSD + xsdSchemaName)
+                    .get(ORGPROFILE_SCHEMA_SAMPLE_BY_XSD.getUrl() + xsdSchemaName)
                     .then()
                     .extract()
                     .response();
@@ -125,7 +125,7 @@ public class OrgprofileApiSteps {
     public static Response getOrGenerateXsdSchemaDescriptionInJsonFormatByDocumentTypeOrgprofile(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Получить описание xsd-схемы в json-формате по типу документа \"ORGPROFILE\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION + anyDocumentTypeCode)
+                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
@@ -137,7 +137,7 @@ public class OrgprofileApiSteps {
     public static Response getOrGenerateXsdSchemaDescriptionInJsonFormatBySchemaNameOrgprofile(String xsdSchemaName , int expectedHttpStatusCode) {
         return step("Получить описание xsd-схемы в json-формате по имени схемы \"orgprofile\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_XSD + xsdSchemaName)
+                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_XSD.getUrl() + xsdSchemaName)
                     .then()
                     .extract()
                     .response();
@@ -149,7 +149,7 @@ public class OrgprofileApiSteps {
     public static Response getOrGenerateJsonExampleByDocumentTypeOrgprofile(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Получить json-пример по типу документа \"ORGPROFILE\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_DOCTYPE + anyDocumentTypeCode)
+                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_DOCTYPE.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
@@ -175,7 +175,7 @@ public class OrgprofileApiSteps {
         return step("Обновить документ заданного типа \"ORGPROFILE\" (полное)", () -> {
             Response response = givenServiceUser()
                     .body(updateAttributes)
-                    .put(ORGPROFILE_CRUD_UPDATE + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ORGPROFILE_CRUD_UPDATE.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();

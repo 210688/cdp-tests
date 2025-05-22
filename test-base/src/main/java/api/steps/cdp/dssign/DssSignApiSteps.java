@@ -54,7 +54,7 @@ public class DssSignApiSteps {
     public static DssignData getUserProfileForSignatureWithPostMethod(int httpStatusCode) {
         return step("Получить профиль пользователя для подписи с методом POST", () -> {
             Response response = givenServiceUser()
-                    .post(DSSSIGN_ENDPOINT + "api/v1/profile")
+                    .post(DSSSIGN_ENDPOINT.getUrl() + "api/v1/profile")
                     .then()
                     .extract()
                     .response();
