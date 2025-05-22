@@ -526,7 +526,7 @@ public class UserProfileSteps {
             String requestMessage = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .put(USERPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(USERPROFILE_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -541,7 +541,7 @@ public class UserProfileSteps {
             String requestBody = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST_DEPARTAMENTCODE"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .put(USERPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(USERPROFILE_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -585,7 +585,7 @@ public class UserProfileSteps {
             String requestBody = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_FIND_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .post(USERPROFILE_CRUD_FIND + anyDocumentTypeCode)
+                    .post(USERPROFILE_CRUD_FIND.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
