@@ -149,7 +149,7 @@ public class OrgprofileApiSteps {
     public static Response getOrGenerateJsonExampleByDocumentTypeOrgprofile(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Получить json-пример по типу документа \"ORGPROFILE\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_DOCTYPE + anyDocumentTypeCode)
+                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_DOCTYPE.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
