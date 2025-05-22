@@ -43,7 +43,7 @@ public class EtpSteps {
             requestMessage = requestMessage.replace("{SERVICE_NUMBER}", serviceNumber);
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(ETP_ENDPOINT + "/status/upload/sys_StatusForPgu6.1/{messageId}", messageId)
+                    .post(ETP_ENDPOINT.getUrl() + "/status/upload/sys_StatusForPgu6.1/{messageId}", messageId)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
