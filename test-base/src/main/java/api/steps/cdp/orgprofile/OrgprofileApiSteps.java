@@ -85,7 +85,7 @@ public class OrgprofileApiSteps {
     public static Response getXsdSchemasBySchemaNameOrgprofile(String xsdSchemaName, int expectedHttpStatusCode) {
         return step("Получить xsd-схемы по имени схемы \"orgprofile\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_BY_XSD + xsdSchemaName)
+                    .get(ORGPROFILE_SCHEMA_BY_XSD.getUrl() + xsdSchemaName)
                     .then()
                     .extract()
                     .response();
