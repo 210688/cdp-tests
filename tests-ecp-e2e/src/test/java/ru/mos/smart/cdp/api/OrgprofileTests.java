@@ -189,6 +189,20 @@ public class OrgprofileTests {
                 expectedResponse, response);
     }
 
+    @Test
+    @AllureId("24854")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"ORGPROFILE\"")
+    @Description("Проверить получение описания типа документа \"ORGPROFILE\"")
+    void getDescriptionOfDocumentTypeOrgprofile (){
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE"));
+        Response response = OrgprofileApiSteps.getDescriptionOfDocumentTypeOrgprofile(SC_OK);
+        checkJsonEquality("Проверить получение описания типа документа \"ORGPROFILE\"",
+                expectedResponse, response);
+    }
+
     private void updateDocumentAndCheck(String documentId, String codeKey, String responseFileKey, String checkMessage) {
         OrgprofileAtribut orgprofileAttribute = createOrgprofileAtribut(documentId, getDocumentValue(codeKey));
         performUpdateAndCheck(orgprofileAttribute, responseFileKey, checkMessage, documentId);

@@ -323,6 +323,7 @@ public class DocumentValueProvider {
         stageValues.put("ACCESS_DOCUMENT_TYPES_REQUEST_RESPONSE", "filesForTests/access/access_document_types_request/response.json");
         stageValues.put("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE", "filesForTests/userprofile/userprofile_document_types_userprofile/response.json");
         stageValues.put("ETP_DOCUMENT_TYPES_PGU-STATUS-V60_RESPONSE", "filesForTests/etp/etp_document_type_pgu-status-v60/response.json");
+        stageValues.put("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE", "filesForTests/orgprofile/orgprofile_document_types_orgprofile/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -633,6 +634,7 @@ public class DocumentValueProvider {
         preProdValues.put("ACCESS_DOCUMENT_TYPES_REQUEST_RESPONSE", "filesForTests/access/access_document_types_request/response.json");
         preProdValues.put("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE", "filesForTests/userprofile/userprofile_document_types_userprofile/response.json");
         preProdValues.put("ETP_DOCUMENT_TYPES_PGU-STATUS-V60_RESPONSE", "filesForTests/etp/etp_document_type_pgu-status-v60/response.json");
+        preProdValues.put("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE", "filesForTests/orgprofile/orgprofile_document_types_orgprofile/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -907,6 +909,7 @@ public class DocumentValueProvider {
         prodValues.put("ACCESS_DOCUMENT_TYPES_REQUEST_RESPONSE", "filesForTests/access/access_document_types_request/response.json");
         prodValues.put("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE", "filesForTests/userprofile/userprofile_document_types_userprofile/response.json");
         prodValues.put("ETP_DOCUMENT_TYPES_PGU-STATUS-V60_RESPONSE", "filesForTests/etp/etp_document_type_pgu-status-v60/response.json");
+        prodValues.put("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE", "filesForTests/orgprofile/orgprofile_document_types_orgprofile/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

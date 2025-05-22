@@ -195,4 +195,16 @@ public class OrgprofileApiSteps {
             return response;
         });
     }
+
+    public static Response getDescriptionOfDocumentTypeOrgprofile (int httpStatusCode) {
+        return step("Получить описание типа документа \"ORGPROFILE\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

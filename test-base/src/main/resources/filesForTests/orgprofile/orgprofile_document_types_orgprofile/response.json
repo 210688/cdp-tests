@@ -1,0 +1,8 @@
+{
+  "code": "ORGPROFILE",
+  "name": "Профиль организации",
+  "typeClass": "ru.reinform.cdp.orgprofile.model.OrgprofileDocument",
+  "rootNodeClass": "ru.reinform.sys.orgprofile.model.orgprofile.Orgprofile",
+  "schemaName": "orgprofile",
+  "virtual": false
+}
