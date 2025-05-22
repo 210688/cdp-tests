@@ -608,7 +608,9 @@ public class UserProfileSteps {
         });
 
 
-    }public static Response getDescriptionOfDocumentTypeUserprofile (int httpStatusCode) {
+    }
+
+    public static Response getDescriptionOfDocumentTypeUserprofile (int httpStatusCode) {
         return step("Получить описание типа документа \"USERPROFILE\"", () -> {
             Response response = givenServiceUser()
                     .get(USERPROFILE_DOCUMENT_TYPES_USERPROFILE.getUrl())

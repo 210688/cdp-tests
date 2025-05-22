@@ -16,6 +16,7 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.*;
 import static data.endpoints.EtpEndpoint.*;
+import static data.endpoints.UserProfileEndpoint.USERPROFILE_DOCUMENT_TYPES_USERPROFILE;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -168,6 +169,18 @@ public class EtpSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDescriptionOfDocumentTypePguStatusV60 (int httpStatusCode) {
+        return step("Получить описание типа документа \"PGU-STATUS-V60\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ETP_DOCUMENT_TYPES_PGU_STATUS_V60.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });
     }
