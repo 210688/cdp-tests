@@ -196,7 +196,6 @@ public class ReporterSteps {
     public static FileInfoResponse saveResultAddingHtmlToWordFile(Documents documents, int httpStatusCode) {
         return step("Вставить Html в документ Word (Html, Rtf) и записать результат в хранилище", () -> {
             String endpoint = SAVE_RESULT_ADDING_HTML_TO_WORD_FILE.getUrl();
-
             Response response = givenServiceUser()
                     .body(documents)
                     .put(endpoint)
