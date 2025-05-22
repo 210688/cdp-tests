@@ -113,7 +113,7 @@ public class OrgprofileApiSteps {
     public static Response getOrGenerateJsonExampleBySchemaName(String xsdSchemaName, int expectedHttpStatusCode) {
         return step("Получить данные профиля организации по имени схемы \"orgprofile\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_SAMPLE_BY_XSD + xsdSchemaName)
+                    .get(ORGPROFILE_SCHEMA_SAMPLE_BY_XSD.getUrl() + xsdSchemaName)
                     .then()
                     .extract()
                     .response();
