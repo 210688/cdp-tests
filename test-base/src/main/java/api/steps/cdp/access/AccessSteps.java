@@ -69,10 +69,8 @@ public class AccessSteps {
             String requestMessage = readStringFromFile(filePath);
             Response response = givenAuthUser()
                     .body(requestMessage)
-                    .log().all()
                     .put(ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
