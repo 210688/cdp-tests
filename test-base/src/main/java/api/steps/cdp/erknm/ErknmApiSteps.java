@@ -21,7 +21,7 @@ public class ErknmApiSteps {
     public static inspectionDecision sendInspectionDecisionInErknm(String inspectionDecision, int httpStatusCode) {
         return step("Отправить паспорт проверки в \"ЕРКНМ\" ", () -> {
             Response response = givenServiceUser()
-                    .post(ERKNM_ENDPOINT + inspectionDecision + "/inspectionDecisionCreateRequest")
+                    .post(ERKNM_ENDPOINT.getUrl() + inspectionDecision + "/inspectionDecisionCreateRequest")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
