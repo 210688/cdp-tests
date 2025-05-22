@@ -29,7 +29,7 @@ public class EtpSteps {
         return step("Прием статуса ПГУ по версии 6.1 с некорректным телом сообщения", () -> {
             Response response = givenServiceUser()
                     .body("d")
-                    .post(ETP_ENDPOINT + "/status/upload/sys_StatusForPgu6.1/{messageId}", messageId)
+                    .post(ETP_ENDPOINT.getUrl() + "/status/upload/sys_StatusForPgu6.1/{messageId}", messageId)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
