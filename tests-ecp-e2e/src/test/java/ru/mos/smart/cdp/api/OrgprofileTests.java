@@ -190,7 +190,7 @@ public class OrgprofileTests {
     }
 
     @Test
-    @AllureId("24854")
+    @AllureId("24853")
     @Owner("Kozlov")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
