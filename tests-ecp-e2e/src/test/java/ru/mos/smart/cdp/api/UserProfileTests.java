@@ -156,7 +156,7 @@ public class UserProfileTests {
     @DisplayName("Получить данные сервиса пользователей по параметрам")
     @Description("Проверить, что получаем данные пользователей сервиса по параметрам")
     void getUserServiceDataByParameters() {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/mdm/responseBody/responseBody.json");
+        String expectedResponse = readStringFromFile("filesForTests/mdm/responseBody/responseBody.json");
         MdmListItem[] mdmListItems = checkMinimumNumberOfUsers(SC_OK);
         checkLdap(mdmListItems, expectedResponse);
     }
@@ -195,8 +195,7 @@ public class UserProfileTests {
     @Description("Проверить, что происходит получение истории изменений профиля пользователя по его логину")
     void getTheHistoryOfChangesToAUserProfileByTheirLogin() {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_LOG_BY_LOGIN"));
-        Response response = UserProfileSteps
-                .getTheHistoryOfChangesToAUserProfileByTheirLogin("test_regression", "ASC", SC_OK);
+        Response response = UserProfileSteps.getTheHistoryOfChangesToAUserProfileByTheirLogin("test_regression", "ASC", SC_OK);
         UserProfileSteps.checkingTheResponseFromTheServer(expectedResponse, response);
     }
 
@@ -210,8 +209,8 @@ public class UserProfileTests {
     @Description("Проверить, что происходит обновление данных документа через PUT")
     void updateDocumentDataPut() {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_ID_RESPONSE"));
-        Response response = UserProfileSteps.updateDocumentData(getDocumentValue("USERPROFILE_ID"), SC_OK);
-        UserProfileSteps.checkThatTheDocumentDataIsBeingUpdatedPut(expectedResponse, response);
+        Response response = updateDocumentData(getDocumentValue("USERPROFILE_ID"), SC_OK);
+        checkThatTheDocumentDataIsBeingUpdatedPut(expectedResponse, response);
     }
 
     @Test
@@ -225,7 +224,7 @@ public class UserProfileTests {
     void updateDocumentDataPatch() {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_ID_RESPONSE"));
         Response response = UserProfileSteps.updateDocumentDataPatch(getDocumentValue("USERPROFILE_ID"), SC_OK);
-        UserProfileSteps.checkThatTheDocumentDataIsBeingUpdatedPatch(expectedResponse, response);
+        checkThatTheDocumentDataIsBeingUpdatedPatch(expectedResponse, response);
     }
 
     @Test
@@ -246,7 +245,7 @@ public class UserProfileTests {
         Response responses = UserProfileSteps.updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPatchWithADifferentDepartmentCodeParameter
                 ("USERPROFILE", getDocumentValue("USERPROFILE_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"USERPROFILE\"" +
-                " через JSON Patch (частичное) PATCH с другим пареметром departmentCode", expectedResponses, responses);
+                " через JSON Patch (частичное) PATCH с другим параметром departmentCode", expectedResponses, responses);
     }
 
     @Test

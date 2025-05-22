@@ -74,7 +74,7 @@ public class ServiceGatewayTest {
     @DisplayName("работоспособность gatekeeper ui без авторизации")
     @Description("Проверить получение в ответе списка статусов регистрации пользователя в формате JSON ")
     void performGatekeeperUiFunctionality() throws JsonProcessingException {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/gateway/ServiceGateway/ResponseBody.json");
+        String expectedResponse = readStringFromFile("filesForTests/gateway/ServiceGateway/ResponseBody.json");
         Response response = getExecuteARequestWithoutAuthorization(SC_OK);
         checkingTheResponseFromTheServer(expectedResponse, response);
     }

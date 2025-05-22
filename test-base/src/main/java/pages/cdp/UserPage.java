@@ -63,7 +63,7 @@ public class UserPage {
             checkboxUseAGraphicEditor = $("#checkbox_edit_useVisualEditor"),
             errorMessage = $x("//div[@id='toast-container']"),
             nameGrantingAccessRightsByRequestByName = $("[name='common']"),
-            theFindButton = $(".btn-primary"),
+            theFindButton = $("button[class='btn btn-primary']"),
             theGrantingAccessRightsByRequestIsDisplayed = $(byText("sysaccess_GrantAccessRightsOnRequest")),
             resultTable = $(".search-result-table"),
             advancedSearch = $(".catalog-registers-filter"),
@@ -644,7 +644,7 @@ public class UserPage {
         return this;
     }
 
-    @Step("Проверить, что \"Предоставление прав доступа по заявке» по наименованию\" отображается в списке")
+    @Step("Проверить, что \"Предоставление прав доступа по заявке»\" отображается в списке")
     public void checkTheGrantingAccessRightsByRequestIsDisplayed() {
         theGrantingAccessRightsByRequestIsDisplayed.shouldHave(text("sysaccess_GrantAccessRightsOnRequest"));
     }

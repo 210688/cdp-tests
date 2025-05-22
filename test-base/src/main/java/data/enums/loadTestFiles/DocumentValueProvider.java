@@ -3,7 +3,6 @@ package data.enums.loadTestFiles;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -330,7 +329,7 @@ public class DocumentValueProvider {
         preProdValues.put("USER_LIST_FIO", "filesForTests/access/predprod/availableForTSUserList.json");
         preProdValues.put("ROLE_NAME", "filesForTests/access/predprod/availableForTSRolesList.json");
         preProdValues.put("USERPROFILE_LOG_BY_LOGIN", "filesForTests/userprofile/preprod/responseBody.json");
-        preProdValues.put("EGRN_EXTRACT_REALTY_DATA", "filesForTests/bus/egrnExtractRealty_pp.txt");
+        preProdValues.put("EGRN_EXTRACT_REALTY_DATA", "filesForTests/bus/egrn/egrnExtractRealty_pp.txt");
         preProdValues.put("MESSAGE_FOR_PGU", "filesForTests/bus/PguUpload.txt");
         preProdValues.put("CREATE_SIGN_ATTRIBUTES", "filesForTests/filestore/createSignFiles/createSignPreprod.json");
         preProdValues.put("ALL_SIGN_ATTRIBUTES", "filesForTests/filestore/allSignFiles/AllSignFilesPreprod.json");
