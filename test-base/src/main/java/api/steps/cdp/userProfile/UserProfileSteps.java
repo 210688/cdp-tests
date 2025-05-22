@@ -606,6 +606,18 @@ public class UserProfileSteps {
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });
+
+
+    }public static Response getDescriptionOfDocumentTypeUserprofile (int httpStatusCode) {
+        return step("Получить описание типа документа \"USERPROFILE\"", () -> {
+            Response response = givenServiceUser()
+                    .get(USERPROFILE_DOCUMENT_TYPES_USERPROFILE.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
     }
 }
 
