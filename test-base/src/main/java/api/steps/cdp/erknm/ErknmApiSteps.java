@@ -119,7 +119,7 @@ public class ErknmApiSteps {
     public static Response getAllQuantitiesOfDocumentsOfTheGivenTypeRequest(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить все количества документов заданного типа \"REQUEST\"", () -> {
             Response response = givenServiceUser()
-                    .get(ERKNM_CRUD_COUNT + anyDocumentTypeCode)
+                    .get(ERKNM_CRUD_COUNT.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
