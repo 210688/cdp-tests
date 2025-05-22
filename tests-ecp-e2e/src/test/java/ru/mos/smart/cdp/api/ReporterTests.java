@@ -49,7 +49,7 @@ import static utils.MorpherDataUtils.createSpellNumberData;
 public class ReporterTests {
 
     private static final int EXPECTED_FILE_SIZE = 19606;
-    private static final String TEMP_PATH = "src/test/resources/filesForTest/directoryForTempFiles";
+    private static final String TEMP_PATH = "filesForTests/directoryForTempFiles";
     private static final String FILE_NAME = "Для reporter.pdf";
     private static final String SYSTEM_CODE = "AUTOTEST";
 
@@ -266,11 +266,12 @@ public class ReporterTests {
     @DisplayName("Превью результата конвертации Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл для превью результата конвертации Word (Html, Rtf)")
     void previewResultConverterFromDoc() {
+        //String expectedResponse = readStringFromFile(getDocumentValue("FILE_ID_CONVERTER"));
         FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "Для теста.pdf");
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("pdf")
                 .setDstFileName("Для теста.pdf")
-                .setSrcVersionSeriesGuid(getIdValue("FILE_ID_CONVERTER"));
+                .setSrcVersionSeriesGuid("639e851f-7aa8-440b-880b-7de11451afbc");
         Response response = converterFromWordRequest(converterData, SC_OK);
         downloadManager.downloadAndValidateFile(response);
         downloadManager.checkPdfFileContent("Для теста.pdf", "Проверка конвертации doc");
