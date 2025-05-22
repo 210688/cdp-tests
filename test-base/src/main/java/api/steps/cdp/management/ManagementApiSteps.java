@@ -48,7 +48,7 @@ public class ManagementApiSteps {
 
     public static ManagementAttribute updateDocumentOfSpecifiedTypeUserRegRequestFull(ManagementAttribute atributManagement, String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить документ заданного типа \"USER-REG-REQUEST\" (полное)", () -> {
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", MANAGEMENT_CRUD_UPDATE, anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", MANAGEMENT_CRUD_UPDATE.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(atributManagement)
                     .put(url)
