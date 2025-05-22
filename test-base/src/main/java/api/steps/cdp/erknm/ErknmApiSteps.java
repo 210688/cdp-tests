@@ -148,7 +148,7 @@ public class ErknmApiSteps {
     public static Response getADocumentOfTheSpecifiedTypeRequestByIdentifier(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Получить документ заданного типа \"REQUEST\" по идентификатору", () -> {
             Response response = givenServiceUser()
-                    .get(ERKNM_CRUD_FETCH_ID + anyDocumentTypeCode + "/" + id)
+                    .get(ERKNM_CRUD_FETCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
