@@ -175,7 +175,7 @@ public class OrgprofileApiSteps {
         return step("Обновить документ заданного типа \"ORGPROFILE\" (полное)", () -> {
             Response response = givenServiceUser()
                     .body(updateAttributes)
-                    .put(ORGPROFILE_CRUD_UPDATE + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ORGPROFILE_CRUD_UPDATE.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
