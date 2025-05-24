@@ -488,7 +488,7 @@ public class UsersCountApiSteps {
     }
 
     public static Response endOfCalendarDayForTasksReceivedDuringWorkingHours(String localDateTime, int httpStatusCode) {
-        return step("Конец календарного дня для задач, пришедших в рабочее время, или конец следующего рабочего дня", () -> {
+        return step("Определить календарный день для задач, пришедших в рабочее время", () -> {
             String url = String.format("%s/", MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR.getUrl() + localDateTime);
             Response response = givenServiceUser()
                     .get(url)
