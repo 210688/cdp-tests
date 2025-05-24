@@ -303,7 +303,7 @@ public class ReporterSteps {
     }
 
     public static Response morphologicalTransformationsOfTheIofBrieflyFromTheFio(MorpherRequest morpherRequest, int httpStatusCode) {
-        return step("Морфологические преобразования ИОФ кратко из ФИО", () -> {
+        return step("\"Морфологические преобразования \\\"Имени Отчества Фамилии\\\" в кратко из \\\"Фамилии Имени Отчества\\\"", () -> {
             String endpoint = V1_MORPHER_ABBR_IOF_ROM_FIO.getUrl();
             Response response = givenServiceUser()
                     .body(morpherRequest)
