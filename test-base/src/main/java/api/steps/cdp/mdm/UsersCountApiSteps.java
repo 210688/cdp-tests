@@ -510,7 +510,7 @@ public class UsersCountApiSteps {
     }
 
     public static Response mainTechnicalSpecificationsOfTheSystemEuropeMoscow(int httpStatusCode) {
-        return step("Основная ТЗ системы (Europe/Moscow)", () -> {
+        return step("Определить основную ТЗ системы (Europe/Moscow)", () -> {
             String url = String.format("%s/", MDM_API_V1_NOW_ZONE.getUrl());
             Response response = givenServiceUser()
                     .get(url)

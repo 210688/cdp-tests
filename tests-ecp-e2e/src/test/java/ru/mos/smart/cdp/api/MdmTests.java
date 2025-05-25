@@ -450,7 +450,7 @@ public class MdmTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("mdm")})
-    @DisplayName("Основная ТЗ системы (Europe/Moscow)")
+    @DisplayName("Определить основную ТЗ системы (Europe/Moscow)")
     @Description("Проверить, что приходит ТЗ системы в формате Europe/Moscow")
     void mainTechnicalSpecificationsOfTheSystemEuropeMoscow() {
         String expectedResponse = "Europe/Moscow";
