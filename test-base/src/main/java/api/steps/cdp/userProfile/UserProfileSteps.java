@@ -597,7 +597,7 @@ public class UserProfileSteps {
     }
 
     public static Response getDescriptionAllTypesOfDocumentsUserprofile (int httpStatusCode) {
-        return step("Получить описание всех типов документов \"USERPROFILE\"", () -> {
+        return step("Получить описание всех типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"", () -> {
             Response response = givenServiceUser()
                     .get(USERPROFILE_DOCUMENT_TYPES_ALL.getUrl())
                     .then()
@@ -611,7 +611,7 @@ public class UserProfileSteps {
     }
 
     public static Response getDescriptionOfDocumentTypeUserprofile (int httpStatusCode) {
-        return step("Получить описание типа документа \"USERPROFILE\"", () -> {
+        return step("Получить описание типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"", () -> {
             Response response = givenServiceUser()
                     .get(USERPROFILE_DOCUMENT_TYPES_USERPROFILE.getUrl())
                     .then()

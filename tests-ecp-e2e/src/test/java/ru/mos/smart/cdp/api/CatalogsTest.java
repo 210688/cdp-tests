@@ -570,12 +570,12 @@ public class CatalogsTest {
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
-    @DisplayName("Получить описание всех типов документов \"CATALOGS\"")
-    @Description("Проверить получение описания всех типов документов \"CATALOGS\"")
+    @DisplayName("Получить описание всех типов документов модуля \"CATALOGS\"")
+    @Description("Проверить получение описания типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"")
     void getDescriptionAllTypesOfDocumentsCatalogs () {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = CatalogSteps.getDescriptionAllTypesOfDocumentsCatalogs(SC_OK);
-        checkJsonEquality("Проверить получение описания всех типов документов \"CATALOGS\"",
+        checkJsonEquality("Проверить получение описания всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля  \"CATALOGS\"",
                 expectedResponse, response);
     }
 
@@ -586,12 +586,12 @@ public class CatalogsTest {
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
-    @DisplayName("Получить описание типа документа \"CATALOGS\"")
-    @Description("Проверить получение описания типа документа \"CATALOGS\"")
+    @DisplayName("Получить описание типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"")
+    @Description("Проверить получение описания типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"")
     void getDescriptionOfDocumentTypeCatalogspec () {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DOCUMENT_TYPES_CATALOGSPEC_RESPONSE"));
         Response response = CatalogSteps.getDescriptionOfDocumentTypeCatalogspec(SC_OK);
-        checkJsonEquality("Проверить получение описания всех типов документов \"CATALOGS\"",
+        checkJsonEquality("Проверить получение описания типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"",
                 expectedResponse, response);
     }
 

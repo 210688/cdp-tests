@@ -218,10 +218,11 @@ public class AccessSteps {
     }
 
     public static Response getDescriptionAllTypesOfDocumentsAccess (int httpStatusCode) {
-        return step("Получить описание всех типов документов \"ACCESS\"", () -> {
+        return step("Получить описание типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"", () -> {
             Response response = givenAuthUser()
                     .get(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -230,7 +231,7 @@ public class AccessSteps {
     }
 
     public static Response getDescriptionOfDocumentTypeAccess (int httpStatusCode) {
-        return step("Получить описание типа документа \"ACCESS\"", () -> {
+        return step("Получить описание типа документа \"REQUEST\" по сервису \"ACCESS\"", () -> {
             Response response = givenAuthUser()
                     .get(ACCESS_DOCUMENT_TYPES_REQUEST.getUrl())
                     .then()

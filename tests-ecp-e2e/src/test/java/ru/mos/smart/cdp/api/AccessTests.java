@@ -179,12 +179,12 @@ public class AccessTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
-    @DisplayName("Получить описание всех типов документов \"ACCESS\"")
-    @Description("Проверить получение описания всех типов документов \"ACCESS\"")
+    @DisplayName("Получить описание типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"")
+    @Description("Проверить получение описания типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"")
     void getDescriptionAllTypesOfDocumentsAccess (){
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = AccessSteps.getDescriptionAllTypesOfDocumentsAccess(SC_OK);
-        checkJsonEquality("Проверить получение описания всех типов документов \"ACCESS\"",
+        checkJsonEquality("Проверить получение описания типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"",
                 expectedResponse, response);
     }
     @Test
@@ -193,12 +193,12 @@ public class AccessTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
-    @DisplayName("Получить описание типа документа \"ACCESS\"")
-    @Description("Проверить получение описания типа документа \"ACCESS\"")
+    @DisplayName("Получить описание типа документа \"REQUEST\" по сервису \"ACCESS\"")
+    @Description("Проверить получение описания типа документа \"REQUEST\" по сервису \"ACCESS\"")
     void getDescriptionOfDocumentTypeAccess (){
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_DOCUMENT_TYPES_REQUEST_RESPONSE"));
         Response response = AccessSteps.getDescriptionOfDocumentTypeAccess(SC_OK);
-        checkJsonEquality("Проверить получение описания типа документа \"ACCESS\"",
+        checkJsonEquality("Проверить получение описания типа документа \"REQUEST\" по сервису \"ACCESS\"",
                 expectedResponse, response);
     }
 }

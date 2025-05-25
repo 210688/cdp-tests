@@ -174,7 +174,7 @@ public class EtpSteps {
     }
 
     public static Response getDescriptionOfDocumentTypePguStatusV60 (int httpStatusCode) {
-        return step("Получить описание типа документа \"PGU-STATUS-V60\"", () -> {
+        return step("Получить описание типа документа \"PGU-STATUS-V60\" по сервису \"ETP\"", () -> {
             Response response = givenServiceUser()
                     .get(ETP_DOCUMENT_TYPES_PGU_STATUS_V60.getUrl())
                     .then()

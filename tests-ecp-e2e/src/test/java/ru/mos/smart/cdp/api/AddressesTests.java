@@ -204,12 +204,13 @@ public class AddressesTests {
     @Owner("Kozlov")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Получить описание типа документа \"ADDRESSES\"")
-    @Description("Проверить получение описания типа документа \"ADDRESSES\"")
+    @DisplayName("Получить описание типа документа \"BUILDING\" по приложению \"ADDRESSES\"")
+    @Description("Проверить получение описания типа документа \"BUILDING\" по приложению \"ADDRESSES\"")
     void getDescriptionOfDocumentTypeAddresses () {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_DOCUMENT_TYPES_BUILDING_RESPONSE"));
         Response response = AddressesSteps.getDescriptionOfDocumentTypeAddresses(SC_OK);
-        checkingResponseAllTypeDocument(expectedResponse, response);
+        checkJsonEquality("Проверить получение описания типа документа \"BUILDING\" по приложению \"ADDRESSES\"",
+                expectedResponse, response);
     }
 
     private AddressesAtribut createAddressesAtribut(String documentId, String unom) {

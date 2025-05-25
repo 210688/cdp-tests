@@ -312,12 +312,12 @@ public class UserProfileTests {
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
             @Tag("platform")})
-    @DisplayName("Получить описание всех типов документов \"USERPROFILE\"")
-    @Description("Проверить получение описания всех типов документов \"USERPROFILE\"")
+    @DisplayName("Получить описание типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"")
+    @Description("Проверить получение описания типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"")
     void getDescriptionAllTypesOfDocumentsUserprofile () {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = UserProfileSteps.getDescriptionAllTypesOfDocumentsUserprofile(SC_OK);
-        checkJsonEquality("Проверить получение описания всех типов документов \"USERPROFILE\"",
+        checkJsonEquality("Проверить получение описания типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"",
                 expectedResponse, response);
     }
 
@@ -327,12 +327,12 @@ public class UserProfileTests {
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
             @Tag("platform")})
-    @DisplayName("Получить описание типа документа \"USERPROFILE\"")
-    @Description("Проверить получение описания типа документа \"USERPROFILE\"")
+    @DisplayName("Получить описание типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"")
+    @Description("Проверить получение описания типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"")
     void getDescriptionOfDocumentTypeUserprofile () {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE"));
         Response response = UserProfileSteps.getDescriptionOfDocumentTypeUserprofile(SC_OK);
-        checkJsonEquality("Проверить получение описания типа документа \"USERPROFILE\"",
+        checkJsonEquality("Проверить получение описания типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"",
                 expectedResponse, response);
     }
 }

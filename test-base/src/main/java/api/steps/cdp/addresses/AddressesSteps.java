@@ -332,7 +332,7 @@ public class AddressesSteps {
     }
 
     public static Response getDescriptionOfDocumentTypeAddresses (int expectedHttpStatusCode) {
-        return step("Получить описание типа документа \"ADDRESSES\"", () -> {
+        return step("Получить описание типа документа \"BUILDING\" по приложению \"ADDRESSES\"", () -> {
             Response response = givenServiceUser()
                     .get(ADDRESSES_DOCUMENT_TYPES_BUILDING.getUrl())
                     .then()
@@ -342,5 +342,6 @@ public class AddressesSteps {
             return response;
         });
     }
+
 }
 
