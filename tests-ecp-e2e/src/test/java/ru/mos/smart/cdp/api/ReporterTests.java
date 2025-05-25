@@ -536,7 +536,7 @@ public class ReporterTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Морфологические преобразования в ИОФ краткое")
+    @DisplayName("ИОФ преобразовывается в ИОФ краткое")
     @Description("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"")
     void morphologicalTransformationsInIofBriefly() {
         MorpherRequest morpherRequest = new MorpherRequest()
