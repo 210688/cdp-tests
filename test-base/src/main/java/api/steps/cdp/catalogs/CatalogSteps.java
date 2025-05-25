@@ -590,7 +590,7 @@ public class CatalogSteps {
     }
 
     public static Response getInformationAboutDirectoryByItsCodeAndDataSource(String dictCode, String sourceCode, int httpStatusCode) {
-        return step("Получить информацию о справочнике по его коду и источнику данных", () -> {
+        return step("Получить справочник по его коду и источнику данных", () -> {
             String url = String.format("%s/%s/%s", CATALOGS_DICT.getUrl(), sourceCode, dictCode);
             Response response = givenServiceUser()
                     .get(url)
