@@ -9,7 +9,10 @@ import models.cdp.catalog.catalogCsv.CsvBuild;
 import org.assertj.core.api.Assertions;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.InputStream;
 import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
@@ -132,11 +135,16 @@ public class CatalogSteps {
 
     public static CsvBuild startGeneratingCsvFilesToDownloadTheCatalogFromTheArchive(String catalogCode, String sourceCode, int httpStatusCode) {
         return step("Запустить генерацию csv файлов для загрузки код каталога и код источника из архива", () -> {
-            File file = new File("src/test/resources/filesForTest/catalogs/catalog_csv_build/test.csv");
-            Response response = givenAuthUser()
+            InputStream inputStream = CatalogSteps.class.getClassLoader().getResourceAsStream("filesForTests/catalogs/catalog_csv_build/test.csv");
+            if (inputStream == null) {
+                throw new FileNotFoundException("Файл не найден в ресурсах");
+            }
+            File tempFile = File.createTempFile("test", ".csv");
+            tempFile.deleteOnExit();
+            Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);            Response response = givenAuthUser()
                     .given()
                     .contentType("multipart/form-data")
-                    .multiPart("file", file, "text/csv")
+                    .multiPart("file", tempFile, "text/csv")
                     .post(CATALOGS_CSV_BUILD_CATALOG.getUrl() + catalogCode + "/" + sourceCode)
                     .then()
                     .extract().response();
