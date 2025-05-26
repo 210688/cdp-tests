@@ -531,13 +531,9 @@ public class CatalogSteps {
 
     public static Response searchForDocumentsOfTheGivenTypeDictionaryByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Поиск документов заданного типа \"DICTIONARY\" по узлам JSON", () -> {
-<<<<<<< HEAD
             String filePath = String.valueOf(getTempFileFromResource(getDocumentValue("CATALOGS_CRUD_FIND_REQUEST")));
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-=======
-            String filePath = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FIND_REQUEST"));
->>>>>>> 5f1ef60c28590bc61bc4cda6a37141e64beb9d54
             Response response = givenAuthUser()
                     .body(filePath)
                     .post(CATALOGS_CRUD_FIND.getUrl() + anyDocumentTypeCode)
