@@ -261,12 +261,18 @@ public class CatalogSteps {
 
     public static Response startDownloadingTheCatalogFromTheArchive(String catalogCode, int httpStatusCode) {
         return step("Запустить загрузку каталога из архива", () -> {
-            File file = new File("src/test/resources/filesForTest/catalogs/catalog_csv_build/test.csv");
+            InputStream inputStream = CatalogSteps.class.getClassLoader().getResourceAsStream("filesForTests/catalogs/catalog_csv_build/test.csv");
+            if (inputStream == null) {
+                throw new FileNotFoundException("Файл не найден в ресурсах");
+            }
+            File tempFile = File.createTempFile("test", ".csv");
+            tempFile.deleteOnExit();
+            Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
             Response response = givenAuthUser()
                     .given()
                     .accept("multipart/form-data")
                     .contentType("multipart/form-data")
-                    .multiPart("file", file, "text/csv")
+                    .multiPart("file", tempFile, "text/csv")
                     .post(CATALOGS_LOAD_EHD_ARCHIVE.getUrl() + catalogCode + "?isReindex=true")
                     .then()
                     .extract()
