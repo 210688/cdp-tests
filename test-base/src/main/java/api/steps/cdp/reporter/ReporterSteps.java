@@ -240,8 +240,10 @@ public class ReporterSteps {
             String endpoint = SAVE_CONVERTER_RESULT_TEXT.getUrl();
             Response response = givenServiceUser()
                     .body(converterData)
+                    .log().all()
                     .put(endpoint)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -300,4 +302,6 @@ public class ReporterSteps {
             return response;
         });
     }
+
+
 }

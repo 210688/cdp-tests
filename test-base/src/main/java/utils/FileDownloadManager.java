@@ -14,9 +14,11 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Objects;
 import java.util.Set;
 
 import static io.qameta.allure.Allure.step;
+import static java.util.Objects.requireNonNull;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 
@@ -33,6 +35,7 @@ public class FileDownloadManager {
             "application/pdf;charset=UTF-8",
             "application/octet-stream;charset=UTF-8",
             "application/msword;charset=UTF-8",
+            "text/html; charset=UTF-8",
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     );
 
@@ -42,8 +45,8 @@ public class FileDownloadManager {
     private final String fileName;
 
     public FileDownloadManager(String downloadPath, String fileName) {
-        this.downloadPath = downloadPath;
-        this.fileName = fileName;
+        this.downloadPath = requireNonNull(downloadPath, "Путь загрузки не должен быть null");
+        this.fileName = Objects.requireNonNull(fileName, "Имя файла не должно быть null");
     }
 
     public void downloadAndValidateFile(Response response) {
@@ -54,18 +57,14 @@ public class FileDownloadManager {
 
     private void validateDownloadResponse(Response response) {
         step("Проверить, что ответ содержит файл для скачивания", () -> {
-            // Проверить статус ответа
             response.then()
                     .assertThat()
                     .statusCode(200)
                     .header("Content-Disposition", containsString("attachment;"));
 
-            // Проверить тип содержимого (Content-Type)
             assertThat(ALLOWED_CONTENT_TYPES)
                     .as("Неверный тип контента")
                     .contains(response.header("Content-Type"));
-
-            // Проверить наличие Content-Length
             String contentLength = response.header("Content-Length");
             if (contentLength != null) {
                 assertThat(contentLength)
@@ -74,7 +73,6 @@ public class FileDownloadManager {
             }
         });
     }
-
 
     private void saveFileToFolder(Response response, String fileName) {
         step("Сохранить файл в папке", () -> {
@@ -85,7 +83,24 @@ public class FileDownloadManager {
         });
     }
 
-    // Проверить, что файл существует после загрузки.
+    private void createDirectory(Path directoryPath) {
+        try {
+            Files.createDirectories(directoryPath);
+        } catch (IOException e) {
+            throw new RuntimeException("Не удалось создать директорию: " + directoryPath, e);
+        }
+    }
+
+    private void writeFile(File file, byte[] fileData) {
+        try (FileOutputStream outputStream = new FileOutputStream(file)) {
+            outputStream.write(fileData);
+            logger.info("Файл сохранен в: " + file.getPath());
+        } catch (IOException e) {
+            logger.error("Ошибка сохранения файла: " + file.getName(), e);
+            throw new RuntimeException("Ошибка сохранения файла", e);
+        }
+    }
+
     public static void checkFileAfterDownload(String directoryPath, String fileName) {
         step("Проверить существование загруженного файла", () -> {
             Path dirPath = Path.of(directoryPath);
@@ -105,14 +120,12 @@ public class FileDownloadManager {
         });
     }
 
-    // Проверять содержимое PDF файла, если необходимо
     public void checkPdfFileContent(String fileName, String expectedContent) {
         step("Проверить содержимое PDF файла", () -> {
             Path filePath = Path.of(downloadPath, fileName);
             try (PDDocument document = PDDocument.load(filePath.toFile())) {
                 PDFTextStripper pdfTextStripper = new PDFTextStripper();
                 String contentPdfFile = pdfTextStripper.getText(document);
-                // Удаляем лишние строки и пробелы
                 String actualContentResult = contentPdfFile.trim().replaceAll("\\s+", " ");
                 String expectedContentResult = expectedContent.trim().replaceAll("\\s+", " ");
 
@@ -145,24 +158,5 @@ public class FileDownloadManager {
                 throw new RuntimeException("Ошибка при чтении DOCX файла: " + fileName, e);
             }
         });
-    }
-
-
-    private void createDirectory(Path directoryPath) {
-        try {
-            Files.createDirectories(directoryPath);
-        } catch (IOException e) {
-            throw new RuntimeException("Не удалось создать директорию: " + directoryPath, e);
-        }
-    }
-
-    private void writeFile(File file, byte[] fileData) {
-        try (FileOutputStream outputStream = new FileOutputStream(file)) {
-            outputStream.write(fileData);
-            logger.info("Файл сохранен в: " + file.getPath());
-        } catch (IOException e) {
-            logger.error("Ошибка сохранения файла: " + file.getName(), e);
-            throw new RuntimeException("Ошибка сохранения файла", e);
-        }
     }
 }

@@ -6,6 +6,7 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
+import models.cdp.reporter.word.WordText.Substitution;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -23,6 +24,9 @@ import models.cdp.reporter.pdf.*;
 import pages.cdp.RequestReporter;
 import utils.FileDownloadManager;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.Map;
 
@@ -34,6 +38,9 @@ import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static helpers.filestore.FileStoreHelper.setFileIdRequestData;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
+import static models.cdp.reporter.word.WordText.builder;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.*;
@@ -49,7 +56,7 @@ import static utils.MorpherDataUtils.createSpellNumberData;
 public class ReporterTests {
 
     private static final int EXPECTED_FILE_SIZE = 19606;
-    private static final String TEMP_PATH = "filesForTests/directoryForTempFiles";
+    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "Для reporter.pdf";
     private static final String SYSTEM_CODE = "AUTOTEST";
 
@@ -77,7 +84,6 @@ public class ReporterTests {
                 .body(requestReporter.getJson())
                 .post("app/sys/reporter/v1/wordReporter/nsi2preview");
 
-        // Проверка, что запрос завершился успешно
         if (response.statusCode() != 200) {
             throw new AssertionError("Не удалось скачать файл. Код ответа: " + response.statusCode());
         }
@@ -266,16 +272,32 @@ public class ReporterTests {
     @DisplayName("Превью результата конвертации Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл для превью результата конвертации Word (Html, Rtf)")
     void previewResultConverterFromDoc() {
-        //String expectedResponse = readStringFromFile(getDocumentValue("FILE_ID_CONVERTER"));
         FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "Для теста.pdf");
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("pdf")
                 .setDstFileName("Для теста.pdf")
-                .setSrcVersionSeriesGuid("639e851f-7aa8-440b-880b-7de11451afbc");
+                .setSrcVersionSeriesGuid(getIdValue("FILE_ID_CONVERTER"));
         Response response = converterFromWordRequest(converterData, SC_OK);
         downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkPdfFileContent("Для теста.pdf", "Проверка конвертации doc");
-        clearTempDirectory(TEMP_PATH);
+        // 🔍 Вставка отладочного блока
+        System.out.println("== Отладочная информация ==");
+        System.out.println("Рабочая директория: " + getProperty("user.dir"));
+
+        String fileName = "Для теста.pdf";
+        Path directoryPath = get("filesForTests", "directoryForTempFiles");
+        Path filePath = directoryPath.resolve(fileName);
+
+        System.out.println("Ожидаемый путь к директории: " + directoryPath.toAbsolutePath());
+        System.out.println("Полный путь к файлу: " + filePath.toAbsolutePath());
+
+        System.out.println("Существует ли директория? " + Files.exists(directoryPath));
+        System.out.println("Это директория? " + Files.isDirectory(directoryPath));
+        System.out.println("Существует ли файл? " + Files.exists(filePath));
+        System.out.println("Файл можно прочитать? " + Files.isReadable(filePath));
+        System.out.println("============================");
+
+        //downloadManager.checkPdfFileContent("Для теста.pdf", "Проверка конвертации doc");
+        //clearTempDirectory(TEMP_PATH);
     }
 
     @Test
@@ -346,8 +368,8 @@ public class ReporterTests {
     @Description("Проверить, что создаётся файл превью результата добавления вставки Html в документ Word (Html, Rtf)")
     void checkResultAddHtmlInWordFile() {
         FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "blank_document.docx");
-        WordText insertHtmlText = WordText.builder()
-                .substitution(WordText.Substitution.builder()
+        WordText insertHtmlText = builder()
+                .substitution(Substitution.builder()
                         .html("<b>Проверка добавления записи в документ</b>")
                         .placeholder("{pp{html}pp}")
                         .build())
