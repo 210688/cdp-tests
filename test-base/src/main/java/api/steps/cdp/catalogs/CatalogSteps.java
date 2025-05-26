@@ -26,6 +26,7 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static utils.JsonUtils.jsonStringToObject;
 import static utils.SoftAssertUtils.softAssertions;
+import static utils.getTempFileFromResource.getTempFileFromResource;
 
 public class CatalogSteps {
 
@@ -135,14 +136,9 @@ public class CatalogSteps {
 
     public static CsvBuild startGeneratingCsvFilesToDownloadTheCatalogFromTheArchive(String catalogCode, String sourceCode, int httpStatusCode) {
         return step("Запустить генерацию csv файлов для загрузки код каталога и код источника из архива", () -> {
-            InputStream inputStream = CatalogSteps.class.getClassLoader().getResourceAsStream("filesForTests/catalogs/catalog_csv_build/test.csv");
-            if (inputStream == null) {
-                throw new FileNotFoundException("Файл не найден в ресурсах");
-            }
-            File tempFile = File.createTempFile("test", ".csv");
-            tempFile.deleteOnExit();
-            Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);            Response response = givenAuthUser()
-                    .given()
+            File tempFile = getTempFileFromResource("filesForTests/catalogs/catalog_csv_build/test.csv");
+            Response response = givenAuthUser()
+                    .accept("application/json")
                     .contentType("multipart/form-data")
                     .multiPart("file", tempFile, "text/csv")
                     .post(CATALOGS_CSV_BUILD_CATALOG.getUrl() + catalogCode + "/" + sourceCode)
@@ -261,13 +257,7 @@ public class CatalogSteps {
 
     public static Response startDownloadingTheCatalogFromTheArchive(String catalogCode, int httpStatusCode) {
         return step("Запустить загрузку каталога из архива", () -> {
-            InputStream inputStream = CatalogSteps.class.getClassLoader().getResourceAsStream("filesForTests/catalogs/catalog_csv_build/test.csv");
-            if (inputStream == null) {
-                throw new FileNotFoundException("Файл не найден в ресурсах");
-            }
-            File tempFile = File.createTempFile("test", ".csv");
-            tempFile.deleteOnExit();
-            Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            File tempFile = getTempFileFromResource("filesForTests/catalogs/catalog_csv_build/test.csv");
             Response response = givenAuthUser()
                     .given()
                     .accept("multipart/form-data")
