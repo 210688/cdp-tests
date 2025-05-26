@@ -890,7 +890,7 @@ public class DocumentValueProvider {
         documentValuesMap.put("PROD", prodValues);
     }
     public static File getTempFileFromResource(String resourcePath) throws IOException {
-        InputStream inputStream = CatalogSteps.class.getClassLoader().getResourceAsStream(resourcePath);
+        InputStream inputStream = DocumentValueProvider.class.getClassLoader().getResourceAsStream(resourcePath);
         if (inputStream == null) {
             throw new FileNotFoundException("Файл не найден в ресурсах: " + resourcePath);
         }
@@ -899,7 +899,6 @@ public class DocumentValueProvider {
         Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
         return tempFile;
     }
-
     public static String getDocumentValue(String key) {
         String environmentKey = getCurrentEnvironmentKey();
         return documentValuesMap.getOrDefault(environmentKey, emptyMap())
