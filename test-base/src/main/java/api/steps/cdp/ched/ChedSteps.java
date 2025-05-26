@@ -27,7 +27,6 @@ public class ChedSteps {
     public static Response receivingADocument(String id, int httpStatusCode) {
         return step("Получить документ", () -> {
             Response response = givenServiceUser()
-                    //.accept("text/html;charset=utf-8")
                     .get(CHED_ENDPOINT.getUrl() + "/async/" + id + "/downloads/")
                     .then()
                     .extract().response();

@@ -47,8 +47,10 @@ public class BpmApiSteps {
         return step("Взять задачу в работу по процессу", () -> {
             String endpoint = BPM_TASKS_TAKEON_TASK_ID.getUrl() + taskId;
             Response response = givenAuthUser()
+                    .log().all()
                     .post(endpoint)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

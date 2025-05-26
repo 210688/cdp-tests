@@ -34,8 +34,8 @@ public class ChedTests {
     @DisplayName("Получить документ")
     @Description("Проверить, что при вводе id \"1\", в ответе приходит сообщение с ошибкой: 'Получение документа: ресурс не найден, " +
             "Ошибка получения документа Загрузка файлов в ЦХЭД., Документ не найден.'")
-    void completeTheRequestMessageInSynchronousMode() throws JsonProcessingException {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/ched/responseBody.json");
+    void completeTheRequestMessageInSynchronousMode() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CHED_DOCUMENT"));
         Response response = receivingADocument("1", SC_NOT_FOUND);
         checkingTheResponseFromTheServer(expectedResponse, response);
     }

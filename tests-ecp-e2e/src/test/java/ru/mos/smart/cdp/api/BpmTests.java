@@ -51,7 +51,7 @@ public class BpmTests {
     @DisplayName("Взять задачу в работу")
     @Description("Проверить, что задача берётся в работу")
     void takeOnTheTask() {
-        BpmApiSteps.assignATaskToAUser(getDocumentValue("BPM_TASK_ID"), SC_OK);
+        assignATaskToAUser(getDocumentValue("BPM_TASK_ID"), SC_OK);
         Response response = takeTheTaskIntoWorkAccordingToTheProcess(getDocumentValue("BPM_TASK_ID_TAKEON"), SC_OK);
         checkResponseNotNull(response);
         returningATaskToWork(getDocumentValue("BPM_TASK_TAKEOFF_TASK_ID"), SC_OK);

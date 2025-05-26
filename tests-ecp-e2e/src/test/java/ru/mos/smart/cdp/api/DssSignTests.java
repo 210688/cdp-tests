@@ -95,7 +95,7 @@ public class DssSignTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Изменить провайдер")
-    @Description("Проверить, что изменяняется провайдер")
+    @Description("Проверить, что изменяется провайдер")
     void changeProvider() throws JsonProcessingException {
         DssSignApiSteps.changeProvider(getDocumentValue("DSSSIGN_API_V1_ADMIN_ID"), SC_OK);
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_RESPONSE"));

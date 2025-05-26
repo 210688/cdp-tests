@@ -325,6 +325,8 @@ public class DocumentValueProvider {
 
         Map<String, String> preProdValues = new HashMap<>();
         preProdValues.put("ADDRESSES_ID_DOCUMENT", "0616e874-7bb2-4fa8-80f7-fae6f52a99c1");
+        preProdValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
+        preProdValues.put("CHED_DOCUMENT", "filesForTests/ched/responseBody.json");
         preProdValues.put("DICTIONARY_JSON_ID", "e51871b1-8fe4-4f2e-85ec-ac361cbba0db");
         preProdValues.put("ERKNM_ID_DOCUMENT", "0d7bde2c-0262-440e-b415-1b173f7ff1a8");
         preProdValues.put("RNIP_REQUEST_POOL", "filesForTests/rnip/preprod/responseBody.json");

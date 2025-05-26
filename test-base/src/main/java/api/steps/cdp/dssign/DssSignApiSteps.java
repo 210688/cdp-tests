@@ -14,7 +14,6 @@ import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.DsssignEndpoint.*;
-import static data.endpoints.Endpoints.*;
 import static data.enums.ResponseFromServer.DOCUMENT_INFO;
 import static data.enums.ResponseFromServer.OPERATION_NOT_FOUND;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -25,6 +24,7 @@ import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.FileUtils.readStringFromFile;
 
 public class DssSignApiSteps {
     public static DssSignProfile getSignUser(int httpStatusCode) {
@@ -187,12 +187,12 @@ public class DssSignApiSteps {
         });
     }
 
-    public static Response changeProvider(String id, int httpStatusCode) {
-        return step("Изменить данные провайдера myDSS", () -> {
-            File requestMessage = new File(getDocumentValue("DSSSIGN_API_V1_ADMIN_REQUEST"));
+    public static void changeProvider(String id, int httpStatusCode) {
+        step("Изменить данные провайдера myDSS", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(DSSSIGN_API_V1_ADMIN + id)
+                    .patch(DSSSIGN_API_V1_ADMIN.getUrl() + id)
                     .then()
                     .extract()
                     .response();
@@ -225,7 +225,7 @@ public class DssSignApiSteps {
     public static Response getProviderById(String id, int httpStatusCode) {
         return step("Получить провайдера по id", () -> {
             Response response = givenServiceUser()
-                    .get(DSSSIGN_API_V1_ADMIN_PROVIDER_ID + id)
+                    .get(DSSSIGN_API_V1_ADMIN_PROVIDER_ID.getUrl() + id)
                     .then()
                     .extract()
                     .response();
