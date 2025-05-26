@@ -324,7 +324,7 @@ public class CatalogSteps {
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut15(String anyDocumentTypeCode, String id,
                                                                                      int httpStatusCode) {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
-            File requestMessage = new File(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_15"));
+            File requestMessage = getTempFileFromResource("filesForTests/catalogs/catalog_crud/15/request.json");
             Response response = givenAuthUser()
                     .body(requestMessage)
                     .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
@@ -339,7 +339,7 @@ public class CatalogSteps {
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut20(String anyDocumentTypeCode, String id,
                                                                                      int httpStatusCode) {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
-            File requestMessage = new File(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_20"));
+            File requestMessage = getTempFileFromResource("filesForTests/catalogs/catalog_crud/request.json");
             Response response = givenAuthUser()
                     .body(requestMessage)
                     .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
