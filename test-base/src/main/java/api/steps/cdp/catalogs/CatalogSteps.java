@@ -19,6 +19,8 @@ import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.*;
 import static data.endpoints.ChedEndpoint.CHED_CRUD_PATCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+
+import static data.enums.loadTestFiles.DocumentValueProvider.getTempFileFromResource;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
@@ -26,8 +28,6 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static utils.JsonUtils.jsonStringToObject;
 import static utils.SoftAssertUtils.softAssertions;
-import static utils.getTempFileFromResource.getTempFileFromResource;
-
 public class CatalogSteps {
 
 
@@ -467,7 +467,7 @@ public class CatalogSteps {
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch20(String anyDocumentTypeCode, String id,
                                                                                     int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"CATALOGSPEC\" через JSON Patch (частичное) Patch", () -> {
-            File requestMessage = new File(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_20"));
+            File requestMessage = getTempFileFromResource("filesForTests/catalogs/catalog_crud/request.json");
             Response response = givenAuthUser()
                     .body(requestMessage)
                     .patch(CATALOGS_CRUD_PATCH_ID_PATCH.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
@@ -482,7 +482,7 @@ public class CatalogSteps {
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch15(String anyDocumentTypeCode, String id,
                                                                                     int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"CATALOGSPEC\" через JSON Patch (частичное) Patch", () -> {
-            File requestMessage = new File(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_15"));
+            File requestMessage = getTempFileFromResource("filesForTests/catalogs/catalog_crud/15/request.json");
             Response response = givenAuthUser()
                     .body(requestMessage)
                     .patch(CATALOGS_CRUD_PATCH_ID_PATCH.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")

@@ -1,8 +1,15 @@
 package data.enums.loadTestFiles;
 
+import api.steps.cdp.catalogs.CatalogSteps;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -881,6 +888,16 @@ public class DocumentValueProvider {
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
+    }
+    public static File getTempFileFromResource(String resourcePath) throws IOException {
+        InputStream inputStream = CatalogSteps.class.getClassLoader().getResourceAsStream(resourcePath);
+        if (inputStream == null) {
+            throw new FileNotFoundException("Файл не найден в ресурсах: " + resourcePath);
+        }
+        File tempFile = File.createTempFile("temp_resource_", ".tmp");
+        tempFile.deleteOnExit();
+        Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        return tempFile;
     }
 
     public static String getDocumentValue(String key) {
