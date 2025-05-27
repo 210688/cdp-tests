@@ -23,6 +23,7 @@ import models.cdp.reporter.pdf.*;
 import pages.cdp.RequestReporter;
 import utils.FileDownloadManager;
 
+import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.Map;
 
@@ -34,6 +35,8 @@ import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static helpers.filestore.FileStoreHelper.setFileIdRequestData;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.*;
@@ -49,7 +52,7 @@ import static utils.MorpherDataUtils.createSpellNumberData;
 public class ReporterTests {
 
     private static final int EXPECTED_FILE_SIZE = 19606;
-    private static final String TEMP_PATH = "filesForTests/directoryForTempFiles";
+    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "Для reporter.pdf";
     private static final String SYSTEM_CODE = "AUTOTEST";
 
@@ -77,7 +80,6 @@ public class ReporterTests {
                 .body(requestReporter.getJson())
                 .post("app/sys/reporter/v1/wordReporter/nsi2preview");
 
-        // Проверка, что запрос завершился успешно
         if (response.statusCode() != 200) {
             throw new AssertionError("Не удалось скачать файл. Код ответа: " + response.statusCode());
         }
