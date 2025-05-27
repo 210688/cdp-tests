@@ -106,7 +106,7 @@ public class AccessSteps {
     public static Response updateDocumentOfSpecifiedTypeRequestFull(String anyDocumentTypeCode, String id, int httpStatusCode) {
         String filePath = getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST");
         String requestBody = readStringFromFile(filePath);
-        String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+        String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=false&skipUnchanged=false";
         return sendRequest("Обновить документ заданного типа \"REQUEST\"(полное) с изменённым параметром code",
                 PUT, url, requestBody, httpStatusCode);
     }
@@ -114,7 +114,7 @@ public class AccessSteps {
     public static Response updateDocumentOfSpecifiedTypeRequestFullCode(String anyDocumentTypeCode, String id, int httpStatusCode) {
         String filePath = getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST_CODE");
         String requestBody = readStringFromFile(filePath);
-        String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+        String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=false&skipUnchanged=false";
         return sendRequest("Обновить документ заданного типа \"REQUEST\"(полное) с изменённым параметром code",
                 PUT, url, requestBody, httpStatusCode);
     }

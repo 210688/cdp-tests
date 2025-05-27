@@ -219,7 +219,7 @@ public class DocumentValueProvider {
         stageValues.put("USERPROFILE_CRUD_UPDATE_ID_REQUEST_CODE", "filesForTests/userprofile/crud_update_id/request_code/stage/request.json");
         stageValues.put("USERPROFILE_CRUD_UPDATE_ID_RESPONSE_CODE", "filesForTests/userprofile/crud_update_id/response_code/stage/response.json");
         stageValues.put("ACCESS_CRUD_UPDATE_ID_REQUEST", "filesForTests/access/crud_update/request/stage/request.json");
-        stageValues.put("ACCESS_CRUD_UPDATE_ID", "35343099-ab18-4023-bed9-29c556ee08c7");
+        stageValues.put("ACCESS_CRUD_UPDATE_ID", "99ad0734-1682-4772-9bfb-06feb8ec3281");
         stageValues.put("ACCESS_CRUD_UPDATE_ID_RESPONSE", "filesForTests/access/crud_update/response/stage/response.json");
         stageValues.put("ACCESS_CRUD_UPDATE_ID_REQUEST_CODE", "filesForTests/access/crud_update/request_code/stage/request.json");
         stageValues.put("ACCESS_CRUD_UPDATE_ID_RESPONSE_CODE", "filesForTests/access/crud_update/response_code/stage/response.json");
