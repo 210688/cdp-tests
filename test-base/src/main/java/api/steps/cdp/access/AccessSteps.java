@@ -98,7 +98,7 @@ public class AccessSteps {
                                                                                            int httpStatusCode) {
         String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST");
         String requestBody = readStringFromFile(filePath);
-        String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id;
+        String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
         return sendRequest("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch (частичное) PATCH",
                 PATCH, url, requestBody, httpStatusCode);
     }
