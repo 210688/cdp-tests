@@ -321,6 +321,8 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_SIGN_ALL_ID", "c5d5fef9-c266-49ef-a0b3-1694905f597e");
         stageValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/stage/response.json");
         stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
+        stageValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
+        stageValues.put("CHED_DOCUMENT", "filesForTests/ched/responseBody.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -887,12 +889,14 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_SIGN_ALL_ID", "3aeb81c4-c36d-4bbf-bf05-63f2602bfb87");
         prodValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/prod/response.json");
         prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
+        prodValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
+        prodValues.put("CHED_DOCUMENT", "filesForTests/ched/responseBody.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
     }
     public static File getTempFileFromResource(String resourcePath) throws IOException {
-        InputStream inputStream = CatalogSteps.class.getClassLoader().getResourceAsStream(resourcePath);
+        InputStream inputStream = DocumentValueProvider.class.getClassLoader().getResourceAsStream(resourcePath);
         if (inputStream == null) {
             throw new FileNotFoundException("Файл не найден в ресурсах: " + resourcePath);
         }
@@ -901,7 +905,6 @@ public class DocumentValueProvider {
         Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
         return tempFile;
     }
-
     public static String getDocumentValue(String key) {
         String environmentKey = getCurrentEnvironmentKey();
         return documentValuesMap.getOrDefault(environmentKey, emptyMap())

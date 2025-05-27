@@ -17,6 +17,7 @@ import static data.endpoints.DsssignEndpoint.*;
 import static data.enums.ResponseFromServer.DOCUMENT_INFO;
 import static data.enums.ResponseFromServer.OPERATION_NOT_FOUND;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static data.enums.loadTestFiles.DocumentValueProvider.getTempFileFromResource;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
@@ -175,10 +176,10 @@ public class DssSignApiSteps {
 
     public static Response changeMyDSSProviderDetails(String id, int httpStatusCode) {
         return step("Изменить данные провайдера myDSS", () -> {
-            File requestMessage = new File(getDocumentValue("DSSSIGN_API_V1_USER_REQUEST"));
+            File requestMessage = getTempFileFromResource(getDocumentValue("DSSSIGN_API_V1_USER_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(DSSSIGN_API_V1_USER + id)
+                    .patch(DSSSIGN_API_V1_USER.getUrl() + id)
                     .then()
                     .extract()
                     .response();
