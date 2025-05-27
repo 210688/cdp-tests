@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -147,53 +148,6 @@ public class FileDownloadManager {
         });
     }
 
-    public void checkDocxFileContent(String fileName, String expectedContent) {
-        step("Проверить содержимое DOCX файла", () -> {
-            Path filePath = Path.of(downloadPath, fileName);
-
-            // Ограничение на размер файла — 5 MB
-            try {
-                long maxFileSizeInBytes = 5 * 1024 * 1024; // 5 MB
-                long actualSize = Files.size(filePath);
-                if (actualSize > maxFileSizeInBytes) {
-                    throw new IllegalStateException("DOCX-файл слишком большой для анализа: "
-                            + actualSize + " байт (> 5MB)");
-                }
-            } catch (IOException e) {
-                throw new RuntimeException("Ошибка при получении размера файла: " + fileName, e);
-            }
-
-            try (XWPFDocument document = new XWPFDocument(Files.newInputStream(filePath))) {
-                StringBuilder contentDocxFile = new StringBuilder();
-                for (XWPFParagraph paragraph : document.getParagraphs()) {
-                    contentDocxFile.append(paragraph.getText()).append(" ");
-                }
-
-                String actualContentResult = contentDocxFile.toString().trim().replaceAll("\\s+", " ");
-                String expectedContentResult = expectedContent.trim().replaceAll("\\s+", " ");
-
-                // Сравнение
-                if (!actualContentResult.contains(expectedContentResult)) {
-                    int maxLogLength = 1000;
-                    String shortContent = actualContentResult.length() > maxLogLength
-                            ? actualContentResult.substring(0, maxLogLength) + "..."
-                            : actualContentResult;
-
-                    logger.error("ОШИБКА: содержимое DOCX-файла (обрезано до {} символов):\n{}", shortContent.length(), shortContent);
-                    logger.error("Ожидаемое содержимое:\n{}", expectedContentResult);
-                }
-
-                assertThat(actualContentResult)
-                        .as("Содержимое DOCX файла не соответствует ожиданиям.")
-                        .contains(expectedContentResult);
-
-            } catch (IOException e) {
-                throw new RuntimeException("Ошибка при чтении DOCX файла: " + fileName, e);
-            }
-        });
-    }
-
-
     private void createDirectory(Path directoryPath) {
         try {
             Files.createDirectories(directoryPath);
@@ -211,4 +165,62 @@ public class FileDownloadManager {
             throw new RuntimeException("Ошибка сохранения файла", e);
         }
     }
+
+    public void checkDocxFileContent(String fileName, String expectedContent) {
+        step("Проверить содержимое DOCX файла (безопасно для Jenkins)", () -> {
+            Path filePath = Path.of(downloadPath, fileName);
+
+            try {
+                long fileSizeBytes = Files.size(filePath);
+                logger.info("Размер DOCX-файла '{}': {} байт", fileName, fileSizeBytes);
+
+                // Ограничение размера — 5 МБ
+                long maxFileSizeInBytes = 5 * 1024 * 1024;
+                if (fileSizeBytes > maxFileSizeInBytes) {
+                    throw new IllegalStateException("DOCX-файл слишком большой для анализа: " +
+                            fileSizeBytes + " байт (> 5MB)");
+                }
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при получении размера файла: " + fileName, e);
+            }
+
+            try (InputStream inputStream = Files.newInputStream(filePath);
+                 XWPFDocument document = new XWPFDocument(inputStream)) {
+
+                StringBuilder contentDocxFile = new StringBuilder();
+                int maxCharsToRead = 1_000_000; // максимум 1 млн символов
+                for (XWPFParagraph paragraph : document.getParagraphs()) {
+                    String text = paragraph.getText();
+                    if (text != null && !text.isBlank()) {
+                        if (contentDocxFile.length() + text.length() > maxCharsToRead) {
+                            logger.warn("Ограничено чтение файла — достигнут лимит текста ({} символов)", maxCharsToRead);
+                            break;
+                        }
+                        contentDocxFile.append(text).append(" ");
+                    }
+                }
+
+                String actualContentResult = contentDocxFile.toString().trim().replaceAll("\\s+", " ");
+                String expectedContentResult = expectedContent.trim().replaceAll("\\s+", " ");
+
+                if (!actualContentResult.contains(expectedContentResult)) {
+                    int maxLogLength = 300;
+                    String shortContent = actualContentResult.length() > maxLogLength
+                            ? actualContentResult.substring(0, maxLogLength) + "..."
+                            : actualContentResult;
+
+                    logger.error("Содержимое DOCX-файла (обрезано до {} символов):\n{}", shortContent.length(), shortContent);
+                    logger.error("Ожидаемое содержимое:\n{}", expectedContentResult);
+                }
+
+                assertThat(actualContentResult)
+                        .as("Содержимое DOCX файла не соответствует ожиданиям.")
+                        .contains(expectedContentResult);
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении DOCX файла: " + fileName, e);
+            }
+        });
+    }
+
 }
