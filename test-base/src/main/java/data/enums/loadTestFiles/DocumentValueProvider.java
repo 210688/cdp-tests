@@ -322,6 +322,7 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/stage/response.json");
         stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
         stageValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
+        stageValues.put("CHED_DOCUMENT", "filesForTests/ched/responseBody.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -889,6 +890,7 @@ public class DocumentValueProvider {
         prodValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/prod/response.json");
         prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
         prodValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
+        prodValues.put("CHED_DOCUMENT", "filesForTests/ched/responseBody.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
