@@ -15,7 +15,7 @@ public enum FilestoreEndpoint {
     FILESTORE_V2_FILES_PARENT_FOLDER("filestore/v2/files/parentFolder/"),
     FILESTORE_V2_SIGN_ALL("filestore/v2/sign/"),
     FILESTORE_V2_FOLDER("filestore/v2/folder/changeFolderAttributes/"),
-    FILESTORE_ENDPOINT("filestore/");
+    FILESTORE_ENDPOINT("filestore");
 
     private final String url;
 
