@@ -105,7 +105,7 @@ public class FileDownloadManager {
         });
     }
 
-    // Проверять содержимое PDF файла, если необходимо
+    // Проверить содержимое PDF файла, если необходимо
     public void checkPdfFileContent(String fileName, String expectedContent) {
         step("Проверить содержимое PDF файла", () -> {
             Path filePath = Path.of(downloadPath, fileName);
