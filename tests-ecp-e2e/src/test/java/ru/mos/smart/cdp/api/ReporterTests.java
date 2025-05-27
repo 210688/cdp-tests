@@ -187,7 +187,7 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-   /* @Test
+    @Test
     @AllureId("20290")
     @Owner("Soldatov")
     @Layer("api")
@@ -237,8 +237,8 @@ public class ReporterTests {
         Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
         fileDownloadManager.downloadAndValidateFile(response);
         fileDownloadManager.checkPdfFileContent("addPdfPageNumber.pdf", " стр. 1 из 2");
-        //clearTempDirectory(TEMP_PATH);
-    }*/
+        clearTempDirectory(TEMP_PATH);
+    }
 
 
     @Test
