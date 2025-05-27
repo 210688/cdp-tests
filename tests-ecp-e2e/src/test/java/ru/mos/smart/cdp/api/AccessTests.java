@@ -88,10 +88,10 @@ public class AccessTests {
         Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutTrue("REQUEST",
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
         checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchPartialViaPut(expectedResponse, response);
-//        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_FALSE"));
-//        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutFalse("REQUEST",
-//                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
-//        checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaFalseJsonPatchPartialViaPut(expectedResponses, responses);
+        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_FALSE"));
+        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutFalse("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
+        checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaFalseJsonPatchPartialViaPut(expectedResponses, responses);
     }
 
     @Test
