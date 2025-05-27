@@ -124,7 +124,5 @@ public class FileStoreHelper {
         } catch (IOException e) {
             logger.error("Ошибка при очистке директории: " + tempDirectoryPath, e);
         }
-
-
     }
 }

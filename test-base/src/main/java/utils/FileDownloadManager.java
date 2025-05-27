@@ -109,15 +109,33 @@ public class FileDownloadManager {
     public void checkPdfFileContent(String fileName, String expectedContent) {
         step("Проверить содержимое PDF файла", () -> {
             Path filePath = Path.of(downloadPath, fileName);
+            // Ограничение на размер файла — 5 MB
+            try {
+                long maxFileSizeInBytes = 5 * 1024 * 1024;
+                long actualSize = Files.size(filePath);
+                if (actualSize > maxFileSizeInBytes) {
+                    throw new IllegalStateException("PDF-файл слишком большой для анализа: "
+                            + actualSize + " байт (> 5MB)");
+                }
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при получении размера файла: " + fileName, e);
+            }
+
             try (PDDocument document = PDDocument.load(filePath.toFile())) {
                 PDFTextStripper pdfTextStripper = new PDFTextStripper();
                 String contentPdfFile = pdfTextStripper.getText(document);
-                // Удаляем лишние строки и пробелы
                 String actualContentResult = contentPdfFile.trim().replaceAll("\\s+", " ");
                 String expectedContentResult = expectedContent.trim().replaceAll("\\s+", " ");
 
-                logger.info("Содержимое файла:\n{}", actualContentResult);
-                logger.info("Ожидаемое содержимое:\n{}", expectedContentResult);
+                if (!actualContentResult.contains(expectedContentResult)) {
+                    int maxLogLength = 1000;
+                    String shortContent = actualContentResult.length() > maxLogLength
+                            ? actualContentResult.substring(0, maxLogLength) + "..."
+                            : actualContentResult;
+
+                    logger.error("ОШИБКА: содержимое файла (обрезано до {} символов):\n{}", shortContent.length(), shortContent);
+                    logger.error("Ожидаемое содержимое:\n{}", expectedContentResult);
+                }
 
                 assertThat(actualContentResult)
                         .as("Содержимое файла не соответствует ожиданиям.")
@@ -129,18 +147,46 @@ public class FileDownloadManager {
         });
     }
 
-    // Проверять содержимое DOCX файла, если необходимо
     public void checkDocxFileContent(String fileName, String expectedContent) {
         step("Проверить содержимое DOCX файла", () -> {
             Path filePath = Path.of(downloadPath, fileName);
+
+            // Ограничение на размер файла — 5 MB
+            try {
+                long maxFileSizeInBytes = 5 * 1024 * 1024; // 5 MB
+                long actualSize = Files.size(filePath);
+                if (actualSize > maxFileSizeInBytes) {
+                    throw new IllegalStateException("DOCX-файл слишком большой для анализа: "
+                            + actualSize + " байт (> 5MB)");
+                }
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при получении размера файла: " + fileName, e);
+            }
+
             try (XWPFDocument document = new XWPFDocument(Files.newInputStream(filePath))) {
                 StringBuilder contentDocxFile = new StringBuilder();
                 for (XWPFParagraph paragraph : document.getParagraphs()) {
-                    contentDocxFile.append(paragraph.getText()).append("\n");
+                    contentDocxFile.append(paragraph.getText()).append(" ");
                 }
-                assertThat(contentDocxFile.toString())
-                        .as("Содержимое файла не соответствует ожиданиям.")
-                        .contains(expectedContent);
+
+                String actualContentResult = contentDocxFile.toString().trim().replaceAll("\\s+", " ");
+                String expectedContentResult = expectedContent.trim().replaceAll("\\s+", " ");
+
+                // Сравнение
+                if (!actualContentResult.contains(expectedContentResult)) {
+                    int maxLogLength = 1000;
+                    String shortContent = actualContentResult.length() > maxLogLength
+                            ? actualContentResult.substring(0, maxLogLength) + "..."
+                            : actualContentResult;
+
+                    logger.error("ОШИБКА: содержимое DOCX-файла (обрезано до {} символов):\n{}", shortContent.length(), shortContent);
+                    logger.error("Ожидаемое содержимое:\n{}", expectedContentResult);
+                }
+
+                assertThat(actualContentResult)
+                        .as("Содержимое DOCX файла не соответствует ожиданиям.")
+                        .contains(expectedContentResult);
+
             } catch (IOException e) {
                 throw new RuntimeException("Ошибка при чтении DOCX файла: " + fileName, e);
             }
