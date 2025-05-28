@@ -322,13 +322,11 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/stage/response.json");
         stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
         stageValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
-        stageValues.put("CHED_DOCUMENT", "filesForTests/ched/responseBody.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
         preProdValues.put("ADDRESSES_ID_DOCUMENT", "0616e874-7bb2-4fa8-80f7-fae6f52a99c1");
         preProdValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
-        preProdValues.put("CHED_DOCUMENT", "filesForTests/ched/responseBody.json");
         preProdValues.put("DICTIONARY_JSON_ID", "e51871b1-8fe4-4f2e-85ec-ac361cbba0db");
         preProdValues.put("ERKNM_ID_DOCUMENT", "0d7bde2c-0262-440e-b415-1b173f7ff1a8");
         preProdValues.put("RNIP_REQUEST_POOL", "filesForTests/rnip/preprod/responseBody.json");
@@ -890,7 +888,6 @@ public class DocumentValueProvider {
         prodValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/prod/response.json");
         prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
         prodValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
-        prodValues.put("CHED_DOCUMENT", "filesForTests/ched/responseBody.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

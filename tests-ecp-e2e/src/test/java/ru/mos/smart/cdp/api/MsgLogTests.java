@@ -26,7 +26,7 @@ public class MsgLogTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("msglog"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Поиск сообщений заданного типа \"REQUEST_PGU\" по узлам JSON")
-    @Description("Получить черз поиск сообщения заданного типа \"REQUEST_PGU\" по узлам JSON \"json_data\"")
+    @Description("Получить через поиск сообщения заданного типа \"REQUEST_PGU\" по узлам JSON \"json_data\"")
     void searchForMessagesOfTheGivenTypeRequestPguByJsonNodes() {
         String expectedResponse = readStringFromFile(getDocumentValue("MSGLOG_EVENT_FIND_EVENTS_RESPONSE"));
         Response response = MsgLogSteps.searchForMessagesOfTheGivenTypeRequestPguByJsonNodes("REQUEST_PGU", SC_OK);

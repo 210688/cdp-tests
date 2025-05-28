@@ -12,6 +12,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.softAssertions;
 
 
@@ -133,7 +134,7 @@ public class MailSteps {
 
     public static Response searchForDocumentsOfTheSpecifiedTypeMailByJsonNodes(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа \"MAIL\" по узлам JSON", () -> {
-            File requestMessage = new File(getDocumentValue("MAIL_CRUD_FIND_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("MAIL_CRUD_FIND_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(MAIL_CRUD_FIND.getUrl() + anyDocumentTypeCode)

@@ -32,9 +32,9 @@ public class EventmanagerTests {
     @DisplayName("Получить xsd-схему по типу документа")
     @Description("Проверить, что получаем xsd-схему по типу документа")
     void getXsdSchemaByDocumentType() {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/eventmanager/responseBody.xml");
-        Response response = EventmanagerApiSteps.getXsdSchema(SC_OK);
-        EventmanagerApiSteps.checkThatTheXsdSchemaIsComingByDocumentType(expectedResponse, response);
+        String expectedResponse = readStringFromFile("filesForTests/eventmanager/responseBody.xml");
+        Response response = getXsdSchema(SC_OK);
+        checkThatTheXsdSchemaIsComingByDocumentType(expectedResponse, response);
     }
 
     @Test

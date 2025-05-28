@@ -29,7 +29,7 @@ public class ChedSteps {
         return step("Получить документ", () -> {
             Response response = givenServiceUser()
                     .contentType("text/html;charset=utf-8")
-                    .get(CHED_ENDPOINT.getUrl() + "/async/" + id + "/downloads/")
+                    .get(CHED_ASYNC_STATUS_ID_DOWNLOAD.getUrl() + id + "/download")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

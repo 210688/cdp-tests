@@ -2,6 +2,8 @@ package api.steps.cdp.userProfile;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.qameta.allure.Step;
+import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import models.cdp.mdm.MdmList.MdmListItem;
@@ -11,8 +13,6 @@ import models.cdp.profileUser.UserAttributes;
 import models.cdp.profileUser.UserGroups;
 
 
-import java.io.File;
-import java.nio.file.Files;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
@@ -434,14 +434,20 @@ public class UserProfileSteps {
         });
     }
 
-    public static void checkingTheResponseFromTheServer(String expectedResponse, Response response) {
-        step("Проверить, что приходит ответ от сервера json и происходит получение истории изменений профиля" +
-                " пользователя по его логину", () -> {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode expectedJson = mapper.readTree(expectedResponse);
-            JsonNode actualJson = mapper.readTree(response.getBody().asString());
-            assertEquals(expectedJson, actualJson);
-        });
+    @Step("Проверить, что в ответе содержится сообщение 'Документ не найден'")
+    public static void assertDocumentNotFoundMessagePresent(Response response) {
+        JsonPath jsonPath = response.jsonPath();
+        List<String> userMessages = jsonPath.getList("userMessages");
+
+        assertThat(userMessages)
+                .as("Ответ должен содержать список сообщений 'userMessages'")
+                .isNotNull();
+
+        assertThat(userMessages)
+                .as("Ожидается сообщение 'Документ не найден'")
+                .anySatisfy(msg -> assertThat(msg)
+                        .as("Текст сообщения")
+                        .contains("Документ не найден"));
     }
 
     public static Response updateDocumentData(String id, int httpStatusCode) {
