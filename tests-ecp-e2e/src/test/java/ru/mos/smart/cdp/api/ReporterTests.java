@@ -582,14 +582,14 @@ public class ReporterTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Определить пол существительного словосочетания")
-    @Description("Проверить, что приходит ответ с нужным полом в зависимости от словосочетания")
+    @DisplayName("Определить падеж существительного словосочетания")
+    @Description("Проверить, что приходит ответ с нужным падежом в зависимости от словосочетания")
     void determineTheGenderOfTheNounPhrase() {
         RequestParametr requestParametr = new RequestParametr()
                 .setPhrase("утверждаемый документ");
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_SEX_RESPONSE"));
         Response response = ReporterSteps.determineTheGenderOfTheNounPhrase(requestParametr, SC_OK);
-        checkJsonEquality("Проверить, что приходит ответ с нужным полом в зависимости от словосочетания",
+        checkJsonEquality("Проверить, что приходит ответ с нужным падежом в зависимости от словосочетания",
                 expectedResponse, response);
     }
 
