@@ -479,7 +479,7 @@ public class UsersCountApiSteps {
     }
 
     public static void checkThatTheDateArrivesAtTheEndOfTheCalendarDayOfTheNextWorkingDay(Response response, String expectedResponse) {
-        step("Проверить, что приходит дата в конце календарного дня следующего рабочего дня", () -> {
+        step("Проверить, что приходит дата в рабочее время для календарного дня", () -> {
             String actualResponse = response.asString().trim();
             assertThat(actualResponse)
                     .as("Ожидаемое значение '%s', фактическое '%s' ", expectedResponse, actualResponse)
