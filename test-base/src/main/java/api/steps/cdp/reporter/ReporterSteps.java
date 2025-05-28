@@ -290,7 +290,7 @@ public class ReporterSteps {
     }
 
     public static Response morphologicalTransformationsInIofBriefly(MorpherRequest morpherRequest, int httpStatusCode) {
-        return step("Морфологические преобразования в ИОФ краткое", () -> {
+        return step("ИОФ преобразовывается в ИОФ краткое", () -> {
             String endpoint = V1_MORPHER_ABBR_IOF.getUrl();
             Response response = givenServiceUser()
                     .log().all()
