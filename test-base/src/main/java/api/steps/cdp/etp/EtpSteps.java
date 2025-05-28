@@ -86,7 +86,7 @@ public class EtpSteps {
             String requestBody = readStringFromFile(getDocumentValue("ETP_CRUD_PATCH_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .put(ETP_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
+                    .put(ETP_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
