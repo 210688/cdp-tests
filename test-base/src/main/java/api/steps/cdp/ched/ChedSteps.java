@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.ched.ChedData;
+import models.cdp.smev.SmevModel;
 import org.apache.http.HttpStatus;
 
 
@@ -27,6 +28,7 @@ public class ChedSteps {
     public static Response receivingADocument(String id, int httpStatusCode) {
         return step("Получить документ", () -> {
             Response response = givenServiceUser()
+                    .contentType("text/html;charset=utf-8")
                     .get(CHED_ENDPOINT.getUrl() + "/async/" + id + "/downloads/")
                     .then()
                     .extract().response();
@@ -191,6 +193,14 @@ public class ChedSteps {
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+    public static void checkMessageFromServer(SmevModel errorMessage, String expectedErrorMessage) {
+        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" + expectedErrorMessage, () -> {
+            String actualErrorMessage = errorMessage.getMessage();
+            assertThat(actualErrorMessage)
+                    .contains(expectedErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - %s, фактическое сообщение - %s", expectedErrorMessage, actualErrorMessage);
         });
     }
 }
