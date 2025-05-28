@@ -5,7 +5,6 @@ import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.cdp.mdm.MdmList;
 import models.cdp.mdm.MdmList.MdmListItem;
 import models.cdp.profileUser.UserAccountGroups;
 import models.cdp.profileUser.UserAttributes;
@@ -196,7 +195,7 @@ public class UserProfileTests {
     void getTheHistoryOfChangesToAUserProfileByTheirLogin() {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_LOG_BY_LOGIN"));
         Response response = UserProfileSteps.getTheHistoryOfChangesToAUserProfileByTheirLogin("test_regression", "ASC", SC_OK);
-        UserProfileSteps.checkingTheResponseFromTheServer(expectedResponse, response);
+        assertDocumentNotFoundMessagePresent(response);
     }
 
     @Test

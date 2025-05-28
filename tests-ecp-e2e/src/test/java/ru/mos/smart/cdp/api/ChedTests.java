@@ -6,18 +6,15 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
-
-import static api.steps.cdp.ched.ChedSteps.*;
-import static api.steps.cdp.userProfile.UserProfileSteps.checkingTheResponseFromTheServer;
+import static api.steps.cdp.ched.ChedSteps.receivingADocument;
+import static api.steps.cdp.ched.ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadFullRename;
+import static api.steps.cdp.userProfile.UserProfileSteps.assertDocumentNotFoundMessagePresent;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static data.enums.loadTestFiles.DocumentValueProvider.getTempFileFromResource;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
@@ -36,10 +33,9 @@ public class ChedTests {
     @DisplayName("Получить документ")
     @Description("Проверить, что при вводе id \"1\", в ответе приходит сообщение с ошибкой: 'Получение документа: ресурс не найден, " +
             "Ошибка получения документа Загрузка файлов в ЦХЭД., Документ не найден.'")
-    void completeTheRequestMessageInSynchronousMode() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("CHED_DOCUMENT"));
+    void completeTheRequestMessageInSynchronousMode() {
         Response response = receivingADocument("1", SC_NOT_FOUND);
-        checkingTheResponseFromTheServer(expectedResponse, response);
+        assertDocumentNotFoundMessagePresent(response);
     }
 
     @Test

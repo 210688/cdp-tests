@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import static api.steps.cdp.orgprofile.OrgprofileApiSteps.updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPutParentCode;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
@@ -71,7 +72,7 @@ public class OrgprofileTests {
                 ("ORGPROFILE", getDocumentValue("ORGPROFILE_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"ORGPROFILE\" через метод PUT с изменнём параметром parentCode \"AO_AEREKO!\"", expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_RESPONSE_PARENTCODE"));
-        Response responses = OrgprofileApiSteps.updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPutParentCode
+        Response responses = updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPutParentCode
                 ("ORGPROFILE", getDocumentValue("ORGPROFILE_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"ORGPROFILE\" через" +
                 " метод PUT с изменнём параметром parentCode \"123\"", expectedResponses, responses);

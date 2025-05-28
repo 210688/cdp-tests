@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import static api.steps.cdp.management.ManagementApiSteps.updateDocumentDataOfAGivenTypeViaPartialLdap;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
@@ -35,7 +36,7 @@ public class ManagementTests {
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"USER-REG-REQUEST\" " +
                 "через JSON Patch (частичное)", expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("MANAGEMENT_CRUD_PATCH_ID_RESPONSE_LDAP"));
-        Response responses = ManagementApiSteps.updateDocumentDataOfAGivenTypeViaPartialLdap
+        Response responses = updateDocumentDataOfAGivenTypeViaPartialLdap
                 ("USER-REG-REQUEST", getDocumentValue("MANAGEMENT_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"USER-REG-REQUEST\"" +
                 " через JSON Patch (частичное) с другим пареметром ldap", expectedResponses, responses);
