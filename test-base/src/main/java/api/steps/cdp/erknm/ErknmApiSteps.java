@@ -89,7 +89,7 @@ public class ErknmApiSteps {
       String documentId = "0d7bde2c-0262-440e-b415-1b173f7ff1";
         return step("Первичная передача паспорта проверки c id \"0d7bde2c-0262-440e-b415-1b173f7ff1\"", () -> {
             Response response = givenServiceUser()
-                    .post(ERKNM_ENDPOINT + documentId + "/inspectionDecisionCreateRequest")
+                    .post(ERKNM_ENDPOINT.getUrl() + documentId + "/inspectionDecisionCreateRequest")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
