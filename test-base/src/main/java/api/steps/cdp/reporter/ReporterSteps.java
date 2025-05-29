@@ -171,6 +171,7 @@ public class ReporterSteps {
                     .body(appendedPdfPageResponse)
                     .put(endpoint)
                     .then()
+                    .log().body()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
