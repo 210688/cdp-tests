@@ -29,6 +29,7 @@ public enum CatalogsEndpoint {
     CATALOGS_SCHEMA_SAMPLE_BY_DOCTYPE("catalogs/schema/sampleByDocType/"),
     CATALOGS_CRUD_FIND("catalogs/crud/find/"),
     CATALOGS_CRUD_FIND_IDS("catalogs/crud/findIds/"),
+    CATALOGS_DOCUMENT_TYPES_ALL("catalogs/documentTypes/all"),
     CATALOGS_CRUD_UPDATE("catalogs/crud/update/");
 
 
