@@ -4,8 +4,7 @@ import com.codeborne.selenide.SelenideElement;
 
 import io.qameta.allure.Step;
 
-import static com.codeborne.selenide.Condition.attribute;
-import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getFormAddingGuUrlCdp2;
@@ -15,7 +14,7 @@ public class FormAddingGuPage {
     formAddingGuText = $(".bs-text-ex__h3"),
     guNameField = $("input[placeholder='Укажите наименование']"),
     agencyOfGuField = $(byText("Укажите орган")),
-    filledFieldAgencyOfGu = $(".selector-parameters-item__value selector-parameters-combo__value ng-star-inserted"),
+    filledFieldAgencyOfGu = $(".selector-parameters-item__value.selector-parameters-combo__value.ng-star-inserted"),
     chooseAgencyOfGuField = $(byText("Правительство Москвы")),
     legalBasisOfGuField = $("input[placeholder='Укажите правовые основания']"),
     resultProvisionOfGuField = $("input[placeholder='Укажите наименование результата']");
@@ -45,7 +44,7 @@ public class FormAddingGuPage {
     public FormAddingGuPage enterAgencyOfGuField() {
         agencyOfGuField.click();
         chooseAgencyOfGuField.click();
-        filledFieldAgencyOfGu.shouldHave(attribute("title","Правительство Москвы"));
+        filledFieldAgencyOfGu.shouldBe(visible).shouldHave(attribute("title","Правительство Москвы"));
         return this;
     }
 
