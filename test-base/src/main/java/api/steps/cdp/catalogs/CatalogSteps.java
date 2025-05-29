@@ -546,7 +546,7 @@ public class CatalogSteps {
     }
 
     public static Response searchForDocumentIdentifiersOfTheGivenTypeDictionaryByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
-        return step("Поиск идентификаторов документов заданного типа \"DICTIONARY\" по узлам JSON", () -> {
+        return step("Поиск идентификаторов документов заданного типа \"DICTIONARY\"", () -> {
             String filePath = String.valueOf(getTempFileFromResource(getDocumentValue("CATALOGS_CRUD_FIND_REQUEST")));
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
