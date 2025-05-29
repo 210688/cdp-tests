@@ -52,6 +52,7 @@ public enum Endpoints {
     ERHNM_CRUD_COUNT("app/sys/erknm/crud/count/"),
     ERHNM_DOCUMENT_TYPES_ALL("app/sys/erknm/documentTypes/all/"),
     MAIL_DOCUMENT_TYPES("app/sys/mail/documentTypes/"),
+    MAIL_DOCUMENT_TYPES_ALL("/app/sys/mail/documentTypes/all"),
     MAIL_CRUD_FIND("app/sys/mail/crud/find/"),
     SG_ACTUATOR_INFO("/sg/actuator/info/"),
     ERHNM_CRUD_FETCH_ID("app/sys/erknm/crud/fetch/");
