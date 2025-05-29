@@ -160,9 +160,9 @@ public class BusTest {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bus"), @Tag("stage"), @Tag("preprod"),
             @Tag("prod"), @Tag("cdp"), @Tag("ldap"), @Tag("notificationmanager"), @Tag("platform")})
-    @DisplayName("Найти сообщения, отправленные подписчику за указанный период")
+    @DisplayName("Найти сообщения, отправленные подписчику за указанный период с полной информацией")
     @Description("Проверить, что получаем сообщения по подсистеме mkapidspp, отправленные подписчику за указанный период" +
-            " \"2024-08-10-00-00&2024-08-15-12-00\"")
+            " \"2024-08-10-00-00&2024-08-15-12-00\" с полной информацией")
     void findMessagesSentToSubscriberDuringSpecifiedPeriod() {
         String sanitizedFileName = BusApiSteps.sanitize(BusTest.FILE_NAME);
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
@@ -180,7 +180,7 @@ public class BusTest {
     @Tags({@Tag("positive"), @Tag("bus"), @Tag("stage"), @Tag("preprod"),
             @Tag("prod"), @Tag("cdp"), @Tag("ldap"), @Tag("notificationmanager"), @Tag("platform")})
     @DisplayName("Найти количество сообщений, отправленных подписчику за указанный период")
-    @Description("Проверить, что получаем количество сообщиний по подсистеме mkapidspp, отправленные подписчику за указанный период" +
+    @Description("Проверить, что получаем количество сообщений по подсистеме mkapidspp, отправленные подписчику за указанный период" +
             " \"2024-08-10-00-00&2024-08-15-12-00\"")
     void findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod() {
         String sanitizedFileName = BusApiSteps.sanitize(BusTest.FILE_NAME);
