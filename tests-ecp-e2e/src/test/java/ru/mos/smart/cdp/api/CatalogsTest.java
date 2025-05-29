@@ -516,12 +516,12 @@ public class CatalogsTest {
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
-    @DisplayName("Поиск документов заданного типа \"DICTIONARY\" по узлам JSON")
-    @Description("Получить поиск документов заданного типа \"DICTIONARY\" по узлам JSON")
+    @DisplayName("Поиск документов заданного типа \"DICTIONARY\"")
+    @Description("Получить поиск документов заданного типа \"DICTIONARY\"")
     void searchForDocumentsOfTheGivenTypeDictionaryByJsonNodes() {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FIND_RESPONSE"));
         Response responses = CatalogSteps.searchForDocumentsOfTheGivenTypeDictionaryByJsonNodes("DICTIONARY", SC_OK);
-        checkJsonEquality("Получить поиск документов заданного типа \"DICTIONARY\" по узлам JSON",
+        checkJsonEquality("Получить поиск документов заданного типа \"DICTIONARY\"",
                 expectedResponse, responses);
     }
 
