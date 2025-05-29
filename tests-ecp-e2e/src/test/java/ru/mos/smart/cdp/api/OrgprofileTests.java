@@ -175,6 +175,21 @@ public class OrgprofileTests {
         updateDocumentAndCheck(documentId, "ORGPROFILE_CRUD_UPDATE_CODE_RENAME", "ORGPROFILE_CRUD_UPDATE_RESPONSE_RENAME",
                 "Проверить, что обновляем документ заданного типа \"ORGPROFILE\" (полное) с изначальным параметром code");
     }
+
+    @Test
+    @AllureId("24854")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить описание всех типов документов \"ORGPROFILE\"")
+    @Description("Проверить получение описания всех типов документов \"ORGPROFILE\"")
+    void getDescriptionAllTypesOfOrgprofileDocuments (){
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE"));
+        Response response = OrgprofileApiSteps.getDescriptionAllTypesOfOrgprofileDocuments(SC_OK);
+        checkJsonEquality("Проверить получение описания всех типов документов \"ORGPROFILE\"",
+                expectedResponse, response);
+    }
+
     private void updateDocumentAndCheck(String documentId, String codeKey, String responseFileKey, String checkMessage) {
         OrgprofileAtribut orgprofileAttribute = createOrgprofileAtribut(documentId, getDocumentValue(codeKey));
         performUpdateAndCheck(orgprofileAttribute, responseFileKey, checkMessage, documentId);

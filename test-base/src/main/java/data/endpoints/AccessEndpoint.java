@@ -4,6 +4,7 @@ public enum AccessEndpoint {
 
     USER_LIST("app/sys/access/request/availableForTSUserList/"),
     ROLES_LIST("app/sys/access/request/availableForTSRolesList/"),
+    ACCESS_DOCUMENT_TYPES_ALL("app/sys/access/documentTypes/all"),
     ACCESS_CRUD_FIND("app/sys/access/crud/find/"),
     ACCESS_CRUD_FIND_IDS("app/sys/access/crud/findIds/"),
     ACCESS_CRUD_UPDATE_ID("app/sys/access/crud/update/"),

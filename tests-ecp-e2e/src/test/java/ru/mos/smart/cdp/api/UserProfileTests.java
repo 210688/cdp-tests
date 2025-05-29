@@ -305,4 +305,5 @@ public class UserProfileTests {
         checkJsonEquality("Получить поиск документов заданного типа \"USERPROFILE\" по узлам JSON",
                 expectedResponse, response);
     }
+
 }

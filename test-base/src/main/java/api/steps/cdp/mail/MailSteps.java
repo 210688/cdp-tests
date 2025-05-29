@@ -6,6 +6,7 @@ import models.cdp.mail.MailModel;
 
 import java.io.File;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -142,6 +143,18 @@ public class MailSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDescriptionOfAllMailDocumentTypes(int httpStatusCode) {
+        return step("Получить описание всех типов документов \"MAIL\"", () -> {
+            Response response = givenServiceUser()
+                    .get(MAIL_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });
     }
