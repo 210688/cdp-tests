@@ -535,7 +535,7 @@ public class CatalogSteps {
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
             Response response = givenAuthUser()
-                    .body(filePath)
+                    .body(requestBody)
                     .post(CATALOGS_CRUD_FIND.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
