@@ -25,6 +25,12 @@ public class LoginPage {
         return this;
     }
 
+    @Step("Открыть страницу авторизации Войти как госслужащий")
+    public LoginPage openAutorizationPageWithGosSudirCdp2() {
+        open(getWebUrlCdp2());
+        return this;
+    }
+
     @Step("Проверить доступность страницы авторизации 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkAuthorizationPageSudir() {
         pageTitle.shouldHave(text("Вход в Единую Цифровую Платформу 2.0"));

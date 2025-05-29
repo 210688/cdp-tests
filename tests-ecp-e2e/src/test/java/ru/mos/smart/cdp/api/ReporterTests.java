@@ -469,7 +469,7 @@ public class ReporterTests {
         fileDownloadManager.downloadAndValidateFile(response);
         fileDownloadManager.checkPdfFileContent("appendedPageToFile2.pdf",
                 "Добавление страницы Добавление страницы проверка что добавилась");
-        clearTempDirectory(TEMP_PATH);
+        //clearTempDirectory(TEMP_PATH);
     }
 
     @Test
