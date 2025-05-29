@@ -194,8 +194,10 @@ public class UserProfileTests {
     @Description("Проверить, что происходит получение истории изменений профиля пользователя по его логину")
     void getTheHistoryOfChangesToAUserProfileByTheirLogin() {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_LOG_BY_LOGIN"));
-        Response response = UserProfileSteps.getTheHistoryOfChangesToAUserProfileByTheirLogin("test_regression", "ASC", SC_OK);
-        assertDocumentNotFoundMessagePresent(response);
+        Response response = UserProfileSteps
+                .getTheHistoryOfChangesToAUserProfileByTheirLogin("test_regression", "ASC", SC_OK);
+        checkJsonEquality("Проверить, что происходит получение истории изменений профиля пользователя по его логину",
+                expectedResponse, response);
     }
 
     @Test
