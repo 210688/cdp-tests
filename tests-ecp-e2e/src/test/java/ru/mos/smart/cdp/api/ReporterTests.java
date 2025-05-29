@@ -582,14 +582,14 @@ public class ReporterTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Определить падеж существительного словосочетания")
-    @Description("Проверить, что приходит ответ с нужным падежом в зависимости от словосочетания")
+    @DisplayName("Определить падеж в словосочетании")
+    @Description("Проверить, что приходит ответ с нужным падежом в словосочетании")
     void determineTheGenderOfTheNounPhrase() {
         RequestParametr requestParametr = new RequestParametr()
                 .setPhrase("утверждаемый документ");
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_SEX_RESPONSE"));
         Response response = ReporterSteps.determineTheGenderOfTheNounPhrase(requestParametr, SC_OK);
-        checkJsonEquality("Проверить, что приходит ответ с нужным падежом в зависимости от словосочетания",
+        checkJsonEquality("Проверить, что приходит ответ с нужным падежом в словосочетании",
                 expectedResponse, response);
     }
 
@@ -598,14 +598,14 @@ public class ReporterTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Определить грамматический род среднего словосочетания")
-    @Description("Проверить, что приходит ответ с средним родом в зависимости от словосочетания")
+    @DisplayName("Определить род среднего словосочетания")
+    @Description("Проверить, что приходит ответ с средним родом в словосочетании")
     void determineTheGrammaticalGenderOfNounPhrase() {
         RequestParametr requestParametr = new RequestParametr()
                 .setPhrase("утверждаемое документа");
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE"));
         Response response = ReporterSteps.determineTheGrammaticalGenderOfNounPhrase(requestParametr, SC_OK);
-        checkJsonEquality("Проверить, что приходит ответ с средним родом в зависимости от словосочетания",
+        checkJsonEquality("Проверить, что приходит ответ с средним родом в словосочетании",
                 expectedResponse, response);
     }
 }
