@@ -27,6 +27,11 @@ public class ConfigHelper {
         return webConfig().authorizationUrlCdp2();
     }
 
+    public static String getFormAddingGuUrlCdp2() {
+        return webConfig().formAddingGuUrlCdp2();
+    }
+
+
     public static String getWebSecureUrl() {
         return appconfig().webSecureUrl();
     }

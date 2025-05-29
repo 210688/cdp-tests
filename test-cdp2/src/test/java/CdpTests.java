@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.Cdp2TestBase;
-import utils.testBase.CdpTestBase;
 
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
@@ -19,6 +18,7 @@ import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 public class CdpTests extends Cdp2TestBase {
 
     LoadTestUser user = new LoadTestUser(29);
+    LoadTestUser user2 = new LoadTestUser(30);
 
     @Test
     @AllureId("29390")
@@ -32,6 +32,20 @@ public class CdpTests extends Cdp2TestBase {
                 .openAutorizationPageWithGosSudir()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage.checkVisibleMessage();
+    }
+
+    @Test
+    @AllureId("29390")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprod_cdp2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Авторизация")
+    @Description("Проверить успешную авторизацию в систему 'ЕЦП2.0' ")
+    void successfulLoginTestOnCdp2() {
+        loginPage
+                .openAutorizationPageCdp2WithGosSudir()
+                .authorizationInGovernmentEmployee(user2.getLogin(), user2.getPassword());
+        mainPage.checkVisibleMessageForIlya();
     }
 
     @Test
@@ -69,5 +83,26 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldVisibleActions()
                 .shouldVisibleButtonFilter()
                 .shouldVisibleButtonFavourites();
+    }
+    @Test
+    @AllureId("28845")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprod_cdp2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Создание и редактирование госуслуги")
+    @Description("Проверить успешное создание госуслуги и возможность ее редактирования")
+    void checkCreateAndEditGovernmentService() {
+        loginPage
+                .openAutorizationPageCdp2WithGosSudir()
+                .authorizationInGovernmentEmployee(user2.getLogin(), user2.getPassword());
+        mainPage
+                .checkVisibleMessageForIlya();
+        formAddingGuPagePage
+                .openFormAddingGuPage()
+                .shouldVisibleFormAddingGu()
+                .enterNameGu()
+                .enterAgencyOfGuField()
+                .enterLegalBasisOfGuField()
+                .enterResultProvisionOfGuField();
     }
 }

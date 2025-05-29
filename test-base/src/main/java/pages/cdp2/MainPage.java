@@ -27,6 +27,10 @@ public class MainPage {
     public void checkVisibleMessage() {
         welcomeMessage.shouldHave(text("Добро пожаловать, Номоконов Семён Данилович!"));
     }
+    @Step("Проверить приветственное сообщение после успешной авторизации")
+    public void checkVisibleMessageForIlya() {
+        welcomeMessage.shouldHave(text("Добро пожаловать, Козлов Илья Сергеевич!"),ofSeconds(15));
+    }
 
     @Step("Проверить присутствие на главной странице бокового сайдбара содержащего в себе 'Главная, Госуслуги и функции, Информация и аналитика' ")
     public void checkVisibleSidebar() {
