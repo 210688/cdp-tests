@@ -333,7 +333,7 @@ public class ReporterSteps {
     }
 
     public static Response determineTheGenderOfTheNounPhrase(RequestParametr requestParametr, int httpStatusCode) {
-        return step("Определить мужской род существительного словосочетания", () -> {
+        return step("Определить мужской род", () -> {
             String endpoint = REPORTER_V1_MORPHER_GET_SEX.getUrl();
             Response response = givenServiceUser()
                     .body(requestParametr)
