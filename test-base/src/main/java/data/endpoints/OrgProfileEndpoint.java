@@ -11,6 +11,7 @@ public enum OrgProfileEndpoint {
     ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_XSD("app/sys/orgprofile/schema/jsonRepresentationByXsd/"),
     ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_DOCTYPE("app/sys/orgprofile/schema/jsonRepresentationByDocType/"),
     ORGPROFILE_CRUD_UPDATE("app/sys/orgprofile/crud/update/"),
+    ORGPROFILE_DOCUMENT_TYPES_ALL("app/sys/orgprofile/documentTypes/all"),
     ORGPROFILE_SCHEMA_BY_XSD("app/sys/orgprofile/schema/byXsd/"),
     ORGPROFILE_CRUD_PATCH_ID("app/sys/orgprofile/crud/patch/");
 
