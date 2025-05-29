@@ -595,6 +595,7 @@ public class CatalogsTest {
                 expectedResponse, response);
     }
 
+
     private CatalogAttributs createCatalogAttributs(String documentId, int code, String name, int total, String sourceId) {
         CatalogDictionary catalogDictionary = new CatalogDictionary()
                 .setId(documentId)

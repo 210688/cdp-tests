@@ -596,6 +596,7 @@ public class UserProfileSteps {
         });
     }
 
+<<<<<<< HEAD
     public static Response getDescriptionAllTypesOfDocumentsUserprofile (int httpStatusCode) {
         return step("Получить описание всех типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"", () -> {
             Response response = givenServiceUser()
@@ -621,6 +622,8 @@ public class UserProfileSteps {
             return response;
         });
     }
+=======
+>>>>>>> 5a2a8b1b0bafb1c725989746d4d32cc38050a839
 }
 
 

@@ -216,6 +216,7 @@ public class AccessSteps {
                     .isEqualTo(1);
         });
     }
+<<<<<<< HEAD
 
     public static Response getDescriptionAllTypesOfDocumentsAccess (int httpStatusCode) {
         return step("Получить описание типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"", () -> {
@@ -241,6 +242,8 @@ public class AccessSteps {
             return response;
         });
     }
+=======
+>>>>>>> 5a2a8b1b0bafb1c725989746d4d32cc38050a839
 }
 
 

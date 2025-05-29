@@ -588,6 +588,7 @@ public class CatalogSteps {
         });
     }
 
+<<<<<<< HEAD
     public static Response getDescriptionAllTypesOfDocumentsCatalogs (int httpStatusCode) {
         return step("Получить описание всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"", () -> {
             Response response = givenAuthUser()
@@ -611,4 +612,6 @@ public class CatalogSteps {
             return response;
         });
     }
+=======
+>>>>>>> 5a2a8b1b0bafb1c725989746d4d32cc38050a839
 }
