@@ -50,7 +50,9 @@ public enum MdmEndpoint {
 
     MDM_CHECK_USER_GROUP("app/sys/mdm/api/v1/users/userGroups/"),
 
-    MDM_OPEN_LDAP("mdm/api/v1/openldap/user/test_generate/");
+    MDM_OPEN_LDAP("mdm/api/v1/openldap/user/test_generate/"),
+
+    MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR("app/sys/mdm/api/v1/businessCalendar/workOrCalendarDateEnd/");
 
     private final String url;
 

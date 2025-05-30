@@ -314,6 +314,8 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/stage/response.json");
         stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
         stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr/response.json");
+        stageValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP", "filesForTests/reporter/v1_match_parse/response.json");
+        stageValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
         stageValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         stageValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
         stageValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/catalogs/catalog_document_types_all/response.json");
@@ -626,6 +628,8 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/preprod/response.json");
         preProdValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
         preProdValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr/response.json");
+        preProdValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP", "filesForTests/reporter/v1_match_parse/response.json");
+        preProdValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
         preProdValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         preProdValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
         preProdValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/catalogs/catalog_document_types_all/response.json");
@@ -902,6 +906,8 @@ public class DocumentValueProvider {
         prodValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/prod/response.json");
         prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
         prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr/response.json");
+        prodValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP", "filesForTests/reporter/v1_match_parse/response.json");
+        prodValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
         prodValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         prodValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
         prodValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/catalogs/catalog_document_types_all/response.json");

@@ -4,6 +4,7 @@ import io.restassured.response.Response;
 import models.cdp.filestore.reporter.ConverterData;
 import models.cdp.filestore.reporter.ConverterDataSave;
 import models.cdp.reporter.ReporterModel;
+import models.cdp.reporter.RequestParametr;
 import models.cdp.reporter.document.Documents;
 import models.cdp.reporter.fileInfo.FileInfoResponse;
 import models.cdp.reporter.MorpherRequest;
@@ -289,7 +290,7 @@ public class ReporterSteps {
     }
 
     public static Response morphologicalTransformationsInIofBriefly(MorpherRequest morpherRequest, int httpStatusCode) {
-        return step("Морфологические преобразования в ИОФ краткое", () -> {
+        return step("ИОФ преобразовывается в ИОФ краткое", () -> {
             String endpoint = V1_MORPHER_ABBR_IOF.getUrl();
             Response response = givenServiceUser()
                     .body(morpherRequest)
@@ -303,10 +304,37 @@ public class ReporterSteps {
     }
 
     public static Response morphologicalTransformationsOfTheIofBrieflyFromTheFio(MorpherRequest morpherRequest, int httpStatusCode) {
-        return step("\"Морфологические преобразования \\\"Имени Отчества Фамилии\\\" в кратко из \\\"Фамилии Имени Отчества\\\"", () -> {
+        return step("ФИО преобразовывается в формат ИОФ", () -> {
             String endpoint = V1_MORPHER_ABBR_IOF_ROM_FIO.getUrl();
             Response response = givenServiceUser()
                     .body(morpherRequest)
+                    .post(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response adetermineThePartsOfDecimalFraction(String amount, int httpStatusCode) {
+        return step("Определить части десятичной дроби", () -> {
+            String endpoint = REPORTER_V1_MATCH_PARSE_RUB_KOP.getUrl() + amount;
+            Response response = givenServiceUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response determineTheGenderOfTheNounPhrase(RequestParametr requestParametr, int httpStatusCode) {
+        return step("Определить мужской род", () -> {
+            String endpoint = REPORTER_V1_MORPHER_GET_SEX.getUrl();
+            Response response = givenServiceUser()
+                    .body(requestParametr)
                     .post(endpoint)
                     .then()
                     .extract()
