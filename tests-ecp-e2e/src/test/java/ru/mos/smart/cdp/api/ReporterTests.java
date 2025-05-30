@@ -545,4 +545,20 @@ public class ReporterTests {
         checkJsonEquality("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24885")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Морфологические преобразования ИОФ кратко из ФИО")
+    @Description("Проверить, что возвращает ИОФ \"Т.Т. Петренко\" из ФИО \"Петренко Тест Тестович\"")
+    void morphologicalTransformationsOfTheIofBrieflyFromTheFio() {
+        MorpherRequest morpherRequest = new MorpherRequest()
+                .setPhrase("Петренко Тест Тестович");
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE"));
+        Response response = ReporterSteps.morphologicalTransformationsOfTheIofBrieflyFromTheFio(morpherRequest, SC_OK);
+        checkJsonEquality("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"",
+                expectedResponse, response);
+    }
 }

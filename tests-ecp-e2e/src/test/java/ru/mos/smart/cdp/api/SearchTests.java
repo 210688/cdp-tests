@@ -8,15 +8,16 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-
 import models.cdp.search.GeneralSearchRequest;
 import models.cdp.search.SearchData;
 import models.cdp.solr.CoresAndTypes;
+import utils.FileDownloadManager;
 
 import java.util.List;
 
 import static api.steps.cdp.solr.SolrSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
@@ -29,13 +30,17 @@ import static utils.SoftAssertUtils.assertAll;
 @Story("SEARCH")
 public class SearchTests {
 
+    private static final String TEMP_PATH = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
+    private static final String FILE_NAME = "searchSettings_2025-05-06T12:00:45.709.xlsx";
+
     @Test
     @AllureId("21945")
     @Owner("Soldatov")
     @Layer("api")
     @DisplayName("Запросить список ядер подсистем")
     @Description("Проверить, что в ответ приходит список ядер подсистем")
-    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("search")})
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("search"),
+            @Tag("platform")})
     void checkListOfCoresAndDocumentTypes() {
         CoresAndTypes coresAndType = getCoresAndTypes(SC_OK);
         checkAttrCores(coresAndType,
@@ -76,7 +81,7 @@ public class SearchTests {
     @AllureId("24464")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
+    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search")})
     @DisplayName("Общий поиск по параметрам")
     @Description("Проверить, что возвращаются результаты поиска")
     @Link("https://smart-predprod.mos.ru/app/sys/search/swagger-ui.html#/search-controller/commonSearchUsingPOST")
@@ -101,7 +106,7 @@ public class SearchTests {
     @AllureId("24465")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform")})
+    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search")})
     @DisplayName("Запрос через синтаксис \"*БСА* AND *Лужники*\" подсистемы поиска DRONE")
     @Description("Проверить, что возвращаются результаты поиска")
     @Link("https://smart-predprod.mos.ru/app/sys/search/swagger-ui.html#/search-controller/querySearchUsingPOST")
@@ -132,5 +137,22 @@ public class SearchTests {
         Response response = SolrSteps.searchDocumentsByTypeUserprofileAndIdentifier(SC_OK);
         checkJsonEquality("Проверить, что получаем поиск документов по типу \"USERPROFILE\" и идентификатору",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24002")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Выгрузить отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
+    @Description("Проверить, что  выгрузжается отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
+    void downloadReportOnSettingsOfDocumentType() {
+        String sanitizedFileName = SolrSteps.sanitize(SearchTests.FILE_NAME);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
+        Response response = SolrSteps.downloadReportOnSettingsOfDocumentType("EXTRAS_MANAGEMENT_USER-REG-REQUEST", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkXlsxFileContent(sanitizedFileName, "Код поля Имя поля в SOLR Тип поля Множественность Индексировать");
+        clearTempDirectory(TEMP_PATH);
     }
 }
