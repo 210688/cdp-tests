@@ -1,13 +1,15 @@
 package api.steps.cdp.reporter;
 
 import io.restassured.response.Response;
+import models.cdp.addresses.AddressesModel;
 import models.cdp.filestore.reporter.ConverterData;
 import models.cdp.filestore.reporter.ConverterDataSave;
 import models.cdp.reporter.ReporterModel;
-import models.cdp.reporter.RequestParametr;
+import models.cdp.reporter.RequestParameter;
 import models.cdp.reporter.document.Documents;
 import models.cdp.reporter.fileInfo.FileInfoResponse;
 import models.cdp.reporter.MorpherRequest;
+import models.cdp.reporter.gender.GenderModel;
 import models.cdp.reporter.pdf.AddPdfPageNumberOrLabel;
 import models.cdp.reporter.pdf.PdfPageResponse;
 import models.cdp.reporter.pdf.PdfPageRequest;
@@ -332,12 +334,25 @@ public class ReporterSteps {
         });
     }
 
-    public static Response determineTheGenderOfTheNounPhrase(RequestParametr requestParametr, int httpStatusCode) {
+    public static GenderModel determineTheGenderOfTheNounPhrase(RequestParameter requestParameter, int httpStatusCode) {
         return step("Определить падеж в словосочетании", () -> {
             String endpoint = REPORTER_V1_MORPHER_GET_SEX.getUrl();
             Response response = givenServiceUser()
-                    .body(requestParametr)
+                    .body(requestParameter)
                     .post(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(GenderModel.class);
+        });
+    }
+
+    public static Response determineTheGrammaticalGenderOfNounPhrase(RequestParameter requestParameter, int httpStatusCode) {
+        return step("Определить род среднего словосочетания", () -> {
+            Response response = givenServiceUser()
+                    .body(requestParameter)
+                    .post(REPORTER_V1_MORPHER_GET_GENDER.getUrl())
                     .then()
                     .extract()
                     .response();
@@ -345,17 +360,13 @@ public class ReporterSteps {
             return response;
         });
     }
-    public static Response determineTheGrammaticalGenderOfNounPhrase(RequestParametr requestParametr, int httpStatusCode) {
-        return step("Определить род среднего словосочетания", () -> {
-            String endpoint = REPORTER_V1_MORPHER_GET_GENDER.getUrl();
-            Response response = givenServiceUser()
-                    .body(requestParametr)
-                    .post(endpoint)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+
+    public static void checkGenderMasculine(String actualGenderValue, GenderModel expectedGenderModel) {
+        step("Проверить" + expectedGenderModel.getPhrase(), () -> {
+            String expectedGenderValue = expectedGenderModel.getPhrase();
+            assertThat(actualGenderValue)
+                    .as("Ожидаемая phrase - [%s], фактическая - [%s]", expectedGenderValue, actualGenderValue)
+                    .isEqualTo(expectedGenderValue);
         });
     }
 }

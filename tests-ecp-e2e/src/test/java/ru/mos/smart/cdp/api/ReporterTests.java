@@ -4,7 +4,8 @@ import api.steps.cdp.reporter.ReporterSteps;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.cdp.reporter.RequestParametr;
+import models.cdp.reporter.RequestParameter;
+import models.cdp.reporter.gender.GenderModel;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
 import org.junit.jupiter.api.DisplayName;
@@ -22,12 +23,12 @@ import models.cdp.reporter.document.Documents;
 import models.cdp.reporter.fileInfo.FileInfoResponse;
 import models.cdp.reporter.pdf.*;
 import pages.cdp.RequestReporter;
+import utils.AssertionUtils;
 import utils.FileDownloadManager;
 
 import java.util.Collections;
 import java.util.Map;
 
-import static api.steps.cdp.erknm.ErknmApiSteps.checkUserMessageError;
 import static api.steps.cdp.fileStore.FileStoreSteps.getLinkFileDownloading;
 import static api.steps.cdp.reporter.ReporterSteps.*;
 import static authorization.spec.AuthSpec.givenServiceUser;
@@ -43,6 +44,7 @@ import static utils.ErrorMessage.REPORTER_WORD_ERROR;
 import static utils.FileUtils.readStringFromFile;
 import static utils.MorpherDataUtils.createFioFromIofData;
 import static utils.MorpherDataUtils.createSpellNumberData;
+import static utils.RandomUtils.*;
 
 @Epic("OASI")
 @Feature("CDP")
@@ -585,12 +587,10 @@ public class ReporterTests {
     @DisplayName("Определить падеж в словосочетании")
     @Description("Проверить, что приходит ответ с нужным падежом в словосочетании")
     void determineTheGenderOfTheNounPhrase() {
-        RequestParametr requestParametr = new RequestParametr()
-                .setPhrase("утверждаемый документ");
-        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_SEX_RESPONSE"));
-        Response response = ReporterSteps.determineTheGenderOfTheNounPhrase(requestParametr, SC_OK);
-        checkJsonEquality("Проверить, что приходит ответ с нужным падежом в словосочетании",
-                expectedResponse, response);
+        RequestParameter requestParameter = new RequestParameter()
+                .setPhrase(getRandomMenWord());
+        GenderModel genderModel = ReporterSteps.determineTheGenderOfTheNounPhrase(requestParameter, SC_OK);
+        checkGenderMasculine("мужской", genderModel);
     }
 
     @Test
@@ -601,10 +601,10 @@ public class ReporterTests {
     @DisplayName("Определить род среднего словосочетания")
     @Description("Проверить, что приходит ответ с средним родом в словосочетании")
     void determineTheGrammaticalGenderOfNounPhrase() {
-        RequestParametr requestParametr = new RequestParametr()
+        RequestParameter requestParameter = new RequestParameter()
                 .setPhrase("утверждаемое документа");
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE"));
-        Response response = ReporterSteps.determineTheGrammaticalGenderOfNounPhrase(requestParametr, SC_OK);
+        Response response = ReporterSteps.determineTheGrammaticalGenderOfNounPhrase(requestParameter, SC_OK);
         checkJsonEquality("Проверить, что приходит ответ с средним родом в словосочетании",
                 expectedResponse, response);
     }

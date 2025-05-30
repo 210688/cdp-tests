@@ -4,20 +4,21 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Random;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
+
+import static java.util.concurrent.ThreadLocalRandom.current;
 
 public class RandomUtils {
 
     public static final Logger logger = LoggerFactory.getLogger(RandomUtils.class);
+    private static final Random random = new Random();
 
     public static String getRandomString(int length) {
         String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
         StringBuilder result = new StringBuilder();
-        Random rnd = new Random();
         while (result.length() < length) {
-            int index = (int) (rnd.nextFloat() * SALTCHARS.length());
+            int index = (int) (random.nextFloat() * SALTCHARS.length());
             result.append(SALTCHARS.charAt(index));
         }
 
@@ -27,10 +28,8 @@ public class RandomUtils {
     public static String getRandomInt(int length) {
         String numbers = "0123456789";
         StringBuilder result = new StringBuilder();
-        Random rnd = new Random();
-
         while (result.length() < length) {
-            int index = rnd.nextInt(numbers.length());
+            int index = random.nextInt(numbers.length());
             result.append(numbers.charAt(index));
         }
         return result.toString();
@@ -65,11 +64,8 @@ public class RandomUtils {
     }
 
     public static int getRandomInt(int min, int max) {
-        Random r = new Random();
-
-        return r.nextInt((max - min) + 1) + min;
+        return random.nextInt((max - min) + 1) + min;
     }
-
 
     public static String randomUUIDGenerator() {
         UUID randomUUID = UUID.randomUUID();
@@ -82,7 +78,7 @@ public class RandomUtils {
         int saltCharsLength = DEFAULT_CHARSET.length();
 
         for (int i = 0; i < length; i++) {
-            int index = ThreadLocalRandom.current().nextInt(saltCharsLength);
+            int index = current().nextInt(saltCharsLength);
             result.append(DEFAULT_CHARSET.charAt(index));
         }
         return result.append("_FromAutotest").toString();
@@ -94,9 +90,43 @@ public class RandomUtils {
         int saltCharsLength = DEFAULT_CHARSET.length();
 
         for (int i = 0; i < length; i++) {
-            int index = ThreadLocalRandom.current().nextInt(saltCharsLength);
+            int index = current().nextInt(saltCharsLength);
             result.append(DEFAULT_CHARSET.charAt(index));
         }
         return result.append("_autotest").toString();
     }
+
+    private static final Map<String, List<String>> WORDS_BY_GENDER = Map.of(
+            "feminine", List.of("книга", "кошка", "гитара", "картина"),
+            "men", List.of("стол", "мужчина", "компьютер", "телефон"),
+            "average", List.of("окно", "поле", "яблоко", "письмо"),
+            "multiple", List.of("ножницы", "очки", "часы", "брюки")
+    );
+
+    private static final Random RANDOM = current();
+
+    public static String getRandomFeminineWord() {
+        return getRandomWordByGender("feminine");
+    }
+
+    public static String getRandomMenWord() {
+        return getRandomWordByGender("men");
+    }
+
+    public static String getRandomAverageWord() {
+        return getRandomWordByGender("average");
+    }
+
+    public static String getRandomMultipleWord() {
+        return getRandomWordByGender("multiple");
+    }
+
+    public static String getRandomWordByGender(String gender) {
+        List<String> words = WORDS_BY_GENDER.get(gender.toLowerCase());
+        if (words == null || words.isEmpty()) {
+            throw new IllegalArgumentException("Неизвестный пол: " + gender);
+        }
+        return words.get(RANDOM.nextInt(words.size()));
+    }
 }
+
