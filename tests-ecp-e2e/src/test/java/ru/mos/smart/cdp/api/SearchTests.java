@@ -8,7 +8,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-
 import models.cdp.search.GeneralSearchRequest;
 import models.cdp.search.SearchData;
 import models.cdp.solr.CoresAndTypes;
@@ -147,7 +146,7 @@ public class SearchTests {
     @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp"),
             @Tag("platform")})
     @DisplayName("Выгрузить отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
-    @Description("Проверить, что  выгрузжается отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
+    @Description("Проверить, что  выгружается отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
     void downloadReportOnSettingsOfDocumentType() {
         String sanitizedFileName = SolrSteps.sanitize(SearchTests.FILE_NAME);
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);

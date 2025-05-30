@@ -1,0 +1,8 @@
+{
+  "code": "PGU-STATUS-V60",
+  "name": "Прием статуса из ПГУ v6.0",
+  "typeClass": "ru.reinform.cdp.etp.model.PguStatusDocumentV6_0",
+  "rootNodeClass": "ru.reinform.cdp.etp.status.v60.PguStatusV60Doc",
+  "schemaName": "PGUStatusV6_0Document",
+  "virtual": false
+}

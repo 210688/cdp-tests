@@ -305,4 +305,34 @@ public class UserProfileTests {
         checkJsonEquality("Получить поиск документов заданного типа \"USERPROFILE\" по узлам JSON",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24557")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"")
+    @Description("Проверить получение описания типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"")
+    void getDescriptionAllTypesOfDocumentsUserprofile () {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_DOCUMENT_TYPES_ALL_RESPONSE"));
+        Response response = UserProfileSteps.getDescriptionAllTypesOfDocumentsUserprofile(SC_OK);
+        checkJsonEquality("Проверить получение описания типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24556")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"")
+    @Description("Проверить получение описания типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"")
+    void getDescriptionOfDocumentTypeUserprofile () {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE"));
+        Response response = UserProfileSteps.getDescriptionOfDocumentTypeUserprofile(SC_OK);
+        checkJsonEquality("Проверить получение описания типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"",
+                expectedResponse, response);
+    }
 }

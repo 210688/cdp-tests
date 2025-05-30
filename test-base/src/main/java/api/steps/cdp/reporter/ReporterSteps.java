@@ -295,11 +295,9 @@ public class ReporterSteps {
         return step("ИОФ преобразовывается в ИОФ краткое", () -> {
             String endpoint = V1_MORPHER_ABBR_IOF.getUrl();
             Response response = givenServiceUser()
-                    .log().all()
                     .body(morpherRequest)
                     .post(endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -308,7 +306,7 @@ public class ReporterSteps {
     }
 
     public static Response morphologicalTransformationsOfTheIofBrieflyFromTheFio(MorpherRequest morpherRequest, int httpStatusCode) {
-        return step("Морфологические преобразования ИОФ кратко из ФИО", () -> {
+        return step("ФИО преобразовывается в формат ИОФ", () -> {
             String endpoint = V1_MORPHER_ABBR_IOF_ROM_FIO.getUrl();
             Response response = givenServiceUser()
                     .body(morpherRequest)
