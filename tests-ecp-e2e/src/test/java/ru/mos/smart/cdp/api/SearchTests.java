@@ -146,7 +146,7 @@ public class SearchTests {
     @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp"),
             @Tag("platform")})
     @DisplayName("Выгрузить отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
-    @Description("Проверить, что  выгрузжается отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
+    @Description("Проверить, что  выгружается отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
     void downloadReportOnSettingsOfDocumentType() {
         String sanitizedFileName = SolrSteps.sanitize(SearchTests.FILE_NAME);
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
