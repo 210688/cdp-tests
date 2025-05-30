@@ -467,6 +467,7 @@ public class UsersCountApiSteps {
 
     public static Response endOfCalendarDayForTasksReceivedDuringWorkingHoursOrEnd(String localDateTime, int httpStatusCode) {
         return step("Определить конец календарного дня следующего рабочего дня", () -> {
+
             String url = String.format("%s/", MDM_API_V1_BUSINESS_CALENDAR_WORKING_DATE_2400.getUrl() + localDateTime);
             Response response = givenServiceUser()
                     .get(url)
@@ -479,7 +480,7 @@ public class UsersCountApiSteps {
     }
 
     public static void checkThatTheDateArrivesAtTheEndOfTheCalendarDayOfTheNextWorkingDay(Response response, String expectedResponse) {
-        step("Проверить, что приходит дата в конце календарного дня следующего рабочего дня", () -> {
+        step("Проверить, что приходит дата в рабочее время для календарного дня", () -> {
             String actualResponse = response.asString().trim();
             assertThat(actualResponse)
                     .as("Ожидаемое значение '%s', фактическое '%s' ", expectedResponse, actualResponse)
@@ -488,7 +489,7 @@ public class UsersCountApiSteps {
     }
 
     public static Response endOfCalendarDayForTasksReceivedDuringWorkingHours(String localDateTime, int httpStatusCode) {
-        return step("Конец календарного дня для задач, пришедших в рабочее время, или конец следующего рабочего дня", () -> {
+        return step("Определить календарный день для задач, пришедших в рабочее время", () -> {
             String url = String.format("%s/", MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR.getUrl() + localDateTime);
             Response response = givenServiceUser()
                     .get(url)

@@ -304,7 +304,7 @@ public class ReporterSteps {
     }
 
     public static Response morphologicalTransformationsOfTheIofBrieflyFromTheFio(MorpherRequest morpherRequest, int httpStatusCode) {
-        return step("\"Морфологические преобразования \\\"Имени Отчества Фамилии\\\" в кратко из \\\"Фамилии Имени Отчества\\\"", () -> {
+        return step("ФИО преобразовывается в формат ИОФ", () -> {
             String endpoint = V1_MORPHER_ABBR_IOF_ROM_FIO.getUrl();
             Response response = givenServiceUser()
                     .body(morpherRequest)
@@ -331,7 +331,7 @@ public class ReporterSteps {
     }
 
     public static Response determineTheGenderOfTheNounPhrase(RequestParametr requestParametr, int httpStatusCode) {
-        return step("Определить падеж в словосочетании", () -> {
+        return step("Определить мужской род", () -> {
             String endpoint = REPORTER_V1_MORPHER_GET_SEX.getUrl();
             Response response = givenServiceUser()
                     .body(requestParametr)

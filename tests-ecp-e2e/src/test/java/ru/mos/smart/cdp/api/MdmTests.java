@@ -436,7 +436,7 @@ public class MdmTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("mdm")})
-    @DisplayName("Конец календарного дня для задач, пришедших в рабочее время, или конец следующего рабочего дня")
+    @DisplayName("Определить календарный день для задач, пришедших в рабочее время")
     @Description("Проверить, что приходит дата в конце следующего рабочего дня")
     void endOfCalendarDayForTasksReceivedDuringWorkingHours() {
         String expectedResponse = "2023-12-04T17:00:00";

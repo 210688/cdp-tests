@@ -588,18 +588,12 @@ public class CatalogSteps {
         });
     }
 
-<<<<<<< HEAD
+
     public static Response getInformationAboutDirectoryByItsCodeAndDataSource(String dictCode, String sourceCode, int httpStatusCode) {
         return step("Получить справочник по его коду и источнику данных", () -> {
             String url = String.format("%s/%s/%s", CATALOGS_DICT.getUrl(), sourceCode, dictCode);
             Response response = givenServiceUser()
                     .get(url)
-=======
-    public static Response getDescriptionAllTypesOfDocumentsCatalogs (int httpStatusCode) {
-        return step("Получить описание всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"", () -> {
-            Response response = givenAuthUser()
-                    .get(CATALOGS_DOCUMENT_TYPES_ALL.getUrl())
->>>>>>> de5a173faced5ea20eb80c861372e9b93bd4ee0e
                     .then()
                     .extract()
                     .response();
@@ -608,18 +602,36 @@ public class CatalogSteps {
         });
     }
 
-<<<<<<< HEAD
+    public static Response getDescriptionAllTypesOfDocumentsCatalogs (int httpStatusCode) {
+        return step("Получить описание всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"", () -> {
+            Response response = givenAuthUser()
+                    .get(CATALOGS_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+
     public static Response getInformationAboutLoadedDataInTheDirectoryByItsCodeAndDataSource(String dictCode, String sourceCode, int httpStatusCode) {
         return step("Получить справочник с загруженными данными по его коду и источнику данных", () -> {
             String url = String.format("%s/%s/%s", CATALOGS_DICT_ENTRIES.getUrl(), sourceCode, dictCode);
             Response response = givenServiceUser()
                     .get(url)
-=======
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
     public static Response getDescriptionOfDocumentTypeCatalogspec (int httpStatusCode) {
         return step("Получить описание типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"", () -> {
             Response response = givenAuthUser()
                     .get(CATALOGS_DOCUMENT_TYPES_CATALOGSPEC.getUrl())
->>>>>>> de5a173faced5ea20eb80c861372e9b93bd4ee0e
                     .then()
                     .extract()
                     .response();

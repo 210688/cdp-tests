@@ -552,7 +552,7 @@ public class ReporterTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Морфологические преобразования \"Имени Отчества Фамилии\" в кратко из \"Фамилии Имени Отчества\"")
+    @DisplayName("ФИО преобразовывается в формат ИОФ")
     @Description("Проверить, что возвращает ИОФ \"Т.Т. Петренко\" из ФИО \"Петренко Тест Тестович\"")
     void morphologicalTransformationsOfTheIofBrieflyFromTheFio() {
         MorpherRequest morpherRequest = new MorpherRequest()
@@ -582,8 +582,9 @@ public class ReporterTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Определить падеж в словосочетании")
-    @Description("Проверить, что приходит ответ с нужным падежом в словосочетании")
+    @DisplayName("Определить мужской род")
+    @Description("Проверить, что приходит ответ с мужским родом")
+
     void determineTheGenderOfTheNounPhrase() {
         RequestParametr requestParametr = new RequestParametr()
                 .setPhrase("утверждаемый документ");
@@ -605,7 +606,7 @@ public class ReporterTests {
                 .setPhrase("утверждаемое документа");
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE"));
         Response response = ReporterSteps.determineTheGrammaticalGenderOfNounPhrase(requestParametr, SC_OK);
-        checkJsonEquality("Проверить, что приходит ответ с средним родом в словосочетании",
+        checkJsonEquality("Проверить, что приходит ответ с мужским родом",
                 expectedResponse, response);
     }
 }
