@@ -1,0 +1,8 @@
+{
+  "code": "BUILDING",
+  "name": "Характеристики здания, строения, сооружения",
+  "typeClass": "ru.reinform.cdp.addresses.model.BuildingDocument",
+  "rootNodeClass": "generated.Building",
+  "schemaName": "building",
+  "virtual": false
+}

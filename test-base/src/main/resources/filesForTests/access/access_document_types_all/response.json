@@ -1,0 +1,18 @@
+[
+  {
+    "code": "MAIL",
+    "name": "Сообщение",
+    "typeClass": "ru.reinform.cdp.mail.model.MailDocument",
+    "rootNodeClass": "org.cdp.mail.Mail",
+    "schemaName": "mail",
+    "virtual": false
+  },
+  {
+    "code": "REQUEST",
+    "name": "Заявка на предоставление прав доступа",
+    "typeClass": "ru.reinform.cdp.access.model.RequestDocument",
+    "rootNodeClass": "ru.reinform.sys.access.model.request.Request",
+    "schemaName": "request",
+    "virtual": false
+  }
+]

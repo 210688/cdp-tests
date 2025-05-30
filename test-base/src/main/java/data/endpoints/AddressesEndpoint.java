@@ -14,6 +14,7 @@ public enum AddressesEndpoint {
     ADDRESS_ID("app/sys/addresses/address/"),
     ADDRESS_DOCUMENT_TYPES_ALL("app/sys/addresses/documentTypes/all"),
     ADDRESSES_ENDPOINT("app/sys/addresses/"),
+    ADDRESSES_DOCUMENT_TYPES_BUILDING("/app/sys/addresses/documentTypes/BUILDING"),
     ADDRESSES_IMPORTER_ADDRESS("app/sys/addresses/importer/address/fromCsvResource/");
 
     private final String url;
