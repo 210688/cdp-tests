@@ -1,0 +1,8 @@
+{
+  "code": "CATALOGSPEC",
+  "name": "Спецификация каталога",
+  "typeClass": "ru.reinform.cdp.catalogs.model.CatalogSpecDocument",
+  "rootNodeClass": "ru.reinform.cdp.catalogs.model.CatalogSpec",
+  "schemaName": "catalogspec",
+  "virtual": false
+}

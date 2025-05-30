@@ -87,12 +87,12 @@ public class MailTests {
     @Owner("Kozlov")
     @Layer("api")
     @Tags({@Tag("mail"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("positive")})
-    @DisplayName("Получить описание всех типов документов \"MAIL\"")
-    @Description("Проверить получение описания всех типов документов \"MAIL\"")
+    @DisplayName("Получить описание типа документа \"MAIL\" по сервису \"MAIL\"")
+    @Description("Проверить получение описания типа документа \"MAIL\" по сервису \"MAIL\"")
     void getDescriptionOfAllMailDocumentTypes (){
         String expectedResponse = readStringFromFile(getDocumentValue("MAIL_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = MailSteps.getDescriptionOfAllMailDocumentTypes(SC_OK);
-        checkJsonEquality("Проверить получение описания всех типов документов \"MAIL\"",
+        checkJsonEquality("Проверить получение описания типа документа \"MAIL\" по сервису \"MAIL\"",
                 expectedResponse, response);
     }
 }
