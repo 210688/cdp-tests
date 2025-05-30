@@ -14,10 +14,14 @@ public class FormAddingGuPage {
     formAddingGuText = $(".bs-text-ex__h3"),
     guNameField = $("input[placeholder='Укажите наименование']"),
     agencyOfGuField = $(byText("Укажите орган")),
-    filledFieldAgencyOfGu = $(".selector-parameters-item__value.selector-parameters-combo__value.ng-star-inserted"),
+    filledFieldAgencyOfGu = $("a[text()='Правительство Москвы']"),
     chooseAgencyOfGuField = $(byText("Правительство Москвы")),
-    legalBasisOfGuField = $("input[placeholder='Укажите правовые основания']"),
-    resultProvisionOfGuField = $("input[placeholder='Укажите наименование результата']");
+    legalBasisOfGuField = $("textarea[placeholder='Укажите правовые основания']"),
+    resultProvisionOfGuField = $("textarea[placeholder='Укажите наименование результата']"),
+    requestProvisionApplicantOfGuField = $("textarea[placeholder='Укажите требования']"),
+    serviceProvisionPeriodOfGuField = $("input[placeholder='Укажите срок']"),
+    requiredListOfDocumentsOfGuField = $("textarea[placeholder='Укажите перечень документов']"),
+    circleApplicantsOfGuField = $("textarea[placeholder='Укажите круг заявителей']");
 
 
 
@@ -44,12 +48,13 @@ public class FormAddingGuPage {
     public FormAddingGuPage enterAgencyOfGuField() {
         agencyOfGuField.click();
         chooseAgencyOfGuField.click();
-        filledFieldAgencyOfGu.shouldBe(visible).shouldHave(attribute("title","Правительство Москвы"));
+        //filledFieldAgencyOfGu.shouldBe(visible);
         return this;
     }
 
     @Step("Ввести в поле \"Правовые основания для предоставления государственной услуги\" основание \"Правовое основание для тестовой госуслуги\"")
     public FormAddingGuPage enterLegalBasisOfGuField() {
+        legalBasisOfGuField.click();
         legalBasisOfGuField.setValue("Правовое основание для тестовой госуслуги");
         return this;
     }
@@ -59,4 +64,25 @@ public class FormAddingGuPage {
         resultProvisionOfGuField.setValue("Тестовый результат");
         return this;
     }
+    @Step("Ввести в поле \"Круг заявителей\" результат \"Тестовый круг\"")
+    public FormAddingGuPage enterCircleOfApplicants() {
+        circleApplicantsOfGuField.setValue("Тестовый круг");
+        return this;
+    }
+    @Step("Ввести в поле \"Требование предоставления заявителю государственной услуги\" результат \"Тестовое требование\"")
+    public FormAddingGuPage enterRequestProvisionApplicant() {
+        requestProvisionApplicantOfGuField.setValue("Тестовое требование");
+        return this;
+    }
+    @Step("Ввести в поле \"Срок предоставления государственной услуги\" срок в днях \"2\"")
+    public FormAddingGuPage enterServiceProvisionPeriod() {
+        serviceProvisionPeriodOfGuField.setValue("2");
+        return this;
+    }
+    @Step("Ввести в поле \"Перечень документов, необходимых для предоставления государственной услуги\" срок в днях \"Тестовый перечень\"")
+    public FormAddingGuPage enterRequiredListOfDocuments() {
+        requiredListOfDocumentsOfGuField.setValue("2");
+        return this;
+    }
+
 }

@@ -103,6 +103,10 @@ public class CdpTests extends Cdp2TestBase {
                 .enterNameGu()
                 .enterAgencyOfGuField()
                 .enterLegalBasisOfGuField()
-                .enterResultProvisionOfGuField();
+                .enterResultProvisionOfGuField()
+                .enterCircleOfApplicants()
+                .enterRequestProvisionApplicant()
+                .enterServiceProvisionPeriod()
+                .enterRequiredListOfDocuments();
     }
 }
