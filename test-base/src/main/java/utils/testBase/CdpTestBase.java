@@ -9,6 +9,7 @@ import pages.buisnesPage.BusinessProcessPage;
 import pages.cdp.*;
 import pages.drone.DronePage;
 import pages.eventmanager.EventmanagerPage;
+import pages.feedback.FeedbackPage;
 import pages.maps.MapsPage;
 import pages.maps3d.Maps3DPage;
 import pages.mka.MkaopUgdPage;
@@ -31,6 +32,7 @@ public class CdpTestBase {
     public TaskPage taskPage = new TaskPage();
     public SidebarPage sidebarPage = new SidebarPage();
     public ActionsPage actionsPage = new ActionsPage();
+    public FeedbackPage feedbackPage = new FeedbackPage();
     public MkapmiiPage mkapmiiPage = new MkapmiiPage();
     public MkaopUgdPage mkaopUgdPage = new MkaopUgdPage();
     public RinrifPage rinrifPage = new RinrifPage();
