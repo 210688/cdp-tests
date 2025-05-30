@@ -1,7 +1,6 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.ched.ChedSteps;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
@@ -13,7 +12,8 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import static api.steps.cdp.ched.ChedSteps.receivingADocument;
-import static api.steps.cdp.userProfile.UserProfileSteps.checkingTheResponseFromTheServer;
+import static api.steps.cdp.ched.ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadFullRename;
+import static api.steps.cdp.userProfile.UserProfileSteps.assertDocumentNotFoundMessagePresent;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -33,10 +33,9 @@ public class ChedTests {
     @DisplayName("Получить документ")
     @Description("Проверить, что при вводе id \"1\", в ответе приходит сообщение с ошибкой: 'Получение документа: ресурс не найден, " +
             "Ошибка получения документа Загрузка файлов в ЦХЭД., Документ не найден.'")
-    void completeTheRequestMessageInSynchronousMode() throws JsonProcessingException {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/ched/responseBody.json");
+    void completeTheRequestMessageInSynchronousMode() {
         Response response = receivingADocument("1", SC_NOT_FOUND);
-        checkingTheResponseFromTheServer(expectedResponse, response);
+        assertDocumentNotFoundMessagePresent(response);
     }
 
     @Test
@@ -136,7 +135,7 @@ public class ChedTests {
         Response responses = ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadPartialPatchRename("DOWNLOAD",
                 getDocumentValue("CHED_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляем данные документа заданного типа \"DOWNLOAD\" (частичное) PATCH" +
-                        "c изменнёнными параметрами value, status",
+                        "c изменёнными параметрами value, status",
                 expectedResponses, responses);
     }
 
@@ -177,7 +176,7 @@ public class ChedTests {
         checkJsonEquality("Проверить, что обновляем данные документа заданного типа \"DOWNLOAD\" (полное)",
                 expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("CHED_CRUD_UPDATE_RESPONSE_RENAME"));
-        Response responses = ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadFullRename("DOWNLOAD",
+        Response responses = updateDocumentDataOfTheSpecifiedTypeDownloadFullRename("DOWNLOAD",
                 getDocumentValue("CHED_CRUD_UPDATE_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляем данные документа заданного типа \"DOWNLOAD\" (полное)" +
                         "c изменнёными параметрами status, fileAlfId, fileChedId, system, dateRequest, fileId, asgufCode," +

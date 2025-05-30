@@ -11,6 +11,7 @@ import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static utils.FileUtils.readFileToString;
+import static utils.FileUtils.readStringFromFile;
 
 
 public class SmevApiSteps {
@@ -58,10 +59,10 @@ public class SmevApiSteps {
 
     public static SmevModel getGetEgrnExtractRealtyMessage(String messageType, String messageId, int expectedHttpsStatusCode) {
         return step("Прием сообщения 'getEgrnExtractRealty' ", () -> {
-            String xmlContent = readFileToString(getDocumentValue("EGRN_EXTRACT_REALTY_DATA"));
+            String xmlContent = readStringFromFile(getDocumentValue("EGRN_EXTRACT_REALTY_DATA"));
             Response response = givenServiceUser()
                     .body(xmlContent)
-                    .post(SMEV_BUS_MESSAGE + "/{messageType}/{messageId}", messageType, messageId)
+                    .post(SMEV_BUS_MESSAGE.getUrl() + "/{messageType}/{messageId}", messageType, messageId)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpsStatusCode);
@@ -80,7 +81,7 @@ public class SmevApiSteps {
 
     public static Response pageByPageSearchOfBrQueries(String page, String size, String sort, int httpStatusCode) {
         return step("Постраничный поиск запросов БР", () -> {
-            String url = String.format("%s?page=%s&size=%s&sort=%s", SMEV_REQUESTS_FIND_PAGE, page, size, sort);
+            String url = String.format("%s?page=%s&size=%s&sort=%s", SMEV_REQUESTS_FIND_PAGE.getUrl(), page, size, sort);
             Response response = givenServiceUser()
                     .get(url)
                     .then()

@@ -6,6 +6,7 @@ import data.enums.FieldTypeInformationObjects;
 import io.qameta.allure.Step;
 import models.cdp.profileUser.ProfileData;
 import models.cdp.profileUser.UserAttributes;
+import utils.CustomAssertionsUi;
 
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -22,6 +23,7 @@ import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.CustomAssertionsUi.verifyTextExists;
 
 
 public class UserPage {
@@ -63,7 +65,7 @@ public class UserPage {
             checkboxUseAGraphicEditor = $("#checkbox_edit_useVisualEditor"),
             errorMessage = $x("//div[@id='toast-container']"),
             nameGrantingAccessRightsByRequestByName = $("[name='common']"),
-            theFindButton = $(".btn-primary"),
+            theFindButton = $("button[class='btn btn-primary']"),
             theGrantingAccessRightsByRequestIsDisplayed = $(byText("sysaccess_GrantAccessRightsOnRequest")),
             resultTable = $(".search-result-table"),
             advancedSearch = $(".catalog-registers-filter"),
@@ -644,8 +646,9 @@ public class UserPage {
         return this;
     }
 
-    @Step("Проверить, что \"Предоставление прав доступа по заявке» по наименованию\" отображается в списке")
+    @Step("Проверить, что \"Предоставление прав доступа по заявке»\" отображается в списке")
     public void checkTheGrantingAccessRightsByRequestIsDisplayed() {
+        verifyTextExists("sysaccess_GrantAccessRightsOnRequest");
         theGrantingAccessRightsByRequestIsDisplayed.shouldHave(text("sysaccess_GrantAccessRightsOnRequest"));
     }
 

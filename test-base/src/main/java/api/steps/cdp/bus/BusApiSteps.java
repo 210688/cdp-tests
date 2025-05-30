@@ -20,6 +20,7 @@ import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.FileUtils.readStringFromFile;
 
 public class BusApiSteps {
 
@@ -169,9 +170,7 @@ public class BusApiSteps {
 
     public static Response receiveInformationFromTheSourceSystemAboutTheInitiationOfTheProcessOfGeneratingAUserNotification(int httpStatusCode) {
         return step("Получить от системы-источника информации об инициации процесса формирования пользовательского уведомления", () -> {
-            String filePath = getDocumentValue("BUS_V2_NOTIFICATION_REGISTER_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("BUS_V2_NOTIFICATION_REGISTER_REQUEST"));
             Faker faker = new Faker();
             String randomNotificationBusId = faker.internet().uuid();
             requestBody = requestBody.replaceFirst("\"notificationBusId\":\"[^\"]*\"",
@@ -198,9 +197,7 @@ public class BusApiSteps {
 
     public static void receiveEventsFromNotificationmanagerAboutOpeningOfOneFinalNotificationWithSavingOfReadStatus(int httpStatusCode) {
         step("Получить от notificationmanager события об открытии одного конечного уведомления с сохранением статуса о прочтении", () -> {
-            String filePath = getDocumentValue("BUS_V2_NOTIFICATION_UPDATE_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("BUS_V2_NOTIFICATION_UPDATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .post(BUS_V2_NOTIFICATION_UPDATE.getUrl())
@@ -215,9 +212,7 @@ public class BusApiSteps {
     public static Response processingMessageMrReindexDocumentInAsynchronousMode(int httpStatusCode) {
         return step("Обработка сообщения \"mr_ReindexDocument\" в асинхронном режиме", () -> {
             String url = String.format("%s/", BUS_V1_ASYNC_BUS.getUrl());
-            String filePath = getDocumentValue("BUS_V1_ASYNC_BUS_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("BUS_V1_ASYNC_BUS_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .post(url)
@@ -245,12 +240,10 @@ public class BusApiSteps {
 
     public static Response processingOasiAgrRequestPguMessageInAsynchronousModeV2(String systemId, String messageType, int httpStatusCode) {
         return step("Обработка сообщения \"oasi_AgrRequestPgu\" в асинхронном режиме (V2)", () -> {
-            String url = String.format("%s/%s/%s/", BUS_CONTROLLER_V2, messageType, systemId);
-            String filePath = getDocumentValue("BUS_CONTROLLER_V2_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String url = String.format("%s/%s/%s/", BUS_CONTROLLER_V2.getUrl(), messageType, systemId);
+            String requestMessage = readStringFromFile(getDocumentValue("BUS_CONTROLLER_V2_REQUEST"));
             Response response = givenServiceUser()
-                    .body(requestBody)
+                    .body(requestMessage)
                     .post(url)
                     .then()
                     .extract()

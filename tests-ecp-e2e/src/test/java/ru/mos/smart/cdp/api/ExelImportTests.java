@@ -29,7 +29,7 @@ public class ExelImportTests {
     @DisplayName("Получить описание типа документа")
     @Description("Проверить, что приходит описание типа документа")
     void getDocumentTypeDescription() {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/exelimport/ResponseBody.json");
+        String expectedResponse = readStringFromFile("filesForTests/exelimport/ResponseBody.json");
         Response response = getDocumentTypes("EXCELCONFIG", SC_OK);
         checkJsonEquality("Проверить, что приходит описание типа документа", expectedResponse, response);
     }

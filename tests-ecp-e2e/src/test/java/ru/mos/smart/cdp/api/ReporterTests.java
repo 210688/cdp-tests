@@ -24,6 +24,7 @@ import models.cdp.reporter.pdf.*;
 import pages.cdp.RequestReporter;
 import utils.FileDownloadManager;
 
+import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.Map;
 
@@ -35,6 +36,8 @@ import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static helpers.filestore.FileStoreHelper.setFileIdRequestData;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.*;
@@ -50,7 +53,7 @@ import static utils.MorpherDataUtils.createSpellNumberData;
 public class ReporterTests {
 
     private static final int EXPECTED_FILE_SIZE = 19606;
-    private static final String TEMP_PATH = "src/test/resources/filesForTest/directoryForTempFiles";
+    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "Для reporter.pdf";
     private static final String SYSTEM_CODE = "AUTOTEST";
 
@@ -78,7 +81,6 @@ public class ReporterTests {
                 .body(requestReporter.getJson())
                 .post("app/sys/reporter/v1/wordReporter/nsi2preview");
 
-        // Проверка, что запрос завершился успешно
         if (response.statusCode() != 200) {
             throw new AssertionError("Не удалось скачать файл. Код ответа: " + response.statusCode());
         }
@@ -191,7 +193,7 @@ public class ReporterTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp")})
-    @DisplayName("Добавление номеров страниц или надписей на страницы pdf-файла и запись результата в хранилище")
+    @DisplayName("Добавить номера страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление номеров страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     void checkAddPdfPageNumberOrLabel() {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "addPdfPageNumber.pdf");
@@ -267,11 +269,12 @@ public class ReporterTests {
     @DisplayName("Превью результата конвертации Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл для превью результата конвертации Word (Html, Rtf)")
     void previewResultConverterFromDoc() {
+        //String expectedResponse = readStringFromFile(getDocumentValue("FILE_ID_CONVERTER"));
         FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "Для теста.pdf");
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("pdf")
                 .setDstFileName("Для теста.pdf")
-                .setSrcVersionSeriesGuid(getIdValue("FILE_ID_CONVERTER"));
+                .setSrcVersionSeriesGuid("639e851f-7aa8-440b-880b-7de11451afbc");
         Response response = converterFromWordRequest(converterData, SC_OK);
         downloadManager.downloadAndValidateFile(response);
         downloadManager.checkPdfFileContent("Для теста.pdf", "Проверка конвертации doc");
@@ -467,7 +470,7 @@ public class ReporterTests {
         fileDownloadManager.downloadAndValidateFile(response);
         fileDownloadManager.checkPdfFileContent("appendedPageToFile2.pdf",
                 "Добавление страницы Добавление страницы проверка что добавилась");
-        clearTempDirectory(TEMP_PATH);
+        //clearTempDirectory(TEMP_PATH);
     }
 
     @Test

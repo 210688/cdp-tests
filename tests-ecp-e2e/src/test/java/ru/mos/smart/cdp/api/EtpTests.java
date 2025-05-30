@@ -35,7 +35,7 @@ public class EtpTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Прием статуса ПГУ по версии 6.1 c идентификатор сообщения ПСО \"PGU-STATUS-V61\" и c телом документа \"d\" ")
+    @DisplayName("Прием статуса ПГУ по версии 6.1 c идентификатор сообщения ПСО \"PGU-STATUS-V61\" и c телом документа \"d\"")
     @Description("Проверить, что в ответе на запрос c идентификатором сообщения ПСО \"PGU-STATUS-V61\" и c телом документа \"d\" получаем ошибку: " +
             " \"Ошибка обработки XML объекта.javax.xml.bind.UnmarshalException\" ")
     void completeTheRequestMessageInSynchronousMode() {
@@ -75,7 +75,7 @@ public class EtpTests {
                 ("STATUS-FOR-PGU-STATE", getDocumentValue("ETP_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"STATUS-FOR-PGU-STATE\" через метод PUT c изменённым xml \"Prepared1\"", expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ETP_CRUD_PATCH_ID_RESPONSE_XML"));
-        Response responses = EtpSteps.updateDocumentDataOfTheGivenTypeStatusForPguStateViaJsonPatchPartialPutWithWithModifiedXml
+        Response responses = updateDocumentDataOfTheGivenTypeStatusForPguStateViaJsonPatchPartialPutWithWithModifiedXml
                 ("STATUS-FOR-PGU-STATE", getDocumentValue("ETP_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"STATUS-FOR-PGU-STATE\" через метод PUT c изменённым xml \"Prepared!\"", expectedResponses, responses);
     }
@@ -128,7 +128,7 @@ public class EtpTests {
                 response,
                 "xml");
         String expectedResponses = readStringFromFile(getDocumentValue("ETP_CRUD_UPDATE_ID_RESPONSE_CHANGE"));
-        Response responses = EtpSteps.updateDocumentOfGivenTypeStatusForPguStateFullWithChangedParameterCurrentAttemptNumber
+        Response responses = updateDocumentOfGivenTypeStatusForPguStateFullWithChangedParameterCurrentAttemptNumber
                 ("STATUS-FOR-PGU-STATE", getDocumentValue("ETP_CRUD_UPDATE_ID"), SC_OK);
         checkJsonBlockEqualityExcludingFields("Проверить, что обновляется документ заданного типа" +
                         " \"STATUS-FOR-PGU-STATE\" (полное) с изменными параметрами currentAttemptNumber, documentType," +

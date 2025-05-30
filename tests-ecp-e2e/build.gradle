@@ -77,6 +77,7 @@ tasks.withType(Test) {
         System.setProperty("environment", "stage")
         //System.setProperty("environment", "prod")
         //System.setProperty("environment", "preprod")
+
     }
 
     systemProperties(System.getProperties())

@@ -21,6 +21,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.jsonStringToListObjects;
 
 
@@ -30,7 +31,7 @@ public class EtpSteps {
         return step("Прием статуса ПГУ по версии 6.1 с некорректным телом сообщения", () -> {
             Response response = givenServiceUser()
                     .body("d")
-                    .post(ETP_ENDPOINT + "/status/upload/sys_StatusForPgu6.1/{messageId}", messageId)
+                    .post(ETP_ENDPOINT.getUrl() + "/status/upload/sys_StatusForPgu6.1/{messageId}", messageId)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -40,11 +41,11 @@ public class EtpSteps {
 
     public static void uploadStatusForPgu6_1(String messageId, String serviceNumber, int httpStatusCode) {
         step("Прием статуса ПГУ по версии 6.1", () -> {
-            String requestMessage = FileUtils.readStringFromFile(getDocumentValue("MESSAGE_FOR_PGU"));
+            String requestMessage = readStringFromFile(getDocumentValue("MESSAGE_FOR_PGU"));
             requestMessage = requestMessage.replace("{SERVICE_NUMBER}", serviceNumber);
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(ETP_ENDPOINT + "/status/upload/sys_StatusForPgu6.1/{messageId}", messageId)
+                    .post(ETP_ENDPOINT.getUrl() + "/status/upload/sys_StatusForPgu6.1/{messageId}", messageId)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -83,12 +84,10 @@ public class EtpSteps {
 
     public static Response updateDocumentDataOfTheGivenTypeStatusForPguStateViaJsonPatchPartialPutWithXml(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа заданного типа \"STATUS-FOR-PGU-STATE\" через метод PUT c изменённым xml \"Prepared1\"", () -> {
-            String filePath = getDocumentValue("ETP_CRUD_PATCH_ID_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("ETP_CRUD_PATCH_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .put(ETP_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ETP_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -98,12 +97,10 @@ public class EtpSteps {
     }
     public static Response updateDocumentDataOfTheGivenTypeStatusForPguStateViaJsonPatchPartialPutWithWithModifiedXml(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа заданного типа \"STATUS-FOR-PGU-STATE\" через метод PUT c изменённым xml \"Prepared!\"", () -> {
-            String filePath = getDocumentValue("ETP_CRUD_PATCH_ID_REQUEST_XML");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("ETP_CRUD_PATCH_ID_REQUEST_XML"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .put(ETP_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ETP_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -116,7 +113,7 @@ public class EtpSteps {
         return step("Частично обновить документ типа \"STATUS-FOR-PGU-V61\" методом Patch", () -> {
             Response response = givenServiceUser()
                     .body(attributesEtp)
-                    .patch(ETP_CRUD_PATCH_ID_CONTROLLER + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .patch(ETP_CRUD_PATCH_ID_CONTROLLER.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -127,12 +124,10 @@ public class EtpSteps {
 
     public static Response updateDocumentOfSpecifiedTypeStatusForPguStateFull(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить документ заданного типа \"STATUS-FOR-PGU-STATE\" (полное)", () -> {
-            String filePath = getDocumentValue("ETP_CRUD_UPDATE_ID_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("ETP_CRUD_UPDATE_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .put(ETP_CRUD_UPDATE_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ETP_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -143,12 +138,10 @@ public class EtpSteps {
 
     public static Response updateDocumentOfGivenTypeStatusForPguStateFullWithChangedParameterCurrentAttemptNumber(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить документ заданного типа \"STATUS-FOR-PGU-STATE\" (полное) с изменным параметром \"currentAttemptNumber\"", () -> {
-            String filePath = getDocumentValue("ETP_CRUD_UPDATE_ID_REQUEST_CHANGE");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("ETP_CRUD_UPDATE_ID_REQUEST_CHANGE"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .put(ETP_CRUD_UPDATE_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ETP_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -159,9 +152,7 @@ public class EtpSteps {
 
     public static Response searchForDocumentsOfTheGivenTypeStatusForPguV61ByJsonNodes(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
-            String filePath = getDocumentValue("ETP_CRUD_FIND_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("ETP_CRUD_FIND_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .post(ETP_CRUD_FIND.getUrl() + anyDocumentTypeCode)

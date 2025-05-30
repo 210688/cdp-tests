@@ -11,11 +11,6 @@ public enum Dicts {
 
     TEST_DIRECTORY_WITHOUT_REQUIRED_FIELDS("auto_test_directory_without_required_fields");
 
-
-
-
-
-
     private final String value;
 
     Dicts(String value) {
