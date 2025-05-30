@@ -14,7 +14,7 @@ import java.nio.file.Files;
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.*;
-import static data.endpoints.ChedEndpoint.CHED_CRUD_PATCH;
+import static data.endpoints.ChedEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -588,10 +588,38 @@ public class CatalogSteps {
         });
     }
 
+
+    public static Response getInformationAboutDirectoryByItsCodeAndDataSource(String dictCode, String sourceCode, int httpStatusCode) {
+        return step("Получить справочник по его коду и источнику данных", () -> {
+            String url = String.format("%s/%s/%s", CATALOGS_DICT.getUrl(), sourceCode, dictCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
     public static Response getDescriptionAllTypesOfDocumentsCatalogs (int httpStatusCode) {
         return step("Получить описание всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"", () -> {
             Response response = givenAuthUser()
                     .get(CATALOGS_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+
+    public static Response getInformationAboutLoadedDataInTheDirectoryByItsCodeAndDataSource(String dictCode, String sourceCode, int httpStatusCode) {
+        return step("Получить справочник с загруженными данными по его коду и источнику данных", () -> {
+            String url = String.format("%s/%s/%s", CATALOGS_DICT_ENTRIES.getUrl(), sourceCode, dictCode);
+            Response response = givenServiceUser()
+                    .get(url)
                     .then()
                     .extract()
                     .response();

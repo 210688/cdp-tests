@@ -443,6 +443,20 @@ public class MdmTests {
         Response response = UsersCountApiSteps.endOfCalendarDayForTasksReceivedDuringWorkingHours("2023-12-03T10:15:30", SC_OK);
         UsersCountApiSteps.checkThatTheDateComesAtTheEndOfTheCalendarDayOfTheNextWorkingDay(response, expectedResponse);
     }
+
+    @Test
+    @AllureId("24410")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Определить основную ТЗ системы (Europe/Moscow)")
+    @Description("Проверить, что приходит ТЗ системы в формате Europe/Moscow")
+    void mainTechnicalSpecificationsOfTheSystemEuropeMoscow() {
+        String expectedResponse = "Europe/Moscow";
+        Response response = UsersCountApiSteps.mainTechnicalSpecificationsOfTheSystemEuropeMoscow(SC_OK);
+        UsersCountApiSteps.checkThatTheSystemSpecificationsArriveInTheEuropeMoscowFormat(response, expectedResponse);
+    }
 }
 
 

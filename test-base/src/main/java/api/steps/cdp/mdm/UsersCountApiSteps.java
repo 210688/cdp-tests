@@ -509,5 +509,27 @@ public class UsersCountApiSteps {
                     .isEqualTo(expectedResponse);
         });
     }
+
+    public static Response mainTechnicalSpecificationsOfTheSystemEuropeMoscow(int httpStatusCode) {
+        return step("Определить основную ТЗ системы (Europe/Moscow)", () -> {
+            String url = String.format("%s/", MDM_API_V1_NOW_ZONE.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheSystemSpecificationsArriveInTheEuropeMoscowFormat(Response response, String expectedResponse) {
+        step("Проверить, что приходит ТЗ системы в формате Europe/Moscow", () -> {
+            String actualResponse = response.asString().trim();
+            assertThat(actualResponse)
+                    .as("Ожидаемое значение '%s', фактическое '%s' ", expectedResponse, actualResponse)
+                    .isEqualTo(expectedResponse);
+        });
+    }
 }
 

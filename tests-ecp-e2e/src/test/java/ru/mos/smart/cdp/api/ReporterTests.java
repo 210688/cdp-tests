@@ -584,11 +584,28 @@ public class ReporterTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Определить мужской род")
     @Description("Проверить, что приходит ответ с мужским родом")
+
     void determineTheGenderOfTheNounPhrase() {
         RequestParametr requestParametr = new RequestParametr()
                 .setPhrase("утверждаемый документ");
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_SEX_RESPONSE"));
         Response response = ReporterSteps.determineTheGenderOfTheNounPhrase(requestParametr, SC_OK);
+        checkJsonEquality("Проверить, что приходит ответ с нужным падежом в словосочетании",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24888")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Определить род среднего словосочетания")
+    @Description("Проверить, что приходит ответ с средним родом в словосочетании")
+    void determineTheGrammaticalGenderOfNounPhrase() {
+        RequestParametr requestParametr = new RequestParametr()
+                .setPhrase("утверждаемое документа");
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE"));
+        Response response = ReporterSteps.determineTheGrammaticalGenderOfNounPhrase(requestParametr, SC_OK);
         checkJsonEquality("Проверить, что приходит ответ с мужским родом",
                 expectedResponse, response);
     }
