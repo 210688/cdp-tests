@@ -415,6 +415,20 @@ public class MdmTests {
         Response response = UsersCountApiSteps.nearestWorkingDayForTheCurrentDay(SC_OK);
         UsersCountApiSteps.checkThatTheNearestWorkingDayIsComingToTheCurrentDay(response);
     }
+
+    @Test
+    @AllureId("24347")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Определить конец календарного дня следующего рабочего дня")
+    @Description("Проверить, что приходит дата в конце календарного дня следующего рабочего дня")
+    void endOfCalendarDayForTasksReceivedDuringWorkingHoursOrEnd() {
+        String expectedResponse = "2023-12-04T23:59:59";
+        Response response = UsersCountApiSteps.endOfCalendarDayForTasksReceivedDuringWorkingHoursOrEnd("2023-12-03T10:15:30", SC_OK);
+        UsersCountApiSteps.checkThatTheDateArrivesAtTheEndOfTheCalendarDayOfTheNextWorkingDay(response, expectedResponse);
+    }
 }
 
 

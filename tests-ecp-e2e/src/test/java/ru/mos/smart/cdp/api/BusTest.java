@@ -161,8 +161,7 @@ public class BusTest {
     @Tags({@Tag("positive"), @Tag("bus"), @Tag("stage"), @Tag("preprod"),
             @Tag("prod"), @Tag("cdp"), @Tag("ldap"), @Tag("notificationmanager"), @Tag("platform")})
     @DisplayName("Найти сообщения, отправленные подписчику за указанный период")
-    @Description("Проверить, что получаем сообщения по подсистеме mkapidspp, отправленные подписчику за указанный периоды" +
-            " \"2024-08-10-00-00&2024-08-15-12-00\" и \"2024-12-25-00-00&2025-05-10-12-00\"")
+    @Description("Проверить, что получаем файл и проверяем его содержимое")
     void findMessagesSentToSubscriberDuringSpecifiedPeriod() {
         String sanitizedFileName = BusApiSteps.sanitize(BusTest.FILE_NAME);
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
@@ -177,6 +176,25 @@ public class BusTest {
                 "2024-12-25-00-00&2025-05-10-12-00", "mkapidspp", SC_OK);
         fileDownloadManagers.downloadAndValidateFile(responses);
         fileDownloadManagers.checkXlsxFileContent(sanitizedFileName, "Тип сообщения Время отправки Тело сообщения Тип события Информация о событии");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("24686")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bus"), @Tag("stage"), @Tag("preprod"),
+            @Tag("prod"), @Tag("cdp"), @Tag("ldap"), @Tag("notificationmanager"), @Tag("platform")})
+    @DisplayName("Найти количество сообщений, отправленных подписчику за указанный период")
+    @Description("Проверить, что получаем файл с таблицей по подсистеме mkapidspp, отправленные подписчику за указанный период" +
+            " \"2024-08-10-00-00&2024-08-15-12-00\"")
+    void findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod() {
+        String sanitizedFileName = BusApiSteps.sanitize(BusTest.FILE_NAME);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
+        Response response = BusApiSteps.findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod("mka_PidsppRequestPgu",
+                "2024-08-10-00-00&2024-08-15-12-00", "mkapidspp", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkXlsxFileContent(sanitizedFileName, "Тип сообщения Количество сообщений");
         clearTempDirectory(TEMP_PATH);
     }
 }
