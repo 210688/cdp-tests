@@ -334,4 +334,17 @@ public class AddressesSteps {
             return response.as(AddressesAtribut.class);
         });
     }
+
+    public static Response getDescriptionOfDocumentTypeAddresses (int expectedHttpStatusCode) {
+        return step("Получить описание типа документа \"BUILDING\" по приложению \"ADDRESSES\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_DOCUMENT_TYPES_BUILDING.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
+
 }

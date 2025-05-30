@@ -151,4 +151,18 @@ public class EtpTests {
         checkJsonEquality("Проверить, что получаем документ заданного типа \"STATUS-FOR-PGU-V61\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24113")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить описание типа документа \"PGU-STATUS-V60\" по сервису \"ETP\"")
+    @Description("Проверить получение описания типа документа \"PGU-STATUS-V60\" по сервису \"ETP\"")
+    void getDescriptionOfDocumentTypePguStatusV60() {
+        String expectedResponse = readStringFromFile(getDocumentValue("ETP_DOCUMENT_TYPES_PGU-STATUS-V60_RESPONSE"));
+        Response response = EtpSteps.getDescriptionOfDocumentTypePguStatusV60(SC_OK);
+        checkJsonEquality("Проверить получение описания типа документа \"PGU-STATUS-V60\" по сервису \"ETP\"",
+                expectedResponse, response);
+    }
 }

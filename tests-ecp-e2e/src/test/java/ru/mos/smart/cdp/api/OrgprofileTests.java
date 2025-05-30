@@ -181,12 +181,26 @@ public class OrgprofileTests {
     @Owner("Kozlov")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
-    @DisplayName("Получить описание всех типов документов \"ORGPROFILE\"")
-    @Description("Проверить получение описания всех типов документов \"ORGPROFILE\"")
+    @DisplayName("Получить описание типов документов \"MAIL\", \"ORGPROFILE\" по модулю \"ORGPROFILE\"")
+    @Description("Проверить получение описания типов документов \"MAIL\", \"ORGPROFILE\" по модулю \"ORGPROFILE\"")
     void getDescriptionAllTypesOfOrgprofileDocuments (){
         String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = OrgprofileApiSteps.getDescriptionAllTypesOfOrgprofileDocuments(SC_OK);
-        checkJsonEquality("Проверить получение описания всех типов документов \"ORGPROFILE\"",
+        checkJsonEquality("Проверить получение описания типов документов \"MAIL\", \"ORGPROFILE\" по модулю \"ORGPROFILE\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24853")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"ORGPROFILE\" по модулю \"ORGPROFILE\"")
+    @Description("Проверить получение описания типа документа \"ORGPROFILE\" по модулю \"ORGPROFILE\"")
+    void getDescriptionOfDocumentTypeOrgprofile (){
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE"));
+        Response response = OrgprofileApiSteps.getDescriptionOfDocumentTypeOrgprofile(SC_OK);
+        checkJsonEquality("Проверить получение описания типа документа \"ORGPROFILE\" по модулю \"ORGPROFILE\"",
                 expectedResponse, response);
     }
 
