@@ -1,0 +1,8 @@
+{
+  "code": "USERPROFILE",
+  "name": "Профиль пользователя",
+  "typeClass": "ru.reinform.cdp.userprofile.model.UserprofileDocument",
+  "rootNodeClass": "ru.reinform.cdp.userprofile.Userprofile",
+  "schemaName": "userprofile",
+  "virtual": false
+}

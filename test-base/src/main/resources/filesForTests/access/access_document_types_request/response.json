@@ -1,0 +1,8 @@
+{
+  "code": "REQUEST",
+  "name": "Заявка на предоставление прав доступа",
+  "typeClass": "ru.reinform.cdp.access.model.RequestDocument",
+  "rootNodeClass": "ru.reinform.sys.access.model.request.Request",
+  "schemaName": "request",
+  "virtual": false
+}

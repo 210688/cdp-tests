@@ -589,4 +589,27 @@ public class CatalogSteps {
         });
     }
 
+    public static Response getDescriptionAllTypesOfDocumentsCatalogs (int httpStatusCode) {
+        return step("Получить описание всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"", () -> {
+            Response response = givenAuthUser()
+                    .get(CATALOGS_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDescriptionOfDocumentTypeCatalogspec (int httpStatusCode) {
+        return step("Получить описание типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"", () -> {
+            Response response = givenAuthUser()
+                    .get(CATALOGS_DOCUMENT_TYPES_CATALOGSPEC.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
