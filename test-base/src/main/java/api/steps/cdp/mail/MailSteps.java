@@ -147,7 +147,7 @@ public class MailSteps {
     }
 
     public static Response getDescriptionOfAllMailDocumentTypes(int httpStatusCode) {
-        return step("Получить описание всех типов документов \"MAIL\"", () -> {
+        return step("Получить описание типа документа \"MAIL\" по сервису \"MAIL\"", () -> {
             Response response = givenServiceUser()
                     .get(MAIL_DOCUMENT_TYPES_ALL.getUrl())
                     .then()

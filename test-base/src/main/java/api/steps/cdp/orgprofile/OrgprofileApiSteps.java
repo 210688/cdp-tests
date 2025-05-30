@@ -185,9 +185,21 @@ public class OrgprofileApiSteps {
     }
 
     public static Response getDescriptionAllTypesOfOrgprofileDocuments (int httpStatusCode) {
-        return step("Получить описание всех типов документов \"ORGPROFILE\"", () -> {
+        return step("Получить описание типов документов \"MAIL\", \"ORGPROFILE\" по модулю \"ORGPROFILE\"", () -> {
             Response response = givenServiceUser()
                     .get(ORGPROFILE_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDescriptionOfDocumentTypeOrgprofile (int httpStatusCode) {
+        return step("Получить описание типа документа \"ORGPROFILE\" по модулю \"ORGPROFILE\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE.getUrl())
                     .then()
                     .extract()
                     .response();

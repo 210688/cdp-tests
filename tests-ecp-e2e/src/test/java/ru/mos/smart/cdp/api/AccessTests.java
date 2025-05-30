@@ -173,6 +173,34 @@ public class AccessTests {
                 expectedResponse, response);
     }
 
+    @Test
+    @AllureId("24625")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"")
+    @Description("Проверить получение описания типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"")
+    void getDescriptionAllTypesOfDocumentsAccess (){
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_DOCUMENT_TYPES_ALL_RESPONSE"));
+        Response response = AccessSteps.getDescriptionAllTypesOfDocumentsAccess(SC_OK);
+        checkJsonEquality("Проверить получение описания типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"",
+                expectedResponse, response);
+    }
+    @Test
+    @AllureId("24624")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" по сервису \"ACCESS\"")
+    @Description("Проверить получение описания типа документа \"REQUEST\" по сервису \"ACCESS\"")
+    void getDescriptionOfDocumentTypeAccess (){
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_DOCUMENT_TYPES_REQUEST_RESPONSE"));
+        Response response = AccessSteps.getDescriptionOfDocumentTypeAccess(SC_OK);
+        checkJsonEquality("Проверить получение описания типа документа \"REQUEST\" по сервису \"ACCESS\"",
+                expectedResponse, response);
+    }
 }
 
 

@@ -30,6 +30,7 @@ public enum CatalogsEndpoint {
     CATALOGS_CRUD_FIND("catalogs/crud/find/"),
     CATALOGS_CRUD_FIND_IDS("catalogs/crud/findIds/"),
     CATALOGS_DOCUMENT_TYPES_ALL("catalogs/documentTypes/all"),
+    CATALOGS_DOCUMENT_TYPES_CATALOGSPEC("/catalogs/documentTypes/CATALOGSPEC"),
     CATALOGS_CRUD_UPDATE("catalogs/crud/update/");
 
 
