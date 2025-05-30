@@ -266,6 +266,42 @@ public class BusApiSteps {
             }
         });
     }
+
+    public static String sanitize(String fileName) {
+        step("Очистить название файла", () -> {
+            String sanitized = fileName.replaceAll("[<>:\"/\\\\|?*]", "_").replace(":", "-");
+            return sanitized;
+        });
+        return fileName.replaceAll("[<>:\"/\\\\|?*]", "_").replace(":", "-");
+    }
+
+    public static Response findMessagesSentToSubscriberDuringSpecifiedPeriod(String messageTypes, String period, String subscriber,
+                                                                             int httpStatusCode) {
+        return step("Найти сообщения, отправленные подписчику за указанный период", () -> {
+            String url = String.format("%s/%s/%s/%s", BUS_V1_REPORT_FIND_SUBSCR.getUrl(), subscriber, period, messageTypes);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod(String messageTypes, String period, String subscriber,
+                                                                                        int httpStatusCode) {
+        return step("Найти количество сообщений, отправленных подписчику за указанный период", () -> {
+            String url = String.format("%s/%s/%s/%s", BUS_V1_REPORT_FIND_SUBSCR_COUNT.getUrl(), subscriber, period, messageTypes);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

@@ -4,6 +4,7 @@ import api.steps.cdp.reporter.ReporterSteps;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.reporter.RequestParametr;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
 import org.junit.jupiter.api.DisplayName;
@@ -538,7 +539,7 @@ public class ReporterTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Морфологические преобразования в ИОФ краткое")
+    @DisplayName("ИОФ преобразовывается в ИОФ краткое")
     @Description("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"")
     void morphologicalTransformationsInIofBriefly() {
         MorpherRequest morpherRequest = new MorpherRequest()
@@ -546,6 +547,69 @@ public class ReporterTests {
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE"));
         Response response = ReporterSteps.morphologicalTransformationsInIofBriefly(morpherRequest, SC_OK);
         checkJsonEquality("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24885")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("ФИО преобразовывается в формат ИОФ")
+    @Description("Проверить, что возвращает ИОФ \"Т.Т. Петренко\" из ФИО \"Петренко Тест Тестович\"")
+    void morphologicalTransformationsOfTheIofBrieflyFromTheFio() {
+        MorpherRequest morpherRequest = new MorpherRequest()
+                .setPhrase("Петренко Тест Тестович");
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE"));
+        Response response = ReporterSteps.morphologicalTransformationsOfTheIofBrieflyFromTheFio(morpherRequest, SC_OK);
+        checkJsonEquality("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24881")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Определить части десятичной дроби")
+    @Description("Проверить, что приходит ответ с разделёнными частями дроби")
+    void determineThePartsOfDecimalFraction() {
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MATCH_PARSE_RUB_KOP"));
+        Response response = ReporterSteps.adetermineThePartsOfDecimalFraction("3.62", SC_OK);
+        checkJsonEquality("Проверить, что приходит ответ с разделёнными частями дроби",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24890")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Определить мужской род")
+    @Description("Проверить, что приходит ответ с мужским родом")
+
+    void determineTheGenderOfTheNounPhrase() {
+        RequestParametr requestParametr = new RequestParametr()
+                .setPhrase("утверждаемый документ");
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_SEX_RESPONSE"));
+        Response response = ReporterSteps.determineTheGenderOfTheNounPhrase(requestParametr, SC_OK);
+        checkJsonEquality("Проверить, что приходит ответ с нужным падежом в словосочетании",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24888")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Определить род среднего словосочетания")
+    @Description("Проверить, что приходит ответ с средним родом в словосочетании")
+    void determineTheGrammaticalGenderOfNounPhrase() {
+        RequestParametr requestParametr = new RequestParametr()
+                .setPhrase("утверждаемое документа");
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE"));
+        Response response = ReporterSteps.determineTheGrammaticalGenderOfNounPhrase(requestParametr, SC_OK);
+        checkJsonEquality("Проверить, что приходит ответ с мужским родом",
                 expectedResponse, response);
     }
 }

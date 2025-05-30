@@ -181,4 +181,24 @@ public class SolrSteps {
             return response;
         });
     }
+
+    public static Response downloadReportOnSettingsOfDocumentType(String type, int httpStatusCode) {
+        return step("Выгрузить отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"", () -> {
+            Response response = givenServiceUser()
+                    .get(SEARCH_V1_REPORT.getUrl() + type)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static String sanitize(String fileName) {
+        step("Очистить название файла", () -> {
+            String sanitized = fileName.replaceAll("[<>:\"/\\\\|?*]", "_").replace(":", "-");
+            return sanitized;
+        });
+        return fileName.replaceAll("[<>:\"/\\\\|?*]", "_").replace(":", "-");
+    }
 }

@@ -457,5 +457,72 @@ public class UsersCountApiSteps {
 
         });
     }
+
+    public static Response endOfCalendarDayForTasksReceivedDuringWorkingHoursOrEnd(String localDateTime, int httpStatusCode) {
+        return step("Определить конец календарного дня следующего рабочего дня", () -> {
+
+            String url = String.format("%s/", MDM_API_V1_BUSINESS_CALENDAR_WORKING_DATE_2400.getUrl() + localDateTime);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheDateArrivesAtTheEndOfTheCalendarDayOfTheNextWorkingDay(Response response, String expectedResponse) {
+        step("Проверить, что приходит дата в рабочее время для календарного дня", () -> {
+            String actualResponse = response.asString().trim();
+            assertThat(actualResponse)
+                    .as("Ожидаемое значение '%s', фактическое '%s' ", expectedResponse, actualResponse)
+                    .isEqualTo(expectedResponse);
+        });
+    }
+
+    public static Response endOfCalendarDayForTasksReceivedDuringWorkingHours(String localDateTime, int httpStatusCode) {
+        return step("Определить календарный день для задач, пришедших в рабочее время", () -> {
+            String url = String.format("%s/", MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR.getUrl() + localDateTime);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheDateComesAtTheEndOfTheCalendarDayOfTheNextWorkingDay(Response response, String expectedResponse) {
+        step("Проверить, что приходит дата в конце календарного дня следующего рабочего дня", () -> {
+            String actualResponse = response.asString().trim();
+            assertThat(actualResponse)
+                    .as("Ожидаемое значение '%s', фактическое '%s' ", expectedResponse, actualResponse)
+                    .isEqualTo(expectedResponse);
+        });
+    }
+
+    public static Response mainTechnicalSpecificationsOfTheSystemEuropeMoscow(int httpStatusCode) {
+        return step("Определить основную ТЗ системы (Europe/Moscow)", () -> {
+            String url = String.format("%s/", MDM_API_V1_NOW_ZONE.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheSystemSpecificationsArriveInTheEuropeMoscowFormat(Response response, String expectedResponse) {
+        step("Проверить, что приходит ТЗ системы в формате Europe/Moscow", () -> {
+            String actualResponse = response.asString().trim();
+            assertThat(actualResponse)
+                    .as("Ожидаемое значение '%s', фактическое '%s' ", expectedResponse, actualResponse)
+                    .isEqualTo(expectedResponse);
+        });
+    }
 }
 
