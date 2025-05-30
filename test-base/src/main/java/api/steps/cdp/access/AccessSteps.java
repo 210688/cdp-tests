@@ -38,7 +38,6 @@ public class AccessSteps {
     public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
         return step("Получить список пользователей по части ФИО", () -> {
             Response response = givenAuthUser()
-                    .header("Host", "smart.test-dc-cloud2.passport.local")
                     .get(USER_LIST.getUrl() + fio)
                     .then()
                     .extract()
@@ -215,6 +214,31 @@ public class AccessSteps {
                     .assertThat(mailCount)
                     .as("Почта %s должна быть уникальной среди всех пользователей, но она встречается %d раз", expectedMail, mailCount)
                     .isEqualTo(1);
+        });
+    }
+
+    public static Response getDescriptionAllTypesOfDocumentsAccess (int httpStatusCode) {
+        return step("Получить описание типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"", () -> {
+            Response response = givenAuthUser()
+                    .get(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDescriptionOfDocumentTypeAccess (int httpStatusCode) {
+        return step("Получить описание типа документа \"REQUEST\" по сервису \"ACCESS\"", () -> {
+            Response response = givenAuthUser()
+                    .get(ACCESS_DOCUMENT_TYPES_REQUEST.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 }

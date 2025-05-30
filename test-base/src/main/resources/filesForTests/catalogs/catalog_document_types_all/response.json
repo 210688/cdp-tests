@@ -1,0 +1,42 @@
+[
+  {
+    "code": "CATALOG",
+    "name": "Каталог",
+    "typeClass": "ru.reinform.cdp.catalogs.model.CatalogDocument",
+    "rootNodeClass": "ru.reinform.cdp.catalogs.model.Catalog",
+    "schemaName": "catalog",
+    "virtual": false
+  },
+  {
+    "code": "SOURCE",
+    "name": "Источник данных",
+    "typeClass": "ru.reinform.cdp.catalogs.model.SourceDocument",
+    "rootNodeClass": "ru.reinform.cdp.catalogs.model.Source",
+    "schemaName": "source",
+    "virtual": false
+  },
+  {
+    "code": "DICTIONARY",
+    "name": "Справочник",
+    "typeClass": "ru.reinform.cdp.catalogs.model.DictionaryDocument",
+    "rootNodeClass": "ru.reinform.cdp.catalogs.model.Dictionary",
+    "schemaName": "dictionary",
+    "virtual": false
+  },
+  {
+    "code": "PUBLISH",
+    "name": "Публикация каталога",
+    "typeClass": "ru.reinform.cdp.catalogs.model.PublishDocument",
+    "rootNodeClass": "ru.reinform.cdp.catalogs.model.Publish",
+    "schemaName": "publish",
+    "virtual": false
+  },
+  {
+    "code": "CATALOGSPEC",
+    "name": "Спецификация каталога",
+    "typeClass": "ru.reinform.cdp.catalogs.model.CatalogSpecDocument",
+    "rootNodeClass": "ru.reinform.cdp.catalogs.model.CatalogSpec",
+    "schemaName": "catalogspec",
+    "virtual": false
+  }
+]

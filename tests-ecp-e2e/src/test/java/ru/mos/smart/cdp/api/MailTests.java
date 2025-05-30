@@ -81,4 +81,18 @@ public class MailTests {
         checkJsonEquality("Получить поиск документов заданного типа \"MAIL\" по узлам JSON",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("25064")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("mail"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить описание типа документа \"MAIL\" по сервису \"MAIL\"")
+    @Description("Проверить получение описания типа документа \"MAIL\" по сервису \"MAIL\"")
+    void getDescriptionOfAllMailDocumentTypes (){
+        String expectedResponse = readStringFromFile(getDocumentValue("MAIL_DOCUMENT_TYPES_ALL_RESPONSE"));
+        Response response = MailSteps.getDescriptionOfAllMailDocumentTypes(SC_OK);
+        checkJsonEquality("Проверить получение описания типа документа \"MAIL\" по сервису \"MAIL\"",
+                expectedResponse, response);
+    }
 }
