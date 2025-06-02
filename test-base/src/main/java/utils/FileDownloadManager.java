@@ -1,17 +1,16 @@
 package utils;
 
+import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import io.restassured.response.Response;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
+import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -188,7 +187,7 @@ public class FileDownloadManager {
                  XWPFDocument document = new XWPFDocument(inputStream)) {
 
                 StringBuilder contentDocxFile = new StringBuilder();
-                int maxCharsToRead = 1_000_000; // максимум 1 млн символов
+                int maxCharsToRead = 1_000_000;
                 for (XWPFParagraph paragraph : document.getParagraphs()) {
                     String text = paragraph.getText();
                     if (text != null && !text.isBlank()) {
@@ -221,6 +220,58 @@ public class FileDownloadManager {
                 throw new RuntimeException("Ошибка при чтении DOCX файла: " + fileName, e);
             }
         });
+    }
+
+    public void checkXlsxFileContent(String fileName, String expectedContent) {
+        step(String.format("Проверить содержимое XLSX файла '%s'", fileName), () -> {
+            Path filePath = Path.of(downloadPath, fileName);
+
+            if (!Files.exists(filePath)) {
+                throw new RuntimeException("Файл не найден: " + filePath);
+            }
+
+            long maxSize = 10 * 1024 * 1024; // 10MB лимит
+            if (Files.size(filePath) > maxSize) {
+                throw new RuntimeException("Файл слишком большой: " + filePath);
+            }
+
+            try (InputStream is = Files.newInputStream(filePath);
+                 Workbook workbook = WorkbookFactory.create(is)) {
+
+                String actualContent = readStringCells(workbook);
+                String normalizedActual = normalizeContent(actualContent);
+                String normalizedExpected = normalizeContent(expectedContent);
+
+                assertThat(normalizedActual)
+                        .as("Проверка содержимого XLSX\nОжидалось: '%s'\nПолучено: '%s'",
+                                normalizedExpected, normalizedActual)
+                        .contains(normalizedExpected);
+
+            } catch (IOException e) {
+                throw new UncheckedIOException("Ошибка чтения файла", e);
+            } catch (Exception e) { // Общий обработчик для других исключений
+                throw new RuntimeException("Ошибка при обработке XLSX файла", e);
+            }
+        });
+    }
+
+    private String readStringCells(Workbook workbook) {
+        StringBuilder content = new StringBuilder();
+        for (Sheet sheet : workbook) {
+            for (Row row : sheet) {
+                for (Cell cell : row) {
+                    if (cell.getCellType() == CellType.STRING) {
+                        content.append(cell.getStringCellValue()).append(" ");
+                    }
+                }
+            }
+        }
+        return content.toString();
+    }
+
+    private String normalizeContent(String text) {
+        return text.trim()
+                .replaceAll("\\s+", " ");
     }
 
 }

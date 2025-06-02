@@ -16,6 +16,8 @@ import utils.FileDownloadManager;
 
 import static api.steps.cdp.bus.BusApiSteps.*;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.ErrorMessage.REQUIRED_REQUEST_BODY_IS_EMPTY;
@@ -26,7 +28,7 @@ import static utils.ErrorMessageApi.PUBMESSAGE_NOT_FOUND;
 @Story("BUS")
 public class BusTest {
 
-    private static final String TEMP_PATH = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
+    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "subscrMessagesReport_2025-05-07-07-39.xlsx";
 
     @Test
