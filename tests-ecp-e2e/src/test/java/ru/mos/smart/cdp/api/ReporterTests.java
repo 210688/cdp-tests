@@ -276,7 +276,7 @@ public class ReporterTests {
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("pdf")
                 .setDstFileName("Для теста.pdf")
-                .setSrcVersionSeriesGuid("639e851f-7aa8-440b-880b-7de11451afbc");
+                .setSrcVersionSeriesGuid(getIdValue("FILE_ID_CONVERTER"));
         Response response = converterFromWordRequest(converterData, SC_OK);
         downloadManager.downloadAndValidateFile(response);
         downloadManager.checkPdfFileContent("Для теста.pdf", "Проверка конвертации doc");
