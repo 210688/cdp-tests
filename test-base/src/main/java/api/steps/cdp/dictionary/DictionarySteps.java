@@ -1,6 +1,5 @@
 package api.steps.cdp.dictionary;
 
-import authorization.spec.AuthSpec;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import models.cdp.dicts.DictionarElement.DictionaryData;
@@ -16,10 +15,8 @@ import static data.endpoints.Endpoints.BATCH_IMPORT_DICTIONARY;
 import static data.endpoints.MdmEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
-import static io.restassured.http.ContentType.MULTIPART;
 import static org.assertj.core.api.Assertions.assertThat;
 import static utils.SoftAssertUtils.softAssertions;
-
 
 public class DictionarySteps {
 
@@ -29,6 +26,7 @@ public class DictionarySteps {
                     .body(registrationAttributes)
                     .post("mdm/api/v1/nsi/dict/save")
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
         });

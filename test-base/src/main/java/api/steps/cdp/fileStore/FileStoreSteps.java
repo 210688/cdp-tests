@@ -204,7 +204,7 @@ public class FileStoreSteps {
         return step("Получить ссылку на скачивание файла", () -> {
             String endpoint = generateFullUrl(FILES, SAVE_FILE, fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + endpoint)
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

@@ -1,18 +1,16 @@
 package utils;
 
+import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import io.restassured.response.Response;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.apache.poi.ss.usermodel.*;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
+import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -80,17 +78,9 @@ public class FileDownloadManager {
 
     private void saveFileToFolder(Response response, String fileName) {
         step("Сохранить файл в папке", () -> {
-            Path currentRelativePath = Paths.get("");
-            String basePath = currentRelativePath.toAbsolutePath().toString() + "/test-base/src/main/resources/filesForTests/directoryForTempFiles";
-            Path directoryPath = Paths.get(basePath);
+            Path directoryPath = Paths.get(downloadPath);
             createDirectory(directoryPath);
             File file = new File(directoryPath.toFile(), fileName);
-
-            // Проверка на существование файла
-            if (file.exists()) {
-                logger.warn("Файл уже существует: " + file.getPath());
-            }
-
             writeFile(file, response.getBody().asByteArray());
         });
     }
@@ -115,19 +105,37 @@ public class FileDownloadManager {
         });
     }
 
-    // Проверять содержимое PDF файла, если необходимо
+    // Проверить содержимое PDF файла, если необходимо
     public void checkPdfFileContent(String fileName, String expectedContent) {
         step("Проверить содержимое PDF файла", () -> {
             Path filePath = Path.of(downloadPath, fileName);
+            // Ограничение на размер файла — 5 MB
+            try {
+                long maxFileSizeInBytes = 5 * 1024 * 1024;
+                long actualSize = Files.size(filePath);
+                if (actualSize > maxFileSizeInBytes) {
+                    throw new IllegalStateException("PDF-файл слишком большой для анализа: "
+                            + actualSize + " байт (> 5MB)");
+                }
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при получении размера файла: " + fileName, e);
+            }
+
             try (PDDocument document = PDDocument.load(filePath.toFile())) {
                 PDFTextStripper pdfTextStripper = new PDFTextStripper();
                 String contentPdfFile = pdfTextStripper.getText(document);
-                // Удаляем лишние строки и пробелы
                 String actualContentResult = contentPdfFile.trim().replaceAll("\\s+", " ");
                 String expectedContentResult = expectedContent.trim().replaceAll("\\s+", " ");
 
-                logger.info("Содержимое файла:\n{}", actualContentResult);
-                logger.info("Ожидаемое содержимое:\n{}", expectedContentResult);
+                if (!actualContentResult.contains(expectedContentResult)) {
+                    int maxLogLength = 1000;
+                    String shortContent = actualContentResult.length() > maxLogLength
+                            ? actualContentResult.substring(0, maxLogLength) + "..."
+                            : actualContentResult;
+
+                    logger.error("ОШИБКА: содержимое файла (обрезано до {} символов):\n{}", shortContent.length(), shortContent);
+                    logger.error("Ожидаемое содержимое:\n{}", expectedContentResult);
+                }
 
                 assertThat(actualContentResult)
                         .as("Содержимое файла не соответствует ожиданиям.")
@@ -138,64 +146,6 @@ public class FileDownloadManager {
             }
         });
     }
-
-    // Проверять содержимое DOCX файла, если необходимо
-    public void checkDocxFileContent(String fileName, String expectedContent) {
-        step("Проверить содержимое DOCX файла", () -> {
-            Path filePath = Path.of(downloadPath, fileName);
-            try (XWPFDocument document = new XWPFDocument(Files.newInputStream(filePath))) {
-                StringBuilder contentDocxFile = new StringBuilder();
-                for (XWPFParagraph paragraph : document.getParagraphs()) {
-                    contentDocxFile.append(paragraph.getText()).append("\n");
-                }
-                assertThat(contentDocxFile.toString())
-                        .as("Содержимое файла не соответствует ожиданиям.")
-                        .contains(expectedContent);
-            } catch (IOException e) {
-                throw new RuntimeException("Ошибка при чтении DOCX файла: " + fileName, e);
-            }
-        });
-    }
-    // Проверять содержимое XLSX файла, если необходимо
-    public void checkXlsxFileContent(String fileName, String expectedContent) {
-        step("Проверить содержимое XLSX файла", () -> {
-            Path filePath = Path.of(downloadPath, fileName);
-            try (Workbook workbook = new XSSFWorkbook(filePath.toFile())) {
-                StringBuilder actualContentBuilder = new StringBuilder();
-
-                // Проходим по всем листам в рабочей книге
-                for (int i = 0; i < workbook.getNumberOfSheets(); i++) {
-                    Sheet sheet = workbook.getSheetAt(i);
-
-                    // Проходим по всем строкам в листе
-                    for (Row row : sheet) {
-                        for (Cell cell : row) {
-                            // Получаем текстовое содержимое ячейки
-                            if (cell.getCellType() == CellType.STRING) {
-                                actualContentBuilder.append(cell.getStringCellValue()).append(" ");
-                            }
-                        }
-                    }
-                }
-
-                // Удаляем лишние строки и пробелы
-                String actualContentResult = actualContentBuilder.toString().trim().replaceAll("\\s+", " ");
-                String expectedContentResult = expectedContent.trim().replaceAll("\\s+", " ");
-
-                logger.info("Содержимое файла:\n{}", actualContentResult);
-                logger.info("Ожидаемое содержимое:\n{}", expectedContentResult);
-
-                // Обновите проверку, если ожидаемое содержимое изменилось
-                assertThat(actualContentResult)
-                        .as("Содержимое файла не соответствует ожиданиям.")
-                        .contains(expectedContentResult);
-
-            } catch (IOException e) {
-                throw new RuntimeException("Ошибка при чтении XLSX файла: " + fileName, e);
-            }
-        });
-    }
-
 
     private void createDirectory(Path directoryPath) {
         try {
@@ -214,4 +164,114 @@ public class FileDownloadManager {
             throw new RuntimeException("Ошибка сохранения файла", e);
         }
     }
+
+    public void checkDocxFileContent(String fileName, String expectedContent) {
+        step("Проверить содержимое DOCX файла (безопасно для Jenkins)", () -> {
+            Path filePath = Path.of(downloadPath, fileName);
+
+            try {
+                long fileSizeBytes = Files.size(filePath);
+                logger.info("Размер DOCX-файла '{}': {} байт", fileName, fileSizeBytes);
+
+                // Ограничение размера — 5 МБ
+                long maxFileSizeInBytes = 5 * 1024 * 1024;
+                if (fileSizeBytes > maxFileSizeInBytes) {
+                    throw new IllegalStateException("DOCX-файл слишком большой для анализа: " +
+                            fileSizeBytes + " байт (> 5MB)");
+                }
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при получении размера файла: " + fileName, e);
+            }
+
+            try (InputStream inputStream = Files.newInputStream(filePath);
+                 XWPFDocument document = new XWPFDocument(inputStream)) {
+
+                StringBuilder contentDocxFile = new StringBuilder();
+                int maxCharsToRead = 1_000_000;
+                for (XWPFParagraph paragraph : document.getParagraphs()) {
+                    String text = paragraph.getText();
+                    if (text != null && !text.isBlank()) {
+                        if (contentDocxFile.length() + text.length() > maxCharsToRead) {
+                            logger.warn("Ограничено чтение файла — достигнут лимит текста ({} символов)", maxCharsToRead);
+                            break;
+                        }
+                        contentDocxFile.append(text).append(" ");
+                    }
+                }
+
+                String actualContentResult = contentDocxFile.toString().trim().replaceAll("\\s+", " ");
+                String expectedContentResult = expectedContent.trim().replaceAll("\\s+", " ");
+
+                if (!actualContentResult.contains(expectedContentResult)) {
+                    int maxLogLength = 300;
+                    String shortContent = actualContentResult.length() > maxLogLength
+                            ? actualContentResult.substring(0, maxLogLength) + "..."
+                            : actualContentResult;
+
+                    logger.error("Содержимое DOCX-файла (обрезано до {} символов):\n{}", shortContent.length(), shortContent);
+                    logger.error("Ожидаемое содержимое:\n{}", expectedContentResult);
+                }
+
+                assertThat(actualContentResult)
+                        .as("Содержимое DOCX файла не соответствует ожиданиям.")
+                        .contains(expectedContentResult);
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении DOCX файла: " + fileName, e);
+            }
+        });
+    }
+
+    public void checkXlsxFileContent(String fileName, String expectedContent) {
+        step(String.format("Проверить содержимое XLSX файла '%s'", fileName), () -> {
+            Path filePath = Path.of(downloadPath, fileName);
+
+            if (!Files.exists(filePath)) {
+                throw new RuntimeException("Файл не найден: " + filePath);
+            }
+
+            long maxSize = 10 * 1024 * 1024; // 10MB лимит
+            if (Files.size(filePath) > maxSize) {
+                throw new RuntimeException("Файл слишком большой: " + filePath);
+            }
+
+            try (InputStream is = Files.newInputStream(filePath);
+                 Workbook workbook = WorkbookFactory.create(is)) {
+
+                String actualContent = readStringCells(workbook);
+                String normalizedActual = normalizeContent(actualContent);
+                String normalizedExpected = normalizeContent(expectedContent);
+
+                assertThat(normalizedActual)
+                        .as("Проверка содержимого XLSX\nОжидалось: '%s'\nПолучено: '%s'",
+                                normalizedExpected, normalizedActual)
+                        .contains(normalizedExpected);
+
+            } catch (IOException e) {
+                throw new UncheckedIOException("Ошибка чтения файла", e);
+            } catch (Exception e) { // Общий обработчик для других исключений
+                throw new RuntimeException("Ошибка при обработке XLSX файла", e);
+            }
+        });
+    }
+
+    private String readStringCells(Workbook workbook) {
+        StringBuilder content = new StringBuilder();
+        for (Sheet sheet : workbook) {
+            for (Row row : sheet) {
+                for (Cell cell : row) {
+                    if (cell.getCellType() == CellType.STRING) {
+                        content.append(cell.getStringCellValue()).append(" ");
+                    }
+                }
+            }
+        }
+        return content.toString();
+    }
+
+    private String normalizeContent(String text) {
+        return text.trim()
+                .replaceAll("\\s+", " ");
+    }
+
 }

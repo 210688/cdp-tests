@@ -1,5 +1,8 @@
+import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.selector.ByText;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
+import io.restassured.http.Cookie;
 import models.user.LoadTestUser;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -8,8 +11,18 @@ import org.junit.jupiter.api.Test;
 import utils.testBase.Cdp2TestBase;
 import utils.testBase.CdpTestBase;
 
+import java.util.Set;
+
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selectors.byText;
+import static com.codeborne.selenide.Selenide.*;
+import static config.ConfigHelper.getWebUrl;
+import static config.ConfigHelper.getWebUrlCdp2;
+import static data.endpoints.AccessEndpoint.ACCESS_CRUD_PATCH_ID;
+import static data.endpoints.AccessEndpoint.FORM_ADDIDNG_GU;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
+import static java.time.Duration.ofSeconds;
 
 
 @Epic("ОАСИ")
@@ -28,8 +41,9 @@ public class CdpTests extends Cdp2TestBase {
     @DisplayName("Авторизация")
     @Description("Проверить успешную авторизацию в систему 'ЕЦП2.0' ")
     void successfulLoginTest() {
+        String urlFormAddingGU = getWebUrlCdp2() + FORM_ADDIDNG_GU.getUrl();
         loginPage
-                .openAutorizationPageWithGosSudir()
+                .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage.checkVisibleMessage();
     }

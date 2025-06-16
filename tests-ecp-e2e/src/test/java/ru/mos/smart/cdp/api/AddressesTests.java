@@ -48,8 +48,8 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Поиск документов по номеру \"unom\"")
     @Description("Проверить, что сервис отдает запись документа о предоставляемом в запросе дома по номеру \"unom\"")
-    void checkServiceUnom(){
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/addresses/response/unomResponseBody.json");
+    void checkServiceUnom() {
+        String expectedResponse = readStringFromFile("filesForTests/addresses/response/unomResponseBody.json");
         UnomDoc[] document = getAddressesDocument("5067830", SC_OK);
         checkDoc(document, expectedResponse);
         checkUnom(document, "5067830");
@@ -85,7 +85,7 @@ public class AddressesTests {
     @DisplayName("Получить описание типа документа")
     @Description("Проверить, что приходит ответ всех типов документов")
     void getDocumentTypeDescription() {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/addresses/addressesDocumentTypesAllTest.json");
+        String expectedResponse = readStringFromFile("filesForTests/addresses/addressesDocumentTypesAllTest.json");
         Response response = getAllDocumentType(SC_OK);
         checkingResponseAllTypeDocument(expectedResponse, response);
     }
@@ -99,7 +99,7 @@ public class AddressesTests {
     @Description("Проверить, что происходит импорт документов адресов из ресурса")
     void importingAddressDocumentsFromAResource() {
         Response response = AddressesSteps.importingAddressDocumentsFromAResource(SC_OK);
-        AddressesSteps.checkThatTheImportOfAddressDocumentsFromTheResourceIsInProgress(String.valueOf(response));
+        checkThatTheImportOfAddressDocumentsFromTheResourceIsInProgress(String.valueOf(response));
     }
 
     @Test
@@ -107,16 +107,16 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Обновить данные документа \"911760359\"")
-    @Description("Проверить, что обновляются данные документы \"911760359\" с value \"Тест\"")
+    @DisplayName("Обновить данные документа \"1269239093\"")
+    @Description("Проверить, что обновляются данные документы \"1269239093\" с value \"Тест\"")
     void updateDocumentData() {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_RESPONSE"));
-        Response response = AddressesSteps.updateDocumentData("911760359", SC_OK);
-        checkJsonEquality("Проверить, что обновляются данные документы \"911760359\" с value \"Тест\"",
+        Response response = AddressesSteps.updateDocumentData("1269239093", SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документы \"1269239093\" с value \"Тест\"",
                 expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT"));
-        Response responses = AddressesSteps.updateDocumentDataAgain("911760359", SC_OK);
-        checkJsonEquality("Проверить, что обновляются данные  документы \"911760359\" с value \"внутригородская" +
+        Response responses = AddressesSteps.updateDocumentDataAgain("1269239093", SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные  документы \"1269239093\" с value \"внутригородская" +
                         " территория поселение Краснопахорское\"",
                 expectedResponses, responses);
     }
@@ -131,10 +131,10 @@ public class AddressesTests {
     void updateDocumentDataViaBuilding() {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE"));
         Response response = AddressesSteps.updateDocumentDataViaBuilding("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
-        AddressesSteps.checkThatTheseDocumentsAreUpdatedValueDateViaBuilding(expectedResponse, response);
+        checkThatTheseDocumentsAreUpdatedValueDateViaBuilding(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE_YEAR"));
-        Response responses = AddressesSteps.refreshDocumentDataViaBuildingAgain("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
-        AddressesSteps.checkThatTheseConstructionYearDocumentsAreUpdatedViaBuilding(expectedResponses, responses);
+        Response responses = refreshDocumentDataViaBuildingAgain("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
+        checkThatTheseConstructionYearDocumentsAreUpdatedViaBuilding(expectedResponses, responses);
     }
 
     @Test
@@ -147,10 +147,10 @@ public class AddressesTests {
     void updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAddresses() {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKT"));
         Response response = AddressesSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch("ADDRESS", "645668116", SC_OK);
-        AddressesSteps.checkThatDocumentsOfAGivenWktTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponse, response);
+        checkThatDocumentsOfAGivenWktTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKID"));
-        Response responses = AddressesSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAgain("ADDRESS", "645668116", SC_OK);
-        AddressesSteps.checkThatDocumentsOfAGivenWkidTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponses, responses);
+        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAgain("ADDRESS", "645668116", SC_OK);
+        checkThatDocumentsOfAGivenWkidTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponses, responses);
     }
 
     @Test
@@ -222,6 +222,7 @@ public class AddressesTests {
                 .setId(documentId)
                 .setBuilding(buildingUpdate);
     }
+
     private void updateBuildingDocumentAndCheck(String documentId, String unom, String responseFileKey, String checkMessage) {
         AddressesAtribut addressesAtribut = createAddressesAtribut(documentId, unom);
         AddressesAtribut response = AddressesSteps.updateDocumentOfSpecifiedTypeBuildingFull(

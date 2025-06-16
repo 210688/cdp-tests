@@ -8,12 +8,12 @@ import lombok.Getter;
 @Getter
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class RequestParametr {
+public class RequestParameter {
 
     @JsonProperty("phrase")
     private String phrase;
 
-    public RequestParametr setPhrase(String phrase) {
+    public RequestParameter setPhrase(String phrase) {
         this.phrase = phrase;
         return this;
     }

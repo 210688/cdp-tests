@@ -18,6 +18,8 @@ import java.util.List;
 import static api.steps.cdp.solr.SolrSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
@@ -30,7 +32,7 @@ import static utils.SoftAssertUtils.assertAll;
 @Story("SEARCH")
 public class SearchTests {
 
-    private static final String TEMP_PATH = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
+    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "searchSettings_2025-05-06T12:00:45.709.xlsx";
 
     @Test
@@ -148,7 +150,7 @@ public class SearchTests {
     @DisplayName("Выгрузить отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
     @Description("Проверить, что  выгружается отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
     void downloadReportOnSettingsOfDocumentType() {
-        String sanitizedFileName = SolrSteps.sanitize(SearchTests.FILE_NAME);
+        String sanitizedFileName = sanitize(SearchTests.FILE_NAME);
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
         Response response = SolrSteps.downloadReportOnSettingsOfDocumentType("EXTRAS_MANAGEMENT_USER-REG-REQUEST", SC_OK);
         fileDownloadManager.downloadAndValidateFile(response);

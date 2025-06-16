@@ -12,6 +12,7 @@ import static data.endpoints.OrgProfileEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
+import static utils.FileUtils.readStringFromFile;
 
 
 public class OrgprofileApiSteps {
@@ -27,10 +28,10 @@ public class OrgprofileApiSteps {
 
     public static Response updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPatch(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа заданного типа \"ORGPROFILE\" через JSON Patch (частичное) PATCH", () -> {
-            File requestMessage = new File(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ORGPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .patch(ORGPROFILE_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -41,10 +42,10 @@ public class OrgprofileApiSteps {
 
     public static Response updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPatchParentCode(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа заданного типа \"ORGPROFILE\" через JSON Patch (частичное) PATCH c изменённым значением parentCode", () -> {
-            File requestMessage = new File(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_REQUEST_PARENTCODE"));
+            String requestMessage = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_REQUEST_PARENTCODE"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ORGPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .patch(ORGPROFILE_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -54,12 +55,10 @@ public class OrgprofileApiSteps {
     }
     public static Response updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPut(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа заданного типа \"ORGPROFILE\" через метод PUT с изменнём параметром parentCode \"AO_AEREKO!\"", () -> {
-            String filePath = getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .put(ORGPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ORGPROFILE_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -68,13 +67,11 @@ public class OrgprofileApiSteps {
         });
     }
     public static Response updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPutParentCode(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
-        return step("Обновить данные документа заданного типа \"ORGPROFILE\" через метод PUT с изменнём параметром parentCode \"123\"", () -> {
-            String filePath = getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_REQUEST_PARENTCODE");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+        return step("Обновить данные документа заданного типа \"ORGPROFILE\" через метод PUT с изменённым параметром parentCode \"123\"", () -> {
+            String requestBody = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_REQUEST_PARENTCODE"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .put(ORGPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ORGPROFILE_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -85,7 +82,7 @@ public class OrgprofileApiSteps {
     public static Response getXsdSchemasBySchemaNameOrgprofile(String xsdSchemaName, int expectedHttpStatusCode) {
         return step("Получить xsd-схемы по имени схемы \"orgprofile\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_BY_XSD + xsdSchemaName)
+                    .get(ORGPROFILE_SCHEMA_BY_XSD.getUrl() + xsdSchemaName)
                     .then()
                     .extract()
                     .response();
@@ -96,12 +93,10 @@ public class OrgprofileApiSteps {
 
     public static Response searchForDocumentsOfTheSpecifiedTypeOrgprofileByJsonNodes(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа \"ORGPROFILE\" по узлам JSON", () -> {
-            String filePath = getDocumentValue("ORGPROFILE_CRUD_FIND_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_FIND_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .post(ORGPROFILE_CRUD_FIND + anyDocumentTypeCode)
+                    .post(ORGPROFILE_CRUD_FIND.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
@@ -113,7 +108,7 @@ public class OrgprofileApiSteps {
     public static Response getOrGenerateJsonExampleBySchemaName(String xsdSchemaName, int expectedHttpStatusCode) {
         return step("Получить данные профиля организации по имени схемы \"orgprofile\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_SAMPLE_BY_XSD + xsdSchemaName)
+                    .get(ORGPROFILE_SCHEMA_SAMPLE_BY_XSD.getUrl() + xsdSchemaName)
                     .then()
                     .extract()
                     .response();
@@ -125,7 +120,7 @@ public class OrgprofileApiSteps {
     public static Response getOrGenerateXsdSchemaDescriptionInJsonFormatByDocumentTypeOrgprofile(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Получить описание xsd-схемы в json-формате по типу документа \"ORGPROFILE\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION + anyDocumentTypeCode)
+                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
@@ -137,7 +132,7 @@ public class OrgprofileApiSteps {
     public static Response getOrGenerateXsdSchemaDescriptionInJsonFormatBySchemaNameOrgprofile(String xsdSchemaName , int expectedHttpStatusCode) {
         return step("Получить описание xsd-схемы в json-формате по имени схемы \"orgprofile\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_XSD + xsdSchemaName)
+                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_XSD.getUrl() + xsdSchemaName)
                     .then()
                     .extract()
                     .response();
@@ -149,7 +144,7 @@ public class OrgprofileApiSteps {
     public static Response getOrGenerateJsonExampleByDocumentTypeOrgprofile(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Получить json-пример по типу документа \"ORGPROFILE\"", () -> {
             Response response = givenServiceUser()
-                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_DOCTYPE + anyDocumentTypeCode)
+                    .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_DOCTYPE.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
@@ -175,7 +170,7 @@ public class OrgprofileApiSteps {
         return step("Обновить документ заданного типа \"ORGPROFILE\" (полное)", () -> {
             Response response = givenServiceUser()
                     .body(updateAttributes)
-                    .put(ORGPROFILE_CRUD_UPDATE + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ORGPROFILE_CRUD_UPDATE.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();

@@ -16,6 +16,8 @@ import utils.FileDownloadManager;
 
 import static api.steps.cdp.bus.BusApiSteps.*;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.ErrorMessage.REQUIRED_REQUEST_BODY_IS_EMPTY;
@@ -26,7 +28,7 @@ import static utils.ErrorMessageApi.PUBMESSAGE_NOT_FOUND;
 @Story("BUS")
 public class BusTest {
 
-    private static final String TEMP_PATH = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
+    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "subscrMessagesReport_2025-05-07-07-39.xlsx";
 
     @Test
@@ -104,7 +106,7 @@ public class BusTest {
     @Description("Проверить, что получаем от системы-источника информации об инициации процесса формирования пользовательского уведомления")
     void receiveInformationFromTheSourceSystemAboutTheInitiationOfTheProcessOfGeneratingAUserNotification() {
         Response response = BusApiSteps.receiveInformationFromTheSourceSystemAboutTheInitiationOfTheProcessOfGeneratingAUserNotification(SC_OK);
-        BusApiSteps.checkWhatWeReceiveFromTheSourceSystemAbouTheInitiationOfTheProcessOfGeneratingUserNotification(response);
+        checkWhatWeReceiveFromTheSourceSystemAbouTheInitiationOfTheProcessOfGeneratingUserNotification(response);
     }
 
     @Test
@@ -136,7 +138,7 @@ public class BusTest {
     @Description("Проверить, что получаем сообщение \"mr_ReindexDocument\" в числовом виде")
     void processingMessageMrReindexDocumentInAsynchronousMode() {
         Response response = BusApiSteps.processingMessageMrReindexDocumentInAsynchronousMode(SC_OK);
-        BusApiSteps.checkThatWeReceiveTheProcessingOfTheMessage(response);
+        checkThatWeReceiveTheProcessingOfTheMessage(response);
     }
 
     @Test
@@ -151,7 +153,7 @@ public class BusTest {
     @Description("Проверить, что получаем сообщение \"oasi_AgrRequestPgu\" в числовом виде(V2)")
     void processingOasiAgrRequestPguMessageInAsynchronousModeV2() {
         Response response = BusApiSteps.processingOasiAgrRequestPguMessageInAsynchronousModeV2("oasi_AgrRequestPgu", "sys_etp", SC_OK);
-        BusApiSteps.checkThatWeReceiveProcessingOfTheMessageOasiAgrRequestPguInAsynchronousModeV2(response);
+        checkThatWeReceiveProcessingOfTheMessageOasiAgrRequestPguInAsynchronousModeV2(response);
     }
 
     @Test

@@ -36,7 +36,7 @@ public class CatalogsTest {
     @DisplayName("Получить информацию о каталоге по его коду и источнику данных")
     @Description("Проверить, что в ответе содержится информация о запрошенном каталоге")
     void getCatalogSpec() {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/catalogs/CatalogDoc.json");
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOG_DOCUMENT"));
         CatalogDoc document = getCatalogDocument("EHD", 147, SC_OK);
         checkCatalogModelJson(document, expectedResponse);
         checkCatalogData(document, 147, "EHD", "Органы записи актов гражданского состояния " +
@@ -247,11 +247,11 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_20"));
         Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut20("CATALOGSPEC",
                 "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
-        CatalogSteps.checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
+        checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_15"));
         Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut15("CATALOGSPEC",
                 "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
-        CatalogSteps.checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
+        checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
     }
 
     @Test
@@ -457,11 +457,11 @@ public class CatalogsTest {
     @Description("Проверить, что обновляются данные документа заданного типа \"CATALOGSPEC\" со значением 20 с JSON Patch (частичное) через Patch")
     void updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchCatalogs() {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_20"));
-        Response response = CatalogSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch20("CATALOGSPEC", "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
-        CatalogSteps.checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
+        Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch20("CATALOGSPEC", "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+        checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_15"));
-        Response responses = CatalogSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch15("CATALOGSPEC", "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
-        CatalogSteps.checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
+        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch15("CATALOGSPEC", "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+        checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
     }
 
     @Test
@@ -516,12 +516,12 @@ public class CatalogsTest {
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
-    @DisplayName("Поиск документов заданного типа \"DICTIONARY\" по узлам JSON")
-    @Description("Получить поиск документов заданного типа \"DICTIONARY\" по узлам JSON")
+    @DisplayName("Поиск документов заданного типа \"DICTIONARY\"")
+    @Description("Получить поиск документов заданного типа \"DICTIONARY\"")
     void searchForDocumentsOfTheGivenTypeDictionaryByJsonNodes() {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FIND_RESPONSE"));
         Response responses = CatalogSteps.searchForDocumentsOfTheGivenTypeDictionaryByJsonNodes("DICTIONARY", SC_OK);
-        checkJsonEquality("Получить поиск документов заданного типа \"DICTIONARY\" по узлам JSON",
+        checkJsonEquality("Получить поиск документов заданного типа \"DICTIONARY\"",
                 expectedResponse, responses);
     }
 
@@ -532,12 +532,12 @@ public class CatalogsTest {
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
-    @DisplayName("Поиск идентификаторов документов заданного типа \"DICTIONARY\" по узлам JSON")
-    @Description("Получить поиск идентификаторов документов заданного типа \"DICTIONARY\" по узлам JSON")
+    @DisplayName("Поиск идентификаторов документов заданного типа \"DICTIONARY\"")
+    @Description("Получить поиск идентификаторов документов заданного типа \"DICTIONARY\"")
     void searchForDocumentIdentifiersOfTheGivenTypeDictionaryByJsonNodes() {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FIND_IDS_RESPONSE"));
         Response response = CatalogSteps.searchForDocumentIdentifiersOfTheGivenTypeDictionaryByJsonNodes("DICTIONARY", SC_OK);
-        checkJsonEquality("Получить поиск идентификаторов документов заданного типа \"DICTIONARY\" по узлам JSON",
+        checkJsonEquality("Получить поиск идентификаторов документов заданного типа \"DICTIONARY\"",
                 expectedResponse, response);
     }
 

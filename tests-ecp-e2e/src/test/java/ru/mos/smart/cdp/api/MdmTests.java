@@ -24,6 +24,8 @@ import static api.steps.cdp.mdm.MdmSteps.*;
 import static api.steps.cdp.mdm.UsersCountApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.CREATE_DATE_FORM_REQUIRED;
@@ -34,6 +36,9 @@ import static utils.FileUtils.readStringFromFile;
 @Feature("CDP")
 @Story("MDM")
 public class MdmTests {
+
+    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
+    private static final String FILE_NAME = "autotests24.xlsx";
 
     @Test
     @AllureId("20122")
@@ -130,7 +135,7 @@ public class MdmTests {
     void incrementalExportOfTheDirectory() {
         String expectedResponses = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_INCREMENT_RESPONSE"));
         Response response = UsersCountApiSteps.incrementalExportOfTheDirectory(SC_OK);
-        UsersCountApiSteps.checkThatIncrementalExportOfTheDirectoryOccurs(expectedResponses, response);
+        checkThatIncrementalExportOfTheDirectoryOccurs(expectedResponses, response);
     }
 
     @Test
@@ -293,8 +298,6 @@ public class MdmTests {
     @DisplayName("Получить Excel справочника \"autotests24\"")
     @Description("Проверить, что получаем Excel справочника \"autotests24\"")
     void getExcelOfTheAutotests24Directory() {
-        final String TEMP_PATH = "src/test/resources/filesForTest/directoryForTempFiles";
-        final String FILE_NAME = "autotests24.xlsx";
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
         Response response = UsersCountApiSteps.getExcelOfTheAutotests24Directory("autotests24", SC_OK);
         fileDownloadManager.downloadAndValidateFile(response);

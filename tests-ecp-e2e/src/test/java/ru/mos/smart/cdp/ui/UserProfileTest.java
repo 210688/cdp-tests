@@ -401,7 +401,7 @@ public class UserProfileTest extends CdpTestBase {
     }
 
     @Test
-    @Defect({"https://itpm.mos.ru/browse/CDP-1497"})
+    @Defect({"https://itpm.mos.ru/browse/CDP-1473"})
     @AllureId("20195")
     @Owner("Kozlov")
     @Layer("ui")

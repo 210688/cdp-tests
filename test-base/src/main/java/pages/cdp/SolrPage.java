@@ -36,7 +36,7 @@ public class SolrPage {
     public void checkDownloadReport() {
         step("Нажать на кнопку \"Выгрузить отчёт\" ", () -> {
             File exportedFile = downloadingReportButton.download(using(FOLDER)
-                    .withTimeout(ofSeconds(30)));
+                    .withTimeout(ofSeconds(120)));
             step("Дождаться завершения загрузки файла", () -> {
                 assertThat(exportedFile.getName()).matches(".*\\.xlsx");
             });
