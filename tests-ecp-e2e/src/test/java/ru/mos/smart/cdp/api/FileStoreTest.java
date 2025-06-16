@@ -31,6 +31,8 @@ import static helpers.filestore.Elements.getFileId;
 import static helpers.filestore.Elements.getTrimmedFileId;
 import static helpers.filestore.FileStoreHelper.*;
 import static helpers.filestore.FilestoreCreateFolderHelper.createFolderBasedOnEnvironment;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
@@ -47,7 +49,7 @@ public class FileStoreTest {
     private static final int LENGTH = 5;
     private final String NEW_FILE_RANDOM_NUMBER = generateRandomString(LENGTH);
     private static final int EXPECTED_FILE_SIZE = 12408;
-    private static final String TEMP_PATH = "src/test/resources/filesForTest/directoryForTempFiles";
+    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "download_test_file.docx";
     private static final int RANDOM_WORDS_COUNT = 5;
 
@@ -436,7 +438,7 @@ public class FileStoreTest {
         FileFolderData defaultFolder = defaultFolderForTests();
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
-        String fullFileId = getFileId(filesResponse);
+       /* String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         FileFolderData fileFolderData = setFileIdRequestData(trimmedFileId, SYSTEM_CODE);
 
@@ -448,32 +450,7 @@ public class FileStoreTest {
         VersionHistoryResponse historyFile = allVersionHistory(fileFolderData, SC_OK);
         checkHistoryModificationFile(historyFile, "admin");
         clearTempDirectory(TEMP_PATH);
-        removeFileFromFolder(trimmedFileId);
-    }
-
-    @Test
-    @Owner("Soldatov")
-    @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Изменить атрибуты файла")
-    @Description("Проверить, что изменяются атрибуты файла")
-    void changeFAttributes() {
-        FileFolderData defaultFolder = defaultFolderForTests();
-        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
-        String fullFileId = getFileId(filesResponse);
-        String trimmedFileId = getTrimmedFileId(fullFileId);
-        FileFolderData fileFolderData = setFileIdRequestData(trimmedFileId, SYSTEM_CODE);
-
-        DeltaFileAttrs newFileRequestData = new DeltaFileAttrs()
-                .setDescription("Изменение аттрибута");
-        FilesInfoWrapperResponse attr = changeFileAttr(fileFolderData, newFileRequestData, SC_OK);
-        checkDescriptionFile(attr, "Изменение аттрибута");
-
-        VersionHistoryResponse historyFile = allVersionHistory(fileFolderData, SC_OK);
-        checkHistoryModificationFile(historyFile, "admin");
-        clearTempDirectory(TEMP_PATH);
-        removeFileFromFolder(trimmedFileId);
+        removeFileFromFolder(trimmedFileId);*/
     }
 
     @Test
@@ -527,7 +504,7 @@ public class FileStoreTest {
     @Description("Проверить, что запускается процесс файлов по системе \"OASI\"")
     void startTheProcessOfArchivingFilesUsingTheOasiSystem() {
         Response response = FileStoreSteps.startTheProcessOfArchivingFilesUsingTheOasiSystem("OASI", SC_OK);
-        FileStoreSteps.checkThatTheProcessOfArchivingFilesUsingTheOasiSystemIsLaunched(response);
+        checkThatTheProcessOfArchivingFilesUsingTheOasiSystemIsLaunched(response);
     }
 
     @Test

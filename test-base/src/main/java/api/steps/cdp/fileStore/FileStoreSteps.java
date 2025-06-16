@@ -19,6 +19,7 @@ import java.io.File;
 import java.nio.file.Files;
 import java.util.Base64;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.*;
@@ -35,6 +36,7 @@ import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
+import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.softAssertions;
 
 public class FileStoreSteps {
@@ -156,7 +158,7 @@ public class FileStoreSteps {
         return step("Создать новый файл в папке", () -> {
 
             String createFileEndpoint = FILES.getPath() + CREATE_FILE.getPath();
-            HashMap<String, String> params = new HashMap<>();
+            HashMap<String, String> params = new LinkedHashMap<>();
             params.put("docTypeID", fileAttributes.getDocTypeID());
             params.put("folderId", fileAttributes.getFolderId());
             params.put("systemCode", fileAttributes.getSystemCode());
@@ -166,8 +168,10 @@ public class FileStoreSteps {
                     .multiPart("file", file)
                     .multiPart("metadata", fileAttributes, "application/json")
                     .queryParams(params)
-                    .post(FILESTORE_ENDPOINT + createFileEndpoint)
+                    .log().all()
+                    .post("filestore" + createFileEndpoint)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(FilesInfoWrapperResponse.class);
@@ -456,7 +460,7 @@ public class FileStoreSteps {
         return step("Получить историю изменения файла", () -> {
             String endpoint = generateFullUrl(FILES, HISTORY_FILE, fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + endpoint)
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -479,10 +483,10 @@ public class FileStoreSteps {
 
     public static Response changeFolderAttributes(String folderid, String systemCode, int httpStatusCode) {
         return step("Изменить атрибуты папки folderTypeID, folderEntityID, folderSourceReference, description, folderIsHidden", () -> {
-            File requestMessage = new File(getDocumentValue("FILESTORE_V2_FOLDER_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(FILESTORE_V2_FOLDER + folderid + "?systemCode=" + systemCode)
+                    .post(FILESTORE_V2_FOLDER.getUrl() + folderid + "?systemCode=" + systemCode)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -843,12 +847,12 @@ public class FileStoreSteps {
 
     public static Response startTheProcessOfArchivingFilesUsingTheOasiSystem(String systemCode, int httpStatusCode) {
         return step("Запустить процесс файлов по системе \"OASI\"", () -> {
-            String filePath = getDocumentValue("FILESTORE_V2_ZIP_ZIP_FILES_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String filePath = readStringFromFile(getDocumentValue("FILESTORE_V2_ZIP_ZIP_FILES_REQUEST"));
+            //File requestMessage = new File(filePath);
+            //String requestBody = Files.readString(requestMessage.toPath());
             Response response = givenServiceUser()
-                    .body(requestBody)
-                    .post(FILESTORE_V2_ZIP_ZIP_FILES + systemCode)
+                    .body(filePath)
+                    .post(FILESTORE_V2_ZIP_ZIP_FILES.getUrl() + systemCode)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

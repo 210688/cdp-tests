@@ -115,7 +115,7 @@ public class DictTests {
     @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts")})
     @DisplayName("Пакетный импорт справочников")
     @Description("Проверить, что справочник при пакетном импорте появляется в списках справочников")
-    void checkImportDictionariesFromArchive() throws  FileNotFoundException {
+    void checkImportDictionariesFromArchive() {
         String dictCode = "import_dictionary";
         File file = new File("src/test/resources/filesForTest/dictionary/20241127_1925_dict_autotest_103_complete.zip");
         Response importDict = importBatchDictionary(file, SC_OK);
@@ -137,4 +137,3 @@ public class DictTests {
         checkStatusDict(statusDict, 0);
     }
 }
-
