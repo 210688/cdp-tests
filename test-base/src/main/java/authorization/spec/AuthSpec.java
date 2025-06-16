@@ -26,7 +26,6 @@ public class AuthSpec {
 
     public static final String APPLICATION_URL = getApplicationUrl();
     private static final String AUTHORIZATION_HEADER = "Authorization";
-    private static final String WEB_URL = getWebUrl();
 
     private static RequestSpecification specServiceUser;
     private static RequestSpecification specAuthUser;

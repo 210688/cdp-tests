@@ -612,4 +612,19 @@ public class ReporterTests {
         checkJsonEquality("Проверить, что приходит ответ с мужским родом",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24886")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp"), @Tag("positive")})
+    @DisplayName("Склонить словосочетания")
+    @Description("Проверить, что происходит конвертация словосочетания в заданном падеже")
+    void declinePhrases() {
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE"));
+        Response response = ReporterSteps.declinePhrases(SC_OK);
+        checkJsonEquality("Проверить, что происходит конвертация словосочетания в заданном падеже",
+                expectedResponse,
+                response);
+    }
 }

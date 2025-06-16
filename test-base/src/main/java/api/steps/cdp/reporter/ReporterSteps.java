@@ -16,14 +16,18 @@ import models.cdp.reporter.pdf.PdfPageRequest;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
 
+import java.io.File;
+import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.ReporterEndpoint.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.FileUtils.readStringFromFile;
 
 
 public class ReporterSteps {
@@ -365,6 +369,21 @@ public class ReporterSteps {
             assertThat(actualGenderValue)
                     .as("Ожидаемая phrase - [%s], фактическая - [%s]", expectedGenderValue, actualGenderValue)
                     .isEqualTo(expectedGenderValue);
+        });
+    }
+
+    public static Response declinePhrases(int httpStatusCode) {
+        return step("Склонить словосочетания", () -> {
+            String filePath = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST"));
+            File requestMessage = new File(filePath);
+            String requestBody = Files.readString(requestMessage.toPath());
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(REPORTER_V1_MORPHER_GET_DECLINATION.getUrl())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 }
