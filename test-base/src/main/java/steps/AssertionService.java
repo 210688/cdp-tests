@@ -4,9 +4,9 @@ import io.qameta.allure.Param;
 import models.user.LoadTestUser;
 import models.cdp.user.UserModelItem;
 import models.cdp.roles.RoleModelItem;
-import models.constructor_form.FolderDto;
-import models.constructor_form.FormDto;
-import models.constructor_form.UserInfo;
+import models.constructorForm.FolderDto;
+import models.constructorForm.FormDto;
+import models.constructorForm.UserInfo;
 import models.dictionary.DictionaryModel;
 
 import java.text.MessageFormat;
