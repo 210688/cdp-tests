@@ -669,6 +669,22 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24651")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию о непустых каталогах по коду источника")
+    @Description("Проверить, что получаем информацию обо всех непустых каталогах по коду источника")
+    void getInformationAboutNonEmptyDirectoriesBySourceCode() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_EHD_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutNonEmptyDirectoriesBySourceCode("EHD", SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах по коду источника",
+                expectedResponse, response);
+    }
 }
 
 
