@@ -5,19 +5,20 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.TestInstance;
 import steps.ConstructorFormSteps;
 
+import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
 import static utils.RandomUtils.getRandomInt;
 import static utils.testBase.ConstructorFormTestBase.folderId;
 
-@TestInstance(PER_METHOD)
-public class DictionaryTestBase {
+@TestInstance(PER_CLASS)
+public class DictionaryTestBase extends ConstructorFormTestBase {
 
     protected Integer dictionaryId;
     protected FormDto createdDictionary;
     protected ConstructorFormSteps constructorFormSteps = new ConstructorFormSteps();
 
     @BeforeEach
-    public void initDictionary() {
+    void initDictionary() {
         FormDto dictionaryData = new FormDto()
                 .setCode("dict_autotest_" + getRandomInt(3))
                 .setName("Тестовый справочник для автотестов")

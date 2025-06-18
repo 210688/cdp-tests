@@ -14,14 +14,13 @@ import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
 import static org.slf4j.LoggerFactory.getLogger;
 
 @TestInstance(PER_CLASS)
-public abstract class ConstructorFormTestBase {
+public class ConstructorFormTestBase {
 
     protected final Logger logger = getLogger(getClass());
 
     public static int folderId;
     protected final ConstructorFormSteps constructorFormSteps = new ConstructorFormSteps();
     protected final AssertionService lcs = new AssertionService();
-
 
     @BeforeAll
     @DisplayName("Создать папку для автотестов")
