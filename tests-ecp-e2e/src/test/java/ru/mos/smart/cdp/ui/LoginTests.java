@@ -23,8 +23,8 @@ import static utils.ErrorMessage.*;
 @Feature("CDP")
 @Story("AUTH")
 public class LoginTests extends CdpTestBase {
+
     @Test()
-    @Comment("Ждём новую тестовую учетную запись СУДИР")
     @AllureId("21204")
     @Owner("Soldatov")
     @Layer("ui")
@@ -35,7 +35,7 @@ public class LoginTests extends CdpTestBase {
             " пароль или ваша учетная запись заблокирована\"")
     void checkAuthorizationWrongLogin() {
         String username = generateRandomUsername();
-        String password = "Sudir123";
+        String password = generateRandomNegativePassword();
         loginPage.openAutorizationPageWithGosSudir()
                 .mainAuthInSudirGos(username, password)
                 .checkMessageWrongPasswordOrName(WRONG_NAME_OR_PASSWORD_SUDIR.content);

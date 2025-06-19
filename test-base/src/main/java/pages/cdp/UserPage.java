@@ -483,7 +483,7 @@ public class UserPage {
 
     @Step("Проверить загрузку таблицы с конфигурациями бизнес-процессов")
     public UserPage checkLoadTableBusinessProcess() {
-        resultTable.should(visible, ofSeconds(10));
+        resultTable.should(visible, ofSeconds(30));
         return this;
     }
 

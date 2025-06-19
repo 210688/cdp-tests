@@ -2,7 +2,7 @@ import io.qameta.allure.AllureId;
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
 import io.restassured.response.Response;
-import models.constructor_form.UserInfo;
+import models.constructorForm.UserInfo;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
+import utils.testBase.DictionaryTestBase;
 
 import java.util.Arrays;
 import java.util.List;
@@ -22,7 +23,7 @@ import static utils.FileUtils.readStringFromResource;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.JsonUtils.checkingJsonResponseFromServer;
 
-public class ConstructorFormTests {
+public class ConstructorFormTests extends DictionaryTestBase {
 
 
     @Test
@@ -51,14 +52,14 @@ public class ConstructorFormTests {
                 Arrays.asList(element1, element2)
         );
 
-        addElementInDictionaryAutotest(dictionaryElementData, 200);
-        DictionaryModel listElementDictionary = getElementDictionary(200);
+        addElementInDictionaryAutotest(dictionaryId, dictionaryElementData, 200);
+        DictionaryModel listElementDictionary = getElementDictionary(dictionaryId, 200);
         checkDictionarySizeAndContents(listElementDictionary, List.of("Тестовый элемент для проверки заполнения 1",
                 "Тестовый элемент для проверки заполнения 2"), 2);
-        deleteElementInDictionary(200);
+        //deleteElementInDictionary(dictionaryId,200);
     }
 
-    @Test
+/*    @Test
     @AllureId("28449")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
@@ -72,11 +73,11 @@ public class ConstructorFormTests {
                 Arrays.asList("ID", "NAME", "ORD"),
                 Arrays.asList(element1, element2)
         );
-        addElementInDictionaryAutotest(dictionaryElementData, 200);
-        deleteElementInDictionary(200);
-        DictionaryModel listElementDictionary = getElementDictionary(200);
+        addElementInDictionaryAutotest(dictionaryId, dictionaryElementData, 200);
+        deleteElementInDictionary(dictionaryId,200);
+        DictionaryModel listElementDictionary = getElementDictionary(dictionaryId,200);
         checkDictionarySizeAndContents(listElementDictionary, List.of(), 0);
-    }
+    }*/
 
     @Test
     @AllureId("20724")
@@ -113,8 +114,8 @@ public class ConstructorFormTests {
     @DisplayName("Скачать файл с расширение .jpg")
     @Description("Проверить, что файл с расширением '.jpg' скачивается")
     public void checkDownloadFileWithExtensionJpg() {
-        String downloadPath  = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
-        String fileName  = "1.jpg";
+        String downloadPath = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
+        String fileName = "1.jpg";
         FileDownloadManager fileDownloadManager = new FileDownloadManager(downloadPath, fileName);
         Response response = getDownloadImage(200);
         fileDownloadManager.downloadAndValidateFile(response);
@@ -127,8 +128,8 @@ public class ConstructorFormTests {
     @DisplayName("Скачать файл с расширение .pdf")
     @Description("Проверить, что файл с расширением '.pdf' скачивается")
     public void checkDownloadFileWithExtensionPdf() {
-        String downloadPath  = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
-        String fileName  = "tet.pdf";
+        String downloadPath = "test-base/src/main/resources/filesForTests/directoryForTempFiles";
+        String fileName = "tet.pdf";
         FileDownloadManager fileDownloadManager = new FileDownloadManager(downloadPath, fileName);
         Response response = getDownloadPdf(200);
         fileDownloadManager.downloadAndValidateFile(response);

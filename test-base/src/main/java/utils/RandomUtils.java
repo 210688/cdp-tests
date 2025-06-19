@@ -4,15 +4,25 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.security.SecureRandom;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.regex.Pattern;
 
 import static java.util.concurrent.ThreadLocalRandom.current;
+import static java.util.regex.Pattern.compile;
 
 public class RandomUtils {
 
     public static final Logger logger = LoggerFactory.getLogger(RandomUtils.class);
     private static final Random random = new Random();
+    private static final Pattern FILE_NAME_REGEX = compile("^[^<>:\"/|?*]+$");
+    private static final String CHARACTERS = "abcdefghijklmnopqrstuvwxyz";
 
     public static String getRandomString(int length) {
         String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
@@ -33,6 +43,19 @@ public class RandomUtils {
             result.append(numbers.charAt(index));
         }
         return result.toString();
+    }
+
+    public static String generateRandomString(int length) {
+        char[] chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray();
+        SecureRandom random = new SecureRandom();
+        StringBuilder stringBuilder = new StringBuilder(length);
+
+        for (int i = 0; i < length; i++) {
+            int randomIndex = random.nextInt(chars.length);
+            stringBuilder.append(chars[randomIndex]);
+        }
+
+        return stringBuilder.append("_autotest").toString();
     }
 
 
@@ -127,6 +150,70 @@ public class RandomUtils {
             throw new IllegalArgumentException("Неизвестный пол: " + gender);
         }
         return words.get(RANDOM.nextInt(words.size()));
+    }
+
+    public static File createNewRandomFile(String directoryPath, String fileName, int expectedFileSize, String fileExtension) {
+
+        if (!FILE_NAME_REGEX.matcher(fileName).matches()) {
+            throw new IllegalArgumentException("В имени файла содержатся недопустимые символы, создание файла невозможно: " + fileName);
+        }
+
+        // Проверить размер файла
+        if (expectedFileSize <= 0) {
+            throw new IllegalArgumentException("Файл должен иметь размер больше 0: " + expectedFileSize);
+        }
+
+        // Проверить существование директории если её нет то создаем
+        File directory = new File(directoryPath);
+        if (!directory.exists())  {
+            try {
+                Files.createDirectories(directory.toPath());
+                logger.info("Директория создана");
+            } catch (IOException e) {
+                throw new IllegalStateException("Не удалось создать директорию: " + directoryPath);
+            }
+        } else if (!directory.isDirectory()) {
+            throw new IllegalArgumentException("Путь не является директорией: " + directoryPath);
+        }
+
+        // Проверить расширение файла, если нет точки, то добавляем её
+        if (!fileExtension.startsWith(".")) {
+            fileExtension = "." + fileExtension;
+        }
+
+        // Полный  путь до файла
+        Path filePath = Paths.get(directoryPath, fileName + fileExtension);
+        File file = filePath.toFile();
+
+        try {
+            if (file.createNewFile()) {
+                logger.info("Файл успешно создан: {}", filePath);
+                // Запись случайных данных файл
+                RandomDataWriteToFile(file, expectedFileSize);
+            } else {
+                logger.error("Не удалось создать файл: {}", filePath);
+            }
+        } catch (IOException e) {
+            logger.error("Произошла ошибка при создании файла: {}", filePath, e);
+        }
+
+        return file;
+    }
+
+    private static void RandomDataWriteToFile(File file, int fileSizeInBytes) throws IOException {
+        byte[] data = new byte[fileSizeInBytes];
+        new SecureRandom().nextBytes(data); // Заполняем массив случайными данными
+        Files.write(file.toPath(), data); // Записываем данные в файл
+    }
+
+    public static String getRandomWords(int length) {
+        Random random = new Random();
+        StringBuilder word = new StringBuilder();
+        for (int i = 0; i < length; i++) {
+            int randomIndex = random.nextInt(CHARACTERS.length());
+            word.append(CHARACTERS.charAt(randomIndex));
+        }
+        return word.toString();
     }
 }
 

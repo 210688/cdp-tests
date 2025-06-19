@@ -2,6 +2,8 @@ package data.endpoints;
 
 import lombok.Getter;
 
+import static java.lang.String.format;
+
 @Getter
 public enum ConstructorFormEndpoint {
     DELETE_FOLDER_ENDPOINT("app/cdpmain/repository/api/MetaObjects/"),
@@ -19,6 +21,6 @@ public enum ConstructorFormEndpoint {
     }
 
     public String getUrlNewValue(int newValue) {
-        return String.format(url, newValue);
+        return format(url, newValue);
     }
 }

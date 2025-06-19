@@ -1,4 +1,4 @@
-package models.constructor_form;
+package models.constructorForm;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
