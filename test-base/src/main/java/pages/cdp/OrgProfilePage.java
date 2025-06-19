@@ -90,9 +90,8 @@ public class OrgProfilePage {
 
 
     @Step("Проверить, что нет ни одной записи в реестрах")
-    public OrgProfilePage checkThatThereAreNoEntriesInTheRegistries() {
+    public void checkThatThereAreNoEntriesInTheRegistries() {
         entriesInTheRegistries.shouldHave(text("Всего реестров — 0"));
-        return this;
     }
 
     @Step("Проверить, что реестр \"Профили организаций\" открывается")

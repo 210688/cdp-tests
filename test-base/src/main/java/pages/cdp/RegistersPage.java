@@ -42,7 +42,7 @@ public class RegistersPage {
 
     @Step("Проверить наличие списка реестров на странице реестров")
     public RegistersPage checkRegistryListNotEmpty() {
-        $$(".ag-center-cols-container div").shouldHave(sizeGreaterThanOrEqual(1), ofSeconds(60));
+        $$(".ag-center-cols-container div").shouldHave(sizeGreaterThanOrEqual(1), ofSeconds(10));
         return this;
     }
 
