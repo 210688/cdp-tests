@@ -326,7 +326,6 @@ public class MainPage {
         cancelButton.click();
         return this;
     }
-
     @Step("Проверить загрузку блока с названием \"Наименование\"")
     public void checkTheLoadingOfTheBlockNamedName() {
         blockNamedName.shouldHave(Condition.text("Наименование"));
