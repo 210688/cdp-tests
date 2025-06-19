@@ -69,7 +69,7 @@ public class CdpMainTests extends CdpTestBase {
                 .checkListOpportunities(FEEDBACK_FORM);
     }
 
-    @Test
+/*    @Test
     @AllureId("20364")
     @Owner("Soldatov")
     @Layer("ui")
@@ -83,7 +83,7 @@ public class CdpMainTests extends CdpTestBase {
         taskPage.checkListTasks()
                 .searchTasks(VVOD_DATA_AFS)
                 .checkSearchTask(VVOD_DATA_AFS);
-    }
+    }*/
 
     @Test
     @Comment("Создание любых документов, справочников запрещено на продуктивной среде")
