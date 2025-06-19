@@ -6,7 +6,6 @@ import data.enums.FieldTypeInformationObjects;
 import io.qameta.allure.Step;
 import models.cdp.profileUser.ProfileData;
 import models.cdp.profileUser.UserAttributes;
-import utils.CustomAssertionsUi;
 
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -417,8 +416,8 @@ public class UserPage {
 
     @Step("Проверить страницу загрузки реестра 'Реестр конфигураций бизнес-процессов' ")
     public UserPage checkTheRegistryDownloadPage() {
-        sleep(20000);
-        registryDownloadPage.shouldHave(text("Реестр конфигураций бизнес-процессов"));
+        registryDownloadPage.shouldBe(visible)
+                .shouldHave(text("Реестр конфигураций бизнес-процессов"), ofSeconds(30));
         return this;
     }
 
@@ -449,9 +448,14 @@ public class UserPage {
 
     @Step("Ввести значение в поле 'Система' ")
     public UserPage enterAValueInTheSystemField() {
-        sleep(2000);
-        systemField.get(0).click();
-        clickAutotest.click();
+        systemField.get(0)
+                .shouldBe(interactable, ofSeconds(10))
+                .click();
+
+        clickAutotest
+                .shouldBe(interactable, ofSeconds(10))
+                .click();
+
         return this;
     }
 
@@ -483,7 +487,7 @@ public class UserPage {
 
     @Step("Проверить загрузку таблицы с конфигурациями бизнес-процессов")
     public UserPage checkLoadTableBusinessProcess() {
-        resultTable.should(visible, ofSeconds(30));
+        resultTable.shouldBe(visible, ofSeconds(15));
         return this;
     }
 
@@ -525,9 +529,8 @@ public class UserPage {
     }
 
     @Step("Нажать кнопку \"Удалить\"")
-    public UserPage clickTheDeleteButton() {
+    public void clickTheDeleteButton() {
         deleteButton.click();
-        return this;
     }
 
     @Step("Проверить, что бизнес-процесс удалился")
