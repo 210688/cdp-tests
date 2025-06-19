@@ -1,5 +1,8 @@
 package data.enums;
 
+import lombok.Getter;
+
+@Getter
 public enum HeaderTableCdp {
     SUBSCRIPTION_DETAILS("Сведения о подписке"),
     POSSIBILITIES("Возможности"),
@@ -11,10 +14,6 @@ public enum HeaderTableCdp {
 
     HeaderTableCdp(String value) {
         this.value = value;
-    }
-
-    public String getValue() {
-        return value;
     }
 
     @Override

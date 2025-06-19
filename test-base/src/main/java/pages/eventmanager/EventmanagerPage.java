@@ -66,9 +66,8 @@ public class EventmanagerPage {
     }
 
     @Step("Проверить, что в таблице значений найдено 0")
-    public EventmanagerPage checkThatZeroIsFoundInTheValueTable() {
+    public void checkThatZeroIsFoundInTheValueTable() {
         foundInTheValueTable.shouldHave(text("0"));
-        return this;
     }
 
     @Step("Проверить, что открылся реестр \"Подписки на уведомления о событиях\"")
@@ -91,11 +90,10 @@ public class EventmanagerPage {
     }
 
     @Step("Проверка отображения вкладок в карточке ")
-    public EventmanagerPage checkingTheDisplayOfTabsInTheCard(HeaderTableCdp[] columnNames) {
+    public void checkingTheDisplayOfTabsInTheCard(HeaderTableCdp[] columnNames) {
         ElementsCollection a = $$(".nav.nav-tabs");
         for (int i = 2; i < a.size(); i++) {
             columnNames[i] = HeaderTableCdp.valueOf(a.get(i).getText());
         }
-        return this;
     }
 }

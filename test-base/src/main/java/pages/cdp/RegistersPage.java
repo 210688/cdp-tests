@@ -34,7 +34,7 @@ public class RegistersPage {
 
     @Step("Перейти в реестр {registerName}")
     public void goToRegistry(RegistersList registerName) {
-        filter.should(visible, ofSeconds(25)).click();
+        filter.should(visible, ofSeconds(10)).click();
         registryName.get(0).$("input").val(registerName.value());
         $(byText(registerName.value())).should(visible).click();
         attachScreenshot("Скриншот реестра" + registerName);
