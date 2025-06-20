@@ -74,9 +74,6 @@ public class CdpTestBase {
 
     @BeforeEach
     public void setupEach(TestInfo testInfo) {
-        LOG.info("█ Запущен тест: '{}' (поток {})",
-                testInfo.getDisplayName(),
-                currentThread().getId());
 
         if (LOG.isDebugEnabled()) {
             LOG.debug("Детали конфигурации:");
