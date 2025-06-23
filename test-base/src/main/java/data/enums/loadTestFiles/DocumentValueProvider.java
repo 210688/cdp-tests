@@ -659,7 +659,7 @@ public class DocumentValueProvider {
         preProdValues.put("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE", "filesForTests/userprofile/userprofile_document_types_userprofile/response.json");
         preProdValues.put("ETP_DOCUMENT_TYPES_PGU-STATUS-V60_RESPONSE", "filesForTests/etp/etp_document_type_pgu-status-v60/response.json");
         preProdValues.put("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE", "filesForTests/orgprofile/orgprofile_document_types_orgprofile/response.json");
-        preProdValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/stage/response.json");
+        preProdValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
