@@ -34,7 +34,7 @@ public class MainPage {
 
     private final SelenideElement systemLinks = $$("trv-container").get(12);
     private final SelenideElement blockNews = $$("trv-container").get(20);
-    private final SelenideElement linkFromTheBlock = $$(".syslink_name").get(13);
+    private final SelenideElement linkFromTheBlock = $$(".syslink_name").get(7);
     private final SelenideElement blockNamedName = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
     private final SelenideElement blockNamedTwo = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
     private final SelenideElement
@@ -56,7 +56,8 @@ public class MainPage {
             pencilButton = $((".btn-type-text"), 1),
             blockAllNews = $(byText("Больше новостей")),
             errorSavingIsBlocked =
-                    $(byText("Сохранение заблокировано формулами контроля: \"Ссылка на внешние ресурсы недопустима\"."));
+                    $(byText("Сохранение заблокировано формулами контроля: \"Ссылка на внешние ресурсы недопустима\".")),
+            buttonsArePresent = $(".system-name");
 
 
     @Step("Проверить загрузку главной страницы")
@@ -267,7 +268,6 @@ public class MainPage {
     }
 
 
-
     @Step("Проверить, что открылся блок \"Информационные системы\"")
     public MainPage checkThatTheInformationSystemsBlockIsOpen() {
         switchTo().window(0);
@@ -331,14 +331,13 @@ public class MainPage {
         return this;
     }
 
-    @Step("Проверить, что присутствуют кнопки и страница открылась")
-    public MainPage checkThatTheButtonsArePresent(HeaderTableCdp[] buttons) {
-        ElementsCollection input = $$("#login-form");
-        for (int i = 2; i < input.size(); i++) {
-            buttons[i] = HeaderTableCdp.valueOf(input.get(i).getText());
-        }
+    @Step("Проверить, что страница открылась")
+    public MainPage checkThatTheButtonsArePresent() {
+        switchTo().window(1);
+        buttonsArePresent.shouldHave(text("Единая система доступа"));
         return this;
     }
+
 
     @Step("Ввести в поле \"Ссылка\" некорректную ссылку")
     public MainPage enterAnIncorrectLinkInTheLinkField() {

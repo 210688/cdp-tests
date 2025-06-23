@@ -248,13 +248,12 @@ public class CdpMainTests extends CdpTestBase {
     @DisplayName("Открыть ссылку из меню блока \"Информационные системы\"")
     @Description("Поверить, что ссылка открывается из меню блока \"Информационные системы\"")
     void openTheLinkFromTheMenuOfTheInformationSystemsBlock() {
-        HeaderTableCdp[] buttons = {LOGIN_VIS_SUDIR, ENTRANCE};
         mainPage
                 .checkLoadBlockFormInformSystem()
                 .openTheMenuInTheInformationSystemsBlock()
                 .checkThatTheInformationSystemsBlockIsOpen()
                 .clickOnTheLinkFromTheBlock()
-                .checkThatTheButtonsArePresent(buttons);
+                .checkThatTheButtonsArePresent();
     }
 
     @Test
@@ -267,11 +266,10 @@ public class CdpMainTests extends CdpTestBase {
     @DisplayName("Открыть ccылку из блока \"Информационные системы\"")
     @Description("Проверить, что ссылка открывается на прямую из блока \"Информационные системы\"")
     void openLinkFromTheInformationSystemsBlock() {
-        HeaderTableCdp[] buttons = {LOGIN_VIS_SUDIR, ENTRANCE};
         mainPage
                 .checkLoadBlockFormInformSystem()
                 .openLinkDirectlyFromBlockd()
-                .checkThatTheButtonsArePresent(buttons);
+                .checkThatTheButtonsArePresent();
 
     }
 
