@@ -290,7 +290,7 @@ public class MainPage {
 
     @Step("Открыть ccылку на прямую из блока")
     public MainPage openLinkDirectlyFromBlockd() {
-        $$(".syslink_name").get(5).click();
+        $$(".syslink_name").get(1).click();
         return this;
     }
 
