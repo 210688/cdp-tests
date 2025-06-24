@@ -1,37 +1,40 @@
 package utils.testBase;
 
-import helpers.FolderHelper;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.TestInstance.Lifecycle;
+import org.slf4j.Logger;
 import steps.AssertionService;
 import steps.ConstructorFormSteps;
 
 import static helpers.FolderHelper.createFolderAndGetId;
-import static io.qameta.allure.Allure.step;
+import static org.junit.jupiter.api.TestInstance.Lifecycle.*;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
+import static org.slf4j.LoggerFactory.getLogger;
 
-@TestInstance(PER_METHOD)
+@TestInstance(PER_CLASS)
 public class ConstructorFormTestBase {
+
+    protected final Logger logger = getLogger(getClass());
 
     public static int folderId;
     protected final ConstructorFormSteps constructorFormSteps = new ConstructorFormSteps();
     protected final AssertionService lcs = new AssertionService();
 
-
     @BeforeAll
     @DisplayName("Создать папку для автотестов")
-    static void setUp() {
+    void globalSetUp() {
+        System.out.println(">>> BeforeAll из базового класса");
         folderId = createFolderAndGetId();
-        step("Создана папка с ID: " + folderId, () -> {
-        });
+        logger.info("Создана тестовая папка с ID: {}", folderId);
     }
 
-    @AfterAll
-    @DisplayName("Действия после теста")
+/*    @AfterAll
+    @DisplayName("Удаление тестовой папки после выполнения всех тестов")
     static void cleanUp() {
-        step("Удаление тестовой папки", FolderHelper::deleteFolderWithCreatedElements);
-    }
+        logger.info("Начинаем удаление тестовой папки с ID: {}", folderId);
+        step("Удаление тестовой папки", () -> FolderHelper.deleteFolderWithCreatedElements(folderId));
+    }*/
 }
 

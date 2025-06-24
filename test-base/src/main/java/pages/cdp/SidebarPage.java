@@ -32,7 +32,7 @@ public class SidebarPage {
     @Step("Раскрыть список \"{sidebarMenu}\"")
     public SidebarPage clickSidebarMenu(Sidebar sidebarMenu) {
         $$("#sidebar_menu>div").find(text(sidebarMenu.value()))
-                .should(visible, ofSeconds(30)).click();
+                .should(visible, ofSeconds(10)).click();
         return this;
     }
 
@@ -43,7 +43,7 @@ public class SidebarPage {
         parentMenu
                 .sibling(0).$$("div.name")
                 .find(text(subMenuName.value()))
-                .shouldBe(visible, ofSeconds(20))
+                .shouldBe(visible, ofSeconds(10))
                 .click();
         return this;
     }

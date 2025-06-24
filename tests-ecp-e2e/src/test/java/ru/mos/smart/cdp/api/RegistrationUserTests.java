@@ -32,7 +32,6 @@ public class RegistrationUserTests {
     String organization = userData.getOrganization();
 
     @Test
-    @Defect({"https://pm-smart.mos.ru/browse/CDP-1372"})
     @AllureId("22053")
     @Owner("Soldatov")
     @Layer("api")
@@ -56,7 +55,6 @@ public class RegistrationUserTests {
 
     @Test
     @AllureId("22115")
-    @Defect({"https://pm-smart.mos.ru/browse/CDP-1372"})
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ldap"), @Tag("cdp"), @Tag("platform")})
@@ -77,7 +75,6 @@ public class RegistrationUserTests {
     }
 
     @Test
-    @Defect({"https://pm-smart.mos.ru/browse/CDP-1372"})
     @AllureId("22057")
     @Owner("Soldatov")
     @Layer("api")
@@ -101,7 +98,6 @@ public class RegistrationUserTests {
     }
 
     @Test
-    @Defect({"https://pm-smart.mos.ru/browse/CDP-1372"})
     @AllureId("22056")
     @Owner("Soldatov")
     @Layer("api")
@@ -146,7 +142,6 @@ public class RegistrationUserTests {
     }
 
     @Test
-    @Defect({"https://pm-smart.mos.ru/browse/CDP-1372"})
     @AllureId("22055")
     @Owner("Soldatov")
     @Layer("api")

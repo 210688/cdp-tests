@@ -71,7 +71,7 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(DOUBLE_FILE_ID, "44d31453-f2f1-414c-8df7-af483e358277");
         values.put(FILE_LIST_SIGN, "36fbbc2c-bbe3-4a41-8fbd-329fab5696ce");
         values.put(ENHANCE_SIGN, "604b0593-82cd-4653-9ca3-e533da866241");
-        values.put(FILE_ID_CONVERTER, "667ff275-b08b-474e-b487-4799a14e84aa");
+        values.put(FILE_ID_CONVERTER, "8a07aa8c-e5bb-4871-94b7-b41053d6b8d3");
         values.put(FILE_ID_FOR_ADD_PDF_PREVIEW, "1fbf54ca-31db-4218-9a56-d77ebc7c6685");
         values.put(APPEND_PDF_PAGES_FILE_ID_1, "b7b0c03a-a255-4ae4-8b7b-da71326049f8");
         values.put(APPEND_PDF_PAGES_FILE_ID_2, "d11c42e2-8261-474c-a7e9-01e198b75770");

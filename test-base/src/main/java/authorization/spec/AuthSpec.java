@@ -26,11 +26,11 @@ public class AuthSpec {
 
     public static final String APPLICATION_URL = getApplicationUrl();
     private static final String AUTHORIZATION_HEADER = "Authorization";
-    private static final String WEB_URL = getWebUrl();
 
     private static RequestSpecification specServiceUser;
     private static RequestSpecification specAuthUser;
     private static RequestSpecification specServiceUserMultipart;
+    private static RequestSpecification specAuthUserMultipart;
     private static RequestSpecification specNoAuth;
 
     /**
@@ -71,6 +71,20 @@ public class AuthSpec {
              .contentType(MULTIPART);
         }
         return given(specServiceUserMultipart);
+    }
+
+    /**
+     * Возвращает спецификацию запроса с авторизацией сервисного пользователя.
+     * Можно использовать для вызовов, где требуется токен сервисного юзера, c contentType MULTIPART.
+     *
+     * @return спецификация запроса с авторизацией
+     */
+    public static RequestSpecification givenAuthUserMultipart() {
+        if (specAuthUserMultipart == null) {
+            specAuthUserMultipart  = createSpecForUser(AUTH_USER.getUserId())
+                    .contentType(MULTIPART);
+        }
+        return given(specAuthUserMultipart);
     }
 
     /**

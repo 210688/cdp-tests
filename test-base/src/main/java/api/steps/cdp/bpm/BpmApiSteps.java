@@ -4,6 +4,7 @@ import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
+import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.BpmEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -151,7 +152,7 @@ public class BpmApiSteps {
     public static Response updateListOfAllowedBpPrefixesFromMdm(int httpStatusCode) {
         return step("Обновить список разрешенных префиксов БП из МДМ", () -> {
             String endpoint = BPM_BP_DEFINITIONS_PREFIXES_RELOAD.getUrl();
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .post(endpoint)
                     .then()
                     .log().all()

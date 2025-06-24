@@ -3,9 +3,10 @@ package steps;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import models.dictionary.DictionaryModel;
-import models.constructor_form.FolderDto;
-import models.constructor_form.FormDto;
-import models.constructor_form.UserInfo;
+import models.constructorForm.FolderDto;
+import models.constructorForm.FormDto;
+import models.constructorForm.UserInfo;
+import utils.testBase.DictionaryTestBase;
 
 import static authorization.spec.AuthSpec.getAuthCookieForConstructorForm;
 import static data.endpoints.ConstructorFormEndpoint.*;
@@ -26,6 +27,7 @@ public class ConstructorFormSteps {
                     .body(formData)
                     .post(LCS_ENDPOINT.getUrl())
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(FormDto.class);
@@ -59,6 +61,7 @@ public class ConstructorFormSteps {
                     .body(expectedData)
                     .post(LCS_ENDPOINT.getUrl())
                     .then()
+                    .log().body()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(FolderDto.class);
@@ -120,9 +123,8 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void addElementInDictionaryAutotest(DictionaryModel elementsAttribute, int httpStatusCode) {
-        int newValue = 1848;
-        String url = DICTIONARY_ENDPOINT.getUrlNewValue(newValue);
+    public static void addElementInDictionaryAutotest(int dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
+        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
         step("Добавить элементы в справочник", () -> {
             Response response = authCookieConstructorForm
                     .body(elementsAttribute)
@@ -135,9 +137,8 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void deleteElementInDictionary(int httpStatusCode) {
-        int newValue = 1848;
-        String url = DICTIONARY_ENDPOINT.getUrlNewValue(newValue);
+    public static void deleteElementInDictionary(int dictionaryId, int httpStatusCode) {
+        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
         step("Удалить элементы в тестовом справочнике", () -> {
             Response response = authCookieConstructorForm
                     .delete(url)
@@ -148,9 +149,8 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static DictionaryModel getElementDictionary(int httpStatusCode) {
-        int newValue = 1848;
-        String url = DICTIONARY_ENDPOINT.getUrlNewValue(newValue);
+    public static DictionaryModel getElementDictionary(int dictionaryId, int httpStatusCode) {
+        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
         return step("Получить данные тестового справочника", () -> {
             Response response = authCookieConstructorForm
                     .get(url)

@@ -20,6 +20,7 @@ public enum ReporterEndpoint {
     SAVE_RESULT_ADDING_HTML_TO_WORD_FILE("app/sys/reporter/v1/word/insertHtmlText"),
     MORPHER_SPELLNUMBER("app/sys/reporter/v1/morpher/spellNumber"),
     V1_MORPHER_ABBR_IOF("app/sys/reporter/v1/morpher/abbrIOF"),
+    REPORTER_V1_MORPHER_GET_DECLINATION ("app/sys/reporter/v1/morpher/getDeclination"),
     V1_MORPHER_ABBR_IOF_ROM_FIO("app/sys/reporter/v1/morpher/abbrIOFFromFIO"),
     MORPHER_FIO_FROM_IOF("app/sys/reporter/v1/morpher/abbrFIOFromIOF"),
     REPORTER_V1_MATCH_PARSE_RUB_KOP("app/sys/reporter/v1/math/parseRubKop/"),

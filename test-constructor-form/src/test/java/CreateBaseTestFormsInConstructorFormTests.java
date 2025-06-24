@@ -1,6 +1,6 @@
 import utils.testBase.ConstructorFormTestBase;
 import io.qameta.allure.*;
-import models.constructor_form.FormDto;
+import models.constructorForm.FormDto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
