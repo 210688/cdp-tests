@@ -848,11 +848,11 @@ public class FileStoreSteps {
     public static Response startTheProcessOfArchivingFilesUsingTheOasiSystem(String systemCode, int httpStatusCode) {
         return step("Запустить процесс файлов по системе \"OASI\"", () -> {
             String filePath = readStringFromFile(getDocumentValue("FILESTORE_V2_ZIP_ZIP_FILES_REQUEST"));
-            //File requestMessage = new File(filePath);
-            //String requestBody = Files.readString(requestMessage.toPath());
-            Response response = givenServiceUser()
+       //     File requestMessage = new File(filePath);
+//            String requestBody = Files.readString(requestMessage.toPath());
+           Response response = givenServiceUser()
                     .body(filePath)
-                    .post(FILESTORE_V2_ZIP_ZIP_FILES.getUrl() + systemCode)
+                    .post(FILESTORE_V2_ZIP_ZIP_FILES.getUrl() + "async?systemCode=" + systemCode)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
