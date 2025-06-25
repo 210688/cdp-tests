@@ -78,7 +78,6 @@ public class TokenProvider {
                     .extract()
                     .path("access_token");
 
-            System.out.println("Access Token: " + accessToken);
             return accessToken;
 
         } catch (Exception e) {

@@ -135,7 +135,10 @@ public class CookieAuthorization {
 
     private Map<String, String> createCommonHeaders() {
         Map<String, String> headers = new HashMap<>();
-        headers.put("Namespace", "Main");
+        //headers.put("Namespace", "Main");
+        headers.put("Cache-Control", "no-cache, no-store, must-revalidate");
+        headers.put("Pragma", "no-cache");
+        headers.put("Expires", "0");
         headers.put("User-Agent", USER_AGENT);
         headers.put("Accept", ACCEPT);
         headers.put("Accept-Language", ACCEPT_LANGUAGE);

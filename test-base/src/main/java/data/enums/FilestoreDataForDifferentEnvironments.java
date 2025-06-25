@@ -86,7 +86,7 @@ public class FilestoreDataForDifferentEnvironments {
         Map<String, String> values = new HashMap<>();
         values.put(ADDRESSES_ID_DOCUMENT, "0616e874-7bb2-4fa8-80f7-fae6f52a99c1");
         values.put(FOLDER_ID, "887c116b-7e20-44b5-a32f-166cf623f8c6");
-        values.put(FOLDER_ID_TO_FILE_IN_MASK, "967373a3-b5bc-4284-b3ab-6686d464e62b");
+        values.put(FOLDER_ID_TO_FILE_IN_MASK, "887c116b-7e20-44b5-a32f-166cf623f8c6");
         values.put(FOLDER_ID_TO_COPY_FILE, "fa15b2bb-1aba-4f56-bde5-7a2c830b4dee");
         values.put(FOLDER_ID_REPORTER, "81d04588-daa2-43c7-aeb4-f92655f8a5f4");
         values.put(FOLDER_ID_SIGN, "5d06897b-0534-41a5-92ef-f0568eb27f26");

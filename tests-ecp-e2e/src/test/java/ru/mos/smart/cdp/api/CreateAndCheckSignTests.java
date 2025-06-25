@@ -25,6 +25,8 @@ import static api.steps.cdp.fileStore.FileStoreSteps.*;
 import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.filestore.FileStoreHelper.*;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_NO_CONTENT;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.slf4j.LoggerFactory.getLogger;
@@ -43,7 +45,7 @@ public class CreateAndCheckSignTests {
     final int EXPECTED_FILE_SIZE = 2946;
     final String FILE_NAME = "download.sig";
     final String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/12.sig";
-    final String TEMP_PATH = "src/test/resources/downloads/filestore";
+    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     final String PDF_PATH = "src/test/resources/filesForTest/filestore/sign/test_create_sign.pdf";
 
     @Test
@@ -154,7 +156,7 @@ public class CreateAndCheckSignTests {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
     @DisplayName("Получить ссылку на скачивание ЭП файла")
     @Description("Проверить, что приходит ЭП файла и подпись скачивается")
-    void getLinkToDownloadSignPresentFolder() throws IOException {
+    void getLinkToDownloadSignPresentFolder()  {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
         log.info("Старт скачивания файла с ID: {}, Sign ID: {}",
                 getIdValue("SIGN_DOWNLOAD"),

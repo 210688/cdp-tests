@@ -6,10 +6,10 @@ import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.filestore.*;
-import models.cdp.filestore.fileAttrs.DeltaFileAttrs;
 import models.cdp.filestore.fileAttrs.FileAttrsResponse;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
-import models.cdp.filestore.historyChangeFile.VersionHistoryResponse;
+import models.cdp.zip.ZipRequest;
+import models.cdp.zip.ZipRequest.ZipDestination;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -33,6 +33,7 @@ import static helpers.filestore.FileStoreHelper.*;
 import static helpers.filestore.FilestoreCreateFolderHelper.createFolderBasedOnEnvironment;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
+import static java.util.Collections.singletonList;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
@@ -49,7 +50,7 @@ public class FileStoreTest {
     private static final int LENGTH = 5;
     private final String NEW_FILE_RANDOM_NUMBER = generateRandomString(LENGTH);
     private static final int EXPECTED_FILE_SIZE = 12408;
-    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
+    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "download_test_file.docx";
     private static final int RANDOM_WORDS_COUNT = 5;
 
@@ -316,7 +317,6 @@ public class FileStoreTest {
         removeFileFromFolder(trimmedCopyFileId);
     }
 
-
     @Test
     @AllureId("23478")
     @Owner("Soldatov")
@@ -423,7 +423,7 @@ public class FileStoreTest {
         FilesInfoWrapperResponse listFilesInFolder = searchFileInFolderForIdentificator(fileFolderData, SC_OK);
         checkFileInFolder(listFilesInFolder);
 
-        List<String> expectedNames = List.of("test_create_sign.pdf", "Для reporter.pdf", "PDF-TEST.pdf");
+        List<String> expectedNames = List.of("сonverter.pdf", "Проверка списка ЭП.pdf");
         checkFileNames(listFilesInFolder, expectedNames);
     }
 
@@ -478,7 +478,7 @@ public class FileStoreTest {
         String expectedResponse = getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM");
         Response response = FileStoreSteps.determineTheSystemCodeThatTheFolderBelongsTo(getDocumentValue
                 ("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID"), getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM"), SC_OK);
-        FileStoreSteps.checkThatTheSystemCodeToWhichTheFolderBelongsIsDetermined(response, expectedResponse);
+        checkThatTheSystemCodeToWhichTheFolderBelongsIsDetermined(response, expectedResponse);
     }
 
     @Test
@@ -492,7 +492,7 @@ public class FileStoreTest {
         String expectedResponse = getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM");
         Response response = FileStoreSteps.determineTheCodeOfTheSystemToWhichTheFileBelongs(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
                 getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM"), SC_OK);
-        FileStoreSteps.checkThatTheSystemCodeToWhichTheFolderBelongsIsDetermined(response, expectedResponse);
+        checkThatTheSystemCodeToWhichTheFolderBelongsIsDetermined(response, expectedResponse);
     }
 
     @Test
@@ -500,10 +500,22 @@ public class FileStoreTest {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Запустить процесс файлов по системе \"OASI\"")
-    @Description("Проверить, что запускается процесс файлов по системе \"OASI\"")
+    @DisplayName("Запустить процесс архивирования файлов по системе \"OASI\"")
+    @Description("Проверить, что запускается процесс архивирования файлов по системе \"OASI\"")
     void startTheProcessOfArchivingFilesUsingTheOasiSystem() {
-        Response response = FileStoreSteps.startTheProcessOfArchivingFilesUsingTheOasiSystem("OASI", SC_OK);
+        ZipRequest zipRequest = new ZipRequest();
+        zipRequest.setFileIds(singletonList("test"));
+
+        ZipDestination destination = new ZipDestination()
+        .setSplitArchive(true)
+        .setZipFileDocEntityID("test")
+        .setZipFileDocTypeID("test")
+        .setZipFileFolderId("test")
+        .setZipFileNameWithoutExt("test");
+
+        zipRequest.setZipDestination(destination);
+
+        Response response = FileStoreSteps.startTheProcessOfArchivingFilesUsingTheOasiSystem("OASI", zipRequest, SC_OK);
         checkThatTheProcessOfArchivingFilesUsingTheOasiSystemIsLaunched(response);
     }
 
@@ -515,7 +527,7 @@ public class FileStoreTest {
     @DisplayName("Переименовать папку и изменить ее атрибуты в сервисе FILESTORE")
     @Description("Проверить, что переименовываются атрибуты newFolderName, folderTypeID, folderSourceReference, folderIsHidden, description в сервисе Переименовать папку и изменить ее атрибуты в сервисе FILESTORE")
     void renameFolderAndChangeItsAttributes() {
-        renameFolderWithAttributes(
+        renameAndCheckFolderAttributes(
                 "string",
                 "string",
                 true,
@@ -527,7 +539,8 @@ public class FileStoreTest {
                 "AUTOTEST",
                 SC_OK
         );
-        renameFolderWithAttributes(
+
+        renameAndCheckFolderAttributes(
                 "dbc69d5d-a042-4107-b13d-214114d0a3fb",
                 "dbc69d5d-a042-4107-b13d-214114d0a3fb",
                 false,
@@ -541,7 +554,7 @@ public class FileStoreTest {
         );
     }
 
-    private void renameFolderWithAttributes(
+    private void renameAndCheckFolderAttributes(
             String description,
             String folderEntityID,
             boolean isHidden,
@@ -553,37 +566,31 @@ public class FileStoreTest {
             String testName,
             int expectedStatusCode
     ) {
-        FolderRequest.DeltaFolderAttrs deltaFolderAttrs = createDeltaFolderAttrs(
-                description,
-                folderEntityID,
-                isHidden,
-                sourceReference,
-                typeID
-        );
 
-        FolderRequest folderRequest = createFolderRequest(deltaFolderAttrs, newFolderName);
-        String expectedResponse = readStringFromFile(getDocumentValue(responseFileKey));
-        Response response = FileStoreSteps.renameFolderAndChangeItsAttributes(
-                folderRequest,
+        var deltaAttrs = buildDeltaFolderAttrs(description, folderEntityID, isHidden, sourceReference, typeID);
+        var request = buildFolderRequest(deltaAttrs, newFolderName);
+        var expectedResponse = readStringFromFile(getDocumentValue(responseFileKey));
+        var response = FileStoreSteps.renameFolderAndChangeItsAttributes(
+                request,
                 getDocumentValue(folderIdKey),
                 testName,
                 expectedStatusCode
         );
+
         checkJsonEquality(
-                "Проверить, что переименовываются атрибуты newFolderName, folderTypeID, folderSourceReference," +
-                        " folderIsHidden, description в сервисе файлстор",
+                "Проверить, что переименовываются атрибуты: newFolderName, folderTypeID, folderSourceReference, folderIsHidden, description",
                 expectedResponse,
                 response
         );
     }
 
-    private FolderRequest createFolderRequest(FolderRequest.DeltaFolderAttrs deltaFolderAttrs, String newFolderName) {
+    private FolderRequest buildFolderRequest(FolderRequest.DeltaFolderAttrs deltaAttrs, String newFolderName) {
         return new FolderRequest()
-                .setDeltaFolderAttrs(deltaFolderAttrs)
+                .setDeltaFolderAttrs(deltaAttrs)
                 .setNewFolderName(newFolderName);
     }
 
-    private FolderRequest.DeltaFolderAttrs createDeltaFolderAttrs(
+    private FolderRequest.DeltaFolderAttrs buildDeltaFolderAttrs(
             String description,
             String folderEntityID,
             boolean isHidden,
@@ -597,6 +604,7 @@ public class FileStoreTest {
                 .setFolderSourceReference(sourceReference)
                 .setFolderTypeID(typeID);
     }
+
 
     @Test
     @AllureId("24313")
@@ -640,7 +648,6 @@ public class FileStoreTest {
     @DisplayName("Получить все ЭП файла в одном контейнере")
     @Description("Проверить, что в ответе получаем все ЭП файла в одном контейнере")
     void getAllEpOfFileInOneContainer() {
-        final String TEMP_PATH = "src/test/resources/filesForTest/directoryForTempFiles";
         final String FILE_NAME = "9F80BE82BEBABEBBD1D1D0D0D1D0D0D0D0D0D1D0D0D0D02082B58182B880BEB2B0BDB8.pdf.sig";
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
         Response response = FileStoreSteps.getAllEpOfFileInOneContainer(getDocumentValue("FILESTORE_V2_SIGN_ALL_ID"), "AUTOTEST", SC_OK);

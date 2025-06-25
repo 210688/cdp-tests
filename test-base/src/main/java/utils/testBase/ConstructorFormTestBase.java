@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import steps.AssertionService;
 import steps.ConstructorFormSteps;
 
+import static helpers.FolderHelper.createFolderAndGetId;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
 import static org.slf4j.LoggerFactory.getLogger;
 
@@ -23,7 +24,7 @@ public class ConstructorFormTestBase {
     @DisplayName("Создать папку для автотестов")
     void globalSetUp() {
         System.out.println(">>> BeforeAll из базового класса");
-        //folderId = createFolderAndGetId();
+        folderId = createFolderAndGetId();
         logger.info("Создана тестовая папка с ID: {}", folderId);
     }
 

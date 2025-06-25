@@ -1,6 +1,5 @@
 package data.enums.loadTestFiles;
 
-import api.steps.cdp.catalogs.CatalogSteps;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -13,8 +12,10 @@ import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
 import java.util.Map;
 
-import static helpers.EnvironmentHelper.*;
 import static java.util.Collections.emptyMap;
+import static helpers.EnvironmentHelper.isStage;
+import static helpers.EnvironmentHelper.isPreprod;
+import static helpers.EnvironmentHelper.isProd;
 
 
 public class DocumentValueProvider {
@@ -943,6 +944,7 @@ public class DocumentValueProvider {
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
     }
+
     public static File getTempFileFromResource(String resourcePath) throws IOException {
         InputStream inputStream = DocumentValueProvider.class.getClassLoader().getResourceAsStream(resourcePath);
         if (inputStream == null) {
@@ -953,6 +955,7 @@ public class DocumentValueProvider {
         Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
         return tempFile;
     }
+
     public static String getDocumentValue(String key) {
         String environmentKey = getCurrentEnvironmentKey();
         return documentValuesMap.getOrDefault(environmentKey, emptyMap())
@@ -960,16 +963,17 @@ public class DocumentValueProvider {
     }
 
     private static String getCurrentEnvironmentKey() {
-        if (IS_STAGE) {
+        if (isStage()) {
             logOnce("STAGE");
             return "STAGE";
-        } else if (IS_PREPROD) {
+        } else if (isPreprod()) {
             logOnce("PREPROD");
             return "PREPROD";
-        } else if (IS_PROD) {
+        } else if (isProd()) {
             logOnce("PROD");
             return "PROD";
         }
+
         if (loggedEnvironment == null) {
             logger.warn("Неизвестное окружение, возвращаем значение по умолчанию.");
             loggedEnvironment = "UNKNOWN_ENVIRONMENT";
