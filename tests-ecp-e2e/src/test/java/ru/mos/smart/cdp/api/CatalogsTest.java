@@ -572,7 +572,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить описание всех типов документов модуля \"CATALOGS\"")
     @Description("Проверить получение описания типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"")
-    void getDescriptionAllTypesOfDocumentsCatalogs () {
+    void getDescriptionAllTypesOfDocumentsCatalogs() {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = CatalogSteps.getDescriptionAllTypesOfDocumentsCatalogs(SC_OK);
         checkJsonEquality("Проверить получение описания всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля  \"CATALOGS\"",
@@ -588,7 +588,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить описание типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"")
     @Description("Проверить получение описания типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"")
-    void getDescriptionOfDocumentTypeCatalogspec () {
+    void getDescriptionOfDocumentTypeCatalogspec() {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DOCUMENT_TYPES_CATALOGSPEC_RESPONSE"));
         Response response = CatalogSteps.getDescriptionOfDocumentTypeCatalogspec(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"",
@@ -651,6 +651,38 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_ENTRIES_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutLoadedDataInTheDirectoryByItsCodeAndDataSource("111", "EHD", SC_OK);
         checkJsonEquality("Проверить, что получаем справочник с загруженными данными по его коду и источнику данных",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24650")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию обо всех непустых каталогах")
+    @Description("Проверить, что получаем информацию обо всех непустых каталогах")
+    void getInformationAboutAllNonEmptyDirectories() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutAllNonEmptyDirectories(SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24651")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию о непустых каталогах по коду источника")
+    @Description("Проверить, что получаем информацию обо всех непустых каталогах по коду источника")
+    void getInformationAboutNonEmptyDirectoriesBySourceCode() {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_EHD_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutNonEmptyDirectoriesBySourceCode("EHD", SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах по коду источника",
                 expectedResponse, response);
     }
 }
