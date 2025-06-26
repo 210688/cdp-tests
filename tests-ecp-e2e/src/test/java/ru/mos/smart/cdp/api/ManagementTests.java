@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+
 import static api.steps.cdp.management.ManagementApiSteps.updateDocumentDataOfAGivenTypeViaPartialLdap;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -29,7 +31,7 @@ public class ManagementTests {
     @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа \"USER-REG-REQUEST\" через JSON Patch (частичное)")
     @Description("Проверить, что обновляются данные документа заданного типа \"USER-REG-REQUEST\" через JSON Patch (частичное)")
-    void updateDocumentDataOfAGivenTypeViaPartial() {
+    void updateDocumentDataOfAGivenTypeViaPartial() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MANAGEMENT_CRUD_PATCH_ID_RESPONSE"));
         Response response = ManagementApiSteps.updateDocumentDataOfAGivenTypeViaPartial
                 ("USER-REG-REQUEST", getDocumentValue("MANAGEMENT_CRUD_PATCH_ID"), SC_OK);
@@ -49,7 +51,7 @@ public class ManagementTests {
     @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Обновить документ заданного типа \"USER-REG-REQUEST\" (полное)")
     @Description("Проверить, что обновляется документ заданного типа \"USER-REG-REQUEST\" (полное)")
-    void updateDocumentOfSpecifiedTypeUser() {
+    void updateDocumentOfSpecifiedTypeUser() throws IOException {
         String documentId = getDocumentValue("MANAGEMENT_CRUD_UODATE_ID");
         updateDocumentAndCheck(documentId, getDocumentValue("MANAGEMENT_CRUD_UODATE_NUMBER"),
                 "MANAGEMENT_CRUD_UODATE_RESPONSE",
@@ -59,7 +61,7 @@ public class ManagementTests {
                 "Проверить, что обновляется документ заданного типа \"USER-REG-REQUEST\" (полное) с изменённым documentNumber");
     }
 
-    private void updateDocumentAndCheck(String documentId, String documentNumber, String responseFileKey, String checkMessage) {
+    private void updateDocumentAndCheck(String documentId, String documentNumber, String responseFileKey, String checkMessage) throws IOException {
         ManagementAttribute managementAttribute = createManagementAttribute(documentId, documentNumber);
         performUpdateAndCheck(managementAttribute, responseFileKey, checkMessage);
     }
@@ -74,7 +76,7 @@ public class ManagementTests {
                 .setAccess(managementDocument);
     }
 
-    private void performUpdateAndCheck(ManagementAttribute managementAttribute, String responseFileKey, String checkMessage) {
+    private void performUpdateAndCheck(ManagementAttribute managementAttribute, String responseFileKey, String checkMessage) throws IOException {
         ManagementAttribute response = ManagementApiSteps.updateDocumentOfSpecifiedTypeUserRegRequestFull(
                 managementAttribute, "ACCESS", managementAttribute.getId(), 200
         );

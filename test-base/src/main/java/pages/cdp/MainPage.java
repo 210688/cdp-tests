@@ -9,13 +9,12 @@ import io.qameta.allure.Step;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.time.Duration;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static helpers.AllureAttachments.attachScreenshot;
@@ -25,7 +24,10 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static utils.TimeoutProviderForDifferentEnvironments.getTimeout;
 
 public class MainPage {
+
+    private static final Duration TIMEOUT = ofSeconds(10);
     static Logger logger = LoggerFactory.getLogger(MainPage.class);
+
 
     private final ElementsCollection
             button = $$("trv-button"),
@@ -61,7 +63,7 @@ public class MainPage {
 
     @Step("Проверить загрузку главной страницы")
     public MainPage waitForFormMainPage() {
-        blockNews.should(visible, ofSeconds(20)).shouldHave(text("Новости"));
+        blockNews.should(visible, TIMEOUT).shouldHave(text("Новости"));
         attachScreenshot("Главная страница");
         return this;
     }
@@ -155,7 +157,7 @@ public class MainPage {
 
     @Step("Проверить отображение блока  Быстрые ссылки")
     public MainPage checkLoadBlockFormQuickLinks() {
-        $x("//h4[contains(text(),'Быстрые ссылки')]").should(visible, ofSeconds(50));
+        $x("//h4[contains(text(),'Быстрые ссылки')]").shouldBe(visible, ofSeconds(15));
         return this;
     }
 
@@ -296,20 +298,25 @@ public class MainPage {
 
     @Step("Заполнить поле \"Наименование\"")
     public MainPage renameTheNameField(QuickLinksBlock quickLinksBlock) {
-        sleep(3000);
-        nameInput.doubleClick();
-        sleep(8000);
-        enterName.setValue(quickLinksBlock.getValue()).pressEnter();
-        sleep(3000);
+        nameInput.shouldBe(visible, TIMEOUT)
+                .doubleClick();
+
+        enterName.shouldBe(editable, TIMEOUT)
+                .setValue(quickLinksBlock.getValue())
+                .pressEnter();
+
+        enterName.shouldBe(disappear, Duration.ofSeconds(3));
+
         return this;
     }
 
     @Step("Заполнить поле \"Ссылка\"")
     public MainPage renameTheLinkField(QuickLinksBlock quickLinksBlock) {
-        sleep(10000);
-        nameLink.doubleClick();
-        sleep(8000);
-        enterLink.setValue(quickLinksBlock.getValue()).pressEnter();
+        nameLink.shouldBe(visible, TIMEOUT)
+                .doubleClick();
+        enterLink.shouldBe(editable, TIMEOUT)
+                .setValue(quickLinksBlock.getValue())
+                .pressEnter();
         return this;
     }
 
@@ -318,26 +325,22 @@ public class MainPage {
         cancelButton.click();
         return this;
     }
-
     @Step("Проверить загрузку блока с названием \"Наименование\"")
-    public MainPage checkTheLoadingOfTheBlockNamedName() {
+    public void checkTheLoadingOfTheBlockNamedName() {
         blockNamedName.shouldHave(Condition.text("Наименование"));
-        return this;
     }
 
     @Step("Проверить загрузку блока с названием \"2\"")
-    public MainPage checkLoadingOfBlockNamedTwo() {
+    public void checkLoadingOfBlockNamedTwo() {
         blockNamedTwo.shouldHave(Condition.text("2"));
-        return this;
     }
 
     @Step("Проверить, что присутствуют кнопки и страница открылась")
-    public MainPage checkThatTheButtonsArePresent(HeaderTableCdp[] buttons) {
+    public void checkThatTheButtonsArePresent(HeaderTableCdp[] buttons) {
         ElementsCollection input = $$("#login-form");
         for (int i = 2; i < input.size(); i++) {
             buttons[i] = HeaderTableCdp.valueOf(input.get(i).getText());
         }
-        return this;
     }
 
     @Step("Ввести в поле \"Ссылка\" некорректную ссылку")
@@ -350,8 +353,7 @@ public class MainPage {
     }
 
     @Step("Проверить ошибку \"Сохранение заблокировано формулами контроля\"")
-    public MainPage checkTheErrorSavingIsBlockedByControlFormulas() {
+    public void checkTheErrorSavingIsBlockedByControlFormulas() {
         errorSavingIsBlocked.shouldBe(visible);
-        return this;
     }
 }

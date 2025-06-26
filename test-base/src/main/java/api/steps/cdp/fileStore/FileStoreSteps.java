@@ -17,13 +17,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.nio.file.Files;
 import java.util.Base64;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-import static authorization.spec.AuthSpec.*;
+import static authorization.spec.AuthSpec.givenServiceUser;
+import static authorization.spec.AuthSpec.givenServiceUserMultipart;
 import static data.endpoints.FilestoreEndpoint.*;
 import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -132,7 +132,7 @@ public class FileStoreSteps {
         });
     }
 
-    public static void deleteFiles(FileFolderData fileAttributes, int expectedHttpStatusCode) {
+    public static void removeFileInFolder(FileFolderData fileAttributes, int expectedHttpStatusCode) {
         step("Удалить созданный файл в папке", () -> {
             String removeFile = generateFullUrl(FILES, DELETE_FILE, fileAttributes);
             Response response = givenServiceUser()
@@ -183,7 +183,7 @@ public class FileStoreSteps {
             RequestSpecification requestSpec = givenServiceUserMultipart();
             Response response = requestSpec
                     .multiPart("metadata", fileAttributes, "application/json")
-                    .get(FILESTORE_ENDPOINT + findFiles)
+                    .get(FILESTORE_ENDPOINT.getUrl() + findFiles)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -243,6 +243,7 @@ public class FileStoreSteps {
         step("Создать дочернюю папку", () -> {
             String endpoint = generateUrlCreateFolder(fileAttributes);
             Response response = givenServiceUser()
+                    .log().body()
                     .body(folderId)
                     .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
@@ -257,7 +258,7 @@ public class FileStoreSteps {
         step("Удалить папку", () -> {
             String endpoint = generateUrlDeleteFolder(fileAttributes);
             Response response = givenServiceUser()
-                    .delete(FILESTORE_ENDPOINT + endpoint)
+                    .delete(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -921,7 +922,7 @@ public class FileStoreSteps {
 
     public static Response getParentFolder(String fileId, String systemCode, int httpStatusCode) {
         return step("Получить родительскую папку", () -> {
-            String url = String.format("%s/%s?systemCode=%s", FILESTORE_V2_FILES_PARENT_FOLDER, fileId, systemCode);
+            String url = String.format("%s/%s?systemCode=%s", FILESTORE_V2_FILES_PARENT_FOLDER.getUrl(), fileId, systemCode);
             Response response = givenServiceUser()
                     .get(url)
                     .then()

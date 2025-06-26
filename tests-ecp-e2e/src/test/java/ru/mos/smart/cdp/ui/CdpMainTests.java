@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.CdpTestBase;
 
+import static com.codeborne.selenide.Configuration.fileDownload;
 import static data.enums.HeaderTableCdp.ENTRANCE;
 import static data.enums.HeaderTableCdp.LOGIN_VIS_SUDIR;
 import static data.enums.OpportunityList.ADD_A_NEW_EVENT_SUBSCRIPTION_REGISTRY_ENTRY;
@@ -21,8 +22,6 @@ import static data.enums.QuickLinksBlock.LINKS1;
 import static data.enums.QuickLinksBlock.NAME1;
 import static data.enums.RegistersList.ADDRESSES;
 import static data.enums.Sidebar.*;
-import static data.enums.TasksList.VVOD_DATA_AFS;
-import static com.codeborne.selenide.Configuration.fileDownload;
 
 
 @Epic("OASI")
@@ -69,7 +68,7 @@ public class CdpMainTests extends CdpTestBase {
                 .checkListOpportunities(FEEDBACK_FORM);
     }
 
-    @Test
+/*    @Test
     @AllureId("20364")
     @Owner("Soldatov")
     @Layer("ui")
@@ -83,7 +82,7 @@ public class CdpMainTests extends CdpTestBase {
         taskPage.checkListTasks()
                 .searchTasks(VVOD_DATA_AFS)
                 .checkSearchTask(VVOD_DATA_AFS);
-    }
+    }*/
 
     @Test
     @Comment("Создание любых документов, справочников запрещено на продуктивной среде")

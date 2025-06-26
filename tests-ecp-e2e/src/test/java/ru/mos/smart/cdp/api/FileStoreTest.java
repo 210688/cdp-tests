@@ -18,8 +18,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import utils.FileDownloadManager;
 
-
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 import static api.steps.cdp.fileStore.CheckFilesAttributes.checkAttributesFileInFolder;
@@ -325,13 +325,12 @@ public class FileStoreTest {
     @DisplayName("Создание дочерней папки")
     @Description("Проверить, что создаётся дочерняя папка")
     void createFolder() {
-        String description = getRandomWords(RANDOM_WORDS_COUNT);
-        String folderName = getRandomWords(RANDOM_WORDS_COUNT);
+        String description = "Папка для работы в рамках автотестов";
+        String folderName = generateUniqueFileNameForAutotest("createFolder");
         FolderData folderData = createFolderBasedOnEnvironment(description, folderName);
 
         FileFolderData fileFolderDataInfoData = createFileRequest(null);
         FileStoreSteps.createFolder(folderData, fileFolderDataInfoData, SC_OK);
-        //checkNameFolder();
         String folderId = folderData.getId();
         FileFolderData fileFolderData = createFileRequest(folderId);
         deleteFolder(fileFolderData, SC_NO_CONTENT);
@@ -381,7 +380,7 @@ public class FileStoreTest {
         String trimmedFileId = fileId.split(";")[0];
         FileFolderData fileDataInfo = setFileIdRequestData(trimmedFileId, SYSTEM_CODE);
         getFileModificationHistory(fileDataInfo, SC_OK);
-        deleteFiles(fileDataInfo, SC_NO_CONTENT);
+        removeFileInFolder(fileDataInfo, SC_NO_CONTENT);
     }
 
     @Test
@@ -398,15 +397,6 @@ public class FileStoreTest {
         String fullFileId = getFileId(fileAttributes);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         removeFileFromFolder(trimmedFileId);
-        //List<Documents> fileList = findFile(fileAttrInfo);
-        //verifyFileAttributes(fileList, fullFileId, NEW_FILE_RANDOM_NUMBER + ".docx", EXPECTED_FILE_SIZE);
-
-
-/*        //List<Documents> updateFilesList = findFile(fileAttrInfo);
-        boolean fileExists = updateFilesList.stream()
-                .anyMatch(doc -> doc.getId().equals(fullFileId));
-        assertFalse(fileExists, "Файл всё ещё существует после удаления");
-        clearTempDirectory(TEMP_PATH);*/
     }
 
     @Test
@@ -460,7 +450,7 @@ public class FileStoreTest {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Изменить атрибуты папки folderTypeID, folderEntityID, folderSourceReference, description, folderIsHidden")
     @Description("Проверить, что изменяются атрибуты папки folderTypeID, folderEntityID, folderSourceReference, description, folderIsHidden")
-    void changeFolderAttributes() {
+    void changeFolderAttributes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_RESPONSE"));
         Response response = FileStoreSteps.changeFolderAttributes(getDocumentValue("FILESTORE_V2_FOLDER_ID"), "OASI", SC_OK);
         checkJsonEquality("Проверить, что изменяются атрибуты папки folderTypeID, folderEntityID," +
@@ -526,7 +516,7 @@ public class FileStoreTest {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Переименовать папку и изменить ее атрибуты в сервисе FILESTORE")
     @Description("Проверить, что переименовываются атрибуты newFolderName, folderTypeID, folderSourceReference, folderIsHidden, description в сервисе Переименовать папку и изменить ее атрибуты в сервисе FILESTORE")
-    void renameFolderAndChangeItsAttributes() {
+    void renameFolderAndChangeItsAttributes() throws IOException {
         renameAndCheckFolderAttributes(
                 "string",
                 "string",
@@ -565,7 +555,7 @@ public class FileStoreTest {
             String folderIdKey,
             String testName,
             int expectedStatusCode
-    ) {
+    ) throws IOException {
 
         var deltaAttrs = buildDeltaFolderAttrs(description, folderEntityID, isHidden, sourceReference, typeID);
         var request = buildFolderRequest(deltaAttrs, newFolderName);
@@ -613,7 +603,7 @@ public class FileStoreTest {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Переместить существующую папку в новую папку")
     @Description("Проверить, что происходит перемещение из папки \"ok\" в папку \"ok1\"")
-    void moveFolderToAnotherFolder() {
+    void moveFolderToAnotherFolder() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_RESPONSE"));
         Response response = FileStoreSteps.moveFolderToAnotherFolder(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), "AUTOTEST", getDocumentValue
                 ("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID"), SC_OK);
@@ -633,7 +623,7 @@ public class FileStoreTest {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Получить родительскую папку")
     @Description("Проверить, что в ответе получаем родительскую папку")
-    void getParentFolder() {
+    void getParentFolder() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FILES_PARENT_FOLDER_RESPONSE"));
         Response response = FileStoreSteps.getParentFolder(getDocumentValue("FILESTORE_V2_FILES_PARENT_FOLDER_ID"), "AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что в ответе получаем родительскую папку",

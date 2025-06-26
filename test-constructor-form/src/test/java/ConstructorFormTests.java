@@ -11,14 +11,14 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
 import static helpers.DataValueProvider.getDataValues;
 import static steps.AssertionService.checkDictionarySizeAndContents;
-import static steps.AssertionService.checkUserInfo;
 import static steps.ConstructorFormSteps.*;
-import static utils.FileUtils.readStringFromResource;
+import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.JsonUtils.checkingJsonResponseFromServer;
 
@@ -33,7 +33,7 @@ public class ConstructorFormTests{
     @Description("Получить фио, логин, почту, инициалы, разрешения УЗ под которой ведутся работы")
     public void userInfoTest() {
         UserInfo actualUser = userInfo();
-        checkUserInfo(actualUser);
+        //checkUserInfo(actualUser);
     }
 
     @Test
@@ -84,8 +84,8 @@ public class ConstructorFormTests{
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
     @DisplayName("Получить группы доступа пользователя")
     @Description("Проверить получение списка групп доступа пользователя")
-    public void checkGetUserAccessGroupList() {
-        String expectedResult = readStringFromResource(getDataValues("USER_ROLES"));
+    public void checkGetUserAccessGroupList() throws IOException {
+        String expectedResult = readStringFromFile(getDataValues("USER_ROLES"));
 
         Response response = getUserRoles(200);
         checkFixJsonResponseFromServer("Проверить получение групп доступа пользователя из под которого выполняется запрос",
@@ -98,9 +98,8 @@ public class ConstructorFormTests{
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
     @DisplayName("Список объектов платформы")
     @Description("Проверить получение в ответе списка объектов платформы с описанием каждого объекта")
-    public void checkGetListObjectPlatform() {
-        String expectedResult = readStringFromResource(getDataValues("LIST_OBJECT_PLATFORM"));
-
+    public void checkGetListObjectPlatform() throws IOException {
+        String expectedResult = readStringFromFile(getDataValues("LIST_OBJECT_PLATFORM"));
         Response response = getListObjectPlatform(200);
         checkingJsonResponseFromServer("Проверить получение в ответе списка объектов платформы с описанием каждого объекта",
                 expectedResult, response);

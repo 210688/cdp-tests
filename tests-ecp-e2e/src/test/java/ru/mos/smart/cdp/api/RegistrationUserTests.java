@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.api;
 
-import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import models.cdp.mdm.MessageErrorUserRegistration;
@@ -10,7 +9,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-
 
 import static api.steps.cdp.userProfile.UserProfileSteps.checkRegisterWithRequiredField;
 import static api.steps.cdp.userProfile.UserProfileSteps.errorMessageCreateUser;
@@ -32,7 +30,6 @@ public class RegistrationUserTests {
     String organization = userData.getOrganization();
 
     @Test
-    @Defect({"https://pm-smart.mos.ru/browse/CDP-1372"})
     @AllureId("22053")
     @Owner("Soldatov")
     @Layer("api")
@@ -56,7 +53,6 @@ public class RegistrationUserTests {
 
     @Test
     @AllureId("22115")
-    @Defect({"https://pm-smart.mos.ru/browse/CDP-1372"})
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ldap"), @Tag("cdp"), @Tag("platform")})
@@ -77,7 +73,6 @@ public class RegistrationUserTests {
     }
 
     @Test
-    @Defect({"https://pm-smart.mos.ru/browse/CDP-1372"})
     @AllureId("22057")
     @Owner("Soldatov")
     @Layer("api")
@@ -101,7 +96,6 @@ public class RegistrationUserTests {
     }
 
     @Test
-    @Defect({"https://pm-smart.mos.ru/browse/CDP-1372"})
     @AllureId("22056")
     @Owner("Soldatov")
     @Layer("api")
@@ -146,7 +140,6 @@ public class RegistrationUserTests {
     }
 
     @Test
-    @Defect({"https://pm-smart.mos.ru/browse/CDP-1372"})
     @AllureId("22055")
     @Owner("Soldatov")
     @Layer("api")

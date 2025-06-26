@@ -1,7 +1,6 @@
 package utils.testBase;
 
 import com.codeborne.selenide.Configuration;
-import helpers.DriverSelenoidConfig;
 import helpers.junit.CustomListener;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,23 +10,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import pages.autorization.TrustBrowserPage;
-import pages.buisnesPage.BusinessProcessPage;
 import pages.cdp.*;
-import pages.drone.DronePage;
 import pages.eventmanager.EventmanagerPage;
 import pages.feedback.FeedbackPage;
-import pages.maps.MapsPage;
-import pages.maps3d.Maps3DPage;
-import pages.mka.MkaopUgdPage;
-import pages.mka.MkapmiiPage;
-import pages.myDistrict.MyDistrictPage;
-import pages.oasi.OasiPage;
-import pages.oasirx.OasirxPage;
-import pages.rinrif.RinrifPage;
-import pages.ugd.UgdPage;
 
 import static helpers.DriverSelenoidConfig.configureSelenide;
-import static java.lang.Thread.currentThread;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
 
 @ExtendWith(CustomListener.class)
@@ -74,9 +61,6 @@ public class CdpTestBase {
 
     @BeforeEach
     public void setupEach(TestInfo testInfo) {
-        LOG.info("█ Запущен тест: '{}' (поток {})",
-                testInfo.getDisplayName(),
-                currentThread().getId());
 
         if (LOG.isDebugEnabled()) {
             LOG.debug("Детали конфигурации:");

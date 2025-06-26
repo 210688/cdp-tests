@@ -59,8 +59,8 @@ public class CreateAndCheckSignTests {
         File signature = new File(SIGN_PATH);
         FileFolderData fileFolderData = setFileIdRequestData(getIdValue("DOUBLE_FILE_ID"), SYSTEM_CODE);
         SignAttrResponseItem actualResponse = saveSignature(fileFolderData, signature, SC_OK);
-        String expectedJsonFilePath = getDocumentValue("SAVE_SIGN");
-        ExpectedCertData expectedCertData = readExpectedCertDataFromFile(expectedJsonFilePath);
+        String expectedJsonFilePath = readStringFromFile(getDocumentValue("SAVE_SIGN"));
+        ExpectedCertData expectedCertData = readExpectedCertDataFromResources(expectedJsonFilePath);
 
         actualResponse.getAttrs().getCertAttrs().stream()
                 .filter(certAttrsItem -> certAttrsItem.getCertSerialNumber().equals(expectedCertData.getCertSerialNumber()))
@@ -79,13 +79,14 @@ public class CreateAndCheckSignTests {
         File signature = new File(SIGN_PATH);
         FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("CREATE_SIGN_FILE"), SYSTEM_CODE);
         SignAttrResponseItem actualResponse = createSign(fileSignInfo, signature, SC_OK);
-        String expectedJsonFilePath = getDocumentValue("CREATE_SIGN_ATTRIBUTES");
-        ExpectedCertData expectedCertData = readExpectedCertDataFromFile(expectedJsonFilePath);
+        String expectedJsonFilePath = readStringFromFile(getDocumentValue("CREATE_SIGN_ATTRIBUTES"));
+       ExpectedCertData expectedCertData = readExpectedCertDataFromResources(expectedJsonFilePath);
 
         actualResponse.getAttrs().getCertAttrs().stream()
                 .filter(certAttrsItem -> certAttrsItem.getCertSerialNumber().equals(expectedCertData.getCertSerialNumber()))
                 .findFirst()
                 .ifPresent(certAttrsItem -> checkSignData(certAttrsItem, expectedCertData));
+        assertAll();
     }
 
     @Test
@@ -110,7 +111,7 @@ public class CreateAndCheckSignTests {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp")})
     @DisplayName("Проверить список ЭП файла")
     @Description("Проверить, что получаем список ЭП файла")
-    void checkListSignFile() {
+    void checkListSignFile() throws IOException {
         FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("FILES_ID_SIGN_ALL"), SYSTEM_CODE);
         String expectedJsonFilePath = readStringFromFile(getDocumentValue("LIST_SIGN_ATTRIBUTES"));
         Response actualResponse = getListSignFiles(fileSignInfo, SC_OK);
@@ -124,7 +125,7 @@ public class CreateAndCheckSignTests {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
     @DisplayName("Проверить все ЭП файла")
     @Description("Проверить, что получаем все ЭП файла")
-    void checkAllSignFiles() {
+    void checkAllSignFiles() throws IOException {
         FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("FILES_ID_SIGN_ALL"), SYSTEM_CODE);
         String expectedSignatureJson = readStringFromFile(getDocumentValue("ALL_SIGN_ATTRIBUTES"));
         Response actualResponse = getAllSignFiles(fileSignInfo, SC_OK);
@@ -146,7 +147,7 @@ public class CreateAndCheckSignTests {
         checkTheAttributesOfTheReceivedFileSignature(filesAttributes, fileId, DOCUMENT_NAME, refToSignature);
         assertAll();
         FileFolderData deleteFolderInfo = setFileIdRequestData(trimmedFileId, SYSTEM_CODE);
-        deleteFiles(deleteFolderInfo, SC_NO_CONTENT);
+        removeFileInFolder(deleteFolderInfo, SC_NO_CONTENT);
     }
 
     @Test
@@ -201,10 +202,8 @@ public class CreateAndCheckSignTests {
     void checkEnhanceSign() {
         FileFolderData fileFolderData = setFileIdRequestData(getIdValue("ENHANCE_SIGN"), "AUTOTEST");
         SignAttrResponse infoForCertificate = enhanceSign(fileFolderData, SC_OK);
-
         String expectedCommonName = "Тестовый УЦ 2.0 АО «Электронная Москва»";
         String expectedOrganization = "АО \"Электронная Москва\"";
-
         checkInfoForSign(infoForCertificate, expectedCommonName, expectedOrganization);
         assertAll();
     }

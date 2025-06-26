@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+
 import static api.steps.cdp.ched.ChedSteps.receivingADocument;
 import static api.steps.cdp.ched.ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadFullRename;
 import static api.steps.cdp.userProfile.UserProfileSteps.assertDocumentNotFoundMessagePresent;
@@ -47,7 +49,7 @@ public class ChedTests {
     @Tags({@Tag("positive"), @Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ched"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Загрузить документ с типом \"UPLOAD\"")
     @Description("Проверить, что приходит загружаемый документ с типом \"UPLOAD\"")
-    void uploadDocument() {
+    void uploadDocument() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CHED_ASYNC_ID_UPLOAD_RESPONSE"));
         Response response = ChedSteps.uploadDocument(getDocumentValue("CHED_ASYNC_ID_UPLOAD"), SC_OK);
         checkJsonEquality("Проверить, что приходит загружаемый документ с типом \"UPLOAD\"", expectedResponse,
@@ -61,7 +63,7 @@ public class ChedTests {
     @Tags({@Tag("positive"), @Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ched")})
     @DisplayName("Получить документ с типом \"DOWNLOAD\"")
     @Description("Проверить, что получаем документ с типом \"DOWNLOAD\"")
-    void getADocumentWithTheTypeDownload() {
+    void getADocumentWithTheTypeDownload() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CHED_ASYNC_ID_DOWNLOAD_RESPONSE"));
         Response response = ChedSteps.getADocumentWithTheTypeDownload(getDocumentValue("CHED_ASYNC_ID_DOWNLOAD"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ с типом \"DOWNLOAD\"", expectedResponse,
@@ -75,7 +77,7 @@ public class ChedTests {
     @Tags({@Tag("positive"), @Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ched")})
     @DisplayName("Получить статус \"SUCCESS\" загрузки файла с типом \"DOWNLOAD\"")
     @Description("Проверить, что получаем статус \"SUCCESS\" загрузки файла с типом \"DOWNLOAD\"")
-    void requestForDownloadStatusesWithTypeDownload() {
+    void requestForDownloadStatusesWithTypeDownload() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CHED_ASYNC_STATUS_ID_DOWNLOAD_RESPONSE"));
         Response response = ChedSteps.requestForDownloadStatusesWithTypeDownload(getDocumentValue("CHED_ASYNC_STATUS_ID_DOWNLOAD"), SC_OK);
         checkJsonEquality("Проверить, что получаем статус \"SUCCESS\" загрузки файла с типом \"DOWNLOAD\"",
@@ -92,7 +94,7 @@ public class ChedTests {
             @Tag("onlyStageAndPreprod")})
     @DisplayName("Запрос статусов загрузки с типом \"UPLOAD\"")
     @Description("Проверить, что получаем документ с типом запрос статусов загрузки с типом \"UPLOAD\"")
-    void requestForDownloadStatusesWithTypeUpload() {
+    void requestForDownloadStatusesWithTypeUpload() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CHED_ASYNC_STATUS_ID_UPLOAD_RESPONSE"));
         Response response = ChedSteps.requestForDownloadStatusesWithTypeUpload(getDocumentValue("CHED_ASYNC_STATUS_ID_UPLOAD"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ с типом запрос статусов загрузки с типом \"UPLOAD\"",
@@ -109,7 +111,7 @@ public class ChedTests {
             " (включая состояние документа до и после внесения изменений)")
     @Description("Проверить, что получаем полную информацию записи лога документа \"DOWNLOAD\" виртуальной сущности" +
             " (включая состояние документа до и после внесения изменений)")
-    void getFullInformationAboutTheLogEntryOfTheDowloadDocumentOfAVirtualEntity() {
+    void getFullInformationAboutTheLogEntryOfTheDowloadDocumentOfAVirtualEntity() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CHED_LOG_ROW_LOGID_ID_RESPONSE"));
         Response response = ChedSteps.getFullInformationAboutTheLogEntryOfTheDowloadDocumentOfAVirtualEntity(getDocumentValue
                 ("CHED_LOG_ROW_LOGID_ID"), SC_OK);
@@ -125,7 +127,7 @@ public class ChedTests {
             @Tag("prod"), @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа \"DOWNLOAD\" (частичное) PATCH")
     @Description("Проверить, что обновляем данные документа заданного типа \"DOWNLOAD\" (частичное) PATCH")
-    void updateDocumentDataOfTheSpecifiedTypeDownloadPartialPatch() {
+    void updateDocumentDataOfTheSpecifiedTypeDownloadPartialPatch() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CHED_CRUD_PATCH_RESPONSE"));
         Response response = ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadPartialPatch("DOWNLOAD",
                 getDocumentValue("CHED_CRUD_PATCH_ID"), SC_OK);
@@ -147,7 +149,7 @@ public class ChedTests {
             @Tag("prod"), @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа \"DOWNLOAD\" (частичное) PUT")
     @Description("Проверить, что обновляем данные документа заданного типа \"DOWNLOAD\" (частичное) PUT")
-    void updateDocumentDataOfTheSpecifiedTypeDownloadPartialPut() {
+    void updateDocumentDataOfTheSpecifiedTypeDownloadPartialPut() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CHED_CRUD_PATCH_RESPONSE"));
         Response response = ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadPartialPut("DOWNLOAD",
                 getDocumentValue("CHED_CRUD_PATCH_ID"), SC_OK);
@@ -169,7 +171,7 @@ public class ChedTests {
             @Tag("prod"), @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа \"DOWNLOAD\" (полное)")
     @Description("Проверить, что обновляем данные документа заданного типа \"DOWNLOAD\" (полное)")
-    void updateDocumentDataOfTheSpecifiedTypeDownloadFull() {
+    void updateDocumentDataOfTheSpecifiedTypeDownloadFull() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CHED_CRUD_UPDATE_RESPONSE"));
         Response response = ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadFull("DOWNLOAD",
                 getDocumentValue("CHED_CRUD_UPDATE_ID"), SC_OK);

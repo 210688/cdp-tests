@@ -1,11 +1,11 @@
 package helpers.filestore;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import models.cdp.filestore.Documents;
 import models.cdp.filestore.FileByNameRequest;
 import models.cdp.filestore.FileFolderData;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
@@ -48,7 +48,7 @@ public class FileStoreHelper {
 
     public static void removeFileFromFolder(String fileId) {
         FileFolderData fileInfoDelete = setFileIdRequestData(fileId, DEFAULT_SYSTEM_CODE);
-        deleteFiles(fileInfoDelete, SC_NO_CONTENT);
+        removeFileInFolder(fileInfoDelete, SC_NO_CONTENT);
     }
 
     public static FileFolderData setFileIdRequestData(String fileId, String systemCode) {
