@@ -16,7 +16,6 @@ import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.*;
 import static data.endpoints.ChedEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-
 import static data.enums.loadTestFiles.DocumentValueProvider.getTempFileFromResource;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -606,7 +605,7 @@ public class CatalogSteps {
         });
     }
 
-    public static Response getDescriptionAllTypesOfDocumentsCatalogs (int httpStatusCode) {
+    public static Response getDescriptionAllTypesOfDocumentsCatalogs(int httpStatusCode) {
         return step("Получить описание всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"", () -> {
             Response response = givenAuthUser()
                     .get(CATALOGS_DOCUMENT_TYPES_ALL.getUrl())
@@ -632,10 +631,36 @@ public class CatalogSteps {
         });
     }
 
-    public static Response getDescriptionOfDocumentTypeCatalogspec (int httpStatusCode) {
+    public static Response getDescriptionOfDocumentTypeCatalogspec(int httpStatusCode) {
         return step("Получить описание типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"", () -> {
             Response response = givenAuthUser()
                     .get(CATALOGS_DOCUMENT_TYPES_CATALOGSPEC.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getInformationAboutAllNonEmptyDirectories(int httpStatusCode) {
+        return step("Получить информацию обо всех непустых каталогах", () -> {
+            String url = CATALOGS_NOEMPTY.getUrl();
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getInformationAboutNonEmptyDirectoriesBySourceCode(String sourceCode, int httpStatusCode) {
+        return step("Получить информацию о непустых каталогах по коду источника", () -> {
+            String url = String.format("%s/%s/", CATALOGS_NOEMPTY.getUrl(), sourceCode);
+            Response response = givenServiceUser()
+                    .get(url)
                     .then()
                     .extract()
                     .response();

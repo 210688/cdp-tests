@@ -654,6 +654,38 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем справочник с загруженными данными по его коду и источнику данных",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24650")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию обо всех непустых каталогах")
+    @Description("Проверить, что получаем информацию обо всех непустых каталогах")
+    void getInformationAboutAllNonEmptyDirectories() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutAllNonEmptyDirectories(SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24651")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию о непустых каталогах по коду источника")
+    @Description("Проверить, что получаем информацию обо всех непустых каталогах по коду источника")
+    void getInformationAboutNonEmptyDirectoriesBySourceCode() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_EHD_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutNonEmptyDirectoriesBySourceCode("EHD", SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах по коду источника",
+                expectedResponse, response);
+    }
 }
 
 

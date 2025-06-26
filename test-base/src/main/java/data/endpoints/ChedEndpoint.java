@@ -13,6 +13,7 @@ public enum ChedEndpoint {
     CHED_CRUD_PATCH("app/sys/ched/crud/patch/"),
     CATALOGS_DICT("catalogs/dict/"),
     CATALOGS_DICT_ENTRIES("catalogs/dict/entries/"),
+    CATALOGS_NOEMPTY("catalogs/catalog/noempty/"),
     CHED_CRUD_UPDATE("app/sys/ched/crud/update/");
 
 
