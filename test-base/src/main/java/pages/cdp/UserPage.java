@@ -132,8 +132,9 @@ public class UserPage {
 
     @Step("Выбрать организацию {organization} из списка организаций")
     public UserPage setOrganization(String organization) {
+        sleep(8000);
         searchInputOrganization.setValue(organization).pressEnter();
-        sleep(4000);
+        sleep(8000);
         $(".iCheck-helper").click();
         //$(byName("job")).click();
         //$(".iCheck-helper").click();
@@ -142,8 +143,9 @@ public class UserPage {
 
     @Step("Выбрать организацию работы: \"{organization}\" ")
     public UserPage setOrganization1(String organization) {
+        sleep(8000);
         searchInput.setValue(organization).pressEnter();
-        sleep(4000);
+        sleep(8000);
         //    $(byText(organization)).doubleClick();
         $(".iCheck-helper").click();
         //saveButtonProfile.click();
