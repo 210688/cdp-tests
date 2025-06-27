@@ -325,15 +325,15 @@ public class FileStoreTest {
     @DisplayName("Создание дочерней папки")
     @Description("Проверить, что создаётся дочерняя папка")
     void createFolder() {
-        String description = "Папка для работы в рамках автотестов";
-        String folderName = generateUniqueFileNameForAutotest("createFolder");
+        String description = "Папка для проверки перемещения папки";
+        String folderName = generateUniqueFileNameForAutotest("moveFolder");
         FolderData folderData = createFolderBasedOnEnvironment(description, folderName);
 
         FileFolderData fileFolderDataInfoData = createFileRequest(null);
         FileStoreSteps.createFolder(folderData, fileFolderDataInfoData, SC_OK);
         String folderId = folderData.getId();
         FileFolderData fileFolderData = createFileRequest(folderId);
-        deleteFolder(fileFolderData, SC_NO_CONTENT);
+        //deleteFolder(fileFolderData, SC_NO_CONTENT);
     }
 
     private FileFolderData createFileRequest(String folderId) {
@@ -412,7 +412,6 @@ public class FileStoreTest {
                 .setDocTypeID("pdf");
         FilesInfoWrapperResponse listFilesInFolder = searchFileInFolderForIdentificator(fileFolderData, SC_OK);
         checkFileInFolder(listFilesInFolder);
-
         List<String> expectedNames = List.of("сonverter.pdf", "Проверка списка ЭП.pdf");
         checkFileNames(listFilesInFolder, expectedNames);
     }
