@@ -13,8 +13,7 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.CdpTestBase;
 
-import static data.enums.HeaderTableCdp.ENTRANCE;
-import static data.enums.HeaderTableCdp.LOGIN_VIS_SUDIR;
+import static data.enums.HeaderTableCdp.*;
 import static data.enums.OpportunityList.ADD_A_NEW_EVENT_SUBSCRIPTION_REGISTRY_ENTRY;
 import static data.enums.OpportunityList.FEEDBACK_FORM;
 import static data.enums.QuickLinksBlock.LINKS1;
@@ -248,12 +247,13 @@ public class CdpMainTests extends CdpTestBase {
     @DisplayName("Открыть ссылку из меню блока \"Информационные системы\"")
     @Description("Поверить, что ссылка открывается из меню блока \"Информационные системы\"")
     void openTheLinkFromTheMenuOfTheInformationSystemsBlock() {
+        HeaderTableCdp[] buttons = {FORGOT_YOUR_PASSWORD, LOGIN, LOGIN_VIA_OPERATING_SYSTEM_SESSION, INCOGNITA};
         mainPage
                 .checkLoadBlockFormInformSystem()
                 .openTheMenuInTheInformationSystemsBlock()
                 .checkThatTheInformationSystemsBlockIsOpen()
                 .clickOnTheLinkFromTheBlock()
-                .checkThatTheButtonsArePresent();
+                .checkThatTheButtonsArePresent(buttons);
     }
 
     @Test
@@ -266,11 +266,11 @@ public class CdpMainTests extends CdpTestBase {
     @DisplayName("Открыть ccылку из блока \"Информационные системы\"")
     @Description("Проверить, что ссылка открывается на прямую из блока \"Информационные системы\"")
     void openLinkFromTheInformationSystemsBlock() {
+        HeaderTableCdp[] buttons = {FORGOT_YOUR_PASSWORD, LOGIN, LOGIN_VIA_OPERATING_SYSTEM_SESSION, INCOGNITA};
         mainPage
                 .checkLoadBlockFormInformSystem()
                 .openLinkDirectlyFromBlockd()
-                .checkThatTheButtonsArePresent();
-
+                .checkThatTheButtonsArePresent(buttons);
     }
 
     @Test

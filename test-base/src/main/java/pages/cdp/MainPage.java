@@ -338,14 +338,14 @@ public class MainPage {
 
 
     @Step("Проверить, что страница открылась")
-    public MainPage checkThatTheButtonsArePresent() {
+    public MainPage checkThatThePageHasOpened() {
         switchTo().window(1);
         buttonsArePresent.shouldHave(text("Вход по сеансу операционной системы"));
         return this;
     }
     @Step("Проверить, что присутствуют кнопки и страница открылась")
     public void checkThatTheButtonsArePresent(HeaderTableCdp[] buttons) {
-        ElementsCollection input = $$("#login-form");
+        ElementsCollection input = $$(".form-wrapper");
         for (int i = 2; i < input.size(); i++) {
             buttons[i] = HeaderTableCdp.valueOf(input.get(i).getText());
         }
