@@ -340,7 +340,8 @@ public class MainPage {
     @Step("Проверить, что страница открылась")
     public MainPage checkThatTheButtonsArePresent() {
         switchTo().window(1);
-        buttonsArePresent.shouldHave(text("Единая система доступа"));
+        buttonsArePresent.shouldBe(visible, Duration.ofSeconds(20))
+                .shouldHave(text("Единая система доступа"));
         return this;
     }
     @Step("Проверить, что присутствуют кнопки и страница открылась")
