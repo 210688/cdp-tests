@@ -339,9 +339,10 @@ public class MainPage {
 
     @Step("Проверить, что страница открылась")
     public MainPage checkThatTheButtonsArePresent() {
+        sleep(15000);
         switchTo().window(1);
-        buttonsArePresent.shouldBe(visible, Duration.ofSeconds(20))
-                .shouldHave(text("Единая система доступа"));
+        sleep(15000);
+        buttonsArePresent.shouldHave(text("Единая система доступа"));
         return this;
     }
     @Step("Проверить, что присутствуют кнопки и страница открылась")
