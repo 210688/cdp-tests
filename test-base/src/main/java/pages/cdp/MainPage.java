@@ -60,7 +60,7 @@ public class MainPage {
             blockAllNews = $(byText("Больше новостей")),
             errorSavingIsBlocked =
                     $(byText("Сохранение заблокировано формулами контроля: \"Ссылка на внешние ресурсы недопустима\".")),
-            buttonsArePresent = $(".system-name");
+            buttonsArePresent = $("#methods-switcher");
 
 
     @Step("Проверить загрузку главной страницы")
@@ -339,10 +339,8 @@ public class MainPage {
 
     @Step("Проверить, что страница открылась")
     public MainPage checkThatTheButtonsArePresent() {
-        sleep(15000);
         switchTo().window(1);
-        sleep(15000);
-        buttonsArePresent.shouldHave(text("Единая система доступа"));
+        buttonsArePresent.shouldHave(text("Вход по сеансу операционной системы"));
         return this;
     }
     @Step("Проверить, что присутствуют кнопки и страница открылась")
