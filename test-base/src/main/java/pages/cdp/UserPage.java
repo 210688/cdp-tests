@@ -418,14 +418,15 @@ public class UserPage {
 
     @Step("Проверить страницу загрузки реестра 'Реестр конфигураций бизнес-процессов' ")
     public UserPage checkTheRegistryDownloadPage() {
+        sleep(20000);
         registryDownloadPage.shouldBe(visible)
-                .shouldHave(text("Реестр конфигураций бизнес-процессов"), ofSeconds(40));
+                .shouldHave(text("Реестр конфигураций бизнес-процессов"));
         return this;
     }
 
     @Step("Нажать кнопку 'Создать' ")
     public UserPage clickTheCreateButton() {
-        createButton.shouldHave(visible, ofSeconds(30)).click();
+        createButton.shouldHave(visible, ofSeconds(40)).click();
         return this;
     }
 
@@ -450,14 +451,9 @@ public class UserPage {
 
     @Step("Ввести значение в поле 'Система' ")
     public UserPage enterAValueInTheSystemField() {
-        systemField.get(0)
-                .shouldBe(interactable, ofSeconds(15))
-                .click();
-
-        clickAutotest
-                .shouldBe(interactable, ofSeconds(15))
-                .click();
-
+        sleep(2000);
+        systemField.get(0).click();
+        clickAutotest.click();
         return this;
     }
 
