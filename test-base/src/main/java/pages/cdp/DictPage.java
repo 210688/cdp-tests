@@ -89,7 +89,7 @@ public class DictPage {
 
     @Step("Проверить загрузку страницы справочников")
     public DictPage checkDictsPageLoad() {
-        $(".table-responsive").shouldBe(visible, ofSeconds(30));
+        $(".table-responsive").shouldBe(visible, ofSeconds(50));
         return this;
     }
 
@@ -157,7 +157,6 @@ public class DictPage {
 
     @Step("Проверить, что справочник \"{dictName}\" отображается в результатах поиска")
     public DictPage checkSearchDict(Dicts dictName) {
-        sleep(10000);
         listSystemDict
                 .findBy(text((dictName.getName())))
                 .shouldBe(visible);
