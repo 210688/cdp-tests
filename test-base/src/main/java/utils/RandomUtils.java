@@ -10,10 +10,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.SecureRandom;
+import java.text.SimpleDateFormat;
 import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Pattern;
 
+import static java.util.UUID.randomUUID;
 import static java.util.concurrent.ThreadLocalRandom.current;
 import static java.util.regex.Pattern.compile;
 
@@ -22,7 +23,7 @@ public class RandomUtils {
     public static final Logger logger = LoggerFactory.getLogger(RandomUtils.class);
     private static final Random random = new Random();
     private static final Pattern FILE_NAME_REGEX = compile("^[^<>:\"/|?*]+$");
-    private static final String CHARACTERS = "abcdefghijklmnopqrstuvwxyz";
+    private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
     public static String getRandomString(int length) {
         String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
@@ -91,7 +92,7 @@ public class RandomUtils {
     }
 
     public static String randomUUIDGenerator() {
-        UUID randomUUID = UUID.randomUUID();
+        UUID randomUUID = randomUUID();
         return randomUUID.toString();
     }
 
@@ -202,18 +203,14 @@ public class RandomUtils {
 
     private static void RandomDataWriteToFile(File file, int fileSizeInBytes) throws IOException {
         byte[] data = new byte[fileSizeInBytes];
-        new SecureRandom().nextBytes(data); // Заполняем массив случайными данными
-        Files.write(file.toPath(), data); // Записываем данные в файл
+        new SecureRandom().nextBytes(data);
+        Files.write(file.toPath(), data);
     }
 
-    public static String getRandomWords(int length) {
-        Random random = new Random();
-        StringBuilder word = new StringBuilder();
-        for (int i = 0; i < length; i++) {
-            int randomIndex = random.nextInt(CHARACTERS.length());
-            word.append(CHARACTERS.charAt(randomIndex));
-        }
-        return word.toString();
+    public static String generateUniqueFileNameForAutotest(String testContext) {
+        String uuidPart = randomUUID().toString().substring(0, 8);
+        String timestamp = new SimpleDateFormat("yyyyMMdd_HHmm").format(new Date());
+        return "autotest_" + testContext + "_" + uuidPart + "_" + timestamp;
     }
 }
 

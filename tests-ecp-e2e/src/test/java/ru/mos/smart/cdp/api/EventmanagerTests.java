@@ -12,6 +12,8 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+
 import static api.steps.cdp.eventmanager.EventmanagerApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -31,7 +33,7 @@ public class EventmanagerTests {
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Получить xsd-схему по типу документа")
     @Description("Проверить, что получаем xsd-схему по типу документа")
-    void getXsdSchemaByDocumentType() {
+    void getXsdSchemaByDocumentType() throws IOException {
         String expectedResponse = readStringFromFile("filesForTests/eventmanager/responseBody.xml");
         Response response = getXsdSchema(SC_OK);
         checkThatTheXsdSchemaIsComingByDocumentType(expectedResponse, response);
@@ -83,7 +85,7 @@ public class EventmanagerTests {
             @Tag("platform")})
     @DisplayName("Обновить документ заданного типа")
     @Description("Проверить, что приходит обновленный документ заданного типа")
-    void updateADocumentOfAGivenType() {
+    void updateADocumentOfAGivenType() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("EVENTMANAGER_СRUD_UPDATE_RESPONSE"));
         Response response = EventmanagerApiSteps.updateADocumentOfAGivenType
                 ("SUBSCRIPTION", getDocumentValue("EVENTMANAGER_СRUD_UPDATE_REQUEST"), SC_OK);
@@ -110,7 +112,7 @@ public class EventmanagerTests {
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Получить описания всех типов документов")
     @Description("Проверить, что получаем описания всех типов документов")
-    void getDescriptionsOfAllDocumentTypes() {
+    void getDescriptionsOfAllDocumentTypes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("EVENTMANAGER_DOCUMENT_TYPES_ALL"));
         Response response = EventmanagerApiSteps.getDescriptionsOfAllDocumentTypes(SC_OK);
         checkJsonEquality("Проверить, что получаем описания всех типов документов", expectedResponse, response);
@@ -123,7 +125,7 @@ public class EventmanagerTests {
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Получить описания типа документа \"SUBSCRIPTION\"")
     @Description("Проверить, что получаем описания типа документов \"SUBSCRIPTION\"")
-    void getDescriptionsOfDocumentTypeSubscription() {
+    void getDescriptionsOfDocumentTypeSubscription() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("EVENTMANAGER_DOCUMENT_TYPES_ANY_DOCUMENT_TYPE_CODE"));
         Response response = EventmanagerApiSteps.getDescriptionsOfDocumentTypeSubscription("SUBSCRIPTION", SC_OK);
         checkJsonEquality("Проверить, что получаем описания типа документов \"SUBSCRIPTION\"",
@@ -137,7 +139,7 @@ public class EventmanagerTests {
     @Tags({@Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Получить документ \"SUBSCRIPTION\" с заданным идентификатором документа")
     @Description("Проверить, что получаем документ \"SUBSCRIPTION\" по заданному идентификатору")
-    void getDocumentGivenTypeById() {
+    void getDocumentGivenTypeById() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("EVENTMANAGER_DOCUMENT_ID_IDENTIFICATOR_RESPONSE"));
         Response response = getTheReceiveDocumentSpecifiedByIdentifier("SUBSCRIPTION",
                 getDocumentValue("EVENTMANAGER_DOCUMENT_SPECIFIED_BY_IDENTIFIER_ID"), 200);

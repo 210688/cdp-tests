@@ -12,7 +12,7 @@ import models.cdp.profileUser.UserAccountGroups;
 import models.cdp.profileUser.UserAttributes;
 import models.cdp.profileUser.UserGroups;
 
-
+import java.io.IOException;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
@@ -400,7 +400,7 @@ public class UserProfileSteps {
         });
     }
 
-    public static MdmListItem[] checkMinimumNumberOfUsers(int httpStatusCode) {
+    public static MdmListItem[] checkMinimumNumberOfUsers(int httpStatusCode) throws IOException {
         String requestMessage = readStringFromFile("filesForTests/mdm/requestBody/requestBody.json");
         return step("Проверить минимальное количество пользователей", () -> {
             Response response = givenServiceUser()

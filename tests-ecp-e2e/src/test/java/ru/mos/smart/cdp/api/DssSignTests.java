@@ -1,7 +1,6 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.dssign.DssSignApiSteps;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -11,6 +10,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
 
 import static api.steps.cdp.dssign.DssSignApiSteps.*;
 import static data.enums.ResponseFromServer.DOCUMENT_INFO;
@@ -82,7 +83,7 @@ public class DssSignTests {
     @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Изменить данные провайдера myDSS")
     @Description("Проверить, что изменены данные провайдера myDSS")
-    void changeMyDSSProviderDetails() throws JsonProcessingException {
+    void changeMyDSSProviderDetails() throws IOException {
         DssSignApiSteps.changeMyDSSProviderDetails(getDocumentValue("DSSSIGN_API_V1_USER_ID"), SC_OK);
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_USER_RESPONSE"));
         Response response = DssSignApiSteps.getUserById(getDocumentValue("DSSSIGN_API_V1_USER_ID"), SC_OK);
@@ -96,7 +97,7 @@ public class DssSignTests {
     @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Изменить провайдер")
     @Description("Проверить, что изменяется провайдер")
-    void changeProvider() throws JsonProcessingException {
+    void changeProvider() throws IOException {
         DssSignApiSteps.changeProvider(getDocumentValue("DSSSIGN_API_V1_ADMIN_ID"), SC_OK);
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_RESPONSE"));
         Response response = DssSignApiSteps.getProviderById(getDocumentValue("DSSSIGN_API_V1_ADMIN_ID"), SC_OK);
@@ -110,7 +111,7 @@ public class DssSignTests {
     @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Мой профиль для подписи")
     @Description("Проверить, что приходит мой профиль для подписи")
-    void mySignatureProfile() throws JsonProcessingException {
+    void mySignatureProfile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_PROFILE_RESPONSE"));
         Response response = DssSignApiSteps.mySignatureProfile(SC_OK);
         DssSignApiSteps.checkThatMyProfileIsComingForSignature(expectedResponse, response);

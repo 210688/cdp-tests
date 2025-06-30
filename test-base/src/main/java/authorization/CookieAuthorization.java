@@ -4,18 +4,17 @@ import io.restassured.response.ExtractableResponse;
 import io.restassured.response.Response;
 import models.user.LoadTestUser;
 import org.jsoup.Jsoup;
+import org.jsoup.nodes.Element;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeoutException;
+import java.util.concurrent.*;
 
 import static config.ConfigHelper.getWebUrl;
 import static io.restassured.RestAssured.given;
+import static io.restassured.http.ContentType.JSON;
 import static io.restassured.http.ContentType.URLENC;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static java.util.concurrent.TimeUnit.SECONDS;
@@ -35,18 +34,12 @@ public class CookieAuthorization {
     private static final String ACCEPT_LANGUAGE = "en-US,en;q=0.5";
     private static final String CONNECTION = "close";
     private static final String DNT = "1";
-    private static final String CONNECTION_UPGRADE = "Upgrade-Insecure-Requests";
+    private static final String MAIN = "main";
 
     private ExtractableResponse<Response> getAutocloseResponse() {
-        logger.debug("Отправим запрос для получения авто закрытия страницы");
-
+        logger.debug("Отправка запроса для получения страницы автозакрытия");
         return given()
-                .header("User-Agent", USER_AGENT)
-                .header("Accept", ACCEPT)
-                .header("Accept-Language", ACCEPT_LANGUAGE)
-                .header("Connection", CONNECTION)
-                .header("DNT", DNT)
-                .header("Connection", CONNECTION_UPGRADE)
+                .headers(createCommonHeaders())
                 .baseUri(getWebUrl())
                 .when()
                 .get("/autoclose.html")
@@ -54,89 +47,103 @@ public class CookieAuthorization {
                 .extract();
     }
 
-    //Получаем URL форму
     private String getRequestUrl(String pageSource) {
         logger.debug("Парсинг страницы для получения формы логина");
-        return Jsoup.parse(pageSource).select("#kc-form-login").first().attr("action");
+        Element form = Jsoup.parse(pageSource).select("#kc-form-login").first();
+        if (form == null) {
+            logger.error("Форма логина не найдена на странице");
+            throw new RuntimeException("Форма логина не найдена");
+        }
+        return form.attr("action");
     }
 
-    //Пользователь авторизуется с логином и паролем
     private Map<String, String> authorize(String login, String password) {
-        logger.info("Процесс авторизации пользователя: {}", login);
+        logger.info("Начало авторизации пользователя: {}", login);
 
-        var autocloseResponse = getAutocloseResponse();
-        var requestUrl = getRequestUrl(autocloseResponse.asString());
-        var autocloseCookies = autocloseResponse.cookies();
-        var formParams = Map.of("username", login, "password", password);
+        ExtractableResponse<Response> autocloseResponse = getAutocloseResponse();
+        Map<String, String> allCookies = new HashMap<>(autocloseResponse.cookies());
+        logger.debug("Первоначальные куки: {}", allCookies);
 
-        logger.debug("Отправить POST запрос с параметрами авторизации пользователя: {}", login);
+        String requestUrl = getRequestUrl(autocloseResponse.asString());
 
-        var response = given()
-                .cookies(autocloseCookies)
+        logger.debug("Отправка POST запроса для авторизации пользователя: {}", login);
+        ExtractableResponse<Response> authResponse = given()
+                .cookies(allCookies)
                 .contentType(URLENC)
-                .header("User-Agent", USER_AGENT)
-                .header("Accept", ACCEPT)
-                .header("Accept-Language", ACCEPT_LANGUAGE)
-                .header("Connection", CONNECTION)
-                .header("DNT", DNT)
-                .header("Connection", CONNECTION_UPGRADE)
-                .formParams(formParams)
+                .headers(createCommonHeaders())
+                .formParams("username", login, "password", password)
                 .when()
                 .post(requestUrl)
                 .then()
                 .extract();
 
-        var cookies = new HashMap<>(response.cookies());
-        cookies.putAll(given()
-                .header("User-Agent", USER_AGENT)
-                .header("Accept", ACCEPT)
-                .header("Accept-Language", ACCEPT_LANGUAGE)
-                .header("Connection", CONNECTION)
-                .header("DNT", DNT)
-                .header("Connection", CONNECTION_UPGRADE)
-                .when()
-                .redirects().follow(false)
-                .get(response.header("Location"))
-                .then()
-                .extract().cookies());
+        allCookies.putAll(authResponse.cookies());
+        logger.debug("Куки после авторизации: {}", allCookies);
 
-        logger.info("Пользователь {} успешно авторизовался", login);
-        return cookies;
+        if (authResponse.header("Location") != null) {
+            ExtractableResponse<Response> redirectResponse = given()
+                    .cookies(allCookies)
+                    .headers(createCommonHeaders())
+                    .redirects().follow(false)
+                    .when()
+                    .get(authResponse.header("Location"))
+                    .then()
+                    .extract();
+
+            allCookies.putAll(redirectResponse.cookies());
+            logger.debug("Куки после редиректа: {}", allCookies);
+        }
+
+        logger.info("Пользователь {} успешно авторизован", login);
+        return allCookies;
     }
 
-    //Получаем cookies для пользователя
-    public Map<String, String> getAuthCookie(String login, String password) throws InterruptedException, ExecutionException, TimeoutException {
+    public Map<String, String> getAuthCookie(String login, String password)
+            throws InterruptedException, ExecutionException, TimeoutException {
         logger.info("Запрос cookies для аутентификации пользователя: {}", login);
 
-        if (loginStatus.get(login) == null) {
+        if (!loginStatus.containsKey(login)) {
             loginStatus.put(login, "Started");
-            var future = CompletableFuture.supplyAsync(() -> authorize(login, password));
-            logger.debug("Запуск авторизации для пользователя {}", login);
-            authCookiesCollection.put(login, future.get(10, SECONDS));
-            loginStatus.put(login, "Done");
-            logger.debug("Авторизация для пользователя {} завершена", login);
+            try {
+                CompletableFuture<Map<String, String>> future = CompletableFuture.supplyAsync(
+                        () -> authorize(login, password));
+
+                Map<String, String> cookies = future.get(10, TimeUnit.SECONDS);
+                authCookiesCollection.put(login, cookies);
+                loginStatus.put(login, "Done");
+                return cookies;
+            } catch (Exception e) {
+                loginStatus.remove(login);
+                logger.error("Ошибка при авторизации пользователя {}", login, e);
+                throw e;
+            }
         }
 
         while ("Started".equals(loginStatus.get(login))) {
-            logger.debug("Ожидаем завершения авторизации для пользователя {}", login);
-            MILLISECONDS.sleep(100);
+            logger.debug("Ожидание завершения авторизации для {}", login);
+            TimeUnit.MILLISECONDS.sleep(100);
         }
 
-        return authCookiesCollection.computeIfAbsent(login, k -> {
-            try {
-                return authorize(login, password);
-            } catch (Exception e) {
-                logger.error("Ошибка при авторизации для пользователя {}", login, e);
-                throw new RuntimeException("Не удалось авторизоваться", e);
-            }
-        });
+        return authCookiesCollection.get(login);
     }
 
-    //Получаем cookies для авторизации пользователя для работы с Конструктором форм
     public Map<String, String> getLcsAuthCookie() throws InterruptedException, ExecutionException, TimeoutException {
-        logger.info("Запрос аутентификационных cookies для работы с Конструктором форм");
-        var user = new LoadTestUser(12);
+        logger.info("Запрос аутентификационных cookies для Конструктора форм");
+        LoadTestUser user = new LoadTestUser(12);
         return getAuthCookie(user.getLogin(), user.getPassword());
     }
-}
 
+    private Map<String, String> createCommonHeaders() {
+        Map<String, String> headers = new HashMap<>();
+        //headers.put("Namespace", "Main");
+        headers.put("Cache-Control", "no-cache, no-store, must-revalidate");
+        headers.put("Pragma", "no-cache");
+        headers.put("Expires", "0");
+        headers.put("User-Agent", USER_AGENT);
+        headers.put("Accept", ACCEPT);
+        headers.put("Accept-Language", ACCEPT_LANGUAGE);
+        headers.put("Connection", CONNECTION);
+        headers.put("DNT", DNT);
+        return headers;
+    }
+}

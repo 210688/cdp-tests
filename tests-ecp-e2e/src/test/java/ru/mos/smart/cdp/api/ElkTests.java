@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+
 import static api.steps.cdp.elk.ElkApiSteps.checkThatTheRequestIsProcessedByCode200;
 import static api.steps.cdp.elk.ElkApiSteps.checkTheResponseFromTheServer;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -45,7 +47,7 @@ public class ElkTests {
     @Tags({@Tag("positive"), @Tag("elk"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить описания всех типов документов")
     @Description("Проверить, что приходят описания всех типов документов")
-    void getDescriptionsOfAllDocumentTypes() {
+    void getDescriptionsOfAllDocumentTypes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ELK_DOCUMENT_TYPES_ALL"));
         Response response = ElkApiSteps.getDescriptionsOfAllDocumentTypes(SC_OK);
         checkJsonEquality("Проверить, что приходят описания всех типов документов",
@@ -58,7 +60,7 @@ public class ElkTests {
     @Tags({@Tag("positive"), @Tag("elk"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("miss")})
     @DisplayName("Получить описания типа документа \"MESSAGE\"")
     @Description("Проверить, что приходят описания типа документов \"MESSAGE\"")
-    void getDescriptionsOfDocumentTypeMessage() {
+    void getDescriptionsOfDocumentTypeMessage() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ELK_DOCUMENT_TYPES"));
         Response response = ElkApiSteps.getDescriptionsOfDocumentTypeMessage("MESSAGE", SC_OK);
         checkJsonEquality("Проверить, что приходят описания типа документов \"MESSAGE\"",

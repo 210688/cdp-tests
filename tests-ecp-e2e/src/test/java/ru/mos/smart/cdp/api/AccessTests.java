@@ -1,7 +1,6 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.access.AccessSteps;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
@@ -14,6 +13,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
 
 import static api.steps.cdp.access.AccessSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -83,7 +84,7 @@ public class AccessTests {
     @DisplayName("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch (частичное) через PUT")
     @Description("Проверить, что обновляются данные документа заданного типа со значением true с JSON Patch (частичное) через PUT")
     @ResourceValidation
-    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut() {
+    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_TRUE"));
         Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutTrue("REQUEST",
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
@@ -102,7 +103,7 @@ public class AccessTests {
             @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch (частичное) PATCH")
     @Description("Проверить, что обновляются данные документа заданного типа \"REQUEST\" через JSON Patch со значением false (частичное) PATCH")
-    void updateDocumentDataOfTheGivenTypeRequestViaJsonPatchPartialPatch() {
+    void updateDocumentDataOfTheGivenTypeRequestViaJsonPatchPartialPatch() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE"));
         Response response = AccessSteps.updateDocumentDataOfTheGivenTypeRequestViaJsonPatchPartialPatch
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
@@ -125,7 +126,7 @@ public class AccessTests {
             @Tag("platform")})
     @DisplayName("Обновить документ заданного типа \"REQUEST\"(полное)")
     @Description("Проверить, что обновляется документ заданного типа \"REQUEST\"(полное)")
-    void updateDocumentOfSpecifiedTypeRequestFull() {
+    void updateDocumentOfSpecifiedTypeRequestFull() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_RESPONSE"));
         Response response = AccessSteps.updateDocumentOfSpecifiedTypeRequestFull("REQUEST",
                 getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
@@ -149,7 +150,7 @@ public class AccessTests {
     @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\"")
     @Description("Проверить, что получаем поиск идентификатора \"4afa9c3f-56cb-49c6-a0ce-10dd0eff433a\" документов" +
             " заданного типа \"REQUEST\" по параметру \"json_data\"")
-    void searchForDocumentIdentifiersOfTheGivenTypeRequestByJsonNodes() {
+    void searchForDocumentIdentifiersOfTheGivenTypeRequestByJsonNodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_IDS_RESPONSE"));
         Response response = AccessSteps.searchForDocumentIdentifiersOfTheGivenTypeRequestByJsonNodes("REQUEST", SC_OK);
         checkJsonEquality("Проверить, что получаем поиск идентификатора" +
@@ -166,7 +167,7 @@ public class AccessTests {
     @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON")
     @Description("Получить поиск документов заданного типа \"REQUEST\" по узлам JSON")
     @ResourceValidation
-    void searchForDocumentsOfTheGivenTypeRequestByJsonNodes() {
+    void searchForDocumentsOfTheGivenTypeRequestByJsonNodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_RESPONSE"));
         Response response = AccessSteps.searchForDocumentsOfTheGivenTypeRequestByJsonNodes("REQUEST", SC_OK);
         checkJsonEquality("Получить поиск документов заданного типа \"REQUEST\" по узлам JSON",
@@ -181,7 +182,7 @@ public class AccessTests {
             @Tag("platform")})
     @DisplayName("Получить описание типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"")
     @Description("Проверить получение описания типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"")
-    void getDescriptionAllTypesOfDocumentsAccess (){
+    void getDescriptionAllTypesOfDocumentsAccess () throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = AccessSteps.getDescriptionAllTypesOfDocumentsAccess(SC_OK);
         checkJsonEquality("Проверить получение описания типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"",
@@ -195,7 +196,7 @@ public class AccessTests {
             @Tag("platform")})
     @DisplayName("Получить описание типа документа \"REQUEST\" по сервису \"ACCESS\"")
     @Description("Проверить получение описания типа документа \"REQUEST\" по сервису \"ACCESS\"")
-    void getDescriptionOfDocumentTypeAccess (){
+    void getDescriptionOfDocumentTypeAccess () throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_DOCUMENT_TYPES_REQUEST_RESPONSE"));
         Response response = AccessSteps.getDescriptionOfDocumentTypeAccess(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"REQUEST\" по сервису \"ACCESS\"",

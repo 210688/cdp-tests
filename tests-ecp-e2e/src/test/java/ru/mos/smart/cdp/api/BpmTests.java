@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+
 import static api.steps.cdp.bpm.BpmApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
@@ -30,7 +32,7 @@ public class BpmTests {
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
     @DisplayName("Список задач пользователя, учитывая делегирование")
     @Description("Проверить получение конкретной задачи в списке всех задач пользователя (с учётом делегирования)")
-    void userTasksConsideringDelegation() {
+    void userTasksConsideringDelegation() throws IOException {
         String login = "auth_test";
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_USER_TASKS_ID_RESPONSE"));
         Response response = getUserTasksAreComingTakingIntoAccountDelegation(login, SC_OK);
@@ -50,7 +52,7 @@ public class BpmTests {
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Взять задачу в работу")
     @Description("Проверить, что задача берётся в работу")
-    void takeOnTheTask() {
+    void takeOnTheTask() throws IOException {
         assignATaskToAUser(getDocumentValue("BPM_TASK_ID"), SC_OK);
         Response response = takeTheTaskIntoWorkAccordingToTheProcess(getDocumentValue("BPM_TASK_ID_TAKEON"), SC_OK);
         checkResponseNotNull(response);
@@ -82,7 +84,7 @@ public class BpmTests {
             @Tag("platform")})
     @DisplayName("Получить версии БП по ключу определения БП")
     @Description("Проверить, что приходят версии БП по ключу определения БП")
-    void getBpVersionsByBpDefinitionKey() {
+    void getBpVersionsByBpDefinitionKey() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_VERSIONS_INFO_RESPONSE"));
         Response response = BpmApiSteps.getBpVersionsByBpDefinitionKey(SC_OK);
         checkJsonEquality("Проверить, что приходят версии БП по ключу определения БП", expectedResponse, response);
@@ -96,7 +98,7 @@ public class BpmTests {
             @Tag("platform")})
     @DisplayName("Получить БП по идентификатору определения БП")
     @Description("Проверить, что получаем БП по идентификатору определения БП(напр. demo_Demo_prc:6:40014)")
-    void getBpByBpDefinitionId() {
+    void getBpByBpDefinitionId() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_INFO_ID_RESPONSE"));
         Response response = BpmApiSteps.getBpByBpDefinitionId(getDocumentValue("BPM_BP_DEFINITIONS_INFO_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем БП по идентификатору определения БП(напр. demo_Demo_prc:6:40014)", expectedResponse, response);
@@ -110,7 +112,7 @@ public class BpmTests {
             @Tag("platform")})
     @DisplayName("Получить BPMN-описания БП по идентификатору определения БП")
     @Description("Проверить, что получаем BPMN-описания БП по идентификатору определения БП(напр. demo_Demo_prc:6:40014)")
-    void getBpmnDescriptionsOfABpByBpDefinitionId() {
+    void getBpmnDescriptionsOfABpByBpDefinitionId() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_BPMN_ID_RESPONSE"));
         Response response = BpmApiSteps.getBpmnDescriptionsOfABpByBpDefinitionId(getDocumentValue("BPM_BP_DEFINITIONS_BPMN_ID"), SC_OK);
         checkXmlEquality("Проверить, что получаем BPMN-описания БП по идентификатору определения БП(напр. demo_Demo_prc:6:40014)", expectedResponse, response);
@@ -123,7 +125,7 @@ public class BpmTests {
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Обновить список разрешенных префиксов БП из МДМ")
     @Description("Проверить, что обновляется список разрешенных префиксов БП из МДМ")
-    void updateListOfAllowedBpPrefixesFromMdm() {
+    void updateListOfAllowedBpPrefixesFromMdm() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_PREFIXES_RELOAD_RESPONSE"));
         Response response = BpmApiSteps.updateListOfAllowedBpPrefixesFromMdm(SC_OK);
         checkJsonEquality("Проверить, что обновляется список разрешенных префиксов БП из МДМ",
@@ -139,7 +141,7 @@ public class BpmTests {
             @Tag("platform")})
     @DisplayName("Поиск БП по части ключа \"sysreg_Libs\" (возвращает последние версии)")
     @Description("Проверить, что если ввести часть ключа БП \"sysreg_Libs\" то приходит информация о самом БП")
-    void searchForBpByPartOfTheKeySysregLibsReturnsTheLatestVersions() {
+    void searchForBpByPartOfTheKeySysregLibsReturnsTheLatestVersions() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_QUERY_RESPONSE"));
         Response response = BpmApiSteps.searchForBpByPartOfTheKeySysregLibsReturnsTheLatestVersions("sysreg_Libs", SC_OK);
         checkJsonEquality("Проверить, что если ввести часть ключа БП \"sysreg_Libs\" то приходит информация о самом БП",

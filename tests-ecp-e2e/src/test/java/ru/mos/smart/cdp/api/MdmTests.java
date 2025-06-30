@@ -16,10 +16,9 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
 
-
+import java.io.IOException;
 import java.util.List;
 
-import static api.steps.cdp.mail.MailSteps.checkMessageFromServer;
 import static api.steps.cdp.mdm.MdmSteps.*;
 import static api.steps.cdp.mdm.UsersCountApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -78,7 +77,7 @@ public class MdmTests {
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("access"), @Tag("platform")})
     @DisplayName("Сохранить и удалить элемент по коду")
     @Description("Проверить, что происходит сохранение и удаление элемента по коду")
-    void saveAndDeleteElementByCode() {
+    void saveAndDeleteElementByCode() throws IOException {
         String expectedResponse = "OK";
         Response response = saveItem(SC_OK);
         checkThatTheRequestIsSavedElementAndComesInTheResponseOk(response, expectedResponse);
@@ -132,7 +131,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Инкрементальный экспорт справочника")
     @Description("Проверить, что происходит инкрементальный экспорт справочника")
-    void incrementalExportOfTheDirectory() {
+    void incrementalExportOfTheDirectory() throws IOException {
         String expectedResponses = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_INCREMENT_RESPONSE"));
         Response response = UsersCountApiSteps.incrementalExportOfTheDirectory(SC_OK);
         checkThatIncrementalExportOfTheDirectoryOccurs(expectedResponses, response);
@@ -161,7 +160,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Поиск пользователей по группе, департаменту и должности")
     @Description("Проверить, что происходит поиск пользователей по группе, департаменту и должности")
-    void searchUsersByGroupDepartmentAndPosition() {
+    void searchUsersByGroupDepartmentAndPosition() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_RESPONSE"));
         Response response = UsersCountApiSteps.searchUsersByGroupDepartmentAndPosition("KRLB",
                 "тестовая учетная запись  мэп для автотестов", SC_OK);
@@ -177,7 +176,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Поиск пользователей по логину \"test_regression\"")
     @Description("Проверить, что происходит поиск пользователей по логину \"test_regression\"")
-    void searchForUsersByLogin() {
+    void searchForUsersByLogin() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_FILTER_RESPONSE"));
         Response response = UsersCountApiSteps.searchForUsersByLogin(List.of("test_regression"), SC_OK);
         checkJsonEquality("Проверить, что происходит поиск пользователей по логину \"test_regression\"", expectedResponse, response);
@@ -191,7 +190,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Поиск пользователей по логину \"test_regression\" v2")
     @Description("Проверить, что происходит поиск пользователей по логину \"test_regression\" v2")
-    void searchForUsersByLoginV2() {
+    void searchForUsersByLoginV2() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V2_USERS_FILTER_RESPONSE"));
         Response response = UsersCountApiSteps.searchForUsersByLoginV2(List.of("test_regression"), SC_OK);
         checkJsonEquality("Проверить, что происходит поиск пользователей по логину \"test_regression\" v2", expectedResponse, response);
@@ -205,7 +204,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Поиск пользователей по параметрам")
     @Description("Проверить, что происходит поиск пользователей по параметрам")
-    void searchUsersByParameters() {
+    void searchUsersByParameters() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_PARAMETRS_RESPONSE"));
         Response response = UsersCountApiSteps.searchUsersByParameters(SC_OK);
         checkJsonEquality("Проверить, что происходит поиск пользователей по параметрам", expectedResponse, response);
@@ -219,7 +218,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Поиск пользователей по параметрам v2")
     @Description("Проверить, что происходит поиск пользователей по параметрам v2")
-    void searchUsersByParametersV2() {
+    void searchUsersByParametersV2() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V2_USERS_PARAMETRS_RESPONSE"));
         Response response = UsersCountApiSteps.searchUsersByParametersV2(SC_OK);
         checkJsonEquality("Проверить, что происходит поиск пользователей по параметрам v2", expectedResponse, response);
@@ -233,7 +232,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Поиск элементов справочника \"autotests24\"")
     @Description("Проверить, что происходит поиск элементов справочника \"autotests24\"")
-    void searchForElementsOfTheDirectoryAutotests24() {
+    void searchForElementsOfTheDirectoryAutotests24() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_ELEMENTS_RESPONSE"));
         Response response = UsersCountApiSteps.searchForElementsOfTheDirectoryAutotests24("autotests24", SC_OK);
         checkJsonEquality("Проверить, что происходит поиск элементов справочника \"autotests24\"",
@@ -249,7 +248,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Поиск списка справочника \"AUTOTEST\" по параметрам (иерархические/неиерархические/все)")
     @Description("Проверить, что происходит поиск списка справочника \"AUTOTEST\" по параметрам (иерархические/неиерархические/все)")
-    void searchTheListOfTheAutotestDirectoryByParameters() {
+    void searchTheListOfTheAutotestDirectoryByParameters() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_META_DICT_RESPONSE"));
         Response response = UsersCountApiSteps.searchTheListOfTheAutotestDirectoryByParameters("AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что происходит поиск списка справочника \"AUTOTEST\" по параметрам" +
@@ -265,7 +264,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Поиск элементов в справочнике \"autotests24\" по идентификатору")
     @Description("Проверить, что происходит поиск элементов в справочнике \"autotests24\" по идентификатору")
-    void searchForElementsInTheAutotests24DirectoryByIdentifiers() {
+    void searchForElementsInTheAutotests24DirectoryByIdentifiers() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS_RESPONSE"));
         Response response = UsersCountApiSteps.searchForElementsInTheAutotests24DirectoryByIdentifiers
                 (List.of(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS")), "autotests24", SC_OK);
@@ -281,7 +280,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Поиск элементов в справочнике \"autotests24\" по идентификатору v2")
     @Description("Проверить, что происходит поиск элементов в справочнике \"autotests24\" по идентификатору v2")
-    void searchForElementsInTheAutotests24DirectoryByIdentifiersV2() {
+    void searchForElementsInTheAutotests24DirectoryByIdentifiersV2() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS_RESPONSE"));
         Response response = UsersCountApiSteps.searchForElementsInTheAutotests24DirectoryByIdentifiersV2
                 (List.of(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS")), "autotests24", SC_OK);
@@ -313,7 +312,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Поиск групп по ID")
     @Description("Получить поиск групп по ID")
-    void searchGroupsById() {
+    void searchGroupsById() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_GROUPS_RESPONSE"));
         Response response = UsersCountApiSteps.searchGroupsById(List.of("SYS_COMMON_ACCESS"), SC_OK);
         checkJsonEquality("Получить поиск групп по ID",
@@ -328,7 +327,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Поиск групп по ID через метод GET")
     @Description("Проверить, что получаем поиск групп по ID через метод GET")
-    void searchGroupsByIdViaGetMethod() {
+    void searchGroupsByIdViaGetMethod() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_GROUP_RESPONSE"));
         Response response = UsersCountApiSteps.searchGroupsByIdViaGetMethod("SYS_COMMON_ACCESS", SC_OK);
         checkThatWeGetASearchForGroupsByIdViaTheGetMethod(expectedResponse, response);

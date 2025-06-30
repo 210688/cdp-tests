@@ -16,19 +16,18 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 import static config.ConfigHelper.getWebSecureUrl;
 import static config.ConfigHelper.getWebUrl;
 import static helpers.AllureAttachments.attachScreenshot;
-import static helpers.EnvironmentHelper.IS_PROD;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
 import static java.time.Duration.ofMinutes;
 import static java.time.Duration.ofSeconds;
 import static org.junit.jupiter.api.Assertions.fail;
-
+import static utils.TimeoutProviderForDifferentEnvironments.isProd;
 
 
 public class LoginPage {
     public static LoginSmsVerificationPage loginSmsVerificationPage = new LoginSmsVerificationPage();
     private static final String redirectUrl = getWebUrl();
-    private static final int waitTime = IS_PROD ? 90 : 80;
+    private static final int waitTime = isProd ? 90 : 80;
     private static final SelenideElement
             usernameInput = $("#username"),
             loginInput = $("#login"),
