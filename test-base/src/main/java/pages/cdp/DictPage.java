@@ -159,7 +159,7 @@ public class DictPage {
     public DictPage checkSearchDict(Dicts dictName) {
         listSystemDict
                 .findBy(text((dictName.getName())))
-                .shouldBe(visible);
+                .shouldBe(visible, ofSeconds(15));
         return this;
     }
 
