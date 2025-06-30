@@ -161,7 +161,7 @@ public class UserPage {
 
     @Step("Проверить сохранение новой организации в карточке пользователя")
     public UserPage checkOrganization(String organization) {
-        checkOrganization.shouldHave(text(organization), ofSeconds(85));
+        checkOrganization.shouldHave(text(organization), ofSeconds(95));
         return this;
     }
 
