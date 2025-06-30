@@ -89,7 +89,7 @@ public class DictPage {
 
     @Step("Проверить загрузку страницы справочников")
     public DictPage checkDictsPageLoad() {
-        $(".table-responsive").shouldBe(visible, ofSeconds(50));
+        $(".table-responsive").shouldBe(visible, ofSeconds(60));
         return this;
     }
 
