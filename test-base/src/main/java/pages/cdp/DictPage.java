@@ -157,9 +157,10 @@ public class DictPage {
 
     @Step("Проверить, что справочник \"{dictName}\" отображается в результатах поиска")
     public DictPage checkSearchDict(Dicts dictName) {
+        sleep(10000);
         listSystemDict
                 .findBy(text((dictName.getName())))
-                .shouldBe(visible, ofSeconds(15));
+                .shouldBe(visible);
         return this;
     }
 
