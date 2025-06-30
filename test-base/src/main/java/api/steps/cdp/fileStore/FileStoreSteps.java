@@ -168,10 +168,8 @@ public class FileStoreSteps {
                     .multiPart("file", file)
                     .multiPart("metadata", fileAttributes, "application/json")
                     .queryParams(params)
-                    .log().all()
                     .post("filestore" + createFileEndpoint)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(FilesInfoWrapperResponse.class);

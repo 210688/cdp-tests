@@ -50,7 +50,6 @@ public class BpmApiSteps {
             Response response = givenAuthUser()
                     .post(endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -93,7 +92,6 @@ public class BpmApiSteps {
             Response response = givenAuthUser()
                     .post(endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -155,7 +153,6 @@ public class BpmApiSteps {
             Response response = givenServiceUser()
                     .post(endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -169,7 +166,6 @@ public class BpmApiSteps {
             Response response = givenAuthUser()
                     .get(endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
