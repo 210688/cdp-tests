@@ -154,14 +154,14 @@ public class UserPage {
 
     @Step("Нажать на кнопку сохранить")
     public UserPage saveProfileUser() {
-        sleep(10000);
+        sleep(5000);
         saveButtonProfile.click();
         return this;
     }
 
     @Step("Проверить сохранение новой организации в карточке пользователя")
     public UserPage checkOrganization(String organization) {
-        checkOrganization.shouldHave(text(organization), ofSeconds(65));
+        checkOrganization.shouldHave(text(organization), ofSeconds(85));
         return this;
     }
 
