@@ -199,6 +199,7 @@ public class UserProfileTest extends CdpTestBase {
 
     @Test
     @Defect({"https://itpm.mos.ru/browse/CDP-1437"})
+    @Comment("На проде нельзя создавать бп")
     @OnPreprodAndStageOnly
     @AllureId("21518")
     @Owner("Gordienko")
