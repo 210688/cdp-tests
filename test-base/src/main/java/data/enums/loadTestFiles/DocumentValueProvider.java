@@ -36,7 +36,7 @@ public class DocumentValueProvider {
         stageValues.put("ROLE_NAME", "filesForTests/access/stage/availableForTSRolesList.json");
         stageValues.put("USERPROFILE_LOG_BY_LOGIN", "filesForTests/userprofile/stage/responseBody.json");
         stageValues.put("EGRN_EXTRACT_REALTY_DATA", "filesForTests/bus/egrnExtractRealty_stage.txt");
-        stageValues.put("ERKNM_ID_DOCUMENT", "0827773c-f8cf-4be4-b3f1-3e8a6d7ca6fe");
+        stageValues.put("ERKNM_ID_DOCUMENT", "1f9798b2-d946-4537-965a-db8f661911ce");
         stageValues.put("MESSAGE_FOR_PGU", "filesForTests/bus/PguUpload.txt");
         stageValues.put("RNIP_CHARGE_CONTROLLER", "filesForTests/rnip/charge-controller/stage/responseBody.json");
         stageValues.put("EXEL_CONFIG_CONTROLLER", "filesForTests/exelimport/excel-config-controller/stage/responseBody.json");
