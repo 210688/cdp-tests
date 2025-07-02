@@ -34,13 +34,18 @@ public class FeedbackTests extends CdpTestBase {
     @DisplayName("Возможность инициировать обращение в техническую поддержку.")
     @Description("Проверить, что отправляется письмо в тех поддержку")
     void SupportRequestForward() {
-        sidebarPage.clickSidebarMenu(SERVICES_AND_FUNCTION)
+        sidebarPage
+                .clickSidebarMenu(SERVICES_AND_FUNCTION)
                 .goToSubMenu(SERVICES_AND_FUNCTION, OPPORTUNITIES);
-        actionsPage.openToBusinessProcess(FEEDBACK_FORM);
-        feedbackPage.fillTypeOfRequest();
-        feedbackPage.fillSubjectField();
-        feedbackPage.fillInTheDetailedDescriptionField();
-        feedbackPage.fillErrorPageLinkField();
+        actionsPage
+                .openToBusinessProcess(FEEDBACK_FORM);
+        feedbackPage.
+                fillTypeOfRequest()
+                .fillSubjectField()
+                .fillInTheDetailedDescriptionField()
+                .fillErrorPageLinkField()
+                .checkThatTheLetterWasSentSuccessfully();
+
     }
 }
 
