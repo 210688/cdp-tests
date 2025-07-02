@@ -1,6 +1,5 @@
 package data.enums.loadTestFiles;
 
-import api.steps.cdp.catalogs.CatalogSteps;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -307,7 +306,7 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_REQUEST_RENAME", "filesForTests/filestore/v2_folder_rename/request_rename/request.json");
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_RESPONSE_RENAME", "filesForTests/filestore/v2_folder_rename/response_rename/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID", "5b199005-7e68-4e31-a65e-f9090d2cd3de");
-        stageValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "bdb654c7-6777-4fa0-b84a-34c5389923b0");
+        stageValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "11b5616e-2627-4bfc-8dae-4205b5c14fc7");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_RESPONSE", "filesForTests/filestore/v2_folder_move/response/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE_NOT", "filesForTests/filestore/v2_folder_move/not_response_move/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_RESPONSE_API", "filesForTests/filestore/v2_folder_move/response_api/stage/response.json");
@@ -949,6 +948,7 @@ public class DocumentValueProvider {
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
     }
+
     public static File getTempFileFromResource(String resourcePath) throws IOException {
         InputStream inputStream = DocumentValueProvider.class.getClassLoader().getResourceAsStream(resourcePath);
         if (inputStream == null) {
@@ -959,6 +959,7 @@ public class DocumentValueProvider {
         Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
         return tempFile;
     }
+
     public static String getDocumentValue(String key) {
         String environmentKey = getCurrentEnvironmentKey();
         return documentValuesMap.getOrDefault(environmentKey, emptyMap())
@@ -966,16 +967,17 @@ public class DocumentValueProvider {
     }
 
     private static String getCurrentEnvironmentKey() {
-        if (IS_STAGE) {
+        if (isStage()) {
             logOnce("STAGE");
             return "STAGE";
-        } else if (IS_PREPROD) {
+        } else if (isPreprod()) {
             logOnce("PREPROD");
             return "PREPROD";
-        } else if (IS_PROD) {
+        } else if (isProd()) {
             logOnce("PROD");
             return "PROD";
         }
+
         if (loggedEnvironment == null) {
             logger.warn("Неизвестное окружение, возвращаем значение по умолчанию.");
             loggedEnvironment = "UNKNOWN_ENVIRONMENT";

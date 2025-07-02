@@ -13,6 +13,8 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+
 import static api.steps.cdp.erknm.ErknmApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
@@ -92,7 +94,7 @@ public class ErknmTests {
             @Tag("catalog-register"), @Tag("platform")})
     @DisplayName("Получить описания всех типов документов")
     @Description("Проверить, что получаем описания всех типов документов")
-    void getDescriptionsOfAllDocumentTypes() {
+    void getDescriptionsOfAllDocumentTypes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ERHNM_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = ErknmApiSteps.getDescriptionsOfAllDocumentTypes(SC_OK);
         checkJsonEquality("Проверить, что получаем описания всех типов документов",
@@ -107,7 +109,7 @@ public class ErknmTests {
             @Tag("catalog-register"), @Tag("platform")})
     @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору")
     @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору \"9c15804a-3b2c-49e3-805e-8e632abce9bd\"")
-    void getADocumentOfTheSpecifiedTypeRequestByIdentifier() {
+    void getADocumentOfTheSpecifiedTypeRequestByIdentifier() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ERHNM_CRUD_FETCH_ID_RESPONSE"));
         Response response = ErknmApiSteps.getADocumentOfTheSpecifiedTypeRequestByIdentifier
                 ("REQUEST", getDocumentValue("ERHNM_CRUD_FETCH_ID"), SC_OK);

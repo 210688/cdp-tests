@@ -4,15 +4,16 @@ import api.steps.cdp.solr.SolrSteps;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.search.GeneralSearchRequest;
+import models.cdp.search.SearchData;
+import models.cdp.solr.CoresAndTypes;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import models.cdp.search.GeneralSearchRequest;
-import models.cdp.search.SearchData;
-import models.cdp.solr.CoresAndTypes;
 import utils.FileDownloadManager;
 
+import java.io.IOException;
 import java.util.List;
 
 import static api.steps.cdp.solr.SolrSteps.*;
@@ -112,7 +113,7 @@ public class SearchTests {
     @DisplayName("Запрос через синтаксис \"*БСА* AND *Лужники*\" подсистемы поиска DRONE")
     @Description("Проверить, что возвращаются результаты поиска")
     @Link("https://smart-predprod.mos.ru/app/sys/search/swagger-ui.html#/search-controller/querySearchUsingPOST")
-    void querySearchInSolr() {
+    void querySearchInSolr() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("QUERY_SEARCH_SOLR_RESPONSE"));
         GeneralSearchRequest searchRequest = GeneralSearchRequest.builder()
                 .sort("flyby_date desc")
@@ -134,7 +135,7 @@ public class SearchTests {
     @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp")})
     @DisplayName("Поиск документов по типу \"USERPROFILE\" и идентификатору")
     @Description("Проверить, что получаем поиск документов по типу \"USERPROFILE\" и идентификатору")
-    void searchDocumentsByTypeUserprofileAndIdentifier() {
+    void searchDocumentsByTypeUserprofileAndIdentifier() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SEARCH_V1_SOLR_BY_IDS_RESPONSE"));
         Response response = SolrSteps.searchDocumentsByTypeUserprofileAndIdentifier(SC_OK);
         checkJsonEquality("Проверить, что получаем поиск документов по типу \"USERPROFILE\" и идентификатору",

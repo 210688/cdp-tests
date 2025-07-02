@@ -16,7 +16,6 @@ import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.*;
 import static data.endpoints.ChedEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-
 import static data.enums.loadTestFiles.DocumentValueProvider.getTempFileFromResource;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;

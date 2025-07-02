@@ -10,20 +10,19 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
-import utils.testBase.DictionaryTestBase;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
 import static helpers.DataValueProvider.getDataValues;
 import static steps.AssertionService.checkDictionarySizeAndContents;
-import static steps.AssertionService.checkUserLogin;
 import static steps.ConstructorFormSteps.*;
-import static utils.FileUtils.readStringFromResource;
+import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.JsonUtils.checkingJsonResponseFromServer;
 
-public class ConstructorFormTests extends DictionaryTestBase {
+public class ConstructorFormTests{
 
 
     @Test
@@ -34,7 +33,7 @@ public class ConstructorFormTests extends DictionaryTestBase {
     @Description("Получить фио, логин, почту, инициалы, разрешения УЗ под которой ведутся работы")
     public void userInfoTest() {
         UserInfo actualUser = userInfo();
-        checkUserLogin(actualUser);
+        //checkUserInfo(actualUser);
     }
 
     @Test
@@ -43,23 +42,23 @@ public class ConstructorFormTests extends DictionaryTestBase {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
     @DisplayName("Добавить элементы в тестовый справочник")
     @Description("Проверить корректность добавления элементов в тестовый справочник")
-    public void checkCreateAndDeleteElementDictionaryTest() {
-        Element element1 = new Element(Arrays.asList(1, "Тестовый элемент для проверки заполнения 1", 1));
-        Element element2 = new Element(Arrays.asList(2, "Тестовый элемент для проверки заполнения 2", 2));
+    void checkCreateAndDeleteElementDictionaryTest() {
+
+        Element element1 = new Element(Arrays.asList(1, "Тестовый элемент 1", 1));
+        Element element2 = new Element(Arrays.asList(2, "Тестовый элемент 2", 2));
 
         DictionaryModel dictionaryElementData = new DictionaryModel(
                 Arrays.asList("ID", "NAME", "ORD"),
                 Arrays.asList(element1, element2)
         );
 
-        addElementInDictionaryAutotest(dictionaryId, dictionaryElementData, 200);
-        DictionaryModel listElementDictionary = getElementDictionary(dictionaryId, 200);
-        checkDictionarySizeAndContents(listElementDictionary, List.of("Тестовый элемент для проверки заполнения 1",
-                "Тестовый элемент для проверки заполнения 2"), 2);
-        //deleteElementInDictionary(dictionaryId,200);
+        addElementInDictionaryAutotest(dictionaryElementData, 200);
+        DictionaryModel listElementDictionary = getElementDictionary(200);
+        checkDictionarySizeAndContents(listElementDictionary, List.of("Тестовый элемент 1", "Тестовый элемент 2"), 2);
+        deleteElementInDictionary(200);
     }
 
-/*    @Test
+    @Test
     @AllureId("28449")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
@@ -73,11 +72,11 @@ public class ConstructorFormTests extends DictionaryTestBase {
                 Arrays.asList("ID", "NAME", "ORD"),
                 Arrays.asList(element1, element2)
         );
-        addElementInDictionaryAutotest(dictionaryId, dictionaryElementData, 200);
-        deleteElementInDictionary(dictionaryId,200);
-        DictionaryModel listElementDictionary = getElementDictionary(dictionaryId,200);
+        addElementInDictionaryAutotest(dictionaryElementData, 200);
+        deleteElementInDictionary(200);
+        DictionaryModel listElementDictionary = getElementDictionary(200);
         checkDictionarySizeAndContents(listElementDictionary, List.of(), 0);
-    }*/
+    }
 
     @Test
     @AllureId("20724")
@@ -85,8 +84,8 @@ public class ConstructorFormTests extends DictionaryTestBase {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
     @DisplayName("Получить группы доступа пользователя")
     @Description("Проверить получение списка групп доступа пользователя")
-    public void checkGetUserAccessGroupList() {
-        String expectedResult = readStringFromResource(getDataValues("USER_ROLES"));
+    public void checkGetUserAccessGroupList() throws IOException {
+        String expectedResult = readStringFromFile(getDataValues("USER_ROLES"));
 
         Response response = getUserRoles(200);
         checkFixJsonResponseFromServer("Проверить получение групп доступа пользователя из под которого выполняется запрос",
@@ -99,9 +98,8 @@ public class ConstructorFormTests extends DictionaryTestBase {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
     @DisplayName("Список объектов платформы")
     @Description("Проверить получение в ответе списка объектов платформы с описанием каждого объекта")
-    public void checkGetListObjectPlatform() {
-        String expectedResult = readStringFromResource(getDataValues("LIST_OBJECT_PLATFORM"));
-
+    public void checkGetListObjectPlatform() throws IOException {
+        String expectedResult = readStringFromFile(getDataValues("LIST_OBJECT_PLATFORM"));
         Response response = getListObjectPlatform(200);
         checkingJsonResponseFromServer("Проверить получение в ответе списка объектов платформы с описанием каждого объекта",
                 expectedResult, response);

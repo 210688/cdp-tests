@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -26,7 +27,7 @@ public class IdpReg {
     @Tags({@Tag("positive"), @Tag("idp-reg"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Первый поток входа в систему")
     @Description("Проверить, что происходит первый поток входа в систему")
-    void firstLoginFlow() {
+    void firstLoginFlow() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("IDP_REG_FIRST_LOGIN_FLOW_RESPONSE"));
         Response response = IdpRegApiSteps.firstLoginFlow(SC_OK);
         IdpRegApiSteps.checkThatTheFirstLoginFlowIsHappening(expectedResponse, response);

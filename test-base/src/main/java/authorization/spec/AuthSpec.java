@@ -14,8 +14,7 @@ import static authorization.TokenProvider.getBearerTokenForUser;
 import static authorization.spec.config.RestAssuredBaseSpec.baseSpec;
 import static config.ConfigHelper.getApplicationUrl;
 import static config.ConfigHelper.getWebUrl;
-import static data.enums.TestUser.AUTH_USER;
-import static data.enums.TestUser.SERVICE_USER;
+import static data.enums.TestUser.*;
 import static io.restassured.RestAssured.given;
 import static io.restassured.filter.log.LogDetail.*;
 import static io.restassured.http.ContentType.JSON;
@@ -25,6 +24,7 @@ import static io.restassured.http.ContentType.MULTIPART;
 public class AuthSpec {
 
     public static final String APPLICATION_URL = getApplicationUrl();
+    public static final String WEB_URL = getWebUrl();
     private static final String AUTHORIZATION_HEADER = "Authorization";
 
     private static RequestSpecification specServiceUser;
@@ -75,7 +75,7 @@ public class AuthSpec {
 
     /**
      * Возвращает спецификацию запроса с авторизацией сервисного пользователя.
-     * Можно использовать для вызовов, где требуется токен сервисного юзера, c contentType MULTIPART.
+     * Можно использовать для вызовов, где требуется токен юзера, c contentType MULTIPART.
      *
      * @return спецификация запроса с авторизацией
      */
