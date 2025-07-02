@@ -608,10 +608,12 @@ public class FileStoreTest {
                 getDocumentValue("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID"), SC_OK);
         checkJsonEquality("Проверить, что происходит перемещение из папки \"ok\" в папку \"ok1\"",
                 expectedResponse, response);
-        ServerErrorMessage responses = FileStoreSteps.moveFolderToAnotherFolderError(
+        String expectedResponses = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_RESPONSE_NOT"));
+        Response responses = FileStoreSteps.moveFolderToAnotherFolder(
                 getDocumentValue("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID"), "AUTOTEST",
                 getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), SC_INTERNAL_SERVER_ERROR);
-        checkErrorServerMessage(responses, "Ошибка при перемещении папки bc83f805-4f89-40cc-bdad-2e4ebfd30393 в a323da39-d453-450a-b586-32e5e5d0d2a5");
+        checkJsonEquality("Проверить, что не происходит перемещение из папки \"ok1\" в папку \"ok\"",
+                expectedResponses, responses);
     }
 
     @Test

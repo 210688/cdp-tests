@@ -896,19 +896,6 @@ public class FileStoreSteps {
         });
     }
 
-    public static ServerErrorMessage moveFolderToAnotherFolderError(String folderId, String systemCode, String targetFolderId, int httpStatusCode) {
-        return step("Переместить существующую папку в новую папку", () -> {
-            String url = format("%s/%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_MOVE_FOLDER.getUrl(), folderId, targetFolderId, systemCode);
-            Response response = givenServiceUser()
-                    .post(url)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(ServerErrorMessage.class);
-        });
-    }
-
     public static Response createFolderApi(FolderAttributes attributesFilestore, String systemCode, int httpStatusCode) {
         return step("Создать папку folder", () -> {
             String url = format("%s/?systemCode=%s", FILESTORE_V2_FOLDER_CREATE_FOLDER, systemCode);
