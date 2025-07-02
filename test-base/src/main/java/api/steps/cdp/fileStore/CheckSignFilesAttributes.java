@@ -1,15 +1,13 @@
 package api.steps.cdp.fileStore;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.filestore.sign.ExpectedCertData;
 import models.cdp.filestore.sign.attributes.CertAttrsItem;
 import models.cdp.filestore.sign.infoForSign.SignAttrResponse;
-import org.assertj.core.api.SoftAssertions;
 
-
-import java.io.File;
 import java.io.IOException;
 
 import static io.qameta.allure.Allure.step;
@@ -21,29 +19,27 @@ import static utils.SoftAssertUtils.softAssertions;
 public class CheckSignFilesAttributes {
 
     public static void checkSignData(CertAttrsItem certAttrsItem, ExpectedCertData expectedData) {
-        SoftAssertions softAssertions = new SoftAssertions();
 
         step("Проверить данные сертификата", () -> {
-            softAssertions.assertThat(certAttrsItem.getCertSerialNumber())
+            softAssertions().assertThat(certAttrsItem.getCertSerialNumber())
                     .as("Серийный номер сертификата")
                     .isEqualTo(expectedData.getCertSerialNumber());
-            softAssertions.assertThat(certAttrsItem.getCertThumbprint())
+            softAssertions().assertThat(certAttrsItem.getCertThumbprint())
                     .as("Отпечаток сертификата")
                     .isEqualTo(expectedData.getCertThumbprint());
-            softAssertions.assertThat(certAttrsItem.getCertSignatureAlgorithm())
+            softAssertions().assertThat(certAttrsItem.getCertSignatureAlgorithm())
                     .as("Алгоритм подписи сертификата")
                     .isEqualTo(expectedData.getCertSignatureAlgorithm());
-            softAssertions.assertThat(certAttrsItem.getCertValidTo())
+            softAssertions().assertThat(certAttrsItem.getCertValidTo())
                     .as("Дата окончания действия сертификата")
                     .isEqualTo(expectedData.getCertValidTo());
-            softAssertions.assertThat(certAttrsItem.getCertSubject())
+            softAssertions().assertThat(certAttrsItem.getCertSubject())
                     .as("Субъект сертификата")
                     .isEqualTo(expectedData.getCertSubject());
-            softAssertions.assertThat(certAttrsItem.getCertIssuer())
+            softAssertions().assertThat(certAttrsItem.getCertIssuer())
                     .as("Сертификат выпущен")
                     .isEqualTo(expectedData.getCertIssuer());
-
-            softAssertions.assertAll();
+            softAssertions().assertAll();
 
         });
     }
@@ -92,8 +88,15 @@ public class CheckSignFilesAttributes {
         });
     }
 
-    public static ExpectedCertData readExpectedCertDataFromFile(String filePath) throws IOException {
-        ObjectMapper objectMapper = new ObjectMapper();
-        return objectMapper.readValue(new File(filePath), ExpectedCertData.class);
+    public static ExpectedCertData readExpectedCertDataFromResources(String json) throws JsonProcessingException  {
+        {
+            if (json == null || json.trim().isEmpty()) {
+                throw new IllegalArgumentException("JSON строка не может быть null или пустой");
+            }
+
+            ObjectMapper objectMapper = new ObjectMapper();
+            return objectMapper.readValue(json, ExpectedCertData.class);
+        }
     }
+
 }

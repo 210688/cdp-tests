@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+
 import static api.steps.cdp.mail.MailSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
@@ -61,7 +63,7 @@ public class MailTests {
     @Tags({@Tag("mail"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("positive")})
     @DisplayName("Получить описание типа документа \"MAIL\"")
     @Description("Проверить, что получаем описание типа документа \"MAIL\"")
-    void getescriptionOfDocumentTypeMail() {
+    void getescriptionOfDocumentTypeMail() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MAIL_DOCUMENT_TYPES_RESPONSE"));
         Response response = MailSteps.getescriptionOfDocumentTypeMail("MAIL", SC_OK);
         checkJsonEquality("Проверить, что получаем описание типа документа \"MAIL\"",
@@ -75,7 +77,7 @@ public class MailTests {
     @Tags({@Tag("mail"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("negative")})
     @DisplayName("Поиск документов заданного типа \"MAIL\" по узлам JSON")
     @Description("Получить поиск документов заданного типа \"MAIL\" по узлам JSON")
-    void searchForDocumentsOfTheSpecifiedTypeMailByJsonNodes() {
+    void searchForDocumentsOfTheSpecifiedTypeMailByJsonNodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MAIL_CRUD_FIND_RESPONSE"));
         Response response = MailSteps.searchForDocumentsOfTheSpecifiedTypeMailByJsonNodes("MAIL", SC_OK);
         checkJsonEquality("Получить поиск документов заданного типа \"MAIL\" по узлам JSON",
@@ -89,7 +91,7 @@ public class MailTests {
     @Tags({@Tag("mail"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("positive")})
     @DisplayName("Получить описание типа документа \"MAIL\" по сервису \"MAIL\"")
     @Description("Проверить получение описания типа документа \"MAIL\" по сервису \"MAIL\"")
-    void getDescriptionOfAllMailDocumentTypes (){
+    void getDescriptionOfAllMailDocumentTypes () throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MAIL_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = MailSteps.getDescriptionOfAllMailDocumentTypes(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"MAIL\" по сервису \"MAIL\"",

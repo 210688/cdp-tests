@@ -3,20 +3,18 @@ package utils.testBase;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.TestInstance;
-import org.junit.jupiter.api.TestInstance.Lifecycle;
 import org.slf4j.Logger;
 import steps.AssertionService;
 import steps.ConstructorFormSteps;
 
 import static helpers.FolderHelper.createFolderAndGetId;
-import static org.junit.jupiter.api.TestInstance.Lifecycle.*;
-import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
+import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
 import static org.slf4j.LoggerFactory.getLogger;
 
 @TestInstance(PER_CLASS)
 public class ConstructorFormTestBase {
 
-    protected final Logger logger = getLogger(getClass());
+    protected final Logger logger = getLogger(ConstructorFormTestBase.class);
 
     public static int folderId;
     protected final ConstructorFormSteps constructorFormSteps = new ConstructorFormSteps();

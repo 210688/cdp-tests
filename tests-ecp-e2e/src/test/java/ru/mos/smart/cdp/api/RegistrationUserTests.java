@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.api;
 
-import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import models.cdp.mdm.MessageErrorUserRegistration;
@@ -10,7 +9,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-
 
 import static api.steps.cdp.userProfile.UserProfileSteps.checkRegisterWithRequiredField;
 import static api.steps.cdp.userProfile.UserProfileSteps.errorMessageCreateUser;

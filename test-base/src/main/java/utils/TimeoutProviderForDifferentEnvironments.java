@@ -1,9 +1,8 @@
 package utils;
 
+import helpers.EnvironmentHelper;
+
 import java.time.Duration;
-
-import static helpers.EnvironmentHelper.IS_PROD;
-
 
 /**
  * Класс для получения таймаута в зависимости от среды выполнения.
@@ -15,7 +14,7 @@ import static helpers.EnvironmentHelper.IS_PROD;
 public class TimeoutProviderForDifferentEnvironments {
 
     // Определяем переменную IS_PROD, которая определяет запущены ли тесты на продуктивной среде
-    public static boolean isProd = IS_PROD;
+    public static boolean isProd = EnvironmentHelper.isProd();
 
     /**
      * Получает таймаут в зависимости от текущей среды.

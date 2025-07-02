@@ -20,6 +20,8 @@ import static utils.SoftAssertUtils.assertAll;
 import static utils.SoftAssertUtils.softAssertions;
 
 public class AssertionService {
+    private static final LoadTestUser LCS_AUTOTESTS = new LoadTestUser(12);
+
     public void checkCreateFolder(FolderDto actualFolderId) {
         step(MessageFormat.format("Проверить, что папка c ID {0} создана", actualFolderId.getId()), () -> {
             assertThat(actualFolderId.getId())
@@ -114,12 +116,12 @@ public class AssertionService {
                 .isGreaterThan(0);
     }
 
-    public static void checkUserLogin(@Param(mode = HIDDEN) UserInfo actualUser) {
-        LoadTestUser loadTestUser = new LoadTestUser(12);
-        step(format("Проверить, что тело ответа содержит логин %s", actualUser.getUserData().getLogin()), () -> {
+    public static void checkUserIfo(@Param(mode = HIDDEN) UserInfo actualUser) {
+        step(format("Проверить, что тело ответа содержит имя, логин, email пользователя %s", LCS_AUTOTESTS.getLogin()), () -> {
             assertThat(actualUser.getUserData().getLogin())
-                    .overridingErrorMessage("Логин в теле ответа не соответствует ожидаемому")
-                    .isEqualTo(loadTestUser.getLogin());
+                    .overridingErrorMessage("Ожидался логин %s, но был %s", LCS_AUTOTESTS.getLogin(),
+                            actualUser.getUserData().getLogin())
+                    .isEqualTo(LCS_AUTOTESTS.getLogin());
         });
     }
 
@@ -140,7 +142,7 @@ public class AssertionService {
         });
     }
 
-    public static void checkUserInfo(@Param(mode = HIDDEN) List<UserModelItem> actualUserInfo, String expectedUserName, String expectedEmail,
+    public static void checkUserData(@Param(mode = HIDDEN) List<UserModelItem> actualUserInfo, String expectedUserName, String expectedEmail,
                                      String expectedDisplayName, String expectedFirstName, String expectedLastName) {
 
         step(format("Проверить данные пользователя %s и убедится, что пользователь есть в списке группы 'Эксплуатирующая организация'", expectedUserName), () -> {
