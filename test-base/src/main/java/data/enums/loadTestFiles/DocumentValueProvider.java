@@ -305,7 +305,7 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_RESPONSE", "filesForTests/filestore/v2_folder_rename/response/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_REQUEST_RENAME", "filesForTests/filestore/v2_folder_rename/request_rename/request.json");
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_RESPONSE_RENAME", "filesForTests/filestore/v2_folder_rename/response_rename/stage/response.json");
-        stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID", "5b199005-7e68-4e31-a65e-f9090d2cd3de");
+        stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID", "9f7555a5-ecc1-4053-914d-a5a91671ff17");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "11b5616e-2627-4bfc-8dae-4205b5c14fc7");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_RESPONSE", "filesForTests/filestore/v2_folder_move/response/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE_NOT", "filesForTests/filestore/v2_folder_move/not_response_move/stage/response.json");

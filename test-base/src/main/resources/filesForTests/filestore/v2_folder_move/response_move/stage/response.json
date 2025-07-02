@@ -1,12 +1,12 @@
 {
-  "id": "5b199005-7e68-4e31-a65e-f9090d2cd3de",
-  "parentId": "bdb654c7-6777-4fa0-b84a-34c5389923b0",
-  "path": "/ИС АВТОТЕСТ (stage)/ok1/ok",
+  "id": "9f7555a5-ecc1-4053-914d-a5a91671ff17",
+  "parentId": "11b5616e-2627-4bfc-8dae-4205b5c14fc7",
+  "path": "/ИС АВТОТЕСТ (stage)/autotest_moveFolder_6201596f_20250627_0834/ok",
   "name": "ok",
   "attrs": {
     "folderTypeID": "default",
     "folderEntityID": "0",
-    "description": "Test",
+    "description": "ok",
     "folderIsHidden": false
   }
 }
