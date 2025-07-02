@@ -34,6 +34,7 @@ import static helpers.filestore.FilestoreEndpoints.UrlType.*;
 import static helpers.filestore.FilestoreGenerateEndpoints.*;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
+import static java.lang.String.join;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
@@ -396,15 +397,15 @@ public class FileStoreSteps {
         });
     }
 
-    public static Response getAllSignFiles(FileFolderData fileAttributes, int httpStatusCode) {
+    public static SignAttrResponse getAllSignFiles(FileFolderData fileAttributes, int httpStatusCode) {
         return step("Получить все ЭП файла)", () -> {
             String endpoint = generateFullUrl(SIGN, VERIFY_SIGN_ALL, fileAttributes);
-            Response allSignFilesResponse = givenServiceUser()
+            Response response = givenServiceUser()
                     .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
-            checkStatusCode(allSignFilesResponse.statusCode(), httpStatusCode);
-            return allSignFilesResponse;
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(SignAttrResponse.class);
         });
     }
 
@@ -606,7 +607,7 @@ public class FileStoreSteps {
     public static void checkErrorMessageFileNotFound(FilestoreData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String actualErrorMessage = join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
@@ -849,7 +850,9 @@ public class FileStoreSteps {
             String systemCode, ZipRequest archiveAttributes, int httpStatusCode) {
         return step("Запустить процесс архивирования файлов по системе \"OASI\"", () -> {
             Response response = givenServiceUser()
+                    .contentType("application/json")
                     .body(archiveAttributes)
+                    .log().body()
                     .post(FILESTORE_V2_ZIP_ZIP_FILES.getUrl() + systemCode)
                     .then()
                     .extract().response();
@@ -868,7 +871,7 @@ public class FileStoreSteps {
 
     public static Response renameFolderAndChangeItsAttributes(FolderRequest attributesFilestore, String folderId, String systemCode, int httpStatusCode) {
         return step("Переименовать папку и изменить ее атрибуты в сервисе файлстор", () -> {
-            String url = String.format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_RENAME_FOLDER.getUrl(), folderId, systemCode);
+            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_RENAME_FOLDER.getUrl(), folderId, systemCode);
             Response response = givenServiceUser()
                     .body(attributesFilestore)
                     .post(url)
@@ -882,7 +885,7 @@ public class FileStoreSteps {
 
     public static Response moveFolderToAnotherFolder(String folderId, String systemCode, String targetFolderId, int httpStatusCode) {
         return step("Переместить существующую папку в новую папку", () -> {
-            String url = String.format("%s/%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_MOVE_FOLDER.getUrl(), folderId, targetFolderId, systemCode);
+            String url = format("%s/%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_MOVE_FOLDER.getUrl(), folderId, targetFolderId, systemCode);
             Response response = givenServiceUser()
                     .post(url)
                     .then()
@@ -893,9 +896,22 @@ public class FileStoreSteps {
         });
     }
 
+    public static ServerErrorMessage moveFolderToAnotherFolderError(String folderId, String systemCode, String targetFolderId, int httpStatusCode) {
+        return step("Переместить существующую папку в новую папку", () -> {
+            String url = format("%s/%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_MOVE_FOLDER.getUrl(), folderId, targetFolderId, systemCode);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ServerErrorMessage.class);
+        });
+    }
+
     public static Response createFolderApi(FolderAttributes attributesFilestore, String systemCode, int httpStatusCode) {
         return step("Создать папку folder", () -> {
-            String url = String.format("%s/?systemCode=%s", FILESTORE_V2_FOLDER_CREATE_FOLDER, systemCode);
+            String url = format("%s/?systemCode=%s", FILESTORE_V2_FOLDER_CREATE_FOLDER, systemCode);
             Response response = givenServiceUser()
                     .body(attributesFilestore)
                     .post(url)
@@ -909,7 +925,7 @@ public class FileStoreSteps {
 
     public static Response deleteApiFolder(String folderId, String systemCode, int httpStatusCode) {
         return step("Удалить папку api", () -> {
-            String url = String.format("%s/%s?errorIfNotEmpty=true&systemCode=%s", FILESTORE_V2_FOLDER_REMOVE, folderId, systemCode);
+            String url = format("%s/%s?errorIfNotEmpty=true&systemCode=%s", FILESTORE_V2_FOLDER_REMOVE, folderId, systemCode);
             Response response = givenServiceUser()
                     .delete(url)
                     .then()
@@ -922,7 +938,7 @@ public class FileStoreSteps {
 
     public static Response getParentFolder(String fileId, String systemCode, int httpStatusCode) {
         return step("Получить родительскую папку", () -> {
-            String url = String.format("%s/%s?systemCode=%s", FILESTORE_V2_FILES_PARENT_FOLDER.getUrl(), fileId, systemCode);
+            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FILES_PARENT_FOLDER.getUrl(), fileId, systemCode);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -935,7 +951,7 @@ public class FileStoreSteps {
 
     public static Response getAllEpOfFileInOneContainer(String fileId, String systemCode, int httpStatusCode) {
         return step("Получить все ЭП файла в одном контейнере", () -> {
-            String url = String.format("%s/%s/all?systemCode=%s", FILESTORE_V2_SIGN_ALL.getUrl(), fileId, systemCode);
+            String url = format("%s/%s/all?systemCode=%s", FILESTORE_V2_SIGN_ALL.getUrl(), fileId, systemCode);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -943,6 +959,22 @@ public class FileStoreSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static void checkErrorServerMessage(ServerErrorMessage errorUserMessages, String expectedMessage) {
+        step(format("Проверить  что в ответе сервера сообщение об ошибке содержит текст: '%s'", expectedMessage), () -> {
+            List<String> actualMessages = errorUserMessages.getUserMessages();
+            assertThat(actualMessages)
+                    .as("Проверка наличия сообщений об ошибках")
+                    .isNotEmpty();
+            assertThat(actualMessages)
+                    .as("Проверить содержание ожидаемого текста ошибки")
+                    .withFailMessage(() ->
+                            format("Не найдено сообщение, содержащее текст '%s'.%nПолученные сообщения:%n%s",
+                                    expectedMessage,
+                                    join("%n", actualMessages)))
+                    .anyMatch(message -> message.equals(expectedMessage));
         });
     }
 }

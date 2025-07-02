@@ -4,18 +4,24 @@ import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import models.constructorForm.FolderDto;
 import models.constructorForm.FormDto;
+import models.constructorForm.RequestBodyModel;
 import models.constructorForm.UserInfo;
 import models.dictionary.DictionaryModel;
+import models.dictionary.dictionaryPivotInstanceId.ElementModelDictionary;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.UUID;
 
 import static authorization.spec.AuthSpec.getAuthCookieForConstructorForm;
 import static data.endpoints.ConstructorFormEndpoint.*;
-import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 
 public class ConstructorFormSteps {
 
   private static final RequestSpecification authCookieConstructorForm;
+    private static final Logger logger = LoggerFactory.getLogger(ConstructorFormSteps.class);
 
     static {
         authCookieConstructorForm = getAuthCookieForConstructorForm();
@@ -123,9 +129,8 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void addElementInDictionaryAutotest(DictionaryModel elementsAttribute, int httpStatusCode) {
-        int dictId = getId("DICT_ID");
-        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictId);
+    public static void addElementInDictionaryAutotest(int dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
+        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
         step("Добавить элементы в справочник", () -> {
             Response response = authCookieConstructorForm
                     .body(elementsAttribute)
@@ -138,9 +143,8 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void deleteElementInDictionary(int httpStatusCode) {
-        int dictId = getId("DICT_ID");
-        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictId);
+    public static void deleteElementInDictionary(int dictionaryId, int httpStatusCode) {
+        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
         step("Удалить элементы в тестовом справочнике", () -> {
             Response response = getAuthCookieForConstructorForm()
                     .delete(url)
@@ -151,9 +155,8 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static DictionaryModel getElementDictionary(int httpStatusCode) {
-        int dictId = getId("DICT_ID");
-        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictId);
+    public static DictionaryModel getElementDictionary(int dictionaryId, int httpStatusCode) {
+        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
         return step("Получить данные тестового справочника", () -> {
             Response response = authCookieConstructorForm
                     .get(url)
@@ -163,7 +166,35 @@ public class ConstructorFormSteps {
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(DictionaryModel.class);
         });
+    }
 
+    public static UUID getPivotInstanceId(int dictionaryId, int httpStatusCode) {
+        String url = GET_DICTIONARY_ELEMENT_ID.getUrlNewValue(dictionaryId);
+        RequestBodyModel body = new RequestBodyModel();
+
+        return step("Получить 'instanceId' справочника: " + dictionaryId, () -> {
+            Response response = authCookieConstructorForm
+                    .body(new RequestBodyModel())
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+
+            ElementModelDictionary dictionary = response.as(ElementModelDictionary.class);
+            String pivotInstanceIdStr = dictionary.getInstanceId();
+
+            if (pivotInstanceIdStr == null || pivotInstanceIdStr.isBlank()) {
+                throw new IllegalStateException("Поле 'instanceId' отсутствует или пустое в ответе справочника");
+            }
+
+            try {
+                return UUID.fromString(pivotInstanceIdStr);
+            } catch (IllegalArgumentException e) {
+                throw new IllegalStateException("Невозможно преобразовать 'instanceId' в UUID: " + pivotInstanceIdStr, e);
+            }
+        });
     }
 
     public FormDto createExternalDictionary(FormDto externalDictionaryData) {

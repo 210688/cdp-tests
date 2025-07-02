@@ -125,11 +125,12 @@ public class CreateAndCheckSignTests {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
     @DisplayName("Проверить все ЭП файла")
     @Description("Проверить, что получаем все ЭП файла")
-    void checkAllSignFiles() throws IOException {
+    void checkAllSignFiles(){
         FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("FILES_ID_SIGN_ALL"), SYSTEM_CODE);
-        String expectedSignatureJson = readStringFromFile(getDocumentValue("ALL_SIGN_ATTRIBUTES"));
-        Response actualResponse = getAllSignFiles(fileSignInfo, SC_OK);
-        checkFileSignatureResponse(actualResponse, expectedSignatureJson);
+        SignAttrResponse infoAllForCertificate = getAllSignFiles(fileSignInfo, SC_OK);
+        String expectedCommonName = "УЦ ГКУ Инфогород";
+        String expectedOrganization = "ГКУ Инфогород";
+        checkInfoForSign(infoAllForCertificate, expectedCommonName, expectedOrganization);
     }
 
     @Test

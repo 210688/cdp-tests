@@ -8,6 +8,7 @@ import static java.lang.String.format;
 public enum ConstructorFormEndpoint {
     DELETE_FOLDER_ENDPOINT("app/cdpmain/repository/api/MetaObjects/"),
     DICTIONARY_ENDPOINT("app/cdpmain/dictionaries/v1/%d/values"),
+    GET_DICTIONARY_ELEMENT_ID("app/cdpmain/engine/api/Pivot/GetPivotInstanceWithOptions?id=%d"),
     DOWNLOAD_FILE_ENDPOINT("app/cdpmain/filestorage/api/File"),
     GET_ELEMENT_DICTIONARY("app/cdpmain/dictionaries/v1/%d/values" ),
     LCS_ENDPOINT("app/cdpmain/repository/api/MetaObjects"),

@@ -10,10 +10,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.SecureRandom;
-import java.text.SimpleDateFormat;
-import java.util.*;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.UUID;
 import java.util.regex.Pattern;
 
+import static java.lang.String.format;
+import static java.time.LocalDateTime.now;
+import static java.time.format.DateTimeFormatter.ofPattern;
 import static java.util.UUID.randomUUID;
 import static java.util.concurrent.ThreadLocalRandom.current;
 import static java.util.regex.Pattern.compile;
@@ -24,6 +30,7 @@ public class RandomUtils {
     private static final Random random = new Random();
     private static final Pattern FILE_NAME_REGEX = compile("^[^<>:\"/|?*]+$");
     private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    private static final DateTimeFormatter TIMESTAMP_FORMATTER = ofPattern("yyyyMMdd_HHmmss");
 
     public static String getRandomString(int length) {
         String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
@@ -207,10 +214,10 @@ public class RandomUtils {
         Files.write(file.toPath(), data);
     }
 
-    public static String generateUniqueFileNameForAutotest(String testContext) {
-        String uuidPart = randomUUID().toString().substring(0, 8);
-        String timestamp = new SimpleDateFormat("yyyyMMdd_HHmm").format(new Date());
-        return "autotest_" + testContext + "_" + uuidPart + "_" + timestamp;
+    public static String generateUniqueFileNameForAutotest() {
+        String timestamp = now().format(TIMESTAMP_FORMATTER);
+        String uuidPart = randomUUID().toString().substring(0, 4);
+        return format("autotest_%s_%s", uuidPart, timestamp);
     }
 }
 

@@ -1,12 +1,13 @@
 {
-  "id": "5b199005-7e68-4e31-a65e-f9090d2cd3de",
-  "parentId": "bdb654c7-6777-4fa0-b84a-34c5389923b0",
-  "path": "/ИС АВТОТЕСТ (stage)/ok1/ok",
-  "name": "ok",
+  "id": "a323da39-d453-450a-b586-32e5e5d0d2a5",
+  "parentId": "bc83f805-4f89-40cc-bdad-2e4ebfd30393",
+  "path": "/ИС АВТОТЕСТ (stage)/nzvqv/yzzbq",
+  "name": "yzzbq",
   "attrs": {
-    "folderTypeID": "default",
+    "folderTypeID": "Для тестирования",
     "folderEntityID": "0",
-    "description": "Test",
+    "folderSourceReference": "string",
+    "description": "brrlp",
     "folderIsHidden": false
   }
 }

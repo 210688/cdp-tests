@@ -11,6 +11,7 @@ import java.util.regex.Pattern;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.SoftAssertUtils.assertAll;
 import static utils.SoftAssertUtils.softAssertions;
 
 
@@ -23,6 +24,7 @@ public class CheckFilesAttributes {
 
 
         checkFileAttributes(fileAttributesInFolder, expectedId, expectedName, expectedSize);
+        assertAll();
     }
 
     private static void checkFileAttributes(FilesInfoWrapperResponse fileAttributesInFolder,
@@ -65,7 +67,6 @@ public class CheckFilesAttributes {
                         .as("Проверить размер документа")
                         .withFailMessage("Ожидаемый размер документа - %d, фактический - %d", expectedSize, file.getSize())
                         .isEqualTo(expectedSize);
-
             });
         });
     }

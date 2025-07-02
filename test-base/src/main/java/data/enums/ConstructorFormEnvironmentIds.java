@@ -2,9 +2,7 @@ package data.enums;
 
 import java.util.Map;
 
-import static helpers.EnvironmentHelper.isPreprod;
-import static helpers.EnvironmentHelper.isStage;
-import static helpers.EnvironmentHelper.isProd;
+import static helpers.EnvironmentHelper.*;
 
 public class ConstructorFormEnvironmentIds {
     private static final Map<String, Map<String, Integer>> ENVIRONMENT_VALUES = Map.of(
@@ -12,7 +10,8 @@ public class ConstructorFormEnvironmentIds {
                     "DICT_ID", 5268
             ),
             "PREPROD", Map.of(
-                    "DICT_ID", 2020
+                    "DICT_ID", 2027,
+                    "DICT_NUMERATION", 2026
             ),
             "PROD", Map.of(
                     "DICT_ID", 35874

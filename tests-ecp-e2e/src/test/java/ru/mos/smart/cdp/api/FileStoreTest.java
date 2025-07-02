@@ -48,7 +48,7 @@ public class FileStoreTest {
     private static final Logger logger = LoggerFactory.getLogger(FileStoreTest.class);
     private static final String SYSTEM_CODE = "AUTOTEST";
     private static final int LENGTH = 5;
-    private final String NEW_FILE_RANDOM_NUMBER = generateRandomString(LENGTH);
+    private final String NEW_FILE_RANDOM_NUMBER = generateUniqueFileNameForAutotest();
     private static final int EXPECTED_FILE_SIZE = 12408;
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "download_test_file.docx";
@@ -103,7 +103,6 @@ public class FileStoreTest {
                 fullFileId,
                 NEW_FILE_RANDOM_NUMBER + ".docx",
                 EXPECTED_FILE_SIZE);
-        assertAll();
         removeFileFromFolder(trimmedFileId);
         clearTempDirectory(TEMP_PATH);
     }
@@ -326,14 +325,14 @@ public class FileStoreTest {
     @Description("Проверить, что создаётся дочерняя папка")
     void createFolder() {
         String description = "Папка для проверки перемещения папки";
-        String folderName = generateUniqueFileNameForAutotest("moveFolder");
+        String folderName = generateUniqueFileNameForAutotest();
         FolderData folderData = createFolderBasedOnEnvironment(description, folderName);
 
         FileFolderData fileFolderDataInfoData = createFileRequest(null);
         FileStoreSteps.createFolder(folderData, fileFolderDataInfoData, SC_OK);
         String folderId = folderData.getId();
         FileFolderData fileFolderData = createFileRequest(folderId);
-        //deleteFolder(fileFolderData, SC_NO_CONTENT);
+        deleteFolder(fileFolderData, SC_NO_CONTENT);
     }
 
     private FileFolderData createFileRequest(String folderId) {
@@ -604,15 +603,15 @@ public class FileStoreTest {
     @Description("Проверить, что происходит перемещение из папки \"ok\" в папку \"ok1\"")
     void moveFolderToAnotherFolder() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_RESPONSE"));
-        Response response = FileStoreSteps.moveFolderToAnotherFolder(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), "AUTOTEST", getDocumentValue
-                ("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID"), SC_OK);
+        Response response = FileStoreSteps.moveFolderToAnotherFolder(
+                getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), "AUTOTEST",
+                getDocumentValue("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID"), SC_OK);
         checkJsonEquality("Проверить, что происходит перемещение из папки \"ok\" в папку \"ok1\"",
                 expectedResponse, response);
-        String expectedResponses = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_RESPONSE_NOT"));
-        Response responses = FileStoreSteps.moveFolderToAnotherFolder(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID"), "AUTOTEST", getDocumentValue
-                ("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), SC_INTERNAL_SERVER_ERROR);
-        checkJsonEquality("Проверить, что не происходит перемещение из папки \"ok1\" в папку \"ok\"",
-                expectedResponses, responses);
+        ServerErrorMessage responses = FileStoreSteps.moveFolderToAnotherFolderError(
+                getDocumentValue("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID"), "AUTOTEST",
+                getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), SC_INTERNAL_SERVER_ERROR);
+        checkErrorServerMessage(responses, "Ошибка при перемещении папки bc83f805-4f89-40cc-bdad-2e4ebfd30393 в a323da39-d453-450a-b586-32e5e5d0d2a5");
     }
 
     @Test

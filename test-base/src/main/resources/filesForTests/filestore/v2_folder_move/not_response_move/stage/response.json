@@ -1,8 +1,8 @@
 {
-  "exception": "ru.reinform.cdp.exception.RIException",
-  "message": "Failed to moveFolder. folderId=bdb654c7-6777-4fa0-b84a-34c5389923b0, targetFolderId=5b199005-7e68-4e31-a65e-f9090d2cd3de",
-  "stackTrace": [
-    "Exception ru.reinform.cdp.exception.RIException: Failed to moveFolder. folderId=bdb654c7-6777-4fa0-b84a-34c5389923b0, targetFolderId=5b199005-7e68-4e31-a65e-f9090d2cd3de",
+  "exception":"ru.reinform.cdp.exception.RIException",
+  "message":"Failed to moveFolder. folderId=bc83f805-4f89-40cc-bdad-2e4ebfd30393, targetFolderId=a323da39-d453-450a-b586-32e5e5d0d2a5",
+  "stackTrace":[
+    "Exception ru.reinform.cdp.exception.RIException: Failed to moveFolder. folderId=bc83f805-4f89-40cc-bdad-2e4ebfd30393, targetFolderId=a323da39-d453-450a-b586-32e5e5d0d2a5",
     "Caused by org.apache.chemistry.opencmis.commons.exceptions.CmisRuntimeException: Node has been pasted into its own tree.",
     "--  at org.apache.chemistry.opencmis.client.bindings.spi.browser.AbstractBrowserBindingService.convertStatusCode(AbstractBrowserBindingService.java:340)",
     "...",
@@ -19,9 +19,9 @@
     "...",
     "--  at java.lang.Thread.run(Thread.java:748)"
   ],
-  "userMessages": [
+  "userMessages":[
     "Переместить папку: внутренняя ошибка сервера",
-    "Ошибка при перемещении папки bdb654c7-6777-4fa0-b84a-34c5389923b0 в 5b199005-7e68-4e31-a65e-f9090d2cd3de"
+    "Ошибка при перемещении папки bc83f805-4f89-40cc-bdad-2e4ebfd30393 в a323da39-d453-450a-b586-32e5e5d0d2a5"
   ],
-  "supportCode": "sys_filestore_fol015"
+  "supportCode":"sys_filestore_fol015"
 }

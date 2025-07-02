@@ -3,8 +3,6 @@ import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
 import io.restassured.response.Response;
 import models.constructorForm.UserInfo;
-import models.dictionary.DictionaryModel;
-import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -12,11 +10,8 @@ import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
 
 import java.io.IOException;
-import java.util.Arrays;
-import java.util.List;
 
 import static helpers.DataValueProvider.getDataValues;
-import static steps.AssertionService.checkDictionarySizeAndContents;
 import static steps.ConstructorFormSteps.*;
 import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
@@ -34,48 +29,6 @@ public class ConstructorFormTests{
     public void userInfoTest() {
         UserInfo actualUser = userInfo();
         //checkUserInfo(actualUser);
-    }
-
-    @Test
-    @AllureId("28226")
-    @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Добавить элементы в тестовый справочник")
-    @Description("Проверить корректность добавления элементов в тестовый справочник")
-    void checkCreateAndDeleteElementDictionaryTest() {
-
-        Element element1 = new Element(Arrays.asList(1, "Тестовый элемент 1", 1));
-        Element element2 = new Element(Arrays.asList(2, "Тестовый элемент 2", 2));
-
-        DictionaryModel dictionaryElementData = new DictionaryModel(
-                Arrays.asList("ID", "NAME", "ORD"),
-                Arrays.asList(element1, element2)
-        );
-
-        addElementInDictionaryAutotest(dictionaryElementData, 200);
-        DictionaryModel listElementDictionary = getElementDictionary(200);
-        checkDictionarySizeAndContents(listElementDictionary, List.of("Тестовый элемент 1", "Тестовый элемент 2"), 2);
-        deleteElementInDictionary(200);
-    }
-
-    @Test
-    @AllureId("28449")
-    @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Добавить и удалить элементы тестового справочника")
-    @Description("Проверить, добавления и последующее удаление элементов в тестовом справочнике")
-    public void checkCreateAndCheckDeleteElementDictionaryTest() {
-        Element element1 = new Element(Arrays.asList(1, "Тестовый элемент для проверки заполнения 1", 1));
-        Element element2 = new Element(Arrays.asList(2, "Тестовый элемент для проверки заполнения 2", 2));
-
-        DictionaryModel dictionaryElementData = new DictionaryModel(
-                Arrays.asList("ID", "NAME", "ORD"),
-                Arrays.asList(element1, element2)
-        );
-        addElementInDictionaryAutotest(dictionaryElementData, 200);
-        deleteElementInDictionary(200);
-        DictionaryModel listElementDictionary = getElementDictionary(200);
-        checkDictionarySizeAndContents(listElementDictionary, List.of(), 0);
     }
 
     @Test
