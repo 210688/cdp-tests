@@ -10,24 +10,25 @@ import static com.codeborne.selenide.Selenide.*;
 
 public class FeedbackPage {
 
-    @Step("Заполнить поле Тип обращения")
+    @Step("Заполнить поле \"Тип обращения\"")
     public void fillTypeOfRequest() {
-        $(".selector-parameters-item__value").click();
+        switchTo().window(1);
+        $$(".selector-parameters-item__value").get(0).click();
         $(byText("Другое")).click();
-
-        $$("//a[contains(text(),'Технические вопросы')]");
-        $(byText(""));
     }
 
-    @Step("Заполнить поле Тема обращения")
+    @Step("Заполнить поле \"Тема обращения\"")
     public void fillSubjectField() {
-        $(".ng-select-taggable input").click();
-        $(".ng-select-taggable input").val("Не заходит на главную страницу").pressEnter();
+        $("#formly_26_trv-input_54edfbf6-8065-4b01-8842-eb31a28b66d7_1").setValue("Тест");
     }
 
-    @Step("Заполнить поле Ссылка на страницу с ошибкой")
+    @Step("Заполнить поле \"Подробное описание:\"")
+    public void fillInTheDetailedDescriptionField() {
+        $(".no-scroll").setValue("Тест");
+    }
+    @Step("Заполнить поле \"Ссылка на страницу с ошибкой\"")
     public void fillErrorPageLinkField() {
-        $(byName("pageUrl")).setValue(ConfigHelper.getWebUrl());
-        $x("//div/button[contains(text(),'Отправить')]").click();
+        $("#formly_32_trv-input_d8e5f7de-0e8f-48ec-bf2e-c45ac062f260_1").setValue(ConfigHelper.getWebUrl());
+        $(byText("Отправить")).click();
     }
 }

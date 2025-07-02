@@ -38,8 +38,8 @@ public class FeedbackTests extends CdpTestBase {
                 .goToSubMenu(SERVICES_AND_FUNCTION, OPPORTUNITIES);
         actionsPage.openToBusinessProcess(FEEDBACK_FORM);
         feedbackPage.fillTypeOfRequest();
-
         feedbackPage.fillSubjectField();
+        feedbackPage.fillInTheDetailedDescriptionField();
         feedbackPage.fillErrorPageLinkField();
     }
 }
