@@ -4,10 +4,7 @@ import helpers.junit.CustomListener;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
-import pages.cdp2.FormAddingGuPage;
-import pages.cdp2.LoginPage;
-import pages.cdp2.MainPage;
-import pages.cdp2.SidebarPage;
+import pages.cdp2.*;
 
 import static helpers.DriverSelenoidConfig.configureSelenide;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
@@ -19,7 +16,9 @@ public class Cdp2TestBase {
     public LoginPage loginPage = new LoginPage();
     public MainPage mainPage = new MainPage();
     public SidebarPage sidebarPage = new SidebarPage();
-    public FormAddingGuPage formAddingGuPagePage = new FormAddingGuPage();
+    public FormAddingGuPage formAddingGuPage = new FormAddingGuPage();
+    public FormGuRegisterPage formGuRegisterPage = new FormGuRegisterPage();
+    public NavigatorPage navigatorPage = new NavigatorPage();
 
     @BeforeAll
     static void setUp() {

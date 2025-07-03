@@ -26,9 +26,15 @@ public class ConfigHelper {
     public static String getWebUrlCdp2() {
         return webConfig().authorizationUrlCdp2();
     }
+    public static String getWebUrlNavigatorCdp2() {
+        return webConfig().navigatorCdp2();
+    }
 
     public static String getFormAddingGuUrlCdp2() {
         return webConfig().formAddingGuUrlCdp2();
+    }
+    public static String getFormGuRegisterUrlCdp2() {
+        return webConfig().formGuRegisterUrlCdp2();
     }
 
 

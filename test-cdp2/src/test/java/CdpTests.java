@@ -9,6 +9,7 @@ import utils.testBase.Cdp2TestBase;
 
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
+import static org.apache.http.HttpStatus.SC_OK;
 
 
 @Epic("ОАСИ")
@@ -44,8 +45,8 @@ public class CdpTests extends Cdp2TestBase {
     void successfulLoginTestOnCdp2() {
         loginPage
                 .openAutorizationPageCdp2WithGosSudir()
-                .authorizationInGovernmentEmployee(user2.getLogin(), user2.getPassword());
-        mainPage.checkVisibleMessageForIlya();
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage.checkVisibleMessageForNomokonov();
     }
 
     @Test
@@ -94,19 +95,27 @@ public class CdpTests extends Cdp2TestBase {
     void checkCreateAndEditGovernmentService() {
         loginPage
                 .openAutorizationPageCdp2WithGosSudir()
-                .authorizationInGovernmentEmployee(user2.getLogin(), user2.getPassword());
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
-                .checkVisibleMessageForIlya();
-        formAddingGuPagePage
+                .checkVisibleMessageForNomokonov();
+        formAddingGuPage
                 .openFormAddingGuPage()
                 .shouldVisibleFormAddingGu()
-                .enterNameGu()
-                .enterAgencyOfGuField()
-                .enterLegalBasisOfGuField()
-                .enterResultProvisionOfGuField()
-                .enterCircleOfApplicants()
-                .enterRequestProvisionApplicant()
-                .enterServiceProvisionPeriod()
-                .enterRequiredListOfDocuments();
+                .createTestGu()
+                .checkOfCreateGu()
+                .getBearerToken()
+                .getListOfNameGuInDictionary(SC_OK);
+        formGuRegisterPage
+                .openFormGuRegisterPage()
+                .shouldVisibleFormGuRegister()
+                .shouldExistCreatedGu()
+                .openCreatedGu()
+                .shouldVisibleTitleOfCreatedGu();
+                //.shouldVisibleAgencyOfGuField();
+        /*navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchOfDictGuInTree();*/
     }
 }
