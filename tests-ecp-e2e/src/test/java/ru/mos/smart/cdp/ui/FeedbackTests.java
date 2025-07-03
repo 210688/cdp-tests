@@ -45,6 +45,7 @@ public class FeedbackTests extends CdpTestBase {
                 .fillInTheDetailedDescriptionField()
                 .fillErrorPageLinkField()
                 .checkThatTheLetterWasSentSuccessfully();
+        open("https://smart-stage.mos.ru/app/cdpmain/navigator/#/home");
 
     }
 }
