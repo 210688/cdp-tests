@@ -1,7 +1,5 @@
 package ru.mos.smart.cdp.ui;
 
-import com.codeborne.selenide.CollectionCondition;
-import com.codeborne.selenide.ElementsCollection;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
@@ -9,8 +7,6 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.CdpTestBase;
-
-import java.time.Duration;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
@@ -47,22 +43,35 @@ public class FeedbackTests extends CdpTestBase {
                 .fillSubjectField()
                 .fillInTheDetailedDescriptionField()
                 .fillErrorPageLinkField()
-                .checkThatTheLetterWasSentSuccessfully();
-        open((OPEN_FROM_BUILDER_CDPMAIN.getUrl()));
-        $(".home__title__container").shouldHave(text("Main"));
-        $("[tab-controls='navigator']").click();
-        $("[placeholder='Найти объекты']").setValue("dict_appeals");
-        $(byText("Обращения")).doubleClick();
-        $(byText("Обращения")).shouldHave(text("Обращения"));
-        $(byText("test_regression")).click();
-        $("[title='Удалить элемент']").click();
-        $(".modal-title").shouldHave(text("Удаление элементов"));
-        $(byText("Да, удалить")).click();
-        $$(".ui-iconbutton__icon.trvi-refresh").get(1).click();
-        $(byText("Сохранить")).click();
-        $$(".ui-iconbutton__icon.trvi-refresh").get(1).click();
-        $(byText("test_regression")).shouldNot(exist);
-
+                .checkThatTheLetterWasSentSuccessfully()
+                .openCfCdpmain()
+                .checkThatTheCfPageHasOpened()
+                .clickOnTheNavigatorButton()
+                .enterTheDictAppealsDirectoryInTheFindObjectsField()
+                .clickOnTheDirectoryAppeals()
+                .checkThatTheAppealsDirectoryHasOpened()
+                .clickOnTheUsersLoginElementTest_Regression()
+                .clickOnTheDeleteElementButton()
+                .checkThatTheDeleteElementsPopupHasOpened()
+                .clickOnTheYesDeleteButton()
+                .clickOnTheUpdateButton()
+                .clickOnTheSaveButton()
+                .clickOnTheUpdateButton()
+                .checkThatTheTest_RegressionElementHasBeenRemoved();
+        //open((OPEN_FROM_BUILDER_CDPMAIN.getUrl()));
+        //  $(".home__title__container").shouldHave(text("Main"));
+        // $("[tab-controls='navigator']").click();
+        // $("[placeholder='Найти объекты']").setValue("dict_appeals");
+        //$(byText("Обращения")).doubleClick();
+        // $(byText("Обращения")).shouldHave(text("Обращения"));
+        // $(byText("test_regression")).click();
+        // $("[title='Удалить элемент']").click();
+        // $(".modal-title").shouldHave(text("Удаление элементов"));
+        //$(byText("Да, удалить")).click();
+        // $$(".ui-iconbutton__icon.trvi-refresh").get(1).click();
+        //$(byText("Сохранить")).click();
+        //$$(".ui-iconbutton__icon.trvi-refresh").get(1).click();
+                // $(byText("test_regression")).shouldNot(exist);
     }
 }
 
