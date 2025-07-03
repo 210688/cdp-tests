@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.URISyntaxException;
 import java.net.URL;
@@ -28,6 +29,7 @@ import static models.cdp.dicts.DictionaryDataResponse.*;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.ErrorMessage.REQUIRED_REQUEST_BODY_IS_EMPTY;
+import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
 
@@ -115,10 +117,10 @@ public class DictTests {
     @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts")})
     @DisplayName("Пакетный импорт справочников")
     @Description("Проверить, что справочник при пакетном импорте появляется в списках справочников")
-    void checkImportDictionariesFromArchive() {
+    void checkImportDictionariesFromArchive() throws IOException {
         String dictCode = "import_dictionary";
-        File file = new File("filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
-        Response importDict = importBatchDictionary(file, SC_OK);
+        String filePath = getDocumentValue("BATCH_IMPORT_DICTIONARY_RESPONSE");
+        Response importDict = importBatchDictionary(new File(filePath), SC_OK);
         checkKeyValue(importDict, "20241127_1925_dict_autotest_103_complete.json", true);
         Response statusDict = getDictAsCode(dictCode, SC_OK);
         DictionaryDataResponse dataResponse = builder()
@@ -132,7 +134,6 @@ public class DictTests {
                         .transfer(0)
                         .build())
                 .build();
-
         deleteStatusByDict(dataResponse, SC_OK);
         checkStatusDict(statusDict, 0);
     }
