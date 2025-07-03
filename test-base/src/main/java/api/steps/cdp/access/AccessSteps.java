@@ -83,6 +83,7 @@ public class AccessSteps {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_FALSE"));
             Response response = givenAuthUser()
+
                     .body(requestMessage)
                     .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
