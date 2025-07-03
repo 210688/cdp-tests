@@ -117,7 +117,7 @@ public class DictTests {
     @Description("Проверить, что справочник при пакетном импорте появляется в списках справочников")
     void checkImportDictionariesFromArchive() {
         String dictCode = "import_dictionary";
-        File file = new File("src/test/resources/filesForTest/dictionary/20241127_1925_dict_autotest_103_complete.zip");
+        File file = new File("filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
         Response importDict = importBatchDictionary(file, SC_OK);
         checkKeyValue(importDict, "20241127_1925_dict_autotest_103_complete.json", true);
         Response statusDict = getDictAsCode(dictCode, SC_OK);
