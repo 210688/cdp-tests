@@ -58,9 +58,9 @@ public class FeedbackTests extends CdpTestBase {
         $("[title='Удалить элемент']").click();
         $(".modal-title").shouldHave(text("Удаление элементов"));
         $(byText("Да, удалить")).click();
-        $$(".ui-iconbutton__icon.trvi-refresh").get(1).click();
+        $$(".trvi-refresh").get(1).click();
         $(byText("Сохранить")).click();
-        $$(".ui-iconbutton__icon.trvi-refresh").get(1).click();
+        $$(".trvi-refresh").get(1).click();
         $(byText("test_regression")).shouldNot(exist);
 
     }
