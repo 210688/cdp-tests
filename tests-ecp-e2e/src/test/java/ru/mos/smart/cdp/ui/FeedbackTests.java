@@ -58,20 +58,6 @@ public class FeedbackTests extends CdpTestBase {
                 .clickOnTheSaveButton()
                 .clickOnTheUpdateButton()
                 .checkThatTheTest_RegressionElementHasBeenRemoved();
-        //open((OPEN_FROM_BUILDER_CDPMAIN.getUrl()));
-        //  $(".home__title__container").shouldHave(text("Main"));
-        // $("[tab-controls='navigator']").click();
-        // $("[placeholder='Найти объекты']").setValue("dict_appeals");
-        //$(byText("Обращения")).doubleClick();
-        // $(byText("Обращения")).shouldHave(text("Обращения"));
-        // $(byText("test_regression")).click();
-        // $("[title='Удалить элемент']").click();
-        // $(".modal-title").shouldHave(text("Удаление элементов"));
-        //$(byText("Да, удалить")).click();
-        // $$(".ui-iconbutton__icon.trvi-refresh").get(1).click();
-        //$(byText("Сохранить")).click();
-        //$$(".ui-iconbutton__icon.trvi-refresh").get(1).click();
-                // $(byText("test_regression")).shouldNot(exist);
     }
 }
 
