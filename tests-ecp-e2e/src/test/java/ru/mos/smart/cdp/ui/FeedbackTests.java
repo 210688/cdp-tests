@@ -1,6 +1,7 @@
 package ru.mos.smart.cdp.ui;
 
-import config.ConfigHelper;
+import com.codeborne.selenide.CollectionCondition;
+import com.codeborne.selenide.ElementsCollection;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
@@ -9,13 +10,15 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.CdpTestBase;
 
-import static com.codeborne.selenide.Selectors.byName;
+import java.time.Duration;
+
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
+import static data.endpoints.ConstructorFormEndpoint.OPEN_FROM_BUILDER_CDPMAIN;
 import static data.enums.OpportunityList.FEEDBACK_FORM;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
-import static io.qameta.allure.Allure.step;
 
 @Epic("OASI")
 @Feature("CDP")
@@ -39,13 +42,26 @@ public class FeedbackTests extends CdpTestBase {
                 .goToSubMenu(SERVICES_AND_FUNCTION, OPPORTUNITIES);
         actionsPage
                 .openToBusinessProcess(FEEDBACK_FORM);
-        feedbackPage.
-                fillTypeOfRequest()
+        feedbackPage
+                .fillTypeOfRequest()
                 .fillSubjectField()
                 .fillInTheDetailedDescriptionField()
                 .fillErrorPageLinkField()
                 .checkThatTheLetterWasSentSuccessfully();
-        open("https://smart-stage.mos.ru/app/cdpmain/navigator/#/home");
+        open((OPEN_FROM_BUILDER_CDPMAIN.getUrl()));
+        $(".home__title__container").shouldHave(text("Main"));
+        $("[tab-controls='navigator']").click();
+        $("[placeholder='Найти объекты']").setValue("dict_appeals");
+        $(byText("Обращения")).doubleClick();
+        $(byText("Обращения")).shouldHave(text("Обращения"));
+        $(byText("test_regression")).click();
+        $("[title='Удалить элемент']").click();
+        $(".modal-title").shouldHave(text("Удаление элементов"));
+        $(byText("Да, удалить")).click();
+        $$(".ui-iconbutton__icon.trvi-refresh").get(1).click();
+        $(byText("Сохранить")).click();
+        $$(".ui-iconbutton__icon.trvi-refresh").get(1).click();
+        $(byText("test_regression")).shouldNot(exist);
 
     }
 }

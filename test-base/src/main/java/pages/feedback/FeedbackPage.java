@@ -3,6 +3,8 @@ package pages.feedback;
 import config.ConfigHelper;
 import io.qameta.allure.Step;
 
+import java.time.Duration;
+
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
@@ -19,7 +21,7 @@ public class FeedbackPage {
 
     @Step("Заполнить поле \"Тема обращения\"")
     public FeedbackPage fillSubjectField() {
-        $("#formly_26_trv-input_54edfbf6-8065-4b01-8842-eb31a28b66d7_1").setValue("Тест");
+        $("#formly_26_trv-input_54edfbf6-8065-4b01-8842-eb31a28b66d7_1").setValue("Тест").shouldHave(visible, Duration.ofSeconds(5));
         return this;
     }
 
