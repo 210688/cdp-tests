@@ -381,6 +381,7 @@ public class ReporterSteps {
                     .body(requestBody)
                     .post(REPORTER_V1_MORPHER_GET_DECLINATION.getUrl())
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;

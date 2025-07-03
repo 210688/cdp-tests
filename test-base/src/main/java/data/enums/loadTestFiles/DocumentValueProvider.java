@@ -341,6 +341,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/stage/response.json");
         stageValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/stage/response.json");
         stageValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
+        stageValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
