@@ -30,7 +30,8 @@ import static utils.SoftAssertUtils.assertAll;
 public class AccessTests {
 
     @Test
-    @AllureId("20197")
+    @AllureId("30864")
+    //@AllureId("20197")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform"),

@@ -1,6 +1,5 @@
 package authorization;
 
-import helpers.UserLoader;
 import models.user.User;
 import org.slf4j.Logger;
 
@@ -10,7 +9,6 @@ import java.util.Map;
 
 import static config.ConfigHelper.getAuthorizationURL;
 import static config.ConfigHelper.getClientSecret;
-import static helpers.UserLoader.getUserLogin;
 import static io.restassured.RestAssured.given;
 import static io.restassured.http.ContentType.URLENC;
 import static java.util.Objects.requireNonNull;
