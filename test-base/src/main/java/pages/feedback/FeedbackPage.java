@@ -12,7 +12,7 @@ public class FeedbackPage {
 
     @Step("Заполнить поле Тип обращения")
     public void fillTypeOfRequest() {
-        $$("trv-container formly-field trv-container").get(3).click();
+        $(".selector-parameters-item__value").click();
         $(byText("Другое")).click();
 
         $$("//a[contains(text(),'Технические вопросы')]");

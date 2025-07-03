@@ -60,7 +60,7 @@ public class DataUtils {
     @Nonnull
     public static String generateRandomProcessCode() {
         long randomNumber = faker.number().randomNumber(2, false);
-        return "autotest_" + randomNumber + "_test_system";
+        return "autotest_" + randomNumber + "_test_system!";
     }
 
 }

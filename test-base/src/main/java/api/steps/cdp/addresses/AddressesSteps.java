@@ -38,7 +38,6 @@ public class AddressesSteps {
             Response response = givenServiceUser()
                     .get(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

@@ -161,7 +161,7 @@ public class LoginTests extends CdpTestBase {
     }
     @Test
     @AllureId("20607")
-    @Comment("Добавить слипы без них тест падает")
+    @Comment("Была забита форма записями, оказалось что у неё есть свой лимит, почистил ее и тест начал работать")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)

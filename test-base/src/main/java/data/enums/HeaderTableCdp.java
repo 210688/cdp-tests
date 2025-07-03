@@ -8,7 +8,11 @@ public enum HeaderTableCdp {
     POSSIBILITIES("Возможности"),
     NAME("Единая система доступа"),
     ENTRANCE("Вход"),
-    LOGIN_VIS_SUDIR("Вход через СУДИР");
+    LOGIN_VIS_SUDIR("Вход через СУДИР"),
+    FORGOT_YOUR_PASSWORD("Забыли пароль?"),
+    LOGIN("Войти"),
+    LOGIN_VIA_OPERATING_SYSTEM_SESSION("Вход по сеансу операционной системы"),
+    INCOGNITA("инкогнито");
 
     private final String value;
 
