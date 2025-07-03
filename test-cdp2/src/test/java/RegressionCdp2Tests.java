@@ -9,15 +9,15 @@
 //
 //import java.util.List;
 //
-//import static helper.BaseApiSteps.checkStatusCode;
+//import static api.steps.cdp.mdm.MdmSteps.checkUserInfo;
+//import static helpers.BaseApiSteps.checkStatusCode;
 //import static steps.AssertionService.checkUserInGroup;
-//import static steps.AssertionService.checkUserInfo;
+//
 //
 //public class RegressionCdp2Tests {
 //
 //    @Test
 //    @Disabled
-//    @Annotation("ЕЦП 2.0")
 //    void getSource() {
 //        Response response = getAuthorizationBearTokenForCdp()
 //                .get("camunda7-integration/api/CamundaDataSources/GetSources")
@@ -28,7 +28,6 @@
 //
 //    @Test
 //    @Disabled
-//    @Annotation("ЕЦП 2.0")
 //    @AllureId("23675")
 //    @Owner("Soldatov")
 //    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp2")})
@@ -46,7 +45,6 @@
 //
 //    @Test
 //    @Disabled
-//    @Annotation("ЕЦП 2.0")
 //    @AllureId("28642")
 //    @Owner("Soldatov")
 //    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp2")})

@@ -43,7 +43,7 @@ public class DictionaryCleanupExtension implements ParameterResolver, AfterTestE
     public void afterTestExecution(ExtensionContext context) {
         Method method = context.getRequiredTestMethod();
         if (method.isAnnotationPresent(CleanupDictionaryAfter.class)) {
-            Integer dictionaryId = context.getStore(NAMESPACE).get(DICTIONARY_ID_KEY, Integer.class);
+            String dictionaryId = context.getStore(NAMESPACE).get(DICTIONARY_ID_KEY, String.class);
             if (dictionaryId != null) {
                 try {
                     deleteElementInDictionary(dictionaryId, 200);

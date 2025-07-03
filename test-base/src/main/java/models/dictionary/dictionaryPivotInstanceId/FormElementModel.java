@@ -10,7 +10,7 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Getter
-public class ElementModelDictionary{
+public class FormElementModel {
 
     @JsonProperty("settings")
     private Settings settings;
