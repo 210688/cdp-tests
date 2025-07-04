@@ -112,7 +112,7 @@ public class AddressesTests {
     @Description("Проверить, что обновляются данные документы \"1269239093\" с value \"Тест\"")
     void updateDocumentData() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_RESPONSE"));
-        Response response = AddressesSteps.updateDocumentData("1269239093", SC_OK);
+        Response response = AddressesSteps.updateDocumentData("647516004", SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документы \"1269239093\" с value \"Тест\"",
                 expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT"));
