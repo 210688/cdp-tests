@@ -663,6 +663,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/preprod/response.json");
         preProdValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/preprod/response.json");
         preProdValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
+        preProdValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -948,6 +949,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/prod/response.json");
         prodValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/prod/response.json");
         prodValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
+        prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
