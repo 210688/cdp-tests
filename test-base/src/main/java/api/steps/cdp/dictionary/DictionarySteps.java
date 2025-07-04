@@ -21,10 +21,11 @@ public class DictionarySteps {
 
     public static void saveDictionary(DictionaryData registrationAttributes, int httpStatusCode) {
         step("Сохранить изменения в справочнике", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(registrationAttributes)
                     .post("mdm/api/v1/nsi/dict/save")
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
         });
