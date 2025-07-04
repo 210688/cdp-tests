@@ -165,7 +165,6 @@ public class BusTest {
     @DisplayName("Найти сообщения, отправленные подписчику за указанный период с полной информацией")
     @Description("Проверить, что получаем сообщения по подсистеме mkapidspp, отправленные подписчику за указанный период" +
             " \"2024-08-10-00-00&2024-08-15-12-00\" с полной информацией")
-
     void findMessagesSentToSubscriberDuringSpecifiedPeriod() {
         String sanitizedFileName = BusApiSteps.sanitize(BusTest.FILE_NAME);
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
