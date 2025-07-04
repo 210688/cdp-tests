@@ -375,13 +375,10 @@ public class ReporterSteps {
     public static Response declinePhrases(int httpStatusCode) {
         return step("Склонить словосочетания", () -> {
             String filePath = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST"));
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
             Response response = givenServiceUser()
-                    .body(requestBody)
+                    .body(filePath)
                     .post(REPORTER_V1_MORPHER_GET_DECLINATION.getUrl())
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;

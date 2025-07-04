@@ -617,10 +617,10 @@ public class ReporterTests {
     @DisplayName("Склонить словосочетания")
     @Description("Проверить, что происходит конвертация словосочетания в заданном падеже")
     void declinePhrases() throws IOException {
-     //  String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE"));
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE"));
         Response response = ReporterSteps.declinePhrases(SC_OK);
-       // checkJsonEquality("Проверить, что происходит конвертация словосочетания в заданном падеже",
-         //       expectedResponse,
-           //     response);
+        checkJsonEquality("Проверить, что происходит конвертация словосочетания в заданном падеже",
+                expectedResponse,
+                response);
     }
 }
