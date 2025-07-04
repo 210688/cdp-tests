@@ -116,7 +116,7 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что обновляются данные документы \"1269239093\" с value \"Тест\"",
                 expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT"));
-        Response responses = AddressesSteps.updateDocumentDataAgain("1269239093", SC_OK);
+        Response responses = AddressesSteps.updateDocumentDataAgain("647516004", SC_OK);
         checkJsonEquality("Проверить, что обновляются данные  документы \"1269239093\" с value \"внутригородская" +
                         " территория поселение Краснопахорское\"",
                 expectedResponses, responses);
