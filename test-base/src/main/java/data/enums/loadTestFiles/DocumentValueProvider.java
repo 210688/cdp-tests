@@ -662,6 +662,7 @@ public class DocumentValueProvider {
         preProdValues.put("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE", "filesForTests/orgprofile/orgprofile_document_types_orgprofile/response.json");
         preProdValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/preprod/response.json");
         preProdValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/preprod/response.json");
+        preProdValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
         documentValuesMap.put("PREPROD", preProdValues);
 
 

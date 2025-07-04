@@ -57,7 +57,7 @@ public class DictionarySteps {
 
     public static void deleteStatusByDict(DictionaryDataResponse dataResponse, int httpStatusCode) {
         step("Установить статус удален справочнику", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(dataResponse)
                     .post(MDM_SAVE_OR_EDIT_DICT.getUrl())
                     .then()
