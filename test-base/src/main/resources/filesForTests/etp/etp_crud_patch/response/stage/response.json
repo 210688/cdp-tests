@@ -1,6 +1,6 @@
 {
-  "version": "VERSION_6_1",
   "service": "065304",
+  "version": "VERSION_6_1",
   "statusCode": 7704,
   "documentType": {
     "code": "STATUS-FOR-PGU-V61",
