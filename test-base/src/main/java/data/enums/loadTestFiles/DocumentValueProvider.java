@@ -739,7 +739,7 @@ public class DocumentValueProvider {
         prodValues.put("USERPROFILE_ID_REQUEST", "filesForTests/userprofile/userprofile_id/prod/request.json");
         prodValues.put("USERPROFILE_ID", "01869f71-ee40-4236-bf61-8f49c3390c6b");
         prodValues.put("USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_id/response/prod/response.json");
-        prodValues.put("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE", "cdp-project/filesForTests/access/access_crud_patch/request/true/request.json");
+        prodValues.put("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE", "filesForTests/access/access_crud_patch/request/true/request.json");
         prodValues.put("ACCESS_CRUD_PATCH_ID_REQUEST_FALSE", "filesForTests/access/access_crud_patch/request/request.json");
         prodValues.put("ACCESS_CRUD_PATCH_ID", "e47f3c50-9b66-487d-8929-eb27473f135c");
         prodValues.put("ACCESS_CRUD_PATCH_ID_RESPONSE_TRUE", "filesForTests/access/access_crud_patch/response_true/prod/response.json");
