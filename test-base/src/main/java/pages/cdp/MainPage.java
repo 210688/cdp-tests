@@ -251,7 +251,7 @@ public class MainPage {
                     .shouldBe(visible)
                     .closest("div");
 
-            SelenideElement downloadButton = $$(".cell-file-download").get(2)
+            SelenideElement downloadButton = $$(".cell-file-download").get(1)
                     .shouldBe(visible);
 
             try {

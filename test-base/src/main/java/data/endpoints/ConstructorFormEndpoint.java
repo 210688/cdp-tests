@@ -12,7 +12,8 @@ public enum ConstructorFormEndpoint {
     GET_ELEMENT_DICTIONARY("app/cdpmain/dictionaries/v1/%d/values" ),
     LCS_ENDPOINT("app/cdpmain/repository/api/MetaObjects"),
     USER_INFO_ENDPOINT("app/cdpmain/ecp-subjects/api/Authorization/UserInfo"),
-    GET_USER_ROLES_ENDPOINT("app/cdpmain/ecp-subjects/api/Subjects/GetRoles");
+    GET_USER_ROLES_ENDPOINT("app/cdpmain/ecp-subjects/api/Subjects/GetRoles"),
+    OPEN_FROM_BUILDER_CDPMAIN("/app/cdpmain/navigator/#/home");
 
     private final String url;
 

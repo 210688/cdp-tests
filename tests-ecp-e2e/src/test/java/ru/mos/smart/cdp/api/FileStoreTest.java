@@ -495,11 +495,11 @@ public class FileStoreTest {
         ZipRequest zipRequest = new ZipRequest();
         zipRequest.setFileIds(singletonList("test"));
         ZipDestination destination = new ZipDestination()
-        .setSplitArchive(true)
-        .setZipFileDocEntityID("test")
-        .setZipFileDocTypeID("test")
-        .setZipFileFolderId("test")
-        .setZipFileNameWithoutExt("test");
+                .setSplitArchive(true)
+                .setZipFileDocEntityID("test")
+                .setZipFileDocTypeID("test")
+                .setZipFileFolderId("test")
+                .setZipFileNameWithoutExt("test");
         zipRequest.setZipDestination(destination);
         Response response = FileStoreSteps.startTheProcessOfArchivingFilesUsingTheOasiSystem("OASI", zipRequest, SC_OK);
         checkThatTheProcessOfArchivingFilesUsingTheOasiSystemIsLaunched(response);

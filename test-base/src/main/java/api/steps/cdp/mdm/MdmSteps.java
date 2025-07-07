@@ -38,6 +38,7 @@ public class MdmSteps {
             Response response = givenServiceUser()
                     .get("/srv/mdm/api/v1/users/")
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;

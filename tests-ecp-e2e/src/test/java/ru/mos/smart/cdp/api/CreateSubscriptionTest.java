@@ -3,10 +3,7 @@ package ru.mos.smart.cdp.api;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
-import io.qameta.allure.AllureId;
-import io.qameta.allure.Description;
-import io.qameta.allure.Owner;
-import io.qameta.allure.Step;
+import io.qameta.allure.*;
 import models.cdp.eventmanager.CreateSubscription;
 import models.cdp.eventmanager.EventmanagerCrud;
 import org.junit.jupiter.api.*;
@@ -17,7 +14,9 @@ import static java.time.LocalDate.now;
 import static java.time.format.DateTimeFormatter.ofPattern;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.SoftAssertUtils.assertAll;
-
+@Epic("OASI")
+@Feature("CDP")
+@Story("EVENTMANAGER")
 public class CreateSubscriptionTest {
     private String subscriptionId;
 
