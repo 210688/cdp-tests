@@ -524,5 +524,18 @@ public class UsersCountApiSteps {
                     .isEqualTo(expectedResponse);
         });
     }
+
+    public static Response getUserByEmailAddress(String email, int httpStatusCode) {
+        return step("Получить пользователя по адресу электронной почты", () -> {
+            String url = String.format("%s/", MDM_API_V2_USERS_USER_BY_EMAIL.getUrl() + email);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
