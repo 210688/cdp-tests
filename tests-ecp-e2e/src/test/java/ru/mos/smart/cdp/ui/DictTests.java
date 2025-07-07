@@ -30,9 +30,9 @@ public class DictTests extends CdpTestBase {
     private final String dictionaryName = generateRandomFullname();
     private final String nickDictionary = getRandomStringText(6);
 
+
     @Test
-    //@AllureId("20342")
-    @AllureId("30865")
+    @AllureId("20342")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(1)

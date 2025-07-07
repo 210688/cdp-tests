@@ -220,7 +220,6 @@ public class AccessSteps {
             Response response = givenAuthUser()
                     .get(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

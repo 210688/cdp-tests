@@ -26,7 +26,6 @@ public record User(String login, String password) {
             return empty();
         }
     }
-
     public static User of(String login, String password) {
         return new User(login, password);
     }

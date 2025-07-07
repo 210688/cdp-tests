@@ -1,11 +1,9 @@
 package api.steps.cdp.addresses;
 
-import authorization.spec.AuthSpec;
 import io.qameta.allure.Param;
 import io.qameta.allure.internal.shadowed.jackson.databind.JsonNode;
 import io.qameta.allure.internal.shadowed.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
-import io.restassured.specification.RequestSpecification;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.doc.CreateAddressDocument;
@@ -14,7 +12,6 @@ import org.assertj.core.api.AssertionsForClassTypes;
 
 import java.io.File;
 import java.util.List;
-import java.util.function.Function;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.AddressesEndpoint.*;
@@ -22,7 +19,6 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
-import static io.restassured.RestAssured.given;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -38,7 +34,6 @@ public class AddressesSteps {
             Response response = givenServiceUser()
                     .get(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

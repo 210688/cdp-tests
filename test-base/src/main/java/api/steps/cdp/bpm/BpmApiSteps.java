@@ -1,7 +1,6 @@
 package api.steps.cdp.bpm;
 
 import io.restassured.response.Response;
-import io.restassured.specification.RequestSpecification;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
@@ -9,7 +8,6 @@ import static data.endpoints.BpmEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
-import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 import static utils.FileUtils.readStringFromFile;
 
@@ -48,10 +46,8 @@ public class BpmApiSteps {
         return step("Взять задачу в работу по процессу", () -> {
             String endpoint = BPM_TASKS_TAKEON_TASK_ID.getUrl() + taskId;
             Response response = givenAuthUser()
-                    .log().all()
                     .post(endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -155,7 +151,6 @@ public class BpmApiSteps {
             Response response = givenServiceUser()
                     .post(endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -169,7 +164,6 @@ public class BpmApiSteps {
             Response response = givenAuthUser()
                     .get(endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

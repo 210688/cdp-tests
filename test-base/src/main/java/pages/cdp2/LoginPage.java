@@ -7,7 +7,7 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 import static config.ConfigHelper.getWebUrl;
-import static config.ConfigHelper.getWebUrlCdp2;
+import static config.ConfigHelper.getWebUrlCdpV2;
 import static io.qameta.allure.Allure.step;
 
 public class LoginPage {
@@ -27,7 +27,7 @@ public class LoginPage {
 
     @Step("Открыть страницу авторизации Войти как госслужащий")
     public LoginPage openAutorizationPageWithGosSudirCdp2() {
-        open(getWebUrlCdp2());
+        open(getWebUrlCdpV2());
         return this;
     }
 

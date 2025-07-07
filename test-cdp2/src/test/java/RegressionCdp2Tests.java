@@ -1,3 +1,12 @@
+import io.qameta.allure.Owner;
+import io.restassured.response.Response;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+
+import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static helpers.BaseApiSteps.checkStatusCode;
+
 //import helper.junit.annotations.Annotation;
 //import io.qameta.allure.AllureId;
 //import io.qameta.allure.Description;
@@ -14,7 +23,19 @@
 //import static steps.AssertionService.checkUserInGroup;
 //
 //
-//public class RegressionCdp2Tests {
+public class RegressionCdp2Tests {
+
+    @Test
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp2")})
+    void checkUserInOrganizationEo() {
+        Response response = givenServiceUserCdpV2()
+                .get("/dictionaries/v1/1968/values")
+                .then()
+                .extract().response();
+        checkStatusCode(response.statusCode(), 200);
+    }
+}
 //
 //    @Test
 //    @Disabled
@@ -26,21 +47,6 @@
 //        checkStatusCode(response.statusCode(), 200);
 //    }
 //
-//    @Test
-//    @Disabled
-//    @AllureId("23675")
-//    @Owner("Soldatov")
-//    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp2")})
-//    @DisplayName("Пользователь 'cdp_autotest' входит в группу 'Эксплуатирующая организация' ")
-//    @Description("Проверить, что пользователь 'cdp_autotest' присутствует в группе 'Эксплуатирующая организация'")
-//    void checkUserInOrganizationEo() {
-//        List<UserModelItem> userModelList = getListUserInOrganization(200);
-//        checkUserInfo(userModelList,
-//                "cdp_autotest",
-//                "autotest@krlb.ru",
-//                "Пользователь Автотест",
-//                "Пользователь",
-//                "Автотест");
 //    }
 //
 //    @Test

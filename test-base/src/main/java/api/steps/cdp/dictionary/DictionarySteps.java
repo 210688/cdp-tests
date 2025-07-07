@@ -9,7 +9,8 @@ import models.cdp.dicts.DictionaryDataResponse;
 import java.io.File;
 import java.util.Map;
 
-import static authorization.spec.AuthSpec.*;
+import static authorization.spec.AuthSpec.givenAuthUser;
+import static authorization.spec.AuthSpec.givenAuthUserMultipart;
 import static data.endpoints.Endpoints.BATCH_IMPORT_DICTIONARY;
 import static data.endpoints.MdmEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -25,7 +26,6 @@ public class DictionarySteps {
                     .body(registrationAttributes)
                     .post("mdm/api/v1/nsi/dict/save")
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
         });

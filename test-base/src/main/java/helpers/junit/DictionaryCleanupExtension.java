@@ -12,18 +12,17 @@ import org.slf4j.LoggerFactory;
 import java.lang.reflect.Method;
 
 import static data.enums.ConstructorFormEnvironmentIds.getId;
-import static org.junit.jupiter.api.extension.ExtensionContext.Namespace.create;
 import static steps.ConstructorFormSteps.deleteElementInDictionary;
 
 public class DictionaryCleanupExtension implements ParameterResolver, AfterTestExecutionCallback {
 
     private static final Logger logger = LoggerFactory.getLogger(DictionaryCleanupExtension.class);
-    private static final Namespace NAMESPACE = create(DictionaryCleanupExtension.class);
+    private static final Namespace NAMESPACE = ExtensionContext.Namespace.create(DictionaryCleanupExtension.class);
     private static final String DICTIONARY_ID_KEY = "dictionaryId";
 
     @Override
     public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
-        return parameterContext.getParameter().getType().equals(int.class);
+        return parameterContext.getParameter().getType().equals(String.class);
     }
 
     @Override
@@ -33,10 +32,11 @@ public class DictionaryCleanupExtension implements ParameterResolver, AfterTestE
         if (annotation != null) {
             String key = annotation.value();
             int id = getId(key);
-            context.getStore(NAMESPACE).put(DICTIONARY_ID_KEY, id);
-            return id;
+            String idStr = String.valueOf(id);
+            context.getStore(NAMESPACE).put(DICTIONARY_ID_KEY, idStr);
+            return idStr;
         }
-        return 0;
+        return null;
     }
 
     @Override
