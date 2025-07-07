@@ -176,7 +176,7 @@ public class BusTest {
         String sanitizedFileNames = BusApiSteps.sanitize(BusTest.FILE_NAME);
         FileDownloadManager fileDownloadManagers = new FileDownloadManager(TEMP_PATH, sanitizedFileNames);
         Response responses = BusApiSteps.findMessagesSentToSubscriberDuringSpecifiedPeriod("mka_PidsppRequestPgu",
-                "2024-12-25-00-00&2025-05-10-12-00", "mkapidspp", SC_OK);
+                "2024-12-25-00-00&2025-01-02-12-00", "mkapidspp", SC_OK);
         fileDownloadManagers.downloadAndValidateFile(responses);
         fileDownloadManagers.checkXlsxFileContent(sanitizedFileName, "Тип сообщения Время отправки Тело сообщения Тип события Информация о событии");
         clearTempDirectory(TEMP_PATH);
