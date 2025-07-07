@@ -850,10 +850,8 @@ public class FileStoreSteps {
             String systemCode, ZipRequest archiveAttributes, int httpStatusCode) {
         return step("Запустить процесс архивирования файлов по системе \"OASI\"", () -> {
             Response response = givenServiceUser()
-                    .contentType("application/json")
                     .body(archiveAttributes)
-                    .log().body()
-                    .post(FILESTORE_V2_ZIP_ZIP_FILES.getUrl() + systemCode)
+                    .post(FILESTORE_V2_ZIP_ZIP_FILES.getUrl() + "async?systemCode=" + systemCode)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

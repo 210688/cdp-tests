@@ -9,8 +9,7 @@ import models.cdp.dicts.DictionaryDataResponse;
 import java.io.File;
 import java.util.Map;
 
-import static authorization.spec.AuthSpec.givenAuthUser;
-import static authorization.spec.AuthSpec.givenAuthUserMultipart;
+import static authorization.spec.AuthSpec.*;
 import static data.endpoints.Endpoints.BATCH_IMPORT_DICTIONARY;
 import static data.endpoints.MdmEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -22,7 +21,7 @@ public class DictionarySteps {
 
     public static void saveDictionary(DictionaryData registrationAttributes, int httpStatusCode) {
         step("Сохранить изменения в справочнике", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(registrationAttributes)
                     .post("mdm/api/v1/nsi/dict/save")
                     .then()
@@ -57,7 +56,7 @@ public class DictionarySteps {
 
     public static void deleteStatusByDict(DictionaryDataResponse dataResponse, int httpStatusCode) {
         step("Установить статус удален справочнику", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(dataResponse)
                     .post(MDM_SAVE_OR_EDIT_DICT.getUrl())
                     .then()

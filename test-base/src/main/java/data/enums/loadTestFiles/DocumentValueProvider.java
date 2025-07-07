@@ -36,7 +36,7 @@ public class DocumentValueProvider {
         stageValues.put("ROLE_NAME", "filesForTests/access/stage/availableForTSRolesList.json");
         stageValues.put("USERPROFILE_LOG_BY_LOGIN", "filesForTests/userprofile/stage/responseBody.json");
         stageValues.put("EGRN_EXTRACT_REALTY_DATA", "filesForTests/bus/egrnExtractRealty_stage.txt");
-        stageValues.put("ERKNM_ID_DOCUMENT", "0827773c-f8cf-4be4-b3f1-3e8a6d7ca6fe");
+        stageValues.put("ERKNM_ID_DOCUMENT", "1f9798b2-d946-4537-965a-db8f661911ce");
         stageValues.put("MESSAGE_FOR_PGU", "filesForTests/bus/PguUpload.txt");
         stageValues.put("RNIP_CHARGE_CONTROLLER", "filesForTests/rnip/charge-controller/stage/responseBody.json");
         stageValues.put("EXEL_CONFIG_CONTROLLER", "filesForTests/exelimport/excel-config-controller/stage/responseBody.json");
@@ -305,6 +305,8 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_RESPONSE", "filesForTests/filestore/v2_folder_rename/response/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_REQUEST_RENAME", "filesForTests/filestore/v2_folder_rename/request_rename/request.json");
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_RESPONSE_RENAME", "filesForTests/filestore/v2_folder_rename/response_rename/stage/response.json");
+        stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID", "9f7555a5-ecc1-4053-914d-a5a91671ff17");
+        stageValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "11b5616e-2627-4bfc-8dae-4205b5c14fc7");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID", "a323da39-d453-450a-b586-32e5e5d0d2a5");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "bc83f805-4f89-40cc-bdad-2e4ebfd30393");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_RESPONSE", "filesForTests/filestore/v2_folder_move/response/stage/response.json");
@@ -340,6 +342,9 @@ public class DocumentValueProvider {
         stageValues.put("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE", "filesForTests/orgprofile/orgprofile_document_types_orgprofile/response.json");
         stageValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/stage/response.json");
         stageValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/stage/response.json");
+        stageValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
+        stageValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
+        stageValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -660,6 +665,9 @@ public class DocumentValueProvider {
         preProdValues.put("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE", "filesForTests/orgprofile/orgprofile_document_types_orgprofile/response.json");
         preProdValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/preprod/response.json");
         preProdValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/preprod/response.json");
+        preProdValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
+        preProdValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
+        preProdValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -944,6 +952,9 @@ public class DocumentValueProvider {
         prodValues.put("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE", "filesForTests/orgprofile/orgprofile_document_types_orgprofile/response.json");
         prodValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/prod/response.json");
         prodValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/prod/response.json");
+        prodValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
+        prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
+        prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

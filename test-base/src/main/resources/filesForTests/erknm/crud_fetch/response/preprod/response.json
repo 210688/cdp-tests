@@ -15,6 +15,6 @@
     "filesProcessed": true,
     "requestParameterXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><erknm:Request xmlns:erknm=\"urn://ru.gov.proc.erknm.communication/6.0.1\" xmlns:erknm_types=\"urn://ru.gov.proc.erknm.communication/types/6.0.1\"><erknm_types:Set><erknm_types:CreateInspection><erknm_types:Inspection guid=\"521F2A85-5910-4C79-840F-E88ADA453DFF\" typeCode=\"0\" startDate=\"2021-05-11\" prosecutorOrganizationCode=\"100000001\" districtId=\"32\"><erknm_types:knm><erknm_types:knoOrganization dictId=\"520F2A85-5910-4C79-840F-E88ADA452FFF\" dictVersionId=\"521F2A85-5910-4C79-840F-E88ADA452FFF\"/><erknm_types:decision dateTimeDecision=\"2020-06-05T12:00:00\" numberDecision=\"123\" placeDecision=\"город\" fioSigner=\"Иван Иванов\"><erknm_types:titleSigner dictId=\"524F2A85-5910-4C79-840F-E88ADA452FFF\" dictVersionId=\"523F2A85-5910-4C79-840F-E88ADA452FFF\"/></erknm_types:decision><erknm_types:kindControl dictId=\"525F2A85-5910-4C79-840F-E88ADA452FFF\" dictVersionId=\"526F2A85-5910-4C79-840F-E88ADA452FFF\"/><erknm_types:kind dictId=\"528F2A85-5910-4C79-840F-E88ADA452FFF\" dictVersionId=\"527F2A85-5910-4C79-840F-E88ADA452FFF\"/><erknm_types:approve approveRequired=\"NON_REQUIRED\"/><erknm_types:organizations inn=\"1235678912\" organizationName=\"название\"/><erknm_types:serviceDocument guid=\"540F2A85-5910-4C79-840F-E88ADA452FFF\" description=\"результаты экспертизы\"/></erknm_types:knm></erknm_types:Inspection></erknm_types:CreateInspection></erknm_types:Set></erknm:Request>"
   },
-  "id": "483fe74a-0cf8-4df8-b42d-2fb16881242f",
-  "folderId": "7c93cbde-2613-45ec-83aa-08f2a71d834d"
+  "folderId": "7c93cbde-2613-45ec-83aa-08f2a71d834d",
+  "id": "483fe74a-0cf8-4df8-b42d-2fb16881242f"
 }

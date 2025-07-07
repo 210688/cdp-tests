@@ -132,8 +132,9 @@ public class UserPage {
 
     @Step("Выбрать организацию {organization} из списка организаций")
     public UserPage setOrganization(String organization) {
+        sleep(8000);
         searchInputOrganization.setValue(organization).pressEnter();
-        sleep(4000);
+        sleep(8000);
         $(".iCheck-helper").click();
         //$(byName("job")).click();
         //$(".iCheck-helper").click();
@@ -142,8 +143,9 @@ public class UserPage {
 
     @Step("Выбрать организацию работы: \"{organization}\" ")
     public UserPage setOrganization1(String organization) {
+        sleep(8000);
         searchInput.setValue(organization).pressEnter();
-        sleep(4000);
+        sleep(8000);
         //    $(byText(organization)).doubleClick();
         $(".iCheck-helper").click();
         //saveButtonProfile.click();
@@ -152,14 +154,14 @@ public class UserPage {
 
     @Step("Нажать на кнопку сохранить")
     public UserPage saveProfileUser() {
-        sleep(3000);
+        sleep(5000);
         saveButtonProfile.click();
         return this;
     }
 
     @Step("Проверить сохранение новой организации в карточке пользователя")
     public UserPage checkOrganization(String organization) {
-        checkOrganization.shouldHave(text(organization), ofSeconds(85));
+        checkOrganization.shouldHave(text(organization), ofSeconds(75));
         return this;
     }
 
@@ -416,14 +418,15 @@ public class UserPage {
 
     @Step("Проверить страницу загрузки реестра 'Реестр конфигураций бизнес-процессов' ")
     public UserPage checkTheRegistryDownloadPage() {
+        sleep(20000);
         registryDownloadPage.shouldBe(visible)
-                .shouldHave(text("Реестр конфигураций бизнес-процессов"), ofSeconds(30));
+                .shouldHave(text("Реестр конфигураций бизнес-процессов"));
         return this;
     }
 
     @Step("Нажать кнопку 'Создать' ")
     public UserPage clickTheCreateButton() {
-        createButton.click();
+        createButton.shouldHave(visible, ofSeconds(40)).click();
         return this;
     }
 
@@ -448,14 +451,9 @@ public class UserPage {
 
     @Step("Ввести значение в поле 'Система' ")
     public UserPage enterAValueInTheSystemField() {
-        systemField.get(0)
-                .shouldBe(interactable, ofSeconds(10))
-                .click();
-
-        clickAutotest
-                .shouldBe(interactable, ofSeconds(10))
-                .click();
-
+        sleep(2000);
+        systemField.get(0).click();
+        clickAutotest.click();
         return this;
     }
 

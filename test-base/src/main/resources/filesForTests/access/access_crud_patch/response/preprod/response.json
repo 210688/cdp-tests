@@ -35,7 +35,7 @@
             "name": "Служба ОО (ОАСИ.ПКР)"
           }
         ],
-        "check": false
+        "check": true
       }
     ]
   }

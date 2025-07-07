@@ -14,15 +14,13 @@ import org.junit.jupiter.api.Test;
 import utils.testBase.CdpTestBase;
 
 import static com.codeborne.selenide.Configuration.fileDownload;
-import static data.enums.HeaderTableCdp.ENTRANCE;
-import static data.enums.HeaderTableCdp.LOGIN_VIS_SUDIR;
+import static data.enums.HeaderTableCdp.*;
 import static data.enums.OpportunityList.ADD_A_NEW_EVENT_SUBSCRIPTION_REGISTRY_ENTRY;
 import static data.enums.OpportunityList.FEEDBACK_FORM;
 import static data.enums.QuickLinksBlock.LINKS1;
 import static data.enums.QuickLinksBlock.NAME1;
 import static data.enums.RegistersList.ADDRESSES;
 import static data.enums.Sidebar.*;
-
 
 @Epic("OASI")
 @Feature("CDP")
@@ -247,7 +245,7 @@ public class CdpMainTests extends CdpTestBase {
     @DisplayName("Открыть ссылку из меню блока \"Информационные системы\"")
     @Description("Поверить, что ссылка открывается из меню блока \"Информационные системы\"")
     void openTheLinkFromTheMenuOfTheInformationSystemsBlock() {
-        HeaderTableCdp[] buttons = {LOGIN_VIS_SUDIR, ENTRANCE};
+        HeaderTableCdp[] buttons = {FORGOT_YOUR_PASSWORD, LOGIN, LOGIN_VIA_OPERATING_SYSTEM_SESSION, INCOGNITA};
         mainPage
                 .checkLoadBlockFormInformSystem()
                 .openTheMenuInTheInformationSystemsBlock()
@@ -266,12 +264,11 @@ public class CdpMainTests extends CdpTestBase {
     @DisplayName("Открыть ccылку из блока \"Информационные системы\"")
     @Description("Проверить, что ссылка открывается на прямую из блока \"Информационные системы\"")
     void openLinkFromTheInformationSystemsBlock() {
-        HeaderTableCdp[] buttons = {LOGIN_VIS_SUDIR, ENTRANCE};
+        HeaderTableCdp[] buttons = {FORGOT_YOUR_PASSWORD, LOGIN, LOGIN_VIA_OPERATING_SYSTEM_SESSION, INCOGNITA};
         mainPage
                 .checkLoadBlockFormInformSystem()
                 .openLinkDirectlyFromBlockd()
                 .checkThatTheButtonsArePresent(buttons);
-
     }
 
     @Test

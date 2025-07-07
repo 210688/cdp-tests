@@ -58,7 +58,9 @@ public class UserProfileTest extends CdpTestBase {
     @Comment("Посмотреть в сторону апи")
     @Owner("Soldatov")
     @Layer("ui")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"), @Tag("onlyStageAndPreprod"),
+            @Tag("platform")})
+    @OnPreprodAndStageOnly
     @DisplayName("Переместить пользователя в другую организацию через редактирование")
     @Description("Проверить, что происходит осуществление перевода пользователя в другую организацию, " +
             "новая организация отображается в карточке пользователя")
@@ -197,6 +199,7 @@ public class UserProfileTest extends CdpTestBase {
 
     @Test
     @Defect({"https://itpm.mos.ru/browse/CDP-1437"})
+    @Comment("На проде нельзя создавать бп")
     @OnPreprodAndStageOnly
     @AllureId("21518")
     @Owner("Gordienko")

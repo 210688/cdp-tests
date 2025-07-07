@@ -600,6 +600,10 @@
     "value": "sys_geodata_methodupdate"
   },
   {
+    "label": "Кадастровые районы",
+    "value": "sys_geodata_na_cad_raj"
+  },
+  {
     "label": "Объекты, обеспечивающие государственные интересы РФ на территории города Москвы в Генплане",
     "value": "sys_geodata_obj_gos_bezopasn"
   },
@@ -862,10 +866,6 @@
   {
     "label": "Наименование объекта ",
     "value": "sys_geodata_na"
-  },
-  {
-    "label": "Кадастровые районы",
-    "value": "sys_geodata_na_cad_raj"
   },
   {
     "label": "Объекты ИТМ ГО",

@@ -36,7 +36,7 @@ public class MainPage {
 
     private final SelenideElement systemLinks = $$("trv-container").get(12);
     private final SelenideElement blockNews = $$("trv-container").get(20);
-    private final SelenideElement linkFromTheBlock = $$(".syslink_name").get(13);
+    private final SelenideElement linkFromTheBlock = $$(".syslink_name").get(7);
     private final SelenideElement blockNamedName = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
     private final SelenideElement blockNamedTwo = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
     private final SelenideElement
@@ -58,7 +58,8 @@ public class MainPage {
             pencilButton = $((".btn-type-text"), 1),
             blockAllNews = $(byText("Больше новостей")),
             errorSavingIsBlocked =
-                    $(byText("Сохранение заблокировано формулами контроля: \"Ссылка на внешние ресурсы недопустима\"."));
+                    $(byText("Сохранение заблокировано формулами контроля: \"Ссылка на внешние ресурсы недопустима\".")),
+            buttonsArePresent = $("#methods-switcher");
 
 
     @Step("Проверить загрузку главной страницы")
@@ -250,7 +251,7 @@ public class MainPage {
                     .shouldBe(visible)
                     .closest("div");
 
-            SelenideElement downloadButton = $$(".cell-file-download").get(2)
+            SelenideElement downloadButton = $$(".cell-file-download").get(1)
                     .shouldBe(visible);
 
             try {
@@ -267,7 +268,6 @@ public class MainPage {
             }
         });
     }
-
 
 
     @Step("Проверить, что открылся блок \"Информационные системы\"")
@@ -292,7 +292,7 @@ public class MainPage {
 
     @Step("Открыть ccылку на прямую из блока")
     public MainPage openLinkDirectlyFromBlockd() {
-        $$(".syslink_name").get(5).click();
+        $$(".syslink_name").get(1).click();
         return this;
     }
 
@@ -335,13 +335,21 @@ public class MainPage {
         blockNamedTwo.shouldHave(Condition.text("2"));
     }
 
+
+    @Step("Проверить, что страница открылась")
+    public MainPage checkThatThePageHasOpened() {
+        switchTo().window(1);
+        buttonsArePresent.shouldHave(text("Вход по сеансу операционной системы"));
+        return this;
+    }
     @Step("Проверить, что присутствуют кнопки и страница открылась")
     public void checkThatTheButtonsArePresent(HeaderTableCdp[] buttons) {
-        ElementsCollection input = $$("#login-form");
+        ElementsCollection input = $$(".form-wrapper");
         for (int i = 2; i < input.size(); i++) {
             buttons[i] = HeaderTableCdp.valueOf(input.get(i).getText());
         }
     }
+
 
     @Step("Ввести в поле \"Ссылка\" некорректную ссылку")
     public MainPage enterAnIncorrectLinkInTheLinkField() {

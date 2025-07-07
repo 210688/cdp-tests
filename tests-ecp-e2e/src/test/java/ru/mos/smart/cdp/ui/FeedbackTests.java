@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.ui;
 
-import config.ConfigHelper;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
@@ -9,13 +8,9 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.CdpTestBase;
 
-import static com.codeborne.selenide.Selectors.byName;
-import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.*;
 import static data.enums.OpportunityList.FEEDBACK_FORM;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
-import static io.qameta.allure.Allure.step;
 
 @Epic("OASI")
 @Feature("CDP")
@@ -34,13 +29,31 @@ public class FeedbackTests extends CdpTestBase {
     @DisplayName("Возможность инициировать обращение в техническую поддержку.")
     @Description("Проверить, что отправляется письмо в тех поддержку")
     void SupportRequestForward() {
-        sidebarPage.clickSidebarMenu(SERVICES_AND_FUNCTION)
+        sidebarPage
+                .clickSidebarMenu(SERVICES_AND_FUNCTION)
                 .goToSubMenu(SERVICES_AND_FUNCTION, OPPORTUNITIES);
-        actionsPage.openToBusinessProcess(FEEDBACK_FORM);
-        feedbackPage.fillTypeOfRequest();
-
-        feedbackPage.fillSubjectField();
-        feedbackPage.fillErrorPageLinkField();
+        actionsPage
+                .openToBusinessProcess(FEEDBACK_FORM);
+        feedbackPage
+                .fillTypeOfRequest()
+                .fillSubjectField()
+                .fillInTheDetailedDescriptionField()
+                .fillErrorPageLinkField()
+                .checkThatTheLetterWasSentSuccessfully()
+                .openCfCdpmain()
+                .checkThatTheCfPageHasOpened()
+                .clickOnTheNavigatorButton()
+                .enterTheDictAppealsDirectoryInTheFindObjectsField()
+                .clickOnTheDirectoryAppeals()
+                .checkThatTheAppealsDirectoryHasOpened()
+                .clickOnTheUsersLoginElementTest_Regression()
+                .clickOnTheDeleteElementButton()
+                .checkThatTheDeleteElementsPopupHasOpened()
+                .clickOnTheYesDeleteButton()
+                .clickOnTheUpdateButton()
+                .clickOnTheSaveButton()
+                .clickOnTheUpdateButton()
+                .checkThatTheTest_RegressionElementHasBeenRemoved();
     }
 }
 

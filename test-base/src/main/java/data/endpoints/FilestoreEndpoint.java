@@ -7,7 +7,8 @@ public enum FilestoreEndpoint {
 
     FILESTORE_V2_FOLDER_SYSTEM_CODE("filestore/v2/folder/systemCode/"),
     FILESTORE_V2_FILES_SYSTEM_CODE("filestore/v2/files/systemCode/"),
-    FILESTORE_V2_ZIP_ZIP_FILES("filestore/v2/zip/zipFiles?systemCode="),
+
+    FILESTORE_V2_ZIP_ZIP_FILES("filestore/v2/zip/zipFiles/"),
     FILESTORE_V2_FOLDER_CREATE_FOLDER("filestore/v2/folder/createFolder"),
     FILESTORE_V2_FOLDER_RENAME_FOLDER("filestore/v2/folder/renameFolder/"),
     FILESTORE_V2_FOLDER_MOVE_FOLDER("filestore/v2/folder/moveFolder/"),

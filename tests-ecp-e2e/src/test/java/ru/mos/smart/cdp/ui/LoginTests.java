@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.ui;
 
-import data.enums.QuickLinksBlock;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
@@ -10,7 +9,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-
 import utils.testBase.CdpTestBase;
 
 import static data.enums.QuickLinksBlock.LINKS;
@@ -161,7 +159,7 @@ public class LoginTests extends CdpTestBase {
     }
     @Test
     @AllureId("20607")
-    @Comment("Добавить слипы без них тест падает")
+    @Comment("Была забита форма записями, оказалось что у неё есть свой лимит, почистил ее и тест начал работать")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)

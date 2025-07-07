@@ -108,16 +108,16 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Обновить данные документа \"1269239093\"")
-    @Description("Проверить, что обновляются данные документы \"1269239093\" с value \"Тест\"")
+    @DisplayName("Обновить данные документа \"647516004\"")
+    @Description("Проверить, что обновляются данные документы \"647516004\" с value \"Тест\"")
     void updateDocumentData() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_RESPONSE"));
-        Response response = AddressesSteps.updateDocumentData("1269239093", SC_OK);
-        checkJsonEquality("Проверить, что обновляются данные документы \"1269239093\" с value \"Тест\"",
+        Response response = AddressesSteps.updateDocumentData("647516004", SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документы \"647516004\" с value \"Тест\"",
                 expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT"));
-        Response responses = AddressesSteps.updateDocumentDataAgain("1269239093", SC_OK);
-        checkJsonEquality("Проверить, что обновляются данные  документы \"1269239093\" с value \"внутригородская" +
+        Response responses = AddressesSteps.updateDocumentDataAgain("647516004", SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные  документы \"647516004\" с value \"внутригородская" +
                         " территория поселение Краснопахорское\"",
                 expectedResponses, responses);
     }
