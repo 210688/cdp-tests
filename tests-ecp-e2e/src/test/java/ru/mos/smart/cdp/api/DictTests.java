@@ -13,23 +13,18 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
-
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStream;
-import java.net.URISyntaxException;
-import java.net.URL;
 
 import static api.steps.cdp.bus.BusApiSteps.checkErrorMessageDict;
 import static api.steps.cdp.bus.BusApiSteps.navigatorDirectoryViaThePOSTMethod;
 import static api.steps.cdp.dictionary.DictionarySteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static models.cdp.dicts.DictionaryDataResponse.*;
+import static models.cdp.dicts.DictionaryDataResponse.MetaDict;
+import static models.cdp.dicts.DictionaryDataResponse.builder;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.ErrorMessage.REQUIRED_REQUEST_BODY_IS_EMPTY;
-import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
 

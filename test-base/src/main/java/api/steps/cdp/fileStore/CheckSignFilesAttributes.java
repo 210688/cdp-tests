@@ -13,6 +13,7 @@ import java.io.IOException;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.SoftAssertUtils.assertAll;
 import static utils.SoftAssertUtils.softAssertions;
 
 
@@ -63,6 +64,7 @@ public class CheckSignFilesAttributes {
         step("Проверить аттрибуты полученного сертификата", () -> {
             checkCommonName(signInfoData, expectedCommonName);
             checkOrganization(signInfoData, expectedOrganization);
+            assertAll();
         });
     }
 
@@ -85,6 +87,19 @@ public class CheckSignFilesAttributes {
                     .as("Сертификат выдан")
                     .withFailMessage("Ожидаемое значение - %s, фактическое - %s", expectedOrganization, actualOrganization)
                     .isEqualTo(expectedOrganization);
+        });
+    }
+
+    public static void checkOriginDn(SignAttrResponse signInfoData, String expectedOriginDn) {
+        step(format("Проверить, что originDN соответствует ожидаемому значению '%s' ", expectedOriginDn), () -> {
+            String actualOriginDN = signInfoData.getSignInfos().get(0).getIssuer().getOriginDn();
+
+            softAssertions()
+                    .assertThat(actualOriginDN)
+                    .as("Проверить originDN сертификата")
+                    .withFailMessage("Ожидаемый originDN: '%s', фактический: '%s'", expectedOriginDn, actualOriginDN)
+                    .isEqualTo(expectedOriginDn);
+            assertAll();
         });
     }
 

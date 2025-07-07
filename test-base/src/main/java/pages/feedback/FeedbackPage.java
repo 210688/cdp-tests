@@ -94,11 +94,13 @@ public class FeedbackPage {
         $(byText("Обращения")).doubleClick();
         return this;
     }
+
     @Step("Нажать на элемент лонин пользователя \"test_regression\"")
     public FeedbackPage clickOnTheUsersLoginElementTest_Regression() {
         $(byText("test_regression")).click();
         return this;
     }
+
     @Step("Нажать на кнопку \"Удалить элемент\"")
     public FeedbackPage clickOnTheDeleteElementButton() {
         $("[title='Удалить элемент']").click();

@@ -1,1 +1,42 @@
-{"folderId":"5c559f1c-f848-480f-b6c5-842a436acfc0","id":"a5b40c0c-e63f-4e65-b151-e93a4f32641f","request":{"documentId":"a5b40c0c-e63f-4e65-b151-e93a4f32641f","documentNumber":"2","documentDate":"2021-10-28","status":{"code":"done","name":"Завершена"},"author":{"login":"reinform_st1","fio":"Реинформ Тестирование Первый","organization":"Реинформ","mail":"reinform_st1@reinform.ru"},"extNumber":"2810/22","files":["dc761d8a-8a87-4c1b-96f7-96d5dfb7a3f5"],"access":[{"users":[{"login":"potapova_od","fio":"Потапова Ольга Денисовна","organization":"Департамент информационных технологий города Москвы","mail":"odawson@murphy.info"}],"roles":[{"code":"oasi_pkr_oo","name":"Служба ОО (ОАСИ.ПКР)"}],"check":true}]}}
+{
+  "folderId": "5c559f1c-f848-480f-b6c5-842a436acfc0",
+  "id": "a5b40c0c-e63f-4e65-b151-e93a4f32641f",
+  "request": {
+    "documentId": "a5b40c0c-e63f-4e65-b151-e93a4f32641f",
+    "documentNumber": "2",
+    "documentDate": "2021-10-28",
+    "status": {
+      "code": "done",
+      "name": "Завершена"
+    },
+    "author": {
+      "login": "reinform_st1",
+      "fio": "Реинформ Тестирование Первый",
+      "organization": "Реинформ",
+      "mail": "reinform_st1@reinform.ru"
+    },
+    "extNumber": "2810/22",
+    "files": [
+      "dc761d8a-8a87-4c1b-96f7-96d5dfb7a3f5"
+    ],
+    "access": [
+      {
+        "users": [
+          {
+            "login": "potapova_od",
+            "fio": "Потапова Ольга Денисовна",
+            "organization": "Департамент информационных технологий города Москвы",
+            "mail": "odawson@murphy.info"
+          }
+        ],
+        "roles": [
+          {
+            "code": "oasi_pkr_oo",
+            "name": "Служба ОО (ОАСИ.ПКР)"
+          }
+        ],
+        "check": true
+      }
+    ]
+  }
+}

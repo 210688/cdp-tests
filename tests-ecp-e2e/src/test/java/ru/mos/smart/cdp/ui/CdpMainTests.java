@@ -13,8 +13,8 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.CdpTestBase;
 
-import static data.enums.HeaderTableCdp.*;
 import static com.codeborne.selenide.Configuration.fileDownload;
+import static data.enums.HeaderTableCdp.*;
 import static data.enums.OpportunityList.ADD_A_NEW_EVENT_SUBSCRIPTION_REGISTRY_ENTRY;
 import static data.enums.OpportunityList.FEEDBACK_FORM;
 import static data.enums.QuickLinksBlock.LINKS1;

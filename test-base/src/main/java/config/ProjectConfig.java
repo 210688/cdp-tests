@@ -19,7 +19,6 @@ public interface ProjectConfig extends Config {
     String browserName();
 
     @Key("browser.version")
-    //@Config.DefaultValue("")
     String browserVersion();
 
     @Key("browser.size")

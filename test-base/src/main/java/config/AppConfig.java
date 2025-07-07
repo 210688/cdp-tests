@@ -29,9 +29,6 @@ public interface AppConfig extends Config {
     @Key("client.secret")
     String clientSecret();
 
-    @Key("client.secret.ecp")
-    String clientSecretEcp();
-
     @Key("environment")
     String environment();
 

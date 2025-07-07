@@ -10,6 +10,6 @@ import org.aeonbits.owner.Config;
 
 public interface WebConfig extends Config {
 
-    @Key("authorization.url.cdp2")
-    String authorizationUrlCdp2();
+    @Key("authorization.url.cdpV2")
+    String authorizationUrlCdpV2();
 }

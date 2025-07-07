@@ -1,6 +1,7 @@
 package models.user;
 
 import config.UserConfig;
+import config.UserConfigCdpV2;
 import lombok.Getter;
 import lombok.Setter;
 import org.apache.commons.lang3.StringUtils;
@@ -36,6 +37,26 @@ public class LoadTestUser {
     private String generatePhoneNumber(int userNumber) {
         String phonePrefixWithZeros = StringUtils.rightPad("7944944", PHONE_LENGTH - String.valueOf(userNumber).length(), "0");
         return phonePrefixWithZeros + userNumber;
+    }
+
+    @Getter
+    @Setter
+    public static class LoadTestUserCdpV2 {
+        private String login;
+        private String password;
+
+        public LoadTestUserCdpV2(int userNumber) {
+            generateDataCdpV2(userNumber);
+        }
+
+        public void generateDataCdpV2(int userNumber) {
+            Properties props = new Properties();
+            props.setProperty("user.number", String.valueOf(userNumber));
+            UserConfigCdpV2 userConfigCdpV2 = newInstance().create(UserConfigCdpV2.class, props);
+
+            this.login = Objects.nonNull(userConfigCdpV2.login()) ? userConfigCdpV2.login() : "";
+            this.password = Objects.nonNull(userConfigCdpV2.password()) ? userConfigCdpV2.password() : "";
+        }
     }
 }
 

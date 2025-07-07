@@ -61,7 +61,7 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(FOLDER_ID_SIGN, "e4879f71-ec27-4295-9520-dbd2fa5a7d48");
         values.put(FOLDER_ID_TO_FILE_IN_MASK, "fdba0b6e-6096-41e0-9a75-fef1b0d2f3b7");
         values.put(FILES_ID_INFO, "667ff275-b08b-474e-b487-4799a14e84aa");
-        values.put(FILES_ID_SIGN_ALL, "d3df27d7-e655-4d1a-b4ea-52483b9ce34c");
+        values.put(FILES_ID_SIGN_ALL, "36fbbc2c-bbe3-4a41-8fbd-329fab5696ce");
         values.put(SIGN_DOWNLOAD, "a0b8d3a8-9353-4a1a-ba10-0e8cbb775ef0");
         values.put(SIGN_ID_DOWNLOAD, "819b433a-4c81-4135-879c-33afceb439c8");
         values.put(RENAME_FILE_ID, "c3c9065f-eb33-4684-8706-02483455a7d2");

@@ -59,7 +59,7 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"), @Tag("onlyStageAndPreprod"),
-    @Tag("platform")})
+            @Tag("platform")})
     @OnPreprodAndStageOnly
     @DisplayName("Переместить пользователя в другую организацию через редактирование")
     @Description("Проверить, что происходит осуществление перевода пользователя в другую организацию, " +
