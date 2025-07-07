@@ -468,8 +468,11 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить пользователя по адресу электронной почты")
     @Description("Проверить, что получаем нужного пользователя по электронной почте")
-    void getUserByEmailAddress() {
-        UsersCountApiSteps.getUserByEmailAddress("auto@krlb.ru", SC_OK);
+    void getUserByEmailAddress() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE"));
+        Response response = UsersCountApiSteps.getUserByEmailAddress("auto@krlb.ru", SC_OK);
+        checkJsonEquality("Проверить, что получаем нужного пользователя по электронной почте",
+                expectedResponse, response);
     }
 }
 
