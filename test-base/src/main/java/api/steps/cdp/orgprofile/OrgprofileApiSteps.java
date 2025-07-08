@@ -3,8 +3,7 @@ package api.steps.cdp.orgprofile;
 import io.restassured.response.Response;
 import models.cdp.orgprofile.OrgprofileAtribut;
 
-import java.io.File;
-import java.nio.file.Files;
+import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.*;
@@ -196,6 +195,21 @@ public class OrgprofileApiSteps {
             Response response = givenServiceUser()
                     .get(ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE.getUrl())
                     .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getOrganizationProfileByCodeKrlb(List<String> codes, int httpStatusCode) {
+        return step("Получить профиль организаций по коду \"KRLB\"", () -> {
+            Response response = givenServiceUser()
+                    .log().all()
+                    .body(codes)
+                    .post(ORGPROFILE_GET_ORGPROFILES_BY_CODES.getUrl())
+                    .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
