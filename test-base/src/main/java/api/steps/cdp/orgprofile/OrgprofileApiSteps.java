@@ -203,13 +203,11 @@ public class OrgprofileApiSteps {
     }
 
     public static Response getOrganizationProfileByCodeKrlb(List<String> codes, int httpStatusCode) {
-        return step("Получить профиль организаций по коду \"KRLB\"", () -> {
+        return step("Получить профиль организаций по коду \"KL\"", () -> {
             Response response = givenServiceUser()
-                    .log().all()
                     .body(codes)
                     .post(ORGPROFILE_GET_ORGPROFILES_BY_CODES.getUrl())
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

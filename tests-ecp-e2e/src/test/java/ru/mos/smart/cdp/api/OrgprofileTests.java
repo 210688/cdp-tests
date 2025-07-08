@@ -235,11 +235,14 @@ public class OrgprofileTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
-    @DisplayName("Получить профиль организации по коду \"KRLB\"")
-    @Description("Проверить, что получаем профиль организации по коду \"KRLB\"")
-    void getOrganizationProfileByCodeKrlb() {
-        List<String> codes = Arrays.asList("KRLB");
-        OrgprofileApiSteps.getOrganizationProfileByCodeKrlb(codes, SC_OK);
+    @DisplayName("Получить профиль организации по коду \"KL\"")
+    @Description("Проверить, что получаем профиль организации по коду \"KL\"")
+    void getOrganizationProfileByCodeKrlb() throws IOException {
+        List<String> codes = Arrays.asList("KL");
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE"));
+        Response response = OrgprofileApiSteps.getOrganizationProfileByCodeKrlb(codes, SC_OK);
+        checkJsonEquality("Проверить, что получаем профиль организации по коду \"KL\"",
+                expectedResponse, response);
     }
 }
 
