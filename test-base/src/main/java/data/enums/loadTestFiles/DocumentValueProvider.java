@@ -313,6 +313,7 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE", "filesForTests/filestore/v2_folder_move/response_move/stage/response.json");
         stageValues.put("RNIP_ID_SENDING_STATUS", "6c76705f-1ec1-46a7-8f3e-485dd4e76163");
         stageValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/stage/response.json");
+        stageValues.put("GET_GROUPS_FROM_LDAP_CN_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response_cn/stage/response.json");
         stageValues.put("EVENTMANAGER_DOCUMENT_SPECIFIED_BY_IDENTIFIER_ID", "2c5a82e1-1b8d-4e1c-bb4b-df75edf6a3da");
         stageValues.put("QUERY_SEARCH_SOLR_RESPONSE", "filesForTests/solr/qvery_search/response.json");
         stageValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_ID", "d652c9e7-a30b-4ed8-87e6-ae68d840f445");
