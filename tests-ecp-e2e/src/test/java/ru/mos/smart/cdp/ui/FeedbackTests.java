@@ -8,10 +8,6 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.CdpTestBase;
 
-import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.*;
-import static data.endpoints.ConstructorFormEndpoint.OPEN_FROM_BUILDER_CDPMAIN;
 import static data.enums.OpportunityList.FEEDBACK_FORM;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;

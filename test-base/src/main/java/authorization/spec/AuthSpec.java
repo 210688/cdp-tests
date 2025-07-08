@@ -1,22 +1,20 @@
 package authorization.spec;
 
 import authorization.CookieAuthorization;
-import data.enums.TestUser;
 import io.qameta.allure.Step;
 import io.restassured.builder.RequestSpecBuilder;
-import io.restassured.filter.log.LogDetail;
 import io.restassured.specification.RequestSpecification;
 
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
 
+import static authorization.CdpV2TokenProvider.getBearerTokenForUserCdpV2;
 import static authorization.TokenProvider.getBearerTokenForUser;
 import static authorization.spec.config.RestAssuredBaseSpec.baseSpec;
-import static config.ConfigHelper.getApplicationUrl;
-import static config.ConfigHelper.getWebUrl;
+import static config.ConfigHelper.*;
 import static data.enums.TestUser.*;
 import static io.restassured.RestAssured.given;
-import static io.restassured.filter.log.LogDetail.*;
+import static io.restassured.filter.log.LogDetail.URI;
 import static io.restassured.http.ContentType.JSON;
 import static io.restassured.http.ContentType.MULTIPART;
 
@@ -25,13 +23,28 @@ public class AuthSpec {
 
     public static final String APPLICATION_URL = getApplicationUrl();
     public static final String WEB_URL = getWebUrl();
+    public static final String WEB_URL_CDP_V2 = getWebUrlCdpV2();
     private static final String AUTHORIZATION_HEADER = "Authorization";
 
     private static RequestSpecification specServiceUser;
+    private static RequestSpecification specServiceUserCdpV2;
     private static RequestSpecification specAuthUser;
     private static RequestSpecification specServiceUserMultipart;
     private static RequestSpecification specAuthUserMultipart;
     private static RequestSpecification specNoAuth;
+
+    /**
+     * Возвращает спецификацию запроса с авторизацией сервисного пользователя для ЕЦП версии 2.0.
+     * Можно использовать для вызовов, где требуется токен сервисного юзера.
+     *
+     * @return спецификация запроса с авторизацией
+     */
+    public static RequestSpecification givenServiceUserCdpV2() {
+        if (specServiceUserCdpV2 == null) {
+            specServiceUserCdpV2 = createSpecForUserCdpV2(SERVICE_USER_CDP_V2.getUserId());
+        }
+        return given(specServiceUserCdpV2);
+    }
 
     /**
      * Возвращает спецификацию запроса с авторизацией сервисного пользователя.
@@ -114,6 +127,17 @@ public class AuthSpec {
                 .setContentType(JSON)
                 .log(URI)
                 .addHeader(AUTHORIZATION_HEADER, getBearerTokenForUser(userId))
+                .build();
+
+        return baseSpec(spec);
+    }
+
+    private static RequestSpecification createSpecForUserCdpV2(int userId) {
+        RequestSpecification spec = new RequestSpecBuilder()
+                .setBaseUri(WEB_URL_CDP_V2)
+                .setContentType(JSON)
+                .log(URI)
+                .addHeader(AUTHORIZATION_HEADER, getBearerTokenForUserCdpV2(userId))
                 .build();
 
         return baseSpec(spec);

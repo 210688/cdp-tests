@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.ui;
 
-import data.enums.QuickLinksBlock;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
@@ -10,7 +9,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-
 import utils.testBase.CdpTestBase;
 
 import static data.enums.QuickLinksBlock.LINKS;

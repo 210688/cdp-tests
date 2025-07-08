@@ -27,12 +27,12 @@ public class CdpTests extends Cdp2TestBase {
     @DisplayName("Авторизация")
     @Description("Проверить успешную авторизацию в систему 'ЕЦП2.0' ")
     void successfulLoginTest() {
-        //String urlFormAddingGU = getWebUrlCdp2() + FORM_ADDIDNG_GU.getUrl();
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage.checkVisibleMessage();
     }
+
 
     @Test
     @AllureId("29385")

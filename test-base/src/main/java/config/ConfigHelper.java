@@ -9,6 +9,11 @@ public class ConfigHelper {
                 .create(AppConfig.class, System.getProperties());
     }
 
+    private static AppConfigCdpV2 appConfigCdpV2() {
+        return ConfigFactory.newInstance()
+                .create(AppConfigCdpV2.class, System.getProperties());
+    }
+
     private static WebConfig webConfig() {
         return ConfigFactory.newInstance()
                 .create(WebConfig.class, System.getProperties());
@@ -23,8 +28,8 @@ public class ConfigHelper {
         return appconfig().webUrl();
     }
 
-    public static String getWebUrlCdp2() {
-        return webConfig().authorizationUrlCdp2();
+    public static String getWebUrlCdpV2() {
+        return webConfig().authorizationUrlCdpV2();
     }
 
     public static String getWebSecureUrl() {
@@ -47,8 +52,8 @@ public class ConfigHelper {
         return appconfig().environment();
     }
 
-    public static String getClientSecretEcp() {
-        return appconfig().clientSecretEcp();
+    public static String getClientSecretCdpV2() {
+        return appConfigCdpV2().clientSecretCdpV2();
     }
 
     public static String getDbUrl() {
