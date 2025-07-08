@@ -345,6 +345,7 @@ public class DocumentValueProvider {
         stageValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         stageValues.put("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE", "filesForTests/mdm/mdm_v2_users_user/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v1_users_user_login/stage/response.json");
+        stageValues.put("MDM_API_V2_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v2_users_user_login/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -670,6 +671,7 @@ public class DocumentValueProvider {
         preProdValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         preProdValues.put("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE", "filesForTests/mdm/mdm_v2_users_user/preprod/response.json");
         preProdValues.put("MDM_API_V1_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v1_users_user_login/preprod/response.json");
+        preProdValues.put("MDM_API_V2_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v2_users_user_login/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -959,6 +961,7 @@ public class DocumentValueProvider {
         prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         prodValues.put("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE", "filesForTests/mdm/mdm_v2_users_user/prod/response.json");
         prodValues.put("MDM_API_V1_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v1_users_user_login/prod/response.json");
+        prodValues.put("MDM_API_V2_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v2_users_user_login/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

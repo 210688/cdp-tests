@@ -550,5 +550,18 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getUserByLoginTestRegressionV2(String login, int httpStatusCode) {
+        return step("Получить пользователя по логину \"test_regression\" v2", () -> {
+            String url = String.format("%s/", MDM_API_V2_USERS_USER_LOGIN.getUrl() + login);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

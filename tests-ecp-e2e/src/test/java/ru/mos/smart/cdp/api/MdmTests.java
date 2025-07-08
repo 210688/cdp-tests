@@ -489,6 +489,21 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем нужного пользователя по логину \"test_regression\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24401")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить пользователя по логину \"test_regression\" v2")
+    @Description("Проверить, что получаем нужного пользователя по логину \"test_regression\" v2")
+    void getUserByLoginTestRegressionV2() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V2_USERS_USER_LOGIN_RESPONSE"));
+        Response response = UsersCountApiSteps.getUserByLoginTestRegressionV2("test_regression", SC_OK);
+        checkJsonEquality("Проверить, что получаем нужного пользователя по логину \"test_regression\" v2",
+                expectedResponse, response);
+    }
 }
 
 
