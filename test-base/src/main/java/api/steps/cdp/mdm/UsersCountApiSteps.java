@@ -526,8 +526,21 @@ public class UsersCountApiSteps {
     }
 
     public static Response getUserByEmailAddress(String email, int httpStatusCode) {
-        return step("Получить пользователя по адресу электронной почты", () -> {
+        return step("Получить пользователя по адресу электронной почты \"auto@krlb.ru\"", () -> {
             String url = String.format("%s/", MDM_API_V2_USERS_USER_BY_EMAIL.getUrl() + email);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getUserByLoginTestRegression(String login, int httpStatusCode) {
+        return step("Получить пользователя по логину \"test_regression\"", () -> {
+            String url = String.format("%s/", MDM_API_V1_USERS_USER_LOGIN.getUrl() + login);
             Response response = givenServiceUser()
                     .get(url)
                     .then()

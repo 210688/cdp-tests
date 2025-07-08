@@ -466,12 +466,27 @@ public class MdmTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("mdm")})
-    @DisplayName("Получить пользователя по адресу электронной почты")
-    @Description("Проверить, что получаем нужного пользователя по электронной почте")
+    @DisplayName("Получить пользователя по адресу электронной почты \"auto@krlb.ru\"")
+    @Description("Проверить, что получаем нужного пользователя по электронной почте \"auto@krlb.ru\"")
     void getUserByEmailAddress() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE"));
         Response response = UsersCountApiSteps.getUserByEmailAddress("auto@krlb.ru", SC_OK);
-        checkJsonEquality("Проверить, что получаем нужного пользователя по электронной почте",
+        checkJsonEquality("Проверить, что получаем нужного пользователя по электронной почте \"auto@krlb.ru\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24388")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить пользователя по логину \"test_regression\"")
+    @Description("Проверить, что получаем нужного пользователя по логину \"test_regression\"")
+    void getUserByLoginTestRegression() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_USER_LOGIN_RESPONSE"));
+        Response response = UsersCountApiSteps.getUserByLoginTestRegression("test_regression", SC_OK);
+        checkJsonEquality("Проверить, что получаем нужного пользователя по логину \"test_regression\"",
                 expectedResponse, response);
     }
 }

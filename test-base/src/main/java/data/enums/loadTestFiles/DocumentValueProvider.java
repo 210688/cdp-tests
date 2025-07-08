@@ -306,8 +306,6 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_REQUEST_RENAME", "filesForTests/filestore/v2_folder_rename/request_rename/request.json");
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_RESPONSE_RENAME", "filesForTests/filestore/v2_folder_rename/response_rename/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID", "9f7555a5-ecc1-4053-914d-a5a91671ff17");
-        stageValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "11b5616e-2627-4bfc-8dae-4205b5c14fc7");
-        stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID", "a323da39-d453-450a-b586-32e5e5d0d2a5");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "bc83f805-4f89-40cc-bdad-2e4ebfd30393");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_RESPONSE", "filesForTests/filestore/v2_folder_move/response/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE_NOT", "filesForTests/filestore/v2_folder_move/not_response_move/stage/response.json");
@@ -346,6 +344,7 @@ public class DocumentValueProvider {
         stageValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
         stageValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         stageValues.put("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE", "filesForTests/mdm/mdm_v2_users_user/stage/response.json");
+        stageValues.put("MDM_API_V1_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v1_users_user_login/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -670,6 +669,7 @@ public class DocumentValueProvider {
         preProdValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
         preProdValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         preProdValues.put("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE", "filesForTests/mdm/mdm_v2_users_user/preprod/response.json");
+        preProdValues.put("MDM_API_V1_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v1_users_user_login/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -958,6 +958,7 @@ public class DocumentValueProvider {
         prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
         prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         prodValues.put("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE", "filesForTests/mdm/mdm_v2_users_user/prod/response.json");
+        prodValues.put("MDM_API_V1_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v1_users_user_login/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
