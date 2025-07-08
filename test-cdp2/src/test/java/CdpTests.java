@@ -111,11 +111,20 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldExistCreatedGu()
                 .openCreatedGu()
                 .shouldVisibleTitleOfCreatedGu();
-                //.shouldVisibleAgencyOfGuField();
-        /*navigatorPage
+        formAddingGuPage
+                .openFormAddingGuPage()
+                .shouldVisibleFormAddingGu()
+                .chooseOfCreatedGu()
+                .checkOfCreateGu()
+                .changeOfCreatedGuFields()
+                .getBearerToken()
+                .getListOfNameGuInDictionary(SC_OK);
+        navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .searchOfDictGuInTree();*/
+                .searchOfDictGuInTree()
+                .openOfDictGuInSearchResult()
+                .checkAndDeleteDictGuInForCreatedGu();
     }
 }
