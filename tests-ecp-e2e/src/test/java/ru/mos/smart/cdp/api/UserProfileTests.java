@@ -80,7 +80,8 @@ public class UserProfileTests {
         String expectedResponse = readStringFromFile(getDocumentValue("GET_GROUPS_FROM_LDAP_RESPONSE"));
         Response groupsResponse = getListUserGroups(SC_OK);
         checkJsonBlockEquality("Проверить, что отображается список групп", expectedResponse, groupsResponse,
-                "cn", "USERS_EDIT");
+                "cn",
+                "USERS_EDIT");
     }
 
     @Test

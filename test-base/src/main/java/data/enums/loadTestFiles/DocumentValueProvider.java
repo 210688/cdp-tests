@@ -312,8 +312,7 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_RESPONSE_API", "filesForTests/filestore/v2_folder_move/response_api/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE", "filesForTests/filestore/v2_folder_move/response_move/stage/response.json");
         stageValues.put("RNIP_ID_SENDING_STATUS", "6c76705f-1ec1-46a7-8f3e-485dd4e76163");
-        stageValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/stage/response.json");
-        stageValues.put("GET_GROUPS_FROM_LDAP_CN_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response_cn/stage/response.json");
+        stageValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/response.json");
         stageValues.put("EVENTMANAGER_DOCUMENT_SPECIFIED_BY_IDENTIFIER_ID", "2c5a82e1-1b8d-4e1c-bb4b-df75edf6a3da");
         stageValues.put("QUERY_SEARCH_SOLR_RESPONSE", "filesForTests/solr/qvery_search/response.json");
         stageValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_ID", "d652c9e7-a30b-4ed8-87e6-ae68d840f445");
@@ -641,7 +640,7 @@ public class DocumentValueProvider {
         preProdValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "ca58327f-b472-48dd-a9a8-e75d57f398e2");
         preProdValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE", "filesForTests/filestore/v2_folder_move/response_move/preprod/response.json");
         preProdValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE_NOT", "filesForTests/filestore/v2_folder_move/not_response_move/preprod/response.json");
-        preProdValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/preprod/response.json");
+        preProdValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/response.json");
         preProdValues.put("QUERY_SEARCH_SOLR_RESPONSE", "filesForTests/solr/qvery_search/response.json");
         preProdValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_ID", "1581c593-ad54-4c76-a75b-aff9fc3f779e");
         preProdValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_RESPONSE", "filesForTests/filestore/v2_files_parent/response/preprod/response.json");
