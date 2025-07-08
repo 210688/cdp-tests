@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 
 import static api.steps.cdp.catalogs.CatalogSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -35,8 +36,8 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить информацию о каталоге по его коду и источнику данных")
     @Description("Проверить, что в ответе содержится информация о запрошенном каталоге")
-    void getCatalogSpec() {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/catalogs/CatalogDoc.json");
+    void getCatalogSpec() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOG_DOCUMENT"));
         CatalogDoc document = getCatalogDocument("EHD", 147, SC_OK);
         checkCatalogModelJson(document, expectedResponse);
         checkCatalogData(document, 147, "EHD", "Органы записи актов гражданского состояния " +
@@ -55,7 +56,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Запустить автоматический процесс публикации данных каталога в ОДОПМ")
     @Description("Проверить, что отображается запущенный автоматический процесс публикации данных каталога в ОДОПМ")
-    void startTheAutomaticProcessOfPublishingCatalogDataInOdpms() {
+    void startTheAutomaticProcessOfPublishingCatalogDataInOdpms() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_ODOPM_START_AUTO_PROCESS_RESPONSE"));
         Response response = CatalogSteps.startTheAutomaticProcessOfPublishingCatalogDataInOdpms("MKA", "337", SC_OK);
         verifyThatTheRunningAutomaticProcessOfPublishingCatalogDataInOdpsIsDisplayed(expectedResponse, response);
@@ -72,7 +73,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Запустить бизнес-процесс публикации данных каталога в ОДОПМ")
     @Description("Проверить, что запустился бизнес-процесс публикации данных каталога в ОДОПМ")
-    void launchTheBusinessProcessOfPublishingCatalogDataInOdpm() {
+    void launchTheBusinessProcessOfPublishingCatalogDataInOdpm() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_ODOPM_START_BPM_PROCESS_RESPONSE"));
         Response response = CatalogSteps.launchTheBusinessProcessOfPublishingCatalogDataInOdpm("MKA", "337", SC_OK);
         checkJsonEquality("Проверить, что запустился бизнес-процесс публикации данных каталога в ОДОПМ",
@@ -243,15 +244,15 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT")
     @Description("Проверить, что обновляются данные документа заданного типа со значением 20 с JSON Patch (частичное) через PUT")
-    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut() {
+    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_20"));
         Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut20("CATALOGSPEC",
                 "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
-        CatalogSteps.checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
+        checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_15"));
         Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut15("CATALOGSPEC",
                 "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
-        CatalogSteps.checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
+        checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
     }
 
     @Test
@@ -455,13 +456,13 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Обновить данные документа заданного типа \"CATALOGSPEC\" через JSON Patch (частичное) Patch в catalogs")
     @Description("Проверить, что обновляются данные документа заданного типа \"CATALOGSPEC\" со значением 20 с JSON Patch (частичное) через Patch")
-    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchCatalogs() {
+    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchCatalogs() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_20"));
-        Response response = CatalogSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch20("CATALOGSPEC", "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
-        CatalogSteps.checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
+        Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch20("CATALOGSPEC", "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+        checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_15"));
-        Response responses = CatalogSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch15("CATALOGSPEC", "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
-        CatalogSteps.checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
+        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch15("CATALOGSPEC", "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+        checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
     }
 
     @Test
@@ -473,7 +474,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить xsd-схему по имени схемы \"publish\"")
     @Description("Проверить, что получаем xsd-схему по имени схемы \"publish\"")
-    void getXsdSchemaBySchemaNamePublish() {
+    void getXsdSchemaBySchemaNamePublish() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SCHEMA_BYXSD_RESPONSE"));
         Response responses = CatalogSteps.getXsdSchemaBySchemaNamePublish("publish", SC_OK);
         checkXmlEquality("Проверить, что получаем xsd-схему по имени схемы \"publish\"", expectedResponse, responses);
@@ -488,7 +489,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить xsd-схему по типу документа \"CATALOG\"")
     @Description("Проверить, что получаем xsd-схему по типу документа \"CATALOG\"")
-    void getXsdSchemaForDocumentTypeCatalog() {
+    void getXsdSchemaForDocumentTypeCatalog() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SCHEMA_BY_DOCTYPE_RESPONSE"));
         Response responses = CatalogSteps.getXsdSchemaForDocumentTypeCatalog("CATALOG", SC_OK);
         checkXmlEquality("Проверить, что получаем xsd-схему по типу документа \"CATALOG\"", expectedResponse, responses);
@@ -502,7 +503,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Структура JSON по типу документа \"PUBLISH\"")
     @Description("Проверить структуру JSON-ответа для документа типа \"PUBLISH\"")
-    void getOrGenerateJsonExampleByDocumentTypePublish() {
+    void getOrGenerateJsonExampleByDocumentTypePublish() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SCHEMA_SAMPLE_BY_DOCTYPE_RESPONSE"));
         Response responses = CatalogSteps.getOrGenerateJsonExampleByDocumentTypePublish("PUBLISH", SC_OK);
         checkJsonEquality("Проверить, что в ответе получаем данные по типу документа" +
@@ -516,12 +517,12 @@ public class CatalogsTest {
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
-    @DisplayName("Поиск документов заданного типа \"DICTIONARY\" по узлам JSON")
-    @Description("Получить поиск документов заданного типа \"DICTIONARY\" по узлам JSON")
-    void searchForDocumentsOfTheGivenTypeDictionaryByJsonNodes() {
+    @DisplayName("Поиск документов заданного типа \"DICTIONARY\"")
+    @Description("Получить поиск документов заданного типа \"DICTIONARY\"")
+    void searchForDocumentsOfTheGivenTypeDictionaryByJsonNodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FIND_RESPONSE"));
         Response responses = CatalogSteps.searchForDocumentsOfTheGivenTypeDictionaryByJsonNodes("DICTIONARY", SC_OK);
-        checkJsonEquality("Получить поиск документов заданного типа \"DICTIONARY\" по узлам JSON",
+        checkJsonEquality("Получить поиск документов заданного типа \"DICTIONARY\"",
                 expectedResponse, responses);
     }
 
@@ -532,12 +533,12 @@ public class CatalogsTest {
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
-    @DisplayName("Поиск идентификаторов документов заданного типа \"DICTIONARY\" по узлам JSON")
-    @Description("Получить поиск идентификаторов документов заданного типа \"DICTIONARY\" по узлам JSON")
-    void searchForDocumentIdentifiersOfTheGivenTypeDictionaryByJsonNodes() {
+    @DisplayName("Поиск идентификаторов документов заданного типа \"DICTIONARY\"")
+    @Description("Получить поиск идентификаторов документов заданного типа \"DICTIONARY\"")
+    void searchForDocumentIdentifiersOfTheGivenTypeDictionaryByJsonNodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FIND_IDS_RESPONSE"));
         Response response = CatalogSteps.searchForDocumentIdentifiersOfTheGivenTypeDictionaryByJsonNodes("DICTIONARY", SC_OK);
-        checkJsonEquality("Получить поиск идентификаторов документов заданного типа \"DICTIONARY\" по узлам JSON",
+        checkJsonEquality("Получить поиск идентификаторов документов заданного типа \"DICTIONARY\"",
                 expectedResponse, response);
     }
 
@@ -550,7 +551,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Обновить документ заданного типа \"DICTIONARY\" (полное)")
     @Description("Проверить, что обновляется документ заданного типа \"DICTIONARY\" (полное)")
-    void updateDocumentOfSpecifiedTypeDictionaryFull() {
+    void updateDocumentOfSpecifiedTypeDictionaryFull() throws IOException {
         String documentId = getDocumentValue("CATALOGS_CRUD_UPDATE_ID");
         updateDocumentAndCheck(documentId, 61, "Справочник районов", 146, "EHD",
                 "CATALOGS_CRUD_UPDATE_RESPONSE",
@@ -572,7 +573,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить описание всех типов документов модуля \"CATALOGS\"")
     @Description("Проверить получение описания типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"")
-    void getDescriptionAllTypesOfDocumentsCatalogs () {
+    void getDescriptionAllTypesOfDocumentsCatalogs () throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = CatalogSteps.getDescriptionAllTypesOfDocumentsCatalogs(SC_OK);
         checkJsonEquality("Проверить получение описания всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля  \"CATALOGS\"",
@@ -588,13 +589,12 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить описание типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"")
     @Description("Проверить получение описания типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"")
-    void getDescriptionOfDocumentTypeCatalogspec () {
+    void getDescriptionOfDocumentTypeCatalogspec () throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DOCUMENT_TYPES_CATALOGSPEC_RESPONSE"));
         Response response = CatalogSteps.getDescriptionOfDocumentTypeCatalogspec(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"",
                 expectedResponse, response);
     }
-
 
     private CatalogAttributs createCatalogAttributs(String documentId, int code, String name, int total, String sourceId) {
         CatalogDictionary catalogDictionary = new CatalogDictionary()
@@ -609,18 +609,82 @@ public class CatalogsTest {
     }
 
 
-    private void updateDocumentAndCheck(String documentId, int code, String name, int total, String sourceId, String responseFileKey, String checkMessage) {
+    private void updateDocumentAndCheck(String documentId, int code, String name, int total, String sourceId, String responseFileKey, String checkMessage) throws IOException {
         CatalogAttributs catalogAttributs = createCatalogAttributs(documentId, code, name, total, sourceId);
         performUpdateAndCheck(catalogAttributs, responseFileKey, checkMessage);
     }
 
 
-    private void performUpdateAndCheck(CatalogAttributs catalogAttributs, String responseFileKey, String checkMessage) {
+    private void performUpdateAndCheck(CatalogAttributs catalogAttributs, String responseFileKey, String checkMessage) throws IOException {
         CatalogAttributs response = CatalogSteps.updateDocumentOfSpecifiedTypeDictionaryFull(
                 catalogAttributs, "DICTIONARY", catalogAttributs.getId(), SC_OK);
 
         String expectedResponse = readStringFromFile(getDocumentValue(responseFileKey));
         checkJsonEquality(checkMessage, expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24150")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить справочник по его коду и источнику данных")
+    @Description("Проверить, что получаем справочник по его коду и источнику данных")
+    void getInformationAboutDirectoryByItsCodeAndDataSource() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutDirectoryByItsCodeAndDataSource("1961", "EHD", SC_OK);
+        checkJsonEquality("Проверить, что получаем справочник по его коду и источнику данных",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24694")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить справочник с загруженными данными по его коду и источнику данных")
+    @Description("Проверить, что получаем справочник с загруженными данными по его коду и источнику данных")
+    void getInformationAboutLoadedDataInTheDirectoryByItsCodeAndDataSource() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_ENTRIES_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutLoadedDataInTheDirectoryByItsCodeAndDataSource("111", "EHD", SC_OK);
+        checkJsonEquality("Проверить, что получаем справочник с загруженными данными по его коду и источнику данных",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24650")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию обо всех непустых каталогах")
+    @Description("Проверить, что получаем информацию обо всех непустых каталогах")
+    void getInformationAboutAllNonEmptyDirectories() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutAllNonEmptyDirectories(SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24651")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию о непустых каталогах по коду источника")
+    @Description("Проверить, что получаем информацию обо всех непустых каталогах по коду источника")
+    void getInformationAboutNonEmptyDirectoriesBySourceCode() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_EHD_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutNonEmptyDirectoriesBySourceCode("EHD", SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах по коду источника",
+                expectedResponse, response);
     }
 }
 

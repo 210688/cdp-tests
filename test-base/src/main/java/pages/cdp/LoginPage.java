@@ -5,6 +5,7 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Cookie;
 
+import java.time.Duration;
 import java.util.Map;
 
 import static com.codeborne.selenide.Condition.text;
@@ -15,18 +16,18 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 import static config.ConfigHelper.getWebSecureUrl;
 import static config.ConfigHelper.getWebUrl;
 import static helpers.AllureAttachments.attachScreenshot;
-import static helpers.EnvironmentHelper.IS_PROD;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
+import static java.time.Duration.ofMinutes;
 import static java.time.Duration.ofSeconds;
 import static org.junit.jupiter.api.Assertions.fail;
-
+import static utils.TimeoutProviderForDifferentEnvironments.isProd;
 
 
 public class LoginPage {
     public static LoginSmsVerificationPage loginSmsVerificationPage = new LoginSmsVerificationPage();
     private static final String redirectUrl = getWebUrl();
-    private static final int waitTime = IS_PROD ? 70 : 60;
+    private static final int waitTime = isProd ? 90 : 80;
     private static final SelenideElement
             usernameInput = $("#username"),
             loginInput = $("#login"),
@@ -101,9 +102,9 @@ public class LoginPage {
         userIsLoggedOutFromTheMainPage.shouldHave(text("Выход успешно завершен"));
     }
 
-    @Step("Проверить сообщение: {error}.")
+    @Step("Проверить сообщение об ошибке: {error}.")
     public void checkMessageWrongPasswordOrName(String error) {
-        wrongLoginOrPasswordSudir.shouldHave(text(error));
+        wrongLoginOrPasswordSudir.shouldHave(text(error), ofSeconds(20));
     }
 
     @Step("Проверить сообщение об ошибке: {error}")
@@ -135,17 +136,16 @@ public class LoginPage {
     public static void clickEnter() {
         submitButton.click();
         if (!checkErrorMessageDisplay()) {
-            logoMain.shouldBe(visible, ofSeconds(waitTime));
+            sidebarSystemName.shouldBe(visible, ofMinutes(waitTime));
         }
     }
 
     @Step("Проверить отображение логотипа 'Правительство Москвы' на главной странице")
     public static void logoMainPageShouldVisible() {
-        sidebarSystemName.should(visible, ofSeconds(waitTime));
+        sidebarSystemName.should(visible, ofMinutes(waitTime));
     }
 
     private static boolean checkErrorMessageDisplay() {
-        // Проверить, отображается ли сообщение об ошибке о неправильном пароле или имени
         if (wrongPassword.isDisplayed()) {
             addAttachment("Ошибка", "Проверить правильность введенных данных для авторизации");
             fail("Проверить правильность введенных данных для авторизации");

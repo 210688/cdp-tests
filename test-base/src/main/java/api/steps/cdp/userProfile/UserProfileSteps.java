@@ -2,6 +2,8 @@ package api.steps.cdp.userProfile;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.qameta.allure.Step;
+import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import models.cdp.mdm.MdmList.MdmListItem;
@@ -10,9 +12,7 @@ import models.cdp.profileUser.UserAccountGroups;
 import models.cdp.profileUser.UserAttributes;
 import models.cdp.profileUser.UserGroups;
 
-
-import java.io.File;
-import java.nio.file.Files;
+import java.io.IOException;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
@@ -26,6 +26,7 @@ import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.jsonStringToListObjects;
 import static utils.SoftAssertUtils.softAssertions;
 
@@ -399,8 +400,8 @@ public class UserProfileSteps {
         });
     }
 
-    public static MdmListItem[] checkMinimumNumberOfUsers(int httpStatusCode) {
-        File requestMessage = new File("src/test/resources/filesForTest/mdm/requestBody/requestBody.json");
+    public static MdmListItem[] checkMinimumNumberOfUsers(int httpStatusCode) throws IOException {
+        String requestMessage = readStringFromFile("filesForTests/mdm/requestBody/requestBody.json");
         return step("Проверить минимальное количество пользователей", () -> {
             Response response = givenServiceUser()
                     .body(requestMessage)
@@ -420,10 +421,11 @@ public class UserProfileSteps {
                     .containsExactlyElementsOf(expectedRolesProfiles);
         });
     }
+
     public static Response getTheHistoryOfChangesToAUserProfileByTheirLogin(String login, String ASC, int httpStatusCode) {
-       return step("Получить историю изменений профиля пользователя по его логину", () -> {
+        return step("Получить историю изменений профиля пользователя по его логину", () -> {
             Response response = givenServiceUser()
-                    .get(USERPROFILE_LOG_BY_LOGIN + login + "/" + ASC)
+                    .get(USERPROFILE_LOG_BY_LOGIN.getUrl() + login + "/" + ASC)
                     .then()
                     .extract()
                     .response();
@@ -431,22 +433,29 @@ public class UserProfileSteps {
             return response;
         });
     }
-    public static void checkingTheResponseFromTheServer(String expectedResponse, Response response) {
-        step("Проверить, что приходит ответ от сервера json и происходит получение истории изменений профиля" +
-                " пользователя по его логину", () -> {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode expectedJson = mapper.readTree(expectedResponse);
-            JsonNode actualJson = mapper.readTree(response.getBody().asString());
-            assertEquals(expectedJson, actualJson);
-        });
+
+    @Step("Проверить, что в ответе содержится сообщение 'Документ не найден'")
+    public static void assertDocumentNotFoundMessagePresent(Response response) {
+        JsonPath jsonPath = response.jsonPath();
+        List<String> userMessages = jsonPath.getList("userMessages");
+
+        assertThat(userMessages)
+                .as("Ответ должен содержать список сообщений 'userMessages'")
+                .isNotNull();
+
+        assertThat(userMessages)
+                .as("Ожидается сообщение 'Документ не найден'")
+                .anySatisfy(msg -> assertThat(msg)
+                        .as("Текст сообщения")
+                        .contains("Документ не найден"));
     }
 
     public static Response updateDocumentData(String id, int httpStatusCode) {
         return step("Обновить данные документа", () -> {
-            File requestMessage = new File(getDocumentValue("USERPROFILE_ID_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("USERPROFILE_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .put(USERPROFILE_ID + id)
+                    .put(USERPROFILE_ID.getUrl() + id)
                     .then()
                     .extract()
                     .response();
@@ -466,10 +475,10 @@ public class UserProfileSteps {
 
     public static Response updateDocumentDataPatch(String id, int httpStatusCode) {
         return step("Обновить данные документа через PATCH", () -> {
-            File requestMessage = new File(getDocumentValue("USERPROFILE_ID_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("USERPROFILE_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(USERPROFILE_ID + id)
+                    .patch(USERPROFILE_ID.getUrl() + id)
                     .then()
                     .extract()
                     .response();
@@ -486,13 +495,14 @@ public class UserProfileSteps {
             assertEquals(expectedJson, actualJson);
         });
     }
+
     public static Response updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPatch
             (String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"USERPROFILE\" через JSON Patch (частичное) PATCH", () -> {
-            File requestMessage = new File(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(USERPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .patch(USERPROFILE_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -500,13 +510,14 @@ public class UserProfileSteps {
             return response;
         });
     }
+
     public static Response updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPatchWithADifferentDepartmentCodeParameter
             (String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"USERPROFILE\" через JSON Patch (частичное) PATCH с другим пареметром departmentCode", () -> {
-            File requestMessage = new File(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST_DEPARTAMENTCODE"));
+            String requestMessage = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST_DEPARTAMENTCODE"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(USERPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .patch(USERPROFILE_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -514,15 +525,14 @@ public class UserProfileSteps {
             return response;
         });
     }
+
     public static Response updateDocumentDataOfTheGivenTypeUserprofileViaJsonPatchPartialPut
             (String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить данные документа заданного типа USERPROFILE через метод PUT c изменённым departmentCode \"KRLB\"", () -> {
-            String filePath = getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestMessage = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST"));
             Response response = givenServiceUser()
-                    .body(requestBody)
-                    .put(USERPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .body(requestMessage)
+                    .put(USERPROFILE_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -530,15 +540,14 @@ public class UserProfileSteps {
             return response;
         });
     }
+
     public static Response updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPutWithADifferentDepartmentCodeParameter
             (String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить данные документа заданного типа USERPROFILE через метод PUT c изменённым departmentCode \"KRLB!\"", () -> {
-            String filePath = getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST_DEPARTAMENTCODE");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_REQUEST_DEPARTAMENTCODE"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .put(USERPROFILE_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(USERPROFILE_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -549,10 +558,8 @@ public class UserProfileSteps {
 
     public static Response updateDocumentOfSpecifiedTypeUserprofileFull(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить документ заданного типа \"USERPROFILE\" (полное)", () -> {
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", USERPROFILE_CRUD_UPDATE_ID, anyDocumentTypeCode, id);
-            String filePath = getDocumentValue("USERPROFILE_CRUD_UPDATE_ID_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", USERPROFILE_CRUD_UPDATE_ID.getUrl(), anyDocumentTypeCode, id);
+            String requestBody = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_UPDATE_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .put(url)
@@ -563,12 +570,11 @@ public class UserProfileSteps {
             return response;
         });
     }
+
     public static Response updateDocumentOfSpecifiedTypeUserprofileFullDepartmentCode(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить документ заданного типа \"USERPROFILE\" (полное) c изменнённым параметром departmentCode", () -> {
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", USERPROFILE_CRUD_UPDATE_ID, anyDocumentTypeCode, id);
-            String filePath = getDocumentValue("USERPROFILE_CRUD_UPDATE_ID_REQUEST_CODE");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", USERPROFILE_CRUD_UPDATE_ID.getUrl(), anyDocumentTypeCode, id);
+            String requestBody = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_UPDATE_ID_REQUEST_CODE"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .put(url)
@@ -582,12 +588,10 @@ public class UserProfileSteps {
 
     public static Response searchForDocumentsOfTheSpecifiedTypeUserprofileByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Поиск документов заданного типа \"USERPROFILE\" по узлам JSON", () -> {
-            String filePath = getDocumentValue("USERPROFILE_CRUD_FIND_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_FIND_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
-                    .post(USERPROFILE_CRUD_FIND + anyDocumentTypeCode)
+                    .post(USERPROFILE_CRUD_FIND.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
@@ -595,6 +599,7 @@ public class UserProfileSteps {
             return response;
         });
     }
+
     public static Response getDescriptionAllTypesOfDocumentsUserprofile (int httpStatusCode) {
         return step("Получить описание всех типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"", () -> {
             Response response = givenServiceUser()

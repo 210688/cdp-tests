@@ -12,16 +12,18 @@ import models.cdp.filestore.sign.attributes.CertAttrsItem;
 import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
 import models.cdp.filestore.sign.folderAttributes.FolderAttrResponse;
 import models.cdp.filestore.sign.infoForSign.SignAttrResponse;
+import models.cdp.zip.ZipRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.nio.file.Files;
 import java.util.Base64;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 
-import static authorization.spec.AuthSpec.*;
+import static authorization.spec.AuthSpec.givenServiceUser;
+import static authorization.spec.AuthSpec.givenServiceUserMultipart;
 import static data.endpoints.FilestoreEndpoint.*;
 import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -32,9 +34,11 @@ import static helpers.filestore.FilestoreEndpoints.UrlType.*;
 import static helpers.filestore.FilestoreGenerateEndpoints.*;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
+import static java.lang.String.join;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
+import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.softAssertions;
 
 public class FileStoreSteps {
@@ -45,7 +49,7 @@ public class FileStoreSteps {
         step("Получить историю изменения файла", () -> {
             String endpoint = generateFullUrl(FILES, HISTORY_FILE, fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + endpoint)
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -57,7 +61,7 @@ public class FileStoreSteps {
         return step("Переместить файл в папку", () -> {
             String endpoint = generateFullUrl(FILES, MOVE_FILE, fileAttributes);
             Response response = givenServiceUser()
-                    .post(FILESTORE_ENDPOINT + endpoint)
+                    .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -69,7 +73,7 @@ public class FileStoreSteps {
         return step("Получить историю изменения файла", () -> {
             Response response = givenServiceUser()
                     .body("src/test/resources/filesForTest/filestore")
-                    .post(FILESTORE_ENDPOINT + "/v2/files/duplicateFile/" + fileId + "?systemCode=" + systemCode)
+                    .post(FILESTORE_ENDPOINT.getUrl() + "/v2/files/duplicateFile/" + fileId + "?systemCode=" + systemCode)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -92,7 +96,7 @@ public class FileStoreSteps {
                     .multiPart("signature", signature)
                     .multiPart("metadata", fileAttributes, "application/json")
                     .queryParams(params)
-                    .post(FILESTORE_ENDPOINT + endpoint)
+                    .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
 
                     .extract().response();
@@ -107,7 +111,7 @@ public class FileStoreSteps {
             RequestSpecification requestSpec = givenServiceUserMultipart();
             Response response = requestSpec
                     .multiPart("signature", signature)
-                    .post(FILESTORE_ENDPOINT + createSign)
+                    .post(FILESTORE_ENDPOINT.getUrl() + createSign)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedStatusCode);
@@ -121,7 +125,7 @@ public class FileStoreSteps {
             RequestSpecification requestSpec = givenServiceUserMultipart();
             Response response = requestSpec
                     .multiPart("signature", signature)
-                    .post(FILESTORE_ENDPOINT + saveSignUrl)
+                    .post(FILESTORE_ENDPOINT.getUrl() + saveSignUrl)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -129,11 +133,11 @@ public class FileStoreSteps {
         });
     }
 
-    public static void deleteFiles(FileFolderData fileAttributes, int expectedHttpStatusCode) {
+    public static void removeFileInFolder(FileFolderData fileAttributes, int expectedHttpStatusCode) {
         step("Удалить созданный файл в папке", () -> {
             String removeFile = generateFullUrl(FILES, DELETE_FILE, fileAttributes);
             Response response = givenServiceUser()
-                    .delete(FILESTORE_ENDPOINT + removeFile)
+                    .delete(FILESTORE_ENDPOINT.getUrl() + removeFile)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -144,7 +148,7 @@ public class FileStoreSteps {
         return step("Поиск файлов в папке по типу файлов", () -> {
             String removeFile = generateFullUrl(FILES, DELETE_FILE, fileAttributes);
             Response response = givenServiceUser()
-                    .delete(FILESTORE_ENDPOINT + removeFile)
+                    .delete(FILESTORE_ENDPOINT.getUrl() + removeFile)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -156,7 +160,7 @@ public class FileStoreSteps {
         return step("Создать новый файл в папке", () -> {
 
             String createFileEndpoint = FILES.getPath() + CREATE_FILE.getPath();
-            HashMap<String, String> params = new HashMap<>();
+            HashMap<String, String> params = new LinkedHashMap<>();
             params.put("docTypeID", fileAttributes.getDocTypeID());
             params.put("folderId", fileAttributes.getFolderId());
             params.put("systemCode", fileAttributes.getSystemCode());
@@ -166,7 +170,7 @@ public class FileStoreSteps {
                     .multiPart("file", file)
                     .multiPart("metadata", fileAttributes, "application/json")
                     .queryParams(params)
-                    .post(FILESTORE_ENDPOINT + createFileEndpoint)
+                    .post("filestore" + createFileEndpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -180,7 +184,7 @@ public class FileStoreSteps {
             RequestSpecification requestSpec = givenServiceUserMultipart();
             Response response = requestSpec
                     .multiPart("metadata", fileAttributes, "application/json")
-                    .get(FILESTORE_ENDPOINT + findFiles)
+                    .get(FILESTORE_ENDPOINT.getUrl() + findFiles)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -192,7 +196,7 @@ public class FileStoreSteps {
         return step("Получить файл на просмотр (без скачивания)", () -> {
             String getFileNotDownloadEndpoint = generateFullUrl(FILES, VIEW_FILE, fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + getFileNotDownloadEndpoint)
+                    .get(FILESTORE_ENDPOINT.getUrl() + getFileNotDownloadEndpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -204,7 +208,7 @@ public class FileStoreSteps {
         return step("Получить ссылку на скачивание файла", () -> {
             String endpoint = generateFullUrl(FILES, SAVE_FILE, fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + endpoint)
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -216,7 +220,7 @@ public class FileStoreSteps {
         return step("Получить ссылку на скачивание ЭП", () -> {
             String getSignEndpoint = generateFullUrl(SIGN, GET_SIGN, fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + getSignEndpoint)
+                    .get(FILESTORE_ENDPOINT.getUrl() + getSignEndpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -228,7 +232,7 @@ public class FileStoreSteps {
         return step("Скопировать файл в папку", () -> {
             String endpoint = generateUrlCopyFileInFolder(fileAttributes);
             Response response = givenServiceUser()
-                    .post(FILESTORE_ENDPOINT + endpoint)
+                    .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -240,8 +244,9 @@ public class FileStoreSteps {
         step("Создать дочернюю папку", () -> {
             String endpoint = generateUrlCreateFolder(fileAttributes);
             Response response = givenServiceUser()
+                    .log().body()
                     .body(folderId)
-                    .post(FILESTORE_ENDPOINT + endpoint)
+                    .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedStatusCode);
@@ -254,7 +259,7 @@ public class FileStoreSteps {
         step("Удалить папку", () -> {
             String endpoint = generateUrlDeleteFolder(fileAttributes);
             Response response = givenServiceUser()
-                    .delete(FILESTORE_ENDPOINT + endpoint)
+                    .delete(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -266,7 +271,7 @@ public class FileStoreSteps {
             String endpoint = generateFullUrl(FILES, GET_FILE_BY_NAME, fileAttributes);
             Response response = givenServiceUser()
                     .body(fileByNameRequest)
-                    .post(FILESTORE_ENDPOINT + endpoint)
+                    .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -280,7 +285,7 @@ public class FileStoreSteps {
             RequestSpecification requestSpec = givenServiceUserMultipart();
             Response response = requestSpec
                     .multiPart("file", file)
-                    .post(FILESTORE_ENDPOINT + endpoint)
+                    .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedStatusCode);
@@ -292,7 +297,7 @@ public class FileStoreSteps {
         return step("Получить историю файла", () -> {
             String endpoint = generateUrlAllHistoryFile(fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + endpoint)
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -306,7 +311,7 @@ public class FileStoreSteps {
             String endpoint = generateFullUrl(FILES, FIND_FILES_BY_IDENTIFICATION, fileAttributes);
             Response response = givenServiceUser()
                     .body(idsList)
-                    .post(FILESTORE_ENDPOINT + endpoint)
+                    .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -319,7 +324,7 @@ public class FileStoreSteps {
         return step("Поиск файлов в папке по типу файлов", () -> {
             String endpoint = generateFullUrl(FILES, FIND_FILES_BY_IDENTIFICATOR_FOR_DOC_TYPE_ID, fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + endpoint)
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -334,7 +339,7 @@ public class FileStoreSteps {
             String duplicateFileEndpoint = generateFullUrl(FILES, DUPLICATE_FILE, fileAttributes);
             Response response = givenServiceUser()
                     .body(documentAttributes)
-                    .post(FILESTORE_ENDPOINT + duplicateFileEndpoint)
+                    .post(FILESTORE_ENDPOINT.getUrl() + duplicateFileEndpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -348,7 +353,7 @@ public class FileStoreSteps {
             String renameAttrsFileEndpoint = generateFullUrl(FILES, RENAME_ATTRIBUTES, fileFolderData);
             Response response = givenServiceUser()
                     .body(fileAttrs)
-                    .post(FILESTORE_ENDPOINT + renameAttrsFileEndpoint)
+                    .post(FILESTORE_ENDPOINT.getUrl() + renameAttrsFileEndpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -360,7 +365,7 @@ public class FileStoreSteps {
         return step("Получить описание файла", () -> {
             String fileInfo = generateFullUrl(FILES, FILE_INFO, fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + fileInfo)
+                    .get(FILESTORE_ENDPOINT.getUrl() + fileInfo)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -372,7 +377,7 @@ public class FileStoreSteps {
         return step("Получить файлы в папке по маске", () -> {
             String endpoint = generateFullUrl(FOLDER, SEARCH_FILE_FOR_MASK, fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + endpoint)
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -384,7 +389,7 @@ public class FileStoreSteps {
         return step("Сформировать технологическую подпись (без сохранения в ХД)", () -> {
             String endpoint = generateUrlSignTech(fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + endpoint)
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -392,23 +397,23 @@ public class FileStoreSteps {
         });
     }
 
-    public static Response getAllSignFiles(FileFolderData fileAttributes, int httpStatusCode) {
+    public static SignAttrResponse getAllSignFiles(FileFolderData fileAttributes, int httpStatusCode) {
         return step("Получить все ЭП файла)", () -> {
             String endpoint = generateFullUrl(SIGN, VERIFY_SIGN_ALL, fileAttributes);
-            Response allSignFilesResponse = givenAuthUser()
-                    .get(FILESTORE_ENDPOINT + endpoint)
+            Response response = givenServiceUser()
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
-            checkStatusCode(allSignFilesResponse.statusCode(), httpStatusCode);
-            return allSignFilesResponse;
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(SignAttrResponse.class);
         });
     }
 
     public static Response getListSignFiles(FileFolderData fileAttributes, int httpStatusCode) {
         return step("Получение списка ЭП файла)", () -> {
             String endpoint = generateFullUrl(SIGN, GET_LIST_SIGN_FILE, fileAttributes);
-            Response listSignFilesResponse = givenAuthUser()
-                    .get(FILESTORE_ENDPOINT + endpoint)
+            Response listSignFilesResponse = givenServiceUser()
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(listSignFilesResponse.statusCode(), httpStatusCode);
@@ -420,7 +425,7 @@ public class FileStoreSteps {
         return step("Усовершенствовать ЭП)", () -> {
             String endpoint = generateFullUrl(SIGN, ENHANCE_SIGN, fileAttributes);
             Response response = givenServiceUser()
-                    .post(FILESTORE_ENDPOINT + endpoint)
+                    .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -432,7 +437,7 @@ public class FileStoreSteps {
         return step("Получить MD5 хэш файла)", () -> {
             String endpoint = generateFullUrl(SIGN, HASH_HEX_FILE_FOR_ALGORITHM, fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + endpoint)
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -444,7 +449,7 @@ public class FileStoreSteps {
         return step("Удалить все ЭП файла)", () -> {
             String endpoint = generateUrlDeleteAllSignatureFile(fileAttributes);
             Response response = givenServiceUser()
-                    .delete(FILESTORE_ENDPOINT + endpoint)
+                    .delete(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -456,7 +461,7 @@ public class FileStoreSteps {
         return step("Получить историю изменения файла", () -> {
             String endpoint = generateFullUrl(FILES, HISTORY_FILE, fileAttributes);
             Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT + endpoint)
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -469,7 +474,7 @@ public class FileStoreSteps {
             String endpoint = generateFullUrl(FILES, CHANGE_FILE_ATTRIBUTES, fileAttributes);
             Response response = givenServiceUser()
                     .body(fileAttr)
-                    .post(FILESTORE_ENDPOINT + endpoint)
+                    .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -479,10 +484,10 @@ public class FileStoreSteps {
 
     public static Response changeFolderAttributes(String folderid, String systemCode, int httpStatusCode) {
         return step("Изменить атрибуты папки folderTypeID, folderEntityID, folderSourceReference, description, folderIsHidden", () -> {
-            File requestMessage = new File(getDocumentValue("FILESTORE_V2_FOLDER_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(FILESTORE_V2_FOLDER + folderid + "?systemCode=" + systemCode)
+                    .post(FILESTORE_V2_FOLDER.getUrl() + folderid + "?systemCode=" + systemCode)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -602,7 +607,7 @@ public class FileStoreSteps {
     public static void checkErrorMessageFileNotFound(FilestoreData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String actualErrorMessage = join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
@@ -794,7 +799,7 @@ public class FileStoreSteps {
     }
 
     public static void checkFileInFolder(FilesInfoWrapperResponse listFile) {
-        step("Проверить, что количество файлов в папке c расширение '.pdf' равно '3' ", () -> {
+        step("Проверить, что количество файлов в папке c расширение '.pdf' равно '2' ", () -> {
             List<FilesInfoListResponse> files = listFile.getFiles();
 
             List<FilesInfoListResponse> pdfFiles = files.stream()
@@ -803,8 +808,8 @@ public class FileStoreSteps {
 
             assertThat(pdfFiles)
                     .as("Список файлов с расширением .pdf")
-                    .withFailMessage("Ожидаемое количество PDF файлов - 3, фактическое - %s", pdfFiles.size())
-                    .hasSize(3);
+                    .withFailMessage("Ожидаемое количество PDF файлов - 2, фактическое - %s", pdfFiles.size())
+                    .hasSize(2);
         });
     }
 
@@ -812,7 +817,7 @@ public class FileStoreSteps {
         return step("Определить код системы \"AUTOTEST\", которой принадлежит папка", () -> {
             Response response = givenServiceUser()
                     .accept("text/plain")
-                    .get(FILESTORE_V2_FOLDER_SYSTEM_CODE + folderid + "?systemCode=" + systemCode)
+                    .get(FILESTORE_V2_FOLDER_SYSTEM_CODE.getUrl() + folderid + "?systemCode=" + systemCode)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -833,7 +838,7 @@ public class FileStoreSteps {
         return step("Определить код системы \"AUTOTEST\", которой принадлежит файл", () -> {
             Response response = givenServiceUser()
                     .accept("text/plain")
-                    .get(FILESTORE_V2_FILES_SYSTEM_CODE + fileid + "?systemCode=" + systemCode)
+                    .get(FILESTORE_V2_FILES_SYSTEM_CODE.getUrl() + fileid + "?systemCode=" + systemCode)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -841,14 +846,12 @@ public class FileStoreSteps {
         });
     }
 
-    public static Response startTheProcessOfArchivingFilesUsingTheOasiSystem(String systemCode, int httpStatusCode) {
-        return step("Запустить процесс файлов по системе \"OASI\"", () -> {
-            String filePath = getDocumentValue("FILESTORE_V2_ZIP_ZIP_FILES_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+    public static Response startTheProcessOfArchivingFilesUsingTheOasiSystem(
+            String systemCode, ZipRequest archiveAttributes, int httpStatusCode) {
+        return step("Запустить процесс архивирования файлов по системе \"OASI\"", () -> {
             Response response = givenServiceUser()
-                    .body(requestBody)
-                    .post(FILESTORE_V2_ZIP_ZIP_FILES + systemCode)
+                    .body(archiveAttributes)
+                    .post(FILESTORE_V2_ZIP_ZIP_FILES.getUrl() + "async?systemCode=" + systemCode)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -866,21 +869,7 @@ public class FileStoreSteps {
 
     public static Response renameFolderAndChangeItsAttributes(FolderRequest attributesFilestore, String folderId, String systemCode, int httpStatusCode) {
         return step("Переименовать папку и изменить ее атрибуты в сервисе файлстор", () -> {
-            String url = String.format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_RENAME_FOLDER, folderId, systemCode);
-            Response response = givenServiceUser()
-                    .body(attributesFilestore)
-                    .post(url)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
-
-    public static Response renameFolderAndChangeItsAttributesRenameParametrs(FolderRequest attributesFilestore, String folderId, String systemCode, int httpStatusCode) {
-        return step("Переименовать папку и изменить ее атрибуты в сервисе файлстор cо всеми изменёнными параметрами тела запроса", () -> {
-            String url = String.format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_RENAME_FOLDER, folderId, systemCode);
+            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_RENAME_FOLDER.getUrl(), folderId, systemCode);
             Response response = givenServiceUser()
                     .body(attributesFilestore)
                     .post(url)
@@ -894,7 +883,7 @@ public class FileStoreSteps {
 
     public static Response moveFolderToAnotherFolder(String folderId, String systemCode, String targetFolderId, int httpStatusCode) {
         return step("Переместить существующую папку в новую папку", () -> {
-            String url = String.format("%s/%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_MOVE_FOLDER, folderId, targetFolderId, systemCode);
+            String url = format("%s/%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_MOVE_FOLDER.getUrl(), folderId, targetFolderId, systemCode);
             Response response = givenServiceUser()
                     .post(url)
                     .then()
@@ -907,7 +896,7 @@ public class FileStoreSteps {
 
     public static Response createFolderApi(FolderAttributes attributesFilestore, String systemCode, int httpStatusCode) {
         return step("Создать папку folder", () -> {
-            String url = String.format("%s/?systemCode=%s", FILESTORE_V2_FOLDER_CREATE_FOLDER, systemCode);
+            String url = format("%s/?systemCode=%s", FILESTORE_V2_FOLDER_CREATE_FOLDER, systemCode);
             Response response = givenServiceUser()
                     .body(attributesFilestore)
                     .post(url)
@@ -921,7 +910,7 @@ public class FileStoreSteps {
 
     public static Response deleteApiFolder(String folderId, String systemCode, int httpStatusCode) {
         return step("Удалить папку api", () -> {
-            String url = String.format("%s/%s?errorIfNotEmpty=true&systemCode=%s", FILESTORE_V2_FOLDER_REMOVE, folderId, systemCode);
+            String url = format("%s/%s?errorIfNotEmpty=true&systemCode=%s", FILESTORE_V2_FOLDER_REMOVE, folderId, systemCode);
             Response response = givenServiceUser()
                     .delete(url)
                     .then()
@@ -934,7 +923,7 @@ public class FileStoreSteps {
 
     public static Response getParentFolder(String fileId, String systemCode, int httpStatusCode) {
         return step("Получить родительскую папку", () -> {
-            String url = String.format("%s/%s?systemCode=%s", FILESTORE_V2_FILES_PARENT_FOLDER, fileId, systemCode);
+            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FILES_PARENT_FOLDER.getUrl(), fileId, systemCode);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -947,7 +936,7 @@ public class FileStoreSteps {
 
     public static Response getAllEpOfFileInOneContainer(String fileId, String systemCode, int httpStatusCode) {
         return step("Получить все ЭП файла в одном контейнере", () -> {
-            String url = String.format("%s/%s/all?systemCode=%s", FILESTORE_V2_SIGN_ALL, fileId, systemCode);
+            String url = format("%s/%s/all?systemCode=%s", FILESTORE_V2_SIGN_ALL.getUrl(), fileId, systemCode);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -955,6 +944,22 @@ public class FileStoreSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static void checkErrorServerMessage(ServerErrorMessage errorUserMessages, String expectedMessage) {
+        step(format("Проверить  что в ответе сервера сообщение об ошибке содержит текст: '%s'", expectedMessage), () -> {
+            List<String> actualMessages = errorUserMessages.getUserMessages();
+            assertThat(actualMessages)
+                    .as("Проверка наличия сообщений об ошибках")
+                    .isNotEmpty();
+            assertThat(actualMessages)
+                    .as("Проверить содержание ожидаемого текста ошибки")
+                    .withFailMessage(() ->
+                            format("Не найдено сообщение, содержащее текст '%s'.%nПолученные сообщения:%n%s",
+                                    expectedMessage,
+                                    join("%n", actualMessages)))
+                    .anyMatch(message -> message.equals(expectedMessage));
         });
     }
 }

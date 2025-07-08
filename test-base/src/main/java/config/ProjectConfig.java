@@ -19,7 +19,6 @@ public interface ProjectConfig extends Config {
     String browserName();
 
     @Key("browser.version")
-    //@Config.DefaultValue("")
     String browserVersion();
 
     @Key("browser.size")
@@ -27,6 +26,6 @@ public interface ProjectConfig extends Config {
     String browserSize();
 
     @Key("threads")
-    @DefaultValue("2")
+    @DefaultValue("1")
     Integer threads();
 }

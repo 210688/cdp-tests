@@ -1,4 +1,7 @@
 {
+  "version": "VERSION_6_1",
+  "service": "56",
+  "statusCode": 1040,
   "documentType": {
     "code": "STATUS-FOR-PGU-V61",
     "name": "Отправка статуса на ПГУ v6.1",
@@ -7,13 +10,10 @@
     "schemaName": "StatusForPGUV6_1Document",
     "virtual": false
   },
+  "system": "OASI",
+  "note": "Заявление передано в Москомархитектуру и находится на рассмотрении.",
   "serviceNumber": "0001-9100003-000056-0001223/20",
   "ssoId": "f5d3d927-bcc8-42bc-9441-4356082ebb38",
-  "note": "Заявление передано в Москомархитектуру и находится на рассмотрении.",
-  "system": "OASI",
-  "statusCode": 1040,
-  "service": "56",
-  "version": "VERSION_6_1",
   "id": "5716791c-1a4c-4df3-ae4f-dc7e570eea29",
   "typeCode": "xmlStatusForPguEtpV6.1",
   "statusForPguV6_1Doc": {

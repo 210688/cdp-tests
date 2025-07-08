@@ -1,11 +1,11 @@
 package helpers.filestore;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import models.cdp.filestore.Documents;
 import models.cdp.filestore.FileByNameRequest;
 import models.cdp.filestore.FileFolderData;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
@@ -16,6 +16,8 @@ import java.util.stream.Stream;
 
 import static api.steps.cdp.fileStore.FileStoreSteps.*;
 import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
+import static java.nio.file.Files.deleteIfExists;
+import static java.nio.file.Files.isDirectory;
 import static org.apache.http.HttpStatus.SC_NO_CONTENT;
 import static org.apache.http.HttpStatus.SC_OK;
 
@@ -46,7 +48,7 @@ public class FileStoreHelper {
 
     public static void removeFileFromFolder(String fileId) {
         FileFolderData fileInfoDelete = setFileIdRequestData(fileId, DEFAULT_SYSTEM_CODE);
-        deleteFiles(fileInfoDelete, SC_NO_CONTENT);
+        removeFileInFolder(fileInfoDelete, SC_NO_CONTENT);
     }
 
     public static FileFolderData setFileIdRequestData(String fileId, String systemCode) {
@@ -91,7 +93,6 @@ public class FileStoreHelper {
     public static void clearTempDirectory(String tempDirectoryPath) {
         Path directory = Paths.get(tempDirectoryPath);
 
-        // Проверяем, что директория создана
         logger.info("Проверяем директорию: " + tempDirectoryPath);
 
         if (!Files.exists(directory)) {
@@ -99,22 +100,20 @@ public class FileStoreHelper {
             return;
         }
 
-        if (!Files.isDirectory(directory)) {
+        if (!isDirectory(directory)) {
             logger.warn("Путь не является директорией: " + tempDirectoryPath);
             return;
         }
 
-        try (Stream<Path> files = Files.list(directory)) {  // Обрабатываем только содержимое папки
+        try (Stream<Path> files = Files.list(directory)) {
             files.forEach(filePath -> {
                 try {
-                    if (Files.isDirectory(filePath)) {
-                        // Удаляем содержимое директории
+                    if (isDirectory(filePath)) {
                         clearTempDirectory(filePath.toString());
-                        Files.deleteIfExists(filePath);  // Удаляем пустую директорию после очистки
+                        deleteIfExists(filePath);
                         logger.info("Удалена директория: " + filePath.toAbsolutePath());
                     } else {
-                        // Если просто файл, то удаляем его
-                        Files.deleteIfExists(filePath);
+                        deleteIfExists(filePath);
                         logger.info("Удалён файл: " + filePath.toAbsolutePath());
                     }
                 } catch (IOException e) {

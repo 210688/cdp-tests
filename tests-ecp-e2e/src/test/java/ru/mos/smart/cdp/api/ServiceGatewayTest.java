@@ -2,17 +2,18 @@ package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.gatekeeperUi.GatekeeperRestApi;
 import api.steps.cdp.serviceGatawey.ServiceGataweyApi;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.filestore.FilestoreData;
+import models.cdp.gatekeeperUi.GatekeeperUi;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import models.cdp.filestore.FilestoreData;
-import models.cdp.gatekeeperUi.GatekeeperUi;
+
+import java.io.IOException;
 
 import static api.steps.cdp.fileStore.FileStoreSteps.checkFile;
 import static api.steps.cdp.gatekeeperUi.GatekeeperRestApi.*;
@@ -73,8 +74,8 @@ public class ServiceGatewayTest {
     @Tags({@Tag("positive"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("gatakeeper-ui")})
     @DisplayName("работоспособность gatekeeper ui без авторизации")
     @Description("Проверить получение в ответе списка статусов регистрации пользователя в формате JSON ")
-    void performGatekeeperUiFunctionality() throws JsonProcessingException {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/gateway/ServiceGateway/ResponseBody.json");
+    void performGatekeeperUiFunctionality() throws IOException {
+        String expectedResponse = readStringFromFile("filesForTests/gateway/ServiceGateway/ResponseBody.json");
         Response response = getExecuteARequestWithoutAuthorization(SC_OK);
         checkingTheResponseFromTheServer(expectedResponse, response);
     }

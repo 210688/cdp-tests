@@ -11,7 +11,8 @@ public enum MdmEndpoint {
     WEEK_STATUS_DATE("app/sys/mdm/api/v1/businessCalendar/isRedDay/{weekDate}"),
     MDM_GET_ELEMENT_DICT("mdm/api/v2/dictionary/dto/"),
     MDM_SAVE_OR_EDIT_DICT("app/sys/mdm/api/v1/nsi/meta/dict/save"),
-    MDM_INFO_AS_DICT("app/sys/mdm/api/v1/nsi/dict/{dict_code}"),
+    MDM_INFO_AS_DICT("app/sys/mdm/api/v1/nsi/dict/"),
+    //MDM_INFO_AS_DICT("app/sys/mdm/api/v1/nsi/dict/{dict_code}"),
     MDM_EDIT_DATA_USER_ENDPOINT("app/sys/mdm/api/v1/openldap/saveUser"),
     MDM_ELK_MDM_SSOID_ORG("app/sys/elk/mos.ru/mdm/ssoid/"),
     MDM_SAVE_USER("app/sys/mdm/api/v1/openldap/saveUser"),
@@ -21,7 +22,7 @@ public enum MdmEndpoint {
     MDM_OPENLDAP_ENDPOINT("mdm/api/v1/openldap/"),
     MDM_FIND_USERS_MIN("app/sys/mdm/api/v1/openldap/findUsersMin"),
     MDM_API_V1_STATUS_USERS_COUNT("app/sys/mdm/api/v1/stats/usersCount"),
-    MDM_USER_COUNT_ENDPOINT("app/sys/mdm/api/v1/stats/usersCount?createDateFrom(2024-04-10&createDateTo(2024-04-15"),
+    MDM_USER_COUNT_ENDPOINT("app/sys/mdm/api/v1/stats/usersCount?createDateFrom=2024-04-10&createDateTo=2024-04-15"),
     MDM_API_V1_NSI_DICT_REMOVE("app/sys/mdm/api/v1/nsi/dict/remove/"),
     MDM_API_V1_NSI_DICT_SAVE("app/sys/mdm/api/v1/nsi/dict/save/"),
     MDM_API_V1_NSI_DICT_INCREMENT("app/sys/mdm/api/v1/nsi/dict/increment/export"),
@@ -46,9 +47,13 @@ public enum MdmEndpoint {
     MDM_API_V1_DATE_TIME_ZONE("app/sys/mdm/api/v1/datetime/zonedDateTime/"),
     MDM_UNBLOCK_ACCOUNT("mdm/api/v1/openldap/unblockAccount"),
     MDM_API_V1_BUSINESS_CALENDAR("app/sys/mdm/api/v1/businessCalendar/closestWorkDay/"),
-    MDM_CHECK_USER_GROUP("app/sys/mdm/api/v1/users/userGroups/"),
-    MDM_OPEN_LDAP("mdm/api/v1/openldap/user/test_generate/");
+    MDM_API_V1_BUSINESS_CALENDAR_WORKING_DATE_2400("app/sys/mdm/api/v1/businessCalendar/workingDate2400/"),
 
+    MDM_CHECK_USER_GROUP("app/sys/mdm/api/v1/users/userGroups/"),
+
+    MDM_OPEN_LDAP("mdm/api/v1/openldap/user/test_generate/"),
+    MDM_API_V1_NOW_ZONE("app/sys/mdm/api/v1/now/zone/"),
+    MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR("app/sys/mdm/api/v1/businessCalendar/workOrCalendarDateEnd/");
 
     private final String url;
 

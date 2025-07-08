@@ -16,14 +16,15 @@ import static data.endpoints.ManagementEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
+import static utils.FileUtils.readStringFromFile;
 
 public class ManagementApiSteps {
     public static Response updateDocumentDataOfAGivenTypeViaPartial(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа заданного типа \"USER-REG-REQUEST\" через JSON Patch (частичное)", () -> {
-            File requestMessage = new File(getDocumentValue("MANAGEMENT_CRUD_PATCH_ID_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("MANAGEMENT_CRUD_PATCH_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(MANAGEMENT_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .patch(MANAGEMENT_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -34,10 +35,10 @@ public class ManagementApiSteps {
 
     public static Response updateDocumentDataOfAGivenTypeViaPartialLdap(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа заданного типа \"USER-REG-REQUEST\" через JSON Patch (частичное) с другим пареметром ldap", () -> {
-            File requestMessage = new File(getDocumentValue("MANAGEMENT_CRUD_PATCH_ID_REQUEST_LDAP"));
+            String requestMessage = readStringFromFile(getDocumentValue("MANAGEMENT_CRUD_PATCH_ID_REQUEST_LDAP"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(MANAGEMENT_CRUD_PATCH_ID + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .patch(MANAGEMENT_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -48,7 +49,7 @@ public class ManagementApiSteps {
 
     public static ManagementAttribute updateDocumentOfSpecifiedTypeUserRegRequestFull(ManagementAttribute atributManagement, String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить документ заданного типа \"USER-REG-REQUEST\" (полное)", () -> {
-            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", MANAGEMENT_CRUD_UPDATE, anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", MANAGEMENT_CRUD_UPDATE.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .body(atributManagement)
                     .put(url)

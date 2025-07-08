@@ -35,9 +35,10 @@ public class MdmSteps {
 
     public static Response getUserInfo(int httpStatusCode) {
         return step("Проверить, что в ответе приходят данные пользователя", () -> {
-            Response response = getAuthCookieForConstructorForm()
+            Response response = givenServiceUser()
                     .get("/srv/mdm/api/v1/users/")
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;

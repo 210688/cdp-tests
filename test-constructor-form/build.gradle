@@ -133,9 +133,3 @@ task lcs(type: Test) {
         includeTags 'lcs'
     }
 }
-
-task miss(type: Test) {
-    useJUnitPlatform {
-        includeTags 'miss'
-    }
-}

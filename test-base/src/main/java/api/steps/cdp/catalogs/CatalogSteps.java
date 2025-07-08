@@ -14,13 +14,15 @@ import java.nio.file.Files;
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.*;
-import static data.endpoints.ChedEndpoint.CHED_CRUD_PATCH;
+import static data.endpoints.ChedEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static data.enums.loadTestFiles.DocumentValueProvider.getTempFileFromResource;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.jsonStringToObject;
 import static utils.SoftAssertUtils.softAssertions;
 
@@ -132,11 +134,11 @@ public class CatalogSteps {
 
     public static CsvBuild startGeneratingCsvFilesToDownloadTheCatalogFromTheArchive(String catalogCode, String sourceCode, int httpStatusCode) {
         return step("Запустить генерацию csv файлов для загрузки код каталога и код источника из архива", () -> {
-            File file = new File("src/test/resources/filesForTest/catalogs/catalog_csv_build/test.csv");
+            File tempFile = getTempFileFromResource("filesForTests/catalogs/catalog_csv_build/test.csv");
             Response response = givenAuthUser()
-                    .given()
+                    .accept("application/json")
                     .contentType("multipart/form-data")
-                    .multiPart("file", file, "text/csv")
+                    .multiPart("file", tempFile, "text/csv")
                     .post(CATALOGS_CSV_BUILD_CATALOG.getUrl() + catalogCode + "/" + sourceCode)
                     .then()
                     .extract().response();
@@ -251,14 +253,14 @@ public class CatalogSteps {
         });
     }
 
-    public static Response startDownloadingTheCatalogFromTheArchive(String catalogCode, int httpStatusCode) {
-        return step("Запустить загрузку каталога из архива", () -> {
-            File file = new File("src/test/resources/filesForTest/catalogs/catalog_csv_build/test.csv");
+    public static void startDownloadingTheCatalogFromTheArchive(String catalogCode, int httpStatusCode) {
+        step("Запустить загрузку каталога из архива", () -> {
+            File tempFile = getTempFileFromResource("filesForTests/catalogs/catalog_csv_build/test.csv");
             Response response = givenAuthUser()
                     .given()
                     .accept("multipart/form-data")
                     .contentType("multipart/form-data")
-                    .multiPart("file", file, "text/csv")
+                    .multiPart("file", tempFile, "text/csv")
                     .post(CATALOGS_LOAD_EHD_ARCHIVE.getUrl() + catalogCode + "?isReindex=true")
                     .then()
                     .extract()
@@ -320,10 +322,10 @@ public class CatalogSteps {
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut15(String anyDocumentTypeCode, String id,
                                                                                      int httpStatusCode) {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
-            File requestMessage = new File(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_15"));
+            String requestMessage = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_15"));
             Response response = givenAuthUser()
                     .body(requestMessage)
-                    .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
                     .extract()
                     .response();
@@ -335,10 +337,10 @@ public class CatalogSteps {
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut20(String anyDocumentTypeCode, String id,
                                                                                      int httpStatusCode) {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
-            File requestMessage = new File(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_20"));
+            String requestMessage = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_20"));
             Response response = givenAuthUser()
                     .body(requestMessage)
-                    .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
                     .extract()
                     .response();
@@ -463,7 +465,7 @@ public class CatalogSteps {
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch20(String anyDocumentTypeCode, String id,
                                                                                     int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"CATALOGSPEC\" через JSON Patch (частичное) Patch", () -> {
-            File requestMessage = new File(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_20"));
+            String requestMessage = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_20"));
             Response response = givenAuthUser()
                     .body(requestMessage)
                     .patch(CATALOGS_CRUD_PATCH_ID_PATCH.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
@@ -478,7 +480,7 @@ public class CatalogSteps {
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch15(String anyDocumentTypeCode, String id,
                                                                                     int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"CATALOGSPEC\" через JSON Patch (частичное) Patch", () -> {
-            File requestMessage = new File(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_15"));
+            String requestMessage = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_15"));
             Response response = givenAuthUser()
                     .body(requestMessage)
                     .patch(CATALOGS_CRUD_PATCH_ID_PATCH.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
@@ -527,8 +529,8 @@ public class CatalogSteps {
     }
 
     public static Response searchForDocumentsOfTheGivenTypeDictionaryByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
-        return step("Поиск документов заданного типа \"DICTIONARY\" по узлам JSON", () -> {
-            String filePath = getDocumentValue("CATALOGS_CRUD_FIND_REQUEST");
+        return step("Поиск документов заданного типа \"DICTIONARY\"", () -> {
+            String filePath = String.valueOf(getTempFileFromResource(getDocumentValue("CATALOGS_CRUD_FIND_REQUEST")));
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
             Response response = givenAuthUser()
@@ -543,8 +545,8 @@ public class CatalogSteps {
     }
 
     public static Response searchForDocumentIdentifiersOfTheGivenTypeDictionaryByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) {
-        return step("Поиск идентификаторов документов заданного типа \"DICTIONARY\" по узлам JSON", () -> {
-            String filePath = getDocumentValue("CATALOGS_CRUD_FIND_REQUEST");
+        return step("Поиск идентификаторов документов заданного типа \"DICTIONARY\"", () -> {
+            String filePath = String.valueOf(getTempFileFromResource(getDocumentValue("CATALOGS_CRUD_FIND_REQUEST")));
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
             Response response = givenAuthUser()
@@ -588,7 +590,21 @@ public class CatalogSteps {
         });
     }
 
-    public static Response getDescriptionAllTypesOfDocumentsCatalogs (int httpStatusCode) {
+
+    public static Response getInformationAboutDirectoryByItsCodeAndDataSource(String dictCode, String sourceCode, int httpStatusCode) {
+        return step("Получить справочник по его коду и источнику данных", () -> {
+            String url = String.format("%s/%s/%s", CATALOGS_DICT.getUrl(), sourceCode, dictCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDescriptionAllTypesOfDocumentsCatalogs(int httpStatusCode) {
         return step("Получить описание всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"", () -> {
             Response response = givenAuthUser()
                     .get(CATALOGS_DOCUMENT_TYPES_ALL.getUrl())
@@ -600,10 +616,50 @@ public class CatalogSteps {
         });
     }
 
-    public static Response getDescriptionOfDocumentTypeCatalogspec (int httpStatusCode) {
+
+    public static Response getInformationAboutLoadedDataInTheDirectoryByItsCodeAndDataSource(String dictCode, String sourceCode, int httpStatusCode) {
+        return step("Получить справочник с загруженными данными по его коду и источнику данных", () -> {
+            String url = String.format("%s/%s/%s", CATALOGS_DICT_ENTRIES.getUrl(), sourceCode, dictCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDescriptionOfDocumentTypeCatalogspec(int httpStatusCode) {
         return step("Получить описание типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"", () -> {
             Response response = givenAuthUser()
                     .get(CATALOGS_DOCUMENT_TYPES_CATALOGSPEC.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getInformationAboutAllNonEmptyDirectories(int httpStatusCode) {
+        return step("Получить информацию обо всех непустых каталогах", () -> {
+            String url = CATALOGS_NOEMPTY.getUrl();
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getInformationAboutNonEmptyDirectoriesBySourceCode(String sourceCode, int httpStatusCode) {
+        return step("Получить информацию о непустых каталогах по коду источника", () -> {
+            String url = String.format("%s/%s/", CATALOGS_NOEMPTY.getUrl(), sourceCode);
+            Response response = givenServiceUser()
+                    .get(url)
                     .then()
                     .extract()
                     .response();

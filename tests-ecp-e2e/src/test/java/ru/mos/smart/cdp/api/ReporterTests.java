@@ -4,29 +4,30 @@ import api.steps.cdp.reporter.ReporterSteps;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
-import models.cdp.reporter.word.WordText;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
-
 import models.cdp.filestore.FileFolderData;
 import models.cdp.filestore.reporter.ConverterData;
 import models.cdp.filestore.reporter.ConverterDataSave;
 import models.cdp.filestore.reporter.ConverterDataSave.FilenetDestination;
 import models.cdp.reporter.MorpherRequest;
 import models.cdp.reporter.ReporterModel;
+import models.cdp.reporter.RequestParameter;
 import models.cdp.reporter.document.Documents;
 import models.cdp.reporter.fileInfo.FileInfoResponse;
+import models.cdp.reporter.gender.GenderModel;
 import models.cdp.reporter.pdf.*;
+import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
+import models.cdp.reporter.word.WordText;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 import pages.cdp.RequestReporter;
 import utils.FileDownloadManager;
 
+import java.io.IOException;
 import java.util.Collections;
 import java.util.Map;
 
-import static api.steps.cdp.erknm.ErknmApiSteps.checkUserMessageError;
 import static api.steps.cdp.fileStore.FileStoreSteps.getLinkFileDownloading;
 import static api.steps.cdp.reporter.ReporterSteps.*;
 import static authorization.spec.AuthSpec.givenServiceUser;
@@ -34,6 +35,8 @@ import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static helpers.filestore.FileStoreHelper.setFileIdRequestData;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.*;
@@ -42,14 +45,14 @@ import static utils.ErrorMessage.REPORTER_WORD_ERROR;
 import static utils.FileUtils.readStringFromFile;
 import static utils.MorpherDataUtils.createFioFromIofData;
 import static utils.MorpherDataUtils.createSpellNumberData;
+import static utils.RandomUtils.getRandomMenWord;
 
 @Epic("OASI")
 @Feature("CDP")
 @Story("REPORTER")
 public class ReporterTests {
 
-    private static final int EXPECTED_FILE_SIZE = 19606;
-    private static final String TEMP_PATH = "src/test/resources/filesForTest/directoryForTempFiles";
+    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "Для reporter.pdf";
     private static final String SYSTEM_CODE = "AUTOTEST";
 
@@ -77,7 +80,6 @@ public class ReporterTests {
                 .body(requestReporter.getJson())
                 .post("app/sys/reporter/v1/wordReporter/nsi2preview");
 
-        // Проверка, что запрос завершился успешно
         if (response.statusCode() != 200) {
             throw new AssertionError("Не удалось скачать файл. Код ответа: " + response.statusCode());
         }
@@ -190,7 +192,7 @@ public class ReporterTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp")})
-    @DisplayName("Добавление номеров страниц или надписей на страницы pdf-файла и запись результата в хранилище")
+    @DisplayName("Добавить номера страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление номеров страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     void checkAddPdfPageNumberOrLabel() {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "addPdfPageNumber.pdf");
@@ -266,6 +268,7 @@ public class ReporterTests {
     @DisplayName("Превью результата конвертации Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл для превью результата конвертации Word (Html, Rtf)")
     void previewResultConverterFromDoc() {
+        //String expectedResponse = readStringFromFile(getDocumentValue("FILE_ID_CONVERTER"));
         FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "Для теста.pdf");
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("pdf")
@@ -466,7 +469,7 @@ public class ReporterTests {
         fileDownloadManager.downloadAndValidateFile(response);
         fileDownloadManager.checkPdfFileContent("appendedPageToFile2.pdf",
                 "Добавление страницы Добавление страницы проверка что добавилась");
-        clearTempDirectory(TEMP_PATH);
+        //clearTempDirectory(TEMP_PATH);
     }
 
     @Test
@@ -535,14 +538,89 @@ public class ReporterTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Морфологические преобразования в ИОФ краткое")
+    @DisplayName("ИОФ преобразовывается в ИОФ краткое")
     @Description("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"")
-    void morphologicalTransformationsInIofBriefly() {
+    void morphologicalTransformationsInIofBriefly() throws IOException {
         MorpherRequest morpherRequest = new MorpherRequest()
                 .setPhrase("Тест Тестович Петренко");
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE"));
         Response response = ReporterSteps.morphologicalTransformationsInIofBriefly(morpherRequest, SC_OK);
         checkJsonEquality("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24885")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("ФИО преобразовывается в формат ИОФ")
+    @Description("Проверить, что возвращает ИОФ \"Т.Т. Петренко\" из ФИО \"Петренко Тест Тестович\"")
+    void morphologicalTransformationsOfTheIofBrieflyFromTheFio() throws IOException {
+        MorpherRequest morpherRequest = new MorpherRequest()
+                .setPhrase("Петренко Тест Тестович");
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE"));
+        Response response = ReporterSteps.morphologicalTransformationsOfTheIofBrieflyFromTheFio(morpherRequest, SC_OK);
+        checkJsonEquality("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24881")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Определить части десятичной дроби")
+    @Description("Проверить, что приходит ответ с разделёнными частями дроби")
+    void determineThePartsOfDecimalFraction() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MATCH_PARSE_RUB_KOP"));
+        Response response = ReporterSteps.adetermineThePartsOfDecimalFraction("3.62", SC_OK);
+        checkJsonEquality("Проверить, что приходит ответ с разделёнными частями дроби",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24890")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Определить мужской род")
+    @Description("Проверить, что приходит ответ с мужским родом")
+    void determineTheGenderOfTheNounPhrase() {
+        RequestParameter requestParameter = new RequestParameter()
+                .setPhrase(getRandomMenWord());
+        GenderModel genderModel = ReporterSteps.determineTheGenderOfTheNounPhrase(requestParameter, SC_OK);
+        checkGenderMasculine("мужской", genderModel);
+    }
+
+    @Test
+    @AllureId("24888")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Определить род среднего словосочетания")
+    @Description("Проверить, что приходит ответ с средним родом в словосочетании")
+    void determineTheGrammaticalGenderOfNounPhrase() throws IOException {
+        RequestParameter requestParameter = new RequestParameter()
+                .setPhrase("утверждаемое документа");
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE"));
+        Response response = ReporterSteps.determineTheGrammaticalGenderOfNounPhrase(requestParameter, SC_OK);
+        checkJsonEquality("Проверить, что приходит ответ с мужским родом",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24886")
+    @Owner("Kozlov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp"), @Tag("positive")})
+    @DisplayName("Склонить словосочетания")
+    @Description("Проверить, что происходит конвертация словосочетания в заданном падеже")
+    void declinePhrases() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE"));
+        Response response = ReporterSteps.declinePhrases(SC_OK);
+        checkJsonEquality("Проверить, что происходит конвертация словосочетания в заданном падеже",
+                expectedResponse,
+                response);
     }
 }

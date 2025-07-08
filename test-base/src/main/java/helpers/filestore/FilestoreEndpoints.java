@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 
 public class FilestoreEndpoints {
 
-    private static final String VERSION = "v2";
+    private static final String VERSION = "/v2";
 
     public enum Endpoints {
         FILES("/files"),

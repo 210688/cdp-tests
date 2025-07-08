@@ -12,8 +12,12 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import utils.FileDownloadManager;
 
 import static api.steps.cdp.bus.BusApiSteps.*;
+import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.ErrorMessage.REQUIRED_REQUEST_BODY_IS_EMPTY;
@@ -23,6 +27,9 @@ import static utils.ErrorMessageApi.PUBMESSAGE_NOT_FOUND;
 @Feature("CDP")
 @Story("BUS")
 public class BusTest {
+
+    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
+    private static final String FILE_NAME = "subscrMessagesReport_2025-05-07-07-39.xlsx";
 
     @Test
     @AllureId("19856")
@@ -99,7 +106,7 @@ public class BusTest {
     @Description("Проверить, что получаем от системы-источника информации об инициации процесса формирования пользовательского уведомления")
     void receiveInformationFromTheSourceSystemAboutTheInitiationOfTheProcessOfGeneratingAUserNotification() {
         Response response = BusApiSteps.receiveInformationFromTheSourceSystemAboutTheInitiationOfTheProcessOfGeneratingAUserNotification(SC_OK);
-        BusApiSteps.checkWhatWeReceiveFromTheSourceSystemAbouTheInitiationOfTheProcessOfGeneratingUserNotification(response);
+        checkWhatWeReceiveFromTheSourceSystemAbouTheInitiationOfTheProcessOfGeneratingUserNotification(response);
     }
 
     @Test
@@ -131,7 +138,7 @@ public class BusTest {
     @Description("Проверить, что получаем сообщение \"mr_ReindexDocument\" в числовом виде")
     void processingMessageMrReindexDocumentInAsynchronousMode() {
         Response response = BusApiSteps.processingMessageMrReindexDocumentInAsynchronousMode(SC_OK);
-        BusApiSteps.checkThatWeReceiveTheProcessingOfTheMessage(response);
+        checkThatWeReceiveTheProcessingOfTheMessage(response);
     }
 
     @Test
@@ -146,7 +153,51 @@ public class BusTest {
     @Description("Проверить, что получаем сообщение \"oasi_AgrRequestPgu\" в числовом виде(V2)")
     void processingOasiAgrRequestPguMessageInAsynchronousModeV2() {
         Response response = BusApiSteps.processingOasiAgrRequestPguMessageInAsynchronousModeV2("oasi_AgrRequestPgu", "sys_etp", SC_OK);
-        BusApiSteps.checkThatWeReceiveProcessingOfTheMessageOasiAgrRequestPguInAsynchronousModeV2(response);
+        checkThatWeReceiveProcessingOfTheMessageOasiAgrRequestPguInAsynchronousModeV2(response);
+    }
+
+    @Test
+    @AllureId("24685")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bus"), @Tag("stage"), @Tag("preprod"),
+            @Tag("prod"), @Tag("cdp"), @Tag("ldap"), @Tag("notificationmanager"), @Tag("platform")})
+    @DisplayName("Найти сообщения, отправленные подписчику за указанный период с полной информацией")
+    @Description("Проверить, что получаем сообщения по подсистеме mkapidspp, отправленные подписчику за указанный период" +
+            " \"2024-08-10-00-00&2024-08-15-12-00\" с полной информацией")
+    void findMessagesSentToSubscriberDuringSpecifiedPeriod() {
+        String sanitizedFileName = BusApiSteps.sanitize(BusTest.FILE_NAME);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
+        Response response = BusApiSteps.findMessagesSentToSubscriberDuringSpecifiedPeriod("mka_PidsppRequestPgu",
+                "2024-08-10-00-00&2024-08-15-12-00", "mkapidspp", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkXlsxFileContent(sanitizedFileName, "Тип сообщения Время отправки Тело сообщения Тип события Информация о событии");
+        clearTempDirectory(TEMP_PATH);
+        String sanitizedFileNames = BusApiSteps.sanitize(BusTest.FILE_NAME);
+        FileDownloadManager fileDownloadManagers = new FileDownloadManager(TEMP_PATH, sanitizedFileNames);
+        Response responses = BusApiSteps.findMessagesSentToSubscriberDuringSpecifiedPeriod("mka_PidsppRequestPgu",
+                "2024-12-25-00-00&2025-01-02-12-00", "mkapidspp", SC_OK);
+        fileDownloadManagers.downloadAndValidateFile(responses);
+        fileDownloadManagers.checkXlsxFileContent(sanitizedFileName, "Тип сообщения Время отправки Тело сообщения Тип события Информация о событии");
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("24686")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bus"), @Tag("stage"), @Tag("preprod"),
+            @Tag("prod"), @Tag("cdp"), @Tag("ldap"), @Tag("notificationmanager"), @Tag("platform")})
+    @DisplayName("Найти количество сообщений, отправленных подписчику за указанный период")
+    @Description("Проверить, что получаем количество сообщений по подсистеме mkapidspp, отправленные подписчику за указанный период")
+    void findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod() {
+        String sanitizedFileName = BusApiSteps.sanitize(BusTest.FILE_NAME);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
+        Response response = BusApiSteps.findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod("mka_PidsppRequestPgu",
+                "2024-08-10-00-00&2024-08-15-12-00", "mkapidspp", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.checkXlsxFileContent(sanitizedFileName, "Тип сообщения Количество сообщений");
+        clearTempDirectory(TEMP_PATH);
     }
 }
 

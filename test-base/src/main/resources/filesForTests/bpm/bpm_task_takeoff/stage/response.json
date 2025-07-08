@@ -1,1 +1,32 @@
-{"exception":"ru.reinform.cdp.exception.RIException","message":"error on BaseTaskService.takeOffTask(taskId: 460733, login: auth_test)","stackTrace":["Exception ru.reinform.cdp.exception.RIException: error on BaseTaskService.takeOffTask(taskId: 460733, login: auth_test)","Caused by ru.reinform.cdp.exception.RIException: unassigned task","++  at ru.reinform.activiti.service.BaseTaskService.takeOffTask(BaseTaskService.java:429)","++  at ru.reinform.activiti.service.BaseTaskService$$FastClassBySpringCGLIB$$5902c0fe.invoke(<generated>)","...","--  at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:673)","++  at ru.reinform.activiti.service.BaseTaskService$$EnhancerBySpringCGLIB$$80c59ffd.takeOffTask(<generated>)","++  at ru.reinform.activiti.controller.TaskController.takeOffTask(TaskController.java:46)","...","--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)","++  at ru.reinform.cdp.utils.rest.filter.ThreadLocalContextFilter.doFilterInternal(ThreadLocalContextFilter.java:70)","...","--  at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)","++  at ru.reinform.cdp.security.security.JwtAuthenticationFilter.successfulAuthentication(JwtAuthenticationFilter.java:75)","...","--  at java.lang.Thread.run(Thread.java:748)"],"userMessages":["Возврат задачи в работу: внутренняя ошибка сервера","Ошибка возврата задачи в работу.","Задаче не назначен исполнитель."],"processingCode":null,"supportCode":null,"additionalInfo":{}}
+{
+    "exception": "ru.reinform.cdp.exception.RIException",
+    "message": "error on BaseTaskService.takeOffTask(taskId: 460733, login: auth_test)",
+    "stackTrace": [
+        "Exception ru.reinform.cdp.exception.RIException: error on BaseTaskService.takeOffTask(taskId: 460733, login: auth_test)",
+        "Caused by ru.reinform.cdp.exception.RIException: unassigned task",
+        "++  at ru.reinform.activiti.service.BaseTaskService.takeOffTask(BaseTaskService.java:429)",
+        "++  at ru.reinform.activiti.service.BaseTaskService$$FastClassBySpringCGLIB$$5902c0fe.invoke(<generated>)",
+        "...",
+        "--  at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:673)",
+      "++  at ru.reinform.activiti.service.BaseTaskService$$EnhancerBySpringCGLIB$$44f12f0b.takeOffTask(<generated>)",
+        "++  at ru.reinform.activiti.controller.TaskController.takeOffTask(TaskController.java:46)",
+        "...",
+        "--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)",
+        "++  at ru.reinform.cdp.utils.rest.filter.ThreadLocalContextFilter.doFilterInternal(ThreadLocalContextFilter.java:70)",
+        "...",
+        "--  at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)",
+        "++  at ru.reinform.cdp.security.security.JwtAuthenticationFilter.successfulAuthentication(JwtAuthenticationFilter.java:75)",
+        "...",
+        "--  at java.lang.Thread.run(Thread.java:748)"
+    ],
+    "userMessages": [
+        "Возврат задачи в работу: внутренняя ошибка сервера",
+        "Ошибка возврата задачи в работу.",
+        "Задаче не назначен исполнитель."
+    ],
+    "processingCode": null,
+    "supportCode": null,
+    "additionalInfo": {
+        
+    }
+}

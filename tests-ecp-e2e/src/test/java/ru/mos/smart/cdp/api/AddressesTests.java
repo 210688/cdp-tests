@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 
 import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -48,8 +49,8 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Поиск документов по номеру \"unom\"")
     @Description("Проверить, что сервис отдает запись документа о предоставляемом в запросе дома по номеру \"unom\"")
-    void checkServiceUnom(){
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/addresses/response/unomResponseBody.json");
+    void checkServiceUnom() throws IOException {
+        String expectedResponse = readStringFromFile("filesForTests/addresses/response/unomResponseBody.json");
         UnomDoc[] document = getAddressesDocument("5067830", SC_OK);
         checkDoc(document, expectedResponse);
         checkUnom(document, "5067830");
@@ -84,8 +85,8 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить описание типа документа")
     @Description("Проверить, что приходит ответ всех типов документов")
-    void getDocumentTypeDescription() {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/addresses/addressesDocumentTypesAllTest.json");
+    void getDocumentTypeDescription() throws IOException {
+        String expectedResponse = readStringFromFile("filesForTests/addresses/addressesDocumentTypesAllTest.json");
         Response response = getAllDocumentType(SC_OK);
         checkingResponseAllTypeDocument(expectedResponse, response);
     }
@@ -99,7 +100,7 @@ public class AddressesTests {
     @Description("Проверить, что происходит импорт документов адресов из ресурса")
     void importingAddressDocumentsFromAResource() {
         Response response = AddressesSteps.importingAddressDocumentsFromAResource(SC_OK);
-        AddressesSteps.checkThatTheImportOfAddressDocumentsFromTheResourceIsInProgress(String.valueOf(response));
+        checkThatTheImportOfAddressDocumentsFromTheResourceIsInProgress(String.valueOf(response));
     }
 
     @Test
@@ -107,16 +108,16 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Обновить данные документа \"911760359\"")
-    @Description("Проверить, что обновляются данные документы \"911760359\" с value \"Тест\"")
-    void updateDocumentData() {
+    @DisplayName("Обновить данные документа \"647516004\"")
+    @Description("Проверить, что обновляются данные документы \"647516004\" с value \"Тест\"")
+    void updateDocumentData() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_RESPONSE"));
-        Response response = AddressesSteps.updateDocumentData("911760359", SC_OK);
-        checkJsonEquality("Проверить, что обновляются данные документы \"911760359\" с value \"Тест\"",
+        Response response = AddressesSteps.updateDocumentData("647516004", SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документы \"647516004\" с value \"Тест\"",
                 expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT"));
-        Response responses = AddressesSteps.updateDocumentDataAgain("911760359", SC_OK);
-        checkJsonEquality("Проверить, что обновляются данные  документы \"911760359\" с value \"внутригородская" +
+        Response responses = AddressesSteps.updateDocumentDataAgain("647516004", SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные  документы \"647516004\" с value \"внутригородская" +
                         " территория поселение Краснопахорское\"",
                 expectedResponses, responses);
     }
@@ -128,13 +129,13 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Обновить данные документа через building")
     @Description("Проверить, что обновляются данные документы value дата через building")
-    void updateDocumentDataViaBuilding() {
+    void updateDocumentDataViaBuilding() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE"));
         Response response = AddressesSteps.updateDocumentDataViaBuilding("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
-        AddressesSteps.checkThatTheseDocumentsAreUpdatedValueDateViaBuilding(expectedResponse, response);
+        checkThatTheseDocumentsAreUpdatedValueDateViaBuilding(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE_YEAR"));
-        Response responses = AddressesSteps.refreshDocumentDataViaBuildingAgain("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
-        AddressesSteps.checkThatTheseConstructionYearDocumentsAreUpdatedViaBuilding(expectedResponses, responses);
+        Response responses = refreshDocumentDataViaBuildingAgain("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
+        checkThatTheseConstructionYearDocumentsAreUpdatedViaBuilding(expectedResponses, responses);
     }
 
     @Test
@@ -144,13 +145,13 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа \"ADDRESS\" через JSON Patch (частичное) Patch в addresses")
     @Description("Проверить, что обновляются документа заданного типа \"ADDRESS\" для wkt через JSON Patch (частичное) Patch")
-    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAddresses() {
+    void updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAddresses() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKT"));
         Response response = AddressesSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch("ADDRESS", "645668116", SC_OK);
-        AddressesSteps.checkThatDocumentsOfAGivenWktTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponse, response);
+        checkThatDocumentsOfAGivenWktTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKID"));
-        Response responses = AddressesSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAgain("ADDRESS", "645668116", SC_OK);
-        AddressesSteps.checkThatDocumentsOfAGivenWkidTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponses, responses);
+        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAgain("ADDRESS", "645668116", SC_OK);
+        checkThatDocumentsOfAGivenWkidTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponses, responses);
     }
 
     @Test
@@ -160,7 +161,7 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Поиск документов заданного типа \"BUILDING\" по узлам JSON")
     @Description("Получить поиск документов заданного типа \"BUILDING\" по узлам JSON")
-    void searchForDocumentsOfTheGivenTypeBuildingByJsonNodes() {
+    void searchForDocumentsOfTheGivenTypeBuildingByJsonNodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_RESPONSE"));
         Response response = AddressesSteps.searchForDocumentsOfTheGivenTypeBuildingByJsonNodes("BUILDING", SC_OK);
         checkJsonEquality("Проверить, что происходит поиск документов заданного типа \"BUILDING\" по узлам JSON",
@@ -174,7 +175,7 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Поиск документов \"ADDRESS\" по номеру БТИ")
     @Description("Проверить, что происходит поиск документов \"ADDRESS\" по номеру БТИ")
-    void searchForDocumentsAddressesByBtiNumber() {
+    void searchForDocumentsAddressesByBtiNumber() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_FIND_BY_UNOM_RESPONSE"));
         Response response = AddressesSteps.searchForDocumentsAddressesByBtiNumber("67205", SC_OK);
         checkJsonEquality("Проверить, что происходит поиск документов \"ADDRESS\" по номеру БТИ",
@@ -188,7 +189,7 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Обновить документ заданного типа \"BUILDING\" (полное)")
     @Description("Проверить, что обновляется документ заданного типа \"BUILDING\" (полное)")
-    void updateDocumentOfSpecifiedTypeBuildingFull() {
+    void updateDocumentOfSpecifiedTypeBuildingFull() throws IOException {
         String documentId1 = "2ed4f600-0205-44ae-8f54-a26558d99d77";
         String unom1 = "5038112";
         updateBuildingDocumentAndCheck(documentId1, unom1, "ADDRESSES_CRUD_UPDATE_RESPONSE",
@@ -206,7 +207,7 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить описание типа документа \"BUILDING\" по приложению \"ADDRESSES\"")
     @Description("Проверить получение описания типа документа \"BUILDING\" по приложению \"ADDRESSES\"")
-    void getDescriptionOfDocumentTypeAddresses () {
+    void getDescriptionOfDocumentTypeAddresses () throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_DOCUMENT_TYPES_BUILDING_RESPONSE"));
         Response response = AddressesSteps.getDescriptionOfDocumentTypeAddresses(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"BUILDING\" по приложению \"ADDRESSES\"",
@@ -222,7 +223,8 @@ public class AddressesTests {
                 .setId(documentId)
                 .setBuilding(buildingUpdate);
     }
-    private void updateBuildingDocumentAndCheck(String documentId, String unom, String responseFileKey, String checkMessage) {
+
+    private void updateBuildingDocumentAndCheck(String documentId, String unom, String responseFileKey, String checkMessage) throws IOException {
         AddressesAtribut addressesAtribut = createAddressesAtribut(documentId, unom);
         AddressesAtribut response = AddressesSteps.updateDocumentOfSpecifiedTypeBuildingFull(
                 addressesAtribut, "BUILDING", documentId, 200

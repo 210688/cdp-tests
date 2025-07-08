@@ -3,11 +3,17 @@ package data.enums.loadTestFiles;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Collections;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
 import java.util.Map;
 
 import static helpers.EnvironmentHelper.*;
+import static java.util.Collections.emptyMap;
 
 
 public class DocumentValueProvider {
@@ -15,6 +21,7 @@ public class DocumentValueProvider {
     private static final String DEFAULT_KEY_VALUE = "DEFAULT_KEY_VALUE";
 
     private static final Map<String, Map<String, String>> documentValuesMap = new HashMap<>();
+    private static String loggedEnvironment = null;
 
     static {
         Map<String, String> stageValues = new HashMap<>();
@@ -29,7 +36,7 @@ public class DocumentValueProvider {
         stageValues.put("ROLE_NAME", "filesForTests/access/stage/availableForTSRolesList.json");
         stageValues.put("USERPROFILE_LOG_BY_LOGIN", "filesForTests/userprofile/stage/responseBody.json");
         stageValues.put("EGRN_EXTRACT_REALTY_DATA", "filesForTests/bus/egrnExtractRealty_stage.txt");
-        stageValues.put("ERKNM_ID_DOCUMENT", "0827773c-f8cf-4be4-b3f1-3e8a6d7ca6fe");
+        stageValues.put("ERKNM_ID_DOCUMENT", "1f9798b2-d946-4537-965a-db8f661911ce");
         stageValues.put("MESSAGE_FOR_PGU", "filesForTests/bus/PguUpload.txt");
         stageValues.put("RNIP_CHARGE_CONTROLLER", "filesForTests/rnip/charge-controller/stage/responseBody.json");
         stageValues.put("EXEL_CONFIG_CONTROLLER", "filesForTests/exelimport/excel-config-controller/stage/responseBody.json");
@@ -211,7 +218,7 @@ public class DocumentValueProvider {
         stageValues.put("USERPROFILE_CRUD_UPDATE_ID_REQUEST_CODE", "filesForTests/userprofile/crud_update_id/request_code/stage/request.json");
         stageValues.put("USERPROFILE_CRUD_UPDATE_ID_RESPONSE_CODE", "filesForTests/userprofile/crud_update_id/response_code/stage/response.json");
         stageValues.put("ACCESS_CRUD_UPDATE_ID_REQUEST", "filesForTests/access/crud_update/request/stage/request.json");
-        stageValues.put("ACCESS_CRUD_UPDATE_ID", "35343099-ab18-4023-bed9-29c556ee08c7");
+        stageValues.put("ACCESS_CRUD_UPDATE_ID", "99ad0734-1682-4772-9bfb-06feb8ec3281");
         stageValues.put("ACCESS_CRUD_UPDATE_ID_RESPONSE", "filesForTests/access/crud_update/response/stage/response.json");
         stageValues.put("ACCESS_CRUD_UPDATE_ID_REQUEST_CODE", "filesForTests/access/crud_update/request_code/stage/request.json");
         stageValues.put("ACCESS_CRUD_UPDATE_ID_RESPONSE_CODE", "filesForTests/access/crud_update/response_code/stage/response.json");
@@ -298,8 +305,10 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_RESPONSE", "filesForTests/filestore/v2_folder_rename/response/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_REQUEST_RENAME", "filesForTests/filestore/v2_folder_rename/request_rename/request.json");
         stageValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_RESPONSE_RENAME", "filesForTests/filestore/v2_folder_rename/response_rename/stage/response.json");
-        stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID", "5b199005-7e68-4e31-a65e-f9090d2cd3de");
-        stageValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "bdb654c7-6777-4fa0-b84a-34c5389923b0");
+        stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID", "9f7555a5-ecc1-4053-914d-a5a91671ff17");
+        stageValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "11b5616e-2627-4bfc-8dae-4205b5c14fc7");
+        stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID", "a323da39-d453-450a-b586-32e5e5d0d2a5");
+        stageValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "bc83f805-4f89-40cc-bdad-2e4ebfd30393");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_RESPONSE", "filesForTests/filestore/v2_folder_move/response/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE_NOT", "filesForTests/filestore/v2_folder_move/not_response_move/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_RESPONSE_API", "filesForTests/filestore/v2_folder_move/response_api/stage/response.json");
@@ -313,6 +322,13 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_SIGN_ALL_ID", "c5d5fef9-c266-49ef-a0b3-1694905f597e");
         stageValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/stage/response.json");
         stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
+        stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr/response.json");
+        stageValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP", "filesForTests/reporter/v1_match_parse/response.json");
+        stageValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
+        stageValues.put("CATALOGS_DICT_RESPONSE", "filesForTests/catalogs/catalogs_dict/response.json");
+        stageValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/stage/response.json");
+        stageValues.put("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE", "filesForTests/reporter/v1_morpher_get_gender/response.json");
+        stageValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
         stageValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         stageValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
         stageValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/catalogs/catalog_document_types_all/response.json");
@@ -324,10 +340,16 @@ public class DocumentValueProvider {
         stageValues.put("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE", "filesForTests/userprofile/userprofile_document_types_userprofile/response.json");
         stageValues.put("ETP_DOCUMENT_TYPES_PGU-STATUS-V60_RESPONSE", "filesForTests/etp/etp_document_type_pgu-status-v60/response.json");
         stageValues.put("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE", "filesForTests/orgprofile/orgprofile_document_types_orgprofile/response.json");
+        stageValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/stage/response.json");
+        stageValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/stage/response.json");
+        stageValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
+        stageValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
+        stageValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
         preProdValues.put("ADDRESSES_ID_DOCUMENT", "0616e874-7bb2-4fa8-80f7-fae6f52a99c1");
+        preProdValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
         preProdValues.put("DICTIONARY_JSON_ID", "e51871b1-8fe4-4f2e-85ec-ac361cbba0db");
         preProdValues.put("ERKNM_ID_DOCUMENT", "0d7bde2c-0262-440e-b415-1b173f7ff1a8");
         preProdValues.put("RNIP_REQUEST_POOL", "filesForTests/rnip/preprod/responseBody.json");
@@ -339,7 +361,7 @@ public class DocumentValueProvider {
         preProdValues.put("USER_LIST_FIO", "filesForTests/access/predprod/availableForTSUserList.json");
         preProdValues.put("ROLE_NAME", "filesForTests/access/predprod/availableForTSRolesList.json");
         preProdValues.put("USERPROFILE_LOG_BY_LOGIN", "filesForTests/userprofile/preprod/responseBody.json");
-        preProdValues.put("EGRN_EXTRACT_REALTY_DATA", "filesForTests/bus/egrnExtractRealty_pp.txt");
+        preProdValues.put("EGRN_EXTRACT_REALTY_DATA", "filesForTests/bus/egrn/egrnExtractRealty_pp.txt");
         preProdValues.put("MESSAGE_FOR_PGU", "filesForTests/bus/PguUpload.txt");
         preProdValues.put("CREATE_SIGN_ATTRIBUTES", "filesForTests/filestore/createSignFiles/createSignPreprod.json");
         preProdValues.put("ALL_SIGN_ATTRIBUTES", "filesForTests/filestore/allSignFiles/AllSignFilesPreprod.json");
@@ -624,6 +646,12 @@ public class DocumentValueProvider {
         preProdValues.put("FILESTORE_V2_SIGN_ALL_ID", "1581c593-ad54-4c76-a75b-aff9fc3f779e");
         preProdValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/preprod/response.json");
         preProdValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
+        preProdValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr/response.json");
+        preProdValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP", "filesForTests/reporter/v1_match_parse/response.json");
+        preProdValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
+        preProdValues.put("CATALOGS_DICT_RESPONSE", "filesForTests/catalogs/catalogs_dict/response.json");
+        preProdValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/preprod/response.json");
+        preProdValues.put("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE", "filesForTests/reporter/v1_morpher_get_gender/response.json");
         preProdValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         preProdValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
         preProdValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/catalogs/catalog_document_types_all/response.json");
@@ -635,6 +663,11 @@ public class DocumentValueProvider {
         preProdValues.put("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE", "filesForTests/userprofile/userprofile_document_types_userprofile/response.json");
         preProdValues.put("ETP_DOCUMENT_TYPES_PGU-STATUS-V60_RESPONSE", "filesForTests/etp/etp_document_type_pgu-status-v60/response.json");
         preProdValues.put("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE", "filesForTests/orgprofile/orgprofile_document_types_orgprofile/response.json");
+        preProdValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/preprod/response.json");
+        preProdValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/preprod/response.json");
+        preProdValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
+        preProdValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
+        preProdValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -899,6 +932,13 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_SIGN_ALL_ID", "3aeb81c4-c36d-4bbf-bf05-63f2602bfb87");
         prodValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/prod/response.json");
         prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
+        prodValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
+        prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr/response.json");
+        prodValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP", "filesForTests/reporter/v1_match_parse/response.json");
+        prodValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
+        prodValues.put("CATALOGS_DICT_RESPONSE", "filesForTests/catalogs/catalogs_dict/response.json");
+        prodValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/prod/response.json");
+        prodValues.put("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE", "filesForTests/reporter/v1_morpher_get_gender/response.json");
         prodValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         prodValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
         prodValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/catalogs/catalog_document_types_all/response.json");
@@ -910,29 +950,56 @@ public class DocumentValueProvider {
         prodValues.put("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE", "filesForTests/userprofile/userprofile_document_types_userprofile/response.json");
         prodValues.put("ETP_DOCUMENT_TYPES_PGU-STATUS-V60_RESPONSE", "filesForTests/etp/etp_document_type_pgu-status-v60/response.json");
         prodValues.put("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE", "filesForTests/orgprofile/orgprofile_document_types_orgprofile/response.json");
+        prodValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/prod/response.json");
+        prodValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/prod/response.json");
+        prodValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
+        prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
+        prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
     }
 
+    public static File getTempFileFromResource(String resourcePath) throws IOException {
+        InputStream inputStream = DocumentValueProvider.class.getClassLoader().getResourceAsStream(resourcePath);
+        if (inputStream == null) {
+            throw new FileNotFoundException("Файл не найден в ресурсах: " + resourcePath);
+        }
+        File tempFile = File.createTempFile("temp_resource_", ".tmp");
+        tempFile.deleteOnExit();
+        Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        return tempFile;
+    }
+
     public static String getDocumentValue(String key) {
         String environmentKey = getCurrentEnvironmentKey();
-        return documentValuesMap.getOrDefault(environmentKey, Collections.emptyMap())
+        return documentValuesMap.getOrDefault(environmentKey, emptyMap())
                 .getOrDefault(key, DEFAULT_KEY_VALUE);
     }
 
     private static String getCurrentEnvironmentKey() {
-        if (IS_STAGE) {
-            logger.info("Текущее окружение: STAGE");
+        if (isStage()) {
+            logOnce("STAGE");
             return "STAGE";
-        } else if (IS_PREPROD) {
-            logger.info("Текущее окружение: PREPROD");
+        } else if (isPreprod()) {
+            logOnce("PREPROD");
             return "PREPROD";
-        } else if (IS_PROD) {
-            logger.info("Текущее окружение: PROD");
+        } else if (isProd()) {
+            logOnce("PROD");
             return "PROD";
         }
-        logger.warn("Неизвестное окружение, возвращаем значение по умолчанию.");
+
+        if (loggedEnvironment == null) {
+            logger.warn("Неизвестное окружение, возвращаем значение по умолчанию.");
+            loggedEnvironment = "UNKNOWN_ENVIRONMENT";
+        }
         return "UNKNOWN_ENVIRONMENT";
+    }
+
+    private static void logOnce(String environment) {
+        if (!environment.equals(loggedEnvironment)) {
+            logger.info("Текущее окружение: {}", environment);
+            loggedEnvironment = environment;
+        }
     }
 }

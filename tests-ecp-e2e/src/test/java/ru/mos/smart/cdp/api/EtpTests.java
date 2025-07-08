@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,7 +36,7 @@ public class EtpTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Прием статуса ПГУ по версии 6.1 c идентификатор сообщения ПСО \"PGU-STATUS-V61\" и c телом документа \"d\" ")
+    @DisplayName("Прием статуса ПГУ по версии 6.1 c идентификатор сообщения ПСО \"PGU-STATUS-V61\" и c телом документа \"d\"")
     @Description("Проверить, что в ответе на запрос c идентификатором сообщения ПСО \"PGU-STATUS-V61\" и c телом документа \"d\" получаем ошибку: " +
             " \"Ошибка обработки XML объекта.javax.xml.bind.UnmarshalException\" ")
     void completeTheRequestMessageInSynchronousMode() {
@@ -69,13 +70,13 @@ public class EtpTests {
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
     @DisplayName("Обновить данные документа заданного типа \"STATUS-FOR-PGU-STATE\" через метод PUT c изменённым xml \"Prepared1\"")
     @Description("Проверить, что обновляются данные документа заданного типа \"STATUS-FOR-PGU-STATE\" через метод PUT c изменённым xml \"Prepared1\"")
-    void updateDocumentDataOfTheGivenTypeStatusForPguStateViaJsonPatchPartialPutWithXml() {
+    void updateDocumentDataOfTheGivenTypeStatusForPguStateViaJsonPatchPartialPutWithXml() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ETP_CRUD_PATCH_ID_RESPONSE"));
         Response response = EtpSteps.updateDocumentDataOfTheGivenTypeStatusForPguStateViaJsonPatchPartialPutWithXml
                 ("STATUS-FOR-PGU-STATE", getDocumentValue("ETP_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"STATUS-FOR-PGU-STATE\" через метод PUT c изменённым xml \"Prepared1\"", expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ETP_CRUD_PATCH_ID_RESPONSE_XML"));
-        Response responses = EtpSteps.updateDocumentDataOfTheGivenTypeStatusForPguStateViaJsonPatchPartialPutWithWithModifiedXml
+        Response responses = updateDocumentDataOfTheGivenTypeStatusForPguStateViaJsonPatchPartialPutWithWithModifiedXml
                 ("STATUS-FOR-PGU-STATE", getDocumentValue("ETP_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"STATUS-FOR-PGU-STATE\" через метод PUT c изменённым xml \"Prepared!\"", expectedResponses, responses);
     }
@@ -88,11 +89,11 @@ public class EtpTests {
     @DisplayName("Частично обновить документ типа \"STATUS-FOR-PGU-V61\" методом Patch")
     @Description("Проверить, что частично обновляется документ типа \"STATUS-FOR-PGU-V61\" методом Patch с" +
             " изменённым значением ResponseDate \"2024-03-27T03:23:21.213\"")
-    void updateDocumentDataOfAGivenTypeViaJsonPatchPatch() {
+    void updateDocumentDataOfAGivenTypeViaJsonPatchPatch() throws IOException {
         performPatchUpdate("2020-03-27T03:24:21.213", "ETP_CRUD_PATCH_ID_CONTROLLER_RESPONSE");
         performPatchUpdate("2024-03-27T03:23:21.213", "ETP_CRUD_PATCH_ID_CONTROLLER_RESPONSE_DATA");
     }
-    private void performPatchUpdate(String responseDate, String expectedResponseKey) {
+    private void performPatchUpdate(String responseDate, String expectedResponseKey) throws IOException {
         List<EtpCrudItem> etpCrudItems = createEtpCrudItems(responseDate);
         String expectedResponse = readStringFromFile(getDocumentValue(expectedResponseKey));
         Response response = EtpSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPatch(
@@ -118,7 +119,7 @@ public class EtpTests {
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
     @DisplayName("Обновить документ заданного типа \"STATUS-FOR-PGU-STATE\" (полное)")
     @Description("Проверить, что обновляется документ заданного типа \"STATUS-FOR-PGU-STATE\" (полное)")
-    void updateDocumentOfSpecifiedTypeStatusForPguStateFull() {
+    void updateDocumentOfSpecifiedTypeStatusForPguStateFull() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ETP_CRUD_UPDATE_ID_RESPONSE"));
         Response response = EtpSteps.updateDocumentOfSpecifiedTypeStatusForPguStateFull("STATUS-FOR-PGU-STATE",
                 getDocumentValue("ETP_CRUD_UPDATE_ID"), SC_OK);
@@ -128,7 +129,7 @@ public class EtpTests {
                 response,
                 "xml");
         String expectedResponses = readStringFromFile(getDocumentValue("ETP_CRUD_UPDATE_ID_RESPONSE_CHANGE"));
-        Response responses = EtpSteps.updateDocumentOfGivenTypeStatusForPguStateFullWithChangedParameterCurrentAttemptNumber
+        Response responses = updateDocumentOfGivenTypeStatusForPguStateFullWithChangedParameterCurrentAttemptNumber
                 ("STATUS-FOR-PGU-STATE", getDocumentValue("ETP_CRUD_UPDATE_ID"), SC_OK);
         checkJsonBlockEqualityExcludingFields("Проверить, что обновляется документ заданного типа" +
                         " \"STATUS-FOR-PGU-STATE\" (полное) с изменными параметрами currentAttemptNumber, documentType," +
@@ -145,7 +146,7 @@ public class EtpTests {
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
     @DisplayName("Поиск документов заданного типа \"STATUS-FOR-PGU-V61\"")
     @Description("Проверить, что получаем документ заданного типа \"STATUS-FOR-PGU-V61\"")
-    void searchForDocumentsOfTheGivenTypeStatusForPguV61ByJsonNodes() {
+    void searchForDocumentsOfTheGivenTypeStatusForPguV61ByJsonNodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ETP_CRUD_FIND_RESPONSE"));
         Response response = EtpSteps.searchForDocumentsOfTheGivenTypeStatusForPguV61ByJsonNodes("STATUS-FOR-PGU-V61", SC_OK);
         checkJsonEquality("Проверить, что получаем документ заданного типа \"STATUS-FOR-PGU-V61\"",
@@ -159,7 +160,7 @@ public class EtpTests {
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
     @DisplayName("Получить описание типа документа \"PGU-STATUS-V60\" по сервису \"ETP\"")
     @Description("Проверить получение описания типа документа \"PGU-STATUS-V60\" по сервису \"ETP\"")
-    void getDescriptionOfDocumentTypePguStatusV60() {
+    void getDescriptionOfDocumentTypePguStatusV60() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ETP_DOCUMENT_TYPES_PGU-STATUS-V60_RESPONSE"));
         Response response = EtpSteps.getDescriptionOfDocumentTypePguStatusV60(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"PGU-STATUS-V60\" по сервису \"ETP\"",

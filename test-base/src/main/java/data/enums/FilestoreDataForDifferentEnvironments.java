@@ -61,7 +61,7 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(FOLDER_ID_SIGN, "e4879f71-ec27-4295-9520-dbd2fa5a7d48");
         values.put(FOLDER_ID_TO_FILE_IN_MASK, "fdba0b6e-6096-41e0-9a75-fef1b0d2f3b7");
         values.put(FILES_ID_INFO, "667ff275-b08b-474e-b487-4799a14e84aa");
-        values.put(FILES_ID_SIGN_ALL, "d3df27d7-e655-4d1a-b4ea-52483b9ce34c");
+        values.put(FILES_ID_SIGN_ALL, "36fbbc2c-bbe3-4a41-8fbd-329fab5696ce");
         values.put(SIGN_DOWNLOAD, "a0b8d3a8-9353-4a1a-ba10-0e8cbb775ef0");
         values.put(SIGN_ID_DOWNLOAD, "819b433a-4c81-4135-879c-33afceb439c8");
         values.put(RENAME_FILE_ID, "c3c9065f-eb33-4684-8706-02483455a7d2");
@@ -70,8 +70,8 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(FILE_ID_PDF, "92d3c69e-cb83-48a7-bcd9-5a210a35631f");
         values.put(DOUBLE_FILE_ID, "44d31453-f2f1-414c-8df7-af483e358277");
         values.put(FILE_LIST_SIGN, "36fbbc2c-bbe3-4a41-8fbd-329fab5696ce");
-        values.put(ENHANCE_SIGN, "604b0593-82cd-4653-9ca3-e533da866241");
-        values.put(FILE_ID_CONVERTER, "667ff275-b08b-474e-b487-4799a14e84aa");
+        values.put(ENHANCE_SIGN, "7ed67403-a762-4166-9435-9cf8a6a227b8");
+        values.put(FILE_ID_CONVERTER, "8a07aa8c-e5bb-4871-94b7-b41053d6b8d3");
         values.put(FILE_ID_FOR_ADD_PDF_PREVIEW, "1fbf54ca-31db-4218-9a56-d77ebc7c6685");
         values.put(APPEND_PDF_PAGES_FILE_ID_1, "b7b0c03a-a255-4ae4-8b7b-da71326049f8");
         values.put(APPEND_PDF_PAGES_FILE_ID_2, "d11c42e2-8261-474c-a7e9-01e198b75770");
@@ -86,7 +86,7 @@ public class FilestoreDataForDifferentEnvironments {
         Map<String, String> values = new HashMap<>();
         values.put(ADDRESSES_ID_DOCUMENT, "0616e874-7bb2-4fa8-80f7-fae6f52a99c1");
         values.put(FOLDER_ID, "887c116b-7e20-44b5-a32f-166cf623f8c6");
-        values.put(FOLDER_ID_TO_FILE_IN_MASK, "967373a3-b5bc-4284-b3ab-6686d464e62b");
+        values.put(FOLDER_ID_TO_FILE_IN_MASK, "887c116b-7e20-44b5-a32f-166cf623f8c6");
         values.put(FOLDER_ID_TO_COPY_FILE, "fa15b2bb-1aba-4f56-bde5-7a2c830b4dee");
         values.put(FOLDER_ID_REPORTER, "81d04588-daa2-43c7-aeb4-f92655f8a5f4");
         values.put(FOLDER_ID_SIGN, "5d06897b-0534-41a5-92ef-f0568eb27f26");

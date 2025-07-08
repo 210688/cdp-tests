@@ -13,6 +13,9 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+
+import static api.steps.cdp.orgprofile.OrgprofileApiSteps.updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPutParentCode;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
@@ -45,7 +48,7 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа \"ORGPROFILE\" через JSON Patch (частичное) PATCH")
     @Description("Проверить, что обновляются данные документа заданного типа \"ORGPROFILE\" через JSON Patch (частичное) PATCH")
-    void updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPatch() {
+    void updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPatch() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_RESPONSE"));
         Response response = OrgprofileApiSteps.updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPatch
                 ("ORGPROFILE", getDocumentValue("ORGPROFILE_CRUD_PATCH_ID"), SC_OK);
@@ -65,13 +68,13 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа \"ORGPROFILE\" через метод PUT с изменнём параметром parentCode \"AO_AEREKO!\"")
     @Description("Проверить, что обновляются данные документа заданного типа \"ORGPROFILE\" через метод PUT с изменнём параметром parentCode \"AO_AEREKO!\"")
-    void updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPut() {
+    void updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPut() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_RESPONSE"));
         Response response = OrgprofileApiSteps.updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPut
                 ("ORGPROFILE", getDocumentValue("ORGPROFILE_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"ORGPROFILE\" через метод PUT с изменнём параметром parentCode \"AO_AEREKO!\"", expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_RESPONSE_PARENTCODE"));
-        Response responses = OrgprofileApiSteps.updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPutParentCode
+        Response responses = updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPutParentCode
                 ("ORGPROFILE", getDocumentValue("ORGPROFILE_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"ORGPROFILE\" через" +
                 " метод PUT с изменнём параметром parentCode \"123\"", expectedResponses, responses);
@@ -84,7 +87,7 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить xsd-схемы по имени схемы \"orgprofile\"")
     @Description("Проверить, что получаем xsd-схемы по имени схемы \"orgprofile\"")
-    void getXsdSchemasBySchemaNameOrgprofile() {
+    void getXsdSchemasBySchemaNameOrgprofile() throws IOException {
         String expectedResponses = readStringFromFile(getDocumentValue("ORGPROFILE_SCHEMA_BY_XSD_RESPONSE"));
         Response responses = OrgprofileApiSteps.getXsdSchemasBySchemaNameOrgprofile("orgprofile", SC_OK);
         checkXmlEquality("Проверить, что получаем xsd-схемы по имени схемы \"orgprofile\"", expectedResponses, responses);
@@ -97,7 +100,7 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Поиск документов заданного типа \"ORGPROFILE\" по узлам JSON")
     @Description("Получить поиск документов заданного типа \"ORGPROFILE\" по узлам JSON")
-    void searchForDocumentsOfTheSpecifiedTypeOrgprofileByJsonNodes() {
+    void searchForDocumentsOfTheSpecifiedTypeOrgprofileByJsonNodes() throws IOException {
         String expectedResponses = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_FIND_RESPONSE"));
         Response responses = OrgprofileApiSteps.searchForDocumentsOfTheSpecifiedTypeOrgprofileByJsonNodes("ORGPROFILE", SC_OK);
         checkJsonEquality("Проверить, что получаем поиск документов заданного типа \"ORGPROFILE\" по узлам" +
@@ -111,7 +114,7 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить данные профиля организации по имени схемы \"orgprofile\"")
     @Description("Проверить, что получаем данные профиля организации по имени схемы \"orgprofile\"")
-    void getOrGenerateJsonExampleBySchemaName() {
+    void getOrGenerateJsonExampleBySchemaName() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_SCHEMA_SAMPLE_BY_XSD_RESPONSE"));
         Response responses = OrgprofileApiSteps.getOrGenerateJsonExampleBySchemaName("orgprofile", SC_OK);
         checkJsonEquality("Проверить, что получаем данные профиля организации по имени схемы \"orgprofile\"",
@@ -125,7 +128,7 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить описание xsd-схемы в json-формате по типу документа \"ORGPROFILE\"")
     @Description("Проверить, что получаем описание xsd-схемы в json-формате по типу документа \"ORGPROFILE\"")
-    void getOrGenerateXsdSchemaDescriptionInJsonFormatByDocumentTypeOrgprofile() {
+    void getOrGenerateXsdSchemaDescriptionInJsonFormatByDocumentTypeOrgprofile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_SCHEMA_JSON_REPRESENTATION_RESPONSE"));
         Response response = OrgprofileApiSteps.getOrGenerateXsdSchemaDescriptionInJsonFormatByDocumentTypeOrgprofile("ORGPROFILE", SC_OK);
         checkJsonEquality("Проверить, что получаем описание xsd-схемы в json-формате по типу документа \"ORGPROFILE\"",
@@ -139,7 +142,7 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить описание xsd-схемы в json-формате по имени схемы \"orgprofile\"")
     @Description("Проверить, что получаем описание xsd-схемы в json-формате по имени схемы \"orgprofile\"")
-    void getOrGenerateXsdSchemaDescriptionInJsonFormatBySchemaNameOrgprofile() {
+    void getOrGenerateXsdSchemaDescriptionInJsonFormatBySchemaNameOrgprofile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_SCHEMA_JSON_REPRESENTATION_RESPONSE"));
         Response response = OrgprofileApiSteps.getOrGenerateXsdSchemaDescriptionInJsonFormatBySchemaNameOrgprofile("orgprofile", SC_OK);
         checkJsonEquality("Проверить, что получаем описание xsd-схемы в json-формате по имени схемы \"orgprofile\"",
@@ -153,7 +156,7 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить json-пример по типу документа \"ORGPROFILE\"")
     @Description("Проверить, что получаем json-пример по типу документа \"ORGPROFILE\"")
-    void getOrGenerateJsonExampleByDocumentTypeOrgprofile() {
+    void getOrGenerateJsonExampleByDocumentTypeOrgprofile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_SCHEMA_JSON_REPRESENTATION_RESPONSE"));
         Response response = OrgprofileApiSteps.getOrGenerateJsonExampleByDocumentTypeOrgprofile("ORGPROFILE", SC_OK);
         checkJsonEquality("Проверить, что получаем json-пример по типу документа \"ORGPROFILE\"",
@@ -167,7 +170,7 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Обновить документ заданного типа \"ORGPROFILE\" (полное)")
     @Description("Проверить, что обновляем документ заданного типа \"ORGPROFILE\" (полное) с изменнёным параметром code")
-    void refactoringUpdateDocumentOfSpecifiedTypeOrgprofileFull() {
+    void refactoringUpdateDocumentOfSpecifiedTypeOrgprofileFull() throws IOException {
         String documentId = getDocumentValue("ORGPROFILE_CRUD_UPDATE_ID");
         updateDocumentAndCheck(documentId, "ORGPROFILE_CRUD_UPDATE_CODE", "ORGPROFILE_CRUD_UPDATE_RESPONSE",
                 "Проверить, что обновляем документ заданного типа \"ORGPROFILE\" (полное)");
@@ -182,7 +185,7 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить описание типов документов \"MAIL\", \"ORGPROFILE\" по модулю \"ORGPROFILE\"")
     @Description("Проверить получение описания типов документов \"MAIL\", \"ORGPROFILE\" по модулю \"ORGPROFILE\"")
-    void getDescriptionAllTypesOfOrgprofileDocuments (){
+    void getDescriptionAllTypesOfOrgprofileDocuments () throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = OrgprofileApiSteps.getDescriptionAllTypesOfOrgprofileDocuments(SC_OK);
         checkJsonEquality("Проверить получение описания типов документов \"MAIL\", \"ORGPROFILE\" по модулю \"ORGPROFILE\"",
@@ -196,14 +199,14 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить описание типа документа \"ORGPROFILE\" по модулю \"ORGPROFILE\"")
     @Description("Проверить получение описания типа документа \"ORGPROFILE\" по модулю \"ORGPROFILE\"")
-    void getDescriptionOfDocumentTypeOrgprofile (){
+    void getDescriptionOfDocumentTypeOrgprofile () throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE"));
         Response response = OrgprofileApiSteps.getDescriptionOfDocumentTypeOrgprofile(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"ORGPROFILE\" по модулю \"ORGPROFILE\"",
                 expectedResponse, response);
     }
 
-    private void updateDocumentAndCheck(String documentId, String codeKey, String responseFileKey, String checkMessage) {
+    private void updateDocumentAndCheck(String documentId, String codeKey, String responseFileKey, String checkMessage) throws IOException {
         OrgprofileAtribut orgprofileAttribute = createOrgprofileAtribut(documentId, getDocumentValue(codeKey));
         performUpdateAndCheck(orgprofileAttribute, responseFileKey, checkMessage, documentId);
     }
@@ -215,7 +218,7 @@ public class OrgprofileTests {
                 .setOrgprofile(orgprofileUpdate)
                 .setId(documentId);
     }
-    private void performUpdateAndCheck(OrgprofileAtribut orgprofileAtribut, String responseFileKey, String checkMessage, String documentId) {
+    private void performUpdateAndCheck(OrgprofileAtribut orgprofileAtribut, String responseFileKey, String checkMessage, String documentId) throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue(responseFileKey));
         OrgprofileAtribut response = OrgprofileApiSteps.updateDocumentOfSpecifiedTypeOrgprofileFull(
                 orgprofileAtribut, "ORGPROFILE", documentId, 200

@@ -9,9 +9,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import utils.DataUtils;
 import utils.testBase.CdpTestBase;
-
 
 import java.util.Random;
 
@@ -31,6 +29,7 @@ public class DictTests extends CdpTestBase {
     private final String nickDict = getRandomStringText(5);
     private final String dictionaryName = generateRandomFullname();
     private final String nickDictionary = getRandomStringText(6);
+
 
     @Test
     @AllureId("20342")

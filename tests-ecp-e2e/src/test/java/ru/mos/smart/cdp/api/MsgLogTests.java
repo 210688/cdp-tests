@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
@@ -26,11 +28,11 @@ public class MsgLogTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("msglog"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Поиск сообщений заданного типа \"REQUEST_PGU\" по узлам JSON")
-    @Description("Получить черз поиск сообщения заданного типа \"REQUEST_PGU\" по узлам JSON \"json_data\"")
-    void searchForMessagesOfTheGivenTypeRequestPguByJsonNodes() {
+    @Description("Получить через поиск сообщения заданного типа \"REQUEST_PGU\" по узлам JSON \"json_data\"")
+    void searchForMessagesOfTheGivenTypeRequestPguByJsonNodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MSGLOG_EVENT_FIND_EVENTS_RESPONSE"));
         Response response = MsgLogSteps.searchForMessagesOfTheGivenTypeRequestPguByJsonNodes("REQUEST_PGU", SC_OK);
-        checkJsonEquality("Получить черз поиск сообщения заданного типа \"REQUEST_PGU\" по узлам JSON \"json_data\"",
+        checkJsonEquality("Получить через поиск сообщения заданного типа \"REQUEST_PGU\" по узлам JSON \"json_data\"",
                 expectedResponse, response);
     }
 }

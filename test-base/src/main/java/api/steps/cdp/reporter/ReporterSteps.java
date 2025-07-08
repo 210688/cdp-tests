@@ -3,13 +3,15 @@ package api.steps.cdp.reporter;
 import io.restassured.response.Response;
 import models.cdp.filestore.reporter.ConverterData;
 import models.cdp.filestore.reporter.ConverterDataSave;
+import models.cdp.reporter.MorpherRequest;
 import models.cdp.reporter.ReporterModel;
+import models.cdp.reporter.RequestParameter;
 import models.cdp.reporter.document.Documents;
 import models.cdp.reporter.fileInfo.FileInfoResponse;
-import models.cdp.reporter.MorpherRequest;
+import models.cdp.reporter.gender.GenderModel;
 import models.cdp.reporter.pdf.AddPdfPageNumberOrLabel;
-import models.cdp.reporter.pdf.PdfPageResponse;
 import models.cdp.reporter.pdf.PdfPageRequest;
+import models.cdp.reporter.pdf.PdfPageResponse;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
 
@@ -18,9 +20,11 @@ import java.util.Map;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.ReporterEndpoint.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.FileUtils.readStringFromFile;
 
 
 public class ReporterSteps {
@@ -171,6 +175,7 @@ public class ReporterSteps {
                     .body(appendedPdfPageResponse)
                     .put(endpoint)
                     .then()
+                    .log().body()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -196,7 +201,6 @@ public class ReporterSteps {
     public static FileInfoResponse saveResultAddingHtmlToWordFile(Documents documents, int httpStatusCode) {
         return step("Вставить Html в документ Word (Html, Rtf) и записать результат в хранилище", () -> {
             String endpoint = SAVE_RESULT_ADDING_HTML_TO_WORD_FILE.getUrl();
-
             Response response = givenServiceUser()
                     .body(documents)
                     .put(endpoint)
@@ -289,7 +293,7 @@ public class ReporterSteps {
     }
 
     public static Response morphologicalTransformationsInIofBriefly(MorpherRequest morpherRequest, int httpStatusCode) {
-        return step("Морфологические преобразования в ИОФ краткое", () -> {
+        return step("ИОФ преобразовывается в ИОФ краткое", () -> {
             String endpoint = V1_MORPHER_ABBR_IOF.getUrl();
             Response response = givenServiceUser()
                     .body(morpherRequest)
@@ -297,6 +301,82 @@ public class ReporterSteps {
                     .then()
                     .extract()
                     .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response morphologicalTransformationsOfTheIofBrieflyFromTheFio(MorpherRequest morpherRequest, int httpStatusCode) {
+        return step("ФИО преобразовывается в формат ИОФ", () -> {
+            String endpoint = V1_MORPHER_ABBR_IOF_ROM_FIO.getUrl();
+            Response response = givenServiceUser()
+                    .body(morpherRequest)
+                    .post(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response adetermineThePartsOfDecimalFraction(String amount, int httpStatusCode) {
+        return step("Определить части десятичной дроби", () -> {
+            String endpoint = REPORTER_V1_MATCH_PARSE_RUB_KOP.getUrl() + amount;
+            Response response = givenServiceUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static GenderModel determineTheGenderOfTheNounPhrase(RequestParameter requestParameter, int httpStatusCode) {
+        return step("Определить падеж в словосочетании", () -> {
+            String endpoint = REPORTER_V1_MORPHER_GET_SEX.getUrl();
+            Response response = givenServiceUser()
+                    .body(requestParameter)
+                    .post(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(GenderModel.class);
+        });
+    }
+
+    public static Response determineTheGrammaticalGenderOfNounPhrase(RequestParameter requestParameter, int httpStatusCode) {
+        return step("Определить род среднего словосочетания", () -> {
+            Response response = givenServiceUser()
+                    .body(requestParameter)
+                    .post(REPORTER_V1_MORPHER_GET_GENDER.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkGenderMasculine(String actualGenderValue, GenderModel expectedGenderModel) {
+        step("Проверить" + expectedGenderModel.getPhrase(), () -> {
+            String expectedGenderValue = expectedGenderModel.getPhrase();
+            assertThat(actualGenderValue)
+                    .as("Ожидаемая phrase - [%s], фактическая - [%s]", expectedGenderValue, actualGenderValue)
+                    .isEqualTo(expectedGenderValue);
+        });
+    }
+
+    public static Response declinePhrases(int httpStatusCode) {
+        return step("Склонить словосочетания", () -> {
+            String filePath = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(filePath)
+                    .post(REPORTER_V1_MORPHER_GET_DECLINATION.getUrl())
+                    .then()
+                    .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });

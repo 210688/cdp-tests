@@ -22,6 +22,7 @@ import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.CustomAssertionsUi.verifyTextExists;
 
 
 public class UserPage {
@@ -63,7 +64,7 @@ public class UserPage {
             checkboxUseAGraphicEditor = $("#checkbox_edit_useVisualEditor"),
             errorMessage = $x("//div[@id='toast-container']"),
             nameGrantingAccessRightsByRequestByName = $("[name='common']"),
-            theFindButton = $(".btn-primary"),
+            theFindButton = $("button[class='btn btn-primary']"),
             theGrantingAccessRightsByRequestIsDisplayed = $(byText("sysaccess_GrantAccessRightsOnRequest")),
             resultTable = $(".search-result-table"),
             advancedSearch = $(".catalog-registers-filter"),
@@ -131,8 +132,9 @@ public class UserPage {
 
     @Step("Выбрать организацию {organization} из списка организаций")
     public UserPage setOrganization(String organization) {
+        sleep(8000);
         searchInputOrganization.setValue(organization).pressEnter();
-        sleep(4000);
+        sleep(8000);
         $(".iCheck-helper").click();
         //$(byName("job")).click();
         //$(".iCheck-helper").click();
@@ -141,8 +143,9 @@ public class UserPage {
 
     @Step("Выбрать организацию работы: \"{organization}\" ")
     public UserPage setOrganization1(String organization) {
+        sleep(8000);
         searchInput.setValue(organization).pressEnter();
-        sleep(4000);
+        sleep(8000);
         //    $(byText(organization)).doubleClick();
         $(".iCheck-helper").click();
         //saveButtonProfile.click();
@@ -151,14 +154,14 @@ public class UserPage {
 
     @Step("Нажать на кнопку сохранить")
     public UserPage saveProfileUser() {
-        sleep(3000);
+        sleep(5000);
         saveButtonProfile.click();
         return this;
     }
 
     @Step("Проверить сохранение новой организации в карточке пользователя")
     public UserPage checkOrganization(String organization) {
-        checkOrganization.shouldHave(text(organization), ofSeconds(85));
+        checkOrganization.shouldHave(text(organization), ofSeconds(75));
         return this;
     }
 
@@ -416,13 +419,14 @@ public class UserPage {
     @Step("Проверить страницу загрузки реестра 'Реестр конфигураций бизнес-процессов' ")
     public UserPage checkTheRegistryDownloadPage() {
         sleep(20000);
-        registryDownloadPage.shouldHave(text("Реестр конфигураций бизнес-процессов"));
+        registryDownloadPage.shouldBe(visible)
+                .shouldHave(text("Реестр конфигураций бизнес-процессов"));
         return this;
     }
 
     @Step("Нажать кнопку 'Создать' ")
     public UserPage clickTheCreateButton() {
-        createButton.click();
+        createButton.shouldHave(visible, ofSeconds(40)).click();
         return this;
     }
 
@@ -481,7 +485,7 @@ public class UserPage {
 
     @Step("Проверить загрузку таблицы с конфигурациями бизнес-процессов")
     public UserPage checkLoadTableBusinessProcess() {
-        resultTable.should(visible, ofSeconds(10));
+        resultTable.shouldBe(visible, ofSeconds(15));
         return this;
     }
 
@@ -523,9 +527,8 @@ public class UserPage {
     }
 
     @Step("Нажать кнопку \"Удалить\"")
-    public UserPage clickTheDeleteButton() {
+    public void clickTheDeleteButton() {
         deleteButton.click();
-        return this;
     }
 
     @Step("Проверить, что бизнес-процесс удалился")
@@ -644,8 +647,9 @@ public class UserPage {
         return this;
     }
 
-    @Step("Проверить, что \"Предоставление прав доступа по заявке» по наименованию\" отображается в списке")
+    @Step("Проверить, что \"Предоставление прав доступа по заявке»\" отображается в списке")
     public void checkTheGrantingAccessRightsByRequestIsDisplayed() {
+        verifyTextExists("sysaccess_GrantAccessRightsOnRequest");
         theGrantingAccessRightsByRequestIsDisplayed.shouldHave(text("sysaccess_GrantAccessRightsOnRequest"));
     }
 

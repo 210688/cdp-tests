@@ -8,7 +8,7 @@
     "++  at ru.reinform.cdp.mdm.rest.logic.NsiEditLogic$$FastClassBySpringCGLIB$$a0d10cdc.invoke(<generated>)",
     "...",
     "--  at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:691)",
-    "++  at ru.reinform.cdp.mdm.rest.logic.NsiEditLogic$$EnhancerBySpringCGLIB$$4c756a2d.removeElementByCode(<generated>)",
+    "++  at ru.reinform.cdp.mdm.rest.logic.NsiEditLogic$$EnhancerBySpringCGLIB$$1a899be4.removeElementByCode(<generated>)",
     "++  at ru.reinform.cdp.mdm.rest.controller.NsiController.removeElementByCode(NsiController.java:295)",
     "...",
     "--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)",

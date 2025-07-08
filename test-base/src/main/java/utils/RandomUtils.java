@@ -4,20 +4,39 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.security.SecureRandom;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
-import java.util.concurrent.ThreadLocalRandom;
+import java.util.regex.Pattern;
+
+import static java.lang.String.format;
+import static java.time.LocalDateTime.now;
+import static java.time.format.DateTimeFormatter.ofPattern;
+import static java.util.UUID.randomUUID;
+import static java.util.concurrent.ThreadLocalRandom.current;
+import static java.util.regex.Pattern.compile;
 
 public class RandomUtils {
 
     public static final Logger logger = LoggerFactory.getLogger(RandomUtils.class);
+    private static final Random random = new Random();
+    private static final Pattern FILE_NAME_REGEX = compile("^[^<>:\"/|?*]+$");
+    private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    private static final DateTimeFormatter TIMESTAMP_FORMATTER = ofPattern("yyyyMMdd_HHmmss");
 
     public static String getRandomString(int length) {
         String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
         StringBuilder result = new StringBuilder();
-        Random rnd = new Random();
         while (result.length() < length) {
-            int index = (int) (rnd.nextFloat() * SALTCHARS.length());
+            int index = (int) (random.nextFloat() * SALTCHARS.length());
             result.append(SALTCHARS.charAt(index));
         }
 
@@ -27,13 +46,24 @@ public class RandomUtils {
     public static String getRandomInt(int length) {
         String numbers = "0123456789";
         StringBuilder result = new StringBuilder();
-        Random rnd = new Random();
-
         while (result.length() < length) {
-            int index = rnd.nextInt(numbers.length());
+            int index = random.nextInt(numbers.length());
             result.append(numbers.charAt(index));
         }
         return result.toString();
+    }
+
+    public static String generateRandomString(int length) {
+        char[] chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray();
+        SecureRandom random = new SecureRandom();
+        StringBuilder stringBuilder = new StringBuilder(length);
+
+        for (int i = 0; i < length; i++) {
+            int randomIndex = random.nextInt(chars.length);
+            stringBuilder.append(chars[randomIndex]);
+        }
+
+        return stringBuilder.append("_autotest").toString();
     }
 
 
@@ -65,14 +95,11 @@ public class RandomUtils {
     }
 
     public static int getRandomInt(int min, int max) {
-        Random r = new Random();
-
-        return r.nextInt((max - min) + 1) + min;
+        return random.nextInt((max - min) + 1) + min;
     }
 
-
     public static String randomUUIDGenerator() {
-        UUID randomUUID = UUID.randomUUID();
+        UUID randomUUID = randomUUID();
         return randomUUID.toString();
     }
 
@@ -82,7 +109,7 @@ public class RandomUtils {
         int saltCharsLength = DEFAULT_CHARSET.length();
 
         for (int i = 0; i < length; i++) {
-            int index = ThreadLocalRandom.current().nextInt(saltCharsLength);
+            int index = current().nextInt(saltCharsLength);
             result.append(DEFAULT_CHARSET.charAt(index));
         }
         return result.append("_FromAutotest").toString();
@@ -94,9 +121,103 @@ public class RandomUtils {
         int saltCharsLength = DEFAULT_CHARSET.length();
 
         for (int i = 0; i < length; i++) {
-            int index = ThreadLocalRandom.current().nextInt(saltCharsLength);
+            int index = current().nextInt(saltCharsLength);
             result.append(DEFAULT_CHARSET.charAt(index));
         }
         return result.append("_autotest").toString();
     }
+
+    private static final Map<String, List<String>> WORDS_BY_GENDER = Map.of(
+            "feminine", List.of("книга", "кошка", "гитара", "картина"),
+            "men", List.of("стол", "мужчина", "компьютер", "телефон"),
+            "average", List.of("окно", "поле", "яблоко", "письмо"),
+            "multiple", List.of("ножницы", "очки", "часы", "брюки")
+    );
+
+    private static final Random RANDOM = current();
+
+    public static String getRandomFeminineWord() {
+        return getRandomWordByGender("feminine");
+    }
+
+    public static String getRandomMenWord() {
+        return getRandomWordByGender("men");
+    }
+
+    public static String getRandomAverageWord() {
+        return getRandomWordByGender("average");
+    }
+
+    public static String getRandomMultipleWord() {
+        return getRandomWordByGender("multiple");
+    }
+
+    public static String getRandomWordByGender(String gender) {
+        List<String> words = WORDS_BY_GENDER.get(gender.toLowerCase());
+        if (words == null || words.isEmpty()) {
+            throw new IllegalArgumentException("Неизвестный пол: " + gender);
+        }
+        return words.get(RANDOM.nextInt(words.size()));
+    }
+
+    public static File createNewRandomFile(String directoryPath, String fileName, int expectedFileSize, String fileExtension) {
+
+        if (!FILE_NAME_REGEX.matcher(fileName).matches()) {
+            throw new IllegalArgumentException("В имени файла содержатся недопустимые символы, создание файла невозможно: " + fileName);
+        }
+
+        // Проверить размер файла
+        if (expectedFileSize <= 0) {
+            throw new IllegalArgumentException("Файл должен иметь размер больше 0: " + expectedFileSize);
+        }
+
+        // Проверить существование директории если её нет то создаем
+        File directory = new File(directoryPath);
+        if (!directory.exists())  {
+            try {
+                Files.createDirectories(directory.toPath());
+                logger.info("Директория создана");
+            } catch (IOException e) {
+                throw new IllegalStateException("Не удалось создать директорию: " + directoryPath);
+            }
+        } else if (!directory.isDirectory()) {
+            throw new IllegalArgumentException("Путь не является директорией: " + directoryPath);
+        }
+
+        // Проверить расширение файла, если нет точки, то добавляем её
+        if (!fileExtension.startsWith(".")) {
+            fileExtension = "." + fileExtension;
+        }
+
+        // Полный  путь до файла
+        Path filePath = Paths.get(directoryPath, fileName + fileExtension);
+        File file = filePath.toFile();
+
+        try {
+            if (file.createNewFile()) {
+                logger.info("Файл успешно создан: {}", filePath);
+                // Запись случайных данных файл
+                RandomDataWriteToFile(file, expectedFileSize);
+            } else {
+                logger.error("Не удалось создать файл: {}", filePath);
+            }
+        } catch (IOException e) {
+            logger.error("Произошла ошибка при создании файла: {}", filePath, e);
+        }
+
+        return file;
+    }
+
+    private static void RandomDataWriteToFile(File file, int fileSizeInBytes) throws IOException {
+        byte[] data = new byte[fileSizeInBytes];
+        new SecureRandom().nextBytes(data);
+        Files.write(file.toPath(), data);
+    }
+
+    public static String generateUniqueFileNameForAutotest() {
+        String timestamp = now().format(TIMESTAMP_FORMATTER);
+        String uuidPart = randomUUID().toString().substring(0, 4);
+        return format("autotest_%s_%s", uuidPart, timestamp);
+    }
 }
+

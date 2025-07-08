@@ -1,5 +1,8 @@
 [
   {
+    "version": "VERSION_6_1",
+    "service": "56",
+    "statusCode": 103099,
     "documentType": {
       "code": "STATUS-FOR-PGU-V61",
       "name": "Отправка статуса на ПГУ v6.1",
@@ -8,12 +11,9 @@
       "schemaName": "StatusForPGUV6_1Document",
       "virtual": false
     },
-    "serviceNumber": "0001-9100003-000056-0002332/21",
-    "note": "К сожалению, произошел технический сбой и заявление не может быть доставлено в Москомархитектуру. Просим Вас отправить заявление повторно.",
     "system": "OASI",
-    "statusCode": 103099,
-    "service": "56",
-    "version": "VERSION_6_1",
+    "note": "К сожалению, произошел технический сбой и заявление не может быть доставлено в Москомархитектуру. Просим Вас отправить заявление повторно.",
+    "serviceNumber": "0001-9100003-000056-0002332/21",
     "id": "c126fb2f-12b2-4169-b85e-768d1981c0c3",
     "typeCode": "xmlStatusForPguEtpV6.1",
     "statusForPguV6_1Doc": {

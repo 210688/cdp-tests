@@ -34,7 +34,7 @@ public class RegistersPage {
 
     @Step("Перейти в реестр {registerName}")
     public void goToRegistry(RegistersList registerName) {
-        filter.should(visible, ofSeconds(25)).click();
+        filter.should(visible, ofSeconds(10)).click();
         registryName.get(0).$("input").val(registerName.value());
         $(byText(registerName.value())).should(visible).click();
         attachScreenshot("Скриншот реестра" + registerName);
@@ -42,7 +42,7 @@ public class RegistersPage {
 
     @Step("Проверить наличие списка реестров на странице реестров")
     public RegistersPage checkRegistryListNotEmpty() {
-        $$(".ag-center-cols-container div").shouldHave(sizeGreaterThanOrEqual(1), ofSeconds(60));
+        $$(".ag-center-cols-container div").shouldHave(sizeGreaterThanOrEqual(1), ofSeconds(10));
         return this;
     }
 

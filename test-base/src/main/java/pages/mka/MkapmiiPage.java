@@ -1,6 +1,5 @@
 package pages.mka;
 
-import authorization.spec.AuthSpec;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import config.ConfigHelper;
@@ -12,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import utils.FileUtils;
 
+import java.io.IOException;
 import java.util.Random;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
@@ -88,7 +88,7 @@ public class MkapmiiPage {
     }
 
     @Step("Создать заявление по API")
-    public void createTask(String name) {
+    public void createTask(String name) throws IOException {
         String requestMessage = FileUtils.readStringFromFile("src/test/resources/files_for_tests/mkapmii/mkapmii_request.xml");
         //requestMessage = requestMessage.replace("{STREET}", name);
         //requestMessage = requestMessage.replace("{STREET}", name);

@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.ui;
 
-import data.enums.QuickLinksBlock;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
@@ -10,7 +9,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-
 import utils.testBase.CdpTestBase;
 
 import static data.enums.QuickLinksBlock.LINKS;
@@ -23,8 +21,8 @@ import static utils.ErrorMessage.*;
 @Feature("CDP")
 @Story("AUTH")
 public class LoginTests extends CdpTestBase {
+
     @Test()
-    @Comment("Ждём новую тестовую учетную запись СУДИР")
     @AllureId("21204")
     @Owner("Soldatov")
     @Layer("ui")
@@ -35,7 +33,7 @@ public class LoginTests extends CdpTestBase {
             " пароль или ваша учетная запись заблокирована\"")
     void checkAuthorizationWrongLogin() {
         String username = generateRandomUsername();
-        String password = "Sudir123";
+        String password = generateRandomNegativePassword();
         loginPage.openAutorizationPageWithGosSudir()
                 .mainAuthInSudirGos(username, password)
                 .checkMessageWrongPasswordOrName(WRONG_NAME_OR_PASSWORD_SUDIR.content);
@@ -161,7 +159,7 @@ public class LoginTests extends CdpTestBase {
     }
     @Test
     @AllureId("20607")
-    @Comment("Добавить слипы без них тест падает")
+    @Comment("Была забита форма записями, оказалось что у неё есть свой лимит, почистил ее и тест начал работать")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)

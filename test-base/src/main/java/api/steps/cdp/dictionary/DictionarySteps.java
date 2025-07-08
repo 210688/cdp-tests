@@ -1,6 +1,5 @@
 package api.steps.cdp.dictionary;
 
-import authorization.spec.AuthSpec;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import models.cdp.dicts.DictionarElement.DictionaryData;
@@ -10,22 +9,19 @@ import models.cdp.dicts.DictionaryDataResponse;
 import java.io.File;
 import java.util.Map;
 
-import static authorization.spec.AuthSpec.givenAuthUser;
-import static authorization.spec.AuthSpec.givenServiceUserMultipart;
+import static authorization.spec.AuthSpec.*;
 import static data.endpoints.Endpoints.BATCH_IMPORT_DICTIONARY;
 import static data.endpoints.MdmEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
-import static io.restassured.http.ContentType.MULTIPART;
 import static org.assertj.core.api.Assertions.assertThat;
 import static utils.SoftAssertUtils.softAssertions;
-
 
 public class DictionarySteps {
 
     public static void saveDictionary(DictionaryData registrationAttributes, int httpStatusCode) {
         step("Сохранить изменения в справочнике", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(registrationAttributes)
                     .post("mdm/api/v1/nsi/dict/save")
                     .then()
@@ -47,7 +43,7 @@ public class DictionarySteps {
 
     public static Response importBatchDictionary(File file, int expectedStatusCode) {
         return step("Импортировать системный справочник в систему", () -> {
-            RequestSpecification requestSpec = givenServiceUserMultipart();
+            RequestSpecification requestSpec = givenAuthUserMultipart();
             Response response = requestSpec
                     .multiPart("zipFile", file)
                     .post(BATCH_IMPORT_DICTIONARY.getUrl())
@@ -60,7 +56,7 @@ public class DictionarySteps {
 
     public static void deleteStatusByDict(DictionaryDataResponse dataResponse, int httpStatusCode) {
         step("Установить статус удален справочнику", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(dataResponse)
                     .post(MDM_SAVE_OR_EDIT_DICT.getUrl())
                     .then()
@@ -70,23 +66,10 @@ public class DictionarySteps {
         });
     }
 
-/*    public static Response getDictAsCode(DictionaryDataResponse appendedPdfPageResponse, int httpStatusCode) {
-        return step("Получить информацию о справочнике по коду", () -> {
-            String endpoint = APPEND_PDF_PAGES_PREVIEW.path;
-            Response = getAuthorizationToken()
-                    .body(appendedPdfPageResponse)
-                    .post(endpoint)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }*/
-
     public static Response getDictAsCode(String dictCode, int httpStatusCode) {
         return step("Получить справочник по коду", () -> {
-            String endpoint = MDM_INFO_AS_DICT.getUrl().replace("{dict_code}", dictCode);
+            //String endpoint = MDM_INFO_AS_DICT.getUrl().replace("{dict_code}", dictCode);
+            String endpoint = MDM_INFO_AS_DICT.getUrl() + dictCode;
             Response response = givenAuthUser()
                     .get(endpoint)
                     .then()

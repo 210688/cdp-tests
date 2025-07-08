@@ -33,6 +33,7 @@ logs/
 target/
 **/src/test/resources/config/
 **/src/main/resources/config/
+test-base/filesForTemp/
 .classpath
 .project
 .settings

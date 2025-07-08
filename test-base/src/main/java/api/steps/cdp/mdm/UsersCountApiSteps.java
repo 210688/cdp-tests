@@ -7,8 +7,6 @@ import io.restassured.response.Response;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
 
-import java.io.File;
-import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.List;
 
@@ -20,6 +18,7 @@ import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.FileUtils.readStringFromFile;
 
 
 public class UsersCountApiSteps {
@@ -67,7 +66,7 @@ public class UsersCountApiSteps {
 
     public static Response saveItem(int httpStatusCode) {
         return step("Сохранить элемент", () -> {
-            File requestMessage = new File(getDocumentValue("MDM_API_V1_NSI_DICT_SAVE_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_SAVE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(MDM_API_V1_NSI_DICT_SAVE.getUrl())
@@ -87,8 +86,8 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static Response permanentlyDeleteAnElementByCode(String nickDict, String code, int httpStatusCode) {
-        return step("Безвозвратное удаление элемента по коду", () -> {
+    public static void permanentlyDeleteAnElementByCode(String nickDict, String code, int httpStatusCode) {
+        step("Безвозвратное удаление элемента по коду", () -> {
             Response response = givenServiceUser()
                     .delete(MDM_API_V1_NSI_DICT_REMOVE.getUrl() + nickDict + "/byCode/" + code)
                     .then()
@@ -120,7 +119,7 @@ public class UsersCountApiSteps {
 
     public static Response incrementalExportOfTheDirectory(int httpStatusCode) {
         return step("Инкрементальный экспорт справочника", () -> {
-            File requestMessage = new File(getDocumentValue("MDM_API_V1_NSI_DICT_INCREMENT_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_INCREMENT_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(MDM_API_V1_NSI_DICT_INCREMENT.getUrl())
@@ -200,9 +199,7 @@ public class UsersCountApiSteps {
 
     public static Response searchUsersByParameters(int httpStatusCode) {
         return step("Поиск пользователя по параметрам", () -> {
-            String filePath = getDocumentValue("MDM_API_V1_USERS_PARAMETRS_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_PARAMETRS_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .post(MDM_API_V1_USERS_PARAMETRS.getUrl())
@@ -216,9 +213,7 @@ public class UsersCountApiSteps {
 
     public static Response searchUsersByParametersV2(int httpStatusCode) {
         return step("Поиск пользователей по параметрам v2", () -> {
-            String filePath = getDocumentValue("MDM_API_V1_USERS_PARAMETRS_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_PARAMETRS_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .post(MDM_API_V2_USERS_PARAMETRS.getUrl())
@@ -232,9 +227,7 @@ public class UsersCountApiSteps {
 
     public static Response searchForElementsOfTheDirectoryAutotests24(String nickDict, int httpStatusCode) {
         return step("Поиск элементов справочника \"autotests24\"", () -> {
-            String filePath = getDocumentValue("MDM_API_V1_NSI_DICT_ELEMENTS_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_ELEMENTS_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .post(MDM_API_V1_NSI_DICT_ELEMENTS.getUrl() + nickDict + "?deleted=true&expandLinksMode=DEEP")
@@ -462,6 +455,73 @@ public class UsersCountApiSteps {
                     .as("В ответе должно приходить числовое значение")
                     .isNotNull();
 
+        });
+    }
+
+    public static Response endOfCalendarDayForTasksReceivedDuringWorkingHoursOrEnd(String localDateTime, int httpStatusCode) {
+        return step("Определить конец календарного дня следующего рабочего дня", () -> {
+
+            String url = String.format("%s/", MDM_API_V1_BUSINESS_CALENDAR_WORKING_DATE_2400.getUrl() + localDateTime);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheDateArrivesAtTheEndOfTheCalendarDayOfTheNextWorkingDay(Response response, String expectedResponse) {
+        step("Проверить, что приходит дата в рабочее время для календарного дня", () -> {
+            String actualResponse = response.asString().trim();
+            assertThat(actualResponse)
+                    .as("Ожидаемое значение '%s', фактическое '%s' ", expectedResponse, actualResponse)
+                    .isEqualTo(expectedResponse);
+        });
+    }
+
+    public static Response endOfCalendarDayForTasksReceivedDuringWorkingHours(String localDateTime, int httpStatusCode) {
+        return step("Определить календарный день для задач, пришедших в рабочее время", () -> {
+            String url = String.format("%s/", MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR.getUrl() + localDateTime);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheDateComesAtTheEndOfTheCalendarDayOfTheNextWorkingDay(Response response, String expectedResponse) {
+        step("Проверить, что приходит дата в конце календарного дня следующего рабочего дня", () -> {
+            String actualResponse = response.asString().trim();
+            assertThat(actualResponse)
+                    .as("Ожидаемое значение '%s', фактическое '%s' ", expectedResponse, actualResponse)
+                    .isEqualTo(expectedResponse);
+        });
+    }
+
+    public static Response mainTechnicalSpecificationsOfTheSystemEuropeMoscow(int httpStatusCode) {
+        return step("Определить основную ТЗ системы (Europe/Moscow)", () -> {
+            String url = String.format("%s/", MDM_API_V1_NOW_ZONE.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheSystemSpecificationsArriveInTheEuropeMoscowFormat(Response response, String expectedResponse) {
+        step("Проверить, что приходит ТЗ системы в формате Europe/Moscow", () -> {
+            String actualResponse = response.asString().trim();
+            assertThat(actualResponse)
+                    .as("Ожидаемое значение '%s', фактическое '%s' ", expectedResponse, actualResponse)
+                    .isEqualTo(expectedResponse);
         });
     }
 }

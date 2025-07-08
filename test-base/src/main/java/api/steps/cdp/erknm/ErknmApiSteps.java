@@ -21,7 +21,7 @@ public class ErknmApiSteps {
     public static inspectionDecision sendInspectionDecisionInErknm(String inspectionDecision, int httpStatusCode) {
         return step("Отправить паспорт проверки в \"ЕРКНМ\" ", () -> {
             Response response = givenServiceUser()
-                    .post(ERKNM_ENDPOINT + inspectionDecision + "/inspectionDecisionCreateRequest")
+                    .post(ERKNM_ENDPOINT.getUrl() + inspectionDecision + "/inspectionDecisionCreateRequest")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -89,7 +89,7 @@ public class ErknmApiSteps {
       String documentId = "0d7bde2c-0262-440e-b415-1b173f7ff1";
         return step("Первичная передача паспорта проверки c id \"0d7bde2c-0262-440e-b415-1b173f7ff1\"", () -> {
             Response response = givenServiceUser()
-                    .post(ERKNM_ENDPOINT + documentId + "/inspectionDecisionCreateRequest")
+                    .post(ERKNM_ENDPOINT.getUrl() + documentId + "/inspectionDecisionCreateRequest")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -119,7 +119,7 @@ public class ErknmApiSteps {
     public static Response getAllQuantitiesOfDocumentsOfTheGivenTypeRequest(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить все количества документов заданного типа \"REQUEST\"", () -> {
             Response response = givenServiceUser()
-                    .get(ERKNM_CRUD_COUNT + anyDocumentTypeCode)
+                    .get(ERKNM_CRUD_COUNT.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -148,7 +148,7 @@ public class ErknmApiSteps {
     public static Response getADocumentOfTheSpecifiedTypeRequestByIdentifier(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Получить документ заданного типа \"REQUEST\" по идентификатору", () -> {
             Response response = givenServiceUser()
-                    .get(ERKNM_CRUD_FETCH_ID + anyDocumentTypeCode + "/" + id)
+                    .get(ERKNM_CRUD_FETCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

@@ -5,7 +5,6 @@ import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.cdp.mdm.MdmList;
 import models.cdp.mdm.MdmList.MdmListItem;
 import models.cdp.profileUser.UserAccountGroups;
 import models.cdp.profileUser.UserAttributes;
@@ -16,6 +15,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 
 import static api.steps.cdp.userProfile.UserProfileSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -76,7 +76,7 @@ public class UserProfileTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("mdm"), @Tag("userprofile")})
     @DisplayName("Группы доступа")
     @Description("Проверить, что отображается список групп")
-    void checkDisplayUserGroups() {
+    void checkDisplayUserGroups() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("GET_GROUPS_FROM_LDAP_RESPONSE"));
         Response groupsResponse = getListUserGroups(SC_OK);
         checkJsonEquality("Проверить, что отображается список групп", expectedResponse, groupsResponse);
@@ -155,8 +155,8 @@ public class UserProfileTests {
             @Tag("user"), @Tag("platform"), @Tag("auth"), @Tag("userprofile"), @Tag("gateway")})
     @DisplayName("Получить данные сервиса пользователей по параметрам")
     @Description("Проверить, что получаем данные пользователей сервиса по параметрам")
-    void getUserServiceDataByParameters() {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/mdm/responseBody/responseBody.json");
+    void getUserServiceDataByParameters() throws IOException {
+        String expectedResponse = readStringFromFile("filesForTests/mdm/responseBody/responseBody.json");
         MdmListItem[] mdmListItems = checkMinimumNumberOfUsers(SC_OK);
         checkLdap(mdmListItems, expectedResponse);
     }
@@ -193,11 +193,12 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Получить историю изменений профиля пользователя по его логину")
     @Description("Проверить, что происходит получение истории изменений профиля пользователя по его логину")
-    void getTheHistoryOfChangesToAUserProfileByTheirLogin() {
+    void getTheHistoryOfChangesToAUserProfileByTheirLogin() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_LOG_BY_LOGIN"));
         Response response = UserProfileSteps
                 .getTheHistoryOfChangesToAUserProfileByTheirLogin("test_regression", "ASC", SC_OK);
-        UserProfileSteps.checkingTheResponseFromTheServer(expectedResponse, response);
+        checkJsonEquality("Проверить, что происходит получение истории изменений профиля пользователя по его логину",
+                expectedResponse, response);
     }
 
     @Test
@@ -208,10 +209,10 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Обновить данные документа через PUT")
     @Description("Проверить, что происходит обновление данных документа через PUT")
-    void updateDocumentDataPut() {
+    void updateDocumentDataPut() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_ID_RESPONSE"));
-        Response response = UserProfileSteps.updateDocumentData(getDocumentValue("USERPROFILE_ID"), SC_OK);
-        UserProfileSteps.checkThatTheDocumentDataIsBeingUpdatedPut(expectedResponse, response);
+        Response response = updateDocumentData(getDocumentValue("USERPROFILE_ID"), SC_OK);
+        checkThatTheDocumentDataIsBeingUpdatedPut(expectedResponse, response);
     }
 
     @Test
@@ -222,10 +223,10 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Обновить данные документа через PATCH")
     @Description("Проверить, что происходит обновление данных документа через PATCH")
-    void updateDocumentDataPatch() {
+    void updateDocumentDataPatch() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_ID_RESPONSE"));
         Response response = UserProfileSteps.updateDocumentDataPatch(getDocumentValue("USERPROFILE_ID"), SC_OK);
-        UserProfileSteps.checkThatTheDocumentDataIsBeingUpdatedPatch(expectedResponse, response);
+        checkThatTheDocumentDataIsBeingUpdatedPatch(expectedResponse, response);
     }
 
     @Test
@@ -236,7 +237,7 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа \"USERPROFILE\" через JSON Patch (частичное) PATCH")
     @Description("Проверить, что обновляются данные документа заданного типа \"USERPROFILE\" через JSON Patch (частичное) PATCH")
-    void updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPatch() {
+    void updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPatch() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_RESPONSE"));
         Response response = UserProfileSteps.updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPatch
                 ("USERPROFILE", getDocumentValue("USERPROFILE_CRUD_PATCH_ID"), SC_OK);
@@ -246,7 +247,7 @@ public class UserProfileTests {
         Response responses = UserProfileSteps.updateDocumentDataOfTheSpecifiedTypeUserprofileViaJsonPatchPartialPatchWithADifferentDepartmentCodeParameter
                 ("USERPROFILE", getDocumentValue("USERPROFILE_CRUD_PATCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"USERPROFILE\"" +
-                " через JSON Patch (частичное) PATCH с другим пареметром departmentCode", expectedResponses, responses);
+                " через JSON Patch (частичное) PATCH с другим параметром departmentCode", expectedResponses, responses);
     }
 
     @Test
@@ -257,7 +258,7 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа USERPROFILE через метод PUT c изменённым departmentCode \"KRLB\"")
     @Description("Проверить, что обновляются данные документа заданного типа \"USERPROFILE\" через метод PUT c изменённым departmentCode \"KRLB\"")
-    void updateDocumentDataOfTheGivenTypeUserprofileViaJsonPatchPartialPut() {
+    void updateDocumentDataOfTheGivenTypeUserprofileViaJsonPatchPartialPut() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_PATCH_ID_RESPONSE"));
         Response response = UserProfileSteps.updateDocumentDataOfTheGivenTypeUserprofileViaJsonPatchPartialPut
                 ("USERPROFILE", getDocumentValue("USERPROFILE_CRUD_PATCH_ID"), SC_OK);
@@ -277,7 +278,7 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Обновить документ заданного типа \"USERPROFILE\" (полное)")
     @Description("Проверить, что обновляется документ заданного типа \"USERPROFILE\" (полное)")
-    void updateDocumentOfSpecifiedTypeUserprofileFull() {
+    void updateDocumentOfSpecifiedTypeUserprofileFull() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_UPDATE_ID_RESPONSE"));
         Response response = UserProfileSteps.updateDocumentOfSpecifiedTypeUserprofileFull("USERPROFILE",
                 getDocumentValue("USERPROFILE_CRUD_UPDATE_ID"), SC_OK);
@@ -299,7 +300,7 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Поиск документов заданного типа \"USERPROFILE\" по узлам JSON")
     @Description("Получить поиск документов заданного типа \"USERPROFILE\" по узлам JSON")
-    void searchForDocumentsOfTheSpecifiedTypeUserprofileByJsonNodes() {
+    void searchForDocumentsOfTheSpecifiedTypeUserprofileByJsonNodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_FIND_RESPONSE"));
         Response response = UserProfileSteps.searchForDocumentsOfTheSpecifiedTypeUserprofileByJsonNodes("USERPROFILE", SC_OK);
         checkJsonEquality("Получить поиск документов заданного типа \"USERPROFILE\" по узлам JSON",
@@ -314,7 +315,7 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Получить описание типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"")
     @Description("Проверить получение описания типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"")
-    void getDescriptionAllTypesOfDocumentsUserprofile () {
+    void getDescriptionAllTypesOfDocumentsUserprofile () throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = UserProfileSteps.getDescriptionAllTypesOfDocumentsUserprofile(SC_OK);
         checkJsonEquality("Проверить получение описания типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"",
@@ -329,7 +330,7 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Получить описание типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"")
     @Description("Проверить получение описания типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"")
-    void getDescriptionOfDocumentTypeUserprofile () {
+    void getDescriptionOfDocumentTypeUserprofile () throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE"));
         Response response = UserProfileSteps.getDescriptionOfDocumentTypeUserprofile(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"",

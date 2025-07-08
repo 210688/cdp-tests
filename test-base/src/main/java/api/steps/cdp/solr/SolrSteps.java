@@ -19,6 +19,7 @@ import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.softAssertions;
 
 public class SolrSteps {
@@ -170,9 +171,7 @@ public class SolrSteps {
 
     public static Response searchDocumentsByTypeUserprofileAndIdentifier(int httpStatusCode) {
         return step("Поиск документов по типу \"USERPROFILE\" и идентификатору", () -> {
-            String filePath = getDocumentValue("SEARCH_V1_SOLR_BY_IDS_REQUEST");
-            File requestMessage = new File(filePath);
-            String requestBody = Files.readString(requestMessage.toPath());
+            String requestBody = readStringFromFile(getDocumentValue("SEARCH_V1_SOLR_BY_IDS_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .post(SEARCH_V1_SOLR_BY_IDS.getUrl())
@@ -181,5 +180,25 @@ public class SolrSteps {
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });
+    }
+
+    public static Response downloadReportOnSettingsOfDocumentType(String type, int httpStatusCode) {
+        return step("Выгрузить отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"", () -> {
+            Response response = givenServiceUser()
+                    .get(SEARCH_V1_REPORT.getUrl() + type)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static String sanitize(String fileName) {
+        step("Очистить название файла", () -> {
+            String sanitized = fileName.replaceAll("[<>:\"/\\\\|?*]", "_").replace(":", "-");
+            return sanitized;
+        });
+        return fileName.replaceAll("[<>:\"/\\\\|?*]", "_").replace(":", "-");
     }
 }

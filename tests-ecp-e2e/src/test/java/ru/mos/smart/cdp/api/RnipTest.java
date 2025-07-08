@@ -1,4 +1,5 @@
-package ru.mos.smart.cdp.api;//package ru.mos.smart.tests.cdp.api;
+//package ru.mos.smart.cdp.api;
+// package ru.mos.smart.tests.cdp.api;
 //
 //import com.fasterxml.jackson.core.JsonProcessingException;
 //import io.qameta.allure.*;
@@ -599,4 +600,3 @@ package ru.mos.smart.cdp.api;//package ru.mos.smart.tests.cdp.api;
 //
 //
 //
-

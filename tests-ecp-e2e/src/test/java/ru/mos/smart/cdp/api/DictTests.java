@@ -13,14 +13,15 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
-
 import java.io.File;
+import java.io.IOException;
 
 import static api.steps.cdp.bus.BusApiSteps.checkErrorMessageDict;
 import static api.steps.cdp.bus.BusApiSteps.navigatorDirectoryViaThePOSTMethod;
 import static api.steps.cdp.dictionary.DictionarySteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static models.cdp.dicts.DictionaryDataResponse.*;
+import static models.cdp.dicts.DictionaryDataResponse.MetaDict;
+import static models.cdp.dicts.DictionaryDataResponse.builder;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.ErrorMessage.REQUIRED_REQUEST_BODY_IS_EMPTY;
@@ -111,10 +112,10 @@ public class DictTests {
     @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts")})
     @DisplayName("Пакетный импорт справочников")
     @Description("Проверить, что справочник при пакетном импорте появляется в списках справочников")
-    void checkImportDictionariesFromArchive() {
+    void checkImportDictionariesFromArchive() throws IOException {
         String dictCode = "import_dictionary";
-        File file = new File("src/test/resources/filesForTest/dictionary/20241127_1925_dict_autotest_103_complete.zip");
-        Response importDict = importBatchDictionary(file, SC_OK);
+        String filePath = getDocumentValue("BATCH_IMPORT_DICTIONARY_RESPONSE");
+        Response importDict = importBatchDictionary(new File(filePath), SC_OK);
         checkKeyValue(importDict, "20241127_1925_dict_autotest_103_complete.json", true);
         Response statusDict = getDictAsCode(dictCode, SC_OK);
         DictionaryDataResponse dataResponse = builder()
@@ -128,9 +129,7 @@ public class DictTests {
                         .transfer(0)
                         .build())
                 .build();
-
         deleteStatusByDict(dataResponse, SC_OK);
         checkStatusDict(statusDict, 0);
     }
 }
-
