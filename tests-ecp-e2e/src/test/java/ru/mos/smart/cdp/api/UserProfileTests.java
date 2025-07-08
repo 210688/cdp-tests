@@ -73,7 +73,7 @@ public class UserProfileTests {
     @AllureId("20084")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("mdm"), @Tag("userprofile")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("mdm"), @Tag("userprofile"), @Tag("platform")})
     @DisplayName("Группы доступа")
     @Description("Проверить, что отображается список групп")
     void checkDisplayUserGroups() throws IOException {
