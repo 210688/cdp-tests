@@ -99,9 +99,9 @@ tasks.withType(Test) {
     }
 }
 
-test {
+tasks.test {
     useJUnitPlatform {
-        excludeTags 'flaky'  // исключаем тесты с тегом flaky
+        excludeTags("flaky")
     }
 }
 
