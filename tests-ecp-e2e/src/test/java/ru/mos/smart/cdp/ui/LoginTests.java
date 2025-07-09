@@ -219,7 +219,8 @@ public class LoginTests extends CdpTestBase {
                 .checkTheErrorSavingIsBlockedByControlFormulas();
     }
 
-   // @Test
+    @Test
+    @Flaky
     @AllureId("20335")
     @Owner("Gordienko")
     @Layer("ui")
