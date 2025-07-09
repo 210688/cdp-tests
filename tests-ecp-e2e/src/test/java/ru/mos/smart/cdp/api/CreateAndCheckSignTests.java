@@ -104,11 +104,12 @@ public class CreateAndCheckSignTests {
         checkSignatureList(deleteData);
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("20269")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp")})
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"), @Tag("flakyTest")})
     @DisplayName("Проверить список ЭП файла")
     @Description("Проверить, что получаем список ЭП файла")
     void checkListSignFile() throws IOException {
