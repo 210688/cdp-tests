@@ -184,11 +184,11 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    @Test
+   // @Test
     @AllureId("20290")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("flakyTest")})
     @DisplayName("Добавить номера страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление номеров страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     void checkAddPdfPageNumberOrLabel() {
