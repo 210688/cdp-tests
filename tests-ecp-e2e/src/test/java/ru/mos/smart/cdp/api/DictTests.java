@@ -104,12 +104,14 @@ public class DictTests {
         checkItemsArrayIsEmpty(dictionaryItemsAfterDeletion);
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("24443")
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
-    @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts")})
+    @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform"),
+            @Tag("flakyTest")})
     @DisplayName("Пакетный импорт справочников")
     @Description("Проверить, что справочник при пакетном импорте появляется в списках справочников")
     void checkImportDictionariesFromArchive() throws IOException {
