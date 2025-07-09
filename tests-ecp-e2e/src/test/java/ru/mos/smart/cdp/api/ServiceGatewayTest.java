@@ -81,6 +81,7 @@ public class ServiceGatewayTest {
     }
 
    // @Test
+    @Flaky
     @Comment("Нужно переделать метод авторизации по base64")
     @AllureId("20241")
     @Owner("Gordienko")

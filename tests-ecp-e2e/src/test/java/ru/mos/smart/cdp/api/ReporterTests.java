@@ -185,6 +185,7 @@ public class ReporterTests {
     }
 
    // @Test
+    @Flaky
     @AllureId("20290")
     @Owner("Soldatov")
     @Layer("api")
@@ -278,6 +279,7 @@ public class ReporterTests {
     }
 
     //@Test
+    @Flaky
     @AllureId("20272")
     @Owner("Soldatov")
     @Layer("api")
@@ -313,6 +315,7 @@ public class ReporterTests {
     }
 
     //@Test
+    @Flaky
     @AllureId("20263")
     @Owner("Soldatov")
     @Layer("api")
@@ -404,6 +407,7 @@ public class ReporterTests {
     }
 
    // @Test
+    @Flaky
     @AllureId("20300")
     @Owner("Soldatov")
     @Layer("api")

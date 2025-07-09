@@ -100,6 +100,7 @@ public class MdmTests {
     }
 
     //@Test
+    @Flaky
     @AllureId("13798")
     @Owner("Soldatov")
     @Layer("api")
