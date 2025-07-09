@@ -80,7 +80,7 @@ public class ServiceGatewayTest {
         checkingTheResponseFromTheServer(expectedResponse, response);
     }
 
-    @Test
+   // @Test
     @Comment("Нужно переделать метод авторизации по base64")
     @AllureId("20241")
     @Owner("Gordienko")
