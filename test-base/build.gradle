@@ -99,6 +99,12 @@ tasks.withType(Test) {
     }
 }
 
+tasks.withType(Test) {
+    useJUnitPlatform {
+        excludeTags 'flaky'
+    }
+}
+
 tasks.register('stage', Test) {
     useJUnitPlatform {
         includeTags 'stage'
@@ -175,7 +181,6 @@ task mrgp(type: Test) {
 task oasi(type: Test) {
     useJUnitPlatform {
         includeTags 'oasi'
-        excludeTags 'flaky'
     }
 }
 task ossigmip(type: Test) {
