@@ -99,27 +99,24 @@ tasks.withType(Test) {
     }
 }
 
-tasks.test {
-    useJUnitPlatform {
-        excludeTags("flaky")
-    }
-}
-
 tasks.register('stage', Test) {
     useJUnitPlatform {
         includeTags 'stage'
+        excludeTags 'flaky'
     }
 }
 
 tasks.register('preprod', Test) {
     useJUnitPlatform {
         includeTags 'preprod'
+        excludeTags 'flaky'
     }
 }
 
 tasks.register('prod', Test) {
     useJUnitPlatform {
         includeTags 'prod'
+        excludeTags 'flaky'
     }
 }
 
