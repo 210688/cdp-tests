@@ -1,6 +1,7 @@
 package ru.mos.smart.cdp.ui;
 
 import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.FlakyTest;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
 import io.qameta.allure.*;
@@ -220,11 +221,12 @@ public class LoginTests extends CdpTestBase {
     }
 
     @Test
+    @FlakyTest
     @AllureId("20335")
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
-            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform"), @Tag("flaky")})
+            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform"), @Tag("flakyTest")})
     @DisplayName("Авторизация на портале как госслужащий")
     @Description("Проверить, что авторизация как гос. служащий проходит успешно!")
     void authorizationOnThePortalAsACivilServant() {
