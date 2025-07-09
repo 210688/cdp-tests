@@ -129,6 +129,12 @@ tasks.register('onlyStageAndPreprod', Test) {
     }
 }
 
+tasks.register('flakyTest', Test) {
+    useJUnitPlatform {
+        excludeTags 'flakyTest'
+    }
+}
+
 tasks.register('regres', Test) {
     useJUnitPlatform {
         includeTags 'regres'
