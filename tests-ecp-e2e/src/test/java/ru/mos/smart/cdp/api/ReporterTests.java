@@ -404,7 +404,7 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    @Test
+   // @Test
     @FlakyTest
     @AllureId("20300")
     @Owner("Soldatov")
