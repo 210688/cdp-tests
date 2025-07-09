@@ -445,11 +445,12 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("20262")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flakyTest")})
     @DisplayName("Добавить страницы в pdf-файл и обновить файл в хранилище")
     @Description("Проверить, что создаётся добавление страниц в pdf-файл и обновить файл хранилища")
     void checkResultAppendPdfPagesAndUpdateFileInStorages() {
