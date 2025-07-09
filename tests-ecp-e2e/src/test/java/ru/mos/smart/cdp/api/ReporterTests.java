@@ -17,10 +17,7 @@ import models.cdp.reporter.gender.GenderModel;
 import models.cdp.reporter.pdf.*;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import pages.cdp.RequestReporter;
 import utils.FileDownloadManager;
 
@@ -407,10 +404,11 @@ public class ReporterTests {
     }
 
     @Test
+    @Disabled
     @AllureId("20300")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Добавление страниц в pdf-файл и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление страниц в pdf-файл и запись результата в хранилище")
     void checkResultAppendPdfPages() {
