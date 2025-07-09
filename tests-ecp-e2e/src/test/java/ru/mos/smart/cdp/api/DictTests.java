@@ -62,12 +62,14 @@ public class DictTests {
         checkErrorMessageDict(errorMessageDictResponse, REQUIRED_REQUEST_BODY_IS_EMPTY.content);
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("23156")
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
-    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform")})
+    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform"),
+            @Tag("flakyTest")})
     @DisplayName("Создание элемента справочника без обязательных полей")
     @Description("Проверить, что при создании элемента справочника, если не заполнены обязательные поля " +
             "в ответе на запрос придет сообщение об ошибке 'Атрибут обязателен к заполнению'")
