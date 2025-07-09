@@ -404,7 +404,6 @@ public class ReporterTests {
     }
 
     @Test
-    @Disabled
     @AllureId("20300")
     @Owner("Soldatov")
     @Layer("api")
