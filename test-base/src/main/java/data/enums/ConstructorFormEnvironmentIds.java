@@ -11,7 +11,8 @@ public class ConstructorFormEnvironmentIds {
             ),
             "PREPROD", Map.of(
                     "DICT_ID", 2027,
-                    "DICT_NUMERATION", 2026
+                    "DICT_NUMERATION", 2026,
+                    "DICT_LIMIT_CHARACTER", 2028
             ),
             "PROD", Map.of(
                     "DICT_ID", 35874

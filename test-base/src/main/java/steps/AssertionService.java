@@ -1,13 +1,14 @@
 package steps;
 
 import io.qameta.allure.Param;
-import models.user.LoadTestUser;
-import models.cdp.user.UserModelItem;
 import models.cdp.roles.RoleModelItem;
+import models.cdp.user.UserModelItem;
+import models.constructorForm.BackendErrorResponse;
 import models.constructorForm.FolderDto;
 import models.constructorForm.FormDto;
 import models.constructorForm.UserInfo;
 import models.dictionary.DictionaryModel;
+import models.user.LoadTestUser;
 
 import java.text.MessageFormat;
 import java.util.List;
@@ -125,6 +126,20 @@ public class AssertionService {
         });
     }
 
+    public static void checkErrorMessage(BackendErrorResponse errorResponse, String expectedMessage) {
+        step(String.format("Проверить, что ошибка содержит сообщение '%s'", expectedMessage), () -> {
+            //PostgresErrorDetails errorDetails = errorResponse.getInnerException().getData();
+            //PostgresErrorDetails errorDetails = errorResponse.getMessage();
+            assertThat(errorResponse.getInnerException().getData().getMessageText())
+                    .overridingErrorMessage(
+                            "Ожидалось сообщение об ошибке: [%s], но получено: [%s]",
+                            expectedMessage,
+                            errorResponse
+                    )
+                    .contains(expectedMessage);
+        });
+    }
+
     public static void checkDictionarySizeAndContents(@Param(mode = HIDDEN) DictionaryModel actualElementDictionary,
                                                       List<String> expectedNames, int expectedCount) {
 
@@ -185,7 +200,7 @@ public class AssertionService {
     }
 
     public static void checkUserInGroup(@Param(mode = HIDDEN) List<RoleModelItem> actualLisUserAndGroup, String expectedName,
-                                          String expectedGroupName) {
+                                        String expectedGroupName) {
 
         step(format("Проверить, что пользователь %s присутствует в группе %s", expectedName, expectedGroupName), () -> {
             RoleModelItem foundUSer = actualLisUserAndGroup.stream()

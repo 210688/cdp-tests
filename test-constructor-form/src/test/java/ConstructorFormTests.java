@@ -1,6 +1,4 @@
-import io.qameta.allure.AllureId;
-import io.qameta.allure.Description;
-import io.qameta.allure.Owner;
+import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.UserInfo;
 import org.junit.jupiter.api.DisplayName;
@@ -21,6 +19,9 @@ public class ConstructorFormTests{
 
 
     @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Запросы к ecp-subjects")
     @AllureId("20728")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
@@ -32,6 +33,9 @@ public class ConstructorFormTests{
     }
 
     @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Запросы к ecp-subjects")
     @AllureId("20724")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
@@ -46,6 +50,9 @@ public class ConstructorFormTests{
     }
 
     @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Запросы к ecp-subjects")
     @AllureId("20843")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
@@ -59,6 +66,9 @@ public class ConstructorFormTests{
     }
 
     @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение справочника")
     @AllureId("21854")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
@@ -73,6 +83,9 @@ public class ConstructorFormTests{
     }
 
     @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение справочника")
     @AllureId("21847")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})

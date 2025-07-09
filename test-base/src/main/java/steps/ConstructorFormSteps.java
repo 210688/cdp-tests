@@ -2,10 +2,7 @@ package steps;
 
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
-import models.constructorForm.FolderDto;
-import models.constructorForm.FormDto;
-import models.constructorForm.RequestBodyModel;
-import models.constructorForm.UserInfo;
+import models.constructorForm.*;
 import models.dictionary.DictionaryModel;
 import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
 import org.slf4j.Logger;
@@ -15,6 +12,7 @@ import static authorization.spec.AuthSpec.getAuthCookieForConstructorForm;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
+import static java.lang.String.format;
 
 public class ConstructorFormSteps {
 
@@ -139,17 +137,20 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void addElementInDictionaryAutotest(String dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
-        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
-        step("Добавить элементы в справочник", () -> {
+    public static BackendErrorResponse addElementInDictionaryAutotest(String dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
+        return step(format("Добавить элемент в справочник %s", dictionaryId), () -> {
+
+            String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
+
             Response response = authCookieConstructorForm
                     .body(elementsAttribute)
                     .post(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(DictionaryModel.class);
+            return response.as(BackendErrorResponse.class);
         });
     }
 
