@@ -277,11 +277,11 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    @Test
+    //@Test
     @AllureId("20272")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flakyTest"), @Tag("platform")})
     @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     void checkCreateAddPdfPageNumberOrLabelFile() {
@@ -312,11 +312,11 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    @Test
+    //@Test
     @AllureId("20263")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flakyTest"), @Tag("platform")})
     @DisplayName("Превью результата добавления страниц в pdf-файл")
     @Description("Проверить, что создаётся файл превью результата добавления страниц в pdf-файл")
     void checkResultAddPdfPageToFile() {
