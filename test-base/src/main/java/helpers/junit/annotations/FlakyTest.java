@@ -8,6 +8,6 @@ import java.lang.annotation.ElementType;
 
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)
-@Tag("flakyTest")  // <-- добавляем тег
+@Tag("flakyTest")
 public @interface FlakyTest {
 }
