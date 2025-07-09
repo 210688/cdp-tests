@@ -89,11 +89,6 @@ tasks.withType(Test) {
         System.setProperty("environment", "preprod")
         //System.setProperty("environment", "preprodCdpV2")
     }
-    tasks.withType(Test).configureEach {
-        useJUnitPlatform {
-            excludeTags 'flakyTest'
-        }
-    }
 
     systemProperties(System.getProperties())
     useJUnitPlatform()

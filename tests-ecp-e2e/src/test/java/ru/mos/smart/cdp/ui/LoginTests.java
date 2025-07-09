@@ -1,7 +1,6 @@
 package ru.mos.smart.cdp.ui;
 
 import helpers.junit.annotations.Comment;
-import helpers.junit.annotations.FlakyTest;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
 import io.qameta.allure.*;
@@ -221,7 +220,6 @@ public class LoginTests extends CdpTestBase {
     }
 
     @Test
-    @FlakyTest
     @AllureId("20335")
     @Owner("Gordienko")
     @Layer("ui")

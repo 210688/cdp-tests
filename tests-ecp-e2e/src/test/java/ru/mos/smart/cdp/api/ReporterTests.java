@@ -1,7 +1,6 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.reporter.ReporterSteps;
-import helpers.junit.annotations.FlakyTest;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -405,7 +404,6 @@ public class ReporterTests {
     }
 
     @Test
-    @FlakyTest
     @AllureId("20300")
     @Owner("Soldatov")
     @Layer("api")
