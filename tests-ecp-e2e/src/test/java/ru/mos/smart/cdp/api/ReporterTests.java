@@ -407,7 +407,7 @@ public class ReporterTests {
     @AllureId("20300")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky"), @Tag("oasi")})
     @DisplayName("Добавление страниц в pdf-файл и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление страниц в pdf-файл и запись результата в хранилище")
     void checkResultAppendPdfPages() {
