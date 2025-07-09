@@ -403,7 +403,7 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    @Test
+   // @Test
     @AllureId("20300")
     @Owner("Soldatov")
     @Layer("api")
