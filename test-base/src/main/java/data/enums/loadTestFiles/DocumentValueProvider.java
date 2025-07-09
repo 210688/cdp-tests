@@ -933,7 +933,7 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "61152c23-e9c5-40e3-b016-f8f1051a68f2");
         prodValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE", "filesForTests/filestore/v2_folder_move/response_move/prod/response.json");
         prodValues.put("EVENTMANAGER_DOCUMENT_SPECIFIED_BY_IDENTIFIER_ID", "146a526a-f18f-46e5-9297-f4986d457b02");
-        prodValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/prod/response.json");
+        prodValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/response.json");
         prodValues.put("QUERY_SEARCH_SOLR_RESPONSE", "filesForTests/solr/qvery_search/response.json");
         prodValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_ID", "3aeb81c4-c36d-4bbf-bf05-63f2602bfb87");
         prodValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_RESPONSE", "filesForTests/filestore/v2_files_parent/response/prod/response.json");

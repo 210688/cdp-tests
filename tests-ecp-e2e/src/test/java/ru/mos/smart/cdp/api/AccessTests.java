@@ -207,7 +207,7 @@ public class AccessTests {
 
     @Test
     @AllureId("24628")
-    @Owner("Kozlov")
+    @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
