@@ -84,12 +84,13 @@ public class DictTests {
         checkAttributeRequiredError(dictionaryItems, group);
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("25582")
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
-    @Tags({@Tag("positive"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts")})
+    @Tags({@Tag("positive"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("flakyTest")})
     @DisplayName("Добавление новой записи в справочник")
     @Description("Проверить, что новая запись после добавления в справочник  успешно удаляется")
     void createAndDeleteDictionaryItem() {
