@@ -6,17 +6,12 @@ import models.cdp.etp.EtpData;
 import models.cdp.etp.ResponseStatusForPguItem;
 import models.cdp.etp.StatusWrapper;
 import models.cdp.unom.UnomDoc;
-import utils.FileUtils;
 
-
-import java.io.File;
-import java.nio.file.Files;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.Endpoints.*;
+import static data.endpoints.Endpoints.MSGLOG_ENDPOINT;
 import static data.endpoints.EtpEndpoint.*;
-import static data.endpoints.UserProfileEndpoint.USERPROFILE_DOCUMENT_TYPES_USERPROFILE;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;

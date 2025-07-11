@@ -1,8 +1,7 @@
 [
   {
-    "service": "100501",
     "version": "VERSION_6_1",
-    "statusCode": 103099,
+    "service": "100501",
     "documentType": {
       "code": "STATUS-FOR-PGU-V61",
       "name": "Отправка статуса на ПГУ v6.1",
@@ -14,6 +13,7 @@
     "system": "OASI_AGR",
     "note": "К сожалению, произошел технический сбой и заявление не может быть доставлено в ведомство. Просим вас отправить заявление повторно.",
     "serviceNumber": "0001-9300120-100501-00001152/24",
+    "statusCode": 103099,
     "id": "002bfa02-8b1d-44dd-bfbc-3d779a5f579a",
     "typeCode": "xmlStatusForPguEtpV6.1",
     "statusForPguV6_1Doc": {
