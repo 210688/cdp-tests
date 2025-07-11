@@ -88,7 +88,7 @@ public class SmevTests {
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     void pageByPageSearchOfBrQueries() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_PAGE_RESPONSE"));
-        Response response = SmevApiSteps.pageByPageSearchOfBrQueries("requestDate,desc", SC_OK);
+        Response response = SmevApiSteps.pageByPageSearchOfBrQueries("10", "10", "requestDate,desc", SC_OK);
         checkJsonEquality("Проверить, что приходят ответе документы из базового регистра",
                 expectedResponse, response);
 
