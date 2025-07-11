@@ -312,7 +312,7 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_RESPONSE_API", "filesForTests/filestore/v2_folder_move/response_api/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE", "filesForTests/filestore/v2_folder_move/response_move/stage/response.json");
         stageValues.put("RNIP_ID_SENDING_STATUS", "6c76705f-1ec1-46a7-8f3e-485dd4e76163");
-        stageValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/stage/response.json");
+        stageValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/response.json");
         stageValues.put("EVENTMANAGER_DOCUMENT_SPECIFIED_BY_IDENTIFIER_ID", "2c5a82e1-1b8d-4e1c-bb4b-df75edf6a3da");
         stageValues.put("QUERY_SEARCH_SOLR_RESPONSE", "filesForTests/solr/qvery_search/response.json");
         stageValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_ID", "d652c9e7-a30b-4ed8-87e6-ae68d840f445");
@@ -346,6 +346,8 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE", "filesForTests/mdm/mdm_v2_users_user/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v1_users_user_login/stage/response.json");
         stageValues.put("MDM_API_V2_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v2_users_user_login/stage/response.json");
+        stageValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE", "filesForTests/access/access_request/stage/response.json");
+        stageValues.put("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE", "filesForTests/orgprofile/orgprofile_get_orgprofiles_by_codes/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -640,7 +642,7 @@ public class DocumentValueProvider {
         preProdValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "ca58327f-b472-48dd-a9a8-e75d57f398e2");
         preProdValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE", "filesForTests/filestore/v2_folder_move/response_move/preprod/response.json");
         preProdValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE_NOT", "filesForTests/filestore/v2_folder_move/not_response_move/preprod/response.json");
-        preProdValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/preprod/response.json");
+        preProdValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/response.json");
         preProdValues.put("QUERY_SEARCH_SOLR_RESPONSE", "filesForTests/solr/qvery_search/response.json");
         preProdValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_ID", "1581c593-ad54-4c76-a75b-aff9fc3f779e");
         preProdValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_RESPONSE", "filesForTests/filestore/v2_files_parent/response/preprod/response.json");
@@ -672,6 +674,8 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE", "filesForTests/mdm/mdm_v2_users_user/preprod/response.json");
         preProdValues.put("MDM_API_V1_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v1_users_user_login/preprod/response.json");
         preProdValues.put("MDM_API_V2_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v2_users_user_login/preprod/response.json");
+        preProdValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE", "filesForTests/access/access_request/preprod/response.json");
+        preProdValues.put("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE", "filesForTests/orgprofile/orgprofile_get_orgprofiles_by_codes/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -929,7 +933,7 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_FOLDER_MOVE_TARGET_FOLDER_ID", "61152c23-e9c5-40e3-b016-f8f1051a68f2");
         prodValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE", "filesForTests/filestore/v2_folder_move/response_move/prod/response.json");
         prodValues.put("EVENTMANAGER_DOCUMENT_SPECIFIED_BY_IDENTIFIER_ID", "146a526a-f18f-46e5-9297-f4986d457b02");
-        prodValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/prod/response.json");
+        prodValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/response.json");
         prodValues.put("QUERY_SEARCH_SOLR_RESPONSE", "filesForTests/solr/qvery_search/response.json");
         prodValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_ID", "3aeb81c4-c36d-4bbf-bf05-63f2602bfb87");
         prodValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_RESPONSE", "filesForTests/filestore/v2_files_parent/response/prod/response.json");
@@ -962,6 +966,8 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE", "filesForTests/mdm/mdm_v2_users_user/prod/response.json");
         prodValues.put("MDM_API_V1_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v1_users_user_login/prod/response.json");
         prodValues.put("MDM_API_V2_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v2_users_user_login/prod/response.json");
+        prodValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE", "filesForTests/access/access_request/prod/response.json");
+        prodValues.put("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE", "filesForTests/orgprofile/orgprofile_get_orgprofiles_by_codes/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

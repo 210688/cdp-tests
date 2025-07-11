@@ -238,6 +238,18 @@ public class AccessSteps {
             return response;
         });
     }
+
+    public static Response getListsOfUsersToGrantAccessRightsTo(String fio, int httpStatusCode) {
+        return step("Получить списки пользователей для предоставления прав доступа", () -> {
+            Response response = givenAuthUser()
+                    .get(ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST.getUrl() + fio)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
