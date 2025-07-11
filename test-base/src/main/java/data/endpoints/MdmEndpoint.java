@@ -53,6 +53,9 @@ public enum MdmEndpoint {
 
     MDM_OPEN_LDAP("mdm/api/v1/openldap/user/test_generate/"),
     MDM_API_V1_NOW_ZONE("app/sys/mdm/api/v1/now/zone/"),
+    MDM_API_V2_USERS_USER_BY_EMAIL("app/sys/mdm/api/v2/users/user/byEmail/"),
+    MDM_API_V1_USERS_USER_LOGIN("app/sys/mdm/api/v1/users/user/"),
+    MDM_API_V2_USERS_USER_LOGIN("app/sys/mdm/api/v2/users/user/"),
     MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR("app/sys/mdm/api/v1/businessCalendar/workOrCalendarDateEnd/");
 
     private final String url;
