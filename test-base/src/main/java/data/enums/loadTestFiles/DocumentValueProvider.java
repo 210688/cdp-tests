@@ -138,9 +138,9 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_CRUD_PATCH_ID_RESPONSE_20", "filesForTests/catalogs/catalog_crud/response/response.json");
         stageValues.put("CATALOGS_CRUD_PATCH_ID_RESPONSE_15", "filesForTests/catalogs/catalog_crud/15/response/response.json");
         stageValues.put("ADDRESSES_UPDATE_ID_REQUEST", "filesForTests/addresses/update_id/request.json");
-        stageValues.put("ADDRESSES_UPDATE_ID_RESPONSE", "filesForTests/addresses/update_id/response/response.json");
+        stageValues.put("ADDRESSES_UPDATE_ID_RESPONSE", "filesForTests/addresses/update_id/response/stage/response.json");
         stageValues.put("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT", "filesForTests/addresses/update_id/request_by_default/request.json");
-        stageValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/response.json");
+        stageValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/stage/response.json");
         stageValues.put("ADDRESSES_BUILDING_ID_REQUEST", "filesForTests/addresses/building_id/request.json");
         stageValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/response.json");
         stageValues.put("ADDRESSES_BUILDING_ID_REQUEST_YEAR", "filesForTests/addresses/building_id/request_year/request.json");
@@ -468,9 +468,9 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_CRUD_PATCH_ID_RESPONSE_20", "filesForTests/catalogs/catalog_crud/response/response.json");
         preProdValues.put("CATALOGS_CRUD_PATCH_ID_RESPONSE_15", "filesForTests/catalogs/catalog_crud/15/response/response.json");
         preProdValues.put("ADDRESSES_UPDATE_ID_REQUEST", "filesForTests/addresses/update_id/request.json");
-        preProdValues.put("ADDRESSES_UPDATE_ID_RESPONSE", "filesForTests/addresses/update_id/response/response.json");
+        preProdValues.put("ADDRESSES_UPDATE_ID_RESPONSE", "filesForTests/addresses/update_id/response/preprod/response.json");
         preProdValues.put("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT", "filesForTests/addresses/update_id/request_by_default/request.json");
-        preProdValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/response.json");
+        preProdValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/preprod/response.json");
         preProdValues.put("ADDRESSES_BUILDING_ID_REQUEST", "filesForTests/addresses/building_id/request.json");
         preProdValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/response.json");
         preProdValues.put("ADDRESSES_BUILDING_ID_REQUEST_YEAR", "filesForTests/addresses/building_id/request_year/request.json");
@@ -759,9 +759,9 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_CRUD_PATCH_ID_RESPONSE_20", "filesForTests/catalogs/catalog_crud/response/response.json");
         prodValues.put("CATALOGS_CRUD_PATCH_ID_RESPONSE_15", "filesForTests/catalogs/catalog_crud/15/response/response.json");
         prodValues.put("ADDRESSES_UPDATE_ID_REQUEST", "filesForTests/addresses/update_id/request.json");
-        prodValues.put("ADDRESSES_UPDATE_ID_RESPONSE", "filesForTests/addresses/update_id/response/response.json");
+        prodValues.put("ADDRESSES_UPDATE_ID_RESPONSE", "filesForTests/addresses/update_id/response/prod/response.json");
         prodValues.put("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT", "filesForTests/addresses/update_id/request_by_default/request.json");
-        prodValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/response.json");
+        prodValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/prod/response.json");
         prodValues.put("ADDRESSES_BUILDING_ID_REQUEST", "filesForTests/addresses/building_id/request.json");
         prodValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/response.json");
         prodValues.put("ADDRESSES_BUILDING_ID_REQUEST_YEAR", "filesForTests/addresses/building_id/request_year/request.json");
