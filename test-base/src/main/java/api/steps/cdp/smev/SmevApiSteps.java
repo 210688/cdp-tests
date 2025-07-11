@@ -81,7 +81,7 @@ public class SmevApiSteps {
 
     public static Response pageByPageSearchOfBrQueries(String sort, int httpStatusCode) {
         return step("Постраничный поиск запросов БР", () -> {
-            String url = String.format("%s&sort=%s", SMEV_REQUESTS_FIND_PAGE.getUrl(), sort);
+            String url = String.format("%s?sort=%s", SMEV_REQUESTS_FIND_PAGE.getUrl(), sort);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
