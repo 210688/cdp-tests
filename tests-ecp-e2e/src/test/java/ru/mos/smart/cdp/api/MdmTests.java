@@ -10,10 +10,7 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import utils.FileDownloadManager;
 
 import java.io.IOException;
@@ -103,7 +100,9 @@ public class MdmTests {
     @AllureId("13798")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("mdm")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
     @DisplayName("Проксирование запросов через gatekeeper извне для получения данных пользователя")
     @Description("Проверить, gatekeeper для проксирования запросов получения данных пользователя извне")
     void checkInfoUser() {

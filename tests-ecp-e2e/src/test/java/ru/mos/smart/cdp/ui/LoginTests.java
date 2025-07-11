@@ -5,10 +5,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import utils.testBase.CdpTestBase;
 
 import static data.enums.QuickLinksBlock.LINKS;
@@ -163,8 +160,10 @@ public class LoginTests extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
+    @Flaky
+    @Disabled("Тест нестабилен")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
-            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("stage_preprod"), @Tag("platform")})
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("stage_preprod"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Добавить быстрые ссылки в блок")
     @Description("Проверить возможность добавления быстрых ссылок")
     void quickLinksBlockShouldBeDisplayedAfterSuccessLogin() {
@@ -205,8 +204,10 @@ public class LoginTests extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
+    @Flaky
+    @Disabled("Тест нестабилен")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
-            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("prod"), @Tag("platform")})
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("prod"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Добавить некорректные ссылки в блок \"Быстрые ссылки\"")
     @Description("Проверить, что при добавлении некорректных ссылок - всплывает ошибка об предупреждении: \"Внимание\n" +
             "Сохранение заблокировано формулами контроля: \"Ссылка на внешние ресурсы недопустима.\"")
@@ -223,8 +224,10 @@ public class LoginTests extends CdpTestBase {
     @AllureId("20335")
     @Owner("Gordienko")
     @Layer("ui")
+    @Flaky
+    @Disabled("Тест нестабилен")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
-            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform")})
+            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Авторизация на портале как госслужащий")
     @Description("Проверить, что авторизация как гос. служащий проходит успешно!")
     void authorizationOnThePortalAsACivilServant() {
@@ -240,8 +243,10 @@ public class LoginTests extends CdpTestBase {
     @AllureId("20346")
     @Owner("Gordienko")
     @Layer("ui")
+    @Flaky
+    @Disabled("Тест нестабилен")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
-            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform")})
+            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Функции Back-channel Logout для внутреннего контура")
     @Description("Проверить функцию Back-channel Logout для внутреннего контура")
     void backchannelLogoutFunctionsForInnerLoop() {

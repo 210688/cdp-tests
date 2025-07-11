@@ -1,10 +1,12 @@
 package pages.cdp2;
 
+import api.steps.cdp2.NavigatorCdp2Steps;
 import com.codeborne.selenide.SelenideElement;
 
 import io.qameta.allure.Step;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
+
 
 import java.util.List;
 
@@ -14,10 +16,13 @@ import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getFormAddingGuUrlCdp2;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
+import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 
 public class FormAddingGuPage {
+
+    public NavigatorCdp2Steps navigatorCdp2Steps = new NavigatorCdp2Steps();
 
     private static final SelenideElement
             formAddingGuText = $(".bs-text-ex__h3"),
@@ -185,7 +190,7 @@ public class FormAddingGuPage {
         return this;
     }
 
-    @Step("Получение bearer токена для авторизации в swagger")
+/*    @Step("Получение bearer токена для авторизации в swagger")
     public FormAddingGuPage getBearerToken() {
         token = executeJavaScript("return window.localStorage.getItem('access_token');");
         if (token == null || token.isEmpty()) {
@@ -221,7 +226,20 @@ public class FormAddingGuPage {
             List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
 
             return allValues.contains("Госуслуга для автотестов");
-    }
+    }*/
+/*@Step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги")
+public FormAddingGuPage getListOfNameGuInDictionary() {
+    navigatorCdp2Steps.getListOfNameGuInDictionary();
+    return this;
+}*/
+    @Step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги")
+public FormAddingGuPage getListOfNameGuInDictionary() {
+        navigatorCdp2Steps
+                .getBearerToken()
+                .getListOfNameGuInDictionary(SC_OK);
+    return this;
+}
+
 
     @Step("Выбор в выпадающем списке созданную госуслугу \"Госуслуга для автотестов\" на форме \"Добавление/изменение ГУ\"")
     public FormAddingGuPage chooseOfCreatedGu() {

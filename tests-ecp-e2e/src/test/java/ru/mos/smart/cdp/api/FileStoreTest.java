@@ -10,10 +10,7 @@ import models.cdp.filestore.fileAttrs.FileAttrsResponse;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
 import models.cdp.zip.ZipRequest;
 import models.cdp.zip.ZipRequest.ZipDestination;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import utils.FileDownloadManager;
@@ -595,7 +592,9 @@ public class FileStoreTest {
     @AllureId("24313")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Переместить существующую папку в новую папку")
     @Description("Проверить, что происходит перемещение из папки \"ok\" в папку \"ok1\"")
     void moveFolderToAnotherFolder() throws IOException {

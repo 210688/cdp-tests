@@ -1,5 +1,6 @@
 package pages.cdp2;
 
+import api.steps.cdp2.NavigatorCdp2Steps;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
@@ -14,6 +15,7 @@ import static org.apache.http.HttpStatus.SC_OK;
 
 public class NavigatorPage {
     public FormAddingGuPage formAddingGuPage = new FormAddingGuPage();
+    public NavigatorCdp2Steps navigatorCdp2Steps = new NavigatorCdp2Steps();
 
     private static final SelenideElement
             enterToNavigatorSearch = $(".home__main__item__icon.home__icon__navigator"),
@@ -58,7 +60,7 @@ public class NavigatorPage {
     }
     @Step("Проверка справочника \"DICT_GU\" на наличие созданных госуслуг 'Госуслуга для автотестов' и их удаление")
     public NavigatorPage checkAndDeleteDictGuInForCreatedGu() {
-        if (formAddingGuPage.checkCreatedGuInDictionary(SC_OK)){
+        if (navigatorCdp2Steps.checkCreatedGuInDictionary(SC_OK)){
             nameOfCreatedGuInDict.should(Condition.exist);
             deleteCreatedGu();
         }

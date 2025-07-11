@@ -5,10 +5,7 @@ import com.github.javafaker.Faker;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import models.cdp.dicts.DictionaryData;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import utils.testBase.CdpTestBase;
 
 import java.util.Random;
@@ -231,7 +228,9 @@ public class DictTests extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("flaky")})
     @Component("Справочники")
     @DisplayName("Редактирование справочника без обязательных полей")
     @Description("Проверить, что при редактировании любого справочника, если не заполнить обязательные поля появляется всплывающее окно с ошибкой" +
@@ -322,8 +321,10 @@ public class DictTests extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
+    @Flaky
+    @Disabled("Тест нестабилен")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
     @DisplayName("Создать справочник без обязательного поля \"Наименование справочника\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля" +

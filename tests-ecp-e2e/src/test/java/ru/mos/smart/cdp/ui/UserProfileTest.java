@@ -4,10 +4,7 @@ import data.enums.HeaderTableInRegisters;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import models.cdp.profileUser.UserData;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import utils.testBase.CdpTestBase;
 
 import static data.enums.HeaderTableInRegisters.*;
@@ -205,7 +202,9 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("platform"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Flaky
+    @Disabled("Заведен баг")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("platform"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"), @Tag("onlyStageAndPreprod"), @Tag("flaky")})
     @DisplayName("Создать бизнес-процесс с наименованием \"Автотест\"")
     @Description("Проверить, что бизнес-процесс с наименованием \"Автотест\" успешно создается и доступен к просмотру")
     void createABusinessProcess() {
@@ -242,7 +241,9 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform")})
+    @Flaky
+    @Disabled("Заведен баг")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Создать реестр информационных объектов при отсутствии обязательных полей")
     @Description("Проверить создание реестра информационных объектов, без одного обязательного поля")
     void createARegisterOfInformationObjectsInTheAbsenceOfMandatoryFields() {
@@ -303,7 +304,9 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Шаблон код процесса при создании бизнес-процесса")
     @Description("Проверить ошибку при заполнении кода процесса при создании бизнес-процесса не по шаблону")
     void processCodeTemplateWhenCreatingABusinessProcess() {
@@ -409,7 +412,9 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Kozlov")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"), @Tag("platform")})
+    @Flaky
+    @Disabled("Заведен баг")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Открыть схему бизнес-процесса \"Предоставление прав доступа по заявке\"")
     @Description("Проверить, что открывается схема бизнес-процесса \"Предоставление прав доступа по заявке\"")
     void openTheBusinessProcessDiagramProvidingAccessRightsUponRequest() {

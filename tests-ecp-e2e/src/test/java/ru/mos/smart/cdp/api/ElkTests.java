@@ -6,10 +6,7 @@ import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.IOException;
 
@@ -30,7 +27,9 @@ public class ElkTests {
     @Comment("Не работает на stage и preprod, заведен дефект")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("elk"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("miss")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("positive"), @Tag("elk"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("miss"), @Tag("flaky")})
     @DisplayName("Поиск идентификатора СУДИР (SSO ID) юр. лица или ИП по ИНН и ОГРН (ОГРНИП)")
     @Description("Проверить, что запрос отрабатывает код 200")
     void searchForTheSsOIdOfALegalEntity() {

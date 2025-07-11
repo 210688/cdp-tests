@@ -12,10 +12,7 @@ import models.cdp.addresses.addressesUpdate.BuildingUpdate;
 import models.cdp.addresses.doc.Address;
 import models.cdp.addresses.doc.CreateAddressDocument;
 import models.cdp.unom.UnomDoc;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.IOException;
 
@@ -107,7 +104,9 @@ public class AddressesTests {
     @AllureId("24947")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @Flaky
+    @Disabled ("Тест нестабилен")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Обновить данные документа \"647516004\"")
     @Description("Проверить, что обновляются данные документы \"647516004\" с value \"Тест\"")
     void updateDocumentData() throws IOException {

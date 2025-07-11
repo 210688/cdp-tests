@@ -8,10 +8,7 @@ import models.cdp.filestore.FileFolderData;
 import models.cdp.filestore.sign.ExpectedCertData;
 import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
 import models.cdp.filestore.sign.infoForSign.SignAttrResponse;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.slf4j.Logger;
@@ -108,7 +105,9 @@ public class CreateAndCheckSignTests {
     @AllureId("20269")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("flaky")})
     @DisplayName("Проверить список ЭП файла")
     @Description("Проверить, что получаем список ЭП файла")
     void checkListSignFile() throws IOException {

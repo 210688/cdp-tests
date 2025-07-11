@@ -70,6 +70,16 @@ public class LoginPage {
             clickButton();
         });
     }
+    public void authorizationInGovernmentEmployeeHardCode() {
+        step("Авторизоваться как государственный служащий в систему 'Единая Цифровая Платформа 2.0' : ", () -> {
+            loginSudir();
+            checkAuthorizationPageSudir();
+            checkButtonEnter();
+            enterLogin("NomokonovSD");
+            enterPassword("3pZ4!m3D");
+            clickButton();
+        });
+    }
 
 
 

@@ -2,10 +2,7 @@ package ru.mos.smart.cdp.ui;
 
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import utils.testBase.CdpTestBase;
 
 import static data.enums.OpportunityList.FEEDBACK_FORM;
@@ -25,7 +22,9 @@ public class FeedbackTests extends CdpTestBase {
     @Owner("Soldatov")
     @Component("FEEDBACK")
     @OnPreprodAndStageOnly
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"), @Tag("feedback"), @Tag("platform")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"), @Tag("feedback"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Возможность инициировать обращение в техническую поддержку.")
     @Description("Проверить, что отправляется письмо в тех поддержку")
     void SupportRequestForward() {

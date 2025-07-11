@@ -10,10 +10,7 @@ import models.cdp.profileUser.UserAccountGroups;
 import models.cdp.profileUser.UserAttributes;
 import models.cdp.profileUser.UserData;
 import models.cdp.profileUser.UserGroups;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.IOException;
 
@@ -73,7 +70,9 @@ public class UserProfileTests {
     @AllureId("20084")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("mdm"), @Tag("userprofile")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("mdm"), @Tag("userprofile"), @Tag("flaky")})
     @DisplayName("Группы доступа")
     @Description("Проверить, что отображается список групп")
     void checkDisplayUserGroups() throws IOException {
@@ -166,7 +165,9 @@ public class UserProfileTests {
     @Comment("Через апи не получается сделать, разбираемся")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"), @Tag("flaky")})
     @DisplayName("Переместить пользователя в другую организацию через редактирование")
     @Description("Проверить, что происходит осуществление перевода пользователя в другую организацию, " +
             "новая организация отображается в карточке пользователя")

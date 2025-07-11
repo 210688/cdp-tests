@@ -1,5 +1,7 @@
 package utils.testBase;
 
+
+import api.steps.cdp2.NavigatorCdp2Steps;
 import helpers.junit.CustomListener;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.TestInstance;
@@ -18,6 +20,7 @@ public class Cdp2TestBase {
     public SidebarPage sidebarPage = new SidebarPage();
     public FormAddingGuPage formAddingGuPage = new FormAddingGuPage();
     public FormGuRegisterPage formGuRegisterPage = new FormGuRegisterPage();
+    public NavigatorCdp2Steps navigatorCdp2Steps = new NavigatorCdp2Steps();
     public NavigatorPage navigatorPage = new NavigatorPage();
 
     @BeforeAll

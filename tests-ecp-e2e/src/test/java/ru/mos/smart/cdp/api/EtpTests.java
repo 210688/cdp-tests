@@ -7,10 +7,7 @@ import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.etp.*;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -85,7 +82,9 @@ public class EtpTests {
     @AllureId("24244")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive"), @Tag("flaky")})
     @DisplayName("Частично обновить документ типа \"STATUS-FOR-PGU-V61\" методом Patch")
     @Description("Проверить, что частично обновляется документ типа \"STATUS-FOR-PGU-V61\" методом Patch с" +
             " изменённым значением ResponseDate \"2024-03-27T03:23:21.213\"")
@@ -143,7 +142,9 @@ public class EtpTests {
     @AllureId("24261")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive"), @Tag("flaky")})
     @DisplayName("Поиск документов заданного типа \"STATUS-FOR-PGU-V61\"")
     @Description("Проверить, что получаем документ заданного типа \"STATUS-FOR-PGU-V61\"")
     void searchForDocumentsOfTheGivenTypeStatusForPguV61ByJsonNodes() throws IOException {

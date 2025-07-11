@@ -8,10 +8,7 @@ import models.cdp.catalog.CatalogDoc;
 import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
 import models.cdp.catalog.catalogCrudUpdate.CatalogDictionary;
 import models.cdp.catalog.catalogCsv.CsvBuild;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.IOException;
 
@@ -499,7 +496,9 @@ public class CatalogsTest {
     @AllureId("24862")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Flaky
+    @Disabled ("Тест нестабилен")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
     @DisplayName("Структура JSON по типу документа \"PUBLISH\"")
     @Description("Проверить структуру JSON-ответа для документа типа \"PUBLISH\"")

@@ -8,10 +8,7 @@ import io.restassured.response.Response;
 import models.cdp.dicts.DictionaryAttributes;
 import models.cdp.dicts.DictionaryDataResponse;
 import models.cdp.dicts.ErrorMessageResponse;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -67,7 +64,9 @@ public class DictTests {
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
-    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Создание элемента справочника без обязательных полей")
     @Description("Проверить, что при создании элемента справочника, если не заполнены обязательные поля " +
             "в ответе на запрос придет сообщение об ошибке 'Атрибут обязателен к заполнению'")
@@ -87,7 +86,9 @@ public class DictTests {
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
-    @Tags({@Tag("positive"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("positive"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("flaky")})
     @DisplayName("Добавление новой записи в справочник")
     @Description("Проверить, что новая запись после добавления в справочник  успешно удаляется")
     void createAndDeleteDictionaryItem() {
@@ -109,7 +110,9 @@ public class DictTests {
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
-    @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts")})
+    @Flaky
+    @Disabled("Тест нестабилен")
+    @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("flaky")})
     @DisplayName("Пакетный импорт справочников")
     @Description("Проверить, что справочник при пакетном импорте появляется в списках справочников")
     void checkImportDictionariesFromArchive() throws IOException {

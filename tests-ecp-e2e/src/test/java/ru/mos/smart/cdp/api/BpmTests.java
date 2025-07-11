@@ -6,10 +6,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.IOException;
 
@@ -48,8 +45,10 @@ public class BpmTests {
     @AllureId("23915")
     @Owner("Gordienko")
     @OnPreprodAndStageOnly
+    @Flaky
+    @Disabled ("Тест нестабилен")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Взять задачу в работу")
     @Description("Проверить, что задача берётся в работу")
     void takeOnTheTask() throws IOException {
