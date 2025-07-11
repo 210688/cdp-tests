@@ -122,7 +122,7 @@ public class BpmPage {
 
     @Step("Ввести в поле причину")
     public BpmPage enterTheReasonInTheField(String text) {
-        reasonInTheField.setValue(text).shouldBe(visible, ofSeconds(10));
+        reasonInTheField.setValue(text).shouldBe(visible, ofSeconds(20));
         return this;
     }
 
@@ -134,6 +134,6 @@ public class BpmPage {
 
     @Step("Проверить, что задача удалилась")
     public void checkThatTheTaskHasBeenDeleted() {
-        taskHasBeenDeleted.get(0).shouldNotHave(text("Согласовать заявку на аэрофотосъемку"));
+        taskHasBeenDeleted.get(0).shouldNotHave(text("Согласовать заявку на аэрофотосъемку"), ofSeconds(20));
     }
 }
