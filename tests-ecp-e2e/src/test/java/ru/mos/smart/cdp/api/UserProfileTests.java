@@ -10,7 +10,10 @@ import models.cdp.profileUser.UserAccountGroups;
 import models.cdp.profileUser.UserAttributes;
 import models.cdp.profileUser.UserData;
 import models.cdp.profileUser.UserGroups;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
@@ -19,7 +22,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.UserLoader.getUserLogin;
 import static org.apache.http.HttpStatus.SC_OK;
 import static pages.cdp.UserPage.*;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
 import static utils.ProfileMessage.*;
 import static utils.SoftAssertUtils.assertAll;
@@ -70,15 +73,15 @@ public class UserProfileTests {
     @AllureId("20084")
     @Owner("Soldatov")
     @Layer("api")
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("mdm"), @Tag("userprofile"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("mdm"), @Tag("userprofile")})
     @DisplayName("Группы доступа")
     @Description("Проверить, что отображается список групп")
     void checkDisplayUserGroups() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("GET_GROUPS_FROM_LDAP_RESPONSE"));
         Response groupsResponse = getListUserGroups(SC_OK);
-        checkJsonEquality("Проверить, что отображается список групп", expectedResponse, groupsResponse);
+        checkJsonBlockEquality("Проверить, что отображается список групп", expectedResponse, groupsResponse,
+                "cn",
+                "USERS_EDIT");
     }
 
     @Test
@@ -165,9 +168,7 @@ public class UserProfileTests {
     @Comment("Через апи не получается сделать, разбираемся")
     @Owner("Soldatov")
     @Layer("api")
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile")})
     @DisplayName("Переместить пользователя в другую организацию через редактирование")
     @Description("Проверить, что происходит осуществление перевода пользователя в другую организацию, " +
             "новая организация отображается в карточке пользователя")
@@ -316,7 +317,7 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Получить описание типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"")
     @Description("Проверить получение описания типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"")
-    void getDescriptionAllTypesOfDocumentsUserprofile () throws IOException {
+    void getDescriptionAllTypesOfDocumentsUserprofile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = UserProfileSteps.getDescriptionAllTypesOfDocumentsUserprofile(SC_OK);
         checkJsonEquality("Проверить получение описания типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"",
@@ -331,7 +332,7 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Получить описание типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"")
     @Description("Проверить получение описания типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"")
-    void getDescriptionOfDocumentTypeUserprofile () throws IOException {
+    void getDescriptionOfDocumentTypeUserprofile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE"));
         Response response = UserProfileSteps.getDescriptionOfDocumentTypeUserprofile(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"",

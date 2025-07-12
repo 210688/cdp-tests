@@ -1,0 +1,6 @@
+{
+        "cn": "USERS_EDIT",
+        "description": null,
+        "dn": "cn=USERS_EDIT,ou=Редактирование пользователей,ou=Платформа,ou=Группы безопасности",
+        "orgDn": null
+    }

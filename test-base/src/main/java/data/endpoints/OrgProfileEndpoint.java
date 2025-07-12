@@ -13,6 +13,7 @@ public enum OrgProfileEndpoint {
     ORGPROFILE_CRUD_UPDATE("app/sys/orgprofile/crud/update/"),
     ORGPROFILE_DOCUMENT_TYPES_ALL("app/sys/orgprofile/documentTypes/all"),
     ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE("/app/sys/orgprofile/documentTypes/ORGPROFILE"),
+    ORGPROFILE_GET_ORGPROFILES_BY_CODES("/app/sys/orgprofile/orgprofile/getOrgprofilesByCodes"),
     ORGPROFILE_SCHEMA_BY_XSD("app/sys/orgprofile/schema/byXsd/"),
     ORGPROFILE_CRUD_PATCH_ID("app/sys/orgprofile/crud/patch/");
 

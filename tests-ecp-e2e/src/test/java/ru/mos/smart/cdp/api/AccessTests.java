@@ -183,12 +183,13 @@ public class AccessTests {
             @Tag("platform")})
     @DisplayName("Получить описание типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"")
     @Description("Проверить получение описания типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"")
-    void getDescriptionAllTypesOfDocumentsAccess () throws IOException {
+    void getDescriptionAllTypesOfDocumentsAccess() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = AccessSteps.getDescriptionAllTypesOfDocumentsAccess(SC_OK);
         checkJsonEquality("Проверить получение описания типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"",
                 expectedResponse, response);
     }
+
     @Test
     @AllureId("24624")
     @Owner("Kozlov")
@@ -197,10 +198,25 @@ public class AccessTests {
             @Tag("platform")})
     @DisplayName("Получить описание типа документа \"REQUEST\" по сервису \"ACCESS\"")
     @Description("Проверить получение описания типа документа \"REQUEST\" по сервису \"ACCESS\"")
-    void getDescriptionOfDocumentTypeAccess () throws IOException {
+    void getDescriptionOfDocumentTypeAccess() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_DOCUMENT_TYPES_REQUEST_RESPONSE"));
         Response response = AccessSteps.getDescriptionOfDocumentTypeAccess(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"REQUEST\" по сервису \"ACCESS\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24628")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки пользователей для предоставления прав доступа")
+    @Description("Проверить, что по части ФИО получаем пользователей")
+    void getListsOfUsersToGrantAccessRightsTo() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE"));
+        Response response = AccessSteps.getListsOfUsersToGrantAccessRightsTo("авто", SC_OK);
+        checkJsonEquality("Проверить, что по части ФИО получаем пользователей",
                 expectedResponse, response);
     }
 }

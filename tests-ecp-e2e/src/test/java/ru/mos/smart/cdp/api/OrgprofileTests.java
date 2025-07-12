@@ -11,6 +11,8 @@ import models.cdp.orgprofile.OrgprofileUpdate;
 import org.junit.jupiter.api.*;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
 
 import static api.steps.cdp.orgprofile.OrgprofileApiSteps.updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPutParentCode;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -184,7 +186,7 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить описание типов документов \"MAIL\", \"ORGPROFILE\" по модулю \"ORGPROFILE\"")
     @Description("Проверить получение описания типов документов \"MAIL\", \"ORGPROFILE\" по модулю \"ORGPROFILE\"")
-    void getDescriptionAllTypesOfOrgprofileDocuments () throws IOException {
+    void getDescriptionAllTypesOfOrgprofileDocuments() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = OrgprofileApiSteps.getDescriptionAllTypesOfOrgprofileDocuments(SC_OK);
         checkJsonEquality("Проверить получение описания типов документов \"MAIL\", \"ORGPROFILE\" по модулю \"ORGPROFILE\"",
@@ -198,7 +200,7 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить описание типа документа \"ORGPROFILE\" по модулю \"ORGPROFILE\"")
     @Description("Проверить получение описания типа документа \"ORGPROFILE\" по модулю \"ORGPROFILE\"")
-    void getDescriptionOfDocumentTypeOrgprofile () throws IOException {
+    void getDescriptionOfDocumentTypeOrgprofile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE_RESPONSE"));
         Response response = OrgprofileApiSteps.getDescriptionOfDocumentTypeOrgprofile(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"ORGPROFILE\" по модулю \"ORGPROFILE\"",
@@ -209,6 +211,7 @@ public class OrgprofileTests {
         OrgprofileAtribut orgprofileAttribute = createOrgprofileAtribut(documentId, getDocumentValue(codeKey));
         performUpdateAndCheck(orgprofileAttribute, responseFileKey, checkMessage, documentId);
     }
+
     private OrgprofileAtribut createOrgprofileAtribut(String documentId, String code) {
         OrgprofileUpdate orgprofileUpdate = new OrgprofileUpdate()
                 .setDocumentId(documentId)
@@ -217,12 +220,28 @@ public class OrgprofileTests {
                 .setOrgprofile(orgprofileUpdate)
                 .setId(documentId);
     }
+
     private void performUpdateAndCheck(OrgprofileAtribut orgprofileAtribut, String responseFileKey, String checkMessage, String documentId) throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue(responseFileKey));
         OrgprofileAtribut response = OrgprofileApiSteps.updateDocumentOfSpecifiedTypeOrgprofileFull(
                 orgprofileAtribut, "ORGPROFILE", documentId, 200
         );
         checkJsonEquality(checkMessage, expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24860")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить профиль организации по коду \"KL\"")
+    @Description("Проверить, что получаем профиль организации по коду \"KL\"")
+    void getOrganizationProfileByCodeKrlb() throws IOException {
+        List<String> codes = Arrays.asList("KL");
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE"));
+        Response response = OrgprofileApiSteps.getOrganizationProfileByCodeKrlb(codes, SC_OK);
+        checkJsonEquality("Проверить, что получаем профиль организации по коду \"KL\"",
+                expectedResponse, response);
     }
 }
 
