@@ -78,7 +78,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("28845")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprod_cdp2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Создание и редактирование госуслуги")
     @Description("Проверить успешное создание госуслуги и возможность ее редактирования")
     void checkCreateAndEditGovernmentService() {
