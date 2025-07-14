@@ -88,7 +88,7 @@ public class DssSignTests {
         DssSignApiSteps.changeMyDSSProviderDetails(getDocumentValue("DSSSIGN_API_V1_USER_ID"), SC_OK);
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_USER_RESPONSE"));
         Response response = DssSignApiSteps.getUserById(getDocumentValue("DSSSIGN_API_V1_USER_ID"), SC_OK);
-        checkJsonEquality(expectedResponse, response, "Проверить, что изменены данные провайдера myDSS");
+        checkJsonEquality("Проверить, что изменены данные провайдера myDSS", expectedResponse, response);
     }
 
     @Test
@@ -102,7 +102,7 @@ public class DssSignTests {
         DssSignApiSteps.changeProvider(getDocumentValue("DSSSIGN_API_V1_ADMIN_ID"), SC_OK);
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_RESPONSE"));
         Response response = DssSignApiSteps.getProviderById(getDocumentValue("DSSSIGN_API_V1_ADMIN_ID"), SC_OK);
-        checkJsonEquality(expectedResponse, response, "Проверить, что изменяется провайдер");
+        checkJsonEquality("Проверить, что изменяется провайдер", expectedResponse, response);
     }
 
     @Test
@@ -129,5 +129,9 @@ public class DssSignTests {
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_USER_RESPONSE"));
         Response response = DssSignApiSteps.createNewUser(SC_OK);
         checkJsonEquality("Проверить, что создаётся новый пользователь", expectedResponse, response);
+        DssSignApiSteps.deleteUser("string!", SC_OK);
+        String expectedResponses = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE"));
+        Response responses = DssSignApiSteps.getUserByIds("string!", SC_NOT_FOUND);
+        checkJsonEquality("Проверить, что пользователь удалён", expectedResponses, responses);
     }
 }
