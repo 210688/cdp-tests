@@ -6,7 +6,7 @@ import models.cdp.orgprofile.OrgprofileAtribut;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.Endpoints.*;
+import static data.endpoints.Endpoints.ORGPROFILE_CREATE_ORGPROFILE_BY_LDAP_USER_ORG;
 import static data.endpoints.OrgProfileEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;

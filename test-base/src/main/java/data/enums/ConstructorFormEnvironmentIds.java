@@ -7,11 +7,17 @@ import static helpers.EnvironmentHelper.*;
 public class ConstructorFormEnvironmentIds {
     private static final Map<String, Map<String, Integer>> ENVIRONMENT_VALUES = Map.of(
             "STAGE", Map.of(
-                    "DICT_ID", 5268
+                    "DICT_ID", 5268,
+                    "ADD_DICT_BUTTON_AND_REPORT", 5334
             ),
             "PREPROD", Map.of(
                     "DICT_ID", 2027,
-                    "DICT_NUMERATION", 2026
+                    "DICT_NUMERATION", 2026,
+                    "DICT_LIMIT_CHARACTER", 2028,
+                    "ADD_DICT_BUTTON_AND_REPORT", 2042,
+                    "DICT_ADD_USER", 2046,
+                    "CUT_ROWS", 2047
+
             ),
             "PROD", Map.of(
                     "DICT_ID", 35874

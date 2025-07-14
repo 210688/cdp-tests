@@ -36,7 +36,7 @@ public class MdmSteps {
     public static Response getUserInfo(int httpStatusCode) {
         return step("Проверить, что в ответе приходят данные пользователя", () -> {
             Response response = givenServiceUser()
-                    .get("/srv/mdm/api/v1/users/")
+                    .get("/srv/mdm/api/v1/users/user/test_regression")
                     .then()
                     .log().all()
                     .extract().response();

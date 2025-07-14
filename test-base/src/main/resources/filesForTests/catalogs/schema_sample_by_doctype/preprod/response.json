@@ -1,17 +1,17 @@
 {
-  "id": "documentID_41",
+  "id": "documentID_96",
   "publish": {
-    "documentID": "documentID_41",
-    "catalogSupplier": "catalogSupplier_0",
-    "catalogRecipient": "catalogRecipient_89",
-    "catalogCode": 49,
-    "catalogName": "catalogName_105",
-    "userGroup": "userGroup_35",
+    "documentID": "documentID_96",
+    "catalogSupplier": "catalogSupplier_65",
+    "catalogRecipient": "catalogRecipient_77",
+    "catalogCode": 89,
+    "catalogName": "catalogName_75",
+    "userGroup": "userGroup_66",
     "entryIds": [
-      "entryIds_114",
-      "entryIds_96"
+      "entryIds_108",
+      "entryIds_12"
     ],
-    "publishProcessId": "publishProcessId_9",
+    "publishProcessId": "publishProcessId_59",
     "completed": false
   }
 }

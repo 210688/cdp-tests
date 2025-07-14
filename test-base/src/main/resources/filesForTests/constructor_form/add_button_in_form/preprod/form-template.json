@@ -1,0 +1,308 @@
+{
+  "cardSourceId": null,
+  "serverModel": {
+    "id": 2044,
+    "name": "Форма для добавления кнопки и справочника",
+    "code": "New_ClientCard_13",
+    "title": null,
+    "entrySettings": null,
+    "uiSources": [
+      {
+        "id": 1,
+        "caption": null,
+        "enable": true,
+        "visible": true,
+        "hint": null,
+        "enableRuleIds": [],
+        "enableExpressionIds": [],
+        "visibleRuleIds": [],
+        "visibleExpressionIds": [],
+        "access": {
+          "read": {
+            "roles": [],
+            "inversion": false,
+            "default": true
+          },
+          "edit": {
+            "roles": [],
+            "inversion": false,
+            "default": true
+          }
+        },
+        "discriminator": "LayoutSourceEntry"
+      },
+      {
+        "pivotSourceId": 2,
+        "dataSource": {
+          "dataSourceId": 2
+        },
+        "doActionOnChangeFocusedCell": true,
+        "doActionOnChangeCellValue": false,
+        "doActionOnChangeValue": true,
+        "onAfterChangeValueConditionalActions": [],
+        "onAfterChangeValueActions": [],
+        "onAfterChangeValueByClientConditionalActions": [],
+        "onAfterChangeValueByClientActions": [],
+        "id": 2,
+        "caption": null,
+        "enable": true,
+        "visible": true,
+        "hint": null,
+        "enableRuleIds": [],
+        "enableExpressionIds": [],
+        "visibleRuleIds": [],
+        "visibleExpressionIds": [],
+        "access": {
+          "read": {
+            "roles": [],
+            "inversion": false,
+            "default": true
+          },
+          "edit": {
+            "roles": [],
+            "inversion": false,
+            "default": true
+          }
+        },
+        "discriminator": "PivotSourceEntry"
+      },
+      {
+        "actionConfirmation": {
+          "message": null,
+          "localizedMessage": null,
+          "conditionId": null,
+          "conditionExpressionId": null
+        },
+        "controlsValueCalculateRulesIds": [],
+        "conditionalActions": [],
+        "actions": [
+          1
+        ],
+        "onBeforeClickConditionalActions": [],
+        "onBeforeClickActions": [],
+        "submitRuleIds": [],
+        "message": null,
+        "auditButtonPressed": null,
+        "defaultValue": null,
+        "value": null,
+        "uiDataSource": null,
+        "expressionId": null,
+        "defaultValueSettings": null,
+        "id": 3,
+        "caption": null,
+        "enable": true,
+        "visible": true,
+        "hint": null,
+        "enableRuleIds": [],
+        "enableExpressionIds": [],
+        "visibleRuleIds": [],
+        "visibleExpressionIds": [],
+        "access": {
+          "read": {
+            "roles": [],
+            "inversion": false,
+            "default": true
+          },
+          "edit": {
+            "roles": [],
+            "inversion": false,
+            "default": true
+          }
+        },
+        "discriminator": "CustomButtonEntry"
+      }
+    ],
+    "entryDataSources": [
+      {
+        "dictionaryId": 2042,
+        "hierarchyId": null,
+        "filter": null,
+        "sortingOptions": null,
+        "groupingOptions": null,
+        "dictionaryAttributes": null,
+        "defaultValue": [],
+        "defaultValueExpressionId": null,
+        "parameterId": null,
+        "dictionarySourceSelectionMode": "None",
+        "dataSourceAttributesAdditionsSettings": [],
+        "externalFileStorageUrl": null,
+        "filePrefix": null,
+        "defaultNewElementSettings": null,
+        "parameters": null,
+        "id": 1,
+        "name": "Справочник",
+        "isReadOnly": false,
+        "dataEditRuleIds": [],
+        "dataEditExpressionIds": [],
+        "beforeSaveDataActions": [],
+        "beforeSaveActions": [],
+        "afterSaveDataActions": [],
+        "afterSaveActions": [],
+        "discriminator": "DictionaryDataSource"
+      },
+      {
+        "pivotId": 2029,
+        "pivotIdExpressionId": null,
+        "parameters": [],
+        "focusOnFirstCell": true,
+        "enableFormulasEditing": false,
+        "formulasMode": null,
+        "id": 2,
+        "name": "Справочник для добавления данных на форму",
+        "isReadOnly": false,
+        "dataEditRuleIds": [],
+        "dataEditExpressionIds": [],
+        "beforeSaveDataActions": [],
+        "beforeSaveActions": [],
+        "afterSaveDataActions": [],
+        "afterSaveActions": [],
+        "discriminator": "PivotDataSource"
+      }
+    ],
+    "parameters": [],
+    "binaryConditionsRules": [],
+    "submitValidateRules": [],
+    "expressions": [],
+    "controlsValueCalculateRules": [],
+    "actions": [
+      {
+        "dataSourcesIds": [
+          2
+        ],
+        "comment": null,
+        "enableExpressionId": null,
+        "id": 1,
+        "name": "Сохранение источника данных",
+        "code": null,
+        "discriminator": "SaveDataSourceAction"
+      }
+    ],
+    "conditionActionIdsOnOpen": [],
+    "actionIdsOnOpen": [],
+    "conditionalActions": [],
+    "selectionSets": [],
+    "reportTemplates": [],
+    "featureFlags": {
+      "enableLog": null,
+      "newDictionaryElementsWithRealId": null,
+      "validateSubmitRulesOnChangeControl": null,
+      "generateEmptyDictionaries": null,
+      "cacheDictionaryRequests": null
+    }
+  },
+  "data": [
+    {
+      "type": "trv-container",
+      "fieldGroup": [
+        {
+          "key": "d76d96d7-3a68-4ffd-b472-67bf76b4b62f",
+          "type": "trv-pivot",
+          "templateOptions": {
+            "hideLoadingForm": true,
+            "style": {
+              "sizeColumnsToFit": true
+            },
+            "properties": {
+              "bottomToolbar": false,
+              "pagination": {
+                "enabled": true,
+                "rowsCount": 20
+              },
+              "name": "Отчет"
+            }
+          },
+          "dataSourceId": 2
+        },
+        {
+          "key": "2e24b13c-db5d-4d2d-9858-a8ca2f8834fb",
+          "type": "trv-button",
+          "templateOptions": {
+            "localizedTitle": {
+              "defaultValue": "Сохранить",
+              "items": [
+                {
+                  "language": "ru",
+                  "value": "Сохранить"
+                },
+                {
+                  "language": "en",
+                  "value": "Button"
+                }
+              ]
+            },
+            "properties": {
+              "type": "basic",
+              "size": "medium",
+              "iconPosition": "left",
+              "modalActionType": "none"
+            },
+            "localizedHint": {
+              "items": [
+                {
+                  "language": "ru",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "dataSourceId": 3
+        }
+      ],
+      "templateOptions": {
+        "properties": {
+          "shrink": false,
+          "overflow": "auto",
+          "direction": "column",
+          "justifyContent": "default",
+          "alignItems": "default",
+          "alignContent": "default"
+        },
+        "localizedTitle": {}
+      },
+      "dataSourceId": 1
+    }
+  ],
+  "options": {
+    "breakpoints": [
+      {
+        "id": 1,
+        "value": 480,
+        "name": "Телефон. Портретный",
+        "localizedText": {
+          "items": [
+            {
+              "language": "ru",
+              "value": "Телефон. Портретный"
+            }
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "value": 640,
+        "name": "Телефон. Ландшафтный",
+        "localizedText": {
+          "items": [
+            {
+              "language": "ru",
+              "value": "Телефон. Ландшафтный"
+            }
+          ]
+        }
+      }
+    ],
+    "isContainer": true,
+    "fullScreen": false,
+    "properties": {
+      "shrink": false,
+      "direction": "column",
+      "justifyContent": "default",
+      "alignItems": "default",
+      "alignContent": "default"
+    }
+  },
+  "styles": null,
+  "objectVersion": ${
+  VERSION
+}
+}

@@ -1,25 +1,31 @@
 import helpers.junit.annotations.CleanupDictionaryAfter;
-import io.qameta.allure.AllureId;
-import io.qameta.allure.Description;
-import io.qameta.allure.Owner;
+import io.qameta.allure.*;
+import models.constructorForm.BackendErrorResponse;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import steps.ConstructorFormSteps;
 
 import java.util.Arrays;
 import java.util.List;
 
+import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static steps.AssertionService.checkDictionarySizeAndContents;
+import static steps.AssertionService.checkErrorMessage;
 import static steps.ConstructorFormSteps.*;
+import static utils.RandomUtils.generateRandomString;
 
 public class DictionaryConstructorFormTests {
     //Integer id = getId("DICT_ID");
     //String dictionaryId = String.valueOf(id);
 
     @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение справочника")
     @CleanupDictionaryAfter("DICT_ID")
     @AllureId("28226")
     @Owner("Soldatov")
@@ -39,10 +45,12 @@ public class DictionaryConstructorFormTests {
         addElementInDictionaryAutotest(dictionaryId, dictionaryElementData, 200);
         DictionaryModel listElementDictionary = getElementDictionary(dictionaryId, 200);
         checkDictionarySizeAndContents(listElementDictionary, List.of("Тестовый элемент 1", "Тестовый элемент 2"), 2);
-        //deleteElementInDictionary(dictionaryId, 200);
     }
 
     @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение справочника")
     @CleanupDictionaryAfter("DICT_ID")
     @AllureId("28449")
     @Owner("Soldatov")
@@ -61,5 +69,40 @@ public class DictionaryConstructorFormTests {
         deleteElementInDictionary(dictionaryId, 200);
         DictionaryModel listElementDictionary = getElementDictionary(dictionaryId, 200);
         checkDictionarySizeAndContents(listElementDictionary, List.of(), 0);
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение справочника")
+    @AllureId("21761")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @DisplayName("Добавить предельное кол-во символов в справочник")
+    @Description("Проверить, что при добавлении в справочник предельного кол-во символов(4001) выдает ошибку")
+    void checkAddCharacterLimitInDictionary() {
+        Integer id = getId("DICT_LIMIT_CHARACTER");
+        String dictionaryId = String.valueOf(id);
+        Element element1 = new Element(Arrays.asList(1, generateRandomString(4001), 1));
+        DictionaryModel invalidData = new DictionaryModel(
+                Arrays.asList("ID", "NAME", "ORD"),
+                List.of(element1)
+        );
+        BackendErrorResponse error = addElementInDictionaryAutotest(dictionaryId, invalidData, 500);
+        checkErrorMessage(error, "value too long for type character varying(4000)");
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение формы")
+    @AllureId("21610")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @DisplayName("Добавить отчет и кнопку")
+    @Description("Проверить, что в форму добавляется кнопка сохранить и данные из тестового справочника")
+    void checkAddButtonAndElementInForm() {
+        ConstructorFormSteps.getObjectVersionFormModel("2044");
+        ConstructorFormSteps.addButtonAndElementsToForm("2044", 200);
     }
 }
