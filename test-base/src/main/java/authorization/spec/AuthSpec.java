@@ -94,7 +94,7 @@ public class AuthSpec {
      */
     public static RequestSpecification givenAuthUserMultipart() {
         if (specAuthUserMultipart == null) {
-            specAuthUserMultipart  = createSpecForUser(AUTH_USER.getUserId())
+            specAuthUserMultipart = createSpecForUser(SERVICE_USER.getUserId())
                     .contentType(MULTIPART);
         }
         return given(specAuthUserMultipart);

@@ -1,4 +1,3 @@
-
 package data.enums;
 
 import org.slf4j.Logger;

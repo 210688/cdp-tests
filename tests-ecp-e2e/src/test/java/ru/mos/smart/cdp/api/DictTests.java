@@ -14,7 +14,6 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
-import java.io.IOException;
 
 import static api.steps.cdp.bus.BusApiSteps.checkErrorMessageDict;
 import static api.steps.cdp.bus.BusApiSteps.navigatorDirectoryViaThePOSTMethod;
@@ -117,7 +116,7 @@ public class DictTests {
             @Tag("flakyTest")})
     @DisplayName("Пакетный импорт справочников")
     @Description("Проверить, что справочник при пакетном импорте появляется в списках справочников")
-    void checkImportDictionariesFromArchive() throws IOException {
+    void checkImportDictionariesFromArchive() {
         String dictCode = "import_dictionary";
         String filePath = getDocumentValue("BATCH_IMPORT_DICTIONARY_RESPONSE");
         Response importDict = importBatchDictionary(new File(filePath), SC_OK);

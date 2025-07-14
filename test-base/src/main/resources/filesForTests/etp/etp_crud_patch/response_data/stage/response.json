@@ -1,1 +1,55 @@
+<<<<<<< HEAD
 {"version":"VERSION_6_1","service":"065304","documentType":{"code":"STATUS-FOR-PGU-V61","name":"Отправка статуса на ПГУ v6.1","typeClass":"ru.reinform.cdp.etp.model.StatusForPguDocumentV6_1","rootNodeClass":"ru.reinform.cdp.etp.status.v61.StatusForPGUV61Doc","schemaName":"StatusForPGUV6_1Document","virtual":false},"system":"RINRIF_IZS","note":"Сбор необходимых сведений посредством межведомственного взаимодействия.","serviceNumber":"0001-9300072-065304-0000084/23","ssoId":"a312f3ea-b455-25f7-ab43-b23ae4601597","statusCode":7704,"id":"560e2982-e00d-4fa2-8be6-bc35d320b73a","typeCode":"xmlStatusForPguEtpV6.1","statusForPguV6_1Doc":{"id":"560e2982-e00d-4fa2-8be6-bc35d320b73a","StatusForPGUV6_1":{"docHeader":{"SERVICE":"065304","DOC_ID":"9424fb84-2c4b-4d93-885a-48ec1b6470ca","PSO_DATE":"2023-10-02T15:20:38.9","ssoId":"a312f3ea-b455-25f7-ab43-b23ae4601597","SYSTEM":"RINRIF_IZS"},"CoordinateStatusMessage":{"CoordinateStatusDataMessage":{"ResponseDate":"2024-03-27T03:23:21.213","PlanDate":"2023-10-10T00:00:00","Status":{"StatusCode":7704,"StatusTitle":"Запрос сведений по МВ направлен","StatusDate":"2023-10-02T15:20:38.931"},"Responsible":{"LastName":"Автоматически","FirstName":"Автоматически","MiddleName":"Автоматически","JobTitle":"Автоматически"},"Note":"Сбор необходимых сведений посредством межведомственного взаимодействия.","ServiceNumber":"0001-9300072-065304-0000084/23","Department":null}}}}}
+=======
+{
+  "version": "VERSION_6_1",
+  "service": "065304",
+  "documentType": {
+    "code": "STATUS-FOR-PGU-V61",
+    "name": "Отправка статуса на ПГУ v6.1",
+    "typeClass": "ru.reinform.cdp.etp.model.StatusForPguDocumentV6_1",
+    "rootNodeClass": "ru.reinform.cdp.etp.status.v61.StatusForPGUV61Doc",
+    "schemaName": "StatusForPGUV6_1Document",
+    "virtual": false
+  },
+  "system": "RINRIF_IZS",
+  "note": "Сбор необходимых сведений посредством межведомственного взаимодействия.",
+  "serviceNumber": "0001-9300072-065304-0000084/23",
+  "ssoId": "a312f3ea-b455-25f7-ab43-b23ae4601597",
+  "statusCode": 7704,
+  "id": "560e2982-e00d-4fa2-8be6-bc35d320b73a",
+  "typeCode": "xmlStatusForPguEtpV6.1",
+  "statusForPguV6_1Doc": {
+    "id": "560e2982-e00d-4fa2-8be6-bc35d320b73a",
+    "StatusForPGUV6_1": {
+      "docHeader": {
+        "SERVICE": "065304",
+        "DOC_ID": "9424fb84-2c4b-4d93-885a-48ec1b6470ca",
+        "PSO_DATE": "2023-10-02T15:20:38.9",
+        "ssoId": "a312f3ea-b455-25f7-ab43-b23ae4601597",
+        "SYSTEM": "RINRIF_IZS"
+      },
+      "CoordinateStatusMessage": {
+        "CoordinateStatusDataMessage": {
+          "ResponseDate": "2024-03-27T03:23:21.213",
+          "PlanDate": "2023-10-10T00:00:00",
+          "Status": {
+            "StatusCode": 7704,
+            "StatusTitle": "Запрос сведений по МВ направлен",
+            "StatusDate": "2023-10-02T15:20:38.931"
+          },
+          "Responsible": {
+            "LastName": "Автоматически",
+            "FirstName": "Автоматически",
+            "MiddleName": "Автоматически",
+            "JobTitle": "Автоматически"
+          },
+          "Note": "Сбор необходимых сведений посредством межведомственного взаимодействия.",
+          "ServiceNumber": "0001-9300072-065304-0000084/23",
+          "Department": null
+        }
+      }
+    }
+  }
+}
+>>>>>>> 2eb91157c02441db16a1c067a2728244f78c55a3

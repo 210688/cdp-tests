@@ -54,7 +54,7 @@ public class RandomUtils {
     }
 
     public static String generateRandomString(int length) {
-        char[] chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray();
+        char[] chars = CHARACTERS.toCharArray();
         SecureRandom random = new SecureRandom();
         StringBuilder stringBuilder = new StringBuilder(length);
 

@@ -172,6 +172,7 @@ public class FileStoreSteps {
                     .queryParams(params)
                     .post("filestore" + createFileEndpoint)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(FilesInfoWrapperResponse.class);
@@ -186,6 +187,7 @@ public class FileStoreSteps {
                     .multiPart("metadata", fileAttributes, "application/json")
                     .get(FILESTORE_ENDPOINT.getUrl() + findFiles)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(FilesInfoWrapperResponse.class);
