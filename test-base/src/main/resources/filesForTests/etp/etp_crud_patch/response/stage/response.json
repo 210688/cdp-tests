@@ -1,7 +1,6 @@
 {
-  "service": "065304",
   "version": "VERSION_6_1",
-  "statusCode": 7704,
+  "service": "065304",
   "documentType": {
     "code": "STATUS-FOR-PGU-V61",
     "name": "Отправка статуса на ПГУ v6.1",
@@ -14,6 +13,7 @@
   "note": "Сбор необходимых сведений посредством межведомственного взаимодействия.",
   "serviceNumber": "0001-9300072-065304-0000084/23",
   "ssoId": "a312f3ea-b455-25f7-ab43-b23ae4601597",
+  "statusCode": 7704,
   "id": "560e2982-e00d-4fa2-8be6-bc35d320b73a",
   "typeCode": "xmlStatusForPguEtpV6.1",
   "statusForPguV6_1Doc": {

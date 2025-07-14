@@ -4,13 +4,11 @@ import io.restassured.response.Response;
 import models.cdp.smev.SmevModel;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.Endpoints.*;
 import static data.endpoints.SmevEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
-import static utils.FileUtils.readFileToString;
 import static utils.FileUtils.readStringFromFile;
 
 
