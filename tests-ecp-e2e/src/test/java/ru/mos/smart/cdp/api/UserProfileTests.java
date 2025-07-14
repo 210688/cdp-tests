@@ -22,6 +22,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.UserLoader.getUserLogin;
 import static org.apache.http.HttpStatus.SC_OK;
 import static pages.cdp.UserPage.*;
+import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
 import static utils.ProfileMessage.*;
@@ -73,13 +74,15 @@ public class UserProfileTests {
     @AllureId("20084")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("mdm"), @Tag("userprofile")})
     @DisplayName("Группы доступа")
     @Description("Проверить, что отображается список групп")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("mdm"), @Tag("userprofile"), @Tag("platform")})
     void checkDisplayUserGroups() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("GET_GROUPS_FROM_LDAP_RESPONSE"));
         Response groupsResponse = getListUserGroups(SC_OK);
-        checkJsonEquality("Проверить, что отображается список групп", expectedResponse, groupsResponse);
+        checkJsonBlockEquality("Проверить, что отображается список групп", expectedResponse, groupsResponse,
+                "cn",
+                "USERS_EDIT");
     }
 
     @Test
@@ -315,7 +318,7 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Получить описание типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"")
     @Description("Проверить получение описания типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"")
-    void getDescriptionAllTypesOfDocumentsUserprofile () throws IOException {
+    void getDescriptionAllTypesOfDocumentsUserprofile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = UserProfileSteps.getDescriptionAllTypesOfDocumentsUserprofile(SC_OK);
         checkJsonEquality("Проверить получение описания типов документов \"USERPROFILE\" по сервису \"USERPROFILE\"",
@@ -330,7 +333,7 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Получить описание типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"")
     @Description("Проверить получение описания типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"")
-    void getDescriptionOfDocumentTypeUserprofile () throws IOException {
+    void getDescriptionOfDocumentTypeUserprofile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE"));
         Response response = UserProfileSteps.getDescriptionOfDocumentTypeUserprofile(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"",

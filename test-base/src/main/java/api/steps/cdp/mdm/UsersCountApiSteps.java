@@ -13,7 +13,6 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.MdmEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static groovyjarjarantlr4.v4.runtime.misc.Utils.writeFile;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -522,6 +521,45 @@ public class UsersCountApiSteps {
             assertThat(actualResponse)
                     .as("Ожидаемое значение '%s', фактическое '%s' ", expectedResponse, actualResponse)
                     .isEqualTo(expectedResponse);
+        });
+    }
+
+    public static Response getUserByEmailAddress(String email, int httpStatusCode) {
+        return step("Получить пользователя по адресу электронной почты \"auto@krlb.ru\"", () -> {
+            String url = String.format("%s/", MDM_API_V2_USERS_USER_BY_EMAIL.getUrl() + email);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getUserByLoginTestRegression(String login, int httpStatusCode) {
+        return step("Получить пользователя по логину \"test_regression\"", () -> {
+            String url = String.format("%s/", MDM_API_V1_USERS_USER_LOGIN.getUrl() + login);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getUserByLoginTestRegressionV2(String login, int httpStatusCode) {
+        return step("Получить пользователя по логину \"test_regression\" v2", () -> {
+            String url = String.format("%s/", MDM_API_V2_USERS_USER_LOGIN.getUrl() + login);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 }

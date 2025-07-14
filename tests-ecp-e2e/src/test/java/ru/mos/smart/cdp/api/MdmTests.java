@@ -36,7 +36,7 @@ import static utils.FileUtils.readStringFromFile;
 @Story("MDM")
 public class MdmTests {
 
-    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
+    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "autotests24.xlsx";
 
     @Test
@@ -65,7 +65,7 @@ public class MdmTests {
     void queryApiV1StatsUsersCountWithEmptyFields() {
         MessageErrorUserRegistration errorMessage = UsersCountApiSteps
                 .getTheNumberOfUserCreationsForASpecifiedPeriodWithEmptyFields(SC_BAD_REQUEST);
-       UsersCountApiSteps.checkMessageFromServer(errorMessage, CREATE_DATE_FORM_REQUIRED.content); //TODO посмотреть ошибки
+        UsersCountApiSteps.checkMessageFromServer(errorMessage, CREATE_DATE_FORM_REQUIRED.content); //TODO посмотреть ошибки
     }
 
     @Test
@@ -458,6 +458,51 @@ public class MdmTests {
         String expectedResponse = "Europe/Moscow";
         Response response = UsersCountApiSteps.mainTechnicalSpecificationsOfTheSystemEuropeMoscow(SC_OK);
         UsersCountApiSteps.checkThatTheSystemSpecificationsArriveInTheEuropeMoscowFormat(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("23990")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить пользователя по адресу электронной почты \"auto@krlb.ru\"")
+    @Description("Проверить, что получаем нужного пользователя по электронной почте \"auto@krlb.ru\"")
+    void getUserByEmailAddress() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE"));
+        Response response = UsersCountApiSteps.getUserByEmailAddress("auto@krlb.ru", SC_OK);
+        checkJsonEquality("Проверить, что получаем нужного пользователя по электронной почте \"auto@krlb.ru\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24388")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить пользователя по логину \"test_regression\"")
+    @Description("Проверить, что получаем нужного пользователя по логину \"test_regression\"")
+    void getUserByLoginTestRegression() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_USER_LOGIN_RESPONSE"));
+        Response response = UsersCountApiSteps.getUserByLoginTestRegression("test_regression", SC_OK);
+        checkJsonEquality("Проверить, что получаем нужного пользователя по логину \"test_regression\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24401")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить пользователя по логину \"test_regression\" v2")
+    @Description("Проверить, что получаем нужного пользователя по логину \"test_regression\" v2")
+    void getUserByLoginTestRegressionV2() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V2_USERS_USER_LOGIN_RESPONSE"));
+        Response response = UsersCountApiSteps.getUserByLoginTestRegressionV2("test_regression", SC_OK);
+        checkJsonEquality("Проверить, что получаем нужного пользователя по логину \"test_regression\" v2",
+                expectedResponse, response);
     }
 }
 
