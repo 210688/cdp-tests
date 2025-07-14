@@ -154,7 +154,7 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-   // @Test
+    // @Test
     @Flaky
     @AllureId("20297")
     @Owner("Soldatov")
@@ -185,7 +185,7 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-   // @Test
+    // @Test
     @Flaky
     @AllureId("20290")
     @Owner("Soldatov")
@@ -408,7 +408,7 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-   // @Test
+    // @Test
     @Flaky
     @AllureId("20300")
     @Owner("Soldatov")
@@ -624,6 +624,21 @@ public class ReporterTests {
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE"));
         Response response = ReporterSteps.declinePhrases(SC_OK);
         checkJsonEquality("Проверить, что происходит конвертация словосочетания в заданном падеже",
+                expectedResponse,
+                response);
+    }
+
+    @Test
+    @AllureId("24882")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp"), @Tag("positive")})
+    @DisplayName("ФИО кратко")
+    @Description("Проверить, что приходит ФИО кратко")
+    void fullName() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE"));
+        Response response = ReporterSteps.fullName(SC_OK);
+        checkJsonEquality("Проверить, что приходит ФИО кратко",
                 expectedResponse,
                 response);
     }

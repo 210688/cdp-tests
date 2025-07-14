@@ -348,6 +348,8 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V2_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v2_users_user_login/stage/response.json");
         stageValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE", "filesForTests/access/access_request/stage/response.json");
         stageValues.put("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE", "filesForTests/orgprofile/orgprofile_get_orgprofiles_by_codes/stage/response.json");
+        stageValues.put("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST", "filesForTests/reporter/v1_morpher_abbr_fio/request.json");
+        stageValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -676,6 +678,8 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V2_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v2_users_user_login/preprod/response.json");
         preProdValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE", "filesForTests/access/access_request/preprod/response.json");
         preProdValues.put("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE", "filesForTests/orgprofile/orgprofile_get_orgprofiles_by_codes/preprod/response.json");
+        preProdValues.put("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST", "filesForTests/reporter/v1_morpher_abbr_fio/request.json");
+        preProdValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -968,6 +972,8 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V2_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v2_users_user_login/prod/response.json");
         prodValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE", "filesForTests/access/access_request/prod/response.json");
         prodValues.put("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE", "filesForTests/orgprofile/orgprofile_get_orgprofiles_by_codes/prod/response.json");
+        prodValues.put("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST", "filesForTests/reporter/v1_morpher_abbr_fio/request.json");
+        prodValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

@@ -381,4 +381,17 @@ public class ReporterSteps {
             return response;
         });
     }
+
+    public static Response fullName(int httpStatusCode) {
+        return step("ФИО кратко", () -> {
+            String filePath = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(filePath)
+                    .post(REPORTER_V1_MORPHER_ABBR_FIO.getUrl())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
