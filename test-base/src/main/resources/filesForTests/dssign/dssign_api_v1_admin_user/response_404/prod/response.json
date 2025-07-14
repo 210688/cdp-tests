@@ -1,0 +1,27 @@
+{
+  "exception": "ru.reinform.cdp.exception.RINotFoundException",
+  "message": "User not found: id=string!",
+  "stackTrace": [
+    "Exception ru.reinform.cdp.exception.RINotFoundException: User not found: id=string!",
+    "++  at ru.reinform.dss.modules.admin.user.AdminUserService.lambda$findById$1(AdminUserService.java:42)",
+    "--  at java.util.Optional.orElseThrow(Optional.java:290)",
+    "++  at ru.reinform.dss.modules.admin.user.AdminUserService.findById(AdminUserService.java:42)",
+    "++  at ru.reinform.dss.modules.admin.user.AdminUserService$$FastClassBySpringCGLIB$$11c476c7.invoke(<generated>)",
+    "...",
+    "--  at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:687)",
+    "++  at ru.reinform.dss.modules.admin.user.AdminUserService$$EnhancerBySpringCGLIB$$9b210b33.findById(<generated>)",
+    "++  at ru.reinform.dss.modules.admin.user.AdminUserController.findById(AdminUserController.java:45)",
+    "...",
+    "--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)",
+    "++  at ru.reinform.cdp.utils.rest.filter.ThreadLocalContextFilter.doFilterInternal(ThreadLocalContextFilter.java:70)",
+    "...",
+    "--  at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:334)",
+    "++  at ru.reinform.cdp.security.security.JwtAuthenticationFilter.successfulAuthentication(JwtAuthenticationFilter.java:75)",
+    "...",
+    "--  at java.lang.Thread.run(Thread.java:748)"
+  ],
+  "userMessages": [
+    "Получить пользователя по id: ресурс не найден",
+    "Пользователь не найден."
+  ]
+}
