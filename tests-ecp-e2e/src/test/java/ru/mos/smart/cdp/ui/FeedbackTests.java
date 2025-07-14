@@ -22,9 +22,7 @@ public class FeedbackTests extends CdpTestBase {
     @Owner("Soldatov")
     @Component("FEEDBACK")
     @OnPreprodAndStageOnly
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"), @Tag("feedback"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"), @Tag("feedback"), @Tag("platform")})
     @DisplayName("Возможность инициировать обращение в техническую поддержку.")
     @Description("Проверить, что отправляется письмо в тех поддержку")
     void SupportRequestForward() {

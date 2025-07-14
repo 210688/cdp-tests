@@ -592,9 +592,7 @@ public class FileStoreTest {
     @AllureId("24313")
     @Owner("Gordienko")
     @Layer("api")
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Переместить существующую папку в новую папку")
     @Description("Проверить, что происходит перемещение из папки \"ok\" в папку \"ok1\"")
     void moveFolderToAnotherFolder() throws IOException {

@@ -27,9 +27,7 @@ public class ElkTests {
     @Comment("Не работает на stage и preprod, заведен дефект")
     @Owner("Gordienko")
     @Layer("api")
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("positive"), @Tag("elk"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("miss"), @Tag("flaky")})
+    @Tags({@Tag("positive"), @Tag("elk"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("miss")})
     @DisplayName("Поиск идентификатора СУДИР (SSO ID) юр. лица или ИП по ИНН и ОГРН (ОГРНИП)")
     @Description("Проверить, что запрос отрабатывает код 200")
     void searchForTheSsOIdOfALegalEntity() {

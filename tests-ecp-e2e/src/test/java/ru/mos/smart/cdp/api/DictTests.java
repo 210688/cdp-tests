@@ -64,9 +64,7 @@ public class DictTests {
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform")})
     @DisplayName("Создание элемента справочника без обязательных полей")
     @Description("Проверить, что при создании элемента справочника, если не заполнены обязательные поля " +
             "в ответе на запрос придет сообщение об ошибке 'Атрибут обязателен к заполнению'")
@@ -86,9 +84,7 @@ public class DictTests {
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("positive"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("flaky")})
+    @Tags({@Tag("positive"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts")})
     @DisplayName("Добавление новой записи в справочник")
     @Description("Проверить, что новая запись после добавления в справочник  успешно удаляется")
     void createAndDeleteDictionaryItem() {
@@ -110,9 +106,7 @@ public class DictTests {
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("flaky")})
+    @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts")})
     @DisplayName("Пакетный импорт справочников")
     @Description("Проверить, что справочник при пакетном импорте появляется в списках справочников")
     void checkImportDictionariesFromArchive() throws IOException {

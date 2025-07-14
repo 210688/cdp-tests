@@ -104,9 +104,7 @@ public class AddressesTests {
     @AllureId("24947")
     @Owner("Gordienko")
     @Layer("api")
-    @Flaky
-    @Disabled ("Тест нестабилен")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Обновить данные документа \"647516004\"")
     @Description("Проверить, что обновляются данные документы \"647516004\" с value \"Тест\"")
     void updateDocumentData() throws IOException {

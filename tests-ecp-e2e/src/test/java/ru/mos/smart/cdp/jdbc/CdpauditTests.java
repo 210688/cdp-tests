@@ -21,9 +21,7 @@ public class CdpauditTests {
     @AllureId("20514")
     @Owner("Gordienko")
     @Layer("api")
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("cdpaudit"), @Tag("onlyStageAndPreprod"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("cdpaudit"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Работоспособность сервиса cdpaudit")
     @Description("Проверить, что присутствуют данные в БД cdpaudit")
     public void performanceOfTheCdpauditService() {

@@ -228,9 +228,7 @@ public class DictTests extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("flaky")})
+    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts")})
     @Component("Справочники")
     @DisplayName("Редактирование справочника без обязательных полей")
     @Description("Проверить, что при редактировании любого справочника, если не заполнить обязательные поля появляется всплывающее окно с ошибкой" +
@@ -321,10 +319,8 @@ public class DictTests extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Flaky
-    @Disabled("Тест нестабилен")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Создать справочник без обязательного поля \"Наименование справочника\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля" +

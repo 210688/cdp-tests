@@ -3,12 +3,9 @@ package api.steps.cdp2;
 import io.qameta.allure.Step;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
-import pages.cdp2.FormAddingGuPage;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static com.codeborne.selenide.Selenide.executeJavaScript;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -38,7 +35,6 @@ public class NavigatorCdp2Steps {
             checkStatusCode(response.statusCode(), httpStatusCode);
             List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
 
-            // Проверяем наличие нужного наименования
             assertThat("Ответ содержит 'Госуслуга для автотестов'",
                     allValues, hasItem("Госуслуга для автотестов"));
             return this;});

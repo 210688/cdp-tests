@@ -105,9 +105,7 @@ public class CreateAndCheckSignTests {
     @AllureId("20269")
     @Owner("Soldatov")
     @Layer("api")
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("flaky")})
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp")})
     @DisplayName("Проверить список ЭП файла")
     @Description("Проверить, что получаем список ЭП файла")
     void checkListSignFile() throws IOException {

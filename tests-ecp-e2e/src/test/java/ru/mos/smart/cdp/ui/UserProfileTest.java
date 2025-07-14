@@ -202,9 +202,8 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Flaky
     @Disabled("Заведен баг")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("platform"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"), @Tag("onlyStageAndPreprod"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("platform"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Создать бизнес-процесс с наименованием \"Автотест\"")
     @Description("Проверить, что бизнес-процесс с наименованием \"Автотест\" успешно создается и доступен к просмотру")
     void createABusinessProcess() {
@@ -241,9 +240,8 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Flaky
     @Disabled("Заведен баг")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform")})
     @DisplayName("Создать реестр информационных объектов при отсутствии обязательных полей")
     @Description("Проверить создание реестра информационных объектов, без одного обязательного поля")
     void createARegisterOfInformationObjectsInTheAbsenceOfMandatoryFields() {
@@ -304,9 +302,7 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform")})
     @DisplayName("Шаблон код процесса при создании бизнес-процесса")
     @Description("Проверить ошибку при заполнении кода процесса при создании бизнес-процесса не по шаблону")
     void processCodeTemplateWhenCreatingABusinessProcess() {
@@ -412,9 +408,7 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Kozlov")
     @Layer("ui")
     @UserParameter(1)
-    @Flaky
-    @Disabled("Заведен баг")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Открыть схему бизнес-процесса \"Предоставление прав доступа по заявке\"")
     @Description("Проверить, что открывается схема бизнес-процесса \"Предоставление прав доступа по заявке\"")
     void openTheBusinessProcessDiagramProvidingAccessRightsUponRequest() {

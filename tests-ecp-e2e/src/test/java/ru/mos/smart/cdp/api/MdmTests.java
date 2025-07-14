@@ -100,9 +100,7 @@ public class MdmTests {
     @AllureId("13798")
     @Owner("Soldatov")
     @Layer("api")
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("mdm")})
     @DisplayName("Проксирование запросов через gatekeeper извне для получения данных пользователя")
     @Description("Проверить, gatekeeper для проксирования запросов получения данных пользователя извне")
     void checkInfoUser() {

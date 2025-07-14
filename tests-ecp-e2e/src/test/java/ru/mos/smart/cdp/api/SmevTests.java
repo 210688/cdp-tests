@@ -80,11 +80,9 @@ public class SmevTests {
     @AllureId("24484")
     @Owner("Gordienko")
     @Layer("api")
-    @Flaky
-    @Disabled("Тест нестабилен")
     @DisplayName("Постраничный поиск запросов БР")
     @Description("Проверить, что приходят ответе документы из базового регистра")
-    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     void pageByPageSearchOfBrQueries() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_PAGE_RESPONSE"));
         Response response = SmevApiSteps.pageByPageSearchOfBrQueries("1", "1", "requestDate,desc", SC_OK);

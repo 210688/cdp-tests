@@ -18,9 +18,7 @@ public class CdpanalyticsTests {
     @AllureId("20676")
     @Owner("Gordienko")
     @Layer("api")
-    @Flaky
-    @Disabled("Тест нестабилен")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("cdpanalytics"), @Tag("onlyStageAndPreprod"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("cdpanalytics"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Работоспособность сервиса cdpanalytics")
     @Description("Проверить, что присутствуют данные в БД cdpanalytics")
     public void performanceOfTheCdpanalyticsService() {

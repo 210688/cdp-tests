@@ -28,8 +28,8 @@ public class MainPage {
         welcomeMessage.shouldHave(text("Добро пожаловать, Номоконов Семён Данилович!"));
     }
     @Step("Проверить приветственное сообщение после успешной авторизации")
-    public void checkVisibleMessageForNomokonov() {
-        welcomeMessage.shouldHave(text("Добро пожаловать, Семён Данилович!"),ofSeconds(15));
+    public void checkVisibleMessageForTestUser() {
+        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь !"),ofSeconds(15));
     }
 
     @Step("Проверить присутствие на главной странице бокового сайдбара содержащего в себе 'Главная, Госуслуги и функции, Информация и аналитика' ")

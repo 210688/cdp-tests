@@ -45,10 +45,8 @@ public class BpmTests {
     @AllureId("23915")
     @Owner("Gordienko")
     @OnPreprodAndStageOnly
-    @Flaky
-    @Disabled ("Тест нестабилен")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Взять задачу в работу")
     @Description("Проверить, что задача берётся в работу")
     void takeOnTheTask() throws IOException {

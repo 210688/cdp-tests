@@ -21,7 +21,7 @@ import static org.apache.http.HttpStatus.SC_OK;
 
 public class CdpTests extends Cdp2TestBase {
 
-    LoadTestUser user = new LoadTestUser(2);
+    LoadTestUser user = new LoadTestUser(3);
     //LoadTestUser.LoadTestUserCdpV2 user = new LoadTestUser.LoadTestUserCdpV2(1);
 
     @Test
@@ -86,7 +86,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
-                .checkVisibleMessageForNomokonov();
+                .checkVisibleMessageForTestUser();
         formAddingGuPage
                 .openFormAddingGuPage()
                 .shouldVisibleFormAddingGu()
@@ -98,13 +98,21 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldVisibleFormGuRegister()
                 .shouldExistCreatedGu()
                 .openCreatedGu()
-                .shouldVisibleTitleOfCreatedGu();
+                .shouldVisibleTitleOfCreatedGu()
+                .checkOfCreatedGuFields();
         formAddingGuPage
                 .openFormAddingGuPage()
                 .shouldVisibleFormAddingGu()
                 .chooseOfCreatedGu()
                 .checkOfCreateGu()
                 .changeOfCreatedGuFields();
+        formGuRegisterPage
+                .openFormGuRegisterPage()
+                .shouldVisibleFormGuRegister()
+                .shouldExistCreatedGu()
+                .openCreatedGu()
+                .shouldVisibleTitleOfCreatedGu()
+                .checkOfCreatedGuFields();
         navigatorCdp2Steps
                 .getListOfNameGuInDictionary(SC_OK);
         navigatorPage
