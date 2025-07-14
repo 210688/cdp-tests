@@ -7,6 +7,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import steps.ConstructorFormSteps;
 
 import java.util.Arrays;
 import java.util.List;
@@ -44,7 +45,6 @@ public class DictionaryConstructorFormTests {
         addElementInDictionaryAutotest(dictionaryId, dictionaryElementData, 200);
         DictionaryModel listElementDictionary = getElementDictionary(dictionaryId, 200);
         checkDictionarySizeAndContents(listElementDictionary, List.of("Тестовый элемент 1", "Тестовый элемент 2"), 2);
-        //deleteElementInDictionary(dictionaryId, 200);
     }
 
     @Test
@@ -90,6 +90,19 @@ public class DictionaryConstructorFormTests {
         );
         BackendErrorResponse error = addElementInDictionaryAutotest(dictionaryId, invalidData, 500);
         checkErrorMessage(error, "value too long for type character varying(4000)");
+    }
 
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение формы")
+    @AllureId("21610")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @DisplayName("Добавить отчет и кнопку")
+    @Description("Проверить, что в форму добавляется кнопка сохранить и данные из тестового справочника")
+    void checkAddButtonAndElementInForm() {
+        ConstructorFormSteps.getObjectVersionFormModel("2044");
+        ConstructorFormSteps.addButtonAndElementsToForm("2044", 200);
     }
 }

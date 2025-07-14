@@ -2,13 +2,14 @@ package steps;
 
 import io.qameta.allure.Param;
 import models.cdp.roles.RoleModelItem;
-import models.cdp.user.UserModelItem;
 import models.constructorForm.BackendErrorResponse;
 import models.constructorForm.FolderDto;
 import models.constructorForm.FormDto;
 import models.constructorForm.UserInfo;
+import models.constructorForm.permissions.PermissionsDtoItem;
 import models.dictionary.DictionaryModel;
 import models.user.LoadTestUser;
+import org.assertj.core.api.SoftAssertions;
 
 import java.text.MessageFormat;
 import java.util.List;
@@ -128,8 +129,6 @@ public class AssertionService {
 
     public static void checkErrorMessage(BackendErrorResponse errorResponse, String expectedMessage) {
         step(String.format("Проверить, что ошибка содержит сообщение '%s'", expectedMessage), () -> {
-            //PostgresErrorDetails errorDetails = errorResponse.getInnerException().getData();
-            //PostgresErrorDetails errorDetails = errorResponse.getMessage();
             assertThat(errorResponse.getInnerException().getData().getMessageText())
                     .overridingErrorMessage(
                             "Ожидалось сообщение об ошибке: [%s], но получено: [%s]",
@@ -137,6 +136,24 @@ public class AssertionService {
                             errorResponse
                     )
                     .contains(expectedMessage);
+        });
+    }
+
+    public static void checkContainsPermission(List<PermissionsDtoItem> items,
+                                               String expectedSubjectId, String expectedPermissions) {
+        step(String.format("Проверить, что ответ содержится subjectId='%s' и permissions='%s'",
+                expectedSubjectId, expectedPermissions), () -> {
+
+            boolean found = items.stream()
+                    .anyMatch(item ->
+                            expectedSubjectId.equals(item.getSubjectId()) &&
+                                    expectedPermissions.equals(item.getPermissions())
+                    );
+
+            assertThat(found)
+                    .overridingErrorMessage("Элемент с subjectId='%s' и permissions='%s' не найден в ответе",
+                            expectedSubjectId, expectedPermissions)
+                    .isTrue();
         });
     }
 
@@ -157,47 +174,32 @@ public class AssertionService {
         });
     }
 
-    public static void checkUserData(@Param(mode = HIDDEN) List<UserModelItem> actualUserInfo, String expectedUserName, String expectedEmail,
-                                     String expectedDisplayName, String expectedFirstName, String expectedLastName) {
+    public static void checkUserData(@Param(mode = HIDDEN) UserInfo actualUserInfo,
+                                     String expectedUserName, String expectedEmail,
+                                     String expectedLogin) {
 
-        step(format("Проверить данные пользователя %s и убедится, что пользователь есть в списке группы 'Эксплуатирующая организация'", expectedUserName), () -> {
-            UserModelItem foundUSer = actualUserInfo.stream()
-                    .filter(user -> user.getUserName().equals(expectedUserName))
-                    .findFirst()
-                    .orElseThrow(() -> new AssertionError(format("Пользователь с userName '%s' не найден", expectedUserName)));
+        step(String.format("Проверить данные пользователя %s", expectedUserName), () -> {
+            SoftAssertions soft = softAssertions();
 
-            softAssertions()
-                    .assertThat(foundUSer.getEmail())
+            soft.assertThat(actualUserInfo.getUserData().getName())
+                    .as("Ожидаемое имя пользователя %s, фактическое имя - %s",
+                            expectedUserName, actualUserInfo.getUserData().getName())
+                    .isEqualTo(expectedUserName);
+
+            soft.assertThat(actualUserInfo.getUserData().getLogin())
+                    .as("Ожидаемый логин для пользователя %s, фактический логин - %s",
+                            expectedLogin, actualUserInfo.getUserData().getLogin())
+                    .isEqualTo(expectedLogin);
+
+            soft.assertThat(actualUserInfo.getUserData().getEmail())
                     .as("Ожидаемая почта для пользователя %s - %s, фактическая почта - %s",
-                            expectedUserName, expectedEmail, foundUSer.getEmail())
+                            expectedUserName, expectedEmail, actualUserInfo.getUserData().getEmail())
                     .isEqualTo(expectedEmail);
 
-            softAssertions()
-                    .assertThat(foundUSer.getDisplayName())
-                    .as("Ожидаемое отображаемое имя - %s, фактическое отображаемое имя - %s",
-                            expectedDisplayName, foundUSer.getDisplayName())
-                    .isEqualTo(expectedDisplayName);
-
-            softAssertions()
-                    .assertThat(foundUSer.getFirstName())
-                    .as("Ожидаемое имя пользователя - %s, фактическое имя пользователя - %s",
-                            expectedFirstName, foundUSer.getFirstName())
-                    .isEqualTo(expectedFirstName);
-
-            softAssertions()
-                    .assertThat(foundUSer.getLastName())
-                    .as("Ожидаемая фамилия пользователя - %s, фактическая фамилия пользователя - %s",
-                            expectedLastName, foundUSer.getLastName())
-                    .isEqualTo(expectedLastName);
-
-            softAssertions()
-                    .assertThat(foundUSer.getIsEnabled())
-                    .as("Пользователь %s должен быть активным, фактическое значение - %s",
-                            expectedUserName, foundUSer.getIsEnabled())
-                    .isTrue();
-            assertAll();
+            soft.assertAll();
         });
     }
+
 
     public static void checkUserInGroup(@Param(mode = HIDDEN) List<RoleModelItem> actualLisUserAndGroup, String expectedName,
                                         String expectedGroupName) {

@@ -14,10 +14,7 @@ import java.util.concurrent.*;
 
 import static config.ConfigHelper.getWebUrl;
 import static io.restassured.RestAssured.given;
-import static io.restassured.http.ContentType.JSON;
 import static io.restassured.http.ContentType.URLENC;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
-import static java.util.concurrent.TimeUnit.SECONDS;
 
 /*
 Класс для получения cookie после авторизации на портале через логин и пароль
@@ -135,7 +132,6 @@ public class CookieAuthorization {
 
     private Map<String, String> createCommonHeaders() {
         Map<String, String> headers = new HashMap<>();
-        //headers.put("Namespace", "Main");
         headers.put("Cache-Control", "no-cache, no-store, must-revalidate");
         headers.put("Pragma", "no-cache");
         headers.put("Expires", "0");

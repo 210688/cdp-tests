@@ -8,14 +8,18 @@ import static java.lang.String.format;
 public enum ConstructorFormEndpoint {
     DELETE_FOLDER_ENDPOINT("app/cdpmain/repository/api/MetaObjects/"),
     DICTIONARY_ENDPOINT("app/cdpmain/dictionaries/v1/%s/values"),
+    FORM_MODEL_ENDPOINT("/app/cdpmain/cards/api/FormModel/%s"),
     GET_INSTANCE_ID_ENDPOINT("app/cdpmain/engine/api/Pivot/GetPivotInstanceWithOptions?id=%s"),
     CLOSE_INSTANCE_ENDPOINT("app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s"),
-    DOWNLOAD_FILE_ENDPOINT("app/cdpmain/filestorage/api/File"),
+    DOWNLOAD_FILE_ENDPOINT("app/cdpmain/filestorage/api/File/"),
     GET_ELEMENT_DICTIONARY("app/cdpmain/dictionaries/v1/%s/values" ),
     LCS_ENDPOINT("app/cdpmain/repository/api/MetaObjects"),
     USER_INFO_ENDPOINT("app/cdpmain/ecp-subjects/api/Authorization/UserInfo"),
     GET_USER_ROLES_ENDPOINT("app/cdpmain/ecp-subjects/api/Subjects/GetRoles"),
-    OPEN_FROM_BUILDER_CDPMAIN("/app/cdpmain/navigator/#/home");
+    GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID("app/cdpmain/repository/api/SubjectsPermissions/GetSubjectPermissionsByMetaObjectId?metaObjectId=%s"),
+    ADD_PERMISSIONS_SUBJECT_ENDPOINT("app/cdpmain/repository/api/SubjectsPermissions/AddSubjectsPermissions"),
+    DELETE_ALL_PERMISSIONS_SUBJECT_ENDPOINT("app/cdpmain/repository/api/SubjectsPermissions/ClearPermissions?metaObjectId=%s"),
+    OPEN_FROM_BUILDER_CDPMAIN("app/cdpmain/navigator/#/home");
 
     private final String url;
 
