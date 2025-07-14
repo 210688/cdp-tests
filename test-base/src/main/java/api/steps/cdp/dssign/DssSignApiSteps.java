@@ -202,11 +202,12 @@ public class DssSignApiSteps {
         });
     }
 
-    public static Response getUserByIds(String id, int httpStatusCode) {
+    public static Response getUserById(String id, int httpStatusCode) {
         return step("Получить пользователя по id", () -> {
             Response response = givenServiceUser()
                     .get(DSSSIGN_API_V1_ADMIN_USER_ID.getUrl() + id)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -279,7 +280,7 @@ public class DssSignApiSteps {
             return response;
         });
     }
-    public static Response getUserById(String id, int httpStatusCode) {
+    public static Response getUserByIds(String id, int httpStatusCode) {
         return step("Получить пользователя по id", () -> {
             Response response = givenServiceUser()
                     .get(DSSSIGN_API_V1_ADMIN_USER_DELETE.getUrl() + id)

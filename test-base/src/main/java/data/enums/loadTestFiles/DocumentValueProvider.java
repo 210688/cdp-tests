@@ -352,7 +352,7 @@ public class DocumentValueProvider {
         stageValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
         stageValues.put("DSSSIGN_API_V1_ADMIN_USER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_user/request/request.json");
         stageValues.put("DSSSIGN_API_V1_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
-        stageValues.put("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response_404/response.json");
+        stageValues.put("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response_404/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -685,7 +685,7 @@ public class DocumentValueProvider {
         preProdValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
         preProdValues.put("DSSSIGN_API_V1_ADMIN_USER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_user/request/request.json");
         preProdValues.put("DSSSIGN_API_V1_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
-        preProdValues.put("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response_404/response.json");
+        preProdValues.put("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response_404/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -982,7 +982,7 @@ public class DocumentValueProvider {
         prodValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
         prodValues.put("DSSSIGN_API_V1_ADMIN_USER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_user/request/request.json");
         prodValues.put("DSSSIGN_API_V1_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
-        prodValues.put("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response_404/response.json");
+        prodValues.put("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response_404/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
