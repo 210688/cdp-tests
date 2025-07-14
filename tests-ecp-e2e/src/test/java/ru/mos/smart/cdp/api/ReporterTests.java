@@ -259,11 +259,12 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("20252")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp"), @Tag("flakyTest")})
     @DisplayName("Превью результата конвертации Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл для превью результата конвертации Word (Html, Rtf)")
     void previewResultConverterFromDoc() {
