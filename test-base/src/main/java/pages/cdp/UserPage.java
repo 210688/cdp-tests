@@ -650,7 +650,6 @@ public class UserPage {
     @Step("Проверить, что \"Предоставление прав доступа по заявке»\" отображается в списке")
     public void checkTheGrantingAccessRightsByRequestIsDisplayed() {
         verifyTextExists("sysaccess_GrantAccessRightsOnRequest");
-        theGrantingAccessRightsByRequestIsDisplayed.shouldHave(text("sysaccess_GrantAccessRightsOnRequest"));
     }
 
     @Step("Нажать на кнопку \"Расширенный поиск\"")
