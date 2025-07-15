@@ -89,7 +89,7 @@ public class UserPage {
 
     @Step("Выполнить поиск пользователя с именем {login}")
     public UserPage searchUser(String login) {
-        searchUser.val(login).shouldBe(visible, ofSeconds(50)).pressEnter();
+        searchUser.val(login).shouldBe(visible, ofSeconds(30)).pressEnter();
         return this;
     }
 
@@ -114,7 +114,7 @@ public class UserPage {
 
     @Step("Проверить загрузку карточки пользователя {username}")
     public UserPage checkLoadCardUser(String username) {
-        $(byText(username)).shouldBe(visible, ofSeconds(85));
+        $(byText(username)).shouldBe(visible, ofSeconds(60));
         return this;
     }
 
@@ -126,7 +126,7 @@ public class UserPage {
 
     @Step("Проверить загрузку страницы Редактирование пользователя")
     public UserPage checkLoadEditUser() {
-        editCardUser.shouldBe(visible, ofSeconds(60));
+        editCardUser.shouldBe(visible, ofSeconds(50));
         return this;
     }
 
@@ -161,7 +161,7 @@ public class UserPage {
 
     @Step("Проверить сохранение новой организации в карточке пользователя")
     public UserPage checkOrganization(String organization) {
-        checkOrganization.shouldHave(text(organization), ofSeconds(75));
+        checkOrganization.shouldHave(text(organization), ofSeconds(60));
         return this;
     }
 
@@ -172,7 +172,7 @@ public class UserPage {
 
     @Step("Снять группу доступа с пользователя")
     public UserPage removeGroupUser() {
-        $(byText("DEMO_VIEW")).should(visible, ofSeconds((70))).click();
+        $(byText("DEMO_VIEW")).should(visible, ofSeconds((60))).click();
         $x("//button[contains(text(),'Сохранить изменения')]").click();
         return this;
     }
@@ -186,7 +186,7 @@ public class UserPage {
     @Step("Назначить группу доступа \"DEMO_VIEW\" пользователю")
     public UserPage addGroupUser() {
         $x("//button[contains(text(),'Все группы')]").should(enabled, ofSeconds(60)).click();
-        $(byText("DEMO_VIEW")).should(visible, ofSeconds((70))).click();
+        $(byText("DEMO_VIEW")).should(visible, ofSeconds((60))).click();
         $x("//button[contains(text(),'Сохранить изменения')]").click();
         return this;
     }
@@ -215,7 +215,7 @@ public class UserPage {
     public void checkBlockUser(String messageBlockUser) {
         step("Проверить, что учетная запись пользователя заблокирована", () -> {
             $("button[title='Разблокировать учетную запись']").should(visible, ofSeconds(180));
-            $(byText(messageBlockUser)).should(visible, ofSeconds(180));
+            $(byText(messageBlockUser)).should(visible, ofSeconds(120));
         });
     }
 
