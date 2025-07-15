@@ -567,7 +567,7 @@ public class MdmTests {
                 expectedResponse,
                 response,
                 "dn",
-                "ou=БСА Лужники,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
+                getDocumentValue("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN"));
     }
 }
 

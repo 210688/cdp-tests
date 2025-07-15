@@ -356,7 +356,8 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_USERS_DEVELOPER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_v1_users_organizations/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_GROUPS_LOGIN_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_groups/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_ORG_LOGIN_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_org/stage/response.json");
-        stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/response.json");
+        stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/stage/response.json");
+        stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=БСА Лужники,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -693,7 +694,8 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_USERS_DEVELOPER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_v1_users_organizations/preprod/response.json");
         preProdValues.put("MDM_API_V1_USERS_USER_GROUPS_LOGIN_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_groups/preprod/response.json");
         preProdValues.put("MDM_API_V1_USERS_USER_ORG_LOGIN_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_org/preprod/response.json");
-        preProdValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/response.json");
+        preProdValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/preprod/response.json");
+        preProdValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=БСА Лужники,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -994,7 +996,8 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_USERS_DEVELOPER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_v1_users_organizations/prod/response.json");
         prodValues.put("MDM_API_V1_USERS_USER_GROUPS_LOGIN_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_groups/prod/response.json");
         prodValues.put("MDM_API_V1_USERS_USER_ORG_LOGIN_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_org/prod/response.json");
-        prodValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/response.json");
+        prodValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/prod/response.json");
+        prodValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=Правительство Москвы,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
