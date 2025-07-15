@@ -133,6 +133,32 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static Response addConnectionAndSaveDictionary(String formId, int httpStatusCode) {
+        return step("Добавить соединение и сохранить справочник", () -> {
+            try {
+                String url = SAVE_OBJECT_ENDPOINT.getUrlNewValue(formId);
+                String template = readStringFromFile(getDocumentValueCF("ADD_CONNECTION_IN_EXTERNAL_DICTIONARY"));
+                String filledJson = template.replace("\"id\": \"__EXTERNAL_DICTIONARY__\"", "\"id\": " + formId);
+
+                ObjectMapper mapper = new ObjectMapper();
+                JsonNode jsonNode = mapper.readTree(filledJson);
+
+                Response response = authCookieConstructorForm
+                        .body(filledJson)
+                        .post(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+
     public Response deleteFolder(int folderId) {
         return step("Удаление папки", () ->
                 authCookieConstructorForm
@@ -233,7 +259,6 @@ public class ConstructorFormSteps {
                     .body(elementsAttribute)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

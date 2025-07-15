@@ -5,12 +5,11 @@ import models.user.LoadUserFromCdpV2;
 import org.slf4j.Logger;
 
 import java.net.URI;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
-import static config.ConfigHelper.getClientSecretCdpV2;
-import static config.ConfigHelper.getWebUrlCdpV2;
+import static config.ConfigHelper.*;
 import static io.restassured.RestAssured.given;
 import static io.restassured.http.ContentType.URLENC;
 import static java.util.Objects.requireNonNull;
@@ -18,20 +17,25 @@ import static org.slf4j.LoggerFactory.getLogger;
 
 public class CdpV2TokenProvider {
 
-    private static final Map<Integer, String> tokenCache = new HashMap<>();
+    private static final Map<Integer, String> tokenCache = new ConcurrentHashMap<>();
     private static final Logger logger = getLogger(CdpV2TokenProvider.class);
-    private static final String CLIENT_ID = "newsmart-client";
-    private static final String REALM = "newsmart-stage";
+    private static final String CLIENT_ID = getClientId();
+    private static final String REALM = getRealm();
     private static final String TOKEN_ENDPOINT = "/auth/realms/" + REALM + "/protocol/openid-connect/token";
 
-    public static String getBearerTokenForUserCdpV2(int userId) {
-        if (!tokenCache.containsKey(userId)) {
+    public static String getTokenForUserCdpV2(int userId) {
+        return "Bearer " + tokenCache.computeIfAbsent(userId, id -> {
+            logger.info("Токен для пользователя с ID {} не найден в кеше, загружаем", id);
+            return loadTokenForUser(id);
+        });
+    }
+/*        if (!tokenCache.containsKey(userId)) {
             tokenCache.put(userId, loadTokenForUser(userId));
         } else {
             logger.info("Возвращение существующего токена для пользователя с ID {}", userId);
         }
         return "Bearer " + tokenCache.get(userId);
-    }
+    }*/
 
     private static String loadTokenForUser(int userId) {
         logger.info("Загрузка пользователя с ID {}", userId);
@@ -70,7 +74,7 @@ public class CdpV2TokenProvider {
         try {
             URI authorizationUri = new URI(getWebUrlCdpV2() + TOKEN_ENDPOINT);
 
-            String accessToken = given()
+            return given()
                     .contentType(URLENC)
                     .body(data)
                     .when()
@@ -79,8 +83,6 @@ public class CdpV2TokenProvider {
                     .statusCode(200)
                     .extract()
                     .path("access_token");
-
-            return accessToken;
 
         } catch (Exception e) {
             logger.error("Ошибка при выполнении запроса авторизации", e);

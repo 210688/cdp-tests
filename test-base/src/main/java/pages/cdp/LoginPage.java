@@ -4,8 +4,9 @@ import authorization.CookieAuthorization;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Cookie;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import java.time.Duration;
 import java.util.Map;
 
 import static com.codeborne.selenide.Condition.text;
@@ -18,16 +19,15 @@ import static config.ConfigHelper.getWebUrl;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
-import static java.time.Duration.ofMinutes;
-import static java.time.Duration.ofSeconds;
 import static org.junit.jupiter.api.Assertions.fail;
-import static utils.TimeoutProviderForDifferentEnvironments.isProd;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 
 public class LoginPage {
     public static LoginSmsVerificationPage loginSmsVerificationPage = new LoginSmsVerificationPage();
+    private final Logger log = LoggerFactory.getLogger(LoginPage.class);
     private static final String redirectUrl = getWebUrl();
-    private static final int waitTime = isProd ? 90 : 80;
     private static final SelenideElement
             usernameInput = $("#username"),
             loginInput = $("#login"),
@@ -83,12 +83,12 @@ public class LoginPage {
 
     @Step("Проверить видимость логотипа на главной странице")
     public void checkLoadMainPage() {
-        logoMain.shouldBe(visible, ofSeconds(60));
+        logoMain.shouldBe(visible, defaultTimeout());
     }
 
     @Step("Проверить открытие попапа в двухфакторной авторизации")
     public void checkTheOpeningOfThePopupInTwoFactorAuthentication() {
-        popupInTwoFactorAuthentication.should(visible, ofSeconds(30));
+        popupInTwoFactorAuthentication.should(visible, defaultTimeout());
     }
 
     @Step("Нажать кнопку \"Выйти\" на главной странице")
@@ -104,7 +104,7 @@ public class LoginPage {
 
     @Step("Проверить сообщение об ошибке: {error}.")
     public void checkMessageWrongPasswordOrName(String error) {
-        wrongLoginOrPasswordSudir.shouldHave(text(error), ofSeconds(20));
+        wrongLoginOrPasswordSudir.shouldHave(text(error), defaultTimeout());
     }
 
     @Step("Проверить сообщение об ошибке: {error}")
@@ -125,24 +125,24 @@ public class LoginPage {
 
     @Step("Ввести логин")
     public void enterLoginCdp(String login) {
-        usernameInput.val(login);
+        usernameInput.shouldBe(visible, defaultTimeout()).val(login);
     }
 
     public static void enterPassword(String password) {
-        passwordInput.val(password);
+        passwordInput.shouldBe(visible, defaultTimeout()).val(password);
     }
 
     @Step("Нажать кнопку \"войти\" на странице входа по логину и паролю")
     public static void clickEnter() {
         submitButton.click();
         if (!checkErrorMessageDisplay()) {
-            sidebarSystemName.shouldBe(visible, ofMinutes(waitTime));
+            sidebarSystemName.shouldBe(visible, uiTimeout());
         }
     }
 
     @Step("Проверить отображение логотипа 'Правительство Москвы' на главной странице")
     public static void logoMainPageShouldVisible() {
-        sidebarSystemName.should(visible, ofMinutes(waitTime));
+        sidebarSystemName.should(visible, uiTimeout());
     }
 
     private static boolean checkErrorMessageDisplay() {
@@ -184,11 +184,47 @@ public class LoginPage {
 
     public void mainAuthWithLoginAndPassword(String login, String password) {
         step("Авторизоваться в УЗ", () -> {
-            enterButtonLoginAndPassword();
-            enterLoginCdp(login);
-            enterPassword(password);
-            clickEnter();
-            logoMainPageShouldVisible();
+            log.info("Нажимаем 'Вход по логину и паролю'");
+            try {
+                enterButtonLoginAndPassword();
+            } catch (Exception e) {
+                log.error("Ошибка при нажатии кнопки входа по логину и паролю", e);
+                throw e;
+            }
+
+            log.info("👤 Вводим логин: {}", login);
+            try {
+                enterLoginCdp(login);
+            } catch (Exception e) {
+                log.error("Ошибка при вводе логина", e);
+                throw e;
+            }
+
+            log.info("Вводим пароль");
+            try {
+                enterPassword(password);
+            } catch (Exception e) {
+                log.error("Ошибка при вводе пароля", e);
+                throw e;
+            }
+
+            log.info("➡Нажимаем кнопку 'Войти'");
+            try {
+                clickEnter();
+            } catch (Exception e) {
+                log.error("Ошибка при клике на 'Войти'", e);
+                throw e;
+            }
+
+            log.info("Проверяем, что логотип главной страницы виден");
+            try {
+                logoMainPageShouldVisible();
+            } catch (Exception e) {
+                log.error("Логотип не отобразился — возможно, авторизация не удалась", e);
+                throw e;
+            }
+
+            log.info("Успешная авторизация за пользователя: {}", login);
         });
     }
 

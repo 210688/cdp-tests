@@ -6,7 +6,7 @@ import io.qameta.allure.Step;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.switchTo;
-import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 
 /**
@@ -39,55 +39,55 @@ public class MapsPage {
     @Step("На карте 2D присутствует подложка")
     public void checkForMapsBox() {
         switchToWindow();
-        canvas.shouldBe(visible, ofSeconds(20));
+        canvas.shouldBe(visible, defaultTimeout());
     }
 
     @Step("На карте 2D присутствуют кнопки {expectedTexts}")
     public void checkInstrumentsMaps(String[] expectedTexts) {
         switchToWindow();
-        icon.should(visible, ofSeconds(30));
-        traffic.should(visible, ofSeconds(15));
-        pedestrian.should(visible, ofSeconds(15));
-        painting.should(visible, ofSeconds(15));
-        instruments.should(visible, ofSeconds(15));
-        legend.should(visible, ofSeconds(15));
-        info.should(visible, ofSeconds(15));
+        icon.should(visible, defaultTimeout());
+        traffic.should(visible, defaultTimeout());
+        pedestrian.should(visible, defaultTimeout());
+        painting.should(visible, defaultTimeout());
+        instruments.should(visible, defaultTimeout());
+        legend.should(visible, defaultTimeout());
+        info.should(visible, defaultTimeout());
     }
 
     @Step("На карте 2D присутствует поле адресного поиска")
     public void checkAddressSearch() {
         switchToWindow();
-        addressSearch.shouldBe(visible, ofSeconds(15));
+        addressSearch.shouldBe(visible, defaultTimeout());
     }
 
     @Step("На карте 2D присутствует поле поиска слоя")
     public void checkLayerSearch() {
         switchToWindow();
-        layerSearch.shouldBe(visible, ofSeconds(10));
+        layerSearch.shouldBe(visible, defaultTimeout());
     }
 
     @Step("Осуществляется поиск адреса на карте 2D")
     public void checkSearchAddresses() {
         switchToWindow();
-        addressSearch.setValue("улица Кузнецкий Мост").shouldBe(visible, ofSeconds(20));
+        addressSearch.setValue("улица Кузнецкий Мост").shouldBe(visible, defaultTimeout());
     }
 
     @Step("Наличие инструментов масштабирования: кнопок + и - на карте 2D")
     public void checkScalingTools() {
         switchToWindow();
-        plus.should(visible, ofSeconds(10));
-        minus.should(visible, ofSeconds(10));
+        plus.should(visible, defaultTimeout());
+        minus.should(visible, defaultTimeout());
     }
 
     @Step("Наличие инструмента Мое местоположение на карте 2D")
     public void checkMyLocationTool() {
         switchToWindow();
-        location.should(visible, ofSeconds(10));
+        location.should(visible, defaultTimeout());
     }
 
     @Step("Наличие инструмента Первоначальная позиция на карте 2D")
     public void checkInitialPositionTool() {
         switchToWindow();
-        $(("button[tooltip-right='Первоначальная позиция']")).should(visible, ofSeconds(15));
+        $(("button[tooltip-right='Первоначальная позиция']")).should(visible, defaultTimeout());
     }
 }

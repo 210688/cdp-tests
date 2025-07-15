@@ -5,6 +5,7 @@ import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.filestore.FileFolderData;
+import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
 import models.cdp.filestore.reporter.ConverterData;
 import models.cdp.filestore.reporter.ConverterDataSave;
 import models.cdp.filestore.reporter.ConverterDataSave.FilenetDestination;
@@ -14,13 +15,15 @@ import models.cdp.reporter.RequestParameter;
 import models.cdp.reporter.document.Documents;
 import models.cdp.reporter.fileInfo.FileInfoResponse;
 import models.cdp.reporter.gender.GenderModel;
-import models.cdp.reporter.pdf.*;
+import models.cdp.reporter.pdf.AddPdfPageNumberOrLabel;
+import models.cdp.reporter.pdf.PdfPageRequest;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
 import org.junit.jupiter.api.*;
 import pages.cdp.RequestReporter;
 import utils.FileDownloadManager;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.Map;
@@ -30,8 +33,7 @@ import static api.steps.cdp.reporter.ReporterSteps.*;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static helpers.filestore.FileStoreHelper.clearTempDirectory;
-import static helpers.filestore.FileStoreHelper.setFileIdRequestData;
+import static helpers.filestore.FileStoreHelper.*;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
@@ -42,6 +44,7 @@ import static utils.ErrorMessage.REPORTER_WORD_ERROR;
 import static utils.FileUtils.readStringFromFile;
 import static utils.MorpherDataUtils.createFioFromIofData;
 import static utils.MorpherDataUtils.createSpellNumberData;
+import static utils.RandomUtils.createTextFileWithContent;
 import static utils.RandomUtils.getRandomMenWord;
 
 @Epic("OASI")
@@ -278,8 +281,7 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("20272")
     @Owner("Soldatov")
     @Layer("api")
@@ -287,19 +289,31 @@ public class ReporterTests {
     @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     void checkCreateAddPdfPageNumberOrLabelFile() {
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "addPdfPageNumber.pdf");
+        FileFolderData defaultFolder = defaultFolderForTests();
+        File file = createTextFileWithContent(
+                TEMP_PATH,
+                "test_name",
+                "Пример добавления текста",
+                "pdf"
+        );
+        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+
+
+
+
+/*        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "addPdfPageNumber.pdf");
         PdfPageResponse pdfPageResponse = PdfPageResponse.builder()
                 .fontDefinition(FontDefinition.builder()
-                        .color("#0d0d0d")
-                        .family("times new roman")
-                        .size(12)
+                        .color("#3713e8")
+                        .family("arial")
+                        .size(1)
                         .style("NORMAL")
                         .build())
-                .pageNumberOrLabelTemplate("Страница 1 из 2")
+                .pageNumberOrLabelTemplate("Страница")
                 .position(Position.builder()
-                        .anchor("RIGHT_TOP")
-                        .marginX(30)
-                        .marginY(40)
+                        .anchor("LEFT_TOP")
+                        .marginX(5)
+                        .marginY(2)
                         .build())
                 .resFileName("addPdfPageNumber.pdf")
                 .skipFirstPages(0)
@@ -310,9 +324,33 @@ public class ReporterTests {
 
         Response response = previewResultAddPage(pdfPageResponse, SC_OK);
         downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkPdfFileContent("addPdfPageNumber.pdf", "Страница 1 из 2");
-        clearTempDirectory(TEMP_PATH);
+        //downloadManager.checkPdfFileContent("addPdfPageNumber.pdf", "Страница 1 из 2");
+        //clearTempDirectory(TEMP_PATH);*/
     }
+
+/*    @Test
+    @AllureId("20280")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @DisplayName("Создать новый файл в папке")
+    @Description("Проверить, что при отправке запроса в ответ приходят аттрибуты файла, 'id', 'имя' и 'размер'")
+    void createFileInFolder() {
+        final String NEW_FILE_RANDOM_NUMBER = generateUniqueFileNameForAutotest();
+        final int EXPECTED_FILE_SIZE = 12408;
+        FileFolderData defaultFolder = defaultFolderForTests();
+
+        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+        String fullFileId = getFileId(filesResponse);
+        String trimmedFileId = getTrimmedFileId(fullFileId);
+        FilesInfoWrapperResponse fileAttributes = findFileForParameters(defaultFolder);
+        checkAttributesFileInFolder(fileAttributes,
+                fullFileId,
+                NEW_FILE_RANDOM_NUMBER + ".docx",
+                EXPECTED_FILE_SIZE);
+        removeFileFromFolder(trimmedFileId);
+        clearTempDirectory(TEMP_PATH);
+    }*/
 
     //@Test
     @Flaky

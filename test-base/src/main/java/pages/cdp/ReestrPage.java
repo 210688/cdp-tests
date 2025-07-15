@@ -15,7 +15,7 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.step;
-import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class ReestrPage {
     private final SelenideElement
@@ -29,7 +29,7 @@ public class ReestrPage {
 
     @Step("Переход в реестр {registerName}")
     public void goToRegistry(RegistersList registerName) {
-        filter.should(visible, ofSeconds(20)).click();
+        filter.should(visible, defaultTimeout()).click();
         registryName.get(0).$("input").val(registerName.value());
         $(byText(registerName.value())).should(visible).click();
     }
@@ -48,7 +48,7 @@ public class ReestrPage {
 
     @Step("В реестре содержится поле для поиска")
     public void searchField() {
-        $(".search-form").$("input").shouldBe(visible, ofSeconds(15));
+        $(".search-form").$("input").shouldBe(visible, defaultTimeout());
     }
 
 

@@ -7,7 +7,8 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import static config.ConfigHelper.*;
+import static config.ConfigHelper.getWebUrl;
+import static config.ConfigHelper.projectConfig;
 
 
 public class DriverSelenoidConfig {
@@ -69,6 +70,9 @@ public class DriverSelenoidConfig {
         chromeOptions.addArguments("--disable-extensions");
         chromeOptions.addArguments("--start-maximized");
         chromeOptions.addArguments("--user-agent=" + DEFAULT_USER_AGENT);
+
+        //chromeOptions.setCapability("enableVNC", true);
+        //chromeOptions.setCapability("enableVideo", true);
 
         Configuration.browserCapabilities = chromeOptions;
         LOG.info("Настройка Chrome: {}", chromeOptions);
