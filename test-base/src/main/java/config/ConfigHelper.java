@@ -56,6 +56,14 @@ public class ConfigHelper {
         return appConfigCdpV2().clientSecretCdpV2();
     }
 
+    public static String getRealm() {
+        return appConfigCdpV2().realm();
+    }
+
+    public static String getClientId() {
+        return appConfigCdpV2().clientId();
+    }
+
     public static String getDbUrl() {
         return appconfig().dbUrl();
     }

@@ -24,6 +24,8 @@ public class DocumentValueProviderCF {
 
         Map<String, String> preProdValues = new HashMap<>();
         preProdValues.put("ADD_FORM_BUTTON_DOCUMENT", "filesForTests/constructor_form/add_button_in_form/preprod/form-template.json");
+        preProdValues.put("ADD_CONNECTION_IN_EXTERNAL_DICTIONARY", "filesForTests/constructor_form/add_connection/preprod/form-template.json");
+        preProdValues.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/response_templates/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 

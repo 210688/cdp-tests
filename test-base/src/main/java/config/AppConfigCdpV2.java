@@ -16,4 +16,10 @@ public interface AppConfigCdpV2 extends Config {
 
     @Key("environment")
     String environment();
+
+    @Key("realm")
+    String realm();
+
+    @Key("client.id")
+    String clientId();
 }
