@@ -601,5 +601,18 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getUserOrganizations(int httpStatusCode) {
+        return step("Получить организации пользователей", () -> {
+            String url = String.format("%s/", MDM_API_V1_USERS_USER_ORGANIZATIONS.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
