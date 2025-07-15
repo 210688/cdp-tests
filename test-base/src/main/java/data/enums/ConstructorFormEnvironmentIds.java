@@ -16,7 +16,8 @@ public class ConstructorFormEnvironmentIds {
                     "DICT_LIMIT_CHARACTER", 2028,
                     "ADD_DICT_BUTTON_AND_REPORT", 2042,
                     "DICT_ADD_USER", 2046,
-                    "CUT_ROWS", 2047
+                    "CUT_ROWS", 2047,
+                    "CONNECTION_DICTIONARY", 2063
 
             ),
             "PROD", Map.of(
