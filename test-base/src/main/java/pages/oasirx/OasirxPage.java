@@ -7,14 +7,13 @@ import helpers.AllureAttachments;
 import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
 
-import java.time.Duration;
 import java.util.List;
 
 import static com.codeborne.selenide.CollectionCondition.*;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
-import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 /**
  * Описание общих элементов подсистемы OASIRX.
@@ -53,7 +52,7 @@ public class OasirxPage {
         $(".form-control").val(originalText).pressEnter();
         String linkName = cardLinkElement.getAttribute("href");
         executeJavaScript("arguments[0].click();", (cardLinkElement));
-        $("h2").should(visible, ofSeconds(20)).shouldHave(text(originalText));
+        $("h2").should(visible, defaultTimeout()).shouldHave(text(originalText));
         assert linkName != null;
         AllureAttachments.attachScreenshot("Скриншот карточки");
     }
@@ -66,7 +65,7 @@ public class OasirxPage {
     }
 
     private void verifyTableHeadersMatchExpected(List<String> expectedHeaders) {
-        registryTableHeaders.shouldHave(texts(expectedHeaders), Duration.ofSeconds(15));
+        registryTableHeaders.shouldHave(texts(expectedHeaders), defaultTimeout());
     }
 
     private void attachScreenshot(Sidebar sidebarName) {

@@ -167,7 +167,6 @@ public class UserProfileTests {
     //@Test
     @Flaky
     @AllureId("23522")
-    @Comment("Через апи не получается сделать, разбираемся")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"), @Tag("platform"),
