@@ -5,12 +5,14 @@ import com.codeborne.selenide.SelenideElement;
 import data.enums.NamesOfFieldsInBpm;
 import io.qameta.allure.Step;
 
+import java.time.Duration;
+
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byName;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
-import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class BpmPage {
     private final ElementsCollection
@@ -92,7 +94,7 @@ public class BpmPage {
 
     @Step("Проверить загрузку страницы \"Задачи\"")
     public BpmPage checkTheLoadingOfTheTasksPage() {
-        loadingOfTheTasksPage.shouldHave(text("Все задачи"), ofSeconds(20));
+        loadingOfTheTasksPage.shouldHave(text("Все задачи"), defaultTimeout());
         return this;
     }
 
@@ -122,7 +124,7 @@ public class BpmPage {
 
     @Step("Ввести в поле причину")
     public BpmPage enterTheReasonInTheField(String text) {
-        reasonInTheField.setValue(text).shouldBe(visible, ofSeconds(20));
+        reasonInTheField.setValue(text).shouldBe(visible, defaultTimeout());
         return this;
     }
 
@@ -134,6 +136,6 @@ public class BpmPage {
 
     @Step("Проверить, что задача удалилась")
     public void checkThatTheTaskHasBeenDeleted() {
-        taskHasBeenDeleted.get(0).shouldNotHave(text("Согласовать заявку на аэрофотосъемку"), ofSeconds(30));
+        taskHasBeenDeleted.get(0).shouldNotHave(text("Согласовать заявку на аэрофотосъемку"), Duration.ofSeconds(30));
     }
 }

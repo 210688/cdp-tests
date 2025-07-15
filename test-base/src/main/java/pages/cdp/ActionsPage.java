@@ -11,7 +11,7 @@ import static com.codeborne.selenide.Selectors.byName;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static helpers.AllureAttachments.attachScreenshot;
-import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 /**
  * Страница Возможности
@@ -73,7 +73,7 @@ public class ActionsPage {
 
     @Step("Найти возможности \"{opportunitiesName}\" ")
     public ActionsPage searchOpportunities(OpportunityList opportunitiesName) {
-        filterButton.should(visible, ofSeconds(30)).click();
+        filterButton.should(visible, defaultTimeout()).click();
         inputOpportunities.val(opportunitiesName.value());
         return this;
     }

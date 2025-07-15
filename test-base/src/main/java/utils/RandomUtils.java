@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -173,7 +174,7 @@ public class RandomUtils {
 
         // Проверить существование директории если её нет то создаем
         File directory = new File(directoryPath);
-        if (!directory.exists())  {
+        if (!directory.exists()) {
             try {
                 Files.createDirectories(directory.toPath());
                 logger.info("Директория создана");
@@ -218,6 +219,53 @@ public class RandomUtils {
         String timestamp = now().format(TIMESTAMP_FORMATTER);
         String uuidPart = randomUUID().toString().substring(0, 4);
         return format("autotest_%s_%s", uuidPart, timestamp);
+    }
+
+    public static File createTextFileWithContent(String directoryPath, String fileName, String content, String fileExtension) {
+        if (!FILE_NAME_REGEX.matcher(fileName).matches()) {
+            throw new IllegalArgumentException("В имени файла содержатся недопустимые символы, создание файла невозможно: " + fileName);
+        }
+
+        if (content == null || content.isEmpty()) {
+            throw new IllegalArgumentException("Текст для записи в файл не должен быть пустым");
+        }
+
+        // Создание директории, если её нет
+        File directory = new File(directoryPath);
+        if (!directory.exists()) {
+            try {
+                Files.createDirectories(directory.toPath());
+                logger.info("Директория создана: {}", directoryPath);
+            } catch (IOException e) {
+                throw new IllegalStateException("Не удалось создать директорию: " + directoryPath, e);
+            }
+        } else if (!directory.isDirectory()) {
+            throw new IllegalArgumentException("Указанный путь не является директорией: " + directoryPath);
+        }
+
+        //Проверяем расширение файла
+        if (!fileExtension.startsWith(".")) {
+            fileExtension = "." + fileExtension;
+        }
+
+        //Полный путь до файла
+        Path filePath = Paths.get(directoryPath, fileName + fileExtension);
+        File file = filePath.toFile();
+
+        try {
+            if (file.createNewFile()) {
+                logger.info("Файл успешно создан: {}", filePath);
+                Files.writeString(filePath, content, StandardCharsets.UTF_8);
+                logger.info("В файл записано {} байт", content.getBytes(StandardCharsets.UTF_8).length);
+            } else {
+                logger.warn("Файл уже существует: {}", filePath);
+            }
+        } catch (IOException e) {
+            logger.error("Ошибка при создании или записи файла: {}", filePath, e);
+            throw new RuntimeException("Не удалось создать файл: " + filePath, e);
+        }
+
+        return file;
     }
 }
 

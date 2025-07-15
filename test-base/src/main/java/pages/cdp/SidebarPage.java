@@ -12,7 +12,7 @@ import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static io.qameta.allure.Allure.step;
-import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 /**
  * Описание навигатора.
@@ -32,7 +32,7 @@ public class SidebarPage {
     @Step("Раскрыть список \"{sidebarMenu}\"")
     public SidebarPage clickSidebarMenu(Sidebar sidebarMenu) {
         $$("#sidebar_menu>div").find(text(sidebarMenu.value()))
-                .should(visible, ofSeconds(10)).click();
+                .should(visible, defaultTimeout()).click();
         return this;
     }
 
@@ -43,7 +43,7 @@ public class SidebarPage {
         parentMenu
                 .sibling(0).$$("div.name")
                 .find(text(subMenuName.value()))
-                .shouldBe(visible, ofSeconds(10))
+                .shouldBe(visible, defaultTimeout())
                 .click();
         return this;
     }
@@ -51,7 +51,7 @@ public class SidebarPage {
 
     @Step("Проверить загрузку страницы пользователи")
     public void checkUserPageLoad(Sidebar user) {
-        $(".pull-left").shouldHave(text(user.value()));
+        $(".pull-left").shouldHave(text(user.value()), defaultTimeout());
     }
 
     @Step("Проверить наличие списка в меню 'Информация'")
@@ -131,7 +131,7 @@ public class SidebarPage {
                 .sibling(0)
                 .$$("div.name")
                 .find(text(subMenuName.value()))
-                .shouldBe(visible, ofSeconds(10))
+                .shouldBe(visible, defaultTimeout())
                 .click();
 
         PageChecker pageChecker = new PageChecker();

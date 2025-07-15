@@ -22,8 +22,8 @@ import static com.codeborne.selenide.Selenide.*;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
-import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class DictPage {
     static Logger logger = LoggerFactory.getLogger(DictPage.class);
@@ -83,13 +83,13 @@ public class DictPage {
 
 /*    @Step("Проверить загрузку страницы справочников")
     public DictPage checkDictsPageLoad(Sidebar dicts) {
-        $("h2").shouldHave(text(dicts.value()), Duration.ofSeconds(30));
+        $("h2").shouldHave(text(dicts.value()), Duration.defaultTimeout());
         return this;
     }*/
 
     @Step("Проверить загрузку страницы справочников")
     public DictPage checkDictsPageLoad() {
-        $(".table-responsive").shouldBe(visible, ofSeconds(80));
+        $(".table-responsive").shouldBe(visible, defaultTimeout());
         return this;
     }
 
