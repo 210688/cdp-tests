@@ -575,5 +575,18 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getUserGroups(String login, int httpStatusCode) {
+        return step("Получить группы пользователя", () -> {
+            String url = String.format("%s/", MDM_API_V1_USERS_USER_GROUPS_LOGIN.getUrl() + login);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

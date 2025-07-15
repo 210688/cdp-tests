@@ -520,6 +520,18 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем организации подрядчиков и подведомственных организаций",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24389")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить группы пользователя")
+    @Description("Проверить, что получаем группы пользователся по логину \"test_regression\"")
+    void getUserGroups() {
+        UsersCountApiSteps.getUserGroups("test_regression", SC_OK);
+    }
 }
 
 
