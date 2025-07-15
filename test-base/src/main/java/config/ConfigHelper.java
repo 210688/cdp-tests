@@ -38,8 +38,14 @@ public class ConfigHelper {
     public static String getFormAddingGuUrlCdp2() {
         return webConfig().formAddingGuUrlCdp2();
     }
+    public static String getFormAddingGfUrlCdp2() {
+        return webConfig().formAddingGfUrlCdp2();
+    }
     public static String getFormGuRegisterUrlCdp2() {
         return webConfig().formGuRegisterUrlCdp2();
+    }
+    public static String getFormGfRegisterUrlCdp2() {
+        return webConfig().formGfRegisterUrlCdp2();
     }
 
 

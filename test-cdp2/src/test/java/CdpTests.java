@@ -11,7 +11,6 @@ import utils.testBase.Cdp2TestBase;
 
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
-import static java.lang.Thread.sleep;
 import static org.apache.http.HttpStatus.SC_OK;
 
 
@@ -122,5 +121,54 @@ public class CdpTests extends Cdp2TestBase {
                 .searchOfDictGuInTree()
                 .openOfDictGuInSearchResult()
                 .checkAndDeleteDictGuInForCreatedGu();
+    }
+    @Test
+    @AllureId("28834")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Создание и редактирование госфункции")
+    @Description("Проверить успешное создание госфункции и возможность ее редактирования")
+    void checkCreateAndEditGovernmentFunction() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formAddingGfPage
+                .openFormAddingGfPage()
+                .shouldVisibleFormAddingGf()
+                .createTestGf()
+                .checkOfCreateGf()
+                .getListOfNameGfInDictionary();
+        formGfRegisterPage
+                .openFormGfRegisterPage()
+                .shouldVisibleFormGfRegister()
+                .shouldExistCreatedGf()
+                .openCreatedGf()
+                .shouldVisibleTitleOfCreatedGf()
+                .checkOfCreatedGfFields();
+        formAddingGfPage
+                .openFormAddingGfPage()
+                .shouldVisibleFormAddingGf()
+                .chooseOfCreatedGf()
+                .checkOfCreateGf()
+                .changeOfCreatedGfFields();
+        formGfRegisterPage
+                .openFormGfRegisterPage()
+                .shouldVisibleFormGfRegister()
+                .shouldExistCreatedGf()
+                .openCreatedGf()
+                .shouldVisibleTitleOfCreatedGf()
+                .checkOfCreatedGfFields();
+        navigatorCdp2Steps
+                .getListOfNameGfInDictionary(SC_OK);
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchOfDictGfInTree()
+                .openOfDictGfInSearchResult()
+                .checkAndDeleteDictGfInForCreatedGf();
     }
 }

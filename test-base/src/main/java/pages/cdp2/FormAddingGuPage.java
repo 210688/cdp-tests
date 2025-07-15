@@ -24,7 +24,6 @@ public class FormAddingGuPage {
             agencyOfGuField = $(byText("Укажите орган")),
             statusOfGuField = $(byText("Укажите статус госуслуги")),
             chooseStatusOfGuField = $(byText("Активен")),
-            filledFieldAgencyOfGu = $("a[text()='Правительство Москвы']"),
             chooseAgencyOfGuField = $(byText("Правительство Москвы")),
             legalBasisOfGuField = $("textarea[placeholder='Укажите правовые основания']"),
             resultProvisionOfGuField = $("textarea[placeholder='Укажите наименование результата']"),
@@ -45,12 +44,12 @@ public class FormAddingGuPage {
     static String valueOfresultProvision;
     static String valueOfCircleOfApplicants;
     static String valueOfRequestProvisionApplicant;
-    static String valueOFListOfGroundsForRefusalAcceptDocuments;
-    static String valueOFListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices;
-    static String valueOFAmountOfFeeChargedToTheApplicant;
-    static String valueOFOtherRequirements;
-    static String valueOFServiceProvisionPeriod;
-    static String valueOFRequiredListOfDocuments;
+    static String valueOfListOfGroundsForRefusalAcceptDocuments;
+    static String valueOfListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices;
+    static String valueOfAmountOfFeeChargedToTheApplicant;
+    static String valueOfOtherRequirements;
+    static String valueOfServiceProvisionPeriod;
+    static String valueOfRequiredListOfDocuments;
 
 
     @Step("Открыть страницу \"Добавление/изменение ГУ\"")
@@ -67,7 +66,7 @@ public class FormAddingGuPage {
 
     @Step("Ввести в поле \"Наименование государственной услуги\" наименование \"Госуслуга для автотестов\"")
     public FormAddingGuPage enterNameGu() {
-        guNameField.setValue(valueOfnameOfGu);
+        guNameField.setValue(values.getNameGu());
         return this;
     }
 
@@ -108,43 +107,43 @@ public class FormAddingGuPage {
 
     @Step("Ввести в поле \"Перечень оснований для отказа в приеме документов, необходимых для предоставления государственной услуги\" тестовое значение")
     public FormAddingGuPage enterListOfGroundsForRefusalAcceptDocuments() {
-        valueOFListOfGroundsForRefusalAcceptDocuments = values.getListOfGrounds();
-        listOfGroundsForRefusalAcceptDocumentsOfGuField.setValue(valueOFListOfGroundsForRefusalAcceptDocuments);
+        valueOfListOfGroundsForRefusalAcceptDocuments = values.getListOfGrounds();
+        listOfGroundsForRefusalAcceptDocumentsOfGuField.setValue(valueOfListOfGroundsForRefusalAcceptDocuments);
         return this;
     }
 
     @Step("Ввести в поле \"Перечень оснований для приостановления предоставления государственной услуги или отказа в предоставлении государственной услуги\" тестовое значение")
     public FormAddingGuPage enterListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices() {
-        valueOFListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices = values.getListOfGroundsForSuspension();
-        listOfGroundsForSuspensionOfProvisionOrRefusalPublicServicesOfGuField.setValue(valueOFListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices);
+        valueOfListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices = values.getListOfGroundsForSuspension();
+        listOfGroundsForSuspensionOfProvisionOrRefusalPublicServicesOfGuField.setValue(valueOfListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices);
         return this;
     }
 
     @Step("Ввести в поле \"Размер платы, взимаемой с заявителя при предоставлении государственной услуги, и способы ее взимания\" тестовое значение")
     public FormAddingGuPage enterAmountOfFeeChargedToTheApplicant() {
-        valueOFAmountOfFeeChargedToTheApplicant = values.getAmountOfFeecharged();
-        amountOfFeeChargedToTheApplicantOfGuField.setValue(valueOFAmountOfFeeChargedToTheApplicant);
+        valueOfAmountOfFeeChargedToTheApplicant = values.getAmountOfFeecharged();
+        amountOfFeeChargedToTheApplicantOfGuField.setValue(valueOfAmountOfFeeChargedToTheApplicant);
         return this;
     }
 
     @Step("Ввести в поле \"Иные требования к предоставлению государственной услуги\" тестовое значение")
     public FormAddingGuPage enterOtherRequirements() {
-        valueOFOtherRequirements = values.getOtherRequirements();
-        otherRequirementsOfGuField.setValue(valueOFOtherRequirements);
+        valueOfOtherRequirements = values.getOtherRequirements();
+        otherRequirementsOfGuField.setValue(valueOfOtherRequirements);
         return this;
     }
 
     @Step("Ввести в поле \"Срок предоставления государственной услуги\" срок в днях")
     public FormAddingGuPage enterServiceProvisionPeriod() {
-        valueOFServiceProvisionPeriod = values.getServiceProvisionPeriod();
-        serviceProvisionPeriodOfGuField.setValue(valueOFServiceProvisionPeriod);
+        valueOfServiceProvisionPeriod = values.getServiceProvisionPeriod();
+        serviceProvisionPeriodOfGuField.setValue(valueOfServiceProvisionPeriod);
         return this;
     }
 
     @Step("Ввести в поле \"Перечень документов, необходимых для предоставления государственной услуги\" тестовое значение")
     public FormAddingGuPage enterRequiredListOfDocuments() {
-        valueOFRequiredListOfDocuments = values.getRequiredListOfDocuments();
-        requiredListOfDocumentsOfGuField.setValue(valueOFRequiredListOfDocuments);
+        valueOfRequiredListOfDocuments = values.getRequiredListOfDocuments();
+        requiredListOfDocumentsOfGuField.setValue(valueOfRequiredListOfDocuments);
         return this;
     }
 

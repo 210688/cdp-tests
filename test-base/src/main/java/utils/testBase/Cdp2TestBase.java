@@ -19,7 +19,9 @@ public class Cdp2TestBase {
     public MainPage mainPage = new MainPage();
     public SidebarPage sidebarPage = new SidebarPage();
     public FormAddingGuPage formAddingGuPage = new FormAddingGuPage();
+    public FormAddingGfPage formAddingGfPage = new FormAddingGfPage();
     public FormGuRegisterPage formGuRegisterPage = new FormGuRegisterPage();
+    public FormGfRegisterPage formGfRegisterPage = new FormGfRegisterPage();
     public NavigatorCdp2Steps navigatorCdp2Steps = new NavigatorCdp2Steps();
     public NavigatorPage navigatorPage = new NavigatorPage();
 

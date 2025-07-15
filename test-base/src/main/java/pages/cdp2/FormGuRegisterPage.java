@@ -59,12 +59,12 @@ public class FormGuRegisterPage {
         filledGuCard.shouldHave(text(valueOfresultProvision));
         filledGuCard.shouldHave(text(valueOfCircleOfApplicants));
         filledGuCard.shouldHave(text(valueOfRequestProvisionApplicant));
-        filledGuCard.shouldHave(text(valueOFListOfGroundsForRefusalAcceptDocuments));
-        filledGuCard.shouldHave(text(valueOFListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices));
-        filledGuCard.shouldHave(text(valueOFAmountOfFeeChargedToTheApplicant));
-        filledGuCard.shouldHave(text(valueOFOtherRequirements));
-        filledGuCard.shouldHave(text(valueOFServiceProvisionPeriod));
-        filledGuCard.shouldHave(text(valueOFRequiredListOfDocuments));
+        filledGuCard.shouldHave(text(valueOfListOfGroundsForRefusalAcceptDocuments));
+        filledGuCard.shouldHave(text(valueOfListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices));
+        filledGuCard.shouldHave(text(valueOfAmountOfFeeChargedToTheApplicant));
+        filledGuCard.shouldHave(text(valueOfOtherRequirements));
+        filledGuCard.shouldHave(text(valueOfServiceProvisionPeriod));
+        filledGuCard.shouldHave(text(valueOfRequiredListOfDocuments));
         return this;
     }
 

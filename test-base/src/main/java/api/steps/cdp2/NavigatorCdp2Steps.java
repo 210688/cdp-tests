@@ -39,6 +39,21 @@ public class NavigatorCdp2Steps {
                     allValues, hasItem("Госуслуга для автотестов"));
             return this;});
     }
+    @Step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции")
+    public NavigatorCdp2Steps getListOfNameGfInDictionary(int httpStatusCode) {
+        return step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции", () -> {
+            Response response = RestAssured.given()
+                    .header("Authorization", "Bearer " + token)
+                    .when()
+                    .get("https://newsmart-stage.mos.ru/dictionaries/v1/164/values?attributes=NAME");
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
+
+            assertThat("Ответ содержит 'Госфункция для автотестов'",
+                    allValues, hasItem("Госфункция для автотестов"));
+            return this;});
+    }
     @Step("Проверка на наличие в списке наименований госуслуг в справочнике DICT_GU созданной госуслуги")
     public boolean checkCreatedGuInDictionary(int httpStatusCode) {
         Response response = RestAssured.given()
@@ -50,6 +65,18 @@ public class NavigatorCdp2Steps {
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
 
         return allValues.contains("Госуслуга для автотестов");
+    }
+    @Step("Проверка на наличие в списке наименований госфункций в справочнике DICT_GF созданной госфункции")
+    public boolean checkCreatedGfInDictionary(int httpStatusCode) {
+        Response response = RestAssured.given()
+                .header("Authorization", "Bearer " + token)
+                .when()
+                .get("https://newsmart-stage.mos.ru/dictionaries/v1/164/values?attributes=NAME");
+
+        checkStatusCode(response.statusCode(), httpStatusCode);
+        List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
+
+        return allValues.contains("Госфункция для автотестов");
     }
 /*    public FormAddingGuPage getListOfNameGuInDictionary() {
         return step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги", () -> {
