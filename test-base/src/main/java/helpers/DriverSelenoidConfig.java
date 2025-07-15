@@ -71,8 +71,8 @@ public class DriverSelenoidConfig {
         chromeOptions.addArguments("--start-maximized");
         chromeOptions.addArguments("--user-agent=" + DEFAULT_USER_AGENT);
 
-        chromeOptions.setCapability("enableVNC", true);
-        chromeOptions.setCapability("enableVideo", true);
+        //chromeOptions.setCapability("enableVNC", true);
+        //chromeOptions.setCapability("enableVideo", true);
 
         Configuration.browserCapabilities = chromeOptions;
         LOG.info("Настройка Chrome: {}", chromeOptions);
