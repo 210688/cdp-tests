@@ -10,7 +10,7 @@ import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byName;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
-import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class BpmPage {
     private final ElementsCollection
@@ -92,7 +92,7 @@ public class BpmPage {
 
     @Step("Проверить загрузку страницы \"Задачи\"")
     public BpmPage checkTheLoadingOfTheTasksPage() {
-        loadingOfTheTasksPage.shouldHave(text("Все задачи"), ofSeconds(20));
+        loadingOfTheTasksPage.shouldHave(text("Все задачи"), defaultTimeout());
         return this;
     }
 
@@ -122,7 +122,7 @@ public class BpmPage {
 
     @Step("Ввести в поле причину")
     public BpmPage enterTheReasonInTheField(String text) {
-        reasonInTheField.setValue(text).shouldBe(visible, ofSeconds(10));
+        reasonInTheField.setValue(text).shouldBe(visible, defaultTimeout());
         return this;
     }
 

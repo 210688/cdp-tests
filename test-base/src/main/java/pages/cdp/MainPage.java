@@ -11,7 +11,6 @@ import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.time.Duration;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
@@ -19,13 +18,11 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.step;
-import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static utils.TimeoutProviderForDifferentEnvironments.getTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class MainPage {
 
-    private static final Duration TIMEOUT = ofSeconds(10);
     static Logger logger = LoggerFactory.getLogger(MainPage.class);
 
 
@@ -64,20 +61,20 @@ public class MainPage {
 
     @Step("Проверить загрузку главной страницы")
     public MainPage waitForFormMainPage() {
-        blockNews.should(visible, TIMEOUT).shouldHave(text("Новости"));
+        blockNews.should(visible, defaultTimeout()).shouldHave(text("Новости"));
         attachScreenshot("Главная страница");
         return this;
     }
 
     @Step("Проверить отображение блока приветствие пользователя")
     public void checkLoadBlockFormWelcome() {
-        blockWelcome.should(visible, ofSeconds(20))
+        blockWelcome.should(visible, defaultTimeout())
                 .shouldHave(text("Здравствуйте"));
     }
 
     @Step("Проверить отображение блока  Информационные системы")
     public MainPage checkLoadBlockFormInformSystem() {
-        blockFormMainPage.should(visible, ofSeconds(30))
+        blockFormMainPage.should(visible, defaultTimeout())
                 .shouldHave(text("Информационные системы"));
         return this;
     }
@@ -86,17 +83,17 @@ public class MainPage {
     public MainPage addQuickLinksRegisters() {
         filter.click();
         sleep(20000);
-        $(".cellDiv.cell-text-ellipsis.cell-check").should(visible, getTimeout()).click();
+        $(".cellDiv.cell-text-ellipsis.cell-check").should(visible, defaultTimeout()).click();
         sleep(5000);
         return this;
     }
 
     @Step("Удалить реестры из блока избранные реестры на главной странице")
     public MainPage deleteQuickLinksRegister() {
-        filter.should(visible, ofSeconds(30)).click();
+        filter.should(visible, defaultTimeout()).click();
         sleep(20000);
-        $(".cellDiv.cell-text-ellipsis.cell-check").should(visible, getTimeout()).click();
-        sleep(5000);
+        $(".cellDiv.cell-text-ellipsis.cell-check").should(visible, defaultTimeout()).click();
+        sleep(20000);
         return this;
     }
 
@@ -110,12 +107,12 @@ public class MainPage {
     public void checkRegistersMainPage() {
         $("#sidebar_system-name").click();
         //$(".cell-text-ellipsis.hyperlinkCell").should(visible);
-        $("div[title='Адресный реестр']").should(visible, ofSeconds(30));
+        $("div[title='Адресный реестр']").should(visible, defaultTimeout());
     }
 
     @Step("Проверить отображение блока Новости")
     public MainPage checkLoadBlockFormNews() {
-        blockFormMainPage.should(visible, ofSeconds(20))
+        blockFormMainPage.should(visible, defaultTimeout())
                 .shouldHave(text("Новости"));
         return this;
     }
@@ -134,7 +131,7 @@ public class MainPage {
 
     @Step("Проверить отображение блока Реестры в избранном на главной странице")
     public void checkLoadBlockFormRegisterInFavorites() {
-        blockFormMainPage.should(visible, ofSeconds(20));
+        blockFormMainPage.should(visible, defaultTimeout());
     }
 
     @Step("Добавить реестры в блок Избранные реестры")
@@ -145,20 +142,20 @@ public class MainPage {
 
     @Step("Проверить отображение блока Возможностей в избранном")
     public void checkLoadBlockFormOpportunitiesInFavorites() {
-        blockFormMainPage.should(visible, ofSeconds(20))
+        blockFormMainPage.should(visible, defaultTimeout())
                 .shouldHave(text("Возможностей в избранном — 2"));
     }
 
     @Step("Проверить доступность всплывающего окна с сообщением Пользователь не имеет прав Read на объект репозитория" +
             " с идентификатором 201")
     public void checkMessageErrorMainPage() {
-        $("#toast-container").should(visible, ofSeconds(20))
+        $("#toast-container").should(visible, defaultTimeout())
                 .shouldHave(text("Пользователь не имеет прав Read на объект репозитория"));
     }
 
     @Step("Проверить отображение блока  Быстрые ссылки")
     public MainPage checkLoadBlockFormQuickLinks() {
-        $x("//h4[contains(text(),'Быстрые ссылки')]").shouldBe(visible, ofSeconds(15));
+        $x("//h4[contains(text(),'Быстрые ссылки')]").shouldBe(visible, defaultTimeout());
         return this;
     }
 
@@ -298,23 +295,23 @@ public class MainPage {
 
     @Step("Заполнить поле \"Наименование\"")
     public MainPage renameTheNameField(QuickLinksBlock quickLinksBlock) {
-        nameInput.shouldBe(visible, TIMEOUT)
+        nameInput.shouldBe(visible, defaultTimeout())
                 .doubleClick();
 
-        enterName.shouldBe(editable, TIMEOUT)
+        enterName.shouldBe(editable, defaultTimeout())
                 .setValue(quickLinksBlock.getValue())
                 .pressEnter();
 
-        enterName.shouldBe(disappear, Duration.ofSeconds(3));
+        enterName.shouldBe(disappear, defaultTimeout());
 
         return this;
     }
 
     @Step("Заполнить поле \"Ссылка\"")
     public MainPage renameTheLinkField(QuickLinksBlock quickLinksBlock) {
-        nameLink.shouldBe(visible, TIMEOUT)
+        nameLink.shouldBe(visible, defaultTimeout())
                 .doubleClick();
-        enterLink.shouldBe(editable, TIMEOUT)
+        enterLink.shouldBe(editable, defaultTimeout())
                 .setValue(quickLinksBlock.getValue())
                 .pressEnter();
         return this;
