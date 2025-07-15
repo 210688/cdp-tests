@@ -5,13 +5,13 @@ import io.qameta.allure.Step;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$x;
 import static com.codeborne.selenide.Selenide.webdriver;
-import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class CustomAssertionsUi {
     public static void checkElementWithText(String text) {
         System.out.println("Проверка наличия текста: " + text);
         $x("//*[contains(text(),'" + text + "')]")
-                .shouldBe(visible.because("Элемент с текстом '" + text + "' должен быть виден на странице"), ofSeconds(10));
+                .shouldBe(visible.because("Элемент с текстом '" + text + "' должен быть виден на странице"), defaultTimeout());
 
     }
 

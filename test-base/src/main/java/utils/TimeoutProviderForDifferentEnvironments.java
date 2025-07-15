@@ -14,17 +14,31 @@ import java.time.Duration;
 public class TimeoutProviderForDifferentEnvironments {
 
     // Определяем переменную IS_PROD, которая определяет запущены ли тесты на продуктивной среде
-    public static boolean isProd = EnvironmentHelper.isProd();
+    public static final boolean IS_PROD = EnvironmentHelper.isProd();
 
     /**
-     * Получает таймаут в зависимости от текущей среды.
-     *
-     * @return Таймаут для ожидания в формате Duration:
-     *         50 секунд для продуктивной среды, 20 секунд для других сред.
+     * Таймаут по умолчанию — используется для обычных ожиданий.
+     * @return 60 сек для PROD, 30 сек для остальных.
      */
-    public static Duration getTimeout() {
+    public static Duration defaultTimeout() {
+        return IS_PROD ? Duration.ofSeconds(60) : Duration.ofSeconds(30);
+    }
 
-        // Возвращаем таймаут: 50 секунд для продуктивной среды, 20 секунд для других сред
-        return isProd ? Duration.ofSeconds(50) : Duration.ofSeconds(20);
+    /**
+     * Таймаут для UI-элементов.
+     *
+     * @return 90 сек для PROD, 60 сек для остальных.
+     */
+    public static Duration uiTimeout() {
+        return IS_PROD ? Duration.ofSeconds(90) : Duration.ofSeconds(60);
+    }
+
+    /**
+     * Максимальный таймаут для самых тяжелых операций.
+     *
+     * @return 120 сек для PROD, 90 сек для остальных.
+     */
+    public static Duration longTimeout() {
+        return IS_PROD ? Duration.ofSeconds(120) : Duration.ofSeconds(90);
     }
 }

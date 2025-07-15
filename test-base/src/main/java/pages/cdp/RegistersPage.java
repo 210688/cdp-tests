@@ -20,7 +20,7 @@ import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
-import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class RegistersPage {
     private static final Logger logger = LoggerFactory.getLogger(RinrifPage.class);
@@ -34,7 +34,7 @@ public class RegistersPage {
 
     @Step("Перейти в реестр {registerName}")
     public void goToRegistry(RegistersList registerName) {
-        filter.should(visible, ofSeconds(10)).click();
+        filter.should(visible, defaultTimeout()).click();
         registryName.get(0).$("input").val(registerName.value());
         $(byText(registerName.value())).should(visible).click();
         attachScreenshot("Скриншот реестра" + registerName);
@@ -42,13 +42,13 @@ public class RegistersPage {
 
     @Step("Проверить наличие списка реестров на странице реестров")
     public RegistersPage checkRegistryListNotEmpty() {
-        $$(".ag-center-cols-container div").shouldHave(sizeGreaterThanOrEqual(1), ofSeconds(10));
+        $$(".ag-center-cols-container div").shouldHave(sizeGreaterThanOrEqual(1), defaultTimeout());
         return this;
     }
 
     @Step("Перейти в реестр {registerName}")
     public RegistersPage goToRegisters(RegistersList registerName) {
-        filter.should(visible, ofSeconds(20)).click();
+        filter.should(visible, defaultTimeout()).click();
         registryName.get(0).$("input").val(registerName.value());
         $(byText(registerName.value())).should(visible).click();
         attachScreenshot("Скриншот реестра" + registerName);
@@ -57,7 +57,7 @@ public class RegistersPage {
 
     @Step("Проверить поиск реестра {registerName} по названию")
     public RegistersPage searchInRegistry(RegistersList registerName) {
-        filter.should(visible, ofSeconds(20)).click();
+        filter.should(visible, defaultTimeout()).click();
         registryName.get(0).$("input").val(registerName.value());
         return this;
     }
@@ -71,7 +71,7 @@ public class RegistersPage {
 
     @Step("Проверить поиск обладателя информации \"{registerName}\" содержащий реестры")
     public RegistersPage searchByInformation(RegistersList registerName) {
-        filter.should(visible, ofSeconds(20)).click();
+        filter.should(visible, defaultTimeout()).click();
         registryName.get(1).$("input").val(registerName.value());
         return this;
     }

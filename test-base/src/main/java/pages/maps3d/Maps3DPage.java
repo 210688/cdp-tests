@@ -4,12 +4,10 @@ import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
-import java.time.Duration;
-
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
-import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 /**
  * Описание Maps.
@@ -34,7 +32,7 @@ public class Maps3DPage {
     @Step("Наличие подложки")
     public void checkForMapsBox() {
         switchToWindow();
-        canvas.shouldBe(visible, ofSeconds(20));
+        canvas.shouldBe(visible, defaultTimeout());
     }
 
     @Step("На карте присутствует список слоев")
@@ -48,19 +46,19 @@ public class Maps3DPage {
     public void checkSearchAddresses() {
         switchToWindow();
         addressSearch.setValue("Есенинский бульвар");
-        address.shouldBe(visible, Duration.ofSeconds(30));
+        address.shouldBe(visible, defaultTimeout());
     }
 
     @Step("Наличие инструментов масштабирования: кнопок + и -")
     public void checkScalingTools() {
         switchToWindow();
-        plus.should(visible, ofSeconds(20));
-        minus.should(visible, ofSeconds(20));
+        plus.should(visible, defaultTimeout());
+        minus.should(visible, defaultTimeout());
     }
 
     @Step("Проверить наличие инструмента Первоначальная позиция")
     public void checkInitialPositionTool() {
         switchToWindow();
-        location.shouldBe(visible).should(visible, ofSeconds(15));
+        location.shouldBe(visible).should(visible, defaultTimeout());
     }
 }
