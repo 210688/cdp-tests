@@ -93,7 +93,7 @@ public class MainPage {
 
     @Step("Удалить реестры из блока избранные реестры на главной странице")
     public MainPage deleteQuickLinksRegister() {
-        filter.should(visible, ofSeconds(40)).click();
+        filter.should(visible, ofSeconds(30)).click();
         sleep(20000);
         $(".cellDiv.cell-text-ellipsis.cell-check").should(visible, getTimeout()).click();
         sleep(5000);
@@ -110,7 +110,7 @@ public class MainPage {
     public void checkRegistersMainPage() {
         $("#sidebar_system-name").click();
         //$(".cell-text-ellipsis.hyperlinkCell").should(visible);
-        $("div[title='Адресный реестр']").should(visible, ofSeconds(40));
+        $("div[title='Адресный реестр']").should(visible, ofSeconds(30));
     }
 
     @Step("Проверить отображение блока Новости")
@@ -152,7 +152,7 @@ public class MainPage {
     @Step("Проверить доступность всплывающего окна с сообщением Пользователь не имеет прав Read на объект репозитория" +
             " с идентификатором 201")
     public void checkMessageErrorMainPage() {
-        $("#toast-container").should(visible, ofSeconds(40))
+        $("#toast-container").should(visible, ofSeconds(20))
                 .shouldHave(text("Пользователь не имеет прав Read на объект репозитория"));
     }
 

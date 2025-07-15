@@ -147,7 +147,7 @@ public class RegistrationPage {
 
     @Step("Проверить отображение информации о пользователе {fio}")
     public RegistrationPage checkInfoUser(String fio) {
-        $(byText(fio)).should(visible, ofSeconds(35));
+        $(byText(fio)).should(visible, ofSeconds(20));
         return this;
     }
 
@@ -158,43 +158,43 @@ public class RegistrationPage {
 
     @Step("Проверить, что \"логин\" пользователя отображается в профиле пользователя")
     public RegistrationPage checkLoginUserInProfile(String login) {
-        $(byText(login)).should(visible, ofSeconds(90));
+        $(byText(login)).should(visible, ofSeconds(20));
         return this;
     }
 
     @Step("Проверить, что \"ФИО\" пользователя отображается в профиле пользователя")
     public void checkFioUserInProfile(String fio) {
-        $(byText(fio)).should(visible, ofSeconds(90));
+        $(byText(fio)).should(visible, ofSeconds(20));
     }
 
     @Step("Проверить, что \"СНИЛС\" пользователя отображается в профиле пользователя")
     public void checkSnilsUserInProfile(String snils) {
-        $(byText(snils)).should(visible, ofSeconds(90));
+        $(byText(snils)).should(visible, ofSeconds(20));
     }
 
     @Step("Проверить, что \"должность\" пользователя отображается в профиле пользователя")
     public void checkJobUserInProfile(String job) {
-        $(byText(job)).should(visible, ofSeconds(90));
+        $(byText(job)).should(visible, ofSeconds(20));
     }
 
     @Step("Проверить, что \"эл. почта\" пользователя отображается в профиле пользователя")
     public void checkEmailUserInProfile(String mail) {
-        $(byText(mail)).should(visible, ofSeconds(90));
+        $(byText(mail)).should(visible, ofSeconds(20));
     }
 
     @Step("Проверить, что \"телефон\" пользователя отображается в профиле пользователя")
     public void checkPhoneUserInProfile(String phone) {
-        $(byText(phone)).should(visible, ofSeconds(90));
+        $(byText(phone)).should(visible, ofSeconds(20));
     }
 
     @Step("Проверить, что \"организация\" пользователя отображается в профиле пользователя")
     public void checkOrganizationUserInProfile(String organization) {
-        $(byText(organization)).should(visible, ofSeconds(90));
+        $(byText(organization)).should(visible, ofSeconds(20));
     }
 
     @Step("Проверить сообщение: {error}")
     public void checkErrorMessage(String error) {
-        regErrorMessage.shouldHave(text(error));
+        regErrorMessage.shouldHave(text(error), ofSeconds(20));
     }
 
 }

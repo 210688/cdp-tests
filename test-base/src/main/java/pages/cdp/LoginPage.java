@@ -5,7 +5,6 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Cookie;
 
-import java.time.Duration;
 import java.util.Map;
 
 import static com.codeborne.selenide.Condition.text;
@@ -83,7 +82,7 @@ public class LoginPage {
 
     @Step("Проверить видимость логотипа на главной странице")
     public void checkLoadMainPage() {
-        logoMain.shouldBe(visible, ofSeconds(60));
+        logoMain.shouldBe(visible, ofSeconds(30));
     }
 
     @Step("Проверить открытие попапа в двухфакторной авторизации")
