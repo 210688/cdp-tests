@@ -529,8 +529,11 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить группы пользователя")
     @Description("Проверить, что получаем группы пользователся по логину \"test_regression\"")
-    void getUserGroups() {
-        UsersCountApiSteps.getUserGroups("test_regression", SC_OK);
+    void getUserGroups() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_USER_GROUPS_LOGIN_RESPONSE"));
+        Response response = UsersCountApiSteps.getUserGroups("test_regression", SC_OK);
+        checkJsonEquality("Проверить, что получаем группы пользователся по логину \"test_regression\"",
+                expectedResponse, response);
     }
 }
 
