@@ -535,6 +535,21 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем группы пользователся по логину \"test_regression\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24391")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить подразделение/организацию пользователя")
+    @Description("Проверить, что получаем подразделение/организацию пользователя \"test_regression\"")
+    void getUsersDepartmentOrganization() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_USER_ORG_LOGIN_RESPONSE"));
+        Response response = UsersCountApiSteps.getUsersDepartmentOrganization("test_regression", SC_OK);
+        checkJsonEquality("Проверить, что получаем подразделение/организацию пользователя \"test_regression\"",
+                expectedResponse, response);
+    }
 }
 
 
