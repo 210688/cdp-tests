@@ -36,7 +36,6 @@ public class RunTestOnUserExtension implements BeforeEachCallback {
 
             //Открытие login-страницы
             String url = getWebSecureUrl();
-            log.info("Открываем login-страницу: {}", url);
             LoginPage loginPage = open(url, LoginPage.class);
 
             log.info("Страница входа открыта. Выполняем логин в систему...");
