@@ -22,8 +22,7 @@ import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static utils.CustomAssertionsUi.verifyTextExists;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 
 public class UserPage {
@@ -127,7 +126,7 @@ public class UserPage {
 
     @Step("Проверить загрузку страницы Редактирование пользователя")
     public UserPage checkLoadEditUser() {
-        editCardUser.shouldBe(visible, defaultTimeout());
+        editCardUser.shouldBe(visible, uiTimeout());
         return this;
     }
 
@@ -162,7 +161,7 @@ public class UserPage {
 
     @Step("Проверить сохранение новой организации в карточке пользователя")
     public UserPage checkOrganization(String organization) {
-        checkOrganization.shouldHave(text(organization), defaultTimeout());
+        checkOrganization.shouldHave(text(organization), uiTimeout());
         return this;
     }
 
