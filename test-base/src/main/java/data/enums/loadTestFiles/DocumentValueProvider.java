@@ -352,6 +352,7 @@ public class DocumentValueProvider {
         stageValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
         stageValues.put("DSSSIGN_API_V1_ADMIN_USER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_user/request/request.json");
         stageValues.put("DSSSIGN_API_V1_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
+        stageValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "1a50eecf-5c30-47eb-8ca0-d6fd4d685fb3");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -683,7 +684,8 @@ public class DocumentValueProvider {
         preProdValues.put("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST", "filesForTests/reporter/v1_morpher_abbr_fio/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
         preProdValues.put("DSSSIGN_API_V1_ADMIN_USER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_user/request/request.json");
-        preProdValues.put("DSSSIGN_API_V1_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
+        preProdValues.put("DSSSIGN_API_V1a50eecf-5c30-47eb-8ca0-d6fd4d685fb31_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
+        preProdValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "16a20cb5-7ad7-4cc2-becd-ca25910e211c");
         documentValuesMap.put("PREPROD", preProdValues);
 
 

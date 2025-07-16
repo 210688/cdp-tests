@@ -27,6 +27,30 @@ public class AssertionUtils {
             });
         }
 
+        public static <T> void checkJsonBlockEqualityArray(
+                String stepDescription, T expectedBlock, T actualResponse, String filterKey, String filterValue) {
+            step(stepDescription, () -> {
+                JsonNode expectedJsonBlock = convertToJsonNode(expectedBlock);
+                JsonNode actualJsonNode = convertToJsonNode(actualResponse);
+
+                // Извлекаем массив "content" из ответа
+                JsonNode actualContentArray = actualJsonNode.get("content");
+                if (actualContentArray == null || !actualContentArray.isArray()) {
+                    throw new IllegalArgumentException("В ответе отсутствует массив 'content'");
+                }
+
+                // Ищем объект по ключу в массиве content
+                JsonNode filteredBlock = findJsonObjectByKey(actualContentArray, filterKey, filterValue);
+                if (filteredBlock == null) {
+                    throw new AssertionError("Объект с " + filterKey + "=" + filterValue + " не найден в ответе");
+                }
+
+                // Сравниваем найденный объект с ожидаемым
+                assertThat(filteredBlock.toString())
+                        .isEqualToIgnoringWhitespace(expectedJsonBlock.toString());
+            });
+        }
+
         public static <T> void checkXmlEquality(String stepDescription, String expectedResponse, Response response) {
             step(stepDescription, () -> {
                 XmlMapper xmlMapper = new XmlMapper();
