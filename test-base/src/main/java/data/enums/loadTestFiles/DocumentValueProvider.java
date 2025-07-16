@@ -982,6 +982,7 @@ public class DocumentValueProvider {
         prodValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
         prodValues.put("DSSSIGN_API_V1_ADMIN_USER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_user/request/request.json");
         prodValues.put("DSSSIGN_API_V1_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
+        prodValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "37078987-e912-4e91-b6c6-49667900c54a");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
