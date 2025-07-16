@@ -190,8 +190,8 @@ public class FormAddingGuPage {
     @Step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги")
     public FormAddingGuPage getListOfNameGuInDictionary() {
         navigatorCdp2Steps
-                .getBearerToken()
-                .getListOfNameGuInDictionary(SC_OK);
+                //.getBearerToken()
+                .getListOfNameGuInDictionary();
         return this;
     }
 

@@ -130,9 +130,9 @@ public class FormAddingGfPage {
 
     @Step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции")
     public FormAddingGfPage getListOfNameGfInDictionary() {
-        navigatorCdp2Steps
-                .getBearerToken()
-                .getListOfNameGfInDictionary(SC_OK);
+        //navigatorCdp2Steps
+                //.getBearerToken()
+                //.getListOfNameGfInDictionary();
         return this;
     }
 

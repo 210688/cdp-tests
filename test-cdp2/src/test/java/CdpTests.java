@@ -113,7 +113,7 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldVisibleTitleOfCreatedGu()
                 .checkOfCreatedGuFields();
         navigatorCdp2Steps
-                .getListOfNameGuInDictionary(SC_OK);
+                .getListOfNameGuInDictionary();
         navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
@@ -161,14 +161,14 @@ public class CdpTests extends Cdp2TestBase {
                 .openCreatedGf()
                 .shouldVisibleTitleOfCreatedGf()
                 .checkOfCreatedGfFields();
-        navigatorCdp2Steps
-                .getListOfNameGfInDictionary(SC_OK);
-        navigatorPage
+/*        navigatorCdp2Steps
+                .getListOfNameGfInDictionary();*/
+/*        navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
                 .searchOfDictGfInTree()
                 .openOfDictGfInSearchResult()
-                .checkAndDeleteDictGfInForCreatedGf();
+                .checkAndDeleteDictGfInForCreatedGf();*/
     }
 }

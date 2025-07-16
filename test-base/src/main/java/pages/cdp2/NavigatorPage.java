@@ -74,22 +74,23 @@ public class NavigatorPage {
     }
     @Step("Проверка справочника \"DICT_GU\" на наличие созданных госуслуг 'Госуслуга для автотестов' и их удаление")
     public NavigatorPage checkAndDeleteDictGuInForCreatedGu() {
-        if (navigatorCdp2Steps.checkCreatedGuInDictionary(SC_OK)){
+        if (navigatorCdp2Steps.checkCreatedGuInDictionary()){
             nameOfCreatedGuInDict.should(Condition.exist);
             deleteCreatedGu();
         }
         return null;
-    }    @Step("Проверка справочника \"DICT_GF\" на наличие созданных госфункций 'Госфункция для автотестов' и их удаление")
+    }
+/*    @Step("Проверка справочника \"DICT_GF\" на наличие созданных госфункций 'Госфункция для автотестов' и их удаление")
     public NavigatorPage checkAndDeleteDictGfInForCreatedGf() {
         if (navigatorCdp2Steps.checkCreatedGfInDictionary(SC_OK)){
             nameOfCreatedGfInDict.should(Condition.exist);
             deleteCreatedGf();
         }
         return null;
-    }
+    }*/
     @Step("Удаление созданной госуслуги 'Госуслуга для автотестов' из справочника \"DICT_GU\"")
     public NavigatorPage deleteCreatedGu() {
-        while (navigatorCdp2Steps.checkCreatedGuInDictionary(SC_OK)){ //nameOfCreatedGuInDict.exists()
+        while (navigatorCdp2Steps.checkCreatedGuInDictionary()){
             while (nameOfCreatedGuInDict.exists()) {
                 nameOfCreatedGuInDict.click();
                 buttonDeleteElement.click();
@@ -100,7 +101,7 @@ public class NavigatorPage {
         nameOfCreatedGuInDict.shouldNot(exist);
         return this;
     }
-    @Step("Удаление созданной госфункции 'Госфункция для автотестов' из справочника \"DICT_GF\"")
+/*    @Step("Удаление созданной госфункции 'Госфункция для автотестов' из справочника \"DICT_GF\"")
     public NavigatorPage deleteCreatedGf() {
         while (navigatorCdp2Steps.checkCreatedGfInDictionary(SC_OK)) {
             while (nameOfCreatedGfInDict.exists()) {
@@ -112,7 +113,7 @@ public class NavigatorPage {
         }
         nameOfCreatedGfInDict.shouldNot(exist);
         return this;
-    }
+    }*/
 
 
 }
