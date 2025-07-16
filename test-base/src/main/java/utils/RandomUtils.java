@@ -1,6 +1,9 @@
 package utils;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.pdmodel.PDPage;
+import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,6 +27,7 @@ import static java.time.format.DateTimeFormatter.ofPattern;
 import static java.util.UUID.randomUUID;
 import static java.util.concurrent.ThreadLocalRandom.current;
 import static java.util.regex.Pattern.compile;
+import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_ROMAN;
 
 public class RandomUtils {
 
@@ -267,5 +271,56 @@ public class RandomUtils {
 
         return file;
     }
+
+    public static File createPdfFileWithText(String directoryPath, String fileName, String text, String fileExtension) {
+        if (fileExtension == null ||
+                !(fileExtension.equalsIgnoreCase("pdf") || fileExtension.equalsIgnoreCase(".pdf"))) {
+            throw new IllegalArgumentException("Расширение файла должно быть PDF (.pdf)");
+        }
+
+        if (!FILE_NAME_REGEX.matcher(fileName).matches()) {
+            throw new IllegalArgumentException("Недопустимые символы в имени файла: " + fileName);
+        }
+
+        // Создаем директорию, если ее нет
+        File directory = new File(directoryPath);
+        if (!directory.exists()) {
+            try {
+                Files.createDirectories(directory.toPath());
+            } catch (IOException e) {
+                throw new IllegalStateException("Не удалось создать директорию: " + directoryPath, e);
+            }
+        } else if (!directory.isDirectory()) {
+            throw new IllegalArgumentException("Путь не является директорией: " + directoryPath);
+        }
+
+        if (!fileExtension.startsWith(".")) {
+            fileExtension = "." + fileExtension;
+        }
+
+        Path filePath = Path.of(directoryPath, fileName + fileExtension);
+        File file = filePath.toFile();
+
+        try (PDDocument document = new PDDocument()) {
+            PDPage page = new PDPage();
+            document.addPage(page);
+
+            try (PDPageContentStream contentStream = new PDPageContentStream(document, page)) {
+                contentStream.beginText();
+                contentStream.setFont(TIMES_ROMAN, 12);
+                contentStream.newLineAtOffset(50, 700);  // Позиция текста на странице
+                contentStream.showText(text);
+                contentStream.endText();
+            }
+
+            document.save(file);
+            logger.info("PDF файл успешно создан: " + filePath);
+        } catch (IOException e) {
+            throw new RuntimeException("Ошибка при создании PDF файла: " + filePath, e);
+        }
+
+        return file;
+    }
+
 }
 

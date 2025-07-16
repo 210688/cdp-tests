@@ -19,7 +19,10 @@ import models.cdp.reporter.pdf.AddPdfPageNumberOrLabel;
 import models.cdp.reporter.pdf.PdfPageRequest;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 import pages.cdp.RequestReporter;
 import utils.FileDownloadManager;
 
@@ -33,6 +36,8 @@ import static api.steps.cdp.reporter.ReporterSteps.*;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static helpers.filestore.Elements.getFileId;
+import static helpers.filestore.Elements.getTrimmedFileId;
 import static helpers.filestore.FileStoreHelper.*;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
@@ -284,6 +289,136 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
+
+    /*    @Test
+        void searchFiless() {
+            List<String> ids = List.of(
+                    "7189d633-454e-42ff-b18a-2c0461edc8b4",
+                    "be50a397-2511-4ffa-8168-85f837a62b66",
+                    "69132ae9-dc31-4f9b-a974-3dbba256c8ed",
+                    "fe7e201a-5e64-4021-bed0-d60a125c07cd",
+                    "e9edf093-1719-49e6-b1cf-4e7a4ba258f1",
+                    "c8f14488-7315-4149-8ac7-751a15766d4a",
+                    "76d449fe-4159-4d2f-8812-a1d4a01a6fed",
+                    "b0726751-4d8a-4437-afac-030804a32c53",
+                    "409543b1-ccd1-4dca-90f7-fb5f906b770a",
+                    "2d6ca48f-1622-409b-a31b-98acc7c330cd",
+                    "8181f922-fb22-4896-bc18-b9c517e33b7a",
+                    "fafdc198-c181-45aa-8b6c-f43b39a1e930",
+                    "72451cda-a737-4f3b-bccf-9e49f5a33f59",
+                    "b5f23a2c-1c18-4785-a244-bd10a6a2fb7a",
+                    "f2edc8f7-4fba-4986-9311-1345ad37a36e",
+                    "e31124c2-a2bf-49cb-bf5f-e983238e2072",
+                    "090dd365-137a-4abc-a657-9debc71e7d56",
+                    "46e35fad-e374-481a-b403-b40f8aafc0e3",
+                    "b1cdb4a5-bb3b-48a5-b1b3-e79b222a1fe4",
+                    "15c9dd97-b77d-4ef7-91b1-563123d386ba",
+                    "fff10939-fabf-4fe3-a6f4-b8a0ceb83a71",
+                    "0f1c8484-7edd-4437-b74f-7a50c88b2663",
+                    "b3843e51-fbe1-450b-9cc4-4f088f04c539",
+                    "4de812cd-d251-4f04-abee-9a23aa856db8",
+                    "e1602a60-b0ff-4583-bd5d-a7b6a3c82e54",
+                    "797ebbd4-79de-4ade-a88b-e3a4d768986e",
+                    "636bc9fc-7e6a-43f5-8d01-04fd16b91207",
+                    "6d6672c9-2f53-4214-8966-2e0f4d2b5ee6",
+                    "8d494d84-bb7e-413e-aff8-ee56ea75e074",
+                    "dc165715-1cae-4684-b7cb-35a71b24c2ae",
+                    "46ed5175-868b-4c60-8bb0-fd0571c39eb2",
+                    "040d88ed-05a8-4ca2-ba4b-aca06ab8d092",
+                    "e944f115-ade8-4f15-95a4-0655cb36833a",
+                    "67fd92b9-fe7f-4987-811f-8999e39cad9a",
+                    "2b5b485d-bdd9-4478-b748-8603e342408b",
+                    "0c9eb710-29d1-42d9-88d9-25d13f7a1f46",
+                    "47551cd0-1384-4e5f-bea6-4dad997c6e2a",
+                    "863f1af6-8fdc-4a53-acb3-55191ae3fcf8",
+                    "4a57c862-3bc1-4179-94fe-8a62e838c454",
+                    "5c02c45a-71b9-47f5-9f59-ec0d0afb9ae4",
+                    "5084a798-bd47-4980-92e3-d57ac3c24ee0",
+                    "dff3af58-76e3-4c9c-a3bd-33a7e7b55441",
+                    "c31184fe-86c4-4b40-9ba9-9caefcd1297e",
+                    "b3ce84f8-b041-43ad-a43f-d0732bde15d6",
+                    "d0726c96-6342-4437-ae3f-2be2b9b3b8a8",
+                    "23271098-2266-4211-8838-29d6142fb72e",
+                    "243d4423-2451-4f99-9839-889feaf58946",
+                    "c6ce3080-02bc-4b2c-a6d1-fc48b199efc0",
+                    "ebe5765c-0db9-4a8f-ac1a-426dd4aff672",
+                    "a07c1b85-6033-45af-b034-0b2d9f436565",
+                    "47c89614-5033-4eb4-816c-06bbb4509f8c",
+                    "c235918b-56c8-4a35-beb1-4b609c8a91d3",
+                    "9559df4b-b34b-4109-b87c-97cf0389aefa",
+                    "1d9a6736-75ff-4716-8729-7401a796070b" ,
+                    "28aaca44-6d27-4791-850e-d90aa8fc72d2" ,
+                    "35ec9c69-2003-4119-925d-904a212c18ab" ,
+                    "42053021-d11c-4557-a7f0-26e24ed98d54" ,
+                    "b7e65557-8a1a-4495-a88f-64f2d289e2c2" ,
+                    "29dc43bc-9fc4-4fec-a48d-38b9e0f51b6f" ,
+                    "c9eae2d1-1230-49c4-93c0-84f45df9d502" ,
+                    "fd292925-894a-46d9-936f-cfc66276a549" ,
+                    "75c24a53-300e-415e-a6e3-644d0fb6f6bf" ,
+                    "f3885ba9-9af3-4826-967f-5695f7ccac28" ,
+                    "ec0d9b18-3b71-491b-abac-d020cf759f76" ,
+                    "c423f0c9-982a-4a1f-a993-03ef6e723582" ,
+                    "4c71edf4-bb7a-4150-bef9-609a923aa7b5" ,
+                    "3cace47d-88de-490c-a763-e6db11e5ce3a" ,
+                    "665b1d21-cb1d-40a2-93a3-22c3023c1247" ,
+                    "b6a59db6-0ddf-4004-9bb1-ef4b714d6d78" ,
+                    "035409bc-0a83-41b5-8301-a6ba804a76cd" ,
+                    "e4b999d2-b59a-4713-a532-5205e6c2455f" ,
+                    "1845703f-7b6a-4a42-8e9e-11fb1545c2d9" ,
+                    "7fdfe20a-dade-4059-9ac5-7e10347a921c" ,
+                    "91576bec-6bba-462c-9112-0d975a774bdb" ,
+                    "ce2c0077-ab0c-4c47-98f0-bad92de3bc1e" ,
+                    "8e14b96a-0526-49ff-9f84-c238107c7903" ,
+                    "abea27e2-df4e-4d5d-ae92-a094b7088ad0" ,
+                    "2a008e08-20b2-49ae-a670-276fd5a8ddae" ,
+                    "b44b6d98-47af-4f88-ba06-d53c9d5ca7df" ,
+                    "b57b808c-ed8c-4a65-bc02-45b077aa32f3" ,
+                    "5a1be5d2-cc3f-468e-bc0a-54621e9f7c07" ,
+                    "0bf32379-aff1-4027-bf2a-8eb973b00278" ,
+                    "adedcdd8-69a9-4f98-88f2-a84f21b8f17c" ,
+                    "874953fe-a608-4c6f-aa71-4fb80ba26111" ,
+                    "776854e0-c895-4a50-9737-4fb5d4daa993" ,
+                    "241b3ae3-c034-4358-9f37-e6a42e718ff2" ,
+                    "901f78b5-bed3-4b82-8a61-eabd853476df" ,
+                    "8c609f26-bc52-4fe3-8197-63f737f5f7b3" ,
+                    "8549e5eb-94f1-421f-aa46-2a12fe11ee88" ,
+                    "b8d0a92a-4ca9-4cf1-a951-118510469b79" ,
+                    "479348ef-e185-4d35-9273-750445fbbec8" ,
+                    "9296effb-2736-42df-987a-cfd8ba450909" ,
+                    "b3687e1f-e553-4351-8f02-8d5c90c21391" ,
+                    "70749f3a-9e21-4739-986d-a0c76ded3049" ,
+                    "7dc5d257-39d4-4193-8c3c-569aec194d1d" ,
+                    "23d43931-ceed-4cbb-ac48-63a309f97a0e" ,
+                    "bbfa4bb4-7022-4e75-8a93-34c9905cbbb5" ,
+                    "cd87204e-748f-48c1-80b1-ad070afdf66a" ,
+                    "ed399430-da5e-4e2f-ad32-93fd0c5507bc" ,
+                    "48508e79-00e3-4f73-97c4-8191d6dee34b" ,
+                    "36aa646c-517d-4748-afe8-a5bdfcdf060c",
+                    "daee3f84-6113-4075-bd84-ce33ffb91ea3",
+                    "1eab2532-a26f-48aa-a94f-bc511db4f872",
+                    "b70d176f-3145-4188-9233-10553c513fa1",
+                    "cf52c4dc-c01a-4f9f-9844-8f9ebb501d66",
+                    "98438f03-2268-4adb-9d4d-4515bde4d81c",
+                    "97d6b9a6-a4ad-447d-849e-dee84f3c9425",
+                    "24063603-72b2-4a91-9118-93ea1f0ef5cc",
+                    "4a786aee-030a-4523-90d6-1fe0d7f8bf2f",
+                    "6572be22-e56d-43cd-8178-2eab0cdfa96a",
+                    "cddbebf3-3675-4c2f-b42f-cd1034465f21",
+                    "a1c5b0c5-9d2d-4516-8f0e-1f80111e6a03",
+                    "06e23f46-aebd-4df3-80ef-e95e54de1931",
+                    "55f19d4a-781e-46f6-a7e9-9d5bfb9e7be1",
+                    "2bc33525-b553-4dd4-8710-f9dadf1bac3d",
+                    "6239a58f-e2af-4baf-99db-4516e7cd8979",
+                    "ea07cb2f-74f3-4a33-9d51-252ef6b6cac3");
+
+            Response response = searchFiles(200);
+            printAllFiles(response);
+    *//*        List<Response> responses = deleteFilesByIds(ids, 204);
+
+        for (Response r : responses) {
+            System.out.println("Удаление id = " + r.statusCode());
+        }*/
+
     @Test
     @AllureId("20272")
     @Owner("Soldatov")
@@ -292,15 +427,41 @@ public class ReporterTests {
     @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     void checkCreateAddPdfPageNumberOrLabelFile() {
-        FileFolderData defaultFolder = defaultFolderForTests();
+        FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
         File file = createTextFileWithContent(
                 TEMP_PATH,
-                "test_name",
-                "Пример добавления текста",
+                "addPdfPageNumber",
+                "test text preview",
                 "pdf"
         );
         FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+        String fullFileId = getFileId(filesResponse);
+        String trimmedFileId = getTrimmedFileId(fullFileId);
+        System.out.println(trimmedFileId);
 
+/*        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "addPdfPageNumber.pdf");
+        PdfPageResponse pdfPageResponse = PdfPageResponse.builder()
+                .fontDefinition(builder()
+                        .color("#3713e8")
+                        .family("arial")
+                        .size(1)
+                        .style("NORMAL")
+                        .build())
+                .pageNumberOrLabelTemplate("Страница")
+                .position(Position.builder()
+                        .anchor("LEFT_TOP")
+                        .marginX(5)
+                        .marginY(2)
+                        .build())
+                .resFileName("addPdfPageNumber.pdf")
+                .skipFirstPages(0)
+                .skipLastPages(0)
+                .startFrom(0)
+                .versionSeriesGuid(getIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW"))
+                .build();
+
+        Response response = previewResultAddPage(pdfPageResponse, SC_OK);
+        downloadManager.downloadAndValidateFile(response);*/
 
 
 

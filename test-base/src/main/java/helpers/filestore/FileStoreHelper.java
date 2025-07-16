@@ -30,8 +30,8 @@ public class FileStoreHelper {
     private static final String DOC_TYPE_ID = "default";
     private static final String DEFAULT_SYSTEM_CODE = "AUTOTEST";
 
-    public static FileFolderData defaultFolderForTests() {
-        return buildFileRequestWithFolderDetails(DOC_TYPE_ID, getIdValue("FOLDER_ID"), DEFAULT_SYSTEM_CODE);
+    public static FileFolderData defaultFolderForTests(String folderId) {
+        return buildFileRequestWithFolderDetails(DOC_TYPE_ID, getIdValue(folderId), DEFAULT_SYSTEM_CODE);
     }
 
     public static FileFolderData defaultFileForTests() {

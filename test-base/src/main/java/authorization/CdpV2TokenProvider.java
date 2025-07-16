@@ -69,7 +69,6 @@ public class CdpV2TokenProvider {
 
             return given()
                     .contentType(URLENC)
-                    .log().body()
                     .body(data)
                     .when()
                     .post(authorizationUri)
