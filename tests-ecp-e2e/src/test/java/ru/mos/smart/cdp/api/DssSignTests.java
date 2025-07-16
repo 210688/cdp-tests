@@ -88,7 +88,7 @@ public class DssSignTests {
         DssSignApiSteps.changeMyDSSProviderDetails(getDocumentValue("DSSSIGN_API_V1_USER_ID"), SC_OK);
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_USER_RESPONSE"));
         Response response = DssSignApiSteps.getUserById(getDocumentValue("DSSSIGN_API_V1_USER_ID"), SC_OK);
-        checkJsonEquality(expectedResponse, response, "Проверить, что изменены данные провайдера myDSS");
+        checkJsonEquality("Проверить, что изменены данные провайдера myDSS", expectedResponse, response);
     }
 
     @Test
