@@ -5,12 +5,11 @@ import com.codeborne.selenide.SelenideElement;
 import config.ConfigHelper;
 import io.qameta.allure.Step;
 
-import java.time.Duration;
-
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.endpoints.ConstructorFormEndpoint.OPEN_FROM_BUILDER_CDPMAIN;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class FeedbackPage {
 
@@ -36,7 +35,7 @@ public class FeedbackPage {
 
     @Step("Заполнить поле \"Тема обращения\"")
     public FeedbackPage fillSubjectField() {
-        fillSubject.setValue("Тест").shouldHave(visible, Duration.ofSeconds(5));
+        fillSubject.setValue("Тест").shouldHave(visible, defaultTimeout());
         return this;
     }
 

@@ -22,7 +22,8 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.UserLoader.getUserLogin;
 import static org.apache.http.HttpStatus.SC_OK;
 import static pages.cdp.UserPage.*;
-import static utils.AssertionUtils.JsonAssertions.*;
+import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
 import static utils.ProfileMessage.*;
 import static utils.SoftAssertUtils.assertAll;
@@ -166,7 +167,6 @@ public class UserProfileTests {
     //@Test
     @Flaky
     @AllureId("23522")
-    @Comment("Через апи не получается сделать, разбираемся")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"), @Tag("platform"),

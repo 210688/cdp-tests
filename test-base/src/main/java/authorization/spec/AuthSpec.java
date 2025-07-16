@@ -8,7 +8,7 @@ import io.restassured.specification.RequestSpecification;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
 
-import static authorization.CdpV2TokenProvider.getBearerTokenForUserCdpV2;
+import static authorization.CdpV2TokenProvider.getTokenForUserCdpV2;
 import static authorization.TokenProvider.getBearerTokenForUser;
 import static authorization.spec.config.RestAssuredBaseSpec.baseSpec;
 import static config.ConfigHelper.*;
@@ -94,7 +94,7 @@ public class AuthSpec {
      */
     public static RequestSpecification givenAuthUserMultipart() {
         if (specAuthUserMultipart == null) {
-            specAuthUserMultipart  = createSpecForUser(AUTH_USER.getUserId())
+            specAuthUserMultipart = createSpecForUser(SERVICE_USER.getUserId())
                     .contentType(MULTIPART);
         }
         return given(specAuthUserMultipart);
@@ -137,7 +137,7 @@ public class AuthSpec {
                 .setBaseUri(WEB_URL_CDP_V2)
                 .setContentType(JSON)
                 .log(URI)
-                .addHeader(AUTHORIZATION_HEADER, getBearerTokenForUserCdpV2(userId))
+                .addHeader(AUTHORIZATION_HEADER, getTokenForUserCdpV2(userId))
                 .build();
 
         return baseSpec(spec);

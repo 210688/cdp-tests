@@ -68,7 +68,6 @@ public class DictionarySteps {
 
     public static Response getDictAsCode(String dictCode, int httpStatusCode) {
         return step("Получить справочник по коду", () -> {
-            //String endpoint = MDM_INFO_AS_DICT.getUrl().replace("{dict_code}", dictCode);
             String endpoint = MDM_INFO_AS_DICT.getUrl() + dictCode;
             Response response = givenAuthUser()
                     .get(endpoint)

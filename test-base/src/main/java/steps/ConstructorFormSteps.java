@@ -1,25 +1,34 @@
 package steps;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import data.enums.CFGetFormIdFromEnv;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
-import models.constructorForm.FolderDto;
-import models.constructorForm.FormDto;
-import models.constructorForm.RequestBodyModel;
-import models.constructorForm.UserInfo;
+import models.constructorForm.*;
+import models.constructorForm.permissions.PermissionsDtoItem;
 import models.dictionary.DictionaryModel;
 import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
+import java.util.List;
+
 import static authorization.spec.AuthSpec.getAuthCookieForConstructorForm;
 import static data.endpoints.ConstructorFormEndpoint.*;
+import static data.enums.CFGetFormIdFromEnv.getIdValue;
+import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
+import static java.lang.String.format;
+import static utils.FileUtils.readStringFromFile;
 
 public class ConstructorFormSteps {
 
     private static final RequestSpecification authCookieConstructorForm;
     private static final Logger logger = LoggerFactory.getLogger(ConstructorFormSteps.class);
+    private static int objectVersion;
 
     static {
         authCookieConstructorForm = getAuthCookieForConstructorForm();
@@ -84,6 +93,71 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static void getObjectVersionFormModel(String formId) {
+        step("Получить версию objectVersion", () -> {
+            Response response = authCookieConstructorForm
+                    .get(FORM_MODEL_ENDPOINT.getUrlNewValue(formId))
+                    .then()
+                    .extract().response();
+
+            checkStatusCode(response.statusCode(), 200);
+            objectVersion = response.jsonPath().getInt("objectVersion");
+        });
+    }
+
+    public static void addButtonAndElementsToForm(String formId, int httpStatusCode) {
+        step("Добавить кнопку и отчет", () -> {
+            try {
+                String url = FORM_MODEL_ENDPOINT.getUrlNewValue(formId);
+                String template = readStringFromFile(getDocumentValueCF("ADD_FORM_BUTTON_DOCUMENT"));
+                String filledJson = template.replace("${VERSION}", String.valueOf(objectVersion));
+
+                ObjectMapper mapper = new ObjectMapper();
+                JsonNode jsonNode = mapper.readTree(filledJson);
+
+                Response response = authCookieConstructorForm
+                        .body(filledJson)
+                        .log().body()
+                        .put(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+
+    public static Response addConnectionAndSaveDictionary(String formId, int httpStatusCode) {
+        return step("Добавить соединение и сохранить справочник", () -> {
+            try {
+                String url = SAVE_OBJECT_ENDPOINT.getUrlNewValue(formId);
+                String template = readStringFromFile(getDocumentValueCF("ADD_CONNECTION_IN_EXTERNAL_DICTIONARY"));
+                String filledJson = template.replace("\"id\": \"__EXTERNAL_DICTIONARY__\"", "\"id\": " + formId);
+
+                ObjectMapper mapper = new ObjectMapper();
+                JsonNode jsonNode = mapper.readTree(filledJson);
+
+                Response response = authCookieConstructorForm
+                        .body(filledJson)
+                        .post(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
 
     public Response deleteFolder(int folderId) {
         return step("Удаление папки", () ->
@@ -120,9 +194,46 @@ public class ConstructorFormSteps {
     public static Response getDownloadImage(int httpStatusCode) {
         return step("Скачать изображение", () -> {
             Response response = authCookieConstructorForm
-                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "/2dc91d0b-ffe3-43e5-997f-211efdd76207")
+                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + getIdValue("IMAGE"))
                     .then()
                     .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static List<PermissionsDtoItem> getUserAccessRightToTheObject(String formId, int httpStatusCode) {
+        return step("Получить права доступа пользователя по идентификатору объекта.", () -> {
+            Response response = authCookieConstructorForm
+                    .get(GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID.getUrlNewValue(formId))
+                    .then()
+                    .extract().response();
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.jsonPath().getList(".", PermissionsDtoItem.class);
+        });
+    }
+
+    public static void addDictionaryReadAccess(List<PermissionsDtoItem> payload, int httpStatusCode) {
+        step("Добавить тестового пользователя с доступом на чтение в тестовый справочник", () -> {
+            Response response = authCookieConstructorForm
+                    .body(payload)
+                    .post(ADD_PERMISSIONS_SUBJECT_ENDPOINT.getUrl())
+                    .then()
+                    .extract().response();
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void deleteAllAccessToObject(String formId, int httpStatusCode) {
+        step("Удалить все права доступа объекта репозитория.", () -> {
+            Response response = authCookieConstructorForm
+                    .delete(DELETE_ALL_PERMISSIONS_SUBJECT_ENDPOINT.getUrlNewValue(formId))
+                    .then()
+                    .extract().response();
+
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });
@@ -131,7 +242,7 @@ public class ConstructorFormSteps {
     public static Response getDownloadPdf(int httpStatusCode) {
         return step("Скачать 'pdf' файл ", () -> {
             Response response = authCookieConstructorForm
-                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "/f89e872d-1ede-477a-9b65-8b5d5e816491")
+                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + CFGetFormIdFromEnv.getIdValue("DOCUMENT"))
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -139,9 +250,11 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void addElementInDictionaryAutotest(String dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
-        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
-        step("Добавить элементы в справочник", () -> {
+    public static BackendErrorResponse addElementInDictionaryAutotest(String dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
+        return step(format("Добавить элемент в справочник %s", dictionaryId), () -> {
+
+            String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
+
             Response response = authCookieConstructorForm
                     .body(elementsAttribute)
                     .post(url)
@@ -149,7 +262,7 @@ public class ConstructorFormSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(DictionaryModel.class);
+            return response.as(BackendErrorResponse.class);
         });
     }
 
@@ -206,6 +319,7 @@ public class ConstructorFormSteps {
             postWithCheck(url, httpStatusCode);
         });
     }
+
 
     public FormDto createExternalDictionary(FormDto externalDictionaryData) {
         return createFormData("Создать внешний справочник", externalDictionaryData);

@@ -5,7 +5,6 @@ import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,6 +13,7 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class MyDistrictPage {
     private final ElementsCollection
@@ -61,7 +61,7 @@ public class MyDistrictPage {
 
     @Step("Проверить наименования:Объекты по программе Мой район")
     public void nameObjectsUnderMyDistrictProgram() {
-        myDistrictProgram.shouldBe(visible, Duration.ofSeconds(20));
+        myDistrictProgram.shouldBe(visible, defaultTimeout());
     }
 
     @Step("Проверить, что активная кнопка Экспорт в Excel")

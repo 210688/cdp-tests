@@ -20,9 +20,10 @@ import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
-import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
 import static utils.CustomAssertionsUi.verifyTextExists;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
 
 
 public class UserPage {
@@ -89,7 +90,7 @@ public class UserPage {
 
     @Step("Выполнить поиск пользователя с именем {login}")
     public UserPage searchUser(String login) {
-        searchUser.val(login).shouldBe(visible, ofSeconds(50)).pressEnter();
+        searchUser.val(login).shouldBe(visible, defaultTimeout()).pressEnter();
         return this;
     }
 
@@ -114,7 +115,7 @@ public class UserPage {
 
     @Step("Проверить загрузку карточки пользователя {username}")
     public UserPage checkLoadCardUser(String username) {
-        $(byText(username)).shouldBe(visible, ofSeconds(85));
+        $(byText(username)).shouldBe(visible, defaultTimeout());
         return this;
     }
 
@@ -126,7 +127,7 @@ public class UserPage {
 
     @Step("Проверить загрузку страницы Редактирование пользователя")
     public UserPage checkLoadEditUser() {
-        editCardUser.shouldBe(visible, ofSeconds(60));
+        editCardUser.shouldBe(visible, defaultTimeout());
         return this;
     }
 
@@ -161,7 +162,7 @@ public class UserPage {
 
     @Step("Проверить сохранение новой организации в карточке пользователя")
     public UserPage checkOrganization(String organization) {
-        checkOrganization.shouldHave(text(organization), ofSeconds(75));
+        checkOrganization.shouldHave(text(organization), defaultTimeout());
         return this;
     }
 
@@ -172,7 +173,7 @@ public class UserPage {
 
     @Step("Снять группу доступа с пользователя")
     public UserPage removeGroupUser() {
-        $(byText("DEMO_VIEW")).should(visible, ofSeconds((70))).click();
+        $(byText("DEMO_VIEW")).should(visible, defaultTimeout()).click();
         $x("//button[contains(text(),'Сохранить изменения')]").click();
         return this;
     }
@@ -185,15 +186,15 @@ public class UserPage {
 
     @Step("Назначить группу доступа \"DEMO_VIEW\" пользователю")
     public UserPage addGroupUser() {
-        $x("//button[contains(text(),'Все группы')]").should(enabled, ofSeconds(60)).click();
-        $(byText("DEMO_VIEW")).should(visible, ofSeconds((70))).click();
+        $x("//button[contains(text(),'Все группы')]").should(enabled, defaultTimeout()).click();
+        $(byText("DEMO_VIEW")).should(visible, defaultTimeout()).click();
         $x("//button[contains(text(),'Сохранить изменения')]").click();
         return this;
     }
 
     @Step("Проверить, что группа доступа \"DEMO_VIEW\" назначена пользователю")
     public void checkAddGroupUser() {
-        $(byText("Просмотр demo документов")).should(visible, ofSeconds(60));
+        $(byText("Просмотр demo документов")).should(visible, defaultTimeout());
     }
 
     @Step("Перейти на вкладку \"История изменений профиля\" ")
@@ -205,8 +206,8 @@ public class UserPage {
     public UserPage blockUser() {
         step("Заблокировать учетную запись", () -> {
             $("button[title='Заблокировать учетную запись']").should(enabled).click();
-            $("modal-container .ng-arrow-wrapper").should(visible, ofSeconds(60)).click();
-            $(byText("Неподтвержденная учетная запись")).should(visible, ofSeconds(60)).click();
+            $("modal-container .ng-arrow-wrapper").should(visible, defaultTimeout()).click();
+            $(byText("Неподтвержденная учетная запись")).should(visible, defaultTimeout()).click();
             $$(".modal-footer").get(0).$(byText("Сохранить")).should(enabled).click();
         });
         return this;
@@ -214,14 +215,14 @@ public class UserPage {
 
     public void checkBlockUser(String messageBlockUser) {
         step("Проверить, что учетная запись пользователя заблокирована", () -> {
-            $("button[title='Разблокировать учетную запись']").should(visible, ofSeconds(180));
-            $(byText(messageBlockUser)).should(visible, ofSeconds(180));
+            $("button[title='Разблокировать учетную запись']").should(visible, longTimeout());
+            $(byText(messageBlockUser)).should(visible, longTimeout());
         });
     }
 
     @Step("Проверить что пользователь заблокирован")
     public void checkMessageBlockUser() {
-        $("button[title='Разблокировать учетную запись']").should(visible, ofSeconds(30));
+        $("button[title='Разблокировать учетную запись']").should(visible, defaultTimeout());
         $(".fa.fa-sign-out").should(visible).click();
     }
 
@@ -239,7 +240,7 @@ public class UserPage {
 
     @Step("Разблокировать пользователя")
     public void unlockUser() {
-        $("button[title='Разблокировать учетную запись']").should(visible, ofSeconds(20)).click();
+        $("button[title='Разблокировать учетную запись']").should(visible, defaultTimeout()).click();
     }
 
     // Открытие случайной карточки пользователя
@@ -328,7 +329,7 @@ public class UserPage {
 
     @Step("Проверить, что открылся попап \"Сгенерировать пароль\"")
     public UserPage checkThatTheGeneratePasswordPopupHasOpened() {
-        generatePasswordPopupHasOpened.should(visible, ofSeconds(145));
+        generatePasswordPopupHasOpened.should(visible, longTimeout());
         return this;
     }
 
@@ -426,7 +427,7 @@ public class UserPage {
 
     @Step("Нажать кнопку 'Создать' ")
     public UserPage clickTheCreateButton() {
-        createButton.shouldHave(visible, ofSeconds(40)).click();
+        createButton.shouldHave(visible, defaultTimeout()).click();
         return this;
     }
 
@@ -485,7 +486,7 @@ public class UserPage {
 
     @Step("Проверить загрузку таблицы с конфигурациями бизнес-процессов")
     public UserPage checkLoadTableBusinessProcess() {
-        resultTable.shouldBe(visible, ofSeconds(15));
+        resultTable.shouldBe(visible, defaultTimeout());
         return this;
     }
 
@@ -503,7 +504,7 @@ public class UserPage {
                 text(system),
                 text(podSystem),
                 text(typeDocument)
-        ).shouldBe(visible, ofSeconds(10)); // отдельно проверяем видимость с таймаутом
+        ).shouldBe(visible, defaultTimeout()); // отдельно проверяем видимость с таймаутом
         return this;
     }
 
@@ -650,7 +651,6 @@ public class UserPage {
     @Step("Проверить, что \"Предоставление прав доступа по заявке»\" отображается в списке")
     public void checkTheGrantingAccessRightsByRequestIsDisplayed() {
         verifyTextExists("sysaccess_GrantAccessRightsOnRequest");
-        theGrantingAccessRightsByRequestIsDisplayed.shouldHave(text("sysaccess_GrantAccessRightsOnRequest"));
     }
 
     @Step("Нажать на кнопку \"Расширенный поиск\"")

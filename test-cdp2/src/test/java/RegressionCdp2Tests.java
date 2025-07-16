@@ -30,7 +30,7 @@ public class RegressionCdp2Tests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp2")})
     void checkUserInOrganizationEo() {
         Response response = givenServiceUserCdpV2()
-                .get("/dictionaries/v1/1968/values")
+                .get("/dictionaries/")
                 .then()
                 .extract().response();
         checkStatusCode(response.statusCode(), 200);

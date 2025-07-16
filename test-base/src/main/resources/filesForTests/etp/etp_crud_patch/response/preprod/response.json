@@ -1,1 +1,52 @@
-{"service":"56","version":"VERSION_6_1","system":"OASI","note":"Заявление передано в Москомархитектуру и находится на рассмотрении.","serviceNumber":"0001-9100003-000056-0001223/20","ssoId":"f5d3d927-bcc8-42bc-9441-4356082ebb38","documentType":{"code":"STATUS-FOR-PGU-V61","name":"Отправка статуса на ПГУ v6.1","typeClass":"ru.reinform.cdp.etp.model.StatusForPguDocumentV6_1","rootNodeClass":"ru.reinform.cdp.etp.status.v61.StatusForPGUV61Doc","schemaName":"StatusForPGUV6_1Document","virtual":false},"statusCode":1040,"id":"5716791c-1a4c-4df3-ae4f-dc7e570eea29","typeCode":"xmlStatusForPguEtpV6.1","statusForPguV6_1Doc":{"id":"5716791c-1a4c-4df3-ae4f-dc7e570eea29","StatusForPGUV6_1":{"docHeader":{"SERVICE":"56","DOC_ID":"27f7c7ca-b6be-4c72-a952-dbe31ec02d40","PSO_DATE":"2020-03-27T03:24:21.172","ssoId":"f5d3d927-bcc8-42bc-9441-4356082ebb38","SYSTEM":"OASI"},"CoordinateStatusMessage":{"CoordinateStatusDataMessage":{"ResponseDate":"2020-03-27T03:24:21.213","PlanDate":null,"Status":{"StatusCode":1040,"StatusTitle":"Заявление доставлено в ведомство","StatusDate":"2020-03-27T03:24:21.213"},"Responsible":{"LastName":"Автоматически","FirstName":"Автоматически","MiddleName":"Автоматически","JobTitle":"Автоматически"},"Note":"Заявление передано в Москомархитектуру и находится на рассмотрении.","ServiceNumber":"0001-9100003-000056-0001223/20","Department":null}}}}}
+{
+  "service": "56",
+  "version": "VERSION_6_1",
+  "system": "OASI",
+  "note": "Заявление передано в Москомархитектуру и находится на рассмотрении.",
+  "serviceNumber": "0001-9100003-000056-0001223/20",
+  "ssoId": "f5d3d927-bcc8-42bc-9441-4356082ebb38",
+  "documentType": {
+    "code": "STATUS-FOR-PGU-V61",
+    "name": "Отправка статуса на ПГУ v6.1",
+    "typeClass": "ru.reinform.cdp.etp.model.StatusForPguDocumentV6_1",
+    "rootNodeClass": "ru.reinform.cdp.etp.status.v61.StatusForPGUV61Doc",
+    "schemaName": "StatusForPGUV6_1Document",
+    "virtual": false
+  },
+  "statusCode": 1040,
+  "id": "5716791c-1a4c-4df3-ae4f-dc7e570eea29",
+  "typeCode": "xmlStatusForPguEtpV6.1",
+  "statusForPguV6_1Doc": {
+    "id": "5716791c-1a4c-4df3-ae4f-dc7e570eea29",
+    "StatusForPGUV6_1": {
+      "docHeader": {
+        "SERVICE": "56",
+        "DOC_ID": "27f7c7ca-b6be-4c72-a952-dbe31ec02d40",
+        "PSO_DATE": "2020-03-27T03:24:21.172",
+        "ssoId": "f5d3d927-bcc8-42bc-9441-4356082ebb38",
+        "SYSTEM": "OASI"
+      },
+      "CoordinateStatusMessage": {
+        "CoordinateStatusDataMessage": {
+          "ResponseDate": "2020-03-27T03:24:21.213",
+          "PlanDate": null,
+          "Status": {
+            "StatusCode": 1040,
+            "StatusTitle": "Заявление доставлено в ведомство",
+            "StatusDate": "2020-03-27T03:24:21.213"
+          },
+          "Responsible": {
+            "LastName": "Автоматически",
+            "FirstName": "Автоматически",
+            "MiddleName": "Автоматически",
+            "JobTitle": "Автоматически"
+          },
+          "Note": "Заявление передано в Москомархитектуру и находится на рассмотрении.",
+          "ServiceNumber": "0001-9100003-000056-0001223/20",
+          "Department": null
+        }
+      }
+    }
+  }
+}
+
