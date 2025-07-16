@@ -1,33 +1,28 @@
 {
-      "id": "37078987-e912-4e91-b6c6-49667900c54a",
-      "requestNumber": "BR-BUS-00000-4345885",
-      "requestType": "getLeaseContractForArea",
-      "requestName": "Договор аренды земельного участка",
-      "requestSubject": "Земельные участки",
-      "documentTypeCode": "485",
-      "busMessageId": 45969720,
-      "serviceNumber": "0001-9000120-100501-00024706/25",
-      "taskNumber": "0001-9000120-100501-00024706/25/2",
-      "guCode": "100501",
-      "ochdFolderGuid": "e364f065-a183-4818-821e-09776b65558f",
-      "ochdBrFolderGuid": "f0727007-2857-4934-aaac-2830aebbc591",
-      "requestDate": "2025-07-15T15:25:27.122",
-      "orgProfile": "OASI_AGR",
-      "includeBinaryView": true,
-      "responseDate": "2025-07-15T15:27:01.148365",
-      "statusCode": 1004,
-      "statusDescription": "Получен ответ из ФОИВ/ОИВ по запросу документа",
-      "responseOchdPosted": true,
-      "requestParameters": [
-        {
-          "name": "docdate",
-          "description": "Дата документа",
-          "value": "2019-11-20T00:00:00"
-        },
-        {
-          "name": "docnumber",
-          "description": "Номер документа",
-          "value": "М-05-054826"
-        }
-      ]
-    }
+                  "id": "47c8fcb2-a5b3-4094-b3ce-578c484a6b4d",
+                  "requestNumber": "BR-BUS-00000-4355848",
+                  "requestType": "getComplexFloorPlan",
+                  "requestName": "Комплексный запрос планов этажей здания (строения)",
+                  "requestSubject": "Объекты",
+                  "documentTypeCode": "10339",
+                  "busMessageId": 46025824,
+                  "serviceNumber": "0001-9000003-039001-0010405/25",
+                  "taskNumber": "0001-9000003-039001-0010405/25/4",
+                  "guCode": "039001",
+                  "ochdFolderGuid": "d2ba570f-7550-4463-a87b-a67532118b22",
+                  "ochdBrFolderGuid": "dd0473cf-ad22-45d9-8974-7192a9f9ef66",
+                  "requestDate": "2025-07-16T15:17:54.961",
+                  "orgProfile": "OASI",
+                  "includeBinaryView": true,
+                  "responseDate": "2025-07-16T15:18:02.061183",
+                  "statusCode": 1004,
+                  "statusDescription": "Получен ответ из ФОИВ/ОИВ по запросу документа",
+                  "responseOchdPosted": true,
+                  "requestParameters": [
+                      {
+                          "name": "unom",
+                          "description": "Адрес по БТИ (UNOM)",
+                          "value": "2110229"
+                      }
+                  ]
+              }
