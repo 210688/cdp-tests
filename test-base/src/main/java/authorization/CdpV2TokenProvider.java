@@ -29,13 +29,6 @@ public class CdpV2TokenProvider {
             return loadTokenForUser(id);
         });
     }
-/*        if (!tokenCache.containsKey(userId)) {
-            tokenCache.put(userId, loadTokenForUser(userId));
-        } else {
-            logger.info("Возвращение существующего токена для пользователя с ID {}", userId);
-        }
-        return "Bearer " + tokenCache.get(userId);
-    }*/
 
     private static String loadTokenForUser(int userId) {
         logger.info("Загрузка пользователя с ID {}", userId);
@@ -76,6 +69,7 @@ public class CdpV2TokenProvider {
 
             return given()
                     .contentType(URLENC)
+                    .log().body()
                     .body(data)
                     .when()
                     .post(authorizationUri)
