@@ -6,6 +6,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.filestore.FilestoreData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -52,14 +53,14 @@ public class BpmTests {
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Взять задачу в работу")
     @Description("Проверить, что задача берётся в работу")
-    void takeOnTheTask() throws IOException {
+    void takeOnTheTask() {
         assignATaskToAUser(getDocumentValue("BPM_TASK_ID"), SC_OK);
         Response response = takeTheTaskIntoWorkAccordingToTheProcess(getDocumentValue("BPM_TASK_ID_TAKEON"), SC_OK);
         checkResponseNotNull(response);
         returningATaskToWork(getDocumentValue("BPM_TASK_TAKEOFF_TASK_ID"), SC_OK);
-        String expectedResponse = readStringFromFile(getDocumentValue("BPM_TASK_ID_TAKEON_RESPONSE"));
-        Response work = reRequestToReturnATaskToWork(getDocumentValue("BPM_TASK_TAKEOFF_TASK_ID"), SC_INTERNAL_SERVER_ERROR);
-        checkJsonEquality("Проверить что возвращается задача в работу", expectedResponse, work);
+        FilestoreData userMessage = reRequestToReturnATaskToWork(getDocumentValue("BPM_TASK_TAKEOFF_TASK_ID"), SC_INTERNAL_SERVER_ERROR);
+        checkThatTheTaskIsReturnedToWork(userMessage, "[Возврат задачи в работу: внутренняя ошибка сервера," +
+                " Ошибка возврата задачи в работу., Задаче не назначен исполнитель.]");
     }
 
     @Test

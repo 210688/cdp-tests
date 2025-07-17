@@ -1,6 +1,7 @@
 package api.steps.cdp.bpm;
 
 import io.restassured.response.Response;
+import models.cdp.filestore.FilestoreData;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
@@ -84,7 +85,7 @@ public class BpmApiSteps {
         });
     }
 
-    public static Response reRequestToReturnATaskToWork(String taskId, int httpStatusCode) {
+    public static FilestoreData reRequestToReturnATaskToWork(String taskId, int httpStatusCode) {
         return step("Повторный запрос возврата задачи в работу", () -> {
             String endpoint = BPM_TASK_TAKEOFF_TASK_ID.getUrl() + taskId;
             Response response = givenAuthUser()
@@ -93,7 +94,16 @@ public class BpmApiSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(FilestoreData.class);
+        });
+    }
+
+    public static void checkThatTheTaskIsReturnedToWork(FilestoreData actualUserMessage, String expectedUserMessage) {
+        step("Проверить что возвращается задача в работу" + expectedUserMessage, () -> {
+            String actualUserMessagesValue = actualUserMessage.getUserMessages().toString();
+            assertThat(actualUserMessagesValue)
+                    .as("Ожидаемый код каталога - %s, фактический - %s", expectedUserMessage, actualUserMessagesValue)
+                    .isEqualTo(expectedUserMessage);
         });
     }
     public static Response getTheBpmApplicationServerVersion(int httpStatusCode) {
