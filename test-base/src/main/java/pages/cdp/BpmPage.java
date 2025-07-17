@@ -123,7 +123,6 @@ public class BpmPage {
     @Step("Ввести в поле причину")
     public BpmPage enterTheReasonInTheField(String text) {
         reasonInTheField.setValue(text).shouldBe(visible, defaultTimeout());
-
         return this;
     }
 

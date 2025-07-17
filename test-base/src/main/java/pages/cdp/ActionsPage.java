@@ -86,7 +86,7 @@ public class ActionsPage {
 
     @Step("Проверить загрузку страницы Возможности")
     public ActionsPage checkOpportunitiesPageLoad() {
-        $(".bs-text-ex").shouldHave(text("Возможности"), ofSeconds(15));
+        $(".bs-text-ex").shouldHave(text("Возможности"),defaultTimeout());
         return this;
     }
 

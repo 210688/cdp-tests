@@ -116,6 +116,7 @@ public class DssSignTests {
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_PROFILE_RESPONSE"));
         Response response = DssSignApiSteps.mySignatureProfile(SC_OK);
         checkJsonEquality( "Проверить, что приходит мой профиль для подписи", expectedResponse, response);
+
     }
 
     @Test

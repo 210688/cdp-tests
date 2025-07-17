@@ -187,8 +187,6 @@ public class ReporterTests {
         fileDownloadManager.checkPdfFileContent("saveWordResult.pdf", "Проверка конвертации doc\n");
         clearTempDirectory(TEMP_PATH);
     }
-
-
     // @Test
     @Flaky
     @AllureId("20290")
@@ -446,8 +444,6 @@ public class ReporterTests {
                 "Проверка добавления записи в документ");
         clearTempDirectory(TEMP_PATH);
     }
-
-
     //@Test
     @Flaky
     @AllureId("20300")
