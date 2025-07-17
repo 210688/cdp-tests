@@ -8,7 +8,7 @@
         "++  at ru.reinform.activiti.service.BaseTaskService$$FastClassBySpringCGLIB$$5902c0fe.invoke(<generated>)",
         "...",
         "--  at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:673)",
-      "++  at ru.reinform.activiti.service.BaseTaskService$$EnhancerBySpringCGLIB$$de866374.takeOffTask(<generated>)",
+        "++  at ru.reinform.activiti.service.BaseTaskService$$EnhancerBySpringCGLIB$$1b0bb547.takeOffTask(<generated>)",
         "++  at ru.reinform.activiti.controller.TaskController.takeOffTask(TaskController.java:46)",
         "...",
         "--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)",

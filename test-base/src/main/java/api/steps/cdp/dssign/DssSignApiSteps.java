@@ -255,13 +255,18 @@ public class DssSignApiSteps {
             return response;
         });
     }
-
-    public static void checkThatMyProfileIsComingForSignature(String expectedResponse, Response response) throws JsonProcessingException {
-        step("Проверить, что приходит мой профиль для подписи", () -> {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode expectedJson = mapper.readTree(expectedResponse);
-            JsonNode actualJson = mapper.readTree(response.asString());
-            assertEquals(expectedJson, actualJson);
+    public static Response createNewUser(int httpStatusCode) {
+        return step("Создать нового пользователя", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_USER_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .post(DSSSIGN_API_V1_ADMIN_USER.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 }
+

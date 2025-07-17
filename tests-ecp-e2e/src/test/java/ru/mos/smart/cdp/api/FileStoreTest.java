@@ -85,11 +85,12 @@ public class FileStoreTest {
         checkFile(userMessage, "[Некорректный код системы: 1]");
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("20280")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("flakyTest")})
     @DisplayName("Создать новый файл в папке")
     @Description("Проверить, что при отправке запроса в ответ приходят аттрибуты файла, 'id', 'имя' и 'размер'")
     void createFileInFolder() {

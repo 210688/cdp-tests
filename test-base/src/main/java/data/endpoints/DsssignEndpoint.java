@@ -6,6 +6,7 @@ public enum DsssignEndpoint {
 
     DSSSIGN_API_V1_USER("app/sys/dsssign/api/v1/admin/user/"),
     DSSSIGN_API_V1_ADMIN("app/sys/dsssign/api/v1/admin/provider/"),
+    DSSSIGN_API_V1_ADMIN_USER("app/sys/dsssign/api/v1/admin/user/"),
     DSSSIGN_API_V1_ADMIN_USER_ID("app/sys/dsssign/api/v1/admin/user/"),
     DSSSIGN_API_V1_ADMIN_PROVIDER_ID("app/sys/dsssign/api/v1/admin/provider/"),
     DSSSIGN_API_V1_PROFILE("app/sys/dsssign/api/v1/profile/"),

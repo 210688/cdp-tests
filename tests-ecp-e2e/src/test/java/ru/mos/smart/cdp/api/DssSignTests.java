@@ -17,6 +17,7 @@ import static api.steps.cdp.dssign.DssSignApiSteps.*;
 import static data.enums.ResponseFromServer.DOCUMENT_INFO;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.*;
 import static utils.FileUtils.readStringFromFile;
 
@@ -87,7 +88,7 @@ public class DssSignTests {
         DssSignApiSteps.changeMyDSSProviderDetails(getDocumentValue("DSSSIGN_API_V1_USER_ID"), SC_OK);
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_USER_RESPONSE"));
         Response response = DssSignApiSteps.getUserById(getDocumentValue("DSSSIGN_API_V1_USER_ID"), SC_OK);
-        DssSignApiSteps.checkThatMyDssProviderDataHasBeenChanged(expectedResponse, response);
+        checkJsonEquality("Проверить, что изменены данные провайдера myDSS", expectedResponse, response);
     }
 
     @Test
@@ -101,7 +102,7 @@ public class DssSignTests {
         DssSignApiSteps.changeProvider(getDocumentValue("DSSSIGN_API_V1_ADMIN_ID"), SC_OK);
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_RESPONSE"));
         Response response = DssSignApiSteps.getProviderById(getDocumentValue("DSSSIGN_API_V1_ADMIN_ID"), SC_OK);
-        DssSignApiSteps.checkThatTheProviderIsChanging(expectedResponse, response);
+        checkJsonEquality("Проверить, что изменяется провайдер", expectedResponse, response);
     }
 
     @Test
@@ -114,6 +115,19 @@ public class DssSignTests {
     void mySignatureProfile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_PROFILE_RESPONSE"));
         Response response = DssSignApiSteps.mySignatureProfile(SC_OK);
-        DssSignApiSteps.checkThatMyProfileIsComingForSignature(expectedResponse, response);
+        checkJsonEquality("Проверить, что приходит мой профиль для подписи", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("25025")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Создать нового пользователя")
+    @Description("Проверить, что создаётся новый пользователь")
+    void createNewUser() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_USER_RESPONSE"));
+        Response response = DssSignApiSteps.createNewUser(SC_OK);
+        checkJsonEquality("Проверить, что создаётся новый пользователь", expectedResponse, response);
     }
 }

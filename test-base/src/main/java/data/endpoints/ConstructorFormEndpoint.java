@@ -20,7 +20,7 @@ public enum ConstructorFormEndpoint {
     GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID("app/cdpmain/repository/api/SubjectsPermissions/GetSubjectPermissionsByMetaObjectId?metaObjectId=%s"),
     ADD_PERMISSIONS_SUBJECT_ENDPOINT("app/cdpmain/repository/api/SubjectsPermissions/AddSubjectsPermissions"),
     DELETE_ALL_PERMISSIONS_SUBJECT_ENDPOINT("app/cdpmain/repository/api/SubjectsPermissions/ClearPermissions?metaObjectId=%s"),
-    OPEN_FROM_BUILDER_CDPMAIN("app/cdpmain/navigator/#/home");
+    OPEN_FROM_BUILDER_CDPMAIN("/app/cdpmain/navigator/#/home");
 
     private final String url;
 

@@ -66,7 +66,7 @@ public class FeedbackPage {
 
     @Step("Проверить, что страница КФ открылась")
     public FeedbackPage checkThatTheCfPageHasOpened() {
-        $(".home__title__container").shouldHave(text("Main"));
+        $(".home__title__container").shouldHave(text("Main"), defaultTimeout());
         return this;
     }
 

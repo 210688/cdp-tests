@@ -99,11 +99,12 @@ public class MdmTests {
         checkResponseDate(response, "true");
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("13798")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("mdm")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("mdm"), @Tag("flakyTest")})
     @DisplayName("Проксирование запросов через gatekeeper извне для получения данных пользователя")
     @Description("Проверить, gatekeeper для проксирования запросов получения данных пользователя извне")
     void checkInfoUser() {

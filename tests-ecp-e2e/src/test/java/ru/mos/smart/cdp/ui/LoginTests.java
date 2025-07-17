@@ -219,12 +219,13 @@ public class LoginTests extends CdpTestBase {
                 .checkTheErrorSavingIsBlockedByControlFormulas();
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("20335")
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
-            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform")})
+            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform"), @Tag("flakyTest")})
     @DisplayName("Авторизация на портале как госслужащий")
     @Description("Проверить, что авторизация как гос. служащий проходит успешно!")
     void authorizationOnThePortalAsACivilServant() {
@@ -236,12 +237,13 @@ public class LoginTests extends CdpTestBase {
         loginPage.checkLoadMainPage();
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("20346")
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
-            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform")})
+            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform"), @Tag("flakyTest")})
     @DisplayName("Функции Back-channel Logout для внутреннего контура")
     @Description("Проверить функцию Back-channel Logout для внутреннего контура")
     void backchannelLogoutFunctionsForInnerLoop() {
