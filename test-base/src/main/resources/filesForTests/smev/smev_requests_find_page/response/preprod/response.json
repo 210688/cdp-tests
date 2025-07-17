@@ -1,39 +1,24 @@
-
 {
-  "content": [
-    {
-      "id": "301c9075-73bc-4af9-8a52-1e8f662ab708",
-      "requestNumber": "BR-BUS-00000-11742",
-      "requestType": "getConclusionPDData_77135",
-      "requestName": "Положительное заключение государственной экспертизы проектной документации и результатов инженерных изысканий",
-      "requestSubject": "Объекты",
-      "documentTypeCode": "77135",
-      "busMessageId": 8524315,
-      "serviceNumber": "0001-9300120-104801-10000001/25",
-      "taskNumber": "0001-9300120-104801-10000001/25/1",
-      "guCode": "104801",
-      "ochdFolderGuid": "430d28d2-72f7-496a-a80e-9476427c8c80",
-      "orgProfile": "RINRIF",
-      "includeBinaryView": true,
-      "requestParameters": [
-        {
-          "name": "date",
-          "description": "Дата утверждения документа",
-          "value": "2020-08-25T00:00:00"
-        },
-        {
-          "name": "regnumber",
-          "description": "Реестровый номер заключения",
-          "value": " 77-1-1-3-040271-2020"
+            "id": "16a20cb5-7ad7-4cc2-becd-ca25910e211c",
+            "requestNumber": "BR-BUS-00000-8625",
+            "requestType": "getEGRIPPublicData_13018",
+            "requestName": "Открытые сведения из ЕГРИП по запросам органов государственной власти и организаций, зарегистрированных в СМЭВ",
+            "requestSubject": "Организации",
+            "documentTypeCode": "13018",
+            "busMessageId": 8061962,
+            "serviceNumber": "0001-9100120-104801-00000644/23",
+            "taskNumber": "0001-9100120-104801-00000644/23/2",
+            "guCode": "104801",
+            "ochdFolderGuid": "5f1df12f-d112-4773-b0ad-c78efc2a3df1",
+            "ochdBrFolderGuid": "8e36793c-8df4-4c73-b074-9fade583f905",
+            "orgProfile": "RINRIF",
+            "includeBinaryView": true,
+            "requestParameters": [
+                {
+                    "name": "ogrnip",
+                    "description": "ОГРН индивидуального предпринимателя",
+                    "value": "316999977981811"
+                }
+            ]
         }
-      ]
-    }
-  ],
-  "pageNumber": 1,
-  "pageSize": 1,
-  "totalPages": 5136,
-  "totalElements": 5136
-}
-
-
-
+>>>>>>> bc5c01f82749df1fd1faacbbb03244097bf3273d

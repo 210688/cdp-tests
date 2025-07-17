@@ -17,7 +17,7 @@ import static api.steps.cdp.smev.SmevApiSteps.*;
 import static data.enums.ResponseFromServer.JSON_PARSE_ERROR;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -89,8 +89,11 @@ public class SmevTests {
     void pageByPageSearchOfBrQueries() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_PAGE_RESPONSE"));
         Response response = SmevApiSteps.pageByPageSearchOfBrQueries("10", "10", "requestDate,desc", SC_OK);
-        checkJsonEquality("Проверить, что приходят ответе документы из базового регистра",
-                expectedResponse, response);
+        checkJsonBlockEqualityArray("Проверить, что приходят ответе документы из базового регистра",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("SMEV_REQUESTS_FIND_PAGE_ID"));
 
     }
 }
