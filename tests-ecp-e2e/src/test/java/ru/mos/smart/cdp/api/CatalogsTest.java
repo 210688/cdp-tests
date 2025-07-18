@@ -108,7 +108,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку всех связанных с указанным каталогом справочников из внешнего ЕХД")
     @Description("Проверить, что запустилась загрузка всех связанных с указанным каталогом справочников из внешнего ЕХД")
@@ -129,7 +129,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление информации обо всех справочниках ЕХД для указанного источника")
     @Description("Проверить, что запустилась загрузка/обновления информации обо всех справочниках ЕХД для указанного источника")
@@ -149,7 +149,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку всех связанных с указанным каталогом справочников из внешнего ЕХД(ehd)")
     @Description("Проверить, что запустилась загрузка всех связанных с указанным каталогом справочников из внешнего ЕХД")
@@ -184,7 +184,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление данных геометрии")
     @Description("Проверить, что запустилась загрузка/обновлениий данных геометрии")
@@ -204,7 +204,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление данных геометрии(srid)")
     @Description("Проверить, что запустилась загрузка/обновлениий данных геометрии(srid)")
@@ -266,7 +266,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление информации обо всех справочниках ЕХД")
     @Description("Проверить, что запустилась загрузка/обновлений информации обо всех справочниках ЕХД")
@@ -287,7 +287,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление справочника из внешнего ЕХД")
     @Description("Проверить, что запустилась загрузка/обновление справочника из внешнего ЕХД")
@@ -307,7 +307,7 @@ public class CatalogsTest {
     @Owner("Soldatov")
     @Layer("api")
     @OnPreprodAndStageOnly
-    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить обновление справочной информации в каталогах")
     @Description("Проверить, что запустилось обновление справочной информации в каталоге справочник районов")
@@ -329,7 +329,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление справочника из внешнего EHD")
     @Description("Проверить, что запустилась загрузка/обновление справочника из внешнего ЕХД")
@@ -350,7 +350,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление информации обо всех справочниках и каталогах ЕХД")
     @Description("Проверить, что запустилась загрузка/обновление информации обо всех справочниках и каталогах ЕХД")
@@ -372,7 +372,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление каталога из внешнего ЕХД")
     @Description("Проверить, что запустилась загрузка/обновление каталога из внешнего ЕХД")
@@ -394,7 +394,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление каталога из внешнего ЕХД по коду источника")
     @Description("Проверить, что запустилась загрузка/обновление каталога из внешнего ЕХД по коду источника")
@@ -416,7 +416,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку спецификации каталога ЕХД")
     @Description("Проверить, что запустилась загрузка спецификации каталога ЕХД")
@@ -437,7 +437,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление спецификации каталога ЕХД")
     @Description("Проверить, что запустилась загрузка/обновление спецификации каталога ЕХД")

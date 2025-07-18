@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 
+import static api.steps.cdp.reporter.ReporterSteps.searchFiles;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static authorization.spec.AuthSpec.givenServiceUserMultipart;
 import static data.endpoints.FilestoreEndpoint.*;
@@ -142,6 +143,11 @@ public class FileStoreSteps {
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
         });
+    }
+
+    public static void deleteAllFilesFromFolder(FileFolderData folder) {
+        searchFiles(folder.getFolderId(), 200);
+        //deleteFilesByIds();
     }
 
     public static FilesInfoWrapperResponse findFilesInFolder(FileFolderData fileAttributes, int expectedHttpStatusCode) {

@@ -6,6 +6,8 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.dssign.DssSignProfile;
 import models.cdp.dssign.DssignData;
+import models.cdp.dssign.UserAttributesResponse;
+import models.cdp.dssign.UserRegisterData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -20,6 +22,7 @@ import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.*;
 import static utils.FileUtils.readStringFromFile;
+import static utils.RandomUtils.getRandomLatinsCharacters;
 
 
 @Epic("OASI")
@@ -115,7 +118,7 @@ public class DssSignTests {
     void mySignatureProfile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_PROFILE_RESPONSE"));
         Response response = DssSignApiSteps.mySignatureProfile(SC_OK);
-        checkJsonEquality( "Проверить, что приходит мой профиль для подписи", expectedResponse, response);
+        checkJsonEquality("Проверить, что приходит мой профиль для подписи", expectedResponse, response);
     }
 
     @Test
@@ -125,13 +128,18 @@ public class DssSignTests {
     @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Создать нового пользователя")
     @Description("Проверить, что создаётся новый пользователь")
-    void createNewUser() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_USER_RESPONSE"));
-        Response response = DssSignApiSteps.createNewUser(SC_OK);
-        checkJsonEquality("Проверить, что создаётся новый пользователь", expectedResponse, response);
-        DssSignApiSteps.deleteUser("string!", SC_OK);
-        String expectedResponses = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE"));
-        Response responses = DssSignApiSteps.getUserByIds("string!", SC_NOT_FOUND);
-        checkJsonEquality("Проверить, что пользователь удалён", expectedResponses, responses);
+    void createNewUser() {
+        String usernameDss = getRandomLatinsCharacters(4);
+        String username = getRandomLatinsCharacters(4);
+        UserRegisterData userRegisterData = new UserRegisterData()
+                .setDssProviderId(4)
+                .setDssUsername(usernameDss)
+                .setUsername(username);
+        DssSignApiSteps.createNewUser(userRegisterData, SC_OK);
+        UserAttributesResponse userAttributesResponse = getUserByIds(username, 200);
+        checkUserData(userAttributesResponse, username, usernameDss);
+        DssSignApiSteps.deleteUser(username, SC_OK);
+        UserAttributesResponse userAttributesResponse1 = getUserByIds(username, 404);
+        checkUserNotFound(userAttributesResponse1, "Пользователь не найден.");
     }
 }

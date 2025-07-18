@@ -78,6 +78,7 @@ public class ReporterSteps {
                     .body(converterData)
                     .put(endpoint)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -120,6 +121,7 @@ public class ReporterSteps {
                     .body(fileAttr)
                     .post(endpoint)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -127,11 +129,13 @@ public class ReporterSteps {
         });
     }
 
-    public static Response searchFiles(int httpStatusCode) {
-        return step("", () -> {
+    public static Response searchFiles(String folderId, int httpStatusCode) {
+        return step("Поиск файлов в папке " + folderId, () -> {
+            String urlWithId = SEARCH_FILES.getUrl().replace("{id}", folderId);
             Response response = givenServiceUser()
-                    .get(SEARCH_FILES.getUrl())
+                    .get(urlWithId)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

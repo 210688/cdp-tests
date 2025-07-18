@@ -205,7 +205,7 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("platform"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("platform"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"), @Tag("onlyStageAndPreprod"), @Tag("defect")})
     @DisplayName("Создать бизнес-процесс с наименованием \"Автотест\"")
     @Description("Проверить, что бизнес-процесс с наименованием \"Автотест\" успешно создается и доступен к просмотру")
     void createABusinessProcess() {
@@ -242,7 +242,7 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Создать реестр информационных объектов при отсутствии обязательных полей")
     @Description("Проверить создание реестра информационных объектов, без одного обязательного поля")
     void createARegisterOfInformationObjectsInTheAbsenceOfMandatoryFields() {
@@ -274,7 +274,7 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("userprofile"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("userprofile"), @Tag("onlyStageAndPreprod"), @Tag("defect")})
     @DisplayName("Создать реестр информационных объектов")
     @Description("Проверить, что реестр информационных объектов создаётся")
     void createARegistryOfInformationObjects() {
@@ -409,7 +409,8 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Kozlov")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"),
+            @Tag("userprofile"), @Tag("cdp"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Открыть схему бизнес-процесса \"Предоставление прав доступа по заявке\"")
     @Description("Проверить, что открывается схема бизнес-процесса \"Предоставление прав доступа по заявке\"")
     void openTheBusinessProcessDiagramProvidingAccessRightsUponRequest() {

@@ -14,6 +14,7 @@ public class CFGetFormIdFromEnv {
     private static final String DICT_BUTTON_AND_REPORT_FORM_ID = "DICT_BUTTON_AND_REPORT_FORM_ID";
     private static final String IMAGE = "IMAGE";
     private static final String DOCUMENT = "DOCUMENT";
+    private static final String FOLDER_TO_AUTOTEST = "FOLDER_TO_AUTOTEST";
 
     private enum Environment {
         STAGE, PREPROD, PROD
@@ -38,6 +39,7 @@ public class CFGetFormIdFromEnv {
         values.put(DICT_BUTTON_AND_REPORT_FORM_ID, "0616e874-7bb2-4fa8-80f7-fae6f52a99c1");
         values.put(IMAGE, "2dc91d0b-ffe3-43e5-997f-211efdd76207");
         values.put(DOCUMENT, "f89e872d-1ede-477a-9b65-8b5d5e816491");
+        values.put(FOLDER_TO_AUTOTEST, "2076");
 
         return Map.copyOf(values);
     }
@@ -48,7 +50,7 @@ public class CFGetFormIdFromEnv {
         return Map.copyOf(values);
     }
 
-    public static String getIdValue(String key) {
+    public static String getIdValueCf(String key) {
         String env = projectConfig().environment();
         Environment environment;
 

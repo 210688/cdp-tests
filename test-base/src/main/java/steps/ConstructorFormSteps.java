@@ -17,7 +17,7 @@ import java.util.List;
 
 import static authorization.spec.AuthSpec.getAuthCookieForConstructorForm;
 import static data.endpoints.ConstructorFormEndpoint.*;
-import static data.enums.CFGetFormIdFromEnv.getIdValue;
+import static data.enums.CFGetFormIdFromEnv.getIdValueCf;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -53,6 +53,7 @@ public class ConstructorFormSteps {
                     .body(formData)
                     .post(LCS_ENDPOINT.getUrl())
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(FormDto.class);
@@ -194,7 +195,7 @@ public class ConstructorFormSteps {
     public static Response getDownloadImage(int httpStatusCode) {
         return step("Скачать изображение", () -> {
             Response response = authCookieConstructorForm
-                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + getIdValue("IMAGE"))
+                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + getIdValueCf("IMAGE"))
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -242,7 +243,7 @@ public class ConstructorFormSteps {
     public static Response getDownloadPdf(int httpStatusCode) {
         return step("Скачать 'pdf' файл ", () -> {
             Response response = authCookieConstructorForm
-                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + CFGetFormIdFromEnv.getIdValue("DOCUMENT"))
+                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + CFGetFormIdFromEnv.getIdValueCf("DOCUMENT"))
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -259,6 +260,7 @@ public class ConstructorFormSteps {
                     .body(elementsAttribute)
                     .post(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

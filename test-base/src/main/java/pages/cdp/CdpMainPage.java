@@ -1,6 +1,5 @@
 package pages.cdp;
 
-import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.Selectors;
 import com.codeborne.selenide.SelenideElement;
@@ -11,6 +10,7 @@ import models.cdp.lcs.ObjectCreator;
 
 import java.util.Map;
 
+import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 import static config.ConfigHelper.getEnvironment;
@@ -94,19 +94,19 @@ public class CdpMainPage {
     }
 
     @Step("Ввести в поле \"Найти задачу\" спец. символы")
-    public CdpMainPage enterSpecialInTheFieldSymbols() {
-        specialInTheFieldSymbols.setValue("#$#").pressEnter();
+    public CdpMainPage enterSpecialInTheFieldSymbols(String value) {
+        specialInTheFieldSymbols.setValue(value).pressEnter();
         return this;
     }
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
-    public CdpMainPage enterLatinLettersInTheFindTaskField() {
-        specialInTheFieldSymbols.setValue("fggd").pressEnter();
+    public CdpMainPage enterLatinLettersInTheFindTaskField(String value) {
+        specialInTheFieldSymbols.setValue(value).pressEnter();
         return this;
     }
 
     @Step("Проверить, что таблица пустая")
     public void checkThatTheTableIsEmpty() {
-        tableIsEmpty.shouldHave(CollectionCondition.sizeGreaterThan(0));
+        tableIsEmpty.shouldHave(sizeGreaterThan(0));
     }
 }
 

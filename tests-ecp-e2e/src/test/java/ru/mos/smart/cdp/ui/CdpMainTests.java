@@ -21,6 +21,8 @@ import static data.enums.QuickLinksBlock.LINKS1;
 import static data.enums.QuickLinksBlock.NAME1;
 import static data.enums.RegistersList.ADDRESSES;
 import static data.enums.Sidebar.*;
+import static utils.RandomUtils.getRandomLatinsCharacters;
+import static utils.RandomUtils.getRandomSpecSymbol;
 
 @Epic("OASI")
 @Feature("CDP")
@@ -31,19 +33,20 @@ public class CdpMainTests extends CdpTestBase {
     @AllureId("21197")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(15)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("cdp"), @Tag("negative"), @Tag("cdpmain"),
-            @Tag("platform")})
+    @UserParameter(1)
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("cdp"), @Tag("negative"), @Tag("cdpmain"), @Tag("platform")})
     @DisplayName("Найти несуществующую задачу через спец. символы")
     @Description("Проверить, что при вводе спец. символов в поиске не находит несуществующую задачу")
     public void searchPerformanceOnTheTasksPageForSpecialPurposesSymbols() {
+        String values = getRandomSpecSymbol(5);
+        loginPage
+                .checkLoadMainPage();
         sidebarPage
                 .clickSidebarMenu(SERVICES_AND_FUNCTION)
                 .goToSubMenu(SERVICES_AND_FUNCTION, TASK);
-        loginPage
-                .checkLoadMainPage();
+
         cdpMainPage
-                .enterSpecialInTheFieldSymbols()
+                .enterSpecialInTheFieldSymbols(values)
                 .checkThatTheTableIsEmpty();
     }
 
@@ -296,19 +299,19 @@ public class CdpMainTests extends CdpTestBase {
     @AllureId("21198")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(15)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("negative"), @Tag("platform"), @Tag("cdp"),
-            @Tag("cdpmain")})
+    @UserParameter(1)
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("negative"), @Tag("platform"), @Tag("cdp"), @Tag("cdpmain")})
     @DisplayName("Проверить работу поиска на странице \"Задачи\" по латинским буквам")
     @Description("Проверить, что при вводе латинских букв в поиске - ничего не находит")
     void checkTheSearchOnTheTasksPageUsingLatinLetters() {
+        String value = getRandomLatinsCharacters(5);
+        loginPage
+                .checkLoadMainPage();
         sidebarPage
                 .clickSidebarMenu(SERVICES_AND_FUNCTION)
                 .goToSubMenu(SERVICES_AND_FUNCTION, TASK);
-        loginPage
-                .checkLoadMainPage();
         cdpMainPage
-                .enterLatinLettersInTheFindTaskField()
+                .enterLatinLettersInTheFindTaskField(value)
                 .checkThatTheTableIsEmpty();
     }
 }

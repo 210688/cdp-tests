@@ -33,6 +33,7 @@ public class DictionaryConstructorFormTests {
     @DisplayName("Добавить элементы в тестовый справочник")
     @Description("Проверить корректность добавления элементов в тестовый справочник")
     void checkCreateAndDeleteElementDictionaryTest(String dictionaryId) {
+        //int dictionaryId = createDictionaryAndGetId();
 
         Element element1 = new Element(Arrays.asList(1, "Тестовый элемент 1", 1));
         Element element2 = new Element(Arrays.asList(2, "Тестовый элемент 2", 2));
@@ -41,9 +42,8 @@ public class DictionaryConstructorFormTests {
                 Arrays.asList("ID", "NAME", "ORD"),
                 Arrays.asList(element1, element2)
         );
-
-        addElementInDictionaryAutotest(dictionaryId, dictionaryElementData, 200);
-        DictionaryModel listElementDictionary = getElementDictionary(dictionaryId, 200);
+        addElementInDictionaryAutotest(String.valueOf(dictionaryId), dictionaryElementData, 200);
+        DictionaryModel listElementDictionary = getElementDictionary(String.valueOf(dictionaryId), 200);
         checkDictionarySizeAndContents(listElementDictionary, List.of("Тестовый элемент 1", "Тестовый элемент 2"), 2);
     }
 

@@ -8,6 +8,8 @@ import io.restassured.response.Response;
 import models.cdp.catalog.CatalogDoc;
 import models.cdp.dssign.DssSignProfile;
 import models.cdp.dssign.DssignData;
+import models.cdp.dssign.UserAttributesResponse;
+import models.cdp.dssign.UserRegisterData;
 
 import java.io.File;
 import java.util.List;
@@ -26,6 +28,8 @@ import static java.util.Objects.requireNonNull;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static utils.FileUtils.readStringFromFile;
+import static utils.SoftAssertUtils.assertAll;
+import static utils.SoftAssertUtils.softAssertions;
 
 public class DssSignApiSteps {
     public static DssSignProfile getSignUser(int httpStatusCode) {
@@ -165,7 +169,7 @@ public class DssSignApiSteps {
 
     public static void checkUserMessageError(DssignData errorMessageDssign, String expectedErrorUserMessage) {
         step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList  = errorMessageDssign.getUserMessages();
+            List<String> actualErrorMessageList = errorMessageDssign.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -205,7 +209,7 @@ public class DssSignApiSteps {
     public static Response getUserById(String id, int httpStatusCode) {
         return step("Получить пользователя по id", () -> {
             Response response = givenServiceUser()
-                    .get(DSSSIGN_API_V1_ADMIN_USER_ID.getUrl() + id)
+                    .get(DSSSIGN_API_V1_ADMIN_USER_ID.getUrlNewValue(id))
                     .then()
                     .log().all()
                     .extract()
@@ -256,9 +260,9 @@ public class DssSignApiSteps {
             return response;
         });
     }
-    public static Response createNewUser(int httpStatusCode) {
-        return step("Создать нового пользователя", () -> {
-            String requestMessage = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_USER_REQUEST"));
+
+    public static void createNewUser(UserRegisterData requestMessage, int httpStatusCode) {
+        step("Создать нового пользователя", () -> {
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(DSSSIGN_API_V1_ADMIN_USER.getUrl())
@@ -266,13 +270,13 @@ public class DssSignApiSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
         });
     }
-    public static Response deleteUser(String id, int httpStatusCode) {
-        return step("Удалить пользователя", () -> {
+
+    public static void deleteUser(String id, int httpStatusCode) {
+        step("Удалить пользователя", () -> {
             Response response = givenServiceUser()
-                    .delete(DSSSIGN_API_V1_ADMIN_USER_DELETE.getUrl() + id)
+                    .delete(DSSSIGN_API_V1_ADMIN_USER_DELETE.getUrlNewValue(id))
                     .then()
                     .extract()
                     .response();
@@ -280,15 +284,56 @@ public class DssSignApiSteps {
             return response;
         });
     }
-    public static Response getUserByIds(String id, int httpStatusCode) {
+
+    public static UserAttributesResponse getUserByIds(String id, int httpStatusCode) {
         return step("Получить пользователя по id", () -> {
             Response response = givenServiceUser()
-                    .get(DSSSIGN_API_V1_ADMIN_USER_DELETE.getUrl() + id)
+                    .get(DSSSIGN_API_V1_ADMIN_USER_ID.getUrlNewValue(id))
                     .then()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(UserAttributesResponse.class);
+        });
+    }
+
+    public static void checkUserData(UserAttributesResponse userAttributes, String expectedDisplayName, String expectedDssUserName) {
+        step("Проверить данные зарегистрированного пользователя", () -> {
+            checkUserName(userAttributes, expectedDisplayName);
+            checkDssUsername(userAttributes, expectedDssUserName);
+            assertAll();
+        });
+    }
+
+    public static void checkUserName(UserAttributesResponse userAttributes, String expectedUsername) {
+        step("Проверить, что 'username' соответствует ожидаемому: " + expectedUsername, () -> {
+            String actualUsername = userAttributes.getUsername();
+            softAssertions()
+                    .assertThat(actualUsername)
+                    .as("'username'")
+                    .withFailMessage(format("Ожидалось: '%s', фактически: '%s'", expectedUsername, actualUsername))
+                    .isEqualTo(expectedUsername);
+        });
+    }
+
+    public static void checkDssUsername(UserAttributesResponse userAttributes, String expectedDssUsername) {
+        step("Проверить, что 'dssUsername' соответствует ожидаемому: " + expectedDssUsername, () -> {
+            String actualDssUsername = userAttributes.getDssUsername();
+            softAssertions()
+                    .assertThat(actualDssUsername)
+                    .as("'dssUsername'")
+                    .withFailMessage(format("Ожидалось: '%s', фактически: '%s'", expectedDssUsername, actualDssUsername))
+                    .isEqualTo(expectedDssUsername);
+        });
+    }
+
+    public static void checkUserNotFound(UserAttributesResponse user, String expectedMessage) {
+        step("Проверить, что в ответе содержится сообщение: '" + expectedMessage + "'", () -> {
+            List<String> userMessages = user.getUserMessages();
+            assertThat(userMessages)
+                    .as("Список сообщений")
+                    .withFailMessage("Ожидалось наличие сообщения: '%s', но его нет в %s", expectedMessage, userMessages)
+                    .contains(expectedMessage);
         });
     }
 }

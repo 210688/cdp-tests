@@ -22,8 +22,7 @@ import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static utils.CustomAssertionsUi.verifyTextExists;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 
 public class UserPage {
@@ -347,7 +346,7 @@ public class UserPage {
 
     @Step("Проверить ошибку \"пароль не соответствует правилам\"")
     public void checkTheErrorPasswordDoesNotMatchTheRules() {
-        errorPasswordDoesNotMatchTheRules.should(visible);
+        errorPasswordDoesNotMatchTheRules.should(visible, uiTimeout());
     }
 
     @Step("Нажать на кнопку \"История изменения профиля\"")

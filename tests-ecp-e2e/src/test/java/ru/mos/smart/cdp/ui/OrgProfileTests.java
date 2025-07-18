@@ -155,7 +155,7 @@ public class OrgProfileTests extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("positive"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile")})
+    @Tags({@Tag("positive"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"), @Tag("defect")})
     @DisplayName("Открыть карточку профиля организации")
     @Description("Проверить, что открывается карточка в реестре \"Профиль организации\"")
     void openOrganizationProfileCard() {
