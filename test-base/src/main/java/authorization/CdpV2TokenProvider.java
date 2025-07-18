@@ -80,7 +80,6 @@ public class CdpV2TokenProvider {
                     .when()
                     .post(authorizationUri)
                     .then()
-                    .log().all()
                     .statusCode(200)
                     .extract()
                     .path("access_token");
