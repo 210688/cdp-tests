@@ -1,33 +1,47 @@
 {
-                  "id": "59d3a84d-ed41-46cf-8f22-771faa3fef6b",
-                  "requestNumber": "BR-BUS-00000-4358609",
-                  "requestType": "getConclusionPDData_77135",
-                  "requestName": "Положительное заключение государственной экспертизы проектной документации и результатов инженерных изысканий",
-                  "requestSubject": "Объекты",
-                  "documentTypeCode": "77135",
-                  "busMessageId": 46082840,
-                  "serviceNumber": "0001-9000120-108201-00024999/25",
-                  "taskNumber": "0001-9000120-108201-00024999/25/3",
-                  "guCode": "108201",
-                  "ochdFolderGuid": "6ae38a00-1a8c-4c80-ad86-39f891c9cad5",
-                  "ochdBrFolderGuid": "30fd5052-b906-480f-8bfd-ad2472116175",
-                  "requestDate": "2025-07-18T08:07:53.945",
+                  "id": "f6a45c0e-e739-4f92-92d9-e4109d51623c",
+                  "requestNumber": "BR-BUS-00000-4367380",
+                  "requestType": "getEgrnExtractRealtyZU_14267_00",
+                  "requestName": "Выписка из ЕГРН об объекте недвижимости (ЗУ) (1.2.2)",
+                  "requestSubject": "Земельные участки",
+                  "documentTypeCode": "14267",
+                  "busMessageId": 46108885,
+                  "serviceNumber": "0001-9000120-107301-00014278/25",
+                  "taskNumber": "0001-9000120-107301-00014278/25/2",
+                  "guCode": "107301",
+                  "ochdFolderGuid": "6a32d141-bbb0-45e7-91df-839acc1aa34d",
+                  "ochdBrFolderGuid": "419734bf-2cd0-4773-9a4d-d45146833c84",
+                  "requestDate": "2025-07-18T13:27:53.949",
                   "orgProfile": "RINRIF",
                   "includeBinaryView": true,
-                  "responseDate": "2025-07-18T08:23:07.811426",
-                  "statusCode": 1005,
-                  "statusDescription": "Запрашиваемые сведения не найдены. DATA_NOT_FOUND Данные не найдены",
+                  "responseDate": "2025-07-18T13:42:01.620888",
+                  "statusCode": 1004,
+                  "statusDescription": "Получен ответ из ФОИВ/ОИВ по запросу документа. Завершение обработки",
                   "responseOchdPosted": true,
                   "requestParameters": [
                       {
-                          "name": "date",
-                          "description": "Дата утверждения документа",
-                          "value": "2024-02-22T00:00:00"
+                          "name": "dataAction",
+                          "description": "Тип запроса",
+                          "value": "extractDataAction",
+                          "valueDescription": "Запрос на предоставление данных по объекту недвижимости"
                       },
                       {
-                          "name": "regnumber",
-                          "description": "Реестровый номер заключения",
-                          "value": "77-2-1-3-007346-2024"
+                          "name": "extractDataType",
+                          "description": "Вид запрашиваемых сведений по объекту недвижимости",
+                          "value": "extractRealty",
+                          "valueDescription": "Выписка из Единого государственного реестра объектов недвижимости об объекте недвижимости"
+                      },
+                      {
+                          "name": "objectTypeCode",
+                          "description": "Вид объекта недвижимости",
+                          "value": "002001001000",
+                          "valueDescription": "Земельный участок"
+                      },
+                      {
+                          "name": "cadastralNumber",
+                          "description": "Кадастровый номер",
+                          "value": "50:27:0030321:217"
                       }
                   ]
               }
+          ]

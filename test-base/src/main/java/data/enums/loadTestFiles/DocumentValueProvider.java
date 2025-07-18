@@ -1001,7 +1001,7 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_USERS_USER_ORG_LOGIN_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_org/prod/response.json");
         prodValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/prod/response.json");
         prodValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=Правительство Москвы,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
-        prodValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "59d3a84d-ed41-46cf-8f22-771faa3fef6b");
+        prodValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "f6a45c0e-e739-4f92-92d9-e4109d51623c");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
