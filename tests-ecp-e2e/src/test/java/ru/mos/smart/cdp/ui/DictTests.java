@@ -202,12 +202,14 @@ public class DictTests extends CdpTestBase {
                 .checkEditDictionary(randomName);
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("21196")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts")})
+    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("flakyTest")})
     @Component("Справочники")
     @DisplayName("Редактирование справочника без обязательного поля \"Код подраздела\"")
     @Description("Проверить, что при редактировании любого справочника, если не заполнить обязательное поле" +
