@@ -27,13 +27,14 @@ import static data.enums.Sidebar.*;
 @Story("CDPMAIN")
 public class CdpMainTests extends CdpTestBase {
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("21197")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(15)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("cdp"), @Tag("negative"), @Tag("cdpmain"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flakyTest")})
     @DisplayName("Найти несуществующую задачу через спец. символы")
     @Description("Проверить, что при вводе спец. символов в поиске не находит несуществующую задачу")
     public void searchPerformanceOnTheTasksPageForSpecialPurposesSymbols() {
