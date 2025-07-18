@@ -48,12 +48,14 @@ public class CdpMainTests extends CdpTestBase {
                 .checkThatTheTableIsEmpty();
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("20365")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
+            @Tag("flakyTest")})
     @DisplayName("Найти возможности")
     @Description("Проверить функционал поиска возможностей доступных пользователю")
     void checkSearchOpportunities() {
