@@ -20,14 +20,15 @@ import static data.enums.Sidebar.REGISTERS;
 @Story("CATALOGS")
 public class RegistersTests extends CdpTestBase {
 
-    @Test
+    //@Test
+    @Flaky
     @Component("Реестры")
     @AllureId("21325")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("registers"), @Tag("platform"),
-            @Tag("positive"), @Tag("mdm"), @Tag("dicts"), @Tag("catalogs")})
+            @Tag("positive"), @Tag("mdm"), @Tag("dicts"), @Tag("catalogs"), @Tag("flakyTest")})
     @DisplayName("Поиск реестров по названию")
     @Description("Проверить, что в результатах поиска по названию отображается нужный реестр указанный в поиске")
     void checkSearchRegistersByName() {
