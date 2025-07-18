@@ -2,15 +2,14 @@ package pages.cdp2;
 
 import api.steps.cdp2.NavigatorCdp2Steps;
 import com.codeborne.selenide.SelenideElement;
-
 import io.qameta.allure.Step;
 import utils.ValuesOfCreatedGuFields;
 
-import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getFormAddingGuUrlCdp2;
-import static org.apache.http.HttpStatus.SC_OK;
 
 
 public class FormAddingGuPage {
@@ -38,8 +37,6 @@ public class FormAddingGuPage {
             listOfGroundsForRefusalAcceptDocumentsOfGuField = $$("textarea[placeholder='Укажите перечень оснований']").first(),
             listOfGroundsForSuspensionOfProvisionOrRefusalPublicServicesOfGuField = $$("textarea[placeholder='Укажите перечень оснований']").last(),
             circleApplicantsOfGuField = $("textarea[placeholder='Укажите круг заявителей']");
-
-    static String valueOfnameOfGu = "Госуслуга для автотестов";
     static String valueOfbasisOfGuField;
     static String valueOfresultProvision;
     static String valueOfCircleOfApplicants;
@@ -190,7 +187,6 @@ public class FormAddingGuPage {
     @Step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги")
     public FormAddingGuPage getListOfNameGuInDictionary() {
         navigatorCdp2Steps
-                //.getBearerToken()
                 .getListOfNameGuInDictionary();
         return this;
     }

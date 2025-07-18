@@ -24,9 +24,11 @@ public class MainPage {
     public void checkVisibleMessage() {
         welcomeMessage.shouldHave(text("Добро пожаловать, Номоконов Семён Данилович!"));
     }
+
     @Step("Проверить приветственное сообщение после успешной авторизации")
-    public void checkVisibleMessageForTestUser() {
-        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь !"),ofSeconds(15));
+    public MainPage checkVisibleMessageForTestUser() {
+        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь !"), ofSeconds(15));
+        return this;
     }
 
     @Step("Проверить присутствие на главной странице бокового сайдбара содержащего в себе 'Главная, Госуслуги и функции, Информация и аналитика' ")
@@ -43,4 +45,5 @@ public class MainPage {
         List<String> expectedTexts = List.of("Главная", "Госуслуги и функции", "Информация и аналитика");
         assertThat(actualTexts).containsExactlyInAnyOrderElementsOf(expectedTexts);
     }
+
 }

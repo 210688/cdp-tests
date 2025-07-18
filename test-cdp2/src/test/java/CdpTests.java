@@ -1,8 +1,7 @@
-import api.steps.cdp2.NavigatorCdp2Steps;
+
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
-import models.user.LoadTestUserFromCdpV2;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -11,7 +10,6 @@ import utils.testBase.Cdp2TestBase;
 
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
-import static org.apache.http.HttpStatus.SC_OK;
 
 
 @Epic("ОАСИ")
@@ -21,7 +19,6 @@ import static org.apache.http.HttpStatus.SC_OK;
 public class CdpTests extends Cdp2TestBase {
 
     LoadTestUser user = new LoadTestUser(3);
-    //LoadTestUser.LoadTestUserCdpV2 user = new LoadTestUser.LoadTestUserCdpV2(1);
 
     @Test
     @AllureId("29390")
@@ -73,6 +70,7 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldVisibleButtonFilter()
                 .shouldVisibleButtonFavourites();
     }
+
     @Test
     @AllureId("28845")
     @Owner("Kozlov")
@@ -121,7 +119,10 @@ public class CdpTests extends Cdp2TestBase {
                 .searchOfDictGuInTree()
                 .openOfDictGuInSearchResult()
                 .checkAndDeleteDictGuInForCreatedGu();
+        navigatorCdp2Steps
+                .checkGuIsAbsentInDictionary();
     }
+
     @Test
     @AllureId("28834")
     @Owner("Kozlov")
@@ -161,14 +162,16 @@ public class CdpTests extends Cdp2TestBase {
                 .openCreatedGf()
                 .shouldVisibleTitleOfCreatedGf()
                 .checkOfCreatedGfFields();
-/*        navigatorCdp2Steps
-                .getListOfNameGfInDictionary();*/
-/*        navigatorPage
+        navigatorCdp2Steps
+                .getListOfNameGfInDictionary();
+        navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
                 .searchOfDictGfInTree()
                 .openOfDictGfInSearchResult()
-                .checkAndDeleteDictGfInForCreatedGf();*/
+                .checkAndDeleteDictGfInForCreatedGf();
+        navigatorCdp2Steps
+                .checkGfIsAbsentInDictionary();
     }
 }

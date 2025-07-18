@@ -14,6 +14,7 @@ import static authorization.spec.config.RestAssuredBaseSpec.baseSpec;
 import static config.ConfigHelper.*;
 import static data.enums.TestUser.*;
 import static io.restassured.RestAssured.given;
+import static io.restassured.filter.log.LogDetail.ALL;
 import static io.restassured.filter.log.LogDetail.URI;
 import static io.restassured.http.ContentType.JSON;
 import static io.restassured.http.ContentType.MULTIPART;
@@ -80,8 +81,8 @@ public class AuthSpec {
      */
     public static RequestSpecification givenServiceUserMultipart() {
         if (specServiceUserMultipart == null) {
-            specServiceUserMultipart  = createSpecForUser(SERVICE_USER.getUserId())
-             .contentType(MULTIPART);
+            specServiceUserMultipart = createSpecForUser(SERVICE_USER.getUserId())
+                    .contentType(MULTIPART);
         }
         return given(specServiceUserMultipart);
     }

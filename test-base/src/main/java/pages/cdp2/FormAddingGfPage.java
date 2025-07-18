@@ -11,13 +11,13 @@ import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getFormAddingGfUrlCdp2;
-import static org.apache.http.HttpStatus.SC_OK;
 
 public class FormAddingGfPage {
     ValuesOfCreatedGfFields values = new ValuesOfCreatedGfFields();
     NavigatorCdp2Steps navigatorCdp2Steps = new NavigatorCdp2Steps();
 
     private static final SelenideElement
+
             formAddingGfText = $(".bs-text-ex__h3"),
             gfNameField = $("input[placeholder='Укажите наименование']"),
             agencyOfGfField = $(byText("Укажите орган")),
@@ -31,14 +31,10 @@ public class FormAddingGfPage {
             selectorOfGf = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
             selectCreateGf = $("div[title='Госфункция для автотестов']"),
             addOrChangeButton = $(byText("Добавить/изменить"));
-
-
-    static String valueOfnameOfGf = "Госфункция для автотестов";
     static String valueOfListOfRegulatoryLegalActs;
     static String valueOfResultExecution;
     static String valueOfObjectsInRelationToWhichStateFunctions;
     static String valueOfSubjectOfStateFunction;
-
 
 
     @Step("Открыть страницу \"Добавление/изменение ГФ\"")
@@ -130,9 +126,8 @@ public class FormAddingGfPage {
 
     @Step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции")
     public FormAddingGfPage getListOfNameGfInDictionary() {
-        //navigatorCdp2Steps
-                //.getBearerToken()
-                //.getListOfNameGfInDictionary();
+        navigatorCdp2Steps
+                .getListOfNameGfInDictionary();
         return this;
     }
 
