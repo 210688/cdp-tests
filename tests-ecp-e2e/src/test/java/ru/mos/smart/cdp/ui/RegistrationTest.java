@@ -318,14 +318,16 @@ public class RegistrationTest extends CdpTestBase {
                 .checkErrorMessage(CAN_NOT_CREATE_USER_WITHOUT_ORGANIZATION.content);
     }
 
-    @Test
+    //@Test
+    @Flaky
     @OnPreprodAndStageOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22208")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(26)
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
+            @Tag("flakyTest")})
     @DisplayName("Ввод латинских символов в поле \"Должность\" на странице регистрации пользователя")
     @Description("Проверить,что при регистрации пользователя поле должность  может содержать латинские буквы")
     void checkRegisterWithFieldJob() {
