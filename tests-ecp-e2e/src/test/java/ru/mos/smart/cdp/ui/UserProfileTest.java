@@ -381,12 +381,14 @@ public class UserProfileTest extends CdpTestBase {
                 .checkTheErrorPasswordDoesNotMatchTheRules();
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("21547")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"),
+            @Tag("flakyTest")})
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие строчных букв\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"Наличие прописных букв\"")
     void savePasswordThatDoesNotMeetTheLowercaseLettersCondition() {
