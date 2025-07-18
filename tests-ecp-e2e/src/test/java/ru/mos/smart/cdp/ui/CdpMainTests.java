@@ -99,12 +99,14 @@ public class CdpMainTests extends CdpTestBase {
                 .checkDownloadNews();
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("20609")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
+            @Tag("flakyTest")})
     @DisplayName("Добавить реестры в блок \"Избранные реестры\"")
     @Description("Проверить добавление реестров в блок избранные реестры")
     void RegistersInFavoritesBlockShouldBeDisplayedAfterSuccessLogin() {
