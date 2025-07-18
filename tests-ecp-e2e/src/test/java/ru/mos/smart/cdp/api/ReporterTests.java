@@ -262,8 +262,7 @@ public class ReporterTests {
         downloadManager.checkDocxFileContent("Для текста.docx", "Проверка работы конвертации текста");
         clearTempDirectory(TEMP_PATH);
     }
-
-    //@Test
+    @Test
     @Flaky
     @AllureId("20252")
     @Owner("Soldatov")
