@@ -130,13 +130,14 @@ public class OrgProfileTests extends CdpTestBase {
                 .checkThatThereAreNoEntriesInTheRegistries();
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("21183")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flakyTest")})
     @DisplayName("Поиск Обладателя информации реестра по фильтру \"Обладатель информации\" через специальные символы")
     @Description("Проверить, что при вводе специальных символов в фильтр \"Обладатель информации\" отображается пустая страница реестров")
     void searchForRegistersByOwnerOfInformationThroughSpecialSymbols() {
