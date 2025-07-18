@@ -61,7 +61,7 @@ public class DictTests {
         checkErrorMessageDict(errorMessageDictResponse, REQUIRED_REQUEST_BODY_IS_EMPTY.content);
     }
 
-    //@Test
+    @Test
     @Flaky
     @AllureId("23156")
     @Owner("Soldatov")
