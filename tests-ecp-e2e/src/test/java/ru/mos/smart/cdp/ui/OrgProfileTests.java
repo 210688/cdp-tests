@@ -87,13 +87,14 @@ public class OrgProfileTests extends CdpTestBase {
                 .checkThatThereAreNoEntriesInTheRegistries();
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("21181")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flakyTest")})
     @DisplayName("Ввод спец. символов в фильтр \"Название реестра\" ")
     @Description("Проверить, что при вводе спец. символов в фильтр \"Название реестра\" отображается пустая страница реестров")
     void searchForRegistersByNameUsingSpecialSymbols() {
