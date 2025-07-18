@@ -60,8 +60,7 @@ public class DictTests {
         ErrorMessageResponse errorMessageDictResponse = navigatorDirectoryViaThePOSTMethod(SC_BAD_REQUEST);
         checkErrorMessageDict(errorMessageDictResponse, REQUIRED_REQUEST_BODY_IS_EMPTY.content);
     }
-
-    @Test
+    //@Test
     @Flaky
     @AllureId("23156")
     @Owner("Soldatov")

@@ -32,12 +32,11 @@ public class UserProfileTest extends CdpTestBase {
     private final String processCodes = generateRandomProcessCodes();
 
     @Test
-    @Flaky
     @AllureId("20340")
     @Owner("Soldatov")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"),
-            @Tag("platform"), @Tag("flakyTest")})
+            @Tag("platform")})
     @DisplayName("Открыть карточку пользователя")
     @Description("Проверить открытие карточки пользователя через интерфейс поиска пользователей, "
             + "в карточке отображаются группы пользователя и личная карточка пользователя")
@@ -386,7 +385,7 @@ public class UserProfileTest extends CdpTestBase {
                 .checkTheErrorPasswordDoesNotMatchTheRules();
     }
 
-    //@Test
+    @Test
     @Flaky
     @AllureId("21547")
     @Owner("Gordienko")
