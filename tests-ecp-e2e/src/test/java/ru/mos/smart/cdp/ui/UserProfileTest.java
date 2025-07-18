@@ -356,14 +356,12 @@ public class UserProfileTest extends CdpTestBase {
                 .checkTheErrorIncorrectEmail();
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("21548")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"),
-            @Tag("flakyTest")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform")})
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие прописных букв\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"Наличие прописных букв\"")
     void savePasswordThatDoesNotMeetThePresenceOfUppercaseLettersCondition() {
