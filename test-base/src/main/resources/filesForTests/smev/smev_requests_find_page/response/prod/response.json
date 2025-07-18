@@ -1,34 +1,33 @@
 {
-                  "id": "55ab30b0-7f0d-47e6-b956-6048fe949e5b",
-                  "requestNumber": "BR-BUS-00000-4358518",
-                  "requestType": "getLeaseContractForArea",
-                  "requestName": "Договор аренды земельного участка",
-                  "requestSubject": "Земельные участки",
-                  "documentTypeCode": "485",
-                  "busMessageId": 46081955,
-                  "serviceNumber": "0001-9000120-108201-00024946/25",
-                  "taskNumber": "0001-9000120-108201-00024946/25/6",
+                  "id": "59d3a84d-ed41-46cf-8f22-771faa3fef6b",
+                  "requestNumber": "BR-BUS-00000-4358609",
+                  "requestType": "getConclusionPDData_77135",
+                  "requestName": "Положительное заключение государственной экспертизы проектной документации и результатов инженерных изысканий",
+                  "requestSubject": "Объекты",
+                  "documentTypeCode": "77135",
+                  "busMessageId": 46082840,
+                  "serviceNumber": "0001-9000120-108201-00024999/25",
+                  "taskNumber": "0001-9000120-108201-00024999/25/3",
                   "guCode": "108201",
-                  "ochdFolderGuid": "82530e18-512c-4fcf-a42d-85bb66cc701f",
-                  "ochdBrFolderGuid": "5b09119c-acae-47eb-b41f-fc4ea1fa893a",
-                  "requestDate": "2025-07-18T07:52:17.025",
+                  "ochdFolderGuid": "6ae38a00-1a8c-4c80-ad86-39f891c9cad5",
+                  "ochdBrFolderGuid": "30fd5052-b906-480f-8bfd-ad2472116175",
+                  "requestDate": "2025-07-18T08:07:53.945",
                   "orgProfile": "RINRIF",
                   "includeBinaryView": true,
-                  "responseDate": "2025-07-18T07:57:03.294011",
-                  "statusCode": 1007,
-                  "statusDescription": "Сервис предоставления сведений в данный момент не доступен. Выполнено 1 попыток подключения. Попытки подключения будут продолжены",
-                  "responseOchdPosted": false,
+                  "responseDate": "2025-07-18T08:23:07.811426",
+                  "statusCode": 1005,
+                  "statusDescription": "Запрашиваемые сведения не найдены. DATA_NOT_FOUND Данные не найдены",
+                  "responseOchdPosted": true,
                   "requestParameters": [
                       {
-                          "name": "docdate",
-                          "description": "Дата документа",
-                          "value": "2020-07-15T00:00:00"
+                          "name": "date",
+                          "description": "Дата утверждения документа",
+                          "value": "2024-02-22T00:00:00"
                       },
                       {
-                          "name": "docnumber",
-                          "description": "Номер документа",
-                          "value": "М-11-613114"
+                          "name": "regnumber",
+                          "description": "Реестровый номер заключения",
+                          "value": "77-2-1-3-007346-2024"
                       }
                   ]
               }
-          ]
