@@ -160,7 +160,7 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    // @Test
+    @Test
     @Flaky
     @AllureId("20297")
     @Owner("Soldatov")
