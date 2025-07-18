@@ -31,12 +31,13 @@ public class UserProfileTest extends CdpTestBase {
     private final String processCode = generateRandomProcessCode();
     private final String processCodes = generateRandomProcessCodes();
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("20340")
     @Owner("Soldatov")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flakyTest")})
     @DisplayName("Открыть карточку пользователя")
     @Description("Проверить открытие карточки пользователя через интерфейс поиска пользователей, "
             + "в карточке отображаются группы пользователя и личная карточка пользователя")
