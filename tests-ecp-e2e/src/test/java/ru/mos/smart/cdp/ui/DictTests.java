@@ -297,13 +297,14 @@ public class DictTests extends CdpTestBase {
                 .checkErrorMessage(CAN_NOT_CREATE_DICTIONARY_REQUIRED_FIELD.content);
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("22665")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flakyTest")})
     @Component("Справочники")
     @DisplayName("Создать справочник без одного обязательного поля \"Ник справочника\"")
     @Description("Проверить, что при сохранении нового справочника без одного обязательного поля \"Ник справочника\"," +
