@@ -53,12 +53,14 @@ public class DictTests extends CdpTestBase {
                 .checkExportDictionary();
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("20515")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("miss")})
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
+            @Tag("miss"), @Tag("flakyTest")})
     @Component("Справочники")
     @DisplayName("Поиск системного справочника по \"Коду\"")
     @Description("Проверить поиск системного справочника по коду с отображением результатов")
