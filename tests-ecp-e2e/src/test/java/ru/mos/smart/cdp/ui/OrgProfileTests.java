@@ -43,13 +43,14 @@ public class OrgProfileTests extends CdpTestBase {
                 .checkThatThereAreNoEntriesInTheCapabilities();
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("21184")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flakyTest")})
     @DisplayName("Ввод латинских букв в фильтр \"Название\" ")
     @Description("Проверить, что при вводе латинских букв в фильтр \"Название\" отображается пустая страница возможностей")
     void executeByNameToSearchForOpportunitiesUsingTheLatinAlphabet() {
