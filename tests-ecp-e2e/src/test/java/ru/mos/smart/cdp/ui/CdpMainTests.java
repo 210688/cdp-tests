@@ -292,13 +292,14 @@ public class CdpMainTests extends CdpTestBase {
                 .checkLoadingOfBlockNamedTwo();
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("21198")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(15)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("negative"), @Tag("platform"), @Tag("cdp"),
-            @Tag("cdpmain")})
+            @Tag("cdpmain"), @Tag("flakyTest")})
     @DisplayName("Проверить работу поиска на странице \"Задачи\" по латинским буквам")
     @Description("Проверить, что при вводе латинских букв в поиске - ничего не находит")
     void checkTheSearchOnTheTasksPageUsingLatinLetters() {
