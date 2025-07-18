@@ -290,7 +290,7 @@ public class ReporterTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flakyTest"), @Tag("platform"),
-    @Tag("flaky")})
+    @Tag("flakyTest")})
     @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     void checkCreateAddPdfPageNumberOrLabelFile() {

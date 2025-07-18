@@ -87,7 +87,7 @@ public class EtpTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive"),
-    @Tag("flaky")})
+    @Tag("flakyTest")})
     @DisplayName("Частично обновить документ типа \"STATUS-FOR-PGU-V61\" методом Patch")
     @Description("Проверить, что частично обновляется документ типа \"STATUS-FOR-PGU-V61\" методом Patch с" +
             " изменённым значением ResponseDate \"2024-03-27T03:23:21.213\"")
