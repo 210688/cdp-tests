@@ -303,14 +303,12 @@ public class UserProfileTest extends CdpTestBase {
                 .clickTheSaveButton();
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("21517")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"),
-            @Tag("flakyTest")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform")})
     @DisplayName("Шаблон код процесса при создании бизнес-процесса")
     @Description("Проверить ошибку при заполнении кода процесса при создании бизнес-процесса не по шаблону")
     void processCodeTemplateWhenCreatingABusinessProcess() {
