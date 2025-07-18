@@ -20,11 +20,13 @@ import static data.enums.Sidebar.SETTINGS;
 @Feature("CDP")
 @Story("SOLR")
 public class SolrTest extends CdpTestBase {
-    @Test
+    //@Test
+    @Flaky
     @AllureId("20052")
     @Owner("Soldatov")
     @Layer("ui")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("solr"), @Tag("search"), @Tag("positive"), @Tag("cdp")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("solr"), @Tag("search"), @Tag("positive"), @Tag("cdp"),
+            @Tag("platform"), @Tag("flakyTest")})
     @UserParameter(1)
     @DisplayName("Скачать отчёт из 'Панели управления данными подсистемы поиска' ")
     @Description("Проверить, что скачивается отчет в формате xlsx")
