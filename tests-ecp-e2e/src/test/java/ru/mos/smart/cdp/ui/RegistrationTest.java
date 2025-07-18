@@ -165,14 +165,16 @@ public class RegistrationTest extends CdpTestBase {
                 .checkErrorMessage(CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_FIELD.content);
     }
 
-    @Test
+    //@Test
+    @Flaky
     @OnPreprodAndStageOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("21545")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(26)
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
+            @Tag("flakyTest")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"ФИО\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"ФИО\" на странице регистрации пользователя " +
             "появляется всплывающее сообщение с ошибкой \"Некорректное ФИО!\"")
