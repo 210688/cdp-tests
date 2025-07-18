@@ -1,28 +1,34 @@
 {
-                  "id": "47c8fcb2-a5b3-4094-b3ce-578c484a6b4d",
-                  "requestNumber": "BR-BUS-00000-4355848",
-                  "requestType": "getComplexFloorPlan",
-                  "requestName": "Комплексный запрос планов этажей здания (строения)",
-                  "requestSubject": "Объекты",
-                  "documentTypeCode": "10339",
-                  "busMessageId": 46025824,
-                  "serviceNumber": "0001-9000003-039001-0010405/25",
-                  "taskNumber": "0001-9000003-039001-0010405/25/4",
-                  "guCode": "039001",
-                  "ochdFolderGuid": "d2ba570f-7550-4463-a87b-a67532118b22",
-                  "ochdBrFolderGuid": "dd0473cf-ad22-45d9-8974-7192a9f9ef66",
-                  "requestDate": "2025-07-16T15:17:54.961",
-                  "orgProfile": "OASI",
+                  "id": "55ab30b0-7f0d-47e6-b956-6048fe949e5b",
+                  "requestNumber": "BR-BUS-00000-4358518",
+                  "requestType": "getLeaseContractForArea",
+                  "requestName": "Договор аренды земельного участка",
+                  "requestSubject": "Земельные участки",
+                  "documentTypeCode": "485",
+                  "busMessageId": 46081955,
+                  "serviceNumber": "0001-9000120-108201-00024946/25",
+                  "taskNumber": "0001-9000120-108201-00024946/25/6",
+                  "guCode": "108201",
+                  "ochdFolderGuid": "82530e18-512c-4fcf-a42d-85bb66cc701f",
+                  "ochdBrFolderGuid": "5b09119c-acae-47eb-b41f-fc4ea1fa893a",
+                  "requestDate": "2025-07-18T07:52:17.025",
+                  "orgProfile": "RINRIF",
                   "includeBinaryView": true,
-                  "responseDate": "2025-07-16T15:18:02.061183",
-                  "statusCode": 1004,
-                  "statusDescription": "Получен ответ из ФОИВ/ОИВ по запросу документа",
-                  "responseOchdPosted": true,
+                  "responseDate": "2025-07-18T07:57:03.294011",
+                  "statusCode": 1007,
+                  "statusDescription": "Сервис предоставления сведений в данный момент не доступен. Выполнено 1 попыток подключения. Попытки подключения будут продолжены",
+                  "responseOchdPosted": false,
                   "requestParameters": [
                       {
-                          "name": "unom",
-                          "description": "Адрес по БТИ (UNOM)",
-                          "value": "2110229"
+                          "name": "docdate",
+                          "description": "Дата документа",
+                          "value": "2020-07-15T00:00:00"
+                      },
+                      {
+                          "name": "docnumber",
+                          "description": "Номер документа",
+                          "value": "М-11-613114"
                       }
                   ]
               }
+          ]
