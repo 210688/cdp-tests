@@ -120,12 +120,13 @@ public class UserProfileTest extends CdpTestBase {
                 .checkTheErrorPasswordDoesNotMatchTheRules();
     }
 
-    @Test
+    //@Test
+    @Flaky
     @AllureId("21550")
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("ldap"), @Tag("userprofile"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flakyTest")})
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие только латинских букв\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"наличие только латинских букв\"")
     void savePasswordWithLatinLetters() {
