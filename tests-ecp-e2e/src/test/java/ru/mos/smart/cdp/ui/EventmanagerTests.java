@@ -32,7 +32,6 @@ public class EventmanagerTests extends CdpTestBase {
     @DisplayName("По латинице не находит документ в реестре")
     @Description("Проверить, что в поле поиск нет фильтрации по латинским буквам в реестре")
     void noFilteringByLatinLettersInTheRegistry() {
-
         sidebarPage
                 .clickSidebarMenu(INFORMATION)
                 .goToSubMenu(INFORMATION, REGISTERS);

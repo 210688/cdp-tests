@@ -283,14 +283,12 @@ public class ReporterTests {
         downloadManager.checkPdfFileContent("Для теста.pdf", "Проверка конвертации doc");
         clearTempDirectory(TEMP_PATH);
     }
-
-    //@Test
+    @Test
     @Flaky
     @AllureId("20272")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flakyTest"), @Tag("platform"),
-    @Tag("flakyTest")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flakyTest"), @Tag("platform")})
     @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     void checkCreateAddPdfPageNumberOrLabelFile() {
