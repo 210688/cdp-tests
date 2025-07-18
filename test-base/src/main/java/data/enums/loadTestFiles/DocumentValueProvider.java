@@ -138,9 +138,9 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_CRUD_PATCH_ID_RESPONSE_20", "filesForTests/catalogs/catalog_crud/response/response.json");
         stageValues.put("CATALOGS_CRUD_PATCH_ID_RESPONSE_15", "filesForTests/catalogs/catalog_crud/15/response/response.json");
         stageValues.put("ADDRESSES_UPDATE_ID_REQUEST", "filesForTests/addresses/update_id/request.json");
-        stageValues.put("ADDRESSES_UPDATE_ID_RESPONSE", "filesForTests/addresses/update_id/response/response.json");
+        stageValues.put("ADDRESSES_UPDATE_ID_RESPONSE", "filesForTests/addresses/update_id/response/stage/response.json");
         stageValues.put("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT", "filesForTests/addresses/update_id/request_by_default/request.json");
-        stageValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/response.json");
+        stageValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/stage/response.json");
         stageValues.put("ADDRESSES_BUILDING_ID_REQUEST", "filesForTests/addresses/building_id/request.json");
         stageValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/response.json");
         stageValues.put("ADDRESSES_BUILDING_ID_REQUEST_YEAR", "filesForTests/addresses/building_id/request_year/request.json");
@@ -348,6 +348,11 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V2_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v2_users_user_login/stage/response.json");
         stageValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE", "filesForTests/access/access_request/stage/response.json");
         stageValues.put("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE", "filesForTests/orgprofile/orgprofile_get_orgprofiles_by_codes/stage/response.json");
+        stageValues.put("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST", "filesForTests/reporter/v1_morpher_abbr_fio/request.json");
+        stageValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
+        stageValues.put("DSSSIGN_API_V1_ADMIN_USER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_user/request/request.json");
+        stageValues.put("DSSSIGN_API_V1_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
+        stageValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "1a50eecf-5c30-47eb-8ca0-d6fd4d685fb3");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -468,9 +473,9 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_CRUD_PATCH_ID_RESPONSE_20", "filesForTests/catalogs/catalog_crud/response/response.json");
         preProdValues.put("CATALOGS_CRUD_PATCH_ID_RESPONSE_15", "filesForTests/catalogs/catalog_crud/15/response/response.json");
         preProdValues.put("ADDRESSES_UPDATE_ID_REQUEST", "filesForTests/addresses/update_id/request.json");
-        preProdValues.put("ADDRESSES_UPDATE_ID_RESPONSE", "filesForTests/addresses/update_id/response/response.json");
+        preProdValues.put("ADDRESSES_UPDATE_ID_RESPONSE", "filesForTests/addresses/update_id/response/preprod/response.json");
         preProdValues.put("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT", "filesForTests/addresses/update_id/request_by_default/request.json");
-        preProdValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/response.json");
+        preProdValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/preprod/response.json");
         preProdValues.put("ADDRESSES_BUILDING_ID_REQUEST", "filesForTests/addresses/building_id/request.json");
         preProdValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/response.json");
         preProdValues.put("ADDRESSES_BUILDING_ID_REQUEST_YEAR", "filesForTests/addresses/building_id/request_year/request.json");
@@ -676,6 +681,11 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V2_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v2_users_user_login/preprod/response.json");
         preProdValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE", "filesForTests/access/access_request/preprod/response.json");
         preProdValues.put("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE", "filesForTests/orgprofile/orgprofile_get_orgprofiles_by_codes/preprod/response.json");
+        preProdValues.put("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST", "filesForTests/reporter/v1_morpher_abbr_fio/request.json");
+        preProdValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
+        preProdValues.put("DSSSIGN_API_V1_ADMIN_USER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_user/request/request.json");
+        preProdValues.put("DSSSIGN_API_V1a50eecf-5c30-47eb-8ca0-d6fd4d685fb31_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
+        preProdValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "16a20cb5-7ad7-4cc2-becd-ca25910e211c");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -759,9 +769,9 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_CRUD_PATCH_ID_RESPONSE_20", "filesForTests/catalogs/catalog_crud/response/response.json");
         prodValues.put("CATALOGS_CRUD_PATCH_ID_RESPONSE_15", "filesForTests/catalogs/catalog_crud/15/response/response.json");
         prodValues.put("ADDRESSES_UPDATE_ID_REQUEST", "filesForTests/addresses/update_id/request.json");
-        prodValues.put("ADDRESSES_UPDATE_ID_RESPONSE", "filesForTests/addresses/update_id/response/response.json");
+        prodValues.put("ADDRESSES_UPDATE_ID_RESPONSE", "filesForTests/addresses/update_id/response/prod/response.json");
         prodValues.put("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT", "filesForTests/addresses/update_id/request_by_default/request.json");
-        prodValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/response.json");
+        prodValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/prod/response.json");
         prodValues.put("ADDRESSES_BUILDING_ID_REQUEST", "filesForTests/addresses/building_id/request.json");
         prodValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/response.json");
         prodValues.put("ADDRESSES_BUILDING_ID_REQUEST_YEAR", "filesForTests/addresses/building_id/request_year/request.json");
@@ -968,6 +978,11 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V2_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v2_users_user_login/prod/response.json");
         prodValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE", "filesForTests/access/access_request/prod/response.json");
         prodValues.put("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE", "filesForTests/orgprofile/orgprofile_get_orgprofiles_by_codes/prod/response.json");
+        prodValues.put("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST", "filesForTests/reporter/v1_morpher_abbr_fio/request.json");
+        prodValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
+        prodValues.put("DSSSIGN_API_V1_ADMIN_USER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_user/request/request.json");
+        prodValues.put("DSSSIGN_API_V1_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
+        prodValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "47c8fcb2-a5b3-4094-b3ce-578c484a6b4d");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

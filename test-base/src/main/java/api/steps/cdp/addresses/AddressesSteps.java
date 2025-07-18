@@ -157,7 +157,7 @@ public class AddressesSteps {
     }
 
     public static Response updateDocumentData(String id, int expectedHttpStatusCode) {
-        return step("Обновить данные документа \"911760359\"", () -> {
+        return step("Обновить данные документа \"647516004\"", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
@@ -171,7 +171,7 @@ public class AddressesSteps {
     }
 
     public static Response updateDocumentDataAgain(String id, int expectedHttpStatusCode) {
-        return step("Обновить данные документа \"911760359\" повторно", () -> {
+        return step("Обновить данные документа \"647516004\" повторно", () -> {
             String filePath = getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT");
             String requestMessage = readStringFromFile(filePath);
             new File(getDocumentValue(""));

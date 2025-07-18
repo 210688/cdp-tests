@@ -1,27 +1,27 @@
 {
-    "exception": "ru.reinform.cdp.exception.RIException",
-    "message": "Failed to moveFolder. folderId=11b5616e-2627-4bfc-8dae-4205b5c14fc7, targetFolderId=9f7555a5-ecc1-4053-914d-a5a91671ff17",
-    "stackTrace": [
-        "Exception ru.reinform.cdp.exception.RIException: Failed to moveFolder. folderId=11b5616e-2627-4bfc-8dae-4205b5c14fc7, targetFolderId=9f7555a5-ecc1-4053-914d-a5a91671ff17",
-        "Caused by org.apache.chemistry.opencmis.commons.exceptions.CmisRuntimeException: Node has been pasted into its own tree.",
-        "--  at org.apache.chemistry.opencmis.client.bindings.spi.browser.AbstractBrowserBindingService.convertStatusCode(AbstractBrowserBindingService.java:340)",
-        "...",
-        "--  at org.apache.chemistry.opencmis.client.runtime.AbstractFilableCmisObject.move(AbstractFilableCmisObject.java:143)",
-        "++  at ru.reinform.cdp.filestore.cmis.CmisFolderDao.moveFolder(CmisFolderDao.java:322)",
-        "++  at ru.reinform.cdp.filestore.service.FolderService.moveFolder(FolderService.java:129)",
-        "++  at ru.reinform.cdp.filenet.controller.FolderV2Controller.moveFolder(FolderV2Controller.java:66)",
-        "...",
-        "--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)",
-        "++  at ru.reinform.cdp.utils.rest.filter.ThreadLocalContextFilter.doFilterInternal(ThreadLocalContextFilter.java:70)",
-        "...",
-        "--  at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:334)",
-        "++  at ru.reinform.cdp.security.security.JwtAuthenticationFilter.successfulAuthentication(JwtAuthenticationFilter.java:75)",
-        "...",
-        "--  at java.lang.Thread.run(Thread.java:748)"
-    ],
-    "userMessages": [
-        "Переместить папку: внутренняя ошибка сервера",
-        "Ошибка при перемещении папки 11b5616e-2627-4bfc-8dae-4205b5c14fc7 в 9f7555a5-ecc1-4053-914d-a5a91671ff17"
-    ],
-    "supportCode": "sys_filestore_fol015"
+  "exception": "ru.reinform.cdp.exception.RIException",
+  "message": "Failed to moveFolder. folderId=bc83f805-4f89-40cc-bdad-2e4ebfd30393, targetFolderId=9f7555a5-ecc1-4053-914d-a5a91671ff17",
+  "stackTrace": [
+    "Exception ru.reinform.cdp.exception.RIException: Failed to moveFolder. folderId=bc83f805-4f89-40cc-bdad-2e4ebfd30393, targetFolderId=9f7555a5-ecc1-4053-914d-a5a91671ff17",
+    "Caused by org.apache.chemistry.opencmis.commons.exceptions.CmisRuntimeException: Node has been pasted into its own tree.",
+    "--  at org.apache.chemistry.opencmis.client.bindings.spi.browser.AbstractBrowserBindingService.convertStatusCode(AbstractBrowserBindingService.java:340)",
+    "...",
+    "--  at org.apache.chemistry.opencmis.client.runtime.AbstractFilableCmisObject.move(AbstractFilableCmisObject.java:143)",
+    "++  at ru.reinform.cdp.filestore.cmis.CmisFolderDao.moveFolder(CmisFolderDao.java:322)",
+    "++  at ru.reinform.cdp.filestore.service.FolderService.moveFolder(FolderService.java:129)",
+    "++  at ru.reinform.cdp.filenet.controller.FolderV2Controller.moveFolder(FolderV2Controller.java:66)",
+    "...",
+    "--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)",
+    "++  at ru.reinform.cdp.utils.rest.filter.ThreadLocalContextFilter.doFilterInternal(ThreadLocalContextFilter.java:70)",
+    "...",
+    "--  at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:334)",
+    "++  at ru.reinform.cdp.security.security.JwtAuthenticationFilter.successfulAuthentication(JwtAuthenticationFilter.java:75)",
+    "...",
+    "--  at java.lang.Thread.run(Thread.java:748)"
+  ],
+  "userMessages": [
+    "Переместить папку: внутренняя ошибка сервера",
+    "Ошибка при перемещении папки bc83f805-4f89-40cc-bdad-2e4ebfd30393 в 9f7555a5-ecc1-4053-914d-a5a91671ff17"
+  ],
+  "supportCode": "sys_filestore_fol015"
 }

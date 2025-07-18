@@ -89,14 +89,15 @@ tasks.withType(Test).configureEach {
     }
 }
 
-tasks.register('preprod_cdp2', Test) {
+tasks.register('preprodCdpV2', Test) {
     useJUnitPlatform {
-        includeTags 'preprod_cdp2'
+        includeTags 'preprodCdpV2'
     }
 }
 
-tasks.register('prod_cdp2', Test) {
+tasks.register('prodCdpV2', Test) {
     useJUnitPlatform {
-        includeTags 'prod_cdp2'
+        includeTags 'prodCdpV2'
     }
+
 }

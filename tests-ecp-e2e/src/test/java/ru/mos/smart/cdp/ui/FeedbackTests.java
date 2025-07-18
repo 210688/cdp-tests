@@ -19,7 +19,7 @@ public class FeedbackTests extends CdpTestBase {
     @Test
     @Comment("Надо разобраться куда отправляется письмо и как-то чистить их? Конструктор Форм локаторы отсутствуют")
     @AllureId("17114")
-    @Owner("Soldatov")
+    @Owner("Gordienko")
     @Component("FEEDBACK")
     @OnPreprodAndStageOnly
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"), @Tag("feedback"), @Tag("platform")})

@@ -90,6 +90,7 @@ public class BpmApiSteps {
             Response response = givenAuthUser()
                     .post(endpoint)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

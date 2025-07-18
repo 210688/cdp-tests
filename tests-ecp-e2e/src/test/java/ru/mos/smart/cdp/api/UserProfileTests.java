@@ -169,7 +169,8 @@ public class UserProfileTests {
     @AllureId("23522")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"), @Tag("platform"),
+            @Tag("flakyTest")})
     @DisplayName("Переместить пользователя в другую организацию через редактирование")
     @Description("Проверить, что происходит осуществление перевода пользователя в другую организацию, " +
             "новая организация отображается в карточке пользователя")

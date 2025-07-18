@@ -134,6 +134,6 @@ public class BpmPage {
 
     @Step("Проверить, что задача удалилась")
     public void checkThatTheTaskHasBeenDeleted() {
-        taskHasBeenDeleted.get(0).shouldNotHave(text("Согласовать заявку на аэрофотосъемку"));
+        taskHasBeenDeleted.get(0).shouldNotHave(text("Согласовать заявку на аэрофотосъемку"), defaultTimeout());
     }
 }
