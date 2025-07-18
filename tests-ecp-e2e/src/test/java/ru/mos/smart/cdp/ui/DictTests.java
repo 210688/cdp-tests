@@ -204,7 +204,7 @@ public class DictTests extends CdpTestBase {
                 .checkEditDictionary(randomName);
     }
 
-    //@Test
+    @Test
     @Flaky
     @AllureId("21196")
     @Owner("Gordienko")
