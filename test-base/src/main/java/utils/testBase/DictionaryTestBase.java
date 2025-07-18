@@ -10,7 +10,7 @@
 //import static utils.RandomUtils.getRandomInt;
 //import static utils.testBase.ConstructorFormTestBase.folderId;
 //
-//@TestInstance(PER_CLASS)
+@TestInstance(PER_CLASS)
 //public class DictionaryTestBase extends ConstructorFormTestBase{
 //
 //    protected Integer dictionaryId;

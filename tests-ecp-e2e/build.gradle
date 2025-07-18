@@ -89,6 +89,40 @@ tasks.withType(Test) {
     }
 }
 
+// Запуск только stage, исключая flaky
+tasks.register('testsRegressionStageExcludeFlaky', Test) {
+    group = "regressions"
+    description = "Runs tests tagged 'stage' excluding 'flaky'"
+
+    useJUnitPlatform {
+        includeTags 'stage'
+        excludeTags 'flaky'
+    }
+}
+
+// Запуск только stage, исключая flaky
+tasks.register('testsRegressionPreprodExcludeFlaky', Test) {
+    group = "regressions"
+    description = "Runs tests tagged 'preprod' excluding 'flaky'"
+
+    useJUnitPlatform {
+        includeTags 'preprod'
+        excludeTags 'flaky'
+    }
+}
+
+// Запуск только prod, исключая flaky
+tasks.register('testsRegressionProdExcludeFlaky', Test) {
+    group = "regressions"
+    description = "Runs tests tagged 'prod' excluding 'flaky'"
+
+    useJUnitPlatform {
+        includeTags 'prod'
+        excludeTags 'flaky'
+    }
+}
+
+
 tasks.register('stage', Test) {
     useJUnitPlatform {
         includeTags 'stage'
