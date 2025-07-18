@@ -1,5 +1,6 @@
 
 import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
 import org.junit.jupiter.api.DisplayName;
@@ -24,7 +25,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("29390")
     @Owner("Soldatov")
     @Layer("UI")
-    @Tags({@Tag("preprod_cdp2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Авторизация")
     @Description("Проверить успешную авторизацию в систему 'ЕЦП2.0' ")
     void successfulLoginTest() {
@@ -38,7 +39,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("29385")
     @Owner("Soldatov")
     @Layer("UI")
-    @Tags({@Tag("preprod_cdp2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Главная страница")
     @Description("Проверить отображения элементов Главной страницы")
     void checkElementMainPageTest() {
@@ -53,7 +54,8 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("29386")
     @Owner("Soldatov")
     @Layer("UI")
-    @Tags({@Tag("preprod_cdp2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+
+    @Tags({@Tag("preprodCdpV2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization"), })
     @DisplayName("Отображение формы Возможности")
     @Description("Проверить отображения формы Возможности")
     void checkVisibleTest() {
@@ -72,10 +74,11 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
+
     @AllureId("28845")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Создание и редактирование госуслуги")
     @Description("Проверить успешное создание госуслуги и возможность ее редактирования")
     void checkCreateAndEditGovernmentService() {
@@ -127,7 +130,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("28834")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Создание и редактирование госфункции")
     @Description("Проверить успешное создание госфункции и возможность ее редактирования")
     void checkCreateAndEditGovernmentFunction() {
