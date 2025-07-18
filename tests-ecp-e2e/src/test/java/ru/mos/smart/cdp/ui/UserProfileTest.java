@@ -31,7 +31,7 @@ public class UserProfileTest extends CdpTestBase {
     private final String processCode = generateRandomProcessCode();
     private final String processCodes = generateRandomProcessCodes();
 
-    //@Test
+    @Test
     @Flaky
     @AllureId("20340")
     @Owner("Soldatov")
