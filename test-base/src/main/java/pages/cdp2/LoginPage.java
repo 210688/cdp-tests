@@ -70,6 +70,7 @@ public class LoginPage {
             clickButton();
         });
     }
+
     public void authorizationInGovernmentEmployeeHardCode() {
         step("Авторизоваться как государственный служащий в систему 'Единая Цифровая Платформа 2.0' : ", () -> {
             loginSudir();
@@ -80,10 +81,6 @@ public class LoginPage {
             clickButton();
         });
     }
-
-
-
-
 
 
 }

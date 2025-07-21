@@ -1,4 +1,5 @@
 
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
@@ -55,7 +56,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("29386")
     @Owner("Soldatov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization"), })
+    @Tags({@Tag("preprodCdpV2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization"),})
     @DisplayName("Отображение формы Возможности")
     @Description("Проверить отображения формы Возможности")
     void checkVisibleTest() {
@@ -181,10 +182,11 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("28225")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprod_cdp2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Comment("В данный момент отсутствует проверка актуального количества задач в блоке 'Задачи', реализовать на данном этапе почти невозможно")
     @DisplayName("Проверка работоспособности Главной страницы")
     @Description("Проверка функциональности Главной страницы")
-    void сheckingTheFunctionalityOfTheMainPage() {
+    void checkingTheFunctionalityOfTheMainPage() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
@@ -197,5 +199,8 @@ public class CdpTests extends Cdp2TestBase {
         mainPage
                 .openMainPage()
                 .compareActualCounterOfFavouriteRegisterBlock();
+        mainPage
+                .openMainPage()
+                .compareActualCounterOfFavouriteActionsBlock();
     }
 }

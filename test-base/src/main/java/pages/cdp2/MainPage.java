@@ -2,11 +2,8 @@ package pages.cdp2;
 
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
-import com.codeborne.selenide.selector.ByText;
 import io.qameta.allure.Step;
 
-import java.time.LocalDate;
-import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -27,13 +24,13 @@ import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class MainPage {
     FormRegistersPage formRegistersPage = new FormRegistersPage();
+    FormActionsPage formActionsPage = new FormActionsPage();
 
     private static final SelenideElement
             welcomeMessage = $(".bs-text-ex"),
             currentDateOnMainPage = $(".align-items-end"),
             systemLinkBlock = $("trv-collection-manager.align-items-center"),
             mainPageCard = $("div.card-page-view__card"),
-            //favouriteCount = mainPageBlocks.get(4),
             moreNewsButton = $(byText("Больше новостей"));
     private static final ElementsCollection
             mainPageBlocks = $$("h3.bs-text-ex__h3");
@@ -43,6 +40,7 @@ public class MainPage {
         open(getMainPageUrlCdpV2());
         return this;
     }
+
     @Step("Проверить приветственное сообщение после успешной авторизации")
     public void checkVisibleMessage() {
         welcomeMessage.shouldHave(text("Добро пожаловать, Номоконов Семён Данилович!"));
@@ -71,10 +69,11 @@ public class MainPage {
 
     @Step("Проверить отображение на главной странице актуальной даты")
     public MainPage checkActualDateOfMainPage() {
-        String actualDate = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));//ZoneId.of("Europe/Moscow")
+        String actualDate = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));//ZoneId.of("Europe/Moscow") подставить вместо ZoneOffset.UTC для перехода на московский часовой пояс
         currentDateOnMainPage.shouldHave(text(actualDate));
         return this;
     }
+
     @Step("Проверить отображение на главной странице блок с системными ссылками")
     public MainPage checkSystemLinkBlockOfMainPage() {
         systemLinkBlock.$$("a").findBy(attribute("href", SPS_UP.toString()));
@@ -85,22 +84,26 @@ public class MainPage {
         systemLinkBlock.$$("a").findBy(attribute("href", GRADCOMPLEX.toString()));
         return this;
     }
+
     @Step("Проверить отображение на главной странице блока 'Новости' c кнопкой Больше новостей")
     public MainPage checkNewsBlock() {
         checkNewsBlockExist();
         checkMoreNewsButton();
         return this;
     }
+
     @Step("Проверка отображения на главной странице блока 'Новости'")
     public MainPage checkNewsBlockExist() {
         mainPageCard.shouldHave(text(NEWS.toString()));
         return this;
     }
+
     @Step("Проверка отображения на главной странице блока 'Задачи'")
     public MainPage checkTasksBlockExist() {
         mainPageCard.shouldHave(text(TASKS.toString()));
         return this;
     }
+
     @Step("Проверка функциональности кнопки 'Больше новостей' в блоке 'Новости'")
     public MainPage checkMoreNewsButton() {
         mainPageCard.shouldHave(text(MORE_NEWS.toString()));
@@ -108,17 +111,18 @@ public class MainPage {
         checkRedirectToNewsForm();
         return this;
     }
+
     @Step("Проверка редиректа на форму 'Все новости' после нажатия на кнопку 'Больше новостей'")
     public MainPage checkRedirectToNewsForm() {
         webdriver().shouldHave(url(NEWS_URL.toString()));
         return this;
     }
+
+    @Step("Проверка актуального количества реестров в избранном")
     public void compareActualCounterOfFavouriteRegisterBlock() {
-        // Получаем текст счетчика
         String counterText = mainPageBlocks.get(4).getText();
 
-        // Извлекаем число из текста с помощью regex
-        Pattern pattern = Pattern.compile("(\\d+)$"); // ищет число в конце строки
+        Pattern pattern = Pattern.compile("(\\d+)$");
         Matcher matcher = pattern.matcher(counterText);
         int expectedCount = 0;
         if (matcher.find()) {
@@ -129,7 +133,26 @@ public class MainPage {
         int actualCount = formRegistersPage.countFavouriteFormRegistersPage();
 
         assert expectedCount == actualCount :
-                "Количество дочерних элементов (" + actualCount +
-                        ") не совпадает с ожидаемым (" + expectedCount + ")";
+                "Количество избранных реестров из формы (" + actualCount +
+                        ") не совпадает с ожидаемым в блоке избранных реестров на главной странице(" + expectedCount + ")";
+    }
+
+    @Step("Проверка актуального количества возможностей в избранном")
+    public void compareActualCounterOfFavouriteActionsBlock() {
+        String counterText = mainPageBlocks.get(5).getText();
+
+        Pattern pattern = Pattern.compile("(\\d+)$");
+        Matcher matcher = pattern.matcher(counterText);
+        int expectedCount = 0;
+        if (matcher.find()) {
+            expectedCount = Integer.parseInt(matcher.group(1));
+        } else {
+            throw new RuntimeException("Число не найдено в тексте: " + counterText);
+        }
+        int actualCount = formActionsPage.countFavouriteFormActionsPage();
+
+        assert expectedCount == actualCount :
+                "Количество избранных возможностей из формы (" + actualCount +
+                        ") не совпадает с ожидаемым в блоке избранных возможностей на главной странице(" + expectedCount + ")";
     }
 }
