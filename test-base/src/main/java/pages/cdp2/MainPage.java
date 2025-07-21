@@ -48,7 +48,7 @@ public class MainPage {
 
     @Step("Проверить приветственное сообщение после успешной авторизации")
     public MainPage checkVisibleMessageForTestUser() {
-        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь !"), ofSeconds(15));
+        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь !"), ofSeconds(25));
         return this;
     }
 
