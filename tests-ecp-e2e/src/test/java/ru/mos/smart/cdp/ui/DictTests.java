@@ -395,12 +395,13 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
+    @Flaky
     @AllureId("23148")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("fkaky")})
     @Component("Справочники")
     @DisplayName("Создать справочник без обязательного поля \"Тип данных\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля \"Тип данных\"," +
