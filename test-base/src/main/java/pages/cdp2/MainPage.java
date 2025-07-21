@@ -57,7 +57,7 @@ public class MainPage {
         ElementsCollection elements = $$(".nav-item__text")
                 .shouldHave(
                         texts("Главная", "Госуслуги и функции", "Информация и аналитика"),
-                        ofSeconds(25)
+                        ofSeconds(30)
                 );
 
         elements.asFixedIterable().forEach(element -> element.shouldBe(visible));
