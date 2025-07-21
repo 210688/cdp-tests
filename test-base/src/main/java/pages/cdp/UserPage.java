@@ -405,7 +405,7 @@ public class UserPage {
         open(getWebSecureUrl());
         $(".login-page__login").click();
         $("#username").setValue("test_generate");
-        $("#password").setValue(newPassword);
+        $("#password").setValue(newPassword).shouldBe(visible, defaultTimeout());
     }
 
     @Step("Нажать выйти в приложении")
