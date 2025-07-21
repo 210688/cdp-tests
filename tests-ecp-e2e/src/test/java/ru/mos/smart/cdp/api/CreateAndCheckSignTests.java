@@ -105,7 +105,6 @@ public class CreateAndCheckSignTests {
     }
 
     @Test
-    @Flaky
     @AllureId("20269")
     @Owner("Soldatov")
     @Layer("api")
