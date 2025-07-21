@@ -93,13 +93,13 @@ public class UserProfileTest extends CdpTestBase {
                 .checkOrganization(krlb);
     }
 
-    //@Test
+    @Test
     @Flaky
     @AllureId("21549")
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("ldap"), @Tag("userprofile"),
-            @Tag("platform"), @Tag("flakyTest")})
+            @Tag("platform")})
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие только латинских и русских букв\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"пароль не соответствует правилам\"")
     void savePasswordHavingOnlyLatinLetters() {

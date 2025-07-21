@@ -20,7 +20,7 @@ import static data.enums.Sidebar.SETTINGS;
 @Feature("CDP")
 @Story("SOLR")
 public class SolrTest extends CdpTestBase {
-    //@Test
+    @Test
     @Flaky
     @AllureId("20052")
     @Owner("Soldatov")
