@@ -2,24 +2,47 @@ package pages.cdp2;
 
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
+import com.codeborne.selenide.selector.ByText;
 import io.qameta.allure.Step;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.codeborne.selenide.CollectionCondition.texts;
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$$;
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selectors.byText;
+import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.WebDriverConditions.url;
+import static config.ConfigHelper.getMainPageUrlCdpV2;
+import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class MainPage {
+    FormRegistersPage formRegistersPage = new FormRegistersPage();
+
     private static final SelenideElement
-            welcomeMessage = $(".bs-text-ex");
+            welcomeMessage = $(".bs-text-ex"),
+            currentDateOnMainPage = $(".align-items-end"),
+            systemLinkBlock = $("trv-collection-manager.align-items-center"),
+            mainPageCard = $("div.card-page-view__card"),
+            //favouriteCount = mainPageBlocks.get(4),
+            moreNewsButton = $(byText("Больше новостей"));
+    private static final ElementsCollection
+            mainPageBlocks = $$("h3.bs-text-ex__h3");
 
-
+    @Step("Открыть страницу \"Главная\"")
+    public MainPage openMainPage() {
+        open(getMainPageUrlCdpV2());
+        return this;
+    }
     @Step("Проверить приветственное сообщение после успешной авторизации")
     public void checkVisibleMessage() {
         welcomeMessage.shouldHave(text("Добро пожаловать, Номоконов Семён Данилович!"));
@@ -46,4 +69,67 @@ public class MainPage {
         assertThat(actualTexts).containsExactlyInAnyOrderElementsOf(expectedTexts);
     }
 
+    @Step("Проверить отображение на главной странице актуальной даты")
+    public MainPage checkActualDateOfMainPage() {
+        String actualDate = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));//ZoneId.of("Europe/Moscow")
+        currentDateOnMainPage.shouldHave(text(actualDate));
+        return this;
+    }
+    @Step("Проверить отображение на главной странице блок с системными ссылками")
+    public MainPage checkSystemLinkBlockOfMainPage() {
+        systemLinkBlock.$$("a").findBy(attribute("href", SPS_UP.toString()));
+        systemLinkBlock.$$("a").findBy(attribute("href", MAYORS_PORTAL.toString()));
+        systemLinkBlock.$$("a").findBy(attribute("href", IAS_UGD.toString()));
+        systemLinkBlock.$$("a").findBy(attribute("href", DIGITAL_TWIN.toString()));
+        systemLinkBlock.$$("a").findBy(attribute("href", MOS_EDO.toString()));
+        systemLinkBlock.$$("a").findBy(attribute("href", GRADCOMPLEX.toString()));
+        return this;
+    }
+    @Step("Проверить отображение на главной странице блока 'Новости' c кнопкой Больше новостей")
+    public MainPage checkNewsBlock() {
+        checkNewsBlockExist();
+        checkMoreNewsButton();
+        return this;
+    }
+    @Step("Проверка отображения на главной странице блока 'Новости'")
+    public MainPage checkNewsBlockExist() {
+        mainPageCard.shouldHave(text(NEWS.toString()));
+        return this;
+    }
+    @Step("Проверка отображения на главной странице блока 'Задачи'")
+    public MainPage checkTasksBlockExist() {
+        mainPageCard.shouldHave(text(TASKS.toString()));
+        return this;
+    }
+    @Step("Проверка функциональности кнопки 'Больше новостей' в блоке 'Новости'")
+    public MainPage checkMoreNewsButton() {
+        mainPageCard.shouldHave(text(MORE_NEWS.toString()));
+        moreNewsButton.click();
+        checkRedirectToNewsForm();
+        return this;
+    }
+    @Step("Проверка редиректа на форму 'Все новости' после нажатия на кнопку 'Больше новостей'")
+    public MainPage checkRedirectToNewsForm() {
+        webdriver().shouldHave(url(NEWS_URL.toString()));
+        return this;
+    }
+    public void compareActualCounterOfFavouriteRegisterBlock() {
+        // Получаем текст счетчика
+        String counterText = mainPageBlocks.get(4).getText();
+
+        // Извлекаем число из текста с помощью regex
+        Pattern pattern = Pattern.compile("(\\d+)$"); // ищет число в конце строки
+        Matcher matcher = pattern.matcher(counterText);
+        int expectedCount = 0;
+        if (matcher.find()) {
+            expectedCount = Integer.parseInt(matcher.group(1));
+        } else {
+            throw new RuntimeException("Число не найдено в тексте: " + counterText);
+        }
+        int actualCount = formRegistersPage.countFavouriteFormRegistersPage();
+
+        assert expectedCount == actualCount :
+                "Количество дочерних элементов (" + actualCount +
+                        ") не совпадает с ожидаемым (" + expectedCount + ")";
+    }
 }

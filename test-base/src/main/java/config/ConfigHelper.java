@@ -30,6 +30,8 @@ public class ConfigHelper {
 
     public static String getWebUrlCdpV2() {
         return webConfig().authorizationUrlCdpV2();
+    }    public static String getMainPageUrlCdpV2() {
+        return webConfig().mainPageUrlCdpV2();
     }
     public static String getWebUrlNavigatorCdp2() {
         return webConfig().navigatorCdp2();
@@ -43,6 +45,9 @@ public class ConfigHelper {
     }
     public static String getFormGuRegisterUrlCdp2() {
         return webConfig().formGuRegisterUrlCdp2();
+    }
+    public static String getFormRegistersUrlCdp2() {
+        return webConfig().formRegistersUrlCdp2();
     }
     public static String getFormGfRegisterUrlCdp2() {
         return webConfig().formGfRegisterUrlCdp2();

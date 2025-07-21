@@ -32,7 +32,8 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
-        mainPage.checkVisibleMessage();
+        mainPage
+                .checkVisibleMessageForTestUser();
     }
 
     @Test
@@ -44,7 +45,7 @@ public class CdpTests extends Cdp2TestBase {
     @Description("Проверить отображения элементов Главной страницы")
     void checkElementMainPageTest() {
         loginPage
-                .openAutorizationPageWithGosSudir()
+                .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleSidebar();
@@ -54,13 +55,12 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("29386")
     @Owner("Soldatov")
     @Layer("UI")
-
     @Tags({@Tag("preprodCdpV2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization"), })
     @DisplayName("Отображение формы Возможности")
     @Description("Проверить отображения формы Возможности")
     void checkVisibleTest() {
         loginPage
-                .openAutorizationPageWithGosSudir()
+                .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleSidebar();
@@ -74,7 +74,6 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
-
     @AllureId("28845")
     @Owner("Kozlov")
     @Layer("UI")
@@ -176,5 +175,27 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAndDeleteDictGfInForCreatedGf();
         navigatorCdp2Steps
                 .checkGfIsAbsentInDictionary();
+    }
+
+    @Test
+    @AllureId("28225")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверка работоспособности Главной страницы")
+    @Description("Проверка функциональности Главной страницы")
+    void сheckingTheFunctionalityOfTheMainPage() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .checkActualDateOfMainPage()
+                .checkSystemLinkBlockOfMainPage()
+                .checkTasksBlockExist()
+                .checkNewsBlock();
+        mainPage
+                .openMainPage()
+                .compareActualCounterOfFavouriteRegisterBlock();
     }
 }

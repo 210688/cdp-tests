@@ -20,8 +20,12 @@ public interface WebConfig extends Config {
     String formGuRegisterUrlCdp2();
     @Key("form.gf.register.url.cdp2")
     String formGfRegisterUrlCdp2();
+    @Key("form.registers.url.cdp2")
+    String formRegistersUrlCdp2();
     @Key("navigator.cdp2")
     String navigatorCdp2();
     @Key("authorization.url.cdpV2")
     String authorizationUrlCdpV2();
+    @Key("main.page.url.cdpV2")
+    String mainPageUrlCdpV2();
 }
