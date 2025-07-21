@@ -4,11 +4,11 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import utils.phoneVerification.AccountVerification;
 
-
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 import static java.lang.String.format;
 import static utils.ContactUtils.getMaskedPhoneNumber;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 
 public class LoginSmsVerificationPage {
@@ -31,7 +31,7 @@ public class LoginSmsVerificationPage {
 
     @Step("Проверить открытие страницы верификации по СМС")
     public void checkSmsVerificationPage(String phoneNumber) {
-        smsVerifyMessage.shouldHave(text(getSmsVerifyMessage(phoneNumber)));
+        smsVerifyMessage.shouldHave(text(getSmsVerifyMessage(phoneNumber)), defaultTimeout());
     }
 
     @Step("Ввести значение в поле 'Код подтверждения'")

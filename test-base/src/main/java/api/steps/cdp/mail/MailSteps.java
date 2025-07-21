@@ -4,9 +4,6 @@ import io.restassured.response.Response;
 import models.cdp.mail.MailData;
 import models.cdp.mail.MailModel;
 
-import java.io.File;
-
-import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;

@@ -19,7 +19,10 @@ import models.cdp.reporter.pdf.AddPdfPageNumberOrLabel;
 import models.cdp.reporter.pdf.PdfPageRequest;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 import pages.cdp.RequestReporter;
 import utils.FileDownloadManager;
 
@@ -157,12 +160,12 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    // @Test
+    @Test
     @Flaky
     @AllureId("20297")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flakyTest")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Конвертация документа Word (Html, Rtf) с сохранением результатов")
     @Description("Проверить, что происходит конвертация документа Word (Html, Rtf) с сохранением результатов")
     void checkCreationWordAndSavingResults() {
@@ -188,13 +191,12 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-
-    // @Test
+    @Test
     @Flaky
     @AllureId("20290")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("flakyTest")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("flaky")})
     @DisplayName("Добавить номера страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление номеров страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     void checkAddPdfPageNumberOrLabel() {
@@ -263,12 +265,12 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    //@Test
+    @Test
     @Flaky
     @AllureId("20252")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp"), @Tag("flakyTest")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp"), @Tag("flaky")})
     @DisplayName("Превью результата конвертации Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл для превью результата конвертации Word (Html, Rtf)")
     void previewResultConverterFromDoc() {
@@ -285,10 +287,11 @@ public class ReporterTests {
     }
 
     @Test
+    @Flaky
     @AllureId("20272")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flakyTest"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flaky"), @Tag("platform")})
     @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     void checkCreateAddPdfPageNumberOrLabelFile() {
@@ -356,12 +359,12 @@ public class ReporterTests {
     }*/
 
 
-    //@Test
+    @Test
     @Flaky
     @AllureId("20263")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flakyTest"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flaky"), @Tag("platform")})
     @DisplayName("Превью результата добавления страниц в pdf-файл")
     @Description("Проверить, что создаётся файл превью результата добавления страниц в pdf-файл")
     void checkResultAddPdfPageToFile() {
@@ -448,13 +451,12 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-
-    //@Test
+    @Test
     @Flaky
     @AllureId("20300")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flakyTest"), @Tag("oasi")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky"), @Tag("oasi")})
     @DisplayName("Добавление страниц в pdf-файл и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление страниц в pdf-файл и запись результата в хранилище")
     void checkResultAppendPdfPages() {
@@ -488,12 +490,12 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    //@Test
+    @Test
     @Flaky
     @AllureId("20262")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flakyTest")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Добавить страницы в pdf-файл и обновить файл в хранилище")
     @Description("Проверить, что создаётся добавление страниц в pdf-файл и обновить файл хранилища")
     void checkResultAppendPdfPagesAndUpdateFileInStorages() {

@@ -5,6 +5,7 @@ import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class TrustBrowserPage {
 
@@ -15,12 +16,14 @@ public class TrustBrowserPage {
 
     @Step("Проверить название страницы")
     public void checkBrowserHeader() {
-        browserHeader.shouldHave(text("Доверять этому браузеру?"));
+        browserHeader.shouldHave(text("Доверять этому браузеру?"), defaultTimeout());
     }
 
     @Step("Проверить текст оповещения")
     public void checkBrowserText() {
-        browserText.shouldHave(text("Если вы решили доверять этому браузеру, то при последующих входах с этого браузера не будет запрашиваться подтверждение"));
+        browserText.shouldHave(
+                text("Если вы решили доверять этому браузеру, то при последующих входах с этого браузера не будет запрашиваться подтверждение"),
+                defaultTimeout());
     }
 
     @Step("Нажать кнопку 'Не доверять'")
