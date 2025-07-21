@@ -177,7 +177,7 @@ public class UserProfileTest extends CdpTestBase {
                 .checkTheErrorPasswordDoesNotMatchTheRules();
     }
 
-    //@Test
+    @Test
     @Flaky
     @AllureId("20166")
     @Owner("Gordienko")
