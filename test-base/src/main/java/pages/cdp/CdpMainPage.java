@@ -104,7 +104,7 @@ public class CdpMainPage {
 
     @Step("Проверить, что таблица пустая")
     public void checkThatTheTableIsEmpty() {
-        tableIsEmpty.shouldHave(CollectionCondition.sizeGreaterThan(0));
+        tableIsEmpty.shouldHave(CollectionCondition.sizeGreaterThan(0), defaultTimeout());
     }
 }
 
