@@ -178,13 +178,12 @@ public class UserProfileTest extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("20166")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"),
-            @Tag("platform"), @Tag("flakyTest")})
+            @Tag("platform")})
     @DisplayName("Сгенерировать новый пароль пользователю")
     @Description("Проверить, что назначается новый пароль пользователю и пользователь успешно под ним регистрируется")
     void generateUserPassword() {
