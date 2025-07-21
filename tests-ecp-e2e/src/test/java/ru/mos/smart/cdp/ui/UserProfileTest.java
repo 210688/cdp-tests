@@ -149,8 +149,7 @@ public class UserProfileTest extends CdpTestBase {
                 .checkTheErrorPasswordDoesNotMatchTheRules();
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("21551")
     @Owner("Gordienko")
     @Layer("ui")
