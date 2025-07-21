@@ -92,7 +92,7 @@ public class CdpMainTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("main"), @Tag("positive"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("main"), @Tag("positive"), @Tag("onlyStageAndPreprod"), @Tag("platform")})
     @DisplayName("Скачать новости")
     @Description("Проверить скачивание новостей из блока \"Новости\"")
     void checkDownloadNews() {
