@@ -45,8 +45,7 @@ public class RegistrationTest extends CdpTestBase {
     @DisplayName("Регистрация пользователя с обязательными полями")
     @Description("Проверить, что пользователь успешно зарегистрирован в системе с обязательными полями " +
             "(Учетное имя, ФИО, СНИЛС, Должность, Электронная почта, Телефон, Организация)")
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("flakyTest")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
     void RegisterUserWithRequiredFields() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
