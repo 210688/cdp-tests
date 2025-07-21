@@ -60,14 +60,16 @@ public class DictTests {
         ErrorMessageResponse errorMessageDictResponse = navigatorDirectoryViaThePOSTMethod(SC_BAD_REQUEST);
         checkErrorMessageDict(errorMessageDictResponse, REQUIRED_REQUEST_BODY_IS_EMPTY.content);
     }
-    //@Test
+
+
+    @Test
     @Flaky
     @AllureId("23156")
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
     @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform"),
-            @Tag("flakyTest")})
+            @Tag("flaky")})
     @DisplayName("Создание элемента справочника без обязательных полей")
     @Description("Проверить, что при создании элемента справочника, если не заполнены обязательные поля " +
             "в ответе на запрос придет сообщение об ошибке 'Атрибут обязателен к заполнению'")
@@ -82,13 +84,13 @@ public class DictTests {
         checkAttributeRequiredError(dictionaryItems, group);
     }
 
-    //@Test
+    @Test
     @Flaky
     @AllureId("25582")
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
-    @Tags({@Tag("positive"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("flakyTest")})
+    @Tags({@Tag("positive"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("flaky")})
     @DisplayName("Добавление новой записи в справочник")
     @Description("Проверить, что новая запись после добавления в справочник  успешно удаляется")
     void createAndDeleteDictionaryItem() {
@@ -105,14 +107,14 @@ public class DictTests {
         checkItemsArrayIsEmpty(dictionaryItemsAfterDeletion);
     }
 
-    //@Test
+    @Test
     @Flaky
     @AllureId("24443")
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
     @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform"),
-            @Tag("flakyTest")})
+            @Tag("flaky")})
     @DisplayName("Пакетный импорт справочников")
     @Description("Проверить, что справочник при пакетном импорте появляется в списках справочников")
     void checkImportDictionariesFromArchive() {

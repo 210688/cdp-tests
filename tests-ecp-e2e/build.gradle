@@ -89,6 +89,48 @@ tasks.withType(Test) {
     }
 }
 
+// Запуск только stage, исключая flaky
+tasks.register('stageExcludeFlaky', Test) {
+    group = "regress"
+    description = "Запуск тестов с тегом stage, исключая тесты с тегом flaky"
+
+    useJUnitPlatform {
+        includeTags 'stage'
+        excludeTags 'flaky'
+    }
+}
+
+// Запуск только preprod, исключая flaky
+tasks.register('preprodExcludeFlaky', Test) {
+    group = "regress"
+    description = "Запуск тестов с тегом preprod, исключая тесты с тегом flaky"
+
+    useJUnitPlatform {
+        includeTags 'preprod'
+        excludeTags 'flaky'
+    }
+}
+
+// Запуск только prod, исключая flaky
+tasks.register('prodExcludeFlaky', Test) {
+    group = "regressions"
+    description = "Запуск тестов с тегом prod, исключая тесты с тегом flaky"
+
+    useJUnitPlatform {
+        includeTags 'prod'
+        excludeTags 'flaky'
+    }
+}
+
+tasks.register('uploadFlakyTests', Test) {
+    group = "verification"
+    description = "Запускает flaky тесты для отправки их в TestOps"
+
+    useJUnitPlatform {
+        includeTags 'flaky'
+    }
+}
+
 tasks.register('stage', Test) {
     useJUnitPlatform {
         includeTags 'stage'
