@@ -165,16 +165,14 @@ public class RegistrationTest extends CdpTestBase {
                 .checkErrorMessage(CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_FIELD.content);
     }
 
-    //@Test
-    @Flaky
+    @Test
     @OnPreprodAndStageOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("21545")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(26)
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("flakyTest")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"ФИО\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"ФИО\" на странице регистрации пользователя " +
             "появляется всплывающее сообщение с ошибкой \"Некорректное ФИО!\"")
@@ -192,16 +190,14 @@ public class RegistrationTest extends CdpTestBase {
                 .checkErrorMessage(CAN_NOT_CREATE_USER_WITHOUT_FIO.content);
     }
 
-    //@Test
-    @Flaky
+    @Test
     @OnPreprodAndStageOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("21520")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(26)
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("flakyTest")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Снилс\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Снилс\" на странице регистрации пользователя " +
             "появляется всплывающее сообщение с ошибкой \"Не валидное значение поля СНИЛС!\"")
@@ -271,16 +267,14 @@ public class RegistrationTest extends CdpTestBase {
     }
 
 
-    //@Test
-    @Flaky
+    @Test
     @OnPreprodAndStageOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22060")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(26)
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("flakyTest")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Телефон\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Телефон\" " +
             "на странице регистрации пользователя появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля\"")
