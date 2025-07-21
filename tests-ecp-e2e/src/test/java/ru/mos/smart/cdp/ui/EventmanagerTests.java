@@ -43,14 +43,13 @@ public class EventmanagerTests extends CdpTestBase {
 
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("21137")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("eventmanager"), @Tag("positive"), @Tag("cdp"),
-            @Tag("platform"), @Tag("miss"), @Tag("flakyTest")})
+            @Tag("platform"), @Tag("miss")})
     @DisplayName("Отображение заголовков и заполнение данных в карточке \"Подписка на уведомления о событиях\"")
     @Description("Проверить, что открывается реестр и доступность карточек реестра \"Подписки на уведомления о событиях\"")
     void displayingHeadlinesAndFillingDataInTheCardSubscribingToEventNotifications() {
