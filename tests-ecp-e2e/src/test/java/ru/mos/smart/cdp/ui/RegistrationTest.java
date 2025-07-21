@@ -34,7 +34,7 @@ public class RegistrationTest extends CdpTestBase {
     private final String telephone = userData.getTelephone();
     private final String invalidValue = "25";
 
-    //@Test
+    @Test
     @Flaky
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @OnPreprodAndStageOnly
