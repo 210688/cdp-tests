@@ -169,14 +169,13 @@ public class CdpMainTests extends CdpTestBase {
                 .unchekRegistersMainPage();
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("21312")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("auth"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
-            @Tag("ldap"), @Tag("keycloak"), @Tag("flakyTest")})
+            @Tag("ldap"), @Tag("keycloak")})
     @DisplayName("Открыть ссылку из блока \"Возможности в избранном\"")
     @Description("Проверить, что открывается ссылка из блока \"Возможности в избранном\"")
     void openLinkFromTheFeaturesInFavoritesBlock() {
