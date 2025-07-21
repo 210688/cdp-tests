@@ -1,9 +1,6 @@
 package pages.cdp;
 
-import com.codeborne.selenide.CollectionCondition;
-import com.codeborne.selenide.ElementsCollection;
-import com.codeborne.selenide.Selectors;
-import com.codeborne.selenide.SelenideElement;
+import com.codeborne.selenide.*;
 import io.qameta.allure.Param;
 import io.qameta.allure.Step;
 import lombok.NonNull;
@@ -17,6 +14,7 @@ import static config.ConfigHelper.getEnvironment;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class CdpMainPage {
     private final SelenideElement
@@ -100,7 +98,7 @@ public class CdpMainPage {
     }
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
     public CdpMainPage enterLatinLettersInTheFindTaskField() {
-        specialInTheFieldSymbols.setValue("fggd").pressEnter();
+        specialInTheFieldSymbols.setValue("fggd").pressEnter().shouldBe(Condition.visible, defaultTimeout());
         return this;
     }
 
