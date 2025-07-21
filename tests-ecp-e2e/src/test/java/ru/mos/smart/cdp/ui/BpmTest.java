@@ -23,7 +23,7 @@ import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 @Story("BPM")
 public class BpmTest extends CdpTestBase {
 
-    //@Test
+    @Test
     @Flaky
     @Comment("Создание БП запрещено на продуктивной среде")
     @AllureId("21193")
