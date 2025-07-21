@@ -136,7 +136,7 @@ public class CdpMainTests extends CdpTestBase {
     }
 
     @Test
-    @Comment("Не стабильные локаторы, поиск более стабильных локаторов")
+    @Comment("Нестабильные локаторы, поиск более стабильных локаторов")
     @AllureId("22038")
     @Owner("Gordienko")
     @Layer("ui")

@@ -12,6 +12,7 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static helpers.AllureAttachments.attachScreenshot;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 /**
  * Страница Возможности
@@ -61,7 +62,7 @@ public class ActionsPage {
 
     @Step("Проверить результат поиска возможностей, в результатах отображаются возможности удовлетворяющие поиску \"{opportunitiesName}\" ")
     public ActionsPage checkListOpportunities(OpportunityList opportunitiesName) {
-        $(byText(opportunitiesName.value())).should(visible);
+        $(byText(opportunitiesName.value())).should(visible, defaultTimeout());
         return this;
     }
 
