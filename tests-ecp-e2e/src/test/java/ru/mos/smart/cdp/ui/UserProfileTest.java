@@ -154,7 +154,7 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("ldap"), @Tag("userprofile"),
-            @Tag("platform"), @Tag("flakyTest")})
+            @Tag("platform")})
     @DisplayName("Сохранить пароль  не соответствующего условию \"Число символов от 9 до 15\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"Число символов от 9 до 15\"")
     void savingAPasswordWithNumberOfCharactersFrom9To15() {
