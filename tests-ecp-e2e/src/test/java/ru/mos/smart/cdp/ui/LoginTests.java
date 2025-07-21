@@ -57,14 +57,13 @@ public class LoginTests extends CdpTestBase {
 
     }
 
-    //@Test()
-    @Flaky
+    @Test()
     @AllureId("21122")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(24)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
-            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform"), @Tag("flakyTest")})
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
     @DisplayName("Авторизоваться на портале с отсутствием любых прав на портале")
     @Description("Проверить, что при авторизации если пользователь не имеет  любые права, " +
             "то появляется сообщение -  \"Пользователь не имеет прав Read на объект репозитория с идентификатором 201\"")
