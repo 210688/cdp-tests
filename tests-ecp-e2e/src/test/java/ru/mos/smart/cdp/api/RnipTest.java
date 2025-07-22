@@ -216,9 +216,10 @@ public class RnipTest {
     @DisplayName("Получить информацию обо всех типах дисконтирования с их описанием")
     @Description("Проверить, что получаем информацию обо всех типах дисконтирования с их описанием")
     void getInformationAboutAllTypesOfDiscountingWithTheirDescription() throws IOException {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/rnip/rnip-discount-type/response.json");
+        String expectedResponse = readStringFromFile(getDocumentValue("RNIP_DISCOUNT_TYPE_RESPONSE"));
         Response response = RnipSteps.getInformationAboutAllTypesOfDiscountingWithTheirDescription(SC_OK);
-        RnipSteps.checkThatWeReceiveInformationAboutAllTypesOfDiscountingWithTheirDescription(expectedResponse, response);
+        checkJsonEquality("Проверить, что получаем информацию обо всех типах дисконтирования с их описанием",
+                expectedResponse, response);
     }
 
     @Test

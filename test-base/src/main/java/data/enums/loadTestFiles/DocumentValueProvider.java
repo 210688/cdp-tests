@@ -361,6 +361,7 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "1a50eecf-5c30-47eb-8ca0-d6fd4d685fb3");
         stageValues.put("RNIP_REQUEST_POOL_UPDATE_REQUEST", "filesForTests/rnip/request-poolUpdate/request-poolUpdate.json");
         stageValues.put("RNIP_REQUEST_POOL_UPDATE_RESPONSE", "filesForTests/rnip/request-poolUpdate/responseBody.json");
+        stageValues.put("RNIP_DISCOUNT_TYPE_RESPONSE", "filesForTests/rnip/rnip-discount-type/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -703,6 +704,7 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "16a20cb5-7ad7-4cc2-becd-ca25910e211c");
         preProdValues.put("RNIP_REQUEST_POOL_UPDATE_REQUEST", "filesForTests/rnip/request-poolUpdate/request-poolUpdate.json");
         preProdValues.put("RNIP_REQUEST_POOL_UPDATE_RESPONSE", "filesForTests/rnip/request-poolUpdate/responseBody.json");
+        preProdValues.put("RNIP_DISCOUNT_TYPE_RESPONSE", "filesForTests/rnip/rnip-discount-type/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1008,7 +1010,7 @@ public class DocumentValueProvider {
         prodValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "47c8fcb2-a5b3-4094-b3ce-578c484a6b4d");
         prodValues.put("RNIP_REQUEST_POOL_UPDATE_REQUEST", "filesForTests/rnip/request-poolUpdate/request-poolUpdate.json");
         prodValues.put("RNIP_REQUEST_POOL_UPDATE_RESPONSE", "filesForTests/rnip/request-poolUpdate/responseBody.json");
-
+        prodValues.put("RNIP_DISCOUNT_TYPE_RESPONSE", "filesForTests/rnip/rnip-discount-type/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
