@@ -344,7 +344,7 @@ public class RnipTest {
     @AllureId("25122")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Обновить данные начисления со статусом \"SEND_NEW\"")
     @Description("Проверить, что получаем обновленые данные начисления со статусом \"SEND_NEW\"")
     void updateAccrualData() throws IOException {
