@@ -13,7 +13,7 @@ public enum MainPageCdp2 {
     TASKS(" Задачи"),
     ACTIONS("Возможности"),
     REGISTERS("Реестры"),
-    ALL_NEWS ("Все новости");
+    ALL_NEWS("Все новости");
 
     private final String value;
 

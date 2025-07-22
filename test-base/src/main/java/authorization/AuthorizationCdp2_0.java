@@ -11,12 +11,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static com.codeborne.selenide.Selenide.sleep;
-
 import static io.restassured.RestAssured.given;
 
 public class AuthorizationCdp2_0 {
-    static Map<String, Map<String, String>> authCookiesCollection = new HashMap<>();
-    static Map<String, String> loginStatus = new HashMap<>();
+    static Map<String,Map<String,String>> authCookiesCollection = new HashMap<>();
+    static Map<String,String> loginStatus = new HashMap<>();
 
     private static final Logger logger = LoggerFactory.getLogger(AuthorizationCdp2_0.class);
 
@@ -43,15 +42,15 @@ public class AuthorizationCdp2_0 {
         return Jsoup.parse(pageSource).select("#kc-form-login").get(0).attr("action");
     }
 
-    private Map<String, String> authorize(String login, String password) {
+    private Map<String,String> authorize(String login, String password) {
         logger.info("Начинаем авторизацию за пользователя: {}", login);
         ExtractableResponse<Response> autocloseResponse = getAutocloseResponse();
 
         String requestUrl = getRequestUrl(autocloseResponse.asString());
         logger.debug("URL для авторизации: {}", requestUrl);
 
-        Map<String, String> autocloseCookies = autocloseResponse.cookies();
-        Map<String, String> formParams = new HashMap<String, String>() {{
+        Map<String,String> autocloseCookies = autocloseResponse.cookies();
+        Map<String,String> formParams = new HashMap<String,String>() {{
             put("username", login);
             put("password", password);
         }};
@@ -73,7 +72,7 @@ public class AuthorizationCdp2_0 {
 
         logger.info("Завершена авторизация, идет сбор кук");
 
-        Map<String, String> cookies = new HashMap<>(response.cookies());
+        Map<String,String> cookies = new HashMap<>(response.cookies());
 
         String redirectUrl = response.header("Location");
         if (redirectUrl != null) {
@@ -96,7 +95,7 @@ public class AuthorizationCdp2_0 {
         return cookies;
     }
 
-   public Map<String, String> getAuthCookie(String login, String password) {
+    public Map<String,String> getAuthCookie(String login, String password) {
         logger.debug("Запрос авторизационных cookies для логина: {}", login);
 
         if (loginStatus.get(login) == null) {

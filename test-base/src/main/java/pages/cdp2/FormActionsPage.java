@@ -32,7 +32,6 @@ public class FormActionsPage {
         registersBlock.shouldBe(visible);
         fav.shouldBe(visible);
         int countFavActions = countFavouriteInBlock(registersBlock, "div.checked");
-        System.out.println("Перед сравнением: actualCount = " + countFavActions);
         return countFavActions;
     }
 

@@ -1,8 +1,6 @@
-
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
 import org.junit.jupiter.api.DisplayName;

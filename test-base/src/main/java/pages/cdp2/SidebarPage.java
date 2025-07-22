@@ -13,7 +13,6 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 import static java.time.Duration.ofSeconds;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class SidebarPage {
 

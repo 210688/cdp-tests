@@ -6,7 +6,8 @@ import io.restassured.response.Response;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
-import static data.endpoints.NavigatorCdp2Endpoint.*;
+import static data.endpoints.NavigatorCdp2Endpoint.DICT_GF;
+import static data.endpoints.NavigatorCdp2Endpoint.DICT_GU;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.hamcrest.MatcherAssert.assertThat;
