@@ -91,6 +91,7 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
+    @Flaky
     @Comment("Создание любых документов, справочников запрещено на продуктивной среде")
     @OnPreprodAndStageOnly
     @AllureId("19922")
@@ -99,7 +100,7 @@ public class DictTests extends CdpTestBase {
     @UserParameter(1)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"),
-            @Tag("onlyStageAndPreprod")})
+            @Tag("onlyStageAndPreprod"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Создать и удалить системный справочник")
     @Description("Проверить cоздание и сохранение введенных данных в системном справочнике")
     void checkCreateSystemDictionary() {
