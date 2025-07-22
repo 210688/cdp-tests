@@ -12,7 +12,7 @@ import org.junit.jupiter.api.*;
 @Story("CDPANALYTICS")
 public class CdpanalyticsTests {
 
-    //@Test
+    @Test
     @Flaky
     @Comment("Нужно добавить учётки на сервер")
     @OnPreprodAndStageOnly
@@ -20,7 +20,7 @@ public class CdpanalyticsTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("cdpanalytics"), @Tag("onlyStageAndPreprod"), @Tag("platform"),
-            @Tag("flakyTest")})
+            @Tag("flaky")})
     @DisplayName("Работоспособность сервиса cdpanalytics")
     @Description("Проверить, что присутствуют данные в БД cdpanalytics")
     public void performanceOfTheCdpanalyticsService() {

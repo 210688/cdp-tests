@@ -1,0 +1,186 @@
+[
+  {
+    "dn": "ou=Технологические аккаунты,dc=cdp,dc=local",
+    "name": "Технологические аккаунты",
+    "description": "TECH_ACCOUNTS",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "Подрядные организации",
+    "description": "CONTRACTING_ORGS",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=РеИнформ Инт,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "РеИнформ Инт",
+    "description": "RIF",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "Кронверк Лаб",
+    "description": "KRLB",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=ПроИТ Ресурс,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "ПроИТ Ресурс",
+    "description": "PROIT_RESURS",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=ООО БРАЙТ СОФТ,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "ООО БРАЙТ СОФТ",
+    "description": "OOO_BRAJT_SOFT",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=Акционерное общество Управление Развитием Систем и Проектов,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "Акционерное общество Управление Развитием Систем и Проектов",
+    "description": " AKCIONERNOE_OBSHHESTVO_UPRAVLENIE_RAZVITIEM_SISTEM_I_PROEKTOV",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=АО НТЦ Конструктор,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "АО НТЦ Конструктор",
+    "description": "AO_NTCZ_KONSTRUKTOR",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=ЗАО КРОК инкорпорейтед,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "ЗАО КРОК инкорпорейтед",
+    "description": "ZAO_KROK_INKORPOREJTED",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=ООО Геоскан,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "ООО Геоскан",
+    "description": "OOO_GEOSKAN",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=ООО ДЖЕЙСИ,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "ООО ДЖЕЙСИ",
+    "description": "OOO_DZHEJSI",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=ООО АЛЬТ,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "ООО АЛЬТ",
+    "description": "OOO_AL'T",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=ООО ГИСпроект,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "ООО ГИСпроект",
+    "description": "OG1",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=Общество с ограниченной ответственностью «НекстГИС»,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "Общество с ограниченной ответственностью «НекстГИС»",
+    "description": "OSOON",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=ООО Исходный код,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "ООО Исходный код",
+    "description": "OIK1",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=ООО НТЦ Конструктор,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "ООО НТЦ Конструктор",
+    "description": "ONK",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=ООО Орби Консалтинг,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "ООО Орби Консалтинг",
+    "description": "OOK",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=ООО ПРАЙМ ГРУП,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "ООО ПРАЙМ ГРУП",
+    "description": "OOO_PRAJM_GRUP",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=Подведомственные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "Подведомственные организации",
+    "description": "SUBORDINATE_ORGS",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=Фонд реновации,ou=Подведомственные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "Фонд реновации",
+    "description": "FR",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=УДМС,ou=Подведомственные организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "УДМС",
+    "description": "UDMS",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=Внешние организации,ou=Пользователи,dc=cdp,dc=local",
+    "name": "Внешние организации",
+    "description": "EXTERNAL_ORGS",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  },
+  {
+    "dn": "ou=Запросы на доступ,ou=Пользователи,dc=cdp,dc=local",
+    "name": "Запросы на доступ",
+    "description": "REQUESTS_TO_REGISTRATION",
+    "orgINN": null,
+    "orgOGRN": null,
+    "orgName": null
+  }
+]

@@ -39,7 +39,6 @@ public class CreateAndCheckSignTests {
     final String SYSTEM_CODE = "AUTOTEST";
     final String DOC_TYPE_ID = "default";
     final String DOCUMENT_NAME = "test_create_sign.pdf";
-    final int EXPECTED_FILE_SIZE = 2946;
     final String FILE_NAME = "download.sig";
     final String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/12.sig";
     private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
@@ -101,12 +100,11 @@ public class CreateAndCheckSignTests {
         checkSignatureList(deleteData);
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("20269")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"), @Tag("flakyTest")})
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Проверить список ЭП файла")
     @Description("Проверить, что получаем список ЭП файла")
     void checkListSignFile() throws IOException {

@@ -56,6 +56,10 @@ public enum MdmEndpoint {
     MDM_API_V2_USERS_USER_BY_EMAIL("app/sys/mdm/api/v2/users/user/byEmail/"),
     MDM_API_V1_USERS_USER_LOGIN("app/sys/mdm/api/v1/users/user/"),
     MDM_API_V2_USERS_USER_LOGIN("app/sys/mdm/api/v2/users/user/"),
+    MDM_API_V1_USERS_DEVELOPER_ORGANIZATIONS("app/sys/mdm/api/v1/users/developerOrganizations/"),
+    MDM_API_V1_USERS_USER_GROUPS_LOGIN("app/sys/mdm/api/v1/users/userGroups/"),
+    MDM_API_V1_USERS_USER_ORG_LOGIN("app/sys/mdm/api/v1/users/userOrg/"),
+    MDM_API_V1_USERS_USER_ORGANIZATIONS("app/sys/mdm/api/v1/users/userOrganizations/"),
     MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR("app/sys/mdm/api/v1/businessCalendar/workOrCalendarDateEnd/");
 
     private final String url;

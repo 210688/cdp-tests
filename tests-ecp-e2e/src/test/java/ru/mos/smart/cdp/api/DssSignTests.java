@@ -115,7 +115,8 @@ public class DssSignTests {
     void mySignatureProfile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_PROFILE_RESPONSE"));
         Response response = DssSignApiSteps.mySignatureProfile(SC_OK);
-        checkJsonEquality("Проверить, что приходит мой профиль для подписи", expectedResponse, response);
+        checkJsonEquality( "Проверить, что приходит мой профиль для подписи", expectedResponse, response);
+
     }
 
     @Test
@@ -129,5 +130,9 @@ public class DssSignTests {
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_USER_RESPONSE"));
         Response response = DssSignApiSteps.createNewUser(SC_OK);
         checkJsonEquality("Проверить, что создаётся новый пользователь", expectedResponse, response);
+        DssSignApiSteps.deleteUser("string!", SC_OK);
+        String expectedResponses = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE"));
+        Response responses = DssSignApiSteps.getUserByIds("string!", SC_NOT_FOUND);
+        checkJsonEquality("Проверить, что пользователь удалён", expectedResponses, responses);
     }
 }
