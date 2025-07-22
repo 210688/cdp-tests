@@ -74,9 +74,9 @@ compileTestJava {
 }
 tasks.withType(Test) {
     if (System.getProperty("environment") == null) {
-        //System.setProperty("environment", "stage")
+        System.setProperty("environment", "stage")
         //System.setProperty("environment", "prod")
-        System.setProperty("environment", "preprod")
+        //System.setProperty("environment", "preprod")
 
     }
 
@@ -134,131 +134,111 @@ tasks.register('uploadFlakyTests', Test) {
 tasks.register('stage', Test) {
     useJUnitPlatform {
         includeTags 'stage'
-        excludeTags 'flakyTest'
     }
 }
 
 tasks.register('preprod', Test) {
     useJUnitPlatform {
         includeTags 'preprod'
-        excludeTags 'flakyTest'
     }
 }
 
 tasks.register('prod', Test) {
     useJUnitPlatform {
         includeTags 'prod'
-        excludeTags 'flakyTest'
     }
 }
 
 tasks.register('onlyStageAndPreprod', Test) {
     useJUnitPlatform {
         includeTags 'onlyStageAndPreprod'
-        excludeTags 'flakyTest'
     }
 }
 
 tasks.register('regres', Test) {
     useJUnitPlatform {
         includeTags 'regres'
-        excludeTags 'flakyTest'
     }
 }
 
 task debug(type: Test) {
     useJUnitPlatform {
         includeTags 'debug'
-        excludeTags 'flakyTest'
     }
 }
 
 task map2D(type: Test) {
     useJUnitPlatform {
         includeTags 'map2D'
-        excludeTags 'flakyTest'
     }
 }
 
 task mapСD(type: Test) {
     useJUnitPlatform {
         includeTags 'mapСD'
-        excludeTags 'flakyTest'
     }
 }
 
 task mkaopugd(type: Test) {
     useJUnitPlatform {
         includeTags 'mkaopugd'
-        excludeTags 'flakyTest'
     }
 }
 task mkapmii(type: Test) {
     useJUnitPlatform {
         includeTags 'mkapmii'
-        excludeTags 'flakyTest'
     }
 }
 task mkasdprv(type: Test) {
     useJUnitPlatform {
         includeTags 'mkasdprv'
-        excludeTags 'flakyTest'
     }
 }
 task rayon(type: Test) {
     useJUnitPlatform {
         includeTags 'rayon'
-        excludeTags 'flakyTest'
     }
 }
 task mrgp(type: Test) {
     useJUnitPlatform {
         includeTags 'mrgp'
-        excludeTags 'flakyTest'
     }
 }
 task oasi(type: Test) {
     useJUnitPlatform {
         includeTags 'oasi'
-        excludeTags 'flakyTest'
     }
 }
 task ossigmip(type: Test) {
     useJUnitPlatform {
         includeTags 'ossigmip'
-        excludeTags 'flakyTest'
     }
 }
 task ugd(type: Test) {
     useJUnitPlatform {
         includeTags 'ugd'
-        excludeTags 'flakyTest'
     }
 }
 task swagger(type: Test) {
     useJUnitPlatform {
         includeTags 'swagger'
-        excludeTags 'flakyTest'
     }
 }
 
 task mydistrict(type: Test) {
     useJUnitPlatform {
         includeTags 'mydistrict'
-        excludeTags 'flakyTest'
     }
 }
 
 task lcs(type: Test) {
     useJUnitPlatform {
         includeTags 'lcs'
-        excludeTags 'flakyTest'
     }
 }
 
 task miss(type: Test) {
     useJUnitPlatform {
         includeTags 'miss'
-        excludeTags 'flakyTest'
     }
 }
