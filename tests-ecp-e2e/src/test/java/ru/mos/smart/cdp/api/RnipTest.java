@@ -33,6 +33,7 @@ public class RnipTest {
     RnipSteps rnipSteps = new RnipSteps();
 
     @Test
+    @OnPreprodAndStageOnly
     @AllureId("19888")
     @Owner("Soldatov")
     @Layer("api")
