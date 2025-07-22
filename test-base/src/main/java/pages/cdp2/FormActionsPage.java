@@ -11,6 +11,7 @@ import static com.codeborne.selenide.Selenide.open;
 import static config.ConfigHelper.getFormActionsUrlCdp2;
 import static data.enums.MainPageCdp2.ACTIONS;
 import static data.enums.MainPageCdp2.MORE_NEWS;
+import static java.time.Duration.ofSeconds;
 
 public class FormActionsPage {
     private static final SelenideElement
@@ -24,7 +25,7 @@ public class FormActionsPage {
     public FormActionsPage openFormActionsPage() {
         sidebarButtonGovermentServiceAndFunctions.click();
         sidebarButtonToActions.click();
-        titleOfActionsPage.shouldHave(text(ACTIONS.toString()));
+        titleOfActionsPage.shouldHave(text(ACTIONS.toString()), ofSeconds(5));
         return this;
     }
 

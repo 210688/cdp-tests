@@ -13,6 +13,7 @@ import static com.codeborne.selenide.Selenide.open;
 import static config.ConfigHelper.getFormRegistersUrlCdp2;
 import static data.enums.MainPageCdp2.ACTIONS;
 import static data.enums.MainPageCdp2.REGISTERS;
+import static java.time.Duration.ofSeconds;
 
 public class FormRegistersPage {
     private static final SelenideElement
@@ -26,7 +27,7 @@ public class FormRegistersPage {
     public FormRegistersPage openFormRegistersPage() {
         sidebarButtonInformationAndAnalytics.click();
         sidebarButtonToRegister.click();
-        titleOfRegisterPage.shouldHave(text(REGISTERS.toString()));
+        titleOfRegisterPage.shouldHave(text(REGISTERS.toString()), ofSeconds(5));
         return this;
     }
     @Step("Получаем количество избранных реестров пользователя на форме \"Реестры\"")
