@@ -35,9 +35,9 @@ public class FormRegistersPage {
         openFormRegistersPage();
         registersBlock.shouldBe(visible);
         fav.shouldBe(visible);
-        int count = countFavouriteInBlock(registersBlock, "div.checked");
-        System.out.println("Перед сравнением: actualCount = " + count);
-        return count;
+        int countFavRigesters = countFavouriteInBlock(registersBlock, "div.checked");
+        System.out.println("Перед сравнением: actualCount = " + countFavRigesters);
+        return countFavRigesters;
     }
 
     public int countFavouriteInBlock(SelenideElement block, String favourite) {

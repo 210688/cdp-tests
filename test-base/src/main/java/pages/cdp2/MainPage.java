@@ -127,17 +127,17 @@ public class MainPage {
 
         Pattern pattern = Pattern.compile("(\\d+)$");
         Matcher matcher = pattern.matcher(counterText);
-        int expectedCount = 0;
+        int expectedFavRegistersCount = 0;
         if (matcher.find()) {
-            expectedCount = Integer.parseInt(matcher.group(1));
+            expectedFavRegistersCount = Integer.parseInt(matcher.group(1));
         } else {
             throw new RuntimeException("Число не найдено в тексте: " + counterText);
         }
-        int actualCount = formRegistersPage.countFavouriteFormRegistersPage();
+        int actualFavRegistersCount = formRegistersPage.countFavouriteFormRegistersPage();
 
-        assert expectedCount == actualCount :
-                "Количество избранных реестров из формы (" + actualCount +
-                        ") не совпадает с ожидаемым в блоке избранных реестров на главной странице(" + expectedCount + ")";
+        assert expectedFavRegistersCount == actualFavRegistersCount :
+                "Количество избранных реестров из формы (" + actualFavRegistersCount +
+                        ") не совпадает с ожидаемым в блоке избранных реестров на главной странице(" + expectedFavRegistersCount + ")";
         return this;
     }
 
@@ -147,17 +147,17 @@ public class MainPage {
 
         Pattern pattern = Pattern.compile("(\\d+)$");
         Matcher matcher = pattern.matcher(counterText);
-        int expectedCount = 0;
+        int expectedFavRegistersCount = 0;
         if (matcher.find()) {
-            expectedCount = Integer.parseInt(matcher.group(1));
+            expectedFavRegistersCount = Integer.parseInt(matcher.group(1));
         } else {
             throw new RuntimeException("Число не найдено в тексте: " + counterText);
         }
-        int actualCount = formActionsPage.countFavouriteFormActionsPage();
+        int actualFavActionsCount = formActionsPage.countFavouriteFormActionsPage();
 
-        assert expectedCount == actualCount :
-                "Количество избранных возможностей из формы (" + actualCount +
-                        ") не совпадает с ожидаемым в блоке избранных возможностей на главной странице(" + expectedCount + ")";
+        assert expectedFavRegistersCount == actualFavActionsCount :
+                "Количество избранных возможностей из формы (" + actualFavActionsCount +
+                        ") не совпадает с ожидаемым в блоке избранных возможностей на главной странице(" + expectedFavRegistersCount + ")";
         return this;
     }
 }
