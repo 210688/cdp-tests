@@ -362,6 +362,7 @@ public class DocumentValueProvider {
         stageValues.put("RNIP_REQUEST_POOL_UPDATE_REQUEST", "filesForTests/rnip/request-poolUpdate/request-poolUpdate.json");
         stageValues.put("RNIP_REQUEST_POOL_UPDATE_RESPONSE", "filesForTests/rnip/request-poolUpdate/responseBody.json");
         stageValues.put("RNIP_DISCOUNT_TYPE_RESPONSE", "filesForTests/rnip/rnip-discount-type/response.json");
+        stageValues.put("RNIP_QUITTANCE_TYPE_RESPONSE", "filesForTests/rnip/rnip-quittance-type/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -705,6 +706,7 @@ public class DocumentValueProvider {
         preProdValues.put("RNIP_REQUEST_POOL_UPDATE_REQUEST", "filesForTests/rnip/request-poolUpdate/request-poolUpdate.json");
         preProdValues.put("RNIP_REQUEST_POOL_UPDATE_RESPONSE", "filesForTests/rnip/request-poolUpdate/responseBody.json");
         preProdValues.put("RNIP_DISCOUNT_TYPE_RESPONSE", "filesForTests/rnip/rnip-discount-type/response.json");
+        preProdValues.put("RNIP_QUITTANCE_TYPE_RESPONSE", "filesForTests/rnip/rnip-quittance-type/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1011,6 +1013,7 @@ public class DocumentValueProvider {
         prodValues.put("RNIP_REQUEST_POOL_UPDATE_REQUEST", "filesForTests/rnip/request-poolUpdate/request-poolUpdate.json");
         prodValues.put("RNIP_REQUEST_POOL_UPDATE_RESPONSE", "filesForTests/rnip/request-poolUpdate/responseBody.json");
         prodValues.put("RNIP_DISCOUNT_TYPE_RESPONSE", "filesForTests/rnip/rnip-discount-type/response.json");
+        prodValues.put("RNIP_QUITTANCE_TYPE_RESPONSE", "filesForTests/rnip/rnip-quittance-type/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

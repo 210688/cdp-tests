@@ -230,7 +230,7 @@ public class RnipTest {
     @DisplayName("Получить информацию обо всех типах квитирования с их описанием")
     @Description("Проверить, что получаем информацию обо всех типах квитирования с их описанием")
     void getInformationAboutAllTypesOfAcknowledgementWithTheirDescription() throws IOException {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/rnip/rnip-quittance-type/response.json");
+        String expectedResponse = readStringFromFile(getDocumentValue("RNIP_QUITTANCE_TYPE_RESPONSE"));
         Response response = RnipSteps.getInformationAboutAllTypesOfAcknowledgementWithTheirDescription(SC_OK);
         RnipSteps.checkThatWeReceiveInformationAboutAllTypesOfAcknowledgementWithTheirDescription(expectedResponse, response);
     }
