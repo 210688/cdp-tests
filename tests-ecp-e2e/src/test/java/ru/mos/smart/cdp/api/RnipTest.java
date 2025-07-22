@@ -23,7 +23,6 @@ import static data.enums.ResponseFromServer.UNRECOGNIZED_TOKEN;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
-
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEqualityExcludingField;
 import static utils.FileUtils.readStringFromFile;
