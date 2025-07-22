@@ -15,6 +15,7 @@ import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static org.assertj.core.api.Assertions.assertThat;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class CdpMainPage {
     private final SelenideElement
@@ -98,13 +99,13 @@ public class CdpMainPage {
     }
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
     public CdpMainPage enterLatinLettersInTheFindTaskField() {
-        specialInTheFieldSymbols.setValue("fggd").pressEnter().shouldBe(Condition.visible, defaultTimeout());
+        specialInTheFieldSymbols.setValue("fggd").pressEnter().shouldBe(Condition.visible, uiTimeout());
         return this;
     }
 
     @Step("Проверить, что таблица пустая")
     public void checkThatTheTableIsEmpty() {
-        tableIsEmpty.shouldHave(CollectionCondition.sizeGreaterThan(0), defaultTimeout());
+        tableIsEmpty.shouldHave(CollectionCondition.sizeGreaterThan(0), uiTimeout());
     }
 }
 
