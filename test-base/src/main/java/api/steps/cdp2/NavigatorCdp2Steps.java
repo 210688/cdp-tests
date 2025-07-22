@@ -66,7 +66,6 @@ public class NavigatorCdp2Steps {
                 .get(DICT_GF.getUrl());
         checkStatusCode(response.statusCode(), 200);
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
-
         return allValues.contains("Госфункция для автотестов");
     }
 
