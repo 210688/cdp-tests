@@ -23,8 +23,7 @@ import static data.enums.ResponseFromServer.UNRECOGNIZED_TOKEN;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
-import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEqualityExcludingField;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
 
 @Epic("OASI")
@@ -386,7 +385,8 @@ public class RnipTest {
     void updateReceiptDataWithTheStatusQuittance() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("RNIP_PATCH_QUITTANCE_RESPONSE"));
         Response response = RnipSteps.updateReceiptDataWithTheStatusQuittance(getDocumentValue("RNIP_PATCH_QUITTANCE_REQUEST_ID"), SC_OK);
-        RnipSteps.checkThatTheReceiptDataWithTheStatusQuittanceIsUpdated(expectedResponse, response);
+        checkJsonEquality("Проверить, что обновляются данные квитанции со статусом \"QUITTANCE\"",
+                expectedResponse, response);
     }
 
     @Test

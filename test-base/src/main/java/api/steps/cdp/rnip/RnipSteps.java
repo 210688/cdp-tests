@@ -22,6 +22,7 @@ import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.jsonStringToListObjects;
 import static utils.JsonUtils.jsonStringToObject;
 
@@ -692,7 +693,7 @@ public class RnipSteps {
 
     public static Response updateReceiptDataWithTheStatusQuittance(String id, int httpStatusCode) {
         return step("Обновить данные квитанции со статусом \"QUITTANCE\"", () -> {
-            File requestMessage = new File(getDocumentValue("RNIP_PATCH_QUITTANCE_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_PATCH_QUITTANCE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .patch(RNIP_PATCH_QUITTANCE_ID.getUrl() + id)
