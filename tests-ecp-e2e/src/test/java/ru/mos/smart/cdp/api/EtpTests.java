@@ -81,13 +81,12 @@ public class EtpTests {
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"STATUS-FOR-PGU-STATE\" через метод PUT c изменённым xml \"Prepared!\"", expectedResponses, responses);
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("24244")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive"),
-    @Tag("flakyTest")})
+    @Tag("flaky")})
     @DisplayName("Частично обновить документ типа \"STATUS-FOR-PGU-V61\" методом Patch")
     @Description("Проверить, что частично обновляется документ типа \"STATUS-FOR-PGU-V61\" методом Patch с" +
             " изменённым значением ResponseDate \"2024-03-27T03:23:21.213\"")

@@ -27,14 +27,13 @@ import static data.enums.Sidebar.*;
 @Story("CDPMAIN")
 public class CdpMainTests extends CdpTestBase {
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("21197")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(15)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("cdp"), @Tag("negative"), @Tag("cdpmain"),
-            @Tag("platform"), @Tag("flakyTest")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Найти несуществующую задачу через спец. символы")
     @Description("Проверить, что при вводе спец. символов в поиске не находит несуществующую задачу")
     public void searchPerformanceOnTheTasksPageForSpecialPurposesSymbols() {
@@ -48,14 +47,13 @@ public class CdpMainTests extends CdpTestBase {
                 .checkThatTheTableIsEmpty();
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("20365")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
-            @Tag("flakyTest")})
+            @Tag("flaky")})
     @DisplayName("Найти возможности")
     @Description("Проверить функционал поиска возможностей доступных пользователю")
     void checkSearchOpportunities() {
@@ -102,14 +100,13 @@ public class CdpMainTests extends CdpTestBase {
                 .checkDownloadNews();
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("20609")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
-            @Tag("flakyTest")})
+            @Tag("flaky")})
     @DisplayName("Добавить реестры в блок \"Избранные реестры\"")
     @Description("Проверить добавление реестров в блок избранные реестры")
     void RegistersInFavoritesBlockShouldBeDisplayedAfterSuccessLogin() {
@@ -206,7 +203,6 @@ public class CdpMainTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("21308")
     @Owner("Gordienko")
     @Layer("ui")

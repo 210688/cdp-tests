@@ -24,14 +24,13 @@ import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 public class BpmTest extends CdpTestBase {
 
     @Test
-    @Flaky
     @Comment("Создание БП запрещено на продуктивной среде")
     @AllureId("21193")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(15)
     @Tags({@Tag("negative"), @Tag("onlyStageAndPreprod"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"),
-            @Tag("form-data"), @Tag("mdm"), @Tag("bpm-manager"), @Tag("flakyTest")})
+            @Tag("form-data"), @Tag("mdm"), @Tag("bpm-manager"), @Tag("flaky")})
     @OnPreprodAndStageOnly
     @DisplayName("Удалить заявку \"Согласовать заявку на аэрофотосъемку\"")
     @Description("Проверить, что заявка \"Создать заявку на аэрофотосъемку\" удаляется успешно")

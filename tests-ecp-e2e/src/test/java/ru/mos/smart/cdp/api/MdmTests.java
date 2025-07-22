@@ -154,13 +154,12 @@ public class MdmTests {
         UsersCountApiSteps.checkThatTheWorkingTimeIntervalOccursBetweenTheSpecifiedTimePoints(expectedResponse, response);
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("23986")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("flakyTest")})
+            @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
     @DisplayName("Поиск пользователей по группе, департаменту и должности")
     @Description("Проверить, что происходит поиск пользователей по группе, департаменту и должности")
     void searchUsersByGroupDepartmentAndPosition() throws IOException {
