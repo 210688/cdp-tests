@@ -161,11 +161,12 @@ public class RnipTest {
     }
 
     @Test
+    @OnPreprodAndStageOnly
     @Defect({"https://itpm.mos.ru/browse/CDP-1488"})
     @AllureId("25120")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Получить все начисления")
     @Description("Проверить, что приходят все начисления")
     void getAllAccruals() throws IOException {
