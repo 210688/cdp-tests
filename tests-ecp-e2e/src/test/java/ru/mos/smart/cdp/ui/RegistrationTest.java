@@ -113,6 +113,7 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
+    @Flaky
     @OnPreprodAndStageOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22591")
@@ -121,7 +122,8 @@ public class RegistrationTest extends CdpTestBase {
     @UserParameter(26)
     @DisplayName("Регистрация пользователя со всеми полями")
     @Description("Проверить, что пользователь успешно зарегистрирован в системе со всеми полями")
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
+    @Tag("platform"), @Tag("flaky")})
     void RegisterUserWithAllFields() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
