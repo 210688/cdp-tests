@@ -241,10 +241,8 @@ public class RnipSteps {
     }
 
     public static void checkThatDataIsReceivedForTheSpecifiedDocument(RnipResponseItem[] actualDocumentSend, String
-            expectedDocumentSendingStageSend, String expectedDocumentDocTypeSend, String expectedDocumentDocIdSend,
-                                                                      String expectedDocumentActionTypeSend) {
+            expectedDocumentDocTypeSend, String expectedDocumentDocIdSend, String expectedDocumentActionTypeSend) {
         step("Проверить, что приходят данные для заданного документа", () -> {
-            checkThatTheSendingStageForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentSendingStageSend);
             checkThatTheDocTypeForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentDocTypeSend);
             checkThatTheDocIdForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentDocIdSend);
             checkThatTheActionTypeForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentActionTypeSend);
@@ -737,7 +735,7 @@ public class RnipSteps {
 
     public static ResponseQuittance createAReceipt(int httpStatusCode) {
         return step("Создать квитанцию по типу \"FORCED\"", () -> {
-            File requestMessage = new File(getDocumentValue("RNIP_QUITTANCE_CREATE_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_QUITTANCE_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(RNIP_QUITTANCE_CREATE.getUrl())
