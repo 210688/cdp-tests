@@ -359,13 +359,9 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=БСА Лужники,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
         stageValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "1a50eecf-5c30-47eb-8ca0-d6fd4d685fb3");
-<<<<<<< HEAD
-=======
         documentValuesMap.put("STAGE", stageValues);
 
->>>>>>> 98ad129665cf176d08c6eb7505eb50d3e147e34f
         Map<String, String> preProdValues = new HashMap<>();
-
         preProdValues.put("ADDRESSES_ID_DOCUMENT", "0616e874-7bb2-4fa8-80f7-fae6f52a99c1");
         preProdValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
         preProdValues.put("DICTIONARY_JSON_ID", "e51871b1-8fe4-4f2e-85ec-ac361cbba0db");
