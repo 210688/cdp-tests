@@ -142,9 +142,9 @@ public class RnipTest {
     @DisplayName("Обновить информацию о сообщении в очереди запросов")
     @Description("Проверить, что получаем обновленную информацию в очереди запросов")
     void updateMessageInformationInTheRequestQueue() throws IOException {
-        String expectedResponse = readStringFromFile("src/test/resources/filesForTest/rnip/request-poolUpdate/responseBody.json");
+        String expectedResponse = readStringFromFile(getDocumentValue("RNIP_REQUEST_POOL_UPDATE_RESPONSE"));
         Response response = RnipSteps.updateMessageInformationInTheRequestQueue(SC_OK);
-        RnipSteps.checkThatWeAreReceivingUpdatedInformationInTheRequestQueue(expectedResponse, response);
+        checkJsonEquality("Проверить, что получаем обновленную информацию в очереди запросов", expectedResponse, response);
     }
 
     @Test

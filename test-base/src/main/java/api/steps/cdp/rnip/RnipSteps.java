@@ -319,7 +319,7 @@ public class RnipSteps {
 
     public static Response updateMessageInformationInTheRequestQueue(int httpStatusCode) {
         return step("Обновить информацию о сообщении в очереди запросов", () -> {
-            File requestMessage = new File("src/test/resources/filesForTest/rnip/request-poolUpdate/request-poolUpdate.json");
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_REQUEST_POOL_UPDATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(RNIP_REQUEST_POOL_UPDATE.getUrl())
