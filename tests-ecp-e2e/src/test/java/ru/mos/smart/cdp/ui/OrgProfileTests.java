@@ -22,12 +22,13 @@ public class OrgProfileTests extends CdpTestBase {
 
     private static final Logger logger = LoggerFactory.getLogger(OrgProfileTests.class);
     @Test
+    @Flaky
     @AllureId("21185")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Ввод спец. символов в фильтр \"Название\"")
     @Description("Проверить, что при вводе спец. символов в фильтр \"Название\" отображается пустая страница возможностей ")
     void searchForOpportunitiesByNameThroughSpecialSymbols() {
