@@ -323,7 +323,6 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @OnPreprodAndStageOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22208")
