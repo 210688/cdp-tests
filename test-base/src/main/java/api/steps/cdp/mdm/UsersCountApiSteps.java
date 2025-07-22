@@ -562,5 +562,18 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response obtainContractorsAndSubordinateOrganizations(int httpStatusCode) {
+        return step("Получить организации подрядчиков и подведомственных организаций", () -> {
+            String url = String.format("%s/", MDM_API_V1_USERS_DEVELOPER_ORGANIZATIONS.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

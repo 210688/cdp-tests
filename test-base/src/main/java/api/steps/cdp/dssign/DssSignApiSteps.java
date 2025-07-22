@@ -207,6 +207,7 @@ public class DssSignApiSteps {
             Response response = givenServiceUser()
                     .get(DSSSIGN_API_V1_ADMIN_USER_ID.getUrl() + id)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -261,6 +262,28 @@ public class DssSignApiSteps {
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(DSSSIGN_API_V1_ADMIN_USER.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response deleteUser(String id, int httpStatusCode) {
+        return step("Удалить пользователя", () -> {
+            Response response = givenServiceUser()
+                    .delete(DSSSIGN_API_V1_ADMIN_USER_DELETE.getUrl() + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getUserByIds(String id, int httpStatusCode) {
+        return step("Получить пользователя по id", () -> {
+            Response response = givenServiceUser()
+                    .get(DSSSIGN_API_V1_ADMIN_USER_DELETE.getUrl() + id)
                     .then()
                     .extract()
                     .response();

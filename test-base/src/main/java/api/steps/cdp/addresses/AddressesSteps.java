@@ -15,6 +15,7 @@ import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.AddressesEndpoint.*;
+import static data.endpoints.BusEndpoint.BUS_V1_REPORT_FIND_SUBSCR_COUNT;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -157,11 +158,12 @@ public class AddressesSteps {
     }
 
     public static Response updateDocumentData(String id, int expectedHttpStatusCode) {
-        return step("Обновить данные документа \"647516004\"", () -> {
+        return step("Обновить данные документа \"1262964122\"", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST"));
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_UPDATE_ID.getUrl() + "/" + id)
+                    .patch(url)
                     .then()
                     .extract()
                     .response();
@@ -171,13 +173,12 @@ public class AddressesSteps {
     }
 
     public static Response updateDocumentDataAgain(String id, int expectedHttpStatusCode) {
-        return step("Обновить данные документа \"647516004\" повторно", () -> {
-            String filePath = getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT");
-            String requestMessage = readStringFromFile(filePath);
-            new File(getDocumentValue(""));
+        return step("Обновить данные документа \"1262964122\" повторно", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_UPDATE_ID.getUrl() + "/" + id)
+                    .patch(url)
                     .then()
                     .extract()
                     .response();
