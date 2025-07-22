@@ -165,7 +165,6 @@ public class UserProfileTests {
     }
 
     @Test
-    @Flaky
     @AllureId("23522")
     @Owner("Soldatov")
     @Layer("api")

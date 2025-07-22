@@ -220,7 +220,6 @@ public class LoginTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("20335")
     @Owner("Gordienko")
     @Layer("ui")
@@ -238,7 +237,6 @@ public class LoginTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("20346")
     @Owner("Gordienko")
     @Layer("ui")

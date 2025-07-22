@@ -35,7 +35,6 @@ public class RegistrationTest extends CdpTestBase {
     private final String invalidValue = "25";
 
     @Test
-    @Flaky
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @OnPreprodAndStageOnly
     @AllureId("20518")
@@ -115,7 +114,6 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @OnPreprodAndStageOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22591")
@@ -323,7 +321,6 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @OnPreprodAndStageOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22208")
@@ -331,7 +328,7 @@ public class RegistrationTest extends CdpTestBase {
     @Layer("ui")
     @UserParameter(26)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-    @Tag("platform"), @Tag("fluky")})
+    @Tag("platform"), @Tag("flaky")})
     @DisplayName("Ввод латинских символов в поле \"Должность\" на странице регистрации пользователя")
     @Description("Проверить,что при регистрации пользователя поле должность  может содержать латинские буквы")
     void checkRegisterWithFieldJob() {

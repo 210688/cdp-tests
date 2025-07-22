@@ -41,7 +41,6 @@ public class RegistersTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @Component("Реестры")
     @AllureId("21326")
     @Owner("Soldatov")

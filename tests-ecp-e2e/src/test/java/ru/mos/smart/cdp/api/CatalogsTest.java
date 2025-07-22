@@ -495,13 +495,12 @@ public class CatalogsTest {
         checkXmlEquality("Проверить, что получаем xsd-схему по типу документа \"CATALOG\"", expectedResponse, responses);
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("24862")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"), @Tag("positive"),
-            @Tag("platform"), @Tag("fkaky")})
+            @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
     @DisplayName("Структура JSON по типу документа \"PUBLISH\"")
     @Description("Проверить структуру JSON-ответа для документа типа \"PUBLISH\"")

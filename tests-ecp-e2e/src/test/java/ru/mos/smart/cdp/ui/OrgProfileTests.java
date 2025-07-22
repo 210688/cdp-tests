@@ -22,7 +22,6 @@ public class OrgProfileTests extends CdpTestBase {
 
     private static final Logger logger = LoggerFactory.getLogger(OrgProfileTests.class);
     @Test
-    @Flaky
     @AllureId("21185")
     @Owner("Gordienko")
     @Layer("ui")

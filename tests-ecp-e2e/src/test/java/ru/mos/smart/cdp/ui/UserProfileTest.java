@@ -54,7 +54,6 @@ public class UserProfileTest extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("19946")
     @Comment("Посмотреть в сторону апи")
     @Owner("Soldatov")
@@ -94,7 +93,6 @@ public class UserProfileTest extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("21549")
     @Owner("Gordienko")
     @Layer("ui")

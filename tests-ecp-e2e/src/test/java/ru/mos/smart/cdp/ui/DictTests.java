@@ -91,7 +91,6 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @Comment("Создание любых документов, справочников запрещено на продуктивной среде")
     @OnPreprodAndStageOnly
     @AllureId("19922")
@@ -396,13 +395,12 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("23148")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform"), @Tag("fkaky")})
+            @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
     @DisplayName("Создать справочник без обязательного поля \"Тип данных\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля \"Тип данных\"," +
