@@ -340,6 +340,7 @@ public class RnipTest {
     }
 
     @Test
+    @OnPreprodAndStageOnly
     @AllureId("25122")
     @Owner("Gordienko")
     @Layer("api")
