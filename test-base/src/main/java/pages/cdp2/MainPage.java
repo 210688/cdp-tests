@@ -31,13 +31,16 @@ public class MainPage {
             currentDateOnMainPage = $(".align-items-end"),
             systemLinkBlock = $("trv-collection-manager.align-items-center"),
             mainPageCard = $("div.card-page-view__card"),
-            moreNewsButton = $(byText("Больше новостей"));
+            moreNewsButton = $(byText("Больше новостей")),
+            backToMainPageButton = $("a.logo"),
+            allNewsTitle = $("h3.bs-text-ex__h3");
     private static final ElementsCollection
             mainPageBlocks = $$("h3.bs-text-ex__h3");
 
-    @Step("Открыть страницу \"Главная\"")
-    public MainPage openMainPage() {
-        open(getMainPageUrlCdpV2());
+    @Step("Вернуться на главную страницу")
+    public MainPage backToMainPage() {
+        backToMainPageButton.click();
+        checkVisibleMessageForTestUser();
         return this;
     }
 
@@ -114,12 +117,12 @@ public class MainPage {
 
     @Step("Проверка редиректа на форму 'Все новости' после нажатия на кнопку 'Больше новостей'")
     public MainPage checkRedirectToNewsForm() {
-        webdriver().shouldHave(url(NEWS_URL.toString()));
+        allNewsTitle.shouldHave(text(ALL_NEWS.toString()));
         return this;
     }
 
     @Step("Проверка актуального количества реестров в избранном")
-    public void compareActualCounterOfFavouriteRegisterBlock() {
+    public MainPage compareActualCounterOfFavouriteRegisterBlock() {
         String counterText = mainPageBlocks.get(4).getText();
 
         Pattern pattern = Pattern.compile("(\\d+)$");
@@ -135,10 +138,11 @@ public class MainPage {
         assert expectedCount == actualCount :
                 "Количество избранных реестров из формы (" + actualCount +
                         ") не совпадает с ожидаемым в блоке избранных реестров на главной странице(" + expectedCount + ")";
+        return this;
     }
 
     @Step("Проверка актуального количества возможностей в избранном")
-    public void compareActualCounterOfFavouriteActionsBlock() {
+    public MainPage compareActualCounterOfFavouriteActionsBlock() {
         String counterText = mainPageBlocks.get(5).getText();
 
         Pattern pattern = Pattern.compile("(\\d+)$");
@@ -154,5 +158,6 @@ public class MainPage {
         assert expectedCount == actualCount :
                 "Количество избранных возможностей из формы (" + actualCount +
                         ") не совпадает с ожидаемым в блоке избранных возможностей на главной странице(" + expectedCount + ")";
+        return this;
     }
 }

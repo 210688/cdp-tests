@@ -11,7 +11,9 @@ public enum MainPageCdp2 {
     NEWS("Новости"),
     MORE_NEWS("Больше новостей"),
     TASKS(" Задачи"),
-    NEWS_URL ("https://newsmart-stage.mos.ru/app/#/forms/form_news_register");
+    ACTIONS("Возможности"),
+    REGISTERS("Реестры"),
+    ALL_NEWS ("Все новости");
 
     private final String value;
 

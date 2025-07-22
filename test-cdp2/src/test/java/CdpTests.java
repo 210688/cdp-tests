@@ -1,5 +1,6 @@
 
 import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
@@ -179,6 +180,7 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
+    @Defect({"https://itpm.mos.ru/browse/CDP-1932"})
     @AllureId("28225")
     @Owner("Kozlov")
     @Layer("UI")
@@ -195,12 +197,10 @@ public class CdpTests extends Cdp2TestBase {
                 .checkActualDateOfMainPage()
                 .checkSystemLinkBlockOfMainPage()
                 .checkTasksBlockExist()
-                .checkNewsBlock();
-        mainPage
-                .openMainPage()
-                .compareActualCounterOfFavouriteRegisterBlock();
-        mainPage
-                .openMainPage()
+                .checkNewsBlock()
+                .backToMainPage()
+                .compareActualCounterOfFavouriteRegisterBlock()
+                .backToMainPage()
                 .compareActualCounterOfFavouriteActionsBlock();
     }
 }
