@@ -674,12 +674,12 @@ public class ReporterTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp"), @Tag("positive")})
-    @DisplayName("ФИО кратко")
-    @Description("Проверить, что приходит ФИО кратко")
+    @DisplayName("Определить ФИО краткое \"Тестов Тест Тестович\"")
+    @Description("Проверить, что приходит ФИО краткое \"Тестов Т.Т.\"")
     void fullName() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE"));
         Response response = ReporterSteps.fullName(SC_OK);
-        checkJsonEquality("Проверить, что приходит ФИО кратко",
+        checkJsonEquality("Проверить, что приходит ФИО краткое \"Тестов Т.Т.\"",
                 expectedResponse,
                 response);
     }
