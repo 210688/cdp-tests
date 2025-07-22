@@ -791,7 +791,7 @@ public class RnipSteps {
 
     public static ResponseCharge createAnAccrual(int httpStatusCode) {
         return step("Создать начисление", () -> {
-            File requestMessage = new File(getDocumentValue("RNIP_CHARGE_CREATE_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_CHARGE_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(RNIP_CHARGE_CREATE.getUrl())
