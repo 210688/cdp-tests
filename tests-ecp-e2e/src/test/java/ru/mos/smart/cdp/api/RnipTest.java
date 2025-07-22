@@ -124,7 +124,7 @@ public class RnipTest {
     @AllureId("25228")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
     @DisplayName("Очистить информацию об обновлении данных каталога")
     @Description("Проверить, что получаем информацию об обновлениях данных каталога")
     void clearCatalogDataUpdateInformation() {
@@ -135,6 +135,7 @@ public class RnipTest {
     }
 
     @Test
+    @OnPreprodAndStageOnly
     @AllureId("25220")
     @Owner("Gordienko")
     @Layer("api")
