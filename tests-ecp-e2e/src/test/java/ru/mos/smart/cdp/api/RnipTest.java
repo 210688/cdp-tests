@@ -34,7 +34,6 @@ public class RnipTest {
     RnipSteps rnipSteps = new RnipSteps();
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("19888")
     @Owner("Soldatov")
     @Layer("api")
@@ -49,7 +48,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("21243")
     @Owner("Gordienko")
     @Layer("api")
@@ -75,7 +73,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25217")
     @Owner("Gordienko")
     @Layer("api")
@@ -92,7 +89,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25219")
     @Owner("Gordienko")
     @Layer("api")
@@ -111,7 +107,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25226")
     @Owner("Gordienko")
     @Layer("api")
@@ -127,7 +122,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25228")
     @Owner("Gordienko")
     @Layer("api")
@@ -142,7 +136,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25220")
     @Owner("Gordienko")
     @Layer("api")
@@ -156,7 +149,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25218")
     @Owner("Gordienko")
     @Layer("api")
@@ -168,7 +160,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @Defect({"https://itpm.mos.ru/browse/CDP-1488"})
     @AllureId("25120")
     @Owner("Gordienko")
@@ -187,7 +178,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25127")
     @Owner("Gordienko")
     @Layer("api")
@@ -205,7 +195,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25129")
     @Owner("Gordienko")
     @Layer("api")
@@ -220,7 +209,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25126")
     @Owner("Gordienko")
     @Layer("api")
@@ -234,7 +222,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25216")
     @Owner("Gordienko")
     @Layer("api")
@@ -248,7 +235,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25208")
     @Owner("Gordienko")
     @Layer("api")
@@ -262,7 +248,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25221")
     @Owner("Gordienko")
     @Layer("api")
@@ -276,7 +261,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25206")
     @Owner("Gordienko")
     @Layer("api")
@@ -290,7 +274,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25121")
     @Owner("Gordienko")
     @Layer("api")
@@ -304,7 +287,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25224")
     @Owner("Gordienko")
     @Layer("api")
@@ -318,7 +300,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25124")
     @Owner("Gordienko")
     @Layer("api")
@@ -332,7 +313,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25128")
     @Owner("Gordienko")
     @Layer("api")
@@ -346,7 +326,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25119")
     @Owner("Gordienko")
     @Layer("api")
@@ -360,7 +339,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25122")
     @Owner("Gordienko")
     @Layer("api")
@@ -374,7 +352,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25223")
     @Owner("Gordienko")
     @Layer("api")
@@ -387,7 +364,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25225")
     @Owner("Gordienko")
     @Layer("api")
@@ -400,7 +376,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25209")
     @Owner("Gordienko")
     @Layer("api")
@@ -414,7 +389,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25117")
     @Owner("Gordienko")
     @Layer("api")
@@ -492,7 +466,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25207")
     @Owner("Gordienko")
     @Layer("api")
@@ -511,7 +484,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25211")
     @Owner("Gordienko")
     @Layer("api")
@@ -532,7 +504,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25215")
     @Owner("Gordienko")
     @Layer("api")
@@ -554,7 +525,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25214")
     @Owner("Gordienko")
     @Layer("api")
@@ -575,7 +545,6 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
     @AllureId("25212")
     @Owner("Gordienko")
     @Layer("api")
