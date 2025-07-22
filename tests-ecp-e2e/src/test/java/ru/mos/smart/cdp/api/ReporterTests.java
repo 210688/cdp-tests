@@ -449,13 +449,6 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-=======
->>>>>>> 1d7d4ad8a9d08ed08c1ca4bf4b17f92a32c8ce0c
-=======
->>>>>>> 98ad129665cf176d08c6eb7505eb50d3e147e34f
     @Test
     @Flaky
     @AllureId("20300")
