@@ -5,6 +5,8 @@ import com.codeborne.selenide.SelenideElement;
 import data.enums.NamesOfFieldsInBpm;
 import io.qameta.allure.Step;
 
+import java.time.Duration;
+
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byName;
@@ -135,5 +137,6 @@ public class BpmPage {
     @Step("Проверить, что задача удалилась")
     public void checkThatTheTaskHasBeenDeleted() {
         taskHasBeenDeleted.get(0).shouldNotHave(text("Согласовать заявку на аэрофотосъемку"), defaultTimeout());
+
     }
 }

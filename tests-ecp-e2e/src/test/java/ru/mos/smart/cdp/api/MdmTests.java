@@ -26,6 +26,7 @@ import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.*;
+import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.CREATE_DATE_FORM_REQUIRED;
 import static utils.FileUtils.readStringFromFile;
@@ -519,6 +520,54 @@ public class MdmTests {
         Response response = UsersCountApiSteps.obtainContractorsAndSubordinateOrganizations(SC_OK);
         checkJsonEquality("Проверить, что получаем организации подрядчиков и подведомственных организаций",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24389")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить группы пользователя")
+    @Description("Проверить, что получаем группы пользователся по логину \"test_regression\"")
+    void getUserGroups() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_USER_GROUPS_LOGIN_RESPONSE"));
+        Response response = UsersCountApiSteps.getUserGroups("test_regression", SC_OK);
+        checkJsonEquality("Проверить, что получаем группы пользователся по логину \"test_regression\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24391")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить подразделение/организацию пользователя")
+    @Description("Проверить, что получаем подразделение/организацию пользователя \"test_regression\"")
+    void getUsersDepartmentOrganization() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_USER_ORG_LOGIN_RESPONSE"));
+        Response response = UsersCountApiSteps.getUsersDepartmentOrganization("test_regression", SC_OK);
+        checkJsonEquality("Проверить, что получаем подразделение/организацию пользователя \"test_regression\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24392")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить организации пользователей")
+    @Description("Проверить, что получаем организации пользователей")
+    void getUserOrganizations() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE"));
+        Response response = UsersCountApiSteps.getUserOrganizations(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем организации пользователей",
+                expectedResponse,
+                response,
+                "dn",
+                getDocumentValue("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN"));
     }
 }
 
