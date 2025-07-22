@@ -240,10 +240,11 @@ public class RnipSteps {
         });
     }
 
-    public static void checkThatDataIsReceivedForTheSpecifiedDocument(RnipResponseItem[] actualDocumentSend,  String expectedDocumentDocTypeSend, String expectedDocumentDocIdSend,
+    public static void checkThatDataIsReceivedForTheSpecifiedDocument(RnipResponseItem[] actualDocumentSend, String
+            expectedDocumentSendingStageSend, String expectedDocumentDocTypeSend, String expectedDocumentDocIdSend,
                                                                       String expectedDocumentActionTypeSend) {
         step("Проверить, что приходят данные для заданного документа", () -> {
-         //   checkThatTheSendingStageForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentSendingStageSend);
+            checkThatTheSendingStageForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentSendingStageSend);
             checkThatTheDocTypeForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentDocTypeSend);
             checkThatTheDocIdForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentDocIdSend);
             checkThatTheActionTypeForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentActionTypeSend);
