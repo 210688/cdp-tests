@@ -55,7 +55,7 @@ public class RnipSteps {
 
     public static RnipCharge createChargeRnip(int httpStatusCode) {
         return step("Создать начисление в рнип", () -> {
-            File requestMessage = new File("src/test/resources/filesForTest/rnip/createCharges.json");
+            String requestMessage = readStringFromFile("filesForTests/rnip/createCharges.json");
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post("rnip/charge/create")
