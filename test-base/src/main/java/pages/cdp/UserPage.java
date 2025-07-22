@@ -340,13 +340,13 @@ public class UserPage {
 
     @Step("Нажать кнопку \"Сохранить пароль\"")
     public UserPage clickTheSavePasswordButton() {
-        savePasswordButton.click();
+        savePasswordButton.should(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Проверить ошибку \"пароль не соответствует правилам\"")
     public void checkTheErrorPasswordDoesNotMatchTheRules() {
-        errorPasswordDoesNotMatchTheRules.should(visible);
+        errorPasswordDoesNotMatchTheRules.should(visible, defaultTimeout());
     }
 
     @Step("Нажать на кнопку \"История изменения профиля\"")
