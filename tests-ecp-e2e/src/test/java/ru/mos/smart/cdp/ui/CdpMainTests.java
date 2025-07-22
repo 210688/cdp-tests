@@ -205,14 +205,14 @@ public class CdpMainTests extends CdpTestBase {
                 .unchekRegistersMainPage();
     }
 
-    //@Test
+    @Test
     @Flaky
     @AllureId("21308")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("auth"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
-            @Tag("ldap"), @Tag("keycloak"), @Tag("flakyTest")})
+            @Tag("ldap"), @Tag("keycloak"), @Tag("flaky")})
     @DisplayName("Открыть реестр в блоке \"Реестры в избранном\"")
     @Description("Проверить, что открываются реестры из блока \"Реестры в избранном\"")
     void openTheRegistryInTheRegistryInFavoritesBlock() {
