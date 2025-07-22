@@ -81,7 +81,7 @@ public class RnipTest {
     void getRequestQueueEntriesForGivenDocument() {
         RnipResponseItem[] documentDocId = getRequestQueueEntries(SC_OK);
         RnipSteps.checkThatDataIsReceivedForTheSpecifiedDocument(documentDocId,
-                "GET_STATUS",
+                "REQUEST",
                 "CATALOG",
                 "2c49988d-8519-409c-b31a-0f14621c4069",
                 "EXPORT");
