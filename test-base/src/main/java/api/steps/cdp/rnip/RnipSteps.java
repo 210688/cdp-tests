@@ -618,7 +618,7 @@ public class RnipSteps {
 
     public static Response updateAccrualDatagetCatalogId(String id, int httpStatusCode) {
         return step("Обновить данные начисления со статусом \"SEND_NEW\"", () -> {
-            File requestMessage = new File(getDocumentValue("RNIP_UPDATE_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_UPDATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .patch(RNIP_UPDATE_CHARGE_ID.getUrl() + id)
