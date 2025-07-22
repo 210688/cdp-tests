@@ -847,7 +847,7 @@ public class RnipSteps {
 
     public static PaymentResponse createPayment(int httpStatusCode) {
         return step("Создать платеж", () -> {
-            File requestMessage = new File(getDocumentValue("RNIP_PAYMENT_CREATE_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_PAYMENT_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(RNIP_PAYMENT_CREATE.getUrl())
