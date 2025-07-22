@@ -85,7 +85,7 @@ public class RnipTest {
                 "REQUEST",
                 "CATALOG",
                 "2c49988d-8519-409c-b31a-0f14621c4069",
-                "EXPORT");
+                "GET_STATUS");
     }
 
     @Test
