@@ -127,9 +127,9 @@ public class DssSignTests {
     @DisplayName("Создать нового пользователя")
     @Description("Проверить, что создаётся новый пользователь")
     void createNewUser() throws IOException {
-//        String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_USER_RESPONSE"));
-//        Response response = DssSignApiSteps.createNewUser(SC_OK);
-//        checkJsonEquality("Проверить, что создаётся новый пользователь", expectedResponse, response);
+        String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_USER_RESPONSE"));
+        Response response = DssSignApiSteps.createNewUser(SC_OK);
+        checkJsonEquality("Проверить, что создаётся новый пользователь", expectedResponse, response);
         DssSignApiSteps.deleteUser("string!", SC_OK);
         String expectedResponses = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE"));
         Response responses = DssSignApiSteps.getUserByIds("string!", SC_NOT_FOUND);
