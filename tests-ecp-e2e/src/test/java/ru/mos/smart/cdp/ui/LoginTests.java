@@ -198,13 +198,12 @@ public class LoginTests extends CdpTestBase {
     void deleteALinkInTheQuickLinksBlock() {
         mainPage
                 .checkLoadBlockFormQuickLinks()
-                .clickOnThePencilButtonInTheQuickLinksBlock();
-        $$(byText("clear")).last().click();
-             //   .clickTheDeleteElementButton()
-        mainPage.clickTheYesDeleteButton();
-        mainPage.clickTheSaveButton();
-        mainPage.clickTheCloseButton();
-        mainPage.checkTheDisplayOfRecordsInABlock();
+                .clickOnThePencilButtonInTheQuickLinksBlock()
+                .clickTheDeleteElementButton()
+                .clickTheYesDeleteButton()
+                .clickTheSaveButton()
+                .clickTheCloseButton()
+                .checkTheDisplayOfRecordsInABlock();
     }
 
     @Test
