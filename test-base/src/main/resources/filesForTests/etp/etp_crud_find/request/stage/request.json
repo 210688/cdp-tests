@@ -1,7 +1,7 @@
 {
-  "service": "065304",
+  "service": "065303",
   "version": "VERSION_6_1",
-  "statusCode": 7704,
+  "statusCode": 1040,
   "documentType": {
     "code": "STATUS-FOR-PGU-V61",
     "name": "Отправка статуса на ПГУ v6.1",
@@ -11,29 +11,28 @@
     "virtual": false
   },
   "system": "RINRIF_IZS",
-  "note": "Сбор необходимых сведений посредством межведомственного взаимодействия.",
-  "serviceNumber": "0001-9300072-065304-0000084/23",
+  "serviceNumber": "0001-93000412-065303-0000109/23",
   "ssoId": "a312f3ea-b455-25f7-ab43-b23ae4601597",
-  "id": "2f89df71-e75d-4b44-8ff8-d3411fa3e79c",
+  "id": "86e5da90-874e-457d-8ca0-6e222a1cab2d",
   "typeCode": "xmlStatusForPguEtpV6.1",
   "statusForPguV6_1Doc": {
-    "id": "2f89df71-e75d-4b44-8ff8-d3411fa3e79c",
+    "id": "86e5da90-874e-457d-8ca0-6e222a1cab2d",
     "StatusForPGUV6_1": {
       "docHeader": {
-        "SERVICE": "065304",
-        "DOC_ID": "9424fb84-2c4b-4d93-885a-48ec1b6470ca",
-        "PSO_DATE": "2023-10-02T15:20:38.9",
+        "SERVICE": "065303",
+        "DOC_ID": "30903cb2-ccab-4dc7-b239-e9c7d6d44f3b",
+        "PSO_DATE": "2023-10-03T10:09:37.305",
         "ssoId": "a312f3ea-b455-25f7-ab43-b23ae4601597",
         "SYSTEM": "RINRIF_IZS"
       },
       "CoordinateStatusMessage": {
         "CoordinateStatusDataMessage": {
-          "ResponseDate": "2023-10-02T15:20:38.9",
-          "PlanDate": "2023-10-10T00:00:00",
+          "ResponseDate": "2023-10-03T10:09:37.305",
+          "PlanDate": null,
           "Status": {
-            "StatusCode": 7704,
-            "StatusTitle": "Запрос сведений по МВ направлен",
-            "StatusDate": "2023-10-02T15:20:38.931"
+            "StatusCode": 1040,
+            "StatusTitle": "Заявление доставлено в ведомство",
+            "StatusDate": "2023-10-03T10:09:37.347"
           },
           "Responsible": {
             "LastName": "Автоматически",
@@ -41,8 +40,7 @@
             "MiddleName": "Автоматически",
             "JobTitle": "Автоматически"
           },
-          "Note": "Сбор необходимых сведений посредством межведомственного взаимодействия.",
-          "ServiceNumber": "0001-9300072-065304-0000084/23",
+          "ServiceNumber": "0001-93000412-065303-0000109/23",
           "Department": null
         }
       }
