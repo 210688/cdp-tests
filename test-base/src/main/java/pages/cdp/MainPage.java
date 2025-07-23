@@ -204,7 +204,7 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Сохранить\"")
     public MainPage clickTheSaveButton() {
-        saveButton.click();
+        saveButton.doubleClick();
         return this;
     }
 
