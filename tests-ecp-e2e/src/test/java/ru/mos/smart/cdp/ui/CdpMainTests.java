@@ -300,7 +300,7 @@ public class CdpMainTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(15)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("negative"), @Tag("platform"), @Tag("cdp"),
-            @Tag("cdpmain")})
+            @Tag("cdpmain"), @Tag("flaky")})
     @DisplayName("Проверить работу поиска на странице \"Задачи\" по латинским буквам")
     @Description("Проверить, что при вводе латинских букв в поиске - ничего не находит")
     void checkTheSearchOnTheTasksPageUsingLatinLetters() {
