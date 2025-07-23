@@ -1,5 +1,6 @@
 package ru.mos.smart.cdp.ui;
 
+import com.codeborne.selenide.Condition;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
@@ -11,6 +12,10 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.CdpTestBase;
 
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selectors.byText;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.$$;
 import static data.enums.QuickLinksBlock.LINKS;
 import static data.enums.QuickLinksBlock.NAME;
 import static utils.DataUtils.generateRandomNegativePassword;
@@ -157,6 +162,7 @@ public class LoginTests extends CdpTestBase {
                 .logInToTheLoginPageUsingOnlyYourLogin(username, password)
                 .checkErrorIncorrectUsernameOrPassword(WRONG_NAME_OR_PASSWORD.content);
     }
+
     @Test
     @AllureId("20607")
     @Comment("Была забита форма записями, оказалось что у неё есть свой лимит, почистил ее и тест начал работать")
@@ -192,12 +198,13 @@ public class LoginTests extends CdpTestBase {
     void deleteALinkInTheQuickLinksBlock() {
         mainPage
                 .checkLoadBlockFormQuickLinks()
-                .clickOnThePencilButtonInTheQuickLinksBlock()
-                .clickTheDeleteElementButton()
-                .clickTheYesDeleteButton()
-                .clickTheSaveButton()
-                .clickTheCloseButton()
-                .checkTheDisplayOfRecordsInABlock();
+                .clickOnThePencilButtonInTheQuickLinksBlock();
+        $$(byText("clear")).last().click();
+             //   .clickTheDeleteElementButton()
+        mainPage.clickTheYesDeleteButton();
+        mainPage.clickTheSaveButton();
+        mainPage.clickTheCloseButton();
+        mainPage.checkTheDisplayOfRecordsInABlock();
     }
 
     @Test

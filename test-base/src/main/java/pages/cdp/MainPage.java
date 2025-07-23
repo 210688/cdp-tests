@@ -40,7 +40,7 @@ public class MainPage {
             blockWelcome = $("trv-text>div>h3"),
             blockFormMainPage = $("trv-container"),
             deleteElementButton = $(byText("clear")),
-            yesDeleteButton = $(".btn.btn-red.btn-danger"),
+            yesDeleteButton = $(byText("Да, удалить")),
             saveButton = $(byText("Сохранить")),
             closeButton = $(byText("close")),
             filter = $(".btn.btn-type-basic"),
@@ -193,24 +193,28 @@ public class MainPage {
     @Step("Нажать кнопку \"Удалить элемент\"")
     public MainPage clickTheDeleteElementButton() {
         deleteElementButton.click();
+        sleep(5000);
         return this;
     }
 
     @Step("Нажать кнопку \"Да удалить\"")
     public MainPage clickTheYesDeleteButton() {
         yesDeleteButton.click();
+        sleep(5000);
         return this;
     }
 
     @Step("Нажать кнопку \"Сохранить\"")
     public MainPage clickTheSaveButton() {
-        saveButton.doubleClick();
+        saveButton.click();
+        sleep(5000);
         return this;
     }
 
     @Step("Нажать кнопку \"Закрыть\"")
     public MainPage clickTheCloseButton() {
-        closeButton.click();
+        closeButton.click();sleep(5000);
+
         return this;
     }
 
