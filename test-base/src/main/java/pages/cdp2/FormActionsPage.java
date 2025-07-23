@@ -18,7 +18,7 @@ public class FormActionsPage {
             titleOfActionsPage = $("h3.bs-text-ex__h3"),
             fav = $("div.checked");
 
-    @Step("Открыть страницу \"Реестры\"")
+    @Step("Открыть страницу \"Возможности\"")
     public FormActionsPage openFormActionsPage() {
         sidebarButtonGovermentServiceAndFunctions.click();
         sidebarButtonToActions.click();
