@@ -36,7 +36,7 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Открыть карточку пользователя")
     @Description("Проверить открытие карточки пользователя через интерфейс поиска пользователей, "
             + "в карточке отображаются группы пользователя и личная карточка пользователя")
