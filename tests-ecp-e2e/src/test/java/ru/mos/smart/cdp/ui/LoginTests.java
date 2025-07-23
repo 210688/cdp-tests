@@ -179,10 +179,14 @@ public class LoginTests extends CdpTestBase {
                 .clickOnThePencilButtonInTheQuickLinksBlock()
                 .fillInTheLinkField(LINKS)
                 .fillInTheNameField(NAME)
+                .clickTheSaveButton().clickTheDeleteElementButton()
+                .clickTheYesDeleteButton()
                 .clickTheSaveButton()
+                .clickTheCloseButton()
                 .clickTheCloseButton()
                 .waitForFormMainPage()
                 .checkTheLoadingOfTheBlockNamedName();
+
 
     }
 
