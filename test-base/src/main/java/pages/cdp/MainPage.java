@@ -193,12 +193,14 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Удалить элемент\"")
     public MainPage clickTheDeleteElementButton() {
+        sleep(5000);
         deleteElementButton.click();
         return this;
     }
 
     @Step("Нажать кнопку \"Да удалить\"")
     public MainPage clickTheYesDeleteButton() {
+        sleep(5000);
         yesDeleteButton.click();
         return this;
     }
