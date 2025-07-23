@@ -49,7 +49,7 @@ public class OrgProfileTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Ввод латинских букв в фильтр \"Название\" ")
     @Description("Проверить, что при вводе латинских букв в фильтр \"Название\" отображается пустая страница возможностей")
     void executeByNameToSearchForOpportunitiesUsingTheLatinAlphabet() {
