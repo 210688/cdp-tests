@@ -40,7 +40,7 @@ public class MainPage {
             blockWelcome = $("trv-text>div>h3"),
             blockFormMainPage = $("trv-container"),
             deleteElementButton = $(byText("clear")),
-            yesDeleteButton = $(byText("Да, удалить")),
+            yesDeleteButton = $(".btn.btn-red.btn-danger"),
             saveButton = $(byText("Сохранить")),
             closeButton = $(byText("close")),
             filter = $(".btn.btn-type-basic"),
