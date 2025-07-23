@@ -48,6 +48,9 @@ public class LoginPage {
 
     @Step("Ввести логин")
     private void enterLogin(String login) {
+        System.out.println("-----!!!!----");
+        System.out.println(login);
+        System.out.println("-----!!!!----");
         loginInput.setValue(login);
     }
 
