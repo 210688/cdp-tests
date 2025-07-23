@@ -166,7 +166,7 @@ public class RnipTest {
     @AllureId("25120")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Получить все начисления")
     @Description("Проверить, что приходят все начисления")
     void getAllAccruals() throws IOException {
@@ -346,7 +346,8 @@ public class RnipTest {
     @AllureId("25122")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
+            @Tag("onlyStageAndPreprod")})
     @DisplayName("Обновить данные начисления со статусом \"SEND_NEW\"")
     @Description("Проверить, что получаем обновленые данные начисления со статусом \"SEND_NEW\"")
     void updateAccrualData() throws IOException {
@@ -431,7 +432,8 @@ public class RnipTest {
     @AllureId("25125")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
+            @Tag("onlyStageAndPreprod")})
     @DisplayName("Создать начисление")
     @Description("Проверить, что создаётся новое начисление")
     void createAnAccrual() {
