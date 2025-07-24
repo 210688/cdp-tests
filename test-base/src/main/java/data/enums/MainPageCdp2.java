@@ -12,6 +12,7 @@ public enum MainPageCdp2 {
     MORE_NEWS("Больше новостей"),
     TASKS(" Задачи"),
     ACTIONS("Возможности"),
+    PUBLICATE_NEWS("Опубликовать новость"),
     REGISTERS("Реестры"),
     ALL_NEWS("Все новости");
 

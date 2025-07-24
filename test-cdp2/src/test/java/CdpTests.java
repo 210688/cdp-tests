@@ -201,4 +201,23 @@ public class CdpTests extends Cdp2TestBase {
                 .backToMainPage()
                 .compareActualCounterOfFavouriteActionsBlock();
     }
+    @Test
+    @AllureId("28747")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName(" Проверка функциональности раздела Возможности")
+    @Description("Проверка отображения элементов интерфейса, работоспособности раздела, создание, запуск и редактирование возможности")
+    void checkTheFunctionalityOfActionSection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openFormActionsPage()
+                .checkExistElements()
+                .checkTheRedirectOfActionHyperlink();
+
+    }
 }
