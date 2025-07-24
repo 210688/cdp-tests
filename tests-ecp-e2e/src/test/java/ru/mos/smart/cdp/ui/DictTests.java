@@ -451,7 +451,7 @@ public class DictTests extends CdpTestBase {
     @UserParameter(1)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Создать справочник c числовым значением в поле \"Ник\"")
     @Description("Проверить, что при вводе в поле \"Ник\" числового значения и при нажатии на кнопку \"Сохранить\" " +
             "появляется всплывающее сообщение с ошибкой \"Невозможно создать ник атрибута справочника, начинающегося с символа 4.\"")
