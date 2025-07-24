@@ -1,28 +1,47 @@
 {
-                  "id": "47c8fcb2-a5b3-4094-b3ce-578c484a6b4d",
-                  "requestNumber": "BR-BUS-00000-4355848",
-                  "requestType": "getComplexFloorPlan",
-                  "requestName": "Комплексный запрос планов этажей здания (строения)",
-                  "requestSubject": "Объекты",
-                  "documentTypeCode": "10339",
-                  "busMessageId": 46025824,
-                  "serviceNumber": "0001-9000003-039001-0010405/25",
-                  "taskNumber": "0001-9000003-039001-0010405/25/4",
-                  "guCode": "039001",
-                  "ochdFolderGuid": "d2ba570f-7550-4463-a87b-a67532118b22",
-                  "ochdBrFolderGuid": "dd0473cf-ad22-45d9-8974-7192a9f9ef66",
-                  "requestDate": "2025-07-16T15:17:54.961",
-                  "orgProfile": "OASI",
+                  "id": "f6a45c0e-e739-4f92-92d9-e4109d51623c",
+                  "requestNumber": "BR-BUS-00000-4367380",
+                  "requestType": "getEgrnExtractRealtyZU_14267_00",
+                  "requestName": "Выписка из ЕГРН об объекте недвижимости (ЗУ) (1.2.2)",
+                  "requestSubject": "Земельные участки",
+                  "documentTypeCode": "14267",
+                  "busMessageId": 46108885,
+                  "serviceNumber": "0001-9000120-107301-00014278/25",
+                  "taskNumber": "0001-9000120-107301-00014278/25/2",
+                  "guCode": "107301",
+                  "ochdFolderGuid": "6a32d141-bbb0-45e7-91df-839acc1aa34d",
+                  "ochdBrFolderGuid": "419734bf-2cd0-4773-9a4d-d45146833c84",
+                  "requestDate": "2025-07-18T13:27:53.949",
+                  "orgProfile": "RINRIF",
                   "includeBinaryView": true,
-                  "responseDate": "2025-07-16T15:18:02.061183",
+                  "responseDate": "2025-07-18T13:42:01.620888",
                   "statusCode": 1004,
-                  "statusDescription": "Получен ответ из ФОИВ/ОИВ по запросу документа",
+                  "statusDescription": "Получен ответ из ФОИВ/ОИВ по запросу документа. Завершение обработки",
                   "responseOchdPosted": true,
                   "requestParameters": [
                       {
-                          "name": "unom",
-                          "description": "Адрес по БТИ (UNOM)",
-                          "value": "2110229"
+                          "name": "dataAction",
+                          "description": "Тип запроса",
+                          "value": "extractDataAction",
+                          "valueDescription": "Запрос на предоставление данных по объекту недвижимости"
+                      },
+                      {
+                          "name": "extractDataType",
+                          "description": "Вид запрашиваемых сведений по объекту недвижимости",
+                          "value": "extractRealty",
+                          "valueDescription": "Выписка из Единого государственного реестра объектов недвижимости об объекте недвижимости"
+                      },
+                      {
+                          "name": "objectTypeCode",
+                          "description": "Вид объекта недвижимости",
+                          "value": "002001001000",
+                          "valueDescription": "Земельный участок"
+                      },
+                      {
+                          "name": "cadastralNumber",
+                          "description": "Кадастровый номер",
+                          "value": "50:27:0030321:217"
                       }
                   ]
               }
+          ]

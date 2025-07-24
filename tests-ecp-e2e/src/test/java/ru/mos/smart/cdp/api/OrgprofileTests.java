@@ -115,9 +115,9 @@ public class OrgprofileTests {
     @Description("Проверить, что получаем данные профиля организации по имени схемы \"orgprofile\"")
     void getOrGenerateJsonExampleBySchemaName() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_SCHEMA_SAMPLE_BY_XSD_RESPONSE"));
-        Response responses = OrgprofileApiSteps.getOrGenerateJsonExampleBySchemaName("orgprofile", SC_OK);
+        Response response = OrgprofileApiSteps.getOrGenerateJsonExampleBySchemaName("orgprofile", SC_OK);
         checkJsonEquality("Проверить, что получаем данные профиля организации по имени схемы \"orgprofile\"",
-                expectedResponse, responses);
+                expectedResponse, response);
     }
 
     @Test

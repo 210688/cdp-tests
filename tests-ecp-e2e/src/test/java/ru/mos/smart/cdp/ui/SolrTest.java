@@ -24,7 +24,8 @@ public class SolrTest extends CdpTestBase {
     @AllureId("20052")
     @Owner("Soldatov")
     @Layer("ui")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("solr"), @Tag("search"), @Tag("positive"), @Tag("cdp")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("solr"), @Tag("search"), @Tag("positive"), @Tag("cdp"),
+            @Tag("platform")})
     @UserParameter(1)
     @DisplayName("Скачать отчёт из 'Панели управления данными подсистемы поиска' ")
     @Description("Проверить, что скачивается отчет в формате xlsx")

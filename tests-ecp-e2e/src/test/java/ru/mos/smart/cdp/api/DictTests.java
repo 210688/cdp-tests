@@ -58,8 +58,8 @@ public class DictTests {
         checkErrorMessageDict(errorMessageDictResponse, REQUIRED_REQUEST_BODY_IS_EMPTY.content);
     }
 
+
     @Test
-    @Flaky
     @AllureId("23156")
     @Owner("Soldatov")
     @Layer("api")
@@ -81,7 +81,6 @@ public class DictTests {
     }
 
     @Test
-    @Flaky
     @AllureId("25582")
     @Owner("Soldatov")
     @Layer("api")
@@ -104,7 +103,6 @@ public class DictTests {
     }
 
     @Test
-    @Flaky
     @AllureId("24443")
     @Owner("Soldatov")
     @Layer("api")

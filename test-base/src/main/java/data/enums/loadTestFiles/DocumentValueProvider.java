@@ -359,6 +359,10 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=БСА Лужники,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
         stageValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "1a50eecf-5c30-47eb-8ca0-d6fd4d685fb3");
+        stageValues.put("RNIP_REQUEST_POOL_UPDATE_REQUEST", "filesForTests/rnip/request-poolUpdate/request-poolUpdate.json");
+        stageValues.put("RNIP_REQUEST_POOL_UPDATE_RESPONSE", "filesForTests/rnip/request-poolUpdate/responseBody.json");
+        stageValues.put("RNIP_DISCOUNT_TYPE_RESPONSE", "filesForTests/rnip/rnip-discount-type/response.json");
+        stageValues.put("RNIP_QUITTANCE_TYPE_RESPONSE", "filesForTests/rnip/rnip-quittance-type/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -699,6 +703,10 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=БСА Лужники,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
         preProdValues.put("DSSSIGN_API_V1a50eecf-5c30-47eb-8ca0-d6fd4d685fb31_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
         preProdValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "16a20cb5-7ad7-4cc2-becd-ca25910e211c");
+        preProdValues.put("RNIP_REQUEST_POOL_UPDATE_REQUEST", "filesForTests/rnip/request-poolUpdate/request-poolUpdate.json");
+        preProdValues.put("RNIP_REQUEST_POOL_UPDATE_RESPONSE", "filesForTests/rnip/request-poolUpdate/responseBody.json");
+        preProdValues.put("RNIP_DISCOUNT_TYPE_RESPONSE", "filesForTests/rnip/rnip-discount-type/response.json");
+        preProdValues.put("RNIP_QUITTANCE_TYPE_RESPONSE", "filesForTests/rnip/rnip-quittance-type/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1002,7 +1010,10 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/prod/response.json");
         prodValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=Правительство Москвы,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
         prodValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "47c8fcb2-a5b3-4094-b3ce-578c484a6b4d");
-
+        prodValues.put("RNIP_REQUEST_POOL_UPDATE_REQUEST", "filesForTests/rnip/request-poolUpdate/request-poolUpdate.json");
+        prodValues.put("RNIP_REQUEST_POOL_UPDATE_RESPONSE", "filesForTests/rnip/request-poolUpdate/responseBody.json");
+        prodValues.put("RNIP_DISCOUNT_TYPE_RESPONSE", "filesForTests/rnip/rnip-discount-type/response.json");
+        prodValues.put("RNIP_QUITTANCE_TYPE_RESPONSE", "filesForTests/rnip/rnip-quittance-type/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

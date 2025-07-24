@@ -15,7 +15,6 @@ import static api.steps.cdp.jdbc.CdpauditSteps.testAuditTrailCdpMain;
 @Story("CDPAUDIT")
 public class CdpauditTests {
     @Test
-    @Flaky
     @Comment("Нужно переписывать метод на авторизацию")
     @OnPreprodAndStageOnly
     @AllureId("20514")
