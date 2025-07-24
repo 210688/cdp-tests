@@ -351,7 +351,7 @@ public class DictTests extends CdpTestBase {
     @UserParameter(1)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Создать справочник без обязательного поля \"Ник\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля \"Ник\"," +
             " при нажатии на кнопку \"Сохранить\" появляется всплывающее сообщение с ошибкой " +
