@@ -44,7 +44,8 @@ public class RegistrationTest extends CdpTestBase {
     @DisplayName("Регистрация пользователя с обязательными полями")
     @Description("Проверить, что пользователь успешно зарегистрирован в системе с обязательными полями " +
             "(Учетное имя, ФИО, СНИЛС, Должность, Электронная почта, Телефон, Организация)")
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
+    @Tag("platform"), @Tag("flaky")})
     void RegisterUserWithRequiredFields() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
@@ -121,7 +122,8 @@ public class RegistrationTest extends CdpTestBase {
     @UserParameter(26)
     @DisplayName("Регистрация пользователя со всеми полями")
     @Description("Проверить, что пользователь успешно зарегистрирован в системе со всеми полями")
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
+    @Tag("platform"), @Tag("flaky")})
     void RegisterUserWithAllFields() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
@@ -248,7 +250,8 @@ public class RegistrationTest extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(26)
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
+    @Tag("platform"), @Tag("flaky")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Электронная почта\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Электронная почта\" " +
             "на странице регистрации пользователя появляется всплывающее сообщение с ошибкой \"Некорректная электронная почта\"")
@@ -325,7 +328,8 @@ public class RegistrationTest extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(26)
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
+    @Tag("platform"), @Tag("flaky")})
     @DisplayName("Ввод латинских символов в поле \"Должность\" на странице регистрации пользователя")
     @Description("Проверить,что при регистрации пользователя поле должность  может содержать латинские буквы")
     void checkRegisterWithFieldJob() {

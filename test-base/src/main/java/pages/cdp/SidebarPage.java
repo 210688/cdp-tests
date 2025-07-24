@@ -13,6 +13,7 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static io.qameta.allure.Allure.step;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 /**
  * Описание навигатора.
@@ -32,7 +33,7 @@ public class SidebarPage {
     @Step("Раскрыть список \"{sidebarMenu}\"")
     public SidebarPage clickSidebarMenu(Sidebar sidebarMenu) {
         $$("#sidebar_menu>div").find(text(sidebarMenu.value()))
-                .should(visible, defaultTimeout()).click();
+                .should(visible).click();
         return this;
     }
 

@@ -47,7 +47,7 @@ public class RegistersTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("registers"), @Tag("platform"), @Tag("positive"),
-            @Tag("mdm"), @Tag("dicts"), @Tag("catalogs")})
+            @Tag("mdm"), @Tag("dicts"), @Tag("catalogs"), @Tag("flaky")})
     @DisplayName("Поиск реестров по обладатель информации")
     @Description("Проверить, что в результатах поиска по обладатель информации отображается нужный реестр указанный в поиске")
     void checkSearchRegistersByInformation() {

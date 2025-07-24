@@ -207,7 +207,7 @@ public class UserPage {
             $("button[title='Заблокировать учетную запись']").should(enabled).click();
             $("modal-container .ng-arrow-wrapper").should(visible, defaultTimeout()).click();
             $(byText("Неподтвержденная учетная запись")).should(visible, defaultTimeout()).click();
-            $$(".modal-footer").get(0).$(byText("Сохранить")).should(enabled).click();
+            $$(".modal-footer").get(0).$(byText("Сохранить")).should(enabled, defaultTimeout()).click();
         });
         return this;
     }
@@ -340,13 +340,13 @@ public class UserPage {
 
     @Step("Нажать кнопку \"Сохранить пароль\"")
     public UserPage clickTheSavePasswordButton() {
-        savePasswordButton.click();
+        savePasswordButton.should(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Проверить ошибку \"пароль не соответствует правилам\"")
     public void checkTheErrorPasswordDoesNotMatchTheRules() {
-        errorPasswordDoesNotMatchTheRules.should(visible);
+        errorPasswordDoesNotMatchTheRules.should(visible, defaultTimeout());
     }
 
     @Step("Нажать на кнопку \"История изменения профиля\"")
@@ -405,7 +405,7 @@ public class UserPage {
         open(getWebSecureUrl());
         $(".login-page__login").click();
         $("#username").setValue("test_generate");
-        $("#password").setValue(newPassword);
+        $("#password").setValue(newPassword).shouldBe(visible, defaultTimeout());
     }
 
     @Step("Нажать выйти в приложении")
