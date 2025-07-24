@@ -207,7 +207,6 @@ public class DssSignApiSteps {
             Response response = givenServiceUser()
                     .get(DSSSIGN_API_V1_ADMIN_USER_ID.getUrl() + id)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

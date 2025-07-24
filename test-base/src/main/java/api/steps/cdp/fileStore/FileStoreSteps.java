@@ -172,7 +172,6 @@ public class FileStoreSteps {
                     .queryParams(params)
                     .post("filestore" + createFileEndpoint)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(FilesInfoWrapperResponse.class);
@@ -245,7 +244,6 @@ public class FileStoreSteps {
         step("Создать дочернюю папку", () -> {
             String endpoint = generateUrlCreateFolder(fileAttributes);
             Response response = givenServiceUser()
-                    .log().body()
                     .body(folderId)
                     .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()

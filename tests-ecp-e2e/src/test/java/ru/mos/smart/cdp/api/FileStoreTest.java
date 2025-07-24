@@ -86,7 +86,6 @@ public class FileStoreTest {
     }
 
     @Test
-    @Flaky
     @AllureId("20280")
     @Owner("Soldatov")
     @Layer("api")

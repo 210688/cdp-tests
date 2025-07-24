@@ -101,7 +101,6 @@ public class MdmTests {
     }
 
     @Test
-    @Flaky
     @AllureId("13798")
     @Owner("Soldatov")
     @Layer("api")
@@ -159,7 +158,7 @@ public class MdmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm")})
+            @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
     @DisplayName("Поиск пользователей по группе, департаменту и должности")
     @Description("Проверить, что происходит поиск пользователей по группе, департаменту и должности")
     void searchUsersByGroupDepartmentAndPosition() throws IOException {

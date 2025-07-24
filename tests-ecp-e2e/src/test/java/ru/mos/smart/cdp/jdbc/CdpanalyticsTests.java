@@ -16,7 +16,6 @@ import org.junit.jupiter.api.Test;
 public class CdpanalyticsTests {
 
     @Test
-    @Flaky
     @Comment("Нужно добавить учётки на сервер")
     @OnPreprodAndStageOnly
     @AllureId("20676")
