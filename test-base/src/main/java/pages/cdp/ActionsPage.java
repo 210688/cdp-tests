@@ -129,7 +129,7 @@ public class ActionsPage {
             " в избранном\"")
     public ActionsPage checkTheDisplayOfTheOptionSendAnInvitationToRegisterInTheSystem() {
         moscowGovernmentButton.click();
-        checkingTheDisplayCapability.shouldHave(text("Добавить новую запись реестра подписок на события"));
+        checkingTheDisplayCapability.shouldHave(text("Добавить новую запись реестра подписок на события"), defaultTimeout());
         return this;
     }
 
