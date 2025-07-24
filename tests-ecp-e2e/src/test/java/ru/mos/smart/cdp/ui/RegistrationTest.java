@@ -250,7 +250,8 @@ public class RegistrationTest extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(26)
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
+    @Tag("platform"), @Tag("flaky")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Электронная почта\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Электронная почта\" " +
             "на странице регистрации пользователя появляется всплывающее сообщение с ошибкой \"Некорректная электронная почта\"")
