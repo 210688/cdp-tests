@@ -25,7 +25,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("29390")
     @Owner("Soldatov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Авторизация")
     @Description("Проверить успешную авторизацию в систему 'ЕЦП2.0' ")
     void successfulLoginTest() {
@@ -40,7 +40,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("29385")
     @Owner("Soldatov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Главная страница")
     @Description("Проверить отображения элементов Главной страницы")
     void checkElementMainPageTest() {
@@ -55,7 +55,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("29386")
     @Owner("Soldatov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization"),})
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization"),})
     @DisplayName("Отображение формы Возможности")
     @Description("Проверить отображения формы Возможности")
     void checkVisibleTest() {
@@ -182,7 +182,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("28225")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprod_cdp2"), @Tag("prod_cdp2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprod_cdp2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @Comment("В данный момент отсутствует проверка актуального количества задач в блоке 'Задачи', реализовать на данном этапе почти невозможно")
     @DisplayName("Проверка работоспособности Главной страницы")
     @Description("Проверка функциональности Главной страницы")
