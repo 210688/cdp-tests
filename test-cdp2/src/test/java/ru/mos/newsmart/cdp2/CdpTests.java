@@ -1,3 +1,5 @@
+package ru.mos.newsmart.cdp2;
+
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
@@ -182,7 +184,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("28225")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprod_cdp2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @Comment("В данный момент отсутствует проверка актуального количества задач в блоке 'Задачи', реализовать на данном этапе почти невозможно")
     @DisplayName("Проверка работоспособности Главной страницы")
     @Description("Проверка функциональности Главной страницы")

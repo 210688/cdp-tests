@@ -1,3 +1,5 @@
+package ru.mos.newsmart.cdp2;
+
 import io.qameta.allure.Owner;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.Tag;
