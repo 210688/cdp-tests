@@ -703,6 +703,22 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем информацию о загруженных данных в справочник по dictId",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24692")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию обо всех справочниках")
+    @Description("Проверить, что получаем информацию обо всех справочниках")
+    void getInformationAboutAllDirectories() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_ALL_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutAllDirectories(SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию обо всех справочниках",
+                expectedResponse, response);
+    }
 }
 
 
