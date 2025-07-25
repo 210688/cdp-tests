@@ -574,7 +574,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить описание всех типов документов модуля \"CATALOGS\"")
     @Description("Проверить получение описания типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"")
-    void getDescriptionAllTypesOfDocumentsCatalogs () throws IOException {
+    void getDescriptionAllTypesOfDocumentsCatalogs() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = CatalogSteps.getDescriptionAllTypesOfDocumentsCatalogs(SC_OK);
         checkJsonEquality("Проверить получение описания всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля  \"CATALOGS\"",
@@ -590,7 +590,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить описание типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"")
     @Description("Проверить получение описания типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"")
-    void getDescriptionOfDocumentTypeCatalogspec () throws IOException {
+    void getDescriptionOfDocumentTypeCatalogspec() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DOCUMENT_TYPES_CATALOGSPEC_RESPONSE"));
         Response response = CatalogSteps.getDescriptionOfDocumentTypeCatalogspec(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"",
@@ -685,6 +685,22 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_EHD_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutNonEmptyDirectoriesBySourceCode("EHD", SC_OK);
         checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах по коду источника",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24693")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию о загруженных данных в справочник по dictId")
+    @Description("Проверить, что получаем информацию о загруженных данных в справочник по dictId")
+    void getInformationAboutLoadedDataInTheDirectoryByDictId() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_ENTRIES_DICT_ID_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutLoadedDataInTheDirectoryByDictId("002ebfe0-02cb-4c5e-9a29-4c5e63e49d46", SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию о загруженных данных в справочник по dictId",
                 expectedResponse, response);
     }
 }
