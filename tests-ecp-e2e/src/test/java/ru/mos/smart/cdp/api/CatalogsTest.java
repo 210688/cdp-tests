@@ -737,6 +737,19 @@ public class CatalogsTest {
                         " \"4235C\" и источнику данных \"EHD\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24649")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию обо всех каталогах")
+    @Description("Проверить, что получаем информацию обо всех каталогах")
+    void getInformationAboutAllCatalogs() {
+        CatalogSteps.getInformationAboutAllCatalogs(SC_OK);
+    }
 }
 
 
