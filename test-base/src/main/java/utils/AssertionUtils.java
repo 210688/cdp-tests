@@ -6,8 +6,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import io.restassured.response.Response;
-import models.cdp.erknm.inspectionDecision;
-import models.cdp.reporter.gender.GenderModel;
 
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -24,6 +22,30 @@ public class AssertionUtils {
                 JsonNode expectedJson = convertToJsonNode(expected);
                 JsonNode actualJson = convertToJsonNode(actual);
                 assertThat(actualJson.toString()).isEqualToIgnoringWhitespace(expectedJson.toString());
+            });
+        }
+
+        public static <T> void checkJsonBlockEqualityArray(
+                String stepDescription, T expectedBlock, T actualResponse, String filterKey, String filterValue) {
+            step(stepDescription, () -> {
+                JsonNode expectedJsonBlock = convertToJsonNode(expectedBlock);
+                JsonNode actualJsonNode = convertToJsonNode(actualResponse);
+
+                // Извлекаем массив "content" из ответа
+                JsonNode actualContentArray = actualJsonNode.get("content");
+                if (actualContentArray == null || !actualContentArray.isArray()) {
+                    throw new IllegalArgumentException("В ответе отсутствует массив 'content'");
+                }
+
+                // Ищем объект по ключу в массиве content
+                JsonNode filteredBlock = findJsonObjectByKey(actualContentArray, filterKey, filterValue);
+                if (filteredBlock == null) {
+                    throw new AssertionError("Объект с " + filterKey + "=" + filterValue + " не найден в ответе");
+                }
+
+                // Сравниваем найденный объект с ожидаемым
+                assertThat(filteredBlock.toString())
+                        .isEqualToIgnoringWhitespace(expectedJsonBlock.toString());
             });
         }
 

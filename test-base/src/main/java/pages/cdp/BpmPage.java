@@ -11,6 +11,7 @@ import static com.codeborne.selenide.Selectors.byName;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class BpmPage {
     private final ElementsCollection
@@ -123,7 +124,6 @@ public class BpmPage {
     @Step("Ввести в поле причину")
     public BpmPage enterTheReasonInTheField(String text) {
         reasonInTheField.setValue(text).shouldBe(visible, defaultTimeout());
-
         return this;
     }
 
@@ -135,6 +135,7 @@ public class BpmPage {
 
     @Step("Проверить, что задача удалилась")
     public void checkThatTheTaskHasBeenDeleted() {
-        taskHasBeenDeleted.get(0).shouldNotHave(text("Согласовать заявку на аэрофотосъемку"), defaultTimeout());
+        taskHasBeenDeleted.get(0).shouldNotHave(text("Согласовать заявку на аэрофотосъемку"), uiTimeout());
+
     }
 }

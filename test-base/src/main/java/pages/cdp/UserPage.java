@@ -126,7 +126,7 @@ public class UserPage {
 
     @Step("Проверить загрузку страницы Редактирование пользователя")
     public UserPage checkLoadEditUser() {
-        editCardUser.shouldBe(visible, defaultTimeout());
+        editCardUser.shouldBe(visible, uiTimeout());
         return this;
     }
 
@@ -161,7 +161,7 @@ public class UserPage {
 
     @Step("Проверить сохранение новой организации в карточке пользователя")
     public UserPage checkOrganization(String organization) {
-        checkOrganization.shouldHave(text(organization), defaultTimeout());
+        checkOrganization.shouldHave(text(organization), uiTimeout());
         return this;
     }
 
@@ -207,7 +207,7 @@ public class UserPage {
             $("button[title='Заблокировать учетную запись']").should(enabled).click();
             $("modal-container .ng-arrow-wrapper").should(visible, defaultTimeout()).click();
             $(byText("Неподтвержденная учетная запись")).should(visible, defaultTimeout()).click();
-            $$(".modal-footer").get(0).$(byText("Сохранить")).should(enabled).click();
+            $$(".modal-footer").get(0).$(byText("Сохранить")).should(enabled, defaultTimeout()).click();
         });
         return this;
     }
@@ -340,7 +340,7 @@ public class UserPage {
 
     @Step("Нажать кнопку \"Сохранить пароль\"")
     public UserPage clickTheSavePasswordButton() {
-        savePasswordButton.click();
+        savePasswordButton.should(visible, defaultTimeout()).click();
         return this;
     }
 
@@ -405,7 +405,7 @@ public class UserPage {
         open(getWebSecureUrl());
         $(".login-page__login").click();
         $("#username").setValue("test_generate");
-        $("#password").setValue(newPassword);
+        $("#password").setValue(newPassword).shouldBe(visible, defaultTimeout());
     }
 
     @Step("Нажать выйти в приложении")

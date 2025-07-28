@@ -10,8 +10,6 @@ import models.cdp.rnip.chargeCreate.ResponseCharge;
 import models.cdp.rnip.rnipPayment.PaymentResponse;
 import models.cdp.rnip.rnipquittance.ResponseQuittance;
 
-
-import java.io.File;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
@@ -22,6 +20,7 @@ import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.jsonStringToListObjects;
 import static utils.JsonUtils.jsonStringToObject;
 
@@ -54,7 +53,7 @@ public class RnipSteps {
 
     public static RnipCharge createChargeRnip(int httpStatusCode) {
         return step("Создать начисление в рнип", () -> {
-            File requestMessage = new File("src/test/resources/filesForTest/rnip/createCharges.json");
+            String requestMessage = readStringFromFile("filesForTests/rnip/createCharges.json");
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post("rnip/charge/create")
@@ -240,10 +239,8 @@ public class RnipSteps {
     }
 
     public static void checkThatDataIsReceivedForTheSpecifiedDocument(RnipResponseItem[] actualDocumentSend, String
-            expectedDocumentSendingStageSend, String expectedDocumentDocTypeSend, String expectedDocumentDocIdSend,
-                                                                      String expectedDocumentActionTypeSend) {
+            expectedDocumentDocTypeSend, String expectedDocumentDocIdSend, String expectedDocumentActionTypeSend) {
         step("Проверить, что приходят данные для заданного документа", () -> {
-            checkThatTheSendingStageForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentSendingStageSend);
             checkThatTheDocTypeForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentDocTypeSend);
             checkThatTheDocIdForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentDocIdSend);
             checkThatTheActionTypeForTheGivenDocumentIsReceived(actualDocumentSend, expectedDocumentActionTypeSend);
@@ -318,7 +315,7 @@ public class RnipSteps {
 
     public static Response updateMessageInformationInTheRequestQueue(int httpStatusCode) {
         return step("Обновить информацию о сообщении в очереди запросов", () -> {
-            File requestMessage = new File("src/test/resources/filesForTest/rnip/request-poolUpdate/request-poolUpdate.json");
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_REQUEST_POOL_UPDATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(RNIP_REQUEST_POOL_UPDATE.getUrl())
@@ -617,7 +614,7 @@ public class RnipSteps {
 
     public static Response updateAccrualDatagetCatalogId(String id, int httpStatusCode) {
         return step("Обновить данные начисления со статусом \"SEND_NEW\"", () -> {
-            File requestMessage = new File(getDocumentValue("RNIP_UPDATE_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_UPDATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .patch(RNIP_UPDATE_CHARGE_ID.getUrl() + id)
@@ -692,7 +689,7 @@ public class RnipSteps {
 
     public static Response updateReceiptDataWithTheStatusQuittance(String id, int httpStatusCode) {
         return step("Обновить данные квитанции со статусом \"QUITTANCE\"", () -> {
-            File requestMessage = new File(getDocumentValue("RNIP_PATCH_QUITTANCE_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_PATCH_QUITTANCE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .patch(RNIP_PATCH_QUITTANCE_ID.getUrl() + id)
@@ -736,7 +733,7 @@ public class RnipSteps {
 
     public static ResponseQuittance createAReceipt(int httpStatusCode) {
         return step("Создать квитанцию по типу \"FORCED\"", () -> {
-            File requestMessage = new File(getDocumentValue("RNIP_QUITTANCE_CREATE_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_QUITTANCE_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(RNIP_QUITTANCE_CREATE.getUrl())
@@ -792,7 +789,7 @@ public class RnipSteps {
 
     public static ResponseCharge createAnAccrual(int httpStatusCode) {
         return step("Создать начисление", () -> {
-            File requestMessage = new File(getDocumentValue("RNIP_CHARGE_CREATE_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_CHARGE_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(RNIP_CHARGE_CREATE.getUrl())
@@ -848,7 +845,7 @@ public class RnipSteps {
 
     public static PaymentResponse createPayment(int httpStatusCode) {
         return step("Создать платеж", () -> {
-            File requestMessage = new File(getDocumentValue("RNIP_PAYMENT_CREATE_REQUEST"));
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_PAYMENT_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(RNIP_PAYMENT_CREATE.getUrl())

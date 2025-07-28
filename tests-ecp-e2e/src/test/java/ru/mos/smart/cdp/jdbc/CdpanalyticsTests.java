@@ -15,15 +15,14 @@ import org.junit.jupiter.api.Test;
 @Story("CDPANALYTICS")
 public class CdpanalyticsTests {
 
-    //@Test
-    @Flaky
+    @Test
     @Comment("Нужно добавить учётки на сервер")
     @OnPreprodAndStageOnly
     @AllureId("20676")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("cdpanalytics"), @Tag("onlyStageAndPreprod"), @Tag("platform"),
-            @Tag("flakyTest")})
+            @Tag("flaky")})
     @DisplayName("Работоспособность сервиса cdpanalytics")
     @Description("Проверить, что присутствуют данные в БД cdpanalytics")
     public void performanceOfTheCdpanalyticsService() {

@@ -34,7 +34,8 @@ public class CdpMainTests extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("cdp"), @Tag("negative"), @Tag("cdpmain"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("cdp"), @Tag("negative"), @Tag("cdpmain"),
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Найти несуществующую задачу через спец. символы")
     @Description("Проверить, что при вводе спец. символов в поиске не находит несуществующую задачу")
     public void searchPerformanceOnTheTasksPageForSpecialPurposesSymbols() {
@@ -55,7 +56,8 @@ public class CdpMainTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
+            @Tag("flaky")})
     @DisplayName("Найти возможности")
     @Description("Проверить функционал поиска возможностей доступных пользователю")
     void checkSearchOpportunities() {
@@ -92,7 +94,7 @@ public class CdpMainTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("main"), @Tag("positive"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("main"), @Tag("positive"), @Tag("onlyStageAndPreprod"), @Tag("platform")})
     @DisplayName("Скачать новости")
     @Description("Проверить скачивание новостей из блока \"Новости\"")
     void checkDownloadNews() {
@@ -107,7 +109,8 @@ public class CdpMainTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
+            @Tag("flaky")})
     @DisplayName("Добавить реестры в блок \"Избранные реестры\"")
     @Description("Проверить добавление реестров в блок избранные реестры")
     void RegistersInFavoritesBlockShouldBeDisplayedAfterSuccessLogin() {
@@ -134,7 +137,7 @@ public class CdpMainTests extends CdpTestBase {
     }
 
     @Test
-    @Comment("Не стабильные локаторы, поиск более стабильных локаторов")
+    @Comment("Нестабильные локаторы, поиск более стабильных локаторов")
     @AllureId("22038")
     @Owner("Gordienko")
     @Layer("ui")
@@ -209,7 +212,7 @@ public class CdpMainTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("auth"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
-            @Tag("ldap"), @Tag("keycloak")})
+            @Tag("ldap"), @Tag("keycloak"), @Tag("flaky")})
     @DisplayName("Открыть реестр в блоке \"Реестры в избранном\"")
     @Description("Проверить, что открываются реестры из блока \"Реестры в избранном\"")
     void openTheRegistryInTheRegistryInFavoritesBlock() {
@@ -300,7 +303,8 @@ public class CdpMainTests extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("negative"), @Tag("platform"), @Tag("cdp"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("negative"), @Tag("platform"), @Tag("cdp"),
+            @Tag("cdpmain"), @Tag("flaky")})
     @DisplayName("Проверить работу поиска на странице \"Задачи\" по латинским буквам")
     @Description("Проверить, что при вводе латинских букв в поиске - ничего не находит")
     void checkTheSearchOnTheTasksPageUsingLatinLetters() {

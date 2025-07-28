@@ -575,5 +575,44 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getUserGroups(String login, int httpStatusCode) {
+        return step("Получить группы пользователя", () -> {
+            String url = String.format("%s/", MDM_API_V1_USERS_USER_GROUPS_LOGIN.getUrl() + login);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getUsersDepartmentOrganization(String login, int httpStatusCode) {
+        return step("Получить подразделение/организацию пользователя", () -> {
+            String url = String.format("%s/", MDM_API_V1_USERS_USER_ORG_LOGIN.getUrl() + login);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getUserOrganizations(int httpStatusCode) {
+        return step("Получить организации пользователей", () -> {
+            String url = String.format("%s/", MDM_API_V1_USERS_USER_ORGANIZATIONS.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

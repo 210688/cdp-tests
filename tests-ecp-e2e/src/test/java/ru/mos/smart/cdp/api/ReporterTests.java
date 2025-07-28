@@ -184,12 +184,12 @@ public class ReporterTests {
         removeFileFromFolder(trimmedFileId);
     }
 
-    //@Test
     @Flaky
+    @Test
     @AllureId("20297")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flakyTest")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Конвертация документа Word (Html, Rtf) с сохранением результатов")
     @Description("Проверить, что происходит конвертация документа Word (Html, Rtf) с сохранением результатов")
     void checkCreationWordAndSavingResults() {
@@ -226,12 +226,11 @@ public class ReporterTests {
         removeFileFromFolder(trimmedFileId);
     }
 
-
     @Test
     @AllureId("20290")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("flakyTest")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("flaky")})
     @DisplayName("Добавить номера страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление номеров страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     void checkAddPdfPageNumberOrLabel() {
@@ -315,7 +314,7 @@ public class ReporterTests {
     @AllureId("20252")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp"), @Tag("flakyTest")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp"), @Tag("flaky")})
     @DisplayName("Превью результата конвертации Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл для превью результата конвертации Word (Html, Rtf)")
     void previewResultConverterFromDoc() {
@@ -345,7 +344,7 @@ public class ReporterTests {
     @AllureId("20272")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flakyTest"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flaky"), @Tag("platform")})
     @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     void checkCreateAddPdfPageNumberOrLabelFile() {
@@ -386,12 +385,11 @@ public class ReporterTests {
         removeFileFromFolder(trimmedFileId);
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("20263")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flakyTest"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flaky"), @Tag("platform")})
     @DisplayName("Превью результата добавления страниц в pdf-файл")
     @Description("Проверить, что создаётся файл превью результата добавления страниц в pdf-файл")
     void checkResultAddPdfPageToFile() {
@@ -403,7 +401,6 @@ public class ReporterTests {
                 .toAppendedPdfPageNum(1)
                 .versionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_2"))
                 .build();
-
         Response response = previewAppendedPdfPage(appendedPdfPageResponse, SC_OK);
         downloadManager.downloadAndValidateFile(response);
         //downloadManager.checkPdfFileContent("appendedPageToFile.pdf",
@@ -478,13 +475,11 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-
-    //@Test
-    @Flaky
+    @Test
     @AllureId("20300")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flakyTest"), @Tag("oasi")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky"), @Tag("oasi")})
     @DisplayName("Добавление страниц в pdf-файл и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление страниц в pdf-файл и запись результата в хранилище")
     void checkResultAppendPdfPages() {
@@ -518,12 +513,11 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("20262")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flakyTest")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Добавить страницы в pdf-файл и обновить файл в хранилище")
     @Description("Проверить, что создаётся добавление страниц в pdf-файл и обновить файл хранилища")
     void checkResultAppendPdfPagesAndUpdateFileInStorages() {
@@ -704,12 +698,12 @@ public class ReporterTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp"), @Tag("positive")})
-    @DisplayName("ФИО кратко")
-    @Description("Проверить, что приходит ФИО кратко")
+    @DisplayName("Определить ФИО краткое \"Тестов Тест Тестович\"")
+    @Description("Проверить, что приходит ФИО краткое \"Тестов Т.Т.\"")
     void fullName() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE"));
         Response response = ReporterSteps.fullName(SC_OK);
-        checkJsonEquality("Проверить, что приходит ФИО кратко",
+        checkJsonEquality("Проверить, что приходит ФИО краткое \"Тестов Т.Т.\"",
                 expectedResponse,
                 response);
     }

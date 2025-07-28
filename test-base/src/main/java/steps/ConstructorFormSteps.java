@@ -87,7 +87,6 @@ public class ConstructorFormSteps {
                     .body(expectedData)
                     .post(LCS_ENDPOINT.getUrl())
                     .then()
-                    .log().body()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(FolderDto.class);
@@ -118,7 +117,6 @@ public class ConstructorFormSteps {
 
                 Response response = authCookieConstructorForm
                         .body(filledJson)
-                        .log().body()
                         .put(url)
                         .then()
                         .extract()

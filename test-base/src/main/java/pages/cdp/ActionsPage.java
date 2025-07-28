@@ -61,7 +61,7 @@ public class ActionsPage {
 
     @Step("Проверить результат поиска возможностей, в результатах отображаются возможности удовлетворяющие поиску \"{opportunitiesName}\" ")
     public ActionsPage checkListOpportunities(OpportunityList opportunitiesName) {
-        $(byText(opportunitiesName.value())).should(visible);
+        $(byText(opportunitiesName.value())).should(visible, defaultTimeout());
         return this;
     }
 
@@ -128,7 +128,7 @@ public class ActionsPage {
             " в избранном\"")
     public ActionsPage checkTheDisplayOfTheOptionSendAnInvitationToRegisterInTheSystem() {
         moscowGovernmentButton.click();
-        checkingTheDisplayCapability.shouldHave(text("Добавить новую запись реестра подписок на события"));
+        checkingTheDisplayCapability.shouldHave(text("Добавить новую запись реестра подписок на события"), defaultTimeout());
         return this;
     }
 

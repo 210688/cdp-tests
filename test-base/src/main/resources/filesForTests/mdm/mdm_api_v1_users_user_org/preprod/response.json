@@ -1,0 +1,8 @@
+{
+  "dn": "ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local",
+  "name": "Кронверк Лаб",
+  "description": "KRLB",
+  "orgINN": null,
+  "orgOGRN": null,
+  "orgName": "ООО \"Кронверк Лаб\""
+}

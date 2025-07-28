@@ -1,0 +1,8 @@
+{
+  "dn": "ou=БСА Лужники,ou=Организация,ou=Пользователи,dc=cdp,dc=local",
+  "name": "БСА Лужники",
+  "description": "BSA_LUZHNIKI",
+  "orgINN": "123456789",
+  "orgOGRN": "123456789012",
+  "orgName": "БСА Лужники"
+}

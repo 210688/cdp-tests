@@ -209,7 +209,6 @@ public class ReporterSteps {
                     .body(appendedPdfPageResponse)
                     .put(endpoint)
                     .then()
-                    .log().body()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -417,7 +416,7 @@ public class ReporterSteps {
     }
 
     public static Response fullName(int httpStatusCode) {
-        return step("ФИО кратко", () -> {
+        return step("Определить ФИО краткое \"Тестов Тест Тестович\"", () -> {
             String filePath = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST"));
             Response response = givenServiceUser()
                     .body(filePath)

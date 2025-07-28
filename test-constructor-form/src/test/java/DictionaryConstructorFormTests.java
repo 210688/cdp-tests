@@ -1,4 +1,5 @@
 import helpers.junit.annotations.CleanupDictionaryAfter;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import models.constructorForm.BackendErrorResponse;
 import models.dictionary.DictionaryModel;
@@ -29,6 +30,7 @@ public class DictionaryConstructorFormTests {
     @CleanupDictionaryAfter("DICT_ID")
     @AllureId("28226")
     @Owner("Soldatov")
+    @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
     @DisplayName("Добавить элементы в тестовый справочник")
     @Description("Проверить корректность добавления элементов в тестовый справочник")
@@ -54,6 +56,7 @@ public class DictionaryConstructorFormTests {
     @CleanupDictionaryAfter("DICT_ID")
     @AllureId("28449")
     @Owner("Soldatov")
+    @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
     @DisplayName("Добавить и удалить элементы тестового справочника")
     @Description("Проверить, добавления и последующее удаление элементов в тестовом справочнике")
@@ -77,6 +80,7 @@ public class DictionaryConstructorFormTests {
     @Story("Изменение справочника")
     @AllureId("21761")
     @Owner("Soldatov")
+    @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
     @DisplayName("Добавить предельное кол-во символов в справочник")
     @Description("Проверить, что при добавлении в справочник предельного кол-во символов(4001) выдает ошибку")
@@ -98,6 +102,7 @@ public class DictionaryConstructorFormTests {
     @Story("Изменение формы")
     @AllureId("21610")
     @Owner("Soldatov")
+    @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
     @DisplayName("Добавить отчет и кнопку")
     @Description("Проверить, что в форму добавляется кнопка сохранить и данные из тестового справочника")

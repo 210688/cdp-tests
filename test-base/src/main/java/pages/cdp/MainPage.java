@@ -36,10 +36,11 @@ public class MainPage {
     private final SelenideElement linkFromTheBlock = $$(".syslink_name").get(7);
     private final SelenideElement blockNamedName = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
     private final SelenideElement blockNamedTwo = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
+    private final SelenideElement deleteElementButton = $$(byText("clear")).last();
+
     private final SelenideElement
             blockWelcome = $("trv-text>div>h3"),
             blockFormMainPage = $("trv-container"),
-            deleteElementButton = $(byText("clear")),
             yesDeleteButton = $(byText("Да, удалить")),
             saveButton = $(byText("Сохранить")),
             closeButton = $(byText("close")),
@@ -192,12 +193,14 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Удалить элемент\"")
     public MainPage clickTheDeleteElementButton() {
+        sleep(5000);
         deleteElementButton.click();
         return this;
     }
 
     @Step("Нажать кнопку \"Да удалить\"")
     public MainPage clickTheYesDeleteButton() {
+        sleep(5000);
         yesDeleteButton.click();
         return this;
     }
@@ -211,6 +214,7 @@ public class MainPage {
     @Step("Нажать кнопку \"Закрыть\"")
     public MainPage clickTheCloseButton() {
         closeButton.click();
+
         return this;
     }
 

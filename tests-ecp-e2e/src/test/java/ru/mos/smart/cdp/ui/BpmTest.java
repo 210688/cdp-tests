@@ -9,7 +9,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-
 import utils.testBase.CdpTestBase;
 
 import static data.enums.NamesOfFieldsInBpm.*;
@@ -29,7 +28,8 @@ public class BpmTest extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(15)
-    @Tags({@Tag("negative"), @Tag("onlyStageAndPreprod"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("form-data"), @Tag("mdm"), @Tag("bpm-manager")})
+    @Tags({@Tag("negative"), @Tag("onlyStageAndPreprod"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"),
+            @Tag("form-data"), @Tag("mdm"), @Tag("bpm-manager"), @Tag("flaky")})
     @OnPreprodAndStageOnly
     @DisplayName("Удалить заявку \"Согласовать заявку на аэрофотосъемку\"")
     @Description("Проверить, что заявка \"Создать заявку на аэрофотосъемку\" удаляется успешно")

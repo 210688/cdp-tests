@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.jdbc;
 
-import api.steps.cdp.jdbc.CdpauditSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
@@ -18,14 +17,13 @@ import static api.steps.cdp.jdbc.CdpauditSteps.testAuditTrailCdpMain;
 @Feature("CDP")
 @Story("CDPAUDIT")
 public class CdpauditTests {
-    //@Test
-    @Flaky
+    @Test
     @Comment("Нужно переписывать метод на авторизацию")
     @OnPreprodAndStageOnly
     @AllureId("20514")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("cdpaudit"), @Tag("onlyStageAndPreprod"), @Tag("flakyTest")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("cdpaudit"), @Tag("onlyStageAndPreprod"), @Tag("flaky")})
     @DisplayName("Работоспособность сервиса cdpaudit")
     @Description("Проверить, что присутствуют данные в БД cdpaudit")
     public void performanceOfTheCdpauditService() {

@@ -22,7 +22,7 @@ import static utils.ErrorMessage.*;
 @Story("AUTH")
 public class LoginTests extends CdpTestBase {
 
-    @Test()
+    @Test
     @AllureId("21204")
     @Owner("Soldatov")
     @Layer("ui")
@@ -39,7 +39,7 @@ public class LoginTests extends CdpTestBase {
                 .checkMessageWrongPasswordOrName(WRONG_NAME_OR_PASSWORD_SUDIR.content);
     }
 
-    @Test()
+    @Test
     @AllureId("21227")
     @Owner("Soldatov")
     @Layer("ui")
@@ -57,7 +57,7 @@ public class LoginTests extends CdpTestBase {
 
     }
 
-    @Test()
+    @Test
     @AllureId("21122")
     @Owner("Soldatov")
     @Layer("ui")
@@ -157,6 +157,7 @@ public class LoginTests extends CdpTestBase {
                 .logInToTheLoginPageUsingOnlyYourLogin(username, password)
                 .checkErrorIncorrectUsernameOrPassword(WRONG_NAME_OR_PASSWORD.content);
     }
+
     @Test
     @AllureId("20607")
     @Comment("Была забита форма записями, оказалось что у неё есть свой лимит, почистил ее и тест начал работать")
@@ -174,9 +175,13 @@ public class LoginTests extends CdpTestBase {
                 .fillInTheLinkField(LINKS)
                 .fillInTheNameField(NAME)
                 .clickTheSaveButton()
+                .clickTheDeleteElementButton()
+                .clickTheYesDeleteButton()
+                .clickTheSaveButton()
                 .clickTheCloseButton()
                 .waitForFormMainPage()
                 .checkTheLoadingOfTheBlockNamedName();
+
 
     }
 
@@ -219,13 +224,12 @@ public class LoginTests extends CdpTestBase {
                 .checkTheErrorSavingIsBlockedByControlFormulas();
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("20335")
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
-            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform"), @Tag("flakyTest")})
+            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Авторизация на портале как госслужащий")
     @Description("Проверить, что авторизация как гос. служащий проходит успешно!")
     void authorizationOnThePortalAsACivilServant() {
@@ -237,13 +241,12 @@ public class LoginTests extends CdpTestBase {
         loginPage.checkLoadMainPage();
     }
 
-    //@Test
-    @Flaky
+    @Test
     @AllureId("20346")
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
-            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform"), @Tag("flakyTest")})
+            @Tag("gatekeeper-ui"), @Tag("mdm"), @Tag("auth"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Функции Back-channel Logout для внутреннего контура")
     @Description("Проверить функцию Back-channel Logout для внутреннего контура")
     void backchannelLogoutFunctionsForInnerLoop() {
