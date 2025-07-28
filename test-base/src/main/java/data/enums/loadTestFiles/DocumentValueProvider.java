@@ -365,6 +365,7 @@ public class DocumentValueProvider {
         stageValues.put("RNIP_QUITTANCE_TYPE_RESPONSE", "filesForTests/rnip/rnip-quittance-type/response.json");
         stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID_RESPONSE", "filesForTests/catalogs/dict_entries_dict_id/stage/response.json");
         stageValues.put("CATALOGS_DICT_ALL_RESPONSE", "filesForTests/catalogs/dict_all/stage/response.json");
+        stageValues.put("CATALOGS_SPECS_RESPONSE", "filesForTests/catalogs/catalog_specs/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -711,6 +712,7 @@ public class DocumentValueProvider {
         preProdValues.put("RNIP_QUITTANCE_TYPE_RESPONSE", "filesForTests/rnip/rnip-quittance-type/response.json");
         preProdValues.put("CATALOGS_DICT_ENTRIES_DICT_ID_RESPONSE", "filesForTests/catalogs/dict_entries_dict_id/preprod/response.json");
         preProdValues.put("CATALOGS_DICT_ALL_RESPONSE", "filesForTests/catalogs/dict_all/preprod/response.json");
+        preProdValues.put("CATALOGS_SPECS_RESPONSE", "filesForTests/catalogs/catalog_specs/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1020,6 +1022,7 @@ public class DocumentValueProvider {
         prodValues.put("RNIP_QUITTANCE_TYPE_RESPONSE", "filesForTests/rnip/rnip-quittance-type/response.json");
         prodValues.put("CATALOGS_DICT_ENTRIES_DICT_ID_RESPONSE", "filesForTests/catalogs/dict_entries_dict_id/prod/response.json");
         prodValues.put("CATALOGS_DICT_ALL_RESPONSE", "filesForTests/catalogs/dict_all/prod/response.json");
+        prodValues.put("CATALOGS_SPECS_RESPONSE", "filesForTests/catalogs/catalog_specs/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
