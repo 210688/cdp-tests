@@ -693,4 +693,18 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getInformationAboutTheSpecificationOfAttributesOfDirectory(String catalogCode, String sourceCode,
+                                                                                      int httpStatusCode) {
+        return step("Получить информацию о спецификации атрибутов каталога по его коду и источнику данных", () -> {
+            String url = String.format("%s/%s/%s/", CATALOGS_SPECS.getUrl(), sourceCode, catalogCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

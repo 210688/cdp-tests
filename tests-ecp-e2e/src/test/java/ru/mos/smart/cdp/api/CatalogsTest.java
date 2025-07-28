@@ -719,6 +719,20 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем информацию обо всех справочниках",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24652")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию о спецификации атрибутов каталога по его коду и источнику данных")
+    @Description("Проверить, что получаем информацию о спецификации атрибутов каталога по его коду \"4235C\"" +
+            " и источнику данных \"EHD\"")
+    void getInformationAboutTheSpecificationOfAttributesOfDirectory() {
+        CatalogSteps.getInformationAboutTheSpecificationOfAttributesOfDirectory("4235", "EHD", SC_OK);
+    }
 }
 
 
