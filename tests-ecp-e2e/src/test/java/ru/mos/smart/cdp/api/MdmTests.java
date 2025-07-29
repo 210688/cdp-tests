@@ -568,6 +568,22 @@ public class MdmTests {
                 "dn",
                 getDocumentValue("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN"));
     }
+
+    @Test
+    @AllureId("23998")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить интервалы рабочего времени на заданную дату сервисов справочников")
+    @Description("Проверить, что получаем интервалы рабочего времени на заданную дату \"2023-10-19\" сервисов справочников")
+    void getWorkingTimeIntervalsForGivenDate() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_TIME_TABLE_RESPONSE"));
+        Response response = UsersCountApiSteps.getWorkingTimeIntervalsForGivenDate("2023-10-19", SC_OK);
+        checkJsonEquality("Проверить, что получаем интервалы рабочего времени на заданную дату \"2023-10-19\"" +
+                        "сервисов справочников",
+                expectedResponse, response);
+    }
 }
 
 

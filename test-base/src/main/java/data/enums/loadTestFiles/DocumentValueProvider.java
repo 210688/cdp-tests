@@ -367,6 +367,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DICT_ALL_RESPONSE", "filesForTests/catalogs/dict_all/stage/response.json");
         stageValues.put("CATALOGS_SPECS_RESPONSE", "filesForTests/catalogs/catalog_specs/stage/response.json");
         stageValues.put("CATALOGS_ALL_ID", "filesForTests/catalogs/catalogs_all_id/response.json");
+        stageValues.put("MDM_API_V1_TIME_TABLE_RESPONSE", "filesForTests/mdm/mdm_api_v1_time_table/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -715,6 +716,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DICT_ALL_RESPONSE", "filesForTests/catalogs/dict_all/preprod/response.json");
         preProdValues.put("CATALOGS_SPECS_RESPONSE", "filesForTests/catalogs/catalog_specs/preprod/response.json");
         preProdValues.put("CATALOGS_ALL_ID", "filesForTests/catalogs/catalogs_all_id/response.json");
+        preProdValues.put("MDM_API_V1_TIME_TABLE_RESPONSE", "filesForTests/mdm/mdm_api_v1_time_table/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1026,6 +1028,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_DICT_ALL_RESPONSE", "filesForTests/catalogs/dict_all/prod/response.json");
         prodValues.put("CATALOGS_SPECS_RESPONSE", "filesForTests/catalogs/catalog_specs/prod/response.json");
         prodValues.put("CATALOGS_ALL_ID", "filesForTests/catalogs/catalogs_all_id/response.json");
+        prodValues.put("MDM_API_V1_TIME_TABLE_RESPONSE", "filesForTests/mdm/mdm_api_v1_time_table/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
