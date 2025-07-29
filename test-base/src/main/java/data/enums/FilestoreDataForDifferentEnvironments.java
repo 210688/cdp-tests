@@ -38,6 +38,7 @@ public class FilestoreDataForDifferentEnvironments {
     private static final String FILE_ID_WORD_SAVE = "FILE_ID_WORD_SAVE";
     private static final String FILE_ID_PDF_SAVE = "FILE_ID_PDF_SAVE";
     private static final String FILE_ID_BLANK_DOCUMENT = "FILE_ID_BLANK_DOCUMENT";
+    private static final String REPORT_FOLDER_ID = "REPORT_FOLDER_ID";
 
     private enum Environment {
         STAGE, PREPROD, PROD
@@ -78,7 +79,8 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(FILE_ID_HTML_SAVE, "13f88085-93fc-4e26-ab67-b866d7ffb579");
         values.put(FILE_ID_WORD_SAVE, "3e125705-27bb-4a72-9b7e-ddd4902d79a5");
         values.put(FILE_ID_BLANK_DOCUMENT, "3ab40074-c302-4626-8381-6ee40db3842b");
-        return Map.copyOf(values);
+        values.put(REPORT_FOLDER_ID, "97c72c7a-925d-4623-87e9-c44099d39a2c");
+        return values;
     }
 
     public static Map<String, String> createEnvironmentValuesForPreProd() {
@@ -108,7 +110,8 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(FILE_ID_BLANK_DOCUMENT, "b03f6f31-7bb7-424c-97cd-992cea9a5e61");
         values.put(APPEND_PDF_PAGES_FILE_ID_1, "17640f89-1afb-4404-9cc2-2903ba04a144");
         values.put(APPEND_PDF_PAGES_FILE_ID_2, "1661288b-7b24-43a4-90fa-ac3a72cb3988");
-        return Map.copyOf(values);
+        values.put(REPORT_FOLDER_ID, "9eaf00bb-33b6-4569-bcae-fdca82b18d18");
+        return values;
     }
 
     public static Map<String, String> createEnvironmentValuesForProd() {
@@ -135,7 +138,8 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(FILE_ID_WORD_SAVE, "5a06a6bc-d136-4581-b4f1-4eb161e5a4b1");
         values.put(FILE_ID_FOR_ADD_PDF_PREVIEW, "a8312862-1957-401f-839e-69acdccee9d3");
         values.put(FILE_ID_BLANK_DOCUMENT, "03a2a901-a38a-41f9-9efd-5636371dd17c");
-        return Map.copyOf(values);
+        values.put(REPORT_FOLDER_ID, "ec71e1aa-ec6d-4d43-a292-ca5bb6407629");
+        return values;
     }
 
     public static String getIdValue(String key) {
@@ -163,6 +167,24 @@ public class FilestoreDataForDifferentEnvironments {
         }
 
         return value;
+    }
+
+    public static void overrideIdValue(String key, String newValue) {
+        String env = projectConfig().environment();
+        Environment environment;
+
+        try {
+            environment = Environment.valueOf(env.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Неизвестное окружение: " + env, e);
+        }
+
+        Map<String, String> values = environmentIdValues.get(environment);
+        if (values == null) {
+            throw new IllegalStateException("Значение окружения не найдены: " + environment);
+        }
+
+        values.put(key, newValue);
     }
 }
 

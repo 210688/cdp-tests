@@ -10,8 +10,6 @@ import models.cdp.rnip.chargeCreate.ResponseCharge;
 import models.cdp.rnip.rnipPayment.PaymentResponse;
 import models.cdp.rnip.rnipquittance.ResponseQuittance;
 
-
-import java.io.File;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;

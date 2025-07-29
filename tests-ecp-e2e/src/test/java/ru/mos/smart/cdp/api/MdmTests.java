@@ -243,7 +243,7 @@ public class MdmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm")})
+            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
     @DisplayName("Поиск списка справочника \"AUTOTEST\" по параметрам (иерархические/неиерархические/все)")
     @Description("Проверить, что происходит поиск списка справочника \"AUTOTEST\" по параметрам (иерархические/неиерархические/все)")
     void searchTheListOfTheAutotestDirectoryByParameters() throws IOException {

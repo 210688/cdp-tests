@@ -1,6 +1,8 @@
 package pages.cdp;
 
-import com.codeborne.selenide.*;
+import com.codeborne.selenide.ElementsCollection;
+import com.codeborne.selenide.Selectors;
+import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Param;
 import io.qameta.allure.Step;
 import lombok.NonNull;
@@ -8,14 +10,13 @@ import models.cdp.lcs.ObjectCreator;
 
 import java.util.Map;
 
+import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 import static config.ConfigHelper.getEnvironment;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static org.assertj.core.api.Assertions.assertThat;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class CdpMainPage {
     private final SelenideElement
@@ -93,19 +94,19 @@ public class CdpMainPage {
     }
 
     @Step("Ввести в поле \"Найти задачу\" спец. символы")
-    public CdpMainPage enterSpecialInTheFieldSymbols() {
-        specialInTheFieldSymbols.setValue("#$#").pressEnter();
+    public CdpMainPage enterSpecialInTheFieldSymbols(String value) {
+        specialInTheFieldSymbols.setValue(value).pressEnter();
         return this;
     }
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
-    public CdpMainPage enterLatinLettersInTheFindTaskField() {
-        specialInTheFieldSymbols.setValue("fggd").pressEnter().shouldBe(Condition.visible, uiTimeout());
+    public CdpMainPage enterLatinLettersInTheFindTaskField(String value) {
+        specialInTheFieldSymbols.setValue(value).pressEnter();
         return this;
     }
 
     @Step("Проверить, что таблица пустая")
     public void checkThatTheTableIsEmpty() {
-        tableIsEmpty.shouldHave(CollectionCondition.sizeGreaterThan(0), uiTimeout());
+        tableIsEmpty.shouldHave(sizeGreaterThan(0));
     }
 }
 
