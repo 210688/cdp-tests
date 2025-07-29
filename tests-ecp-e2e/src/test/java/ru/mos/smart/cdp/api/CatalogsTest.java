@@ -18,8 +18,7 @@ import java.io.IOException;
 import static api.steps.cdp.catalogs.CatalogSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
-import static utils.AssertionUtils.JsonAssertions.checkXmlEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -747,8 +746,14 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить информацию обо всех каталогах")
     @Description("Проверить, что получаем информацию обо всех каталогах")
-    void getInformationAboutAllCatalogs() {
-        CatalogSteps.getInformationAboutAllCatalogs(SC_OK);
+    void getInformationAboutAllCatalogs() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_ALL_ID"));
+        Response response = CatalogSteps.getInformationAboutAllCatalogs(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем информацию обо всех каталогах",
+                expectedResponse,
+                response,
+                "id",
+                "00000b75-cca5-48b6-8bf8-584267b126a9");
     }
 }
 
