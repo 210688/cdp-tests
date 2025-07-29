@@ -12,7 +12,6 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static helpers.AllureAttachments.attachScreenshot;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 /**
  * Страница Возможности

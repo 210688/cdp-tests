@@ -36,7 +36,7 @@ public class MainPage {
     private final SelenideElement linkFromTheBlock = $$(".syslink_name").get(7);
     private final SelenideElement blockNamedName = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
     private final SelenideElement blockNamedTwo = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
-    private final SelenideElement deleteElementButton =  $$(byText("clear")).last();
+    private final SelenideElement deleteElementButton = $$(byText("clear")).last();
 
     private final SelenideElement
             blockWelcome = $("trv-text>div>h3"),

@@ -13,7 +13,6 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static io.qameta.allure.Allure.step;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 /**
  * Описание навигатора.

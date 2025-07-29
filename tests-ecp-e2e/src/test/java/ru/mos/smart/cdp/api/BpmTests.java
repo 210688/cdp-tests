@@ -124,7 +124,7 @@ public class BpmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"),
-    @Tag("flaky")})
+            @Tag("flaky")})
     @DisplayName("Обновить список разрешенных префиксов БП из МДМ")
     @Description("Проверить, что обновляется список разрешенных префиксов БП из МДМ")
     void updateListOfAllowedBpPrefixesFromMdm() throws IOException {

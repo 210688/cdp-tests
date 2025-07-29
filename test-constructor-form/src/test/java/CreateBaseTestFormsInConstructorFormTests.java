@@ -1,10 +1,11 @@
-import utils.testBase.ConstructorFormTestBase;
+import helpers.constructorForm.FormHelpers;
 import io.qameta.allure.*;
 import models.constructorForm.FormDto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import utils.testBase.ConstructorFormTestBase;
 
 @Epic("SMART")
 @Feature("LCS")
@@ -176,4 +177,12 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
         FormDto actualEventflowData = constructorFormSteps.createGraph(graphData);
         lcs.checkCreateGraph(actualEventflowData, folderId);
     }
+
+    @Test
+    public void checkCreat() {
+        FormHelpers.createDictionaryAndGetId();
+    }
+
+
+
 }

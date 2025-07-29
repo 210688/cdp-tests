@@ -93,7 +93,7 @@ public class FileStoreTest {
     @DisplayName("Создать новый файл в папке")
     @Description("Проверить, что при отправке запроса в ответ приходят аттрибуты файла, 'id', 'имя' и 'размер'")
     void createFileInFolder() {
-        FileFolderData defaultFolder = defaultFolderForTests();
+        FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
         String fullFileId = getFileId(filesResponse);
@@ -115,7 +115,7 @@ public class FileStoreTest {
     @DisplayName("Переместить файл в папку")
     @Description("Проверить, что создаётся перемещение файла в папку")
     void updateNameFileInFolder() {
-        FileFolderData defaultFolder = defaultFolderForTests();
+        FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
         String fullFileId = getFileId(filesResponse);
@@ -136,7 +136,7 @@ public class FileStoreTest {
     @DisplayName("Переименовать файл и изменить его атрибуты")
     @Description("Проверить, что при создании переименовывается файл и изменяются его атрибуты")
     void renameFileInFolder() {
-        FileFolderData defaultFolder = defaultFolderForTests();
+        FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
         String fullFileId = getFileId(filesResponse);
@@ -299,7 +299,7 @@ public class FileStoreTest {
     @DisplayName("Копировать файл в папку")
     @Description("Проверить, что создаётся файл с новым ID при копировании в папку")
     void checkCopyFileInFolder() {
-        FileFolderData defaultFolder = defaultFolderForTests();
+        FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
 
         FilesInfoWrapperResponse fileAttributes = uploadFileInFolder(defaultFolder, file);
@@ -390,7 +390,7 @@ public class FileStoreTest {
     @DisplayName("Удалить файл из папки")
     @Description("Проверить, что файл удаляется из папки")
     void deleteFileInFolder() {
-        FileFolderData fileAttrInfo = defaultFolderForTests();
+        FileFolderData fileAttrInfo = defaultFolderForTests("FOLDER_ID");
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse fileAttributes = uploadFileInFolder(fileAttrInfo, file);
         String fullFileId = getFileId(fileAttributes);
@@ -423,7 +423,7 @@ public class FileStoreTest {
     @DisplayName("Изменить атрибуты файла")
     @Description("Проверить, что изменяются атрибуты файла")
     void changeFileAttributes() {
-        FileFolderData defaultFolder = defaultFolderForTests();
+        FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
        /* String fullFileId = getFileId(filesResponse);
