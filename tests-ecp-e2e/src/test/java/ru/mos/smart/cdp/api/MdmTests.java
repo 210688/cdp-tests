@@ -593,8 +593,11 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить имена областей кэш")
     @Description("Проверить, что получаем имена областей кэш")
-    void getCacheAreaNames() {
-        UsersCountApiSteps.getCacheAreaNames(SC_OK);
+    void getCacheAreaNames() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_CACHE_NAMES_RESPONSE"));
+        Response response = UsersCountApiSteps.getCacheAreaNames(SC_OK);
+        checkJsonEquality("Проверить, что получаем имена областей кэш",
+                expectedResponse, response);
     }
 }
 
