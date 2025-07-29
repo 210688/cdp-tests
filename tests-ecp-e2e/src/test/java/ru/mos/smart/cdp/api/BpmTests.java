@@ -124,7 +124,7 @@ public class BpmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"),
-    @Tag("flaky")})
+            @Tag("flaky")})
     @DisplayName("Обновить список разрешенных префиксов БП из МДМ")
     @Description("Проверить, что обновляется список разрешенных префиксов БП из МДМ")
     void updateListOfAllowedBpPrefixesFromMdm() throws IOException {
@@ -147,6 +147,22 @@ public class BpmTests {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_QUERY_RESPONSE"));
         Response response = BpmApiSteps.searchForBpByPartOfTheKeySysregLibsReturnsTheLatestVersions("sysreg_Libs", SC_OK);
         checkJsonEquality("Проверить, что если ввести часть ключа БП \"sysreg_Libs\" то приходит информация о самом БП",
+                expectedResponse,
+                response);
+    }
+
+    @Test
+    @AllureId("23876")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить идентификаторы текущих задач")
+    @Description("Проверить, что получаем идентификаторы текущих задач")
+    void getCurrentTaskIds() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_MY_TASKS_IDS_RESPONSE"));
+        Response response = BpmApiSteps.getCurrentTaskIds(SC_OK);
+        checkJsonEquality("Проверить, что получаем идентификаторы текущих задач",
                 expectedResponse,
                 response);
     }
