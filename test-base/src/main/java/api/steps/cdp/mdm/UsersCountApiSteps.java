@@ -627,5 +627,18 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getCacheAreaNames(int httpStatusCode) {
+        return step("Получить имена областей кэш", () -> {
+            String url = String.format("%s/", MDM_CACHE_NAMES.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
