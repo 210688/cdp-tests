@@ -771,6 +771,22 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем описание xsd-схемы в json-формате по типу документа",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24802")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить json-пример по имени схемы")
+    @Description("Проверить, что получаем json-пример по имени схемы")
+    void getJsonExampleBySchemaName() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SCHEMA_BY_XSD_RESPONSE"));
+        Response response = CatalogSteps.getJsonExampleBySchemaName("publish", SC_OK);
+        checkJsonEquality("Проверить, что получаем json-пример по имени схемы",
+                expectedResponse, response);
+    }
 }
 
 
