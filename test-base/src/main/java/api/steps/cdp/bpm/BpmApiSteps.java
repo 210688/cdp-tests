@@ -193,4 +193,17 @@ public class BpmApiSteps {
             return response;
         });
     }
+
+    public static Response getAvailableJavaDelegatesInServiceTasks(int httpStatusCode) {
+        return step("Получить доступные java-делегаты в сервисных задачах", () -> {
+            String endpoint = BPM_JAVA_DELEGATE.getUrl();
+            Response response = givenAuthUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

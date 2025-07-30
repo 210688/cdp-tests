@@ -166,4 +166,20 @@ public class BpmTests {
                 expectedResponse,
                 response);
     }
+
+    @Test
+    @AllureId("23912")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить доступные java-делегаты в сервисных задачах")
+    @Description("Проверить, что получаем доступные java-делегаты в сервисных задачах")
+    void getAvailableJavaDelegatesInServiceTasks() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_JAVA_DELEGATE_RESPONSE"));
+        Response response = BpmApiSteps.getAvailableJavaDelegatesInServiceTasks(SC_OK);
+        checkJsonEquality("Проверить, что получаем доступные java-делегаты в сервисных задачах",
+                expectedResponse,
+                response);
+    }
 }
