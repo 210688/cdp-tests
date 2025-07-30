@@ -373,6 +373,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_SCHEMA_BY_XSD_RESPONSE", "filesForTests/catalogs/catalogs_schema_by_xsd/stage/response.json");
         stageValues.put("BPM_MY_TASKS_IDS_RESPONSE", "filesForTests/bpm/bpm_my_tasks_ids/stage/response.json");
         stageValues.put("BPM_JAVA_DELEGATE_RESPONSE", "filesForTests/bpm/bpm_java_delegate/response.json");
+        stageValues.put("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE", "filesForTests/bpm/bpm_java_delegate_listeners/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -727,6 +728,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_SCHEMA_BY_XSD_RESPONSE", "filesForTests/catalogs/catalogs_schema_by_xsd/preprod/response.json");
         preProdValues.put("BPM_MY_TASKS_IDS_RESPONSE", "filesForTests/bpm/bpm_my_tasks_ids/preprod/response.json");
         preProdValues.put("BPM_JAVA_DELEGATE_RESPONSE", "filesForTests/bpm/bpm_java_delegate/response.json");
+        preProdValues.put("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE", "filesForTests/bpm/bpm_java_delegate_listeners/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1044,6 +1046,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_SCHEMA_BY_XSD_RESPONSE", "filesForTests/catalogs/catalogs_schema_by_xsd/prod/response.json");
         prodValues.put("BPM_MY_TASKS_IDS_RESPONSE", "filesForTests/bpm/bpm_my_tasks_ids/prod/response.json");
         prodValues.put("BPM_JAVA_DELEGATE_RESPONSE", "filesForTests/bpm/bpm_java_delegate/response.json");
+        prodValues.put("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE", "filesForTests/bpm/bpm_java_delegate_listeners/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
