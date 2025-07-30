@@ -667,4 +667,30 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getInformationAboutLoadedDataInTheDirectoryByDictId(String dictId, int httpStatusCode) {
+        return step("Получить информацию о загруженных данных в справочник по dictId", () -> {
+            String url = String.format("%s/%s/", CATALOGS_DICT_ENTRIES_DICT_ID.getUrl(), dictId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getInformationAboutAllDirectories(int httpStatusCode) {
+        return step("Получить информацию обо всех справочниках", () -> {
+            String url = String.format("%s/", CATALOGS_DICT_ALL.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
