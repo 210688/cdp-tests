@@ -11,11 +11,6 @@ public enum ChedEndpoint {
     CHED_ASYNC_STATUS_ID_UPLOAD("app/sys/ched/async/status/"),
     CHED_LOG_ROW_LOGID("app/sys/ched/log/row/"),
     CHED_CRUD_PATCH("app/sys/ched/crud/patch/"),
-    CATALOGS_DICT("catalogs/dict/"),
-    CATALOGS_DICT_ENTRIES("catalogs/dict/entries/"),
-    CATALOGS_NOEMPTY("catalogs/catalog/noempty/"),
-    CATALOGS_DICT_ENTRIES_DICT_ID("catalogs/dict/entries/"),
-    CATALOGS_DICT_ALL("catalogs/dict/all/"),
     CHED_CRUD_UPDATE("app/sys/ched/crud/update/");
 
 

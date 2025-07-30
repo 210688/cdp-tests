@@ -614,5 +614,18 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getWorkingTimeIntervalsForGivenDate(String localDate, int httpStatusCode) {
+        return step("Получить интервалы рабочего времени на заданную дату сервисов справочников", () -> {
+            String url = String.format("%s/", MDM_API_V1_TIME_TABLE.getUrl() + localDate);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

@@ -14,6 +14,11 @@ import java.nio.file.Files;
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.*;
+import static data.endpoints.CatalogsEndpoint.CATALOGS_DICT;
+import static data.endpoints.CatalogsEndpoint.CATALOGS_DICT_ALL;
+import static data.endpoints.CatalogsEndpoint.CATALOGS_DICT_ENTRIES;
+import static data.endpoints.CatalogsEndpoint.CATALOGS_DICT_ENTRIES_DICT_ID;
+import static data.endpoints.CatalogsEndpoint.CATALOGS_NOEMPTY;
 import static data.endpoints.ChedEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getTempFileFromResource;
@@ -684,6 +689,33 @@ public class CatalogSteps {
     public static Response getInformationAboutAllDirectories(int httpStatusCode) {
         return step("Получить информацию обо всех справочниках", () -> {
             String url = String.format("%s/", CATALOGS_DICT_ALL.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getInformationAboutTheSpecificationOfAttributesOfDirectory(String catalogCode, String sourceCode,
+                                                                                      int httpStatusCode) {
+        return step("Получить информацию о спецификации атрибутов каталога по его коду и источнику данных", () -> {
+            String url = String.format("%s/%s/%s/", CATALOGS_SPECS.getUrl(), sourceCode, catalogCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getInformationAboutAllCatalogs(int httpStatusCode) {
+        return step("Получить информацию обо всех каталогах", () -> {
+            String url = String.format("%s/", CATALOGS_ALL.getUrl());
             Response response = givenServiceUser()
                     .get(url)
                     .then()
