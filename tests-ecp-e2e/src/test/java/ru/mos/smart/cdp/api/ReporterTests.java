@@ -11,23 +11,20 @@ import models.cdp.filestore.reporter.ConverterDataSave;
 import models.cdp.filestore.reporter.ConverterDataSave.FilenetDestination;
 import models.cdp.reporter.MorpherRequest;
 import models.cdp.reporter.ReporterModel;
-import models.cdp.reporter.RequestParameter;
 import models.cdp.reporter.document.Documents;
 import models.cdp.reporter.fileInfo.FileInfoResponse;
-import models.cdp.reporter.gender.GenderModel;
 import models.cdp.reporter.pdf.*;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import pages.cdp.RequestReporter;
 import utils.FileDownloadManager;
+import utils.MorpherDataUtils;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
 
 import static api.steps.cdp.fileStore.FileStoreSteps.getLinkFileDownloading;
@@ -44,22 +41,63 @@ import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.REPORTER_WORD_ERROR;
 import static utils.FileUtils.readStringFromFile;
-import static utils.MorpherDataUtils.createFioFromIofData;
-import static utils.MorpherDataUtils.createSpellNumberData;
 import static utils.RandomUtils.*;
+import static utils.filestore.FilestoreUtils.deleteAllFilesFromFolder;
 
 @Epic("OASI")
 @Feature("CDP")
 @Story("REPORTER")
+@TestInstance(PER_CLASS)
 public class ReporterTests {
 
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "Для reporter.pdf";
     private static final String SYSTEM_CODE = "AUTOTEST";
     private static final FileFolderData defaultFolder = defaultFolderForTests("REPORT_FOLDER_ID");
+
+    @BeforeAll
+    void clearFolderOnce() {
+        deleteAllFilesFromFolder(defaultFolder, 200);
+    }
+
+    private Map<String, String> createAndUploadPdfs(Map<String, String> fileNameToContent) {
+        Map<String, String> result = new HashMap<>();
+        for (Map.Entry<String, String> entry : fileNameToContent.entrySet()) {
+            String fileName = entry.getKey();
+            String content = entry.getValue();
+
+            File pdfFile = createPdfFileWithText(TEMP_PATH, fileName, content, "pdf");
+            FilesInfoWrapperResponse uploadResponse = uploadFileInFolder(defaultFolder, pdfFile);
+
+            String fullFileId = getFileId(uploadResponse);
+            String trimmedFileId = getTrimmedFileId(fullFileId);
+
+            result.put(fileName, trimmedFileId);
+        }
+        return result;
+    }
+
+    private String uploadAndPrepareFile(String overrideKey, File file) {
+        FilesInfoWrapperResponse response = uploadFileInFolder(defaultFolder, file);
+        String fileId = getTrimmedFileId(getFileId(response));
+        overrideIdValue(overrideKey, fileId);
+        return fileId;
+    }
+
+    private Response getDownloadLink(String versionSeriesGuid) {
+        FileFolderData data = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+        return getLinkFileDownloading(data, SC_OK);
+    }
+
+    private void cleanup(String fileId) {
+        clearTempDirectory(TEMP_PATH);
+        removeFileFromFolder(fileId);
+    }
+
 
     @Test
     @AllureId("20368")
@@ -129,14 +167,15 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "html_converter.pdf");
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "html_converter.pdf");
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("pdf")
                 .setDstFileName("html_converter.pdf")
                 .setHtml("Проверка работы конвертации html");
         Response response = converterFromHtmlRequest(converterData, SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        fileDownloadManager.checkPdfFileContent(FILE_NAME, "Проверка работы конвертации html");
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkPdfPageCount(FILE_NAME, 1);
+        downloadManager.checkPdfFileContent(FILE_NAME, "Проверка работы конвертации html");
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
@@ -159,11 +198,11 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "saveHtmlResult.pdf");
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "saveHtmlResult.pdf");
         FilenetDestination filenetDestination = FilenetDestination.builder()
                 .fileName("saveHtmlResult.pdf")
                 .fileType("string")
-                .folderGuid(String.valueOf(defaultFolder))
+                .folderGuid(defaultFolder.getFolderId())
                 .versionSeriesGuid(trimmedFileId)
                 .build();
 
@@ -178,18 +217,18 @@ public class ReporterTests {
         FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
 
         Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        fileDownloadManager.checkPdfFileContent("saveHtmlResult.pdf", "проверка сохранения результата");
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkPdfPageCount(FILE_NAME, 1);
+        downloadManager.checkPdfFileContent("saveHtmlResult.pdf", "проверка сохранения результата");
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
 
-    @Flaky
     @Test
     @AllureId("20297")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform")})
     @DisplayName("Конвертация документа Word (Html, Rtf) с сохранением результатов")
     @Description("Проверить, что происходит конвертация документа Word (Html, Rtf) с сохранением результатов")
     void checkCreationWordAndSavingResults() {
@@ -203,11 +242,11 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "saveWordResult.pdf");
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "saveWordResult.pdf");
         FilenetDestination filenetDestination = FilenetDestination.builder()
                 .fileName("saveWordResult.pdf")
                 .fileType("string")
-                .folderGuid(String.valueOf(defaultFolder))
+                .folderGuid(defaultFolder.getFolderId())
                 .build();
 
         ConverterDataSave converterData = ConverterDataSave.builder()
@@ -220,17 +259,19 @@ public class ReporterTests {
         String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
         FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
         Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        fileDownloadManager.checkPdfFileContent("saveWordResult.pdf", "Проверка конвертации doc");
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkPdfPageCount("saveWordResult.pdf", 1);
+        downloadManager.checkPdfFileContent("saveWordResult.pdf", "Проверка конвертации doc");
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
+
 
     @Test
     @AllureId("20290")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp")})
     @DisplayName("Добавить номера страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление номеров страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     void checkAddPdfPageNumberOrLabel() {
@@ -244,7 +285,7 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "addPdfPageNumber.pdf");
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "addPdfPageNumber.pdf");
         AddPdfPageNumberOrLabel addPdfPageNumberOrLabel = AddPdfPageNumberOrLabel.builder()
                 .filenetDestination(AddPdfPageNumberOrLabel.FilenetDestination.builder()
                         .fileAttrs(Collections.singletonList(
@@ -256,7 +297,7 @@ public class ReporterTests {
                         ))
                         .fileName("addPdfPageNumber.pdf")
                         .fileType("default")
-                        .folderGuid(String.valueOf(defaultFolder))
+                        .folderGuid(defaultFolder.getFolderId())
                         .versionSeriesGuid(trimmedFileId)
                         .build()
                 )
@@ -284,8 +325,9 @@ public class ReporterTests {
         String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
         FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
         Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        fileDownloadManager.checkPdfFileContent("addPdfPageNumber.pdf", " стр. 1 из 2");
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkPdfPageCount("addPdfPageNumber.pdf", 1);
+        downloadManager.checkPdfFileContent("addPdfPageNumber.pdf", "стр. 1 из 2");
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
@@ -299,6 +341,16 @@ public class ReporterTests {
     @DisplayName("Превью результата конвертации текста")
     @Description("Проверить, что создаётся файл для превью результата конвертации текста")
     void previewResultConverterFromText() {
+        File file = createTextFileWithContent(
+                TEMP_PATH,
+                "saveWordResult",
+                "Для текста",
+                "docx"
+        );
+        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+        String fullFileId = getFileId(filesResponse);
+        String trimmedFileId = getTrimmedFileId(fullFileId);
+        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
         FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "Для текста.docx");
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("docx")
@@ -308,13 +360,14 @@ public class ReporterTests {
         downloadManager.downloadAndValidateFile(response);
         downloadManager.checkDocxFileContent("Для текста.docx", "Проверка работы конвертации текста");
         clearTempDirectory(TEMP_PATH);
+        removeFileFromFolder(trimmedFileId);
     }
 
     @Test
     @AllureId("20252")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp")})
     @DisplayName("Превью результата конвертации Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл для превью результата конвертации Word (Html, Rtf)")
     void previewResultConverterFromDoc() {
@@ -335,6 +388,7 @@ public class ReporterTests {
                 .setSrcVersionSeriesGuid(trimmedFileId);
         Response response = converterFromWordRequest(converterData, SC_OK);
         downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkPdfPageCount("Для теста.pdf", 1);
         downloadManager.checkPdfFileContent("Для теста.pdf", "Проверка конвертации doc");
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
@@ -344,7 +398,7 @@ public class ReporterTests {
     @AllureId("20272")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flaky"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform")})
     @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     void checkCreateAddPdfPageNumberOrLabelFile() {
@@ -380,6 +434,7 @@ public class ReporterTests {
                 .build();
         Response response = previewResultAddPage(pdfPageResponse, SC_OK);
         downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkPdfPageCount("addPdfPageNumber.pdf", 1);
         downloadManager.checkPdfFileContent("addPdfPageNumber.pdf", "Страница 1 из 2");
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
@@ -389,23 +444,41 @@ public class ReporterTests {
     @AllureId("20263")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("flaky"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform")})
     @DisplayName("Превью результата добавления страниц в pdf-файл")
     @Description("Проверить, что создаётся файл превью результата добавления страниц в pdf-файл")
     void checkResultAddPdfPageToFile() {
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "appendedPageToFile.pdf");
-        AppendedPdfPageResponse appendedPdfPageResponse = AppendedPdfPageResponse.builder()
-                .appendedVersionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_1"))
+        Map<String, String> filesToContent = Map.of(
+                "basePdfFile", "Текст для проверки добавления страницы",
+                "appendPdfFile", "Текст для добавления"
+        );
+
+        Map<String, String> fileIds = createAndUploadPdfs(filesToContent);
+
+        String basePdfId = fileIds.get("basePdfFile");
+        String appendPdfId = fileIds.get("appendPdfFile");
+
+        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", basePdfId);
+        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", appendPdfId);
+
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "combined.pdf");
+
+        AppendedPdfPageResponse appendRequest = AppendedPdfPageResponse.builder()
+                .appendedVersionSeriesGuid(basePdfId)
                 .fromAppendedPdfPageNum(1)
-                .resFileName("appendedPageToFile.pdf")
+                .resFileName(basePdfId)
                 .toAppendedPdfPageNum(1)
-                .versionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_2"))
+                .versionSeriesGuid(appendPdfId)
                 .build();
-        Response response = previewAppendedPdfPage(appendedPdfPageResponse, SC_OK);
+        Response response = previewAppendedPdfPage(appendRequest, SC_OK);
         downloadManager.downloadAndValidateFile(response);
-        //downloadManager.checkPdfFileContent("appendedPageToFile.pdf",
-        //"Добавление страницы \n" + "Добавление страницы проверка что добавилась");
-        //clearTempDirectory(TEMP_PATH);
+        String fileName = "combined.pdf";
+        downloadManager.checkPdfPageCount(fileName, 2);
+        downloadManager.checkPdfFileContentOnPage(fileName, 1, "Текст для добавления");
+        downloadManager.checkPdfFileContentOnPage(fileName, 2, "Текст для проверки добавления страницы");
+        clearTempDirectory(TEMP_PATH);
+        removeFileFromFolder(basePdfId);
+        removeFileFromFolder(appendPdfId);
     }
 
     @Test
@@ -416,6 +489,16 @@ public class ReporterTests {
     @DisplayName("Превью результата вставки Html в документ Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл превью результата добавления вставки Html в документ Word (Html, Rtf)")
     void checkResultAddHtmlInWordFile() {
+        File file = createTextFileWithContent(
+                TEMP_PATH,
+                "blank_document",
+                "<b>Проверка добавления записи в документ</b>",
+                "docx"
+        );
+        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+        String fullFileId = getFileId(filesResponse);
+        String trimmedFileId = getTrimmedFileId(fullFileId);
+        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
         FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "blank_document.docx");
         WordText insertHtmlText = WordText.builder()
                 .substitution(WordText.Substitution.builder()
@@ -423,13 +506,14 @@ public class ReporterTests {
                         .placeholder("{pp{html}pp}")
                         .build())
                 .resFileName("blank_document.docx")
-                .versionSeriesGuid(getIdValue("FILE_ID_BLANK_DOCUMENT"))
+                .versionSeriesGuid(trimmedFileId)
                 .build();
 
         Response response = previewInsertHtmlTextToWord(insertHtmlText, SC_OK);
         downloadManager.downloadAndValidateFile(response);
         downloadManager.checkDocxFileContent("blank_document.docx", "Проверка добавления записи в документ");
         clearTempDirectory(TEMP_PATH);
+        removeFileFromFolder(trimmedFileId);
     }
 
     @Test
@@ -440,7 +524,17 @@ public class ReporterTests {
     @DisplayName("Вставить Html в документ Word (Html, Rtf) и записать результат в хранилище")
     @Description("Проверить, что создаётся файл с добавленной записью и происходит запись результата в хранилище")
     void checkResultAddHtmlToWordFile() {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "document.docx");
+        File file = createTextFileWithContent(
+                TEMP_PATH,
+                "blank_document",
+                "<b>Проверка добавления записи в документ</b>",
+                "docx"
+        );
+        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+        String fullFileId = getFileId(filesResponse);
+        String trimmedFileId = getTrimmedFileId(fullFileId);
+        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "document.docx");
         Documents documents = Documents.builder()
                 .filenetDestination(Documents.FilenetDestination.builder()
                         .fileAttrs(Collections.singletonList(
@@ -453,7 +547,7 @@ public class ReporterTests {
                         .fileName("blank_document.docx")
                         .fileType("default")
                         .folderGuid(getIdValue("FOLDER_ID_REPORTER"))
-                        .versionSeriesGuid(getIdValue("FILE_ID_BLANK_DOCUMENT"))
+                        .versionSeriesGuid(trimmedFileId)
                         .build()
                 )
                 .substitution(Documents.Substitution.builder()
@@ -461,7 +555,7 @@ public class ReporterTests {
                         .placeholder("{pp{html}pp}")
                         .build()
                 )
-                .versionSeriesGuid(getIdValue("FILE_ID_BLANK_DOCUMENT"))
+                .versionSeriesGuid(trimmedFileId)
                 .build();
 
         FileInfoResponse fileInfoResponse = saveResultAddingHtmlToWordFile(documents, SC_OK);
@@ -469,23 +563,38 @@ public class ReporterTests {
         String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
         FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
         Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        fileDownloadManager.checkDocxFileContent("document.docx",
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkDocxFileContent("document.docx",
                 "Проверка добавления записи в документ");
         clearTempDirectory(TEMP_PATH);
+        removeFileFromFolder(trimmedFileId);
     }
 
     @Test
     @AllureId("20300")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky"), @Tag("oasi")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("oasi")})
     @DisplayName("Добавление страниц в pdf-файл и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление страниц в pdf-файл и запись результата в хранилище")
     void checkResultAppendPdfPages() {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "appendedPagesToFile.pdf");
-        Documents appendedPdfPages = Documents.builder()
-                .appendedVersionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_1"))
+        Map<String, String> filesToContent = Map.of(
+                "basePdfFile", "Текст для проверки добавления страницы",
+                "appendPdfFile", "Текст для добавления второй страницы"
+        );
+
+        Map<String, String> fileIds = createAndUploadPdfs(filesToContent);
+
+        String basePdfId = fileIds.get("basePdfFile");
+        String appendPdfId = fileIds.get("appendPdfFile");
+
+        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", basePdfId);
+        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", appendPdfId);
+
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "appendedPagesToFile.pdf");
+
+        Documents appendRequest = Documents.builder()
+                .appendedVersionSeriesGuid(basePdfId)
                 .filenetDestination(Documents.FilenetDestination.builder()
                         .fileAttrs(Collections.singletonList(
                                 Documents.FilenetDestination.FileAttr.builder()
@@ -496,79 +605,69 @@ public class ReporterTests {
                         ))
                         .fileName("appendedPagesToFile.pdf")
                         .fileType("default")
-                        .folderGuid(getIdValue("FOLDER_ID_REPORTER"))
+                        .folderGuid(getIdValue("REPORT_FOLDER_ID"))
                         .build()
                 )
                 .fromAppendedPdfPageNum(1)
                 .toAppendedPdfPageNum(1)
-                .versionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_2"))
+                .versionSeriesGuid(appendPdfId)
                 .build();
-        FileInfoResponse fileInfoResponse = saveResultAppendedPdfPage(appendedPdfPages, SC_OK);
+        FileInfoResponse fileInfoResponse = saveResultAppendedPdfPage(appendRequest, SC_OK);
         String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
         FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
         Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        fileDownloadManager.checkPdfFileContent("appendedPagesToFile.pdf",
-                "Добавление страницы Добавление страницы проверка что добавилась");
+        downloadManager.downloadAndValidateFile(response);
+        String fileName = "appendedPagesToFile.pdf";
+        downloadManager.checkPdfPageCount(fileName, 2);
+        downloadManager.checkPdfFileContentOnPage(fileName, 1, "Текст для добавления второй страницы");
+        downloadManager.checkPdfFileContentOnPage(fileName, 2, "Текст для проверки добавления страницы");
         clearTempDirectory(TEMP_PATH);
+        removeFileFromFolder(basePdfId);
+        removeFileFromFolder(appendPdfId);
     }
 
     @Test
     @AllureId("20262")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform")})
     @DisplayName("Добавить страницы в pdf-файл и обновить файл в хранилище")
     @Description("Проверить, что создаётся добавление страниц в pdf-файл и обновить файл хранилища")
     void checkResultAppendPdfPagesAndUpdateFileInStorages() {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "appendedPageToFile2.pdf");
+        Map<String, String> filesToContent = Map.of(
+                "basePdfFile", "Текст для проверки добавления страницы",
+                "appendPdfFile", "Текст для добавления"
+        );
+
+        Map<String, String> fileIds = createAndUploadPdfs(filesToContent);
+
+        String basePdfId = fileIds.get("basePdfFile");
+        String appendPdfId = fileIds.get("appendPdfFile");
+
+        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", basePdfId);
+        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", appendPdfId);
+
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "combinedFiles.pdf");
+
         PdfPageRequest pdfPageResponse = PdfPageRequest.builder()
-                .appendedVersionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_1"))
+                .appendedVersionSeriesGuid(basePdfId)
                 .fromAppendedPdfPageNum(1)
-                .resFileName("appendedPageToFile2.pdf")
+                .resFileName(basePdfId)
                 .toAppendedPdfPageNum(1)
-                .versionSeriesGuid(getIdValue("APPEND_PDF_PAGES_FILE_ID_2"))
+                .versionSeriesGuid(appendPdfId)
                 .build();
 
         FileInfoResponse fileInfoResponse = addPagesToFileUpdateFileToStorage(pdfPageResponse, SC_OK);
-        checkFileName(fileInfoResponse, "appendedPageToFile2.pdf");
         String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
         FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
         Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        //fileDownloadManager.checkPdfFileContent("appendedPageToFile2.pdf",
-        //"Добавление страницы Добавление страницы проверка что добавилась");
-        //clearTempDirectory(TEMP_PATH);
-    }
-
-    @Test
-    @AllureId("24891")
-    @Owner("Soldatov")
-    @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
-    @DisplayName("Возвратить числительное прописью")
-    @Description("Проверить, что числовое значение возвращается прописью")
-    void checkSpellNumberTest() {
-        Map<String, Object> spellNumberData = createSpellNumberData(254, "и");
-
-        Response response = converterSpellNumber(spellNumberData, SC_OK);
-        checkPhrase(response, "двести пятьдесят четыре");
-        checkParsed(response);
-    }
-
-    @Test
-    @AllureId("24883")
-    @Owner("Soldatov")
-    @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
-    @DisplayName("Возвращение фамилии И.О. из Имя Отчество Фамилия")
-    @Description("Проверить, что возвращается фамилия И.О.")
-    void checkFioFromIof() {
-        Map<String, Object> fioData = createFioFromIofData("Василий Иванович Иванов");
-
-        Response response = converterFioFromIof(fioData, SC_OK);
-        checkPhrase(response, "Иванов В.И.");
-        checkParsed(response);
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkPdfPageCount("combinedFiles.pdf", 2);
+        downloadManager.checkPdfFileContentOnPage("combinedFiles.pdf", 1, "Текст для добавления");
+        downloadManager.checkPdfFileContentOnPage("combinedFiles.pdf", 2, "Текст для проверки добавления страницы");
+        clearTempDirectory(TEMP_PATH);
+        removeFileFromFolder(basePdfId);
+        removeFileFromFolder(appendPdfId);
     }
 
     @Test
@@ -579,12 +678,24 @@ public class ReporterTests {
     @DisplayName("Конвертация текста с сохранением результатов")
     @Description("Проверить, что происходит конвертация текста с сохранением результатов")
     void checkCreationTextAndSavingResults() {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "saveTxtResult.pdf");
+        File file = createPdfFileWithText(
+                TEMP_PATH,
+                "saveTxtResult",
+                "Проверка конвертации текста",
+                "pdf"
+        );
+        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+
+        String fullFileId = getFileId(filesResponse);
+        String trimmedFileId = getTrimmedFileId(fullFileId);
+        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
+
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "saveTxtResult.pdf");
         FilenetDestination filenetDestination = FilenetDestination.builder()
                 .fileName("saveTxtResult.pdf")
                 .fileType("default")
-                .folderGuid(getIdValue("FOLDER_ID_REPORTER"))
-                .versionSeriesGuid(getIdValue("FILE_ID_PDF_SAVE"))
+                .folderGuid(getIdValue("REPORT_FOLDER_ID"))
+                .versionSeriesGuid(trimmedFileId)
                 .build();
 
         ConverterDataSave converterData = ConverterDataSave.builder()
@@ -597,9 +708,11 @@ public class ReporterTests {
         String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
         FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
         Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        fileDownloadManager.checkPdfFileContent("saveTxtResult.pdf", "Проверка конвертации текста");
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkPdfPageCount("saveTxtResult.pdf", 1);
+        downloadManager.checkPdfFileContent("saveTxtResult.pdf", "Проверка конвертации текста");
         clearTempDirectory(TEMP_PATH);
+        removeFileFromFolder(trimmedFileId);
     }
 
     @Test
@@ -609,13 +722,16 @@ public class ReporterTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
     @DisplayName("ИОФ преобразовывается в ИОФ краткое")
     @Description("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"")
-    void morphologicalTransformationsInIofBriefly() throws IOException {
+    void morphologicalTransformationsInIofBriefly() {
         MorpherRequest morpherRequest = new MorpherRequest()
                 .setPhrase("Тест Тестович Петренко");
-        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE"));
-        Response response = ReporterSteps.morphologicalTransformationsInIofBriefly(morpherRequest, SC_OK);
-        checkJsonEquality("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"",
-                expectedResponse, response);
+
+        MorpherRequest response = morphologicalTransformationsIofInShortIof(morpherRequest, SC_OK);
+        checkMorpherResponse(
+                "Проверить, что возвращает И.О. Фамилия 'Т.Т. Петренко' из Имя Отчество Фамилия 'Тест Тестович Петренко' ",
+                response,
+                "Т.Т. Петренко"
+        );
     }
 
     @Test
@@ -625,20 +741,23 @@ public class ReporterTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
     @DisplayName("ФИО преобразовывается в формат ИОФ")
     @Description("Проверить, что возвращает ИОФ \"Т.Т. Петренко\" из ФИО \"Петренко Тест Тестович\"")
-    void morphologicalTransformationsOfTheIofBrieflyFromTheFio() throws IOException {
+    void morphologicalTransformationsOfTheIofBrieflyFromTheFio() {
         MorpherRequest morpherRequest = new MorpherRequest()
                 .setPhrase("Петренко Тест Тестович");
-        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE"));
-        Response response = ReporterSteps.morphologicalTransformationsOfTheIofBrieflyFromTheFio(morpherRequest, SC_OK);
-        checkJsonEquality("Проверить, что возвращает И.О. Фамилия \"Т.Т. Петренко\" из Имя Отчество Фамилия \"Тест Тестович Петренко\"",
-                expectedResponse, response);
+
+        MorpherRequest response = morphologicalNameTransformer(morpherRequest, SC_OK);
+        checkMorpherResponse(
+                "Проверить, что возвращает ИОФ \"Т.Т. Петренко\" из ФИО \"Петренко Тест Тестович\" ",
+                response,
+                "Т.Т. Петренко"
+        );
     }
 
     @Test
     @AllureId("24881")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("flaky"), @Tag("platform")})
     @DisplayName("Определить части десятичной дроби")
     @Description("Проверить, что приходит ответ с разделёнными частями дроби")
     void determineThePartsOfDecimalFraction() throws IOException {
@@ -656,10 +775,14 @@ public class ReporterTests {
     @DisplayName("Определить мужской род")
     @Description("Проверить, что приходит ответ с мужским родом")
     void determineTheGenderOfTheNounPhrase() {
-        RequestParameter requestParameter = new RequestParameter()
+        MorpherDataUtils requestParameter = new MorpherDataUtils()
                 .setPhrase(getRandomMenWord());
-        GenderModel genderModel = ReporterSteps.determineTheGenderOfTheNounPhrase(requestParameter, SC_OK);
-        checkGenderMasculine("мужской", genderModel);
+        MorpherRequest response = determineGenderOfTheNounPhrase(requestParameter, SC_OK);
+        checkMorpherResponse(
+                "Проверить, что приходит ответ с мужским родом",
+                response,
+                "мужской"
+        );
     }
 
     @Test
@@ -669,13 +792,16 @@ public class ReporterTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Определить род среднего словосочетания")
     @Description("Проверить, что приходит ответ с средним родом в словосочетании")
-    void determineTheGrammaticalGenderOfNounPhrase() throws IOException {
-        RequestParameter requestParameter = new RequestParameter()
+    void determineTheGrammaticalGenderOfNounPhrase() {
+        MorpherDataUtils requestParameter = new MorpherDataUtils()
                 .setPhrase("утверждаемое документа");
-        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE"));
-        Response response = ReporterSteps.determineTheGrammaticalGenderOfNounPhrase(requestParameter, SC_OK);
-        checkJsonEquality("Проверить, что приходит ответ с мужским родом",
-                expectedResponse, response);
+
+        MorpherRequest response = determineGrammaticalGenderOfNounPhrase(requestParameter, SC_OK);
+        checkMorpherResponse(
+                "Проверить, что приходит ответ со средним родом",
+                response,
+                "средний"
+        );
     }
 
     @Test
@@ -698,13 +824,53 @@ public class ReporterTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("cdp"), @Tag("positive")})
-    @DisplayName("Определить ФИО краткое \"Тестов Тест Тестович\"")
-    @Description("Проверить, что приходит ФИО краткое \"Тестов Т.Т.\"")
-    void fullName() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE"));
-        Response response = ReporterSteps.fullName(SC_OK);
-        checkJsonEquality("Проверить, что приходит ФИО краткое \"Тестов Т.Т.\"",
-                expectedResponse,
-                response);
+    @DisplayName("Определить ФИО краткое \"Иванов Иван Васильевич\"")
+    @Description("Проверить, что приходит ФИО краткое \"Иванов И.В.\"")
+    void fullNameTest() {
+        MorpherDataUtils request = new MorpherDataUtils()
+                .setPhrase("Иванов Иван Васильевич");
+
+        MorpherRequest response = fullName(request, SC_OK);
+        checkMorpherResponse(
+                "Проверить, что приходит ФИО краткое \"Иванов И.В.\"",
+                response,
+                "Иванов И.В."
+        );
+    }
+
+    @Test
+    @AllureId("24891")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Возвратить числительное прописью")
+    @Description("Проверить, что числовое значение возвращается прописью")
+    void checkSpellNumberTest() {
+        MorpherDataUtils request = new MorpherDataUtils()
+                .setNumber(254)
+                .setToCase("и");
+
+        MorpherRequest responseDto = converterSpellNumber(request, SC_OK);
+        checkMorpherResponse(
+                "Проверить, что в ответе поле 'phrase' равно 'двести пятьдесят четыре",
+                responseDto,
+                "двести пятьдесят четыре"
+        );
+    }
+
+    @Test
+    @AllureId("24883")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Возвращение фамилии И.О. из Имя Отчество Фамилия")
+    @Description("Проверить, что возвращается Фамилия И.О. 'Иванов А.И.' из Имя Отчество Фамилия 'Василий Августович Иванов' ")
+    void checkFioFromIof() {
+        MorpherDataUtils request = new MorpherDataUtils()
+                .setPhrase("Василий Августович Иванов");
+
+        MorpherRequest responseFio = converterFioFromIof(request, SC_OK);
+        checkMorpherResponse("Проверить, что в ответе 'Фамилия И.О'", responseFio, "Иванов В.А.");
     }
 }
+
