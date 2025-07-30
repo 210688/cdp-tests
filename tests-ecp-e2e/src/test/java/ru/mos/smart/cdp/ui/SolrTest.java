@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.ui;
 
-import com.codeborne.selenide.FileDownloadMode;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
 import io.qameta.allure.*;
@@ -9,8 +8,8 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.CdpTestBase;
-import static com.codeborne.selenide.Configuration.fileDownload;
 
+import static com.codeborne.selenide.Configuration.fileDownload;
 import static com.codeborne.selenide.FileDownloadMode.FOLDER;
 import static data.enums.Sidebar.SEARCH_MANAGEMENT;
 import static data.enums.Sidebar.SETTINGS;

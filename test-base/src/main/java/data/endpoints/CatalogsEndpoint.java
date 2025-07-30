@@ -31,7 +31,14 @@ public enum CatalogsEndpoint {
     CATALOGS_CRUD_FIND_IDS("catalogs/crud/findIds/"),
     CATALOGS_DOCUMENT_TYPES_ALL("catalogs/documentTypes/all"),
     CATALOGS_DOCUMENT_TYPES_CATALOGSPEC("/catalogs/documentTypes/CATALOGSPEC"),
-    CATALOGS_CRUD_UPDATE("catalogs/crud/update/");
+    CATALOGS_CRUD_UPDATE("catalogs/crud/update/"),
+    CATALOGS_DICT("catalogs/dict/"),
+    CATALOGS_DICT_ENTRIES("catalogs/dict/entries/"),
+    CATALOGS_NOEMPTY("catalogs/catalog/noempty/"),
+    CATALOGS_DICT_ENTRIES_DICT_ID("catalogs/dict/entries/"),
+    CATALOGS_DICT_ALL("catalogs/dict/all/"),
+    CATALOGS_SPECS("catalogs/catalog/specs/"),
+    CATALOGS_ALL("/catalogs/catalog/all/");
 
 
     private final String url;

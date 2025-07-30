@@ -15,8 +15,7 @@ import java.io.IOException;
 import static api.steps.cdp.catalogs.CatalogSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
-import static utils.AssertionUtils.JsonAssertions.checkXmlEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -105,7 +104,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку всех связанных с указанным каталогом справочников из внешнего ЕХД")
     @Description("Проверить, что запустилась загрузка всех связанных с указанным каталогом справочников из внешнего ЕХД")
@@ -126,7 +125,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление информации обо всех справочниках ЕХД для указанного источника")
     @Description("Проверить, что запустилась загрузка/обновления информации обо всех справочниках ЕХД для указанного источника")
@@ -146,7 +145,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку всех связанных с указанным каталогом справочников из внешнего ЕХД(ehd)")
     @Description("Проверить, что запустилась загрузка всех связанных с указанным каталогом справочников из внешнего ЕХД")
@@ -181,7 +180,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление данных геометрии")
     @Description("Проверить, что запустилась загрузка/обновлениий данных геометрии")
@@ -201,7 +200,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление данных геометрии(srid)")
     @Description("Проверить, что запустилась загрузка/обновлениий данных геометрии(srid)")
@@ -263,7 +262,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление информации обо всех справочниках ЕХД")
     @Description("Проверить, что запустилась загрузка/обновлений информации обо всех справочниках ЕХД")
@@ -284,7 +283,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление справочника из внешнего ЕХД")
     @Description("Проверить, что запустилась загрузка/обновление справочника из внешнего ЕХД")
@@ -304,7 +303,7 @@ public class CatalogsTest {
     @Owner("Soldatov")
     @Layer("api")
     @OnPreprodAndStageOnly
-    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить обновление справочной информации в каталогах")
     @Description("Проверить, что запустилось обновление справочной информации в каталоге справочник районов")
@@ -326,7 +325,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление справочника из внешнего EHD")
     @Description("Проверить, что запустилась загрузка/обновление справочника из внешнего ЕХД")
@@ -347,7 +346,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление информации обо всех справочниках и каталогах ЕХД")
     @Description("Проверить, что запустилась загрузка/обновление информации обо всех справочниках и каталогах ЕХД")
@@ -369,7 +368,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление каталога из внешнего ЕХД")
     @Description("Проверить, что запустилась загрузка/обновление каталога из внешнего ЕХД")
@@ -391,7 +390,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление каталога из внешнего ЕХД по коду источника")
     @Description("Проверить, что запустилась загрузка/обновление каталога из внешнего ЕХД по коду источника")
@@ -413,7 +412,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку спецификации каталога ЕХД")
     @Description("Проверить, что запустилась загрузка спецификации каталога ЕХД")
@@ -434,7 +433,7 @@ public class CatalogsTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить загрузку/обновление спецификации каталога ЕХД")
     @Description("Проверить, что запустилась загрузка/обновление спецификации каталога ЕХД")
@@ -571,7 +570,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить описание всех типов документов модуля \"CATALOGS\"")
     @Description("Проверить получение описания типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"")
-    void getDescriptionAllTypesOfDocumentsCatalogs () throws IOException {
+    void getDescriptionAllTypesOfDocumentsCatalogs() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = CatalogSteps.getDescriptionAllTypesOfDocumentsCatalogs(SC_OK);
         checkJsonEquality("Проверить получение описания всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля  \"CATALOGS\"",
@@ -587,7 +586,7 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить описание типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"")
     @Description("Проверить получение описания типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"")
-    void getDescriptionOfDocumentTypeCatalogspec () throws IOException {
+    void getDescriptionOfDocumentTypeCatalogspec() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DOCUMENT_TYPES_CATALOGSPEC_RESPONSE"));
         Response response = CatalogSteps.getDescriptionOfDocumentTypeCatalogspec(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"",
@@ -683,6 +682,75 @@ public class CatalogsTest {
         Response response = CatalogSteps.getInformationAboutNonEmptyDirectoriesBySourceCode("EHD", SC_OK);
         checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах по коду источника",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24693")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию о загруженных данных в справочник по dictId")
+    @Description("Проверить, что получаем информацию о загруженных данных в справочник по dictId")
+    void getInformationAboutLoadedDataInTheDirectoryByDictId() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_ENTRIES_DICT_ID_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutLoadedDataInTheDirectoryByDictId("002ebfe0-02cb-4c5e-9a29-4c5e63e49d46", SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию о загруженных данных в справочник по dictId",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24692")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию обо всех справочниках")
+    @Description("Проверить, что получаем информацию обо всех справочниках")
+    void getInformationAboutAllDirectories() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_ALL_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutAllDirectories(SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию обо всех справочниках",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24652")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию о спецификации атрибутов каталога по его коду и источнику данных")
+    @Description("Проверить, что получаем информацию о спецификации атрибутов каталога по его коду \"4235C\"" +
+            " и источнику данных \"EHD\"")
+    void getInformationAboutTheSpecificationOfAttributesOfDirectory() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SPECS_RESPONSE"));
+        Response response = CatalogSteps.getInformationAboutTheSpecificationOfAttributesOfDirectory("4235", "EHD", SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию о спецификации атрибутов каталога по его коду" +
+                        " \"4235C\" и источнику данных \"EHD\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24649")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить информацию обо всех каталогах")
+    @Description("Проверить, что получаем информацию обо всех каталогах")
+    void getInformationAboutAllCatalogs() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_ALL_ID"));
+        Response response = CatalogSteps.getInformationAboutAllCatalogs(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем информацию обо всех каталогах",
+                expectedResponse,
+                response,
+                "id",
+                "00000b75-cca5-48b6-8bf8-584267b126a9");
     }
 }
 

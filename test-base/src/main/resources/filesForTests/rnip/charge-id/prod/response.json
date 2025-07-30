@@ -1,35 +1,35 @@
 {
-    "id": "00011669-6d02-4846-9713-6ebfa1f21236",
-    "charge": {
-      "documentId": "00011669-6d02-4846-9713-6ebfa1f21236",
-      "serviceId": "d75168a5-d6b1-4bbb-8016-a5f4672d8d92",
-      "documentStatus": "ACTIVE",
-      "documentStatusDate": "2023-09-14T11:29:33.394",
-      "serviceCode": "AAAA3041200000000018",
-      "busRequest": {
-        "messageId": "-1",
-        "systemCode": "RINRIF"
-      },
-      "Payer": {
-        "payerIdentifier": "1140000000015616770479",
-        "payerName": "Маркушин Егор Андреевич"
-      },
-      "BudgetIndex": {
-        "status": "01",
-        "paytReason": "0",
-        "taxPeriod": "0",
-        "taxDocNumber": "0",
-        "taxDocDate": "0"
-      },
-      "ChangeStatus": {
-        "Reason": "9.4 часть 2 Кодекса Российской Федерации об административных правонарушениях",
-        "meaning": "1"
-      },
-      "sourceCode": "rinrif_mediator",
-      "supplierBillID": "0316240000000000000876519",
-      "billDate": "2023-08-17",
-      "validUntil": "2023-10-30",
-      "totalAmount": 3500000,
-      "purpose": "9.4 часть 2 Кодекса Российской Федерации об административных правонарушениях"
-    }
+  "id": "00011669-6d02-4846-9713-6ebfa1f21236",
+  "charge": {
+    "documentId": "00011669-6d02-4846-9713-6ebfa1f21236",
+    "serviceId": "d75168a5-d6b1-4bbb-8016-a5f4672d8d92",
+    "documentStatus": "ACTIVE",
+    "documentStatusDate": "2023-09-14T11:29:33.394",
+    "serviceCode": "AAAA3041200000000018",
+    "busRequest": {
+      "messageId": "-1",
+      "systemCode": "RINRIF"
+    },
+    "Payer": {
+      "payerIdentifier": "1140000000015616770479",
+      "payerName": "Маркушин Егор Андреевич"
+    },
+    "BudgetIndex": {
+      "status": "01",
+      "paytReason": "0",
+      "taxPeriod": "0",
+      "taxDocNumber": "0",
+      "taxDocDate": "0"
+    },
+    "ChangeStatus": {
+      "Reason": "9.4 часть 2 Кодекса Российской Федерации об административных правонарушениях",
+      "meaning": "1"
+    },
+    "sourceCode": "rinrif_mediator",
+    "supplierBillID": "0316240000000000000876519",
+    "billDate": "2023-08-17",
+    "validUntil": "2023-10-30",
+    "totalAmount": 3500000,
+    "purpose": "9.4 часть 2 Кодекса Российской Федерации об административных правонарушениях"
   }
+}

@@ -591,7 +591,7 @@ public class UsersCountApiSteps {
 
     public static Response getUsersDepartmentOrganization(String login, int httpStatusCode) {
         return step("Получить подразделение/организацию пользователя", () -> {
-            String url = String.format("%s/",  MDM_API_V1_USERS_USER_ORG_LOGIN.getUrl() + login);
+            String url = String.format("%s/", MDM_API_V1_USERS_USER_ORG_LOGIN.getUrl() + login);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -605,6 +605,19 @@ public class UsersCountApiSteps {
     public static Response getUserOrganizations(int httpStatusCode) {
         return step("Получить организации пользователей", () -> {
             String url = String.format("%s/", MDM_API_V1_USERS_USER_ORGANIZATIONS.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getWorkingTimeIntervalsForGivenDate(String localDate, int httpStatusCode) {
+        return step("Получить интервалы рабочего времени на заданную дату сервисов справочников", () -> {
+            String url = String.format("%s/", MDM_API_V1_TIME_TABLE.getUrl() + localDate);
             Response response = givenServiceUser()
                     .get(url)
                     .then()

@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.ui;
 
-import com.codeborne.selenide.Condition;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
@@ -9,10 +8,6 @@ import models.user.LoadTestUser;
 import org.junit.jupiter.api.*;
 import utils.testBase.CdpTestBase;
 
-import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$$;
 import static data.enums.QuickLinksBlock.LINKS;
 import static data.enums.QuickLinksBlock.NAME;
 import static utils.DataUtils.generateRandomNegativePassword;

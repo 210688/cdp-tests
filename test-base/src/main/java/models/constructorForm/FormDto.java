@@ -14,6 +14,8 @@ public class FormDto {
     private Integer parentId;
     private String objectType;
     private Integer id;
+    private String author;
+    private String permissions;
 
     public FormDto setCode(String code) {
         this.code = code;
@@ -37,6 +39,16 @@ public class FormDto {
 
     public FormDto setId(Integer id) {
         this.id = id;
+        return this;
+    }
+
+    public FormDto setAuthor(String author) {
+        this.author = author;
+        return this;
+    }
+
+    public FormDto setPermissions(String permissions) {
+        this.permissions = permissions;
         return this;
     }
 }

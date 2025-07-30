@@ -15,6 +15,7 @@ import models.cdp.reporter.pdf.PdfPageResponse;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -77,6 +78,7 @@ public class ReporterSteps {
                     .body(converterData)
                     .put(endpoint)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -119,11 +121,43 @@ public class ReporterSteps {
                     .body(fileAttr)
                     .post(endpoint)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });
+    }
+
+    public static Response searchFiles(String folderId, int httpStatusCode) {
+        return step("Поиск файлов в папке " + folderId, () -> {
+            String urlWithId = SEARCH_FILES.getUrl().replace("{id}", folderId);
+            Response response = givenServiceUser()
+                    .get(urlWithId)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static List<Response> deleteFilesByIds(List<String> ids, int httpStatusCode) {
+        List<Response> responses = new ArrayList<>();
+        String baseUrlTemplate = DELETE_FILES.getUrl();
+
+        for (String id : ids) {
+            String url = baseUrlTemplate.replace("{id}", id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            responses.add(response);
+        }
+        return responses;
     }
 
     public static Response previewResultAddPage(PdfPageResponse pdfPageResponse, int httpStatusCode) {

@@ -14,7 +14,7 @@ import static api.steps.cdp.smev.SmevApiSteps.*;
 import static data.enums.ResponseFromServer.JSON_PARSE_ERROR;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
-import static utils.AssertionUtils.JsonAssertions.*;
+import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEqualityArray;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -83,7 +83,7 @@ public class SmevTests {
     @DisplayName("Постраничный поиск запросов БР")
     @Description("Проверить, что приходят ответе документы из базового регистра")
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
-    @Tag("flaky")})
+            @Tag("flaky")})
     void pageByPageSearchOfBrQueries() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_PAGE_RESPONSE"));
         Response response = SmevApiSteps.pageByPageSearchOfBrQueries("10", "10", "requestDate,desc", SC_OK);
