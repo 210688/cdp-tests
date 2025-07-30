@@ -1,9 +1,8 @@
 package pages.cdp2;
 
-import api.steps.cdp2.NavigatorCdp2Steps;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
-import utils.ValuesOfCreatedGuFields;
+import utils.testBase.Cdp2TestBaseForPages;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
@@ -12,10 +11,7 @@ import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getFormAddingGuUrlCdp2;
 
 
-public class FormAddingGuPage {
-
-    ValuesOfCreatedGuFields values = new ValuesOfCreatedGuFields();
-    NavigatorCdp2Steps navigatorCdp2Steps = new NavigatorCdp2Steps();
+public class FormAddingGuPage extends Cdp2TestBaseForPages {
 
     private static final SelenideElement
             formAddingGuText = $(".bs-text-ex__h3"),
@@ -63,7 +59,7 @@ public class FormAddingGuPage {
 
     @Step("Ввести в поле \"Наименование государственной услуги\" наименование \"Госуслуга для автотестов\"")
     public FormAddingGuPage enterNameGu() {
-        guNameField.setValue(values.getNameGu());
+        guNameField.setValue(valuesOfGu.getNameGu());
         return this;
     }
 
@@ -76,70 +72,70 @@ public class FormAddingGuPage {
 
     @Step("Ввести в поле \"Правовые основания для предоставления государственной услуги\" тестовое значение")
     public FormAddingGuPage enterLegalBasisOfGuField() {
-        valueOfbasisOfGuField = values.getBasisOfGuField();
+        valueOfbasisOfGuField = valuesOfGu.getBasisOfGuField();
         legalBasisOfGuField.setValue(valueOfbasisOfGuField);
         return this;
     }
 
     @Step("Ввести в поле \"Результат предоставления государственной услуги\" тестовое значение")
     public FormAddingGuPage enterResultProvisionOfGuField() {
-        valueOfresultProvision = values.getResultProvision();
+        valueOfresultProvision = valuesOfGu.getResultProvision();
         resultProvisionOfGuField.setValue(valueOfresultProvision);
         return this;
     }
 
     @Step("Ввести в поле \"Круг заявителей\" тестовое значение")
     public FormAddingGuPage enterCircleOfApplicants() {
-        valueOfCircleOfApplicants = values.getCircleOfApplicants();
+        valueOfCircleOfApplicants = valuesOfGu.getCircleOfApplicants();
         circleApplicantsOfGuField.setValue(valueOfCircleOfApplicants);
         return this;
     }
 
     @Step("Ввести в поле \"Требование предоставления заявителю государственной услуги\" тестовое значение")
     public FormAddingGuPage enterRequestProvisionApplicant() {
-        valueOfRequestProvisionApplicant = values.getRequestProvisionApplicant();
+        valueOfRequestProvisionApplicant = valuesOfGu.getRequestProvisionApplicant();
         requestProvisionApplicantOfGuField.setValue(valueOfRequestProvisionApplicant);
         return this;
     }
 
     @Step("Ввести в поле \"Перечень оснований для отказа в приеме документов, необходимых для предоставления государственной услуги\" тестовое значение")
     public FormAddingGuPage enterListOfGroundsForRefusalAcceptDocuments() {
-        valueOfListOfGroundsForRefusalAcceptDocuments = values.getListOfGrounds();
+        valueOfListOfGroundsForRefusalAcceptDocuments = valuesOfGu.getListOfGrounds();
         listOfGroundsForRefusalAcceptDocumentsOfGuField.setValue(valueOfListOfGroundsForRefusalAcceptDocuments);
         return this;
     }
 
     @Step("Ввести в поле \"Перечень оснований для приостановления предоставления государственной услуги или отказа в предоставлении государственной услуги\" тестовое значение")
     public FormAddingGuPage enterListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices() {
-        valueOfListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices = values.getListOfGroundsForSuspension();
+        valueOfListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices = valuesOfGu.getListOfGroundsForSuspension();
         listOfGroundsForSuspensionOfProvisionOrRefusalPublicServicesOfGuField.setValue(valueOfListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices);
         return this;
     }
 
     @Step("Ввести в поле \"Размер платы, взимаемой с заявителя при предоставлении государственной услуги, и способы ее взимания\" тестовое значение")
     public FormAddingGuPage enterAmountOfFeeChargedToTheApplicant() {
-        valueOfAmountOfFeeChargedToTheApplicant = values.getAmountOfFeecharged();
+        valueOfAmountOfFeeChargedToTheApplicant = valuesOfGu.getAmountOfFeecharged();
         amountOfFeeChargedToTheApplicantOfGuField.setValue(valueOfAmountOfFeeChargedToTheApplicant);
         return this;
     }
 
     @Step("Ввести в поле \"Иные требования к предоставлению государственной услуги\" тестовое значение")
     public FormAddingGuPage enterOtherRequirements() {
-        valueOfOtherRequirements = values.getOtherRequirements();
+        valueOfOtherRequirements = valuesOfGu.getOtherRequirements();
         otherRequirementsOfGuField.setValue(valueOfOtherRequirements);
         return this;
     }
 
     @Step("Ввести в поле \"Срок предоставления государственной услуги\" срок в днях")
     public FormAddingGuPage enterServiceProvisionPeriod() {
-        valueOfServiceProvisionPeriod = values.getServiceProvisionPeriod();
+        valueOfServiceProvisionPeriod = valuesOfGu.getServiceProvisionPeriod();
         serviceProvisionPeriodOfGuField.setValue(valueOfServiceProvisionPeriod);
         return this;
     }
 
     @Step("Ввести в поле \"Перечень документов, необходимых для предоставления государственной услуги\" тестовое значение")
     public FormAddingGuPage enterRequiredListOfDocuments() {
-        valueOfRequiredListOfDocuments = values.getRequiredListOfDocuments();
+        valueOfRequiredListOfDocuments = valuesOfGu.getRequiredListOfDocuments();
         requiredListOfDocumentsOfGuField.setValue(valueOfRequiredListOfDocuments);
         return this;
     }
@@ -185,9 +181,9 @@ public class FormAddingGuPage {
     }
 
     @Step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги")
-    public FormAddingGuPage getListOfNameGuInDictionary() {
+    public FormAddingGuPage getListOfNameGuInDictionary(int httpStatusCode) {
         navigatorCdp2Steps
-                .getListOfNameGuInDictionary();
+                .getListOfNameGuInDictionary(httpStatusCode);
         return this;
     }
 

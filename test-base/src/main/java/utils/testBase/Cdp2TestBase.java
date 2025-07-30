@@ -27,6 +27,7 @@ public class Cdp2TestBase {
     public NavigatorCdp2Steps navigatorCdp2Steps = new NavigatorCdp2Steps();
     public NavigatorPage navigatorPage = new NavigatorPage();
 
+
     @BeforeAll
     static void setUp() {
         configureSelenide();

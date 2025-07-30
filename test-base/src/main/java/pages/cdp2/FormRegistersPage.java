@@ -9,6 +9,7 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static data.enums.MainPageCdp2.REGISTERS;
 import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class FormRegistersPage {
     private static final SelenideElement
@@ -22,7 +23,7 @@ public class FormRegistersPage {
     public FormRegistersPage openFormRegistersPage() {
         sidebarButtonInformationAndAnalytics.click();
         sidebarButtonToRegister.click();
-        titleOfRegisterPage.shouldHave(text(REGISTERS.toString()), ofSeconds(5));
+        titleOfRegisterPage.shouldHave(text(REGISTERS.toString()), ofSeconds(15));
         return this;
     }
 

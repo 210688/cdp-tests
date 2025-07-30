@@ -1,19 +1,20 @@
 package pages.cdp2;
 
-import api.steps.cdp2.NavigatorCdp2Steps;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
+import utils.testBase.Cdp2TestBaseForPages;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 import static config.ConfigHelper.getWebUrlNavigatorCdp2;
 import static java.time.Duration.ofSeconds;
+import static org.apache.http.HttpStatus.SC_OK;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 
-public class NavigatorPage {
-    public NavigatorCdp2Steps navigatorCdp2Steps = new NavigatorCdp2Steps();
+public class NavigatorPage extends Cdp2TestBaseForPages {
     private static final SelenideElement
             enterToNavigatorSearch = $(".home__main__item__icon.home__icon__navigator"),
             searchField = $("input[placeholder='Найти объекты']"),
@@ -77,7 +78,7 @@ public class NavigatorPage {
 
     @Step("Проверка справочника \"DICT_GU\" на наличие созданных госуслуг 'Госуслуга для автотестов' и их удаление")
     public NavigatorPage checkAndDeleteDictGuInForCreatedGu() {
-        if (navigatorCdp2Steps.checkCreatedGuInDictionary()) {
+        if (navigatorCdp2Steps.checkCreatedGuInDictionary(SC_OK)) {
             nameOfCreatedGuInDict.should(Condition.exist);
             deleteCreatedGu();
         }
@@ -86,7 +87,7 @@ public class NavigatorPage {
 
     @Step("Проверка справочника \"DICT_GF\" на наличие созданных госфункций 'Госфункция для автотестов' и их удаление")
     public NavigatorPage checkAndDeleteDictGfInForCreatedGf() {
-        if (navigatorCdp2Steps.checkCreatedGfInDictionary()) {
+        if (navigatorCdp2Steps.checkCreatedGfInDictionary(SC_OK)) {
             nameOfCreatedGfInDict.should(Condition.exist);
             deleteCreatedGf();
         }
@@ -95,7 +96,7 @@ public class NavigatorPage {
 
     @Step("Удаление созданной госуслуги 'Госуслуга для автотестов' из справочника \"DICT_GU\"")
     public NavigatorPage deleteCreatedGu() {
-        while (navigatorCdp2Steps.checkCreatedGuInDictionary()) {
+        while (navigatorCdp2Steps.checkCreatedGuInDictionary(SC_OK)) {
             while (nameOfCreatedGuInDict.exists()) {
                 nameOfCreatedGuInDict.click();
                 buttonDeleteElement.click();
@@ -109,7 +110,7 @@ public class NavigatorPage {
 
     @Step("Удаление созданной госфункции 'Госфункция для автотестов' из справочника \"DICT_GF\"")
     public NavigatorPage deleteCreatedGf() {
-        while (navigatorCdp2Steps.checkCreatedGfInDictionary()) {
+        while (navigatorCdp2Steps.checkCreatedGfInDictionary(SC_OK)) {
             while (nameOfCreatedGfInDict.exists()) {
                 nameOfCreatedGfInDict.click();
                 buttonDeleteElement.click();

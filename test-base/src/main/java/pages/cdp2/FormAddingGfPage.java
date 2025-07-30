@@ -1,9 +1,8 @@
 package pages.cdp2;
 
-import api.steps.cdp2.NavigatorCdp2Steps;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
-import utils.ValuesOfCreatedGfFields;
+import utils.testBase.Cdp2TestBaseForPages;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
@@ -12,9 +11,7 @@ import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 import static config.ConfigHelper.getFormAddingGfUrlCdp2;
 
-public class FormAddingGfPage {
-    ValuesOfCreatedGfFields values = new ValuesOfCreatedGfFields();
-    NavigatorCdp2Steps navigatorCdp2Steps = new NavigatorCdp2Steps();
+public class FormAddingGfPage extends Cdp2TestBaseForPages {
 
     private static final SelenideElement
 
@@ -51,7 +48,7 @@ public class FormAddingGfPage {
 
     @Step("Ввести в поле \"Наименование государственной (муниципальной) функции\" наименование \"Госфункция для автотестов\"")
     public FormAddingGfPage enterNameGf() {
-        gfNameField.setValue(values.getNameGf());
+        gfNameField.setValue(valuesOfGf.getNameGf());
         return this;
     }
 
@@ -64,28 +61,28 @@ public class FormAddingGfPage {
 
     @Step("Ввести в поле \"Перечень нормативных правовых актов, регулирующих исполнение государственной (муниципальную) функции\" тестовое значение")
     public FormAddingGfPage enterListOfRegulatoryLegalActsOfGfField() {
-        valueOfListOfRegulatoryLegalActs = values.getListOfRegulatoryLegalActs();
+        valueOfListOfRegulatoryLegalActs = valuesOfGf.getListOfRegulatoryLegalActs();
         listOfRegulatoryLegalActsOfGfField.setValue(valueOfListOfRegulatoryLegalActs);
         return this;
     }
 
     @Step("Ввести в поле \"Описание результата исполнения государственной (муниципальной) функции\" тестовое значение")
     public FormAddingGfPage enterResultExecutionOfGfField() {
-        valueOfResultExecution = values.getResultExecution();
+        valueOfResultExecution = valuesOfGf.getResultExecution();
         resultExecutionOfGfField.setValue(valueOfResultExecution);
         return this;
     }
 
     @Step("Ввести в поле \"Объекты в отношении которых применяются государственные (муниципальные) функции\" тестовое значение")
     public FormAddingGfPage enterObjectsInRelationToWhichStateFunctions() {
-        valueOfObjectsInRelationToWhichStateFunctions = values.getObjectsInRelationToWhichStateFunctions();
+        valueOfObjectsInRelationToWhichStateFunctions = valuesOfGf.getObjectsInRelationToWhichStateFunctions();
         objectsInRelationToWhichStateFunctionsOfGfField.setValue(valueOfObjectsInRelationToWhichStateFunctions);
         return this;
     }
 
     @Step("Ввести в поле \"Предмет государственной (муниципальной) функции\" тестовое значение")
     public FormAddingGfPage enterSubjectOfStateFunction() {
-        valueOfSubjectOfStateFunction = values.getSubjectOfStateFunction();
+        valueOfSubjectOfStateFunction = valuesOfGf.getSubjectOfStateFunction();
         subjectOfStateFunction.setValue(valueOfSubjectOfStateFunction);
         return this;
     }
@@ -125,9 +122,9 @@ public class FormAddingGfPage {
     }
 
     @Step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции")
-    public FormAddingGfPage getListOfNameGfInDictionary() {
+    public FormAddingGfPage getListOfNameGfInDictionary(int httpStatusCode) {
         navigatorCdp2Steps
-                .getListOfNameGfInDictionary();
+                .getListOfNameGfInDictionary(httpStatusCode);
         return this;
     }
 

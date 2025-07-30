@@ -12,7 +12,7 @@ import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
-import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class SidebarPage {
 
@@ -31,7 +31,7 @@ public class SidebarPage {
         log.info("Кликаем по пункту меню: {}", sidebarMenu.value());
         sidebarItems
                 .find(text(sidebarMenu.value()))
-                .should(visible, ofSeconds(15))
+                .should(visible, defaultTimeout())
                 .click();
         return this;
     }
@@ -42,7 +42,7 @@ public class SidebarPage {
         parentMenu
                 .sibling(0).$$("span.child-items__text")
                 .find(text(subMenuName.value()))
-                .shouldBe(visible, ofSeconds(15))
+                .shouldBe(visible, defaultTimeout())
                 .click();
         return this;
     }
@@ -51,25 +51,25 @@ public class SidebarPage {
     public SidebarPage shouldSeeMenuItem(Sidebar sidebarMenu) {
         sidebarItems
                 .find(text(sidebarMenu.value()))
-                .shouldBe(visible, ofSeconds(15));
+                .shouldBe(visible, defaultTimeout());
         return this;
     }
 
     @Step("Проверить наличие заголовка 'Возможности' ")
     public SidebarPage shouldVisibleActions() {
-        bsText.shouldHave(text("Возможности"), ofSeconds(15));
+        bsText.shouldHave(text("Возможности"), defaultTimeout());
         return this;
     }
 
     @Step("Проверить наличие кнопки 'Фильтр' ")
     public SidebarPage shouldVisibleButtonFilter() {
-        buttonFilter.shouldHave(text("Фильтр"), ofSeconds(15));
+        buttonFilter.shouldHave(text("Фильтр"), defaultTimeout());
         return this;
     }
 
     @Step("Проверить наличие кнопки 'Фильтр' ")
     public SidebarPage shouldVisibleButtonFavourites() {
-        buttonFavourites.shouldHave(text("Избранное"), ofSeconds(15));
+        buttonFavourites.shouldHave(text("Избранное"), defaultTimeout());
         return this;
     }
 }

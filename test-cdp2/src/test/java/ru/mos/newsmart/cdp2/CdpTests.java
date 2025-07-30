@@ -13,6 +13,7 @@ import utils.testBase.Cdp2TestBase;
 
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
+import static org.apache.http.HttpStatus.SC_OK;
 
 
 @Epic("ОАСИ")
@@ -93,7 +94,7 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldVisibleFormAddingGu()
                 .createTestGu()
                 .checkOfCreateGu()
-                .getListOfNameGuInDictionary();
+                .getListOfNameGuInDictionary(SC_OK);
         formGuRegisterPage
                 .openFormGuRegisterPage()
                 .shouldVisibleFormGuRegister()
@@ -115,7 +116,7 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldVisibleTitleOfCreatedGu()
                 .checkOfCreatedGuFields();
         navigatorCdp2Steps
-                .getListOfNameGuInDictionary();
+                .getListOfNameGuInDictionary(SC_OK);
         navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
@@ -124,7 +125,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openOfDictGuInSearchResult()
                 .checkAndDeleteDictGuInForCreatedGu();
         navigatorCdp2Steps
-                .checkGuIsAbsentInDictionary();
+                .checkGuIsAbsentInDictionary(SC_OK);
     }
 
     @Test
@@ -145,7 +146,7 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldVisibleFormAddingGf()
                 .createTestGf()
                 .checkOfCreateGf()
-                .getListOfNameGfInDictionary();
+                .getListOfNameGfInDictionary(SC_OK);
         formGfRegisterPage
                 .openFormGfRegisterPage()
                 .shouldVisibleFormGfRegister()
@@ -167,7 +168,7 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldVisibleTitleOfCreatedGf()
                 .checkOfCreatedGfFields();
         navigatorCdp2Steps
-                .getListOfNameGfInDictionary();
+                .getListOfNameGfInDictionary(SC_OK);
         navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
@@ -176,7 +177,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openOfDictGfInSearchResult()
                 .checkAndDeleteDictGfInForCreatedGf();
         navigatorCdp2Steps
-                .checkGfIsAbsentInDictionary();
+                .checkGfIsAbsentInDictionary(SC_OK);
     }
 
     @Test

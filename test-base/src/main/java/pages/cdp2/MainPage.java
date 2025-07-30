@@ -3,7 +3,10 @@ package pages.cdp2;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
+import utils.testBase.Cdp2TestBase;
+import utils.testBase.Cdp2TestBaseForPages;
 
+import java.time.Duration;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -19,10 +22,11 @@ import static com.codeborne.selenide.Selenide.$$;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
-public class MainPage {
-    FormRegistersPage formRegistersPage = new FormRegistersPage();
-    FormActionsPage formActionsPage = new FormActionsPage();
+public class MainPage extends Cdp2TestBaseForPages{
+
 
     private static final SelenideElement
             welcomeMessage = $(".bs-text-ex"),
@@ -49,7 +53,7 @@ public class MainPage {
 
     @Step("Проверить приветственное сообщение после успешной авторизации")
     public MainPage checkVisibleMessageForTestUser() {
-        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь !"), ofSeconds(25));
+        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь !"), ofSeconds(15));
         return this;
     }
 
@@ -58,7 +62,7 @@ public class MainPage {
         ElementsCollection elements = $$(".nav-item__text")
                 .shouldHave(
                         texts("Главная", "Госуслуги и функции", "Информация и аналитика"),
-                        ofSeconds(30)
+                        ofSeconds(15)
                 );
 
         elements.asFixedIterable().forEach(element -> element.shouldBe(visible));
@@ -75,7 +79,7 @@ public class MainPage {
         return this;
     }
 
-    @Step("Проверить отображение на главной странице блок с системными ссылками")
+    @Step("Проверить отображение на главной странице блока с системными ссылками")
     public MainPage checkSystemLinkBlockOfMainPage() {
         systemLinkBlock.$$("a").findBy(attribute("href", SPS_UP.toString()));
         systemLinkBlock.$$("a").findBy(attribute("href", MAYORS_PORTAL.toString()));
