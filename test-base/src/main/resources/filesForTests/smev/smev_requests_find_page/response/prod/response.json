@@ -1,47 +1,47 @@
 {
-                  "id": "f6a45c0e-e739-4f92-92d9-e4109d51623c",
-                  "requestNumber": "BR-BUS-00000-4367380",
-                  "requestType": "getEgrnExtractRealtyZU_14267_00",
-                  "requestName": "Выписка из ЕГРН об объекте недвижимости (ЗУ) (1.2.2)",
-                  "requestSubject": "Земельные участки",
-                  "documentTypeCode": "14267",
-                  "busMessageId": 46108885,
-                  "serviceNumber": "0001-9000120-107301-00014278/25",
-                  "taskNumber": "0001-9000120-107301-00014278/25/2",
-                  "guCode": "107301",
-                  "ochdFolderGuid": "6a32d141-bbb0-45e7-91df-839acc1aa34d",
-                  "ochdBrFolderGuid": "419734bf-2cd0-4773-9a4d-d45146833c84",
-                  "requestDate": "2025-07-18T13:27:53.949",
-                  "orgProfile": "RINRIF",
-                  "includeBinaryView": true,
-                  "responseDate": "2025-07-18T13:42:01.620888",
-                  "statusCode": 1004,
-                  "statusDescription": "Получен ответ из ФОИВ/ОИВ по запросу документа. Завершение обработки",
-                  "responseOchdPosted": true,
-                  "requestParameters": [
-                      {
-                          "name": "dataAction",
-                          "description": "Тип запроса",
-                          "value": "extractDataAction",
-                          "valueDescription": "Запрос на предоставление данных по объекту недвижимости"
-                      },
-                      {
-                          "name": "extractDataType",
-                          "description": "Вид запрашиваемых сведений по объекту недвижимости",
-                          "value": "extractRealty",
-                          "valueDescription": "Выписка из Единого государственного реестра объектов недвижимости об объекте недвижимости"
-                      },
-                      {
-                          "name": "objectTypeCode",
-                          "description": "Вид объекта недвижимости",
-                          "value": "002001001000",
-                          "valueDescription": "Земельный участок"
-                      },
-                      {
-                          "name": "cadastralNumber",
-                          "description": "Кадастровый номер",
-                          "value": "50:27:0030321:217"
-                      }
-                  ]
-              }
-          ]
+  "id": "f6a45c0e-e739-4f92-92d9-e4109d51623c",
+  "requestNumber": "BR-BUS-00000-4367380",
+  "requestType": "getEgrnExtractRealtyZU_14267_00",
+  "requestName": "Выписка из ЕГРН об объекте недвижимости (ЗУ) (1.2.2)",
+  "requestSubject": "Земельные участки",
+  "documentTypeCode": "14267",
+  "busMessageId": 46108885,
+  "serviceNumber": "0001-9000120-107301-00014278/25",
+  "taskNumber": "0001-9000120-107301-00014278/25/2",
+  "guCode": "107301",
+  "ochdFolderGuid": "6a32d141-bbb0-45e7-91df-839acc1aa34d",
+  "ochdBrFolderGuid": "419734bf-2cd0-4773-9a4d-d45146833c84",
+  "requestDate": "2025-07-18T13:27:53.949",
+  "orgProfile": "RINRIF",
+  "includeBinaryView": true,
+  "responseDate": "2025-07-18T13:42:01.620888",
+  "statusCode": 1004,
+  "statusDescription": "Получен ответ из ФОИВ/ОИВ по запросу документа. Завершение обработки",
+  "responseOchdPosted": true,
+  "requestParameters": [
+    {
+      "name": "dataAction",
+      "description": "Тип запроса",
+      "value": "extractDataAction",
+      "valueDescription": "Запрос на предоставление данных по объекту недвижимости"
+    },
+    {
+      "name": "extractDataType",
+      "description": "Вид запрашиваемых сведений по объекту недвижимости",
+      "value": "extractRealty",
+      "valueDescription": "Выписка из Единого государственного реестра объектов недвижимости об объекте недвижимости"
+    },
+    {
+      "name": "objectTypeCode",
+      "description": "Вид объекта недвижимости",
+      "value": "002001001000",
+      "valueDescription": "Земельный участок"
+    },
+    {
+      "name": "cadastralNumber",
+      "description": "Кадастровый номер",
+      "value": "50:27:0030321:217"
+    }
+  ]
+}
+]

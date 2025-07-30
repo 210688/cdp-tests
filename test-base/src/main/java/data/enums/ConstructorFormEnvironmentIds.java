@@ -11,7 +11,7 @@ public class ConstructorFormEnvironmentIds {
                     "ADD_DICT_BUTTON_AND_REPORT", 5334
             ),
             "PREPROD", Map.of(
-                    "DICT_ID", 2027,
+                    "DICT_ID", 2083,
                     "DICT_NUMERATION", 2026,
                     "DICT_LIMIT_CHARACTER", 2028,
                     "ADD_DICT_BUTTON_AND_REPORT", 2042,
