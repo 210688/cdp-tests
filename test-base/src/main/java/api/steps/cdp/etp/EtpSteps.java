@@ -12,6 +12,7 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.MSGLOG_ENDPOINT;
 import static data.endpoints.EtpEndpoint.*;
+import static data.endpoints.MdmEndpoint.MDM_LOG_DOC_ID_DOC_TYPE_SORT;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -163,6 +164,20 @@ public class EtpSteps {
         return step("Получить описание типа документа \"PGU-STATUS-V60\" по сервису \"ETP\"", () -> {
             Response response = givenServiceUser()
                     .get(ETP_DOCUMENT_TYPES_PGU_STATUS_V60.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getLogRecordsOfDocumentVirtualEntityOfCertainType(String anyDocumentTypeCode, String docId,
+                                                                             String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности определенного типа", () -> {
+            String url = String.format("%s%s/%s/%s/", ETP_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
+            Response response = givenServiceUser()
+                    .get(url)
                     .then()
                     .extract()
                     .response();

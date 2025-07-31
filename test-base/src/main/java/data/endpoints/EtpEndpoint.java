@@ -10,6 +10,7 @@ public enum EtpEndpoint {
     ETP_CRUD_UPDATE_ID("app/sys/etp/crud/update/"),
     ETP_CRUD_PATCH_ID("app/sys/etp/crud/patch/"),
     ETP_DOCUMENT_TYPES_PGU_STATUS_V60("/app/sys/etp/documentTypes/PGU-STATUS-V60"),
+    ETP_LOG_DOC_ID("app/sys/etp/log/"),
     ETP_ENDPOINT( "app/sys/etp");
 
     private final String url;
