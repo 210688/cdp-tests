@@ -608,8 +608,11 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить записи лога документа типа \"USER\"")
     @Description("Проверить, что получаем записи лога документа типа \"USER\"")
-    void getLogEntriesOfDocumentTypeUser() {
-        UsersCountApiSteps.getLogEntriesOfDocumentTypeUser("test_regression", "USER", "ASC", SC_OK);
+    void getLogEntriesOfDocumentTypeUser() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_LOG_DOC_ID_DOC_TYPE_SORT_RESPONSE"));
+        Response response = UsersCountApiSteps.getLogEntriesOfDocumentTypeUser("test_regression", "USER", "ASC", SC_OK);
+        checkJsonEquality("Проверить, что получаем записи лога документа типа \"USER\"",
+                expectedResponse, response);
     }
 }
 
