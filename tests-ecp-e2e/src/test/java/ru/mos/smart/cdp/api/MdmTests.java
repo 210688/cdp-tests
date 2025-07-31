@@ -599,6 +599,18 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем имена областей кэш",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24000")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить записи лога документа типа \"USER\"")
+    @Description("Проверить, что получаем записи лога документа типа \"USER\"")
+    void getLogEntriesOfDocumentTypeUser() {
+        UsersCountApiSteps.getLogEntriesOfDocumentTypeUser("test_regression", "USER", "ASC", SC_OK);
+    }
 }
 
 

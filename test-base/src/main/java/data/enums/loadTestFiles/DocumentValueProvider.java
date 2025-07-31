@@ -374,6 +374,7 @@ public class DocumentValueProvider {
         stageValues.put("BPM_MY_TASKS_IDS_RESPONSE", "filesForTests/bpm/bpm_my_tasks_ids/stage/response.json");
         stageValues.put("BPM_JAVA_DELEGATE_RESPONSE", "filesForTests/bpm/bpm_java_delegate/response.json");
         stageValues.put("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE", "filesForTests/bpm/bpm_java_delegate_listeners/response.json");
+        stageValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_RESPONSE", "filesForTests/mdm/mdm_log/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -729,6 +730,7 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_MY_TASKS_IDS_RESPONSE", "filesForTests/bpm/bpm_my_tasks_ids/preprod/response.json");
         preProdValues.put("BPM_JAVA_DELEGATE_RESPONSE", "filesForTests/bpm/bpm_java_delegate/response.json");
         preProdValues.put("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE", "filesForTests/bpm/bpm_java_delegate_listeners/response.json");
+        preProdValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_RESPONSE", "filesForTests/mdm/mdm_log/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1047,6 +1049,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_MY_TASKS_IDS_RESPONSE", "filesForTests/bpm/bpm_my_tasks_ids/prod/response.json");
         prodValues.put("BPM_JAVA_DELEGATE_RESPONSE", "filesForTests/bpm/bpm_java_delegate/response.json");
         prodValues.put("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE", "filesForTests/bpm/bpm_java_delegate_listeners/response.json");
+        prodValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_RESPONSE", "filesForTests/mdm/mdm_log/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
