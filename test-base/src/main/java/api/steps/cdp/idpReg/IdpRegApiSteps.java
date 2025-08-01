@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.Endpoints.IDP_REG_API_V1_ACQUIRE;
 import static data.endpoints.Endpoints.IDP_REG_FIRST_LOGIN_FLOW;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -28,6 +29,18 @@ public class IdpRegApiSteps {
             JsonNode expectedJson = mapper.readTree(expectedResponse);
             JsonNode actualJson = mapper.readTree(response.asString());
             assertEquals(expectedJson, actualJson);
+        });
+    }
+
+    public static Response getProfile(int httpStatusCode) {
+        return step("Получить профиль", () -> {
+            Response response = givenServiceUser()
+                    .post(IDP_REG_API_V1_ACQUIRE.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 }
