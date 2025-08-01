@@ -640,5 +640,18 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getLogEntriesOfDocumentTypeUser(String docId, String docType, String sort, int httpStatusCode) {
+        return step("Получить записи лога документа типа \"USER\"", () -> {
+            String url = String.format("%s%s/%s/%s/", MDM_LOG_DOC_ID_DOC_TYPE_SORT.getUrl(), docId, docType, sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

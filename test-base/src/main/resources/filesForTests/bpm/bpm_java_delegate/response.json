@@ -1,0 +1,176 @@
+[
+  {
+    "delegateClassName": "ru.reinform.cdp.libs.delegate.DueDateJavaDelegate",
+    "delegateDescription": "Вычисление даты исполнения.",
+    "delegateParameters": [
+      {
+        "parameterName": "shiftDuration",
+        "parameterDescription": "смещение относительно текущего времени",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "resultVarName",
+        "parameterDescription": "имя переменной для сохранения результата",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      }
+    ]
+  },
+  {
+    "delegateClassName": "ru.reinform.cdp.libs.delegate.OtherPIsJavaDelegate",
+    "delegateDescription": "Проверка уникальности экземпляра БП по набору переменных.",
+    "delegateParameters": [
+      {
+        "parameterName": "keyVarNames",
+        "parameterDescription": "переменные, по которым идет поиск дубликатов",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "resultVarName",
+        "parameterDescription": "имя переменной для сохранения результата проверки уникальности (если не задано, то наличие дубликатов приводит к генерации исключения)",
+        "parameterRequired": null,
+        "parameterDefaultValue": null
+      }
+    ]
+  },
+  {
+    "delegateClassName": "ru.reinform.cdp.libs.delegate.SendMailByLoginJavaDelegate",
+    "delegateDescription": "Отправка письма по логину пользователя.",
+    "delegateParameters": [
+      {
+        "parameterName": "subject",
+        "parameterDescription": "тема письма",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "body",
+        "parameterDescription": "текст письма",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "sendToLogin",
+        "parameterDescription": "логин адресата письма",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "suppressLoginErrors",
+        "parameterDescription": "флаг игнорирования ошибочных логинов без генерации исключения",
+        "parameterRequired": null,
+        "parameterDefaultValue": "false"
+      }
+    ]
+  },
+  {
+    "delegateClassName": "ru.reinform.cdp.libs.delegate.SendMailJavaDelegate",
+    "delegateDescription": "Отправка письма по адресу.",
+    "delegateParameters": [
+      {
+        "parameterName": "subject",
+        "parameterDescription": "тема письма",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "body",
+        "parameterDescription": "текст письма",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "sendToEmail",
+        "parameterDescription": "e-mail адресата письма",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "sendToFio",
+        "parameterDescription": "ФИО адресата",
+        "parameterRequired": null,
+        "parameterDefaultValue": null
+      }
+    ]
+  },
+  {
+    "delegateClassName": "ru.reinform.cdp.libs.delegate.SendMailsByLoginsJavaDelegate",
+    "delegateDescription": "Рассылка писем по логинам пользователей.",
+    "delegateParameters": [
+      {
+        "parameterName": "subject",
+        "parameterDescription": "тема письма",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "body",
+        "parameterDescription": "текст письма",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "sendToLogins",
+        "parameterDescription": "логины адресатов письма (список через запятую, или JSON-представление массива логинов)",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "suppressLoginErrors",
+        "parameterDescription": "флаг игнорирования ошибочных логинов без генерации исключения",
+        "parameterRequired": null,
+        "parameterDefaultValue": "false"
+      }
+    ]
+  },
+  {
+    "delegateClassName": "ru.reinform.cdp.libs.delegate.SendMailsJavaDelegate",
+    "delegateDescription": "Рассылка писем по адресам",
+    "delegateParameters": [
+      {
+        "parameterName": "subject",
+        "parameterDescription": "тема письма",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "body",
+        "parameterDescription": "текст письма",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "sendTo",
+        "parameterDescription": "адресаты письма (список e-mailов через запятую, или JSON-представление массива PersonalAddress)",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      }
+    ]
+  },
+  {
+    "delegateClassName": "ru.reinform.cdp.libs.delegate.StarterJavaDelegate",
+    "delegateDescription": "Запуск следующего бизнес-процесса.",
+    "delegateParameters": [
+      {
+        "parameterName": "nextProcessDefinitionKey",
+        "parameterDescription": "ключ запускаемого бизнес-процесса",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "extraProperties",
+        "parameterDescription": "дополнительно передаваемые параметры (ассоциативный массив [имя параметра : значение параметра])",
+        "parameterRequired": null,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "resultVarName",
+        "parameterDescription": "имя перменной для сохранения идентификатора запущенного экземпляра бизнес-процесса",
+        "parameterRequired": null,
+        "parameterDefaultValue": null
+      }
+    ]
+  }
+]
