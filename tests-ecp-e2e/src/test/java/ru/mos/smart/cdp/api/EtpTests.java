@@ -172,7 +172,7 @@ public class EtpTests {
 
     @Test
     @AllureId("24109")
-    @Owner("Kozlov")
+    @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
     @DisplayName("Получить записи лога документа/виртуальной сущности типа \"STATUS-FOR-PGU-V61\"")
@@ -187,7 +187,7 @@ public class EtpTests {
 
     @Test
     @AllureId("24246")
-    @Owner("Kozlov")
+    @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
     @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором")
