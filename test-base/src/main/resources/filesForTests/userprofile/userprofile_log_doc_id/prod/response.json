@@ -1,14 +1,15 @@
 {
-    "id": "8d46f6b7-aba7-4214-a5cd-e176407b09e6",
+    "id": "6c4a55d1-fe8c-4540-8520-915d82e3151f",
     "idDoc": "01869f71-ee40-4236-bf61-8f49c3390c6b",
     "docType": "USERPROFILE",
-    "dateEdit": "2020-04-01T14:16:16.594",
-    "userName": "klinkov_vb",
-    "jsonOnInsert": {
-      "id": "01869f71-ee40-4236-bf61-8f49c3390c6b",
-      "userprofile": {
-        "login": "klinkov_vb",
-        "documentId": "01869f71-ee40-4236-bf61-8f49c3390c6b"
+    "dateEdit": "2020-09-22T20:09:37.585",
+    "userName": "serviceuser",
+    "jsonPatch": [
+      {
+        "op": "add",
+        "path": "/userprofile/departmentCode",
+        "value": "GOSUDARSTVENNOE_BYUDZHETNOE_UCHREZHDENIE_GORODA_MOSKVYGLAVNOE_ARKHITEKTURNO-PLANIROVOCHNOE_UPRAVLENIE_MOSKOMARKHITEKTURY"
       }
-    }
+    ],
+    "notes": "RIF-3116: Script 2. Update department code by ldap person"
   }

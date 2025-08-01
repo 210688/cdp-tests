@@ -1061,7 +1061,7 @@ public class DocumentValueProvider {
         prodValues.put("ETP_LOG_DOC_ID", "707cc013-07c9-4ef4-a5e6-d4f1df12d30d");
         prodValues.put("ETP_LOG_DOC_ID_RESPONSE", "filesForTests/etp/etp_log_doc_id/prod/response.json");
         prodValues.put("USERPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/userprofile/userprofile_log_doc_id/prod/response.json");
-        prodValues.put("USERPROFILE_LOG_DOC_ID", "8d46f6b7-aba7-4214-a5cd-e176407b09e6");
+        prodValues.put("USERPROFILE_LOG_DOC_ID", "6c4a55d1-fe8c-4540-8520-915d82e3151f");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
