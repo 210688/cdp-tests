@@ -11,4 +11,6 @@
         "documentId": "19788b39-4494-4ce1-bb53-faa6b29d5e31",
         "departmentCode": "OKL"
       }
-    }
+    },
+    "notes": "Создание профиля нового пользователя LDAP"
+  }

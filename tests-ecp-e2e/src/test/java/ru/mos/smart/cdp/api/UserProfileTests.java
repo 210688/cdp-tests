@@ -356,7 +356,7 @@ public class UserProfileTests {
                 expectedResponse,
                 response,
                 "id",
-                getDocumentValue("USERPROFILE_DOC_ID"));
+                getDocumentValue("USERPROFILE_LOG_DOC_ID"));
     }
 
     @Test
