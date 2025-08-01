@@ -150,4 +150,52 @@ public class BpmTests {
                 expectedResponse,
                 response);
     }
+
+    @Test
+    @AllureId("23876")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить идентификаторы текущих задач")
+    @Description("Проверить, что получаем идентификаторы текущих задач")
+    void getCurrentTaskIds() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_MY_TASKS_IDS_RESPONSE"));
+        Response response = BpmApiSteps.getCurrentTaskIds(SC_OK);
+        checkJsonEquality("Проверить, что получаем идентификаторы текущих задач",
+                expectedResponse,
+                response);
+    }
+
+    @Test
+    @AllureId("23912")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить доступные java-делегаты в сервисных задачах")
+    @Description("Проверить, что получаем доступные java-делегаты в сервисных задачах")
+    void getAvailableJavaDelegatesInServiceTasks() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_JAVA_DELEGATE_RESPONSE"));
+        Response response = BpmApiSteps.getAvailableJavaDelegatesInServiceTasks(SC_OK);
+        checkJsonEquality("Проверить, что получаем доступные java-делегаты в сервисных задачах",
+                expectedResponse,
+                response);
+    }
+
+    @Test
+    @AllureId("23913")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить доступные обработчиков событий в сервисных задачах")
+    @Description("Проверить, что получаем доступные обработчиков событий в сервисных задачах")
+    void getAvailableEventHandlersInServiceTasks() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE"));
+        Response response = BpmApiSteps.getAvailableEventHandlersInServiceTasks(SC_OK);
+        checkJsonEquality("Проверить, что получаем доступные обработчиков событий в сервисных задачах",
+                expectedResponse,
+                response);
+    }
 }

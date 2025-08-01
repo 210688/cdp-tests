@@ -1,0 +1,71 @@
+{
+  "name": "publish",
+  "description": "Информация по процессам публикации",
+  "isComplex": true,
+  "arity": "1-1",
+  "attributes": [
+    {
+      "name": "documentID",
+      "description": "Системный идентификатор документа",
+      "isComplex": false,
+      "arity": "1-1",
+      "type": "string"
+    },
+    {
+      "name": "catalogSupplier",
+      "description": "Код источника для входящих данных",
+      "isComplex": false,
+      "arity": "1-1",
+      "type": "string"
+    },
+    {
+      "name": "catalogRecipient",
+      "description": "Код источника для исходящих данных",
+      "isComplex": false,
+      "arity": "1-1",
+      "type": "string"
+    },
+    {
+      "name": "catalogCode",
+      "description": "Код каталога",
+      "isComplex": false,
+      "arity": "1-1",
+      "type": "int"
+    },
+    {
+      "name": "catalogName",
+      "description": "Наименование каталога",
+      "isComplex": false,
+      "arity": "1-1",
+      "type": "string"
+    },
+    {
+      "name": "userGroup",
+      "description": "Группа пользователей",
+      "isComplex": false,
+      "arity": "1-1",
+      "type": "string"
+    },
+    {
+      "name": "entryIds",
+      "description": "Список идентификаторов записей каталога",
+      "isComplex": false,
+      "arity": "1-unbounded",
+      "type": "string"
+    },
+    {
+      "name": "publishProcessId",
+      "description": "Ид процесса публикации",
+      "isComplex": false,
+      "arity": "0-1",
+      "type": "string"
+    },
+    {
+      "name": "completed",
+      "description": "Завершен процесса публикации",
+      "isComplex": false,
+      "arity": "0-1",
+      "type": "boolean"
+    }
+  ]
+}

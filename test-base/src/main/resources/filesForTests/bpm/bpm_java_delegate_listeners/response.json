@@ -1,0 +1,79 @@
+[
+  {
+    "listenerClassName": "org.activiti.engine.impl.bpmn.listener.ScriptTaskListener",
+    "listenerDescription": "Стандартный обработчик событий groovy-скриптом.",
+    "listenerParameters": [
+      {
+        "parameterName": "language",
+        "parameterDescription": "язык скрипта (groovy)",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "script",
+        "parameterDescription": "исполняемый groovy-скрипт",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      }
+    ]
+  },
+  {
+    "listenerClassName": "ru.reinform.cdp.libs.listener.ApprovalListener",
+    "listenerDescription": "Обработка событий создания и завершения отдельного шага согласования (назначается на события create/complete или all).",
+    "listenerParameters": [
+      {
+        "parameterName": "approvalApprovedVarName",
+        "parameterDescription": "имя булевской переменной с результатом шага согласования",
+        "parameterRequired": null,
+        "parameterDefaultValue": "ApprovalApprovedVar"
+      },
+      {
+        "parameterName": "approvalRegistryVarName",
+        "parameterDescription": "имя переменной с результатами согласования (ассоциативный массив [логин : результат согласования])",
+        "parameterRequired": null,
+        "parameterDefaultValue": "ApprovalRegistryVar"
+      },
+      {
+        "parameterName": "approvalUserVarName",
+        "parameterDescription": "имя переменной с логином текущего согласованта",
+        "parameterRequired": null,
+        "parameterDefaultValue": "ApprovalUserVar"
+      }
+    ]
+  },
+  {
+    "listenerClassName": "ru.reinform.cdp.libs.listener.AssignListener",
+    "listenerDescription": "Расчет ответственного исполнителя (или списка кандидатов в исполнители) задачи (назначается на событие create).",
+    "listenerParameters": [
+      {
+        "parameterName": "logicalOperation",
+        "parameterDescription": "логическая операция (AND, OR) объединения списка групп поля Candidate groups при расчете исполнителей",
+        "parameterRequired": null,
+        "parameterDefaultValue": null
+      }
+    ]
+  },
+  {
+    "listenerClassName": "ru.reinform.cdp.libs.listener.DueDateListener",
+    "listenerDescription": "Расчет срока исполнения задачи (назначается на событие create).",
+    "listenerParameters": null
+  },
+  {
+    "listenerClassName": "ru.reinform.cdp.libs.listener.NotifyListener",
+    "listenerDescription": "Уведомление ответственного исполнителя (или кандидатов в исполнители) о поступлении задачи (назначается на события create, assignment). В цепочке событий должно располагаться ниже расчета сроков и исполнителей.",
+    "listenerParameters": [
+      {
+        "parameterName": "notifyWhom",
+        "parameterDescription": "тип нотификации: [notifyAssignee, notifyUserCandidates, notifyAllCandidates, notifyAssigneeOrUserCandidates, notifyAssigneeOrAllCandidates]",
+        "parameterRequired": true,
+        "parameterDefaultValue": null
+      },
+      {
+        "parameterName": "suppressLoginErrors",
+        "parameterDescription": "флаг игнорирования ошибочных логинов без генерации исключения",
+        "parameterRequired": null,
+        "parameterDefaultValue": "false"
+      }
+    ]
+  }
+]

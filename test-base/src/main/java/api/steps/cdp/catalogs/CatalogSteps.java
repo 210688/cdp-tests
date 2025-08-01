@@ -725,4 +725,30 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getXsdSchemaDescriptionInJsonFormatByDocumentType(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить описание xsd-схемы в json-формате по типу документа", () -> {
+            String url = String.format("%s/", CATALOGS_SCHEMA_JSON_REPRESENTATION.getUrl() + anyDocumentTypeCode);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getJsonExampleBySchemaName(String xsdSchemaName , int httpStatusCode) {
+        return step("Получить json-пример по имени схемы", () -> {
+            String url = String.format("%s/", CATALOGS_SCHEMA_BY_XSD.getUrl() + xsdSchemaName );
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
