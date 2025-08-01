@@ -16,6 +16,7 @@ import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
+import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -369,6 +370,41 @@ public class ConstructorFormSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static Response returnDictionaryNumbering(String formId, int httpStatusCode) {
+        Integer externalDictId = getId("DICTIONARY_ID_NUMBERING");
+        Integer saveAsDict = getId("TEST_DICTIONARY_ID");
+        return step("Возвращение нумерации в справочнике", () -> {
+            try {
+                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlNewValue(formId);
+                String template = readStringFromFile(getDocumentValueCF("NUMBERING"));
+
+                String filledJson = template
+                        .replace("\"dictionaryId\": \"__EXTERNAL_DICTIONARY__\"",
+                                "\"dictionaryId\": \"" + externalDictId + "\"")
+                        .replace("\"id\": \"_SAVE_AS_DICT_\"",
+                                "\"id\": \"" + saveAsDict + "\"");
+
+                ObjectMapper mapper = new ObjectMapper();
+                JsonNode jsonNode = mapper.readTree(filledJson);
+
+
+                Response response = givenServiceUserCdpV2()
+                        .body(filledJson)
+                        .post(url)
+                        .then()
+                        .log().all()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
         });
     }
 

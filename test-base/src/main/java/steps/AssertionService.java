@@ -176,6 +176,23 @@ public class AssertionService {
         });
     }
 
+    public static void verifyAreRowsColumnsNamesHidden(Response response, String stepName, boolean expectedValue) {
+        step(stepName, () -> {
+            Boolean actualValueView = response.jsonPath().getBoolean("view.areRowsColumnsNamesHidden");
+            assertThat(actualValueView)
+                    .as("Поле 'view.areRowsColumnsNamesHidden' должно присутствовать в ответе и быть " + expectedValue)
+                    .isNotNull()
+                    .isEqualTo(expectedValue);
+
+            // Проверка jsonData.viewSettings.views[0].areRowsColumnsNamesHidden
+            Boolean actualValueViewSettings = response.jsonPath().getBoolean("viewSettings.views[0].areRowsColumnsNamesHidden");
+            assertThat(actualValueViewSettings)
+                    .as("Поле 'viewSettings.views[0].areRowsColumnsNamesHidden' должно присутствовать в ответе и быть " + expectedValue)
+                    .isNotNull()
+                    .isEqualTo(expectedValue);
+        });
+    }
+
     public static void checkDictionarySizeAndContents(@Param(mode = HIDDEN) DictionaryModel actualElementDictionary,
                                                       List<String> expectedNames, int expectedCount) {
 
