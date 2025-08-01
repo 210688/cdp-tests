@@ -9,7 +9,7 @@ public enum ConstructorFormEndpoint {
     DELETE_FOLDER_ENDPOINT("app/cdpmain/repository/api/MetaObjects/"),
     DICTIONARY_ENDPOINT("/dictionaries/v1/%s/values"),
     SAVE_OBJECT_MODEL_DICTIONARY("dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"),
-    SAVE_OBJECT_ENDPOINT("app/cdpmain/dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"),
+    SAVE_OBJECT_ENDPOINT("dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"),
     FORM_MODEL_ENDPOINT("cards/api/FormModel/%s"),
     GEt_OBJECT_ID_ENDPOINT("cards/api/ClientCards/GetObject?id=%s"),
     GET_INSTANCE_ID_ENDPOINT("app/cdpmain/engine/api/Pivot/GetPivotInstanceWithOptions?id=%s"),
