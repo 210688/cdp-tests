@@ -1,4 +1,5 @@
 import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Component;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FormDto;
@@ -9,22 +10,27 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import utils.FileDownloadManager;
 
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Stream;
 
+import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static helpers.DataValueProvider.getDataValues;
 import static helpers.constructorForm.FormHelpers.createTestDictionary;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
-import static steps.AssertionService.checkContainsPermission;
-import static steps.AssertionService.checkUserData;
+import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.JsonUtils.checkingJsonResponseFromServer;
+import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 public class ConstructorFormTests{
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
@@ -136,6 +142,58 @@ public class ConstructorFormTests{
         List<PermissionsDtoItem> responseItems = getUserAccessRightToTheObject(String.valueOf(dictionaryId), 200);
         checkContainsPermission(responseItems, "ecp_autotests", "All");
         deleteAllAccessToObject(String.valueOf(dictionaryId), 200);
+    }
+
+    @ParameterizedTest(name = "Заполнение факта {0}")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение показателя")
+    @AllureId("21616")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
+    @MethodSource("dataProvider")
+    void testAddDataInIndicatorWithSave(String testName, List<Object> data) {
+        String instanceId = getPivotInstanceIdFormCF("INDICATOR_ID", 200);
+
+        List<ColumnData> payload = List.of(
+                new ColumnData()
+                        .setColumn(1)
+                        .setRowsDataIndices(List.of(0))
+                        .setData(data)
+        );
+
+        Response response = addFillFact(payload, instanceId, 200);
+        checkHasChangesTrue(response, "Проверка hasChanges = true для данных: " + data);
+    }
+
+    static Stream<Arguments> dataProvider() {
+        return Stream.of(
+                Arguments.of("Строка", List.of("Элемент")),
+                Arguments.of("Вещественное число", List.of(784126)),
+                Arguments.of("Целое число", List.of(5)),
+                Arguments.of("Дата", List.of("2025-07-10T00:00:00.000")),
+                Arguments.of("Логический флаг", List.of(true)),
+                Arguments.of("Длинный текст", List.of("Длинный текст"))
+        );
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение отчета")
+    @Component("Нумерация")
+    @AllureId("20716")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @DisplayName("Возврат нумерации")
+    @Description("Проверить, что нумерация возвращается")
+    void checkReturnNumberingDictionaryTest() {
+        Integer id = getId("DICTIONARY_ID_NUMBERING");
+        String dictionaryId = String.valueOf(id);
+
+        Response response = returnDictionaryNumbering(dictionaryId, 200);
+        verifyAreRowsColumnsNamesHidden(response, "Проверить, что поле 'areRowsColumnsNamesHidden' в ответе 'true' ", true);
     }
 }
 
