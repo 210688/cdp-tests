@@ -155,7 +155,12 @@ public class ConstructorFormTests{
     @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
     @MethodSource("dataProvider")
     void testAddDataInIndicatorWithSave(String testName, List<Object> data) {
-        String instanceId = getPivotInstanceIdFormCF("INDICATOR_ID", 200);
+        FormDto createdDictionary = createTestDictionary();
+        int dictionaryId = createdDictionary.getId();
+        String code = createdDictionary.getCode();
+        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
+
+        String instanceId = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
 
         List<ColumnData> payload = List.of(
                 new ColumnData()
