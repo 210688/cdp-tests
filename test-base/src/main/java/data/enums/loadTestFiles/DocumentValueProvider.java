@@ -341,7 +341,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/stage/response.json");
         stageValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/stage/response.json");
         stageValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
-        stageValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
+        stageValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response/response.json");
         stageValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         stageValues.put("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE", "filesForTests/mdm/mdm_v2_users_user/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v1_users_user_login/stage/response.json");
@@ -368,6 +368,10 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_SPECS_RESPONSE", "filesForTests/catalogs/catalog_specs/stage/response.json");
         stageValues.put("CATALOGS_ALL_ID", "filesForTests/catalogs/catalogs_all_id/response.json");
         stageValues.put("MDM_API_V1_TIME_TABLE_RESPONSE", "filesForTests/mdm/mdm_api_v1_time_table/response.json");
+        stageValues.put("CATALOGS_SCHEMA_JSON_REPRESENTATION_RESPONSE", "filesForTests/catalogs/shema_json/response.json");
+        stageValues.put("MDM_CACHE_NAMES_RESPONSE", "filesForTests/mdm/mdm_cache_names/stage/response.json");
+        stageValues.put("CATALOGS_SCHEMA_BY_XSD_RESPONSE", "filesForTests/catalogs/catalogs_schema_by_xsd/stage/response.json");
+        stageValues.put("BPM_MY_TASKS_IDS_RESPONSE", "filesForTests/bpm/bpm_my_tasks_ids/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -689,7 +693,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/preprod/response.json");
         preProdValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/preprod/response.json");
         preProdValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
-        preProdValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
+        preProdValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response/response.json");
         preProdValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         preProdValues.put("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE", "filesForTests/mdm/mdm_v2_users_user/preprod/response.json");
         preProdValues.put("MDM_API_V1_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v1_users_user_login/preprod/response.json");
@@ -717,6 +721,10 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_SPECS_RESPONSE", "filesForTests/catalogs/catalog_specs/preprod/response.json");
         preProdValues.put("CATALOGS_ALL_ID", "filesForTests/catalogs/catalogs_all_id/response.json");
         preProdValues.put("MDM_API_V1_TIME_TABLE_RESPONSE", "filesForTests/mdm/mdm_api_v1_time_table/response.json");
+        preProdValues.put("CATALOGS_SCHEMA_JSON_REPRESENTATION_RESPONSE", "filesForTests/catalogs/shema_json/response.json");
+        preProdValues.put("MDM_CACHE_NAMES_RESPONSE", "filesForTests/mdm/mdm_cache_names/preprod/response.json");
+        preProdValues.put("CATALOGS_SCHEMA_BY_XSD_RESPONSE", "filesForTests/catalogs/catalogs_schema_by_xsd/preprod/response.json");
+        preProdValues.put("BPM_MY_TASKS_IDS_RESPONSE", "filesForTests/bpm/bpm_my_tasks_ids/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1002,7 +1010,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_NOEMPTY_RESPONSE", "filesForTests/catalogs/catalog_noempty/response/prod/response.json");
         prodValues.put("CATALOGS_NOEMPTY_EHD_RESPONSE", "filesForTests/catalogs/catalog_noempty_ehd/response/prod/response.json");
         prodValues.put("BATCH_IMPORT_DICTIONARY_RESPONSE", "src/test/resources/filesForTests/dictionary/20241127_1925_dict_autotest_103_complete.zip");
-        prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response.json");
+        prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_RESPONSE", "filesForTests/reporter/v1_morpher_get_declination/response/response.json");
         prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
         prodValues.put("MDM_API_V2_USERS_USER_BY_EMAIL_RESPONSE", "filesForTests/mdm/mdm_v2_users_user/prod/response.json");
         prodValues.put("MDM_API_V1_USERS_USER_LOGIN_RESPONSE", "filesForTests/mdm/mdm_v1_users_user_login/prod/response.json");
@@ -1029,6 +1037,10 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_SPECS_RESPONSE", "filesForTests/catalogs/catalog_specs/prod/response.json");
         prodValues.put("CATALOGS_ALL_ID", "filesForTests/catalogs/catalogs_all_id/response.json");
         prodValues.put("MDM_API_V1_TIME_TABLE_RESPONSE", "filesForTests/mdm/mdm_api_v1_time_table/response.json");
+        prodValues.put("CATALOGS_SCHEMA_JSON_REPRESENTATION_RESPONSE", "filesForTests/catalogs/shema_json/response.json");
+        prodValues.put("MDM_CACHE_NAMES_RESPONSE", "filesForTests/mdm/mdm_cache_names/prod/response.json");
+        prodValues.put("CATALOGS_SCHEMA_BY_XSD_RESPONSE", "filesForTests/catalogs/catalogs_schema_by_xsd/prod/response.json");
+        prodValues.put("BPM_MY_TASKS_IDS_RESPONSE", "filesForTests/bpm/bpm_my_tasks_ids/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

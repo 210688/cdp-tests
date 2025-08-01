@@ -150,4 +150,20 @@ public class BpmTests {
                 expectedResponse,
                 response);
     }
+
+    @Test
+    @AllureId("23876")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить идентификаторы текущих задач")
+    @Description("Проверить, что получаем идентификаторы текущих задач")
+    void getCurrentTaskIds() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_MY_TASKS_IDS_RESPONSE"));
+        Response response = BpmApiSteps.getCurrentTaskIds(SC_OK);
+        checkJsonEquality("Проверить, что получаем идентификаторы текущих задач",
+                expectedResponse,
+                response);
+    }
 }
