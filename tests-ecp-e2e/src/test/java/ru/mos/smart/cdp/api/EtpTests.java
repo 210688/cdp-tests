@@ -190,11 +190,11 @@ public class EtpTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
-    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором")
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в etp")
     @Description("Проверить получаем записи лога и виртуальных сущностей с тем же идентификатором")
-    void getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameId() throws IOException {
+    void getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdEtp() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ETP_LOG_DOC_ID_RESPONSE"));
-        Response response = EtpSteps.getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameId(getDocumentValue("ETP_LOG_DOC_ID"),
+        Response response = EtpSteps.getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdEtp(getDocumentValue("ETP_LOG_DOC_ID"),
                 "ASC", SC_OK);
         checkJsonEquality("Проверить получаем записи лога и виртуальных сущностей с тем же идентификатором",
                 expectedResponse, response);

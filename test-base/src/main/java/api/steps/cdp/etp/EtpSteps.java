@@ -186,8 +186,8 @@ public class EtpSteps {
         });
     }
 
-    public static Response getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameId(String docId, String sort, int httpStatusCode) {
-        return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором", () -> {
+    public static Response getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdEtp(String docId, String sort, int httpStatusCode) {
+        return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в etp", () -> {
             String url = String.format("%s%s/%s/%s/", ETP_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
             Response response = givenServiceUser()
                     .get(url)
