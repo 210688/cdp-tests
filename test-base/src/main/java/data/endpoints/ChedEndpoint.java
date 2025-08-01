@@ -13,7 +13,6 @@ public enum ChedEndpoint {
     CHED_CRUD_PATCH("app/sys/ched/crud/patch/"),
     CHED_CRUD_UPDATE("app/sys/ched/crud/update/");
 
-
     private final String url;
 
     ChedEndpoint(String url) {

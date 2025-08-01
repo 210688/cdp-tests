@@ -581,6 +581,36 @@ public class MdmTests {
                         "сервисов справочников",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("23981")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить имена областей кэш")
+    @Description("Проверить, что получаем имена областей кэш")
+    void getCacheAreaNames() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_CACHE_NAMES_RESPONSE"));
+        Response response = UsersCountApiSteps.getCacheAreaNames(SC_OK);
+        checkJsonEquality("Проверить, что получаем имена областей кэш",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24000")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить записи лога документа типа \"USER\"")
+    @Description("Проверить, что получаем записи лога документа типа \"USER\"")
+    void getLogEntriesOfDocumentTypeUser() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_LOG_DOC_ID_DOC_TYPE_SORT_RESPONSE"));
+        Response response = UsersCountApiSteps.getLogEntriesOfDocumentTypeUser("test_regression", "USER", "ASC", SC_OK);
+        checkJsonEquality("Проверить, что получаем записи лога документа типа \"USER\"",
+                expectedResponse, response);
+    }
 }
 
 

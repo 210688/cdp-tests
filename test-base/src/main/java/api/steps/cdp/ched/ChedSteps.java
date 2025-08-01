@@ -202,5 +202,17 @@ public class ChedSteps {
                     .as("Ожидаемое сообщение об ошибке - %s, фактическое сообщение - %s", expectedErrorMessage, actualErrorMessage);
         });
     }
+
+    public static Response getDocumentWithTheTypeDownloadForAsynchronousFileDownloading(String id, int httpStatusCode) {
+        return step("Получить документ с типом \"DOWNLOAD\" для асинхронной загрузки файлов", () -> {
+            String url = String.format("%s/%s/", CHED_CRUD_UPDATE.getUrl(), id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

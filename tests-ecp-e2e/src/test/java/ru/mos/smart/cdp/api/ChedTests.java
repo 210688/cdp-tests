@@ -185,5 +185,17 @@ public class ChedTests {
                         "externalId, chedDocumentClass, folderId",
                 expectedResponses, responses);
     }
+
+    @Test
+    @AllureId("23899")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ched"),
+            @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить документ с типом \"DOWNLOAD\" для асинхронной загрузки файлов")
+    @Description("Проверить, что получаем документ с типом \"DOWNLOAD\" для асинхронной загрузки файлов")
+    void getDocumentWithTheTypeDownloadForAsynchronousFileDownloading() {
+
+    }
 }
 
