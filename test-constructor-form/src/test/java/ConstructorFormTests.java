@@ -48,7 +48,7 @@ public class ConstructorFormTests{
     @Description("Получить фио, логин, почту, разрешения УЗ под которой ведутся работы")
     public void userInfoTest() {
         UserInfo actualUser = userInfo();
-        checkUserData(actualUser, "Пользователь Автотест", "autotest@krlb.ru", "cdp_autotest");
+        checkUserData(actualUser, " ecp_autotests ecp_autotests", "test@krlb.ru", "cdp_autotests");
     }
 
     @Test
