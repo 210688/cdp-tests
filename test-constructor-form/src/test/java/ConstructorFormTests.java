@@ -1,5 +1,7 @@
+import helpers.junit.annotations.Comment;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.constructorForm.FormDto;
 import models.constructorForm.UserInfo;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
@@ -13,8 +15,8 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 
-import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static helpers.DataValueProvider.getDataValues;
+import static helpers.constructorForm.FormHelpers.createTestDictionary;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static steps.AssertionService.checkContainsPermission;
@@ -34,21 +36,22 @@ public class ConstructorFormTests{
     @Story("Запросы к ecp-subjects")
     @AllureId("20728")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Получить данные о пользователе")
     @Description("Получить фио, логин, почту, разрешения УЗ под которой ведутся работы")
     public void userInfoTest() {
         UserInfo actualUser = userInfo();
-        checkUserData(actualUser, "Тестовый пользователь ЛЦС", "w@krlb.ru", "lcs_autotests");
+        checkUserData(actualUser, "Пользователь Автотест", "autotest@krlb.ru", "cdp_autotest");
     }
 
     @Test
+    @Comment("Запрос выполняется слишком долго")
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
     @AllureId("20724")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Получить группы доступа пользователя")
     @Description("Проверить получение списка групп доступа пользователя")
     public void checkGetUserAccessGroupList() throws IOException {
@@ -60,6 +63,7 @@ public class ConstructorFormTests{
     }
 
     @Test
+    @Comment("Запрос выполняется слишком долго")
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
@@ -81,7 +85,7 @@ public class ConstructorFormTests{
     @Story("Изменение справочника")
     @AllureId("21854")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Скачать файл с расширение .jpg")
     @Description("Проверить, что файл с расширением '.jpg' скачивается")
     public void checkDownloadFileWithExtensionJpg() {
@@ -96,7 +100,7 @@ public class ConstructorFormTests{
     @Story("Изменение справочника")
     @AllureId("21847")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Скачать файл с расширение .pdf")
     @Description("Проверить, что файл с расширением '.pdf' скачивается")
     public void checkDownloadFileWithExtensionPdf() {
@@ -111,25 +115,27 @@ public class ConstructorFormTests{
     @Story("Изменение внешнего справочника")
     @AllureId("20792")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить доступ на чтение")
     @Description("Проверить, что добавляется доступ на чтение справочника у пользователя")
     public void checkAddUserFromRead() {
-        Integer id = getId("DICT_ADD_USER");
-        String dictionaryId = String.valueOf(id);
+        FormDto createdDictionary = createTestDictionary();
+        int dictionaryId = createdDictionary.getId();
+        String code = createdDictionary.getCode();
+        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         PermissionsDtoItem item = new PermissionsDtoItem()
-                .setSubjectId("kozlov_is")
-                .setPermissions("Read")
+                .setSubjectId("ecp_autotests")
+                .setPermissions("All")
                 .setPermissionObject(new PermissionObject()
                         .setDiscriminator("SimplePermissionObjectDto")
-                        .setMetaObjectId(Integer.valueOf(dictionaryId)));
+                        .setMetaObjectId(dictionaryId));
 
         List<PermissionsDtoItem> payload = Collections.singletonList(item);
         addDictionaryReadAccess(payload, 200);
-        List<PermissionsDtoItem> responseItems = getUserAccessRightToTheObject(dictionaryId, 200);
-        checkContainsPermission(responseItems, "kozlov_is", "Read");
-        deleteAllAccessToObject(dictionaryId, 200);
+        List<PermissionsDtoItem> responseItems = getUserAccessRightToTheObject(String.valueOf(dictionaryId), 200);
+        checkContainsPermission(responseItems, "ecp_autotests", "All");
+        deleteAllAccessToObject(String.valueOf(dictionaryId), 200);
     }
 }
 

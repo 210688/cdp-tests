@@ -6,7 +6,7 @@ import static helpers.EnvironmentHelper.Environment.*;
 public class EnvironmentHelper {
 
     public enum Environment {
-        STAGE, PREPROD, PROD
+        STAGE, PREPROD, PROD, PREPRODCDPV2, PRODCDPV2
     }
 
     /**
@@ -14,11 +14,13 @@ public class EnvironmentHelper {
      * Бросает исключение, если окружение неизвестно.
      */
     public static Environment getCurrentEnvironment() {
-        String environment = projectConfig().environment().toLowerCase();
+        String environment = projectConfig().environment();
 
         return switch (environment) {
             case "stage" -> STAGE;
             case "preprod" -> PREPROD;
+            case "preprodCdpV2" -> PREPRODCDPV2;
+            case "prodCdpV2" -> PRODCDPV2;
             case "prod" -> PROD;
             default -> throw new IllegalArgumentException("Неизвестное окружение: " + environment);
         };
@@ -39,4 +41,13 @@ public class EnvironmentHelper {
     public static boolean isProd() {
         return getCurrentEnvironment() == Environment.PROD;
     }
+
+    public static boolean isPreprodCdpV2() {
+        return getCurrentEnvironment() == PREPRODCDPV2;
+    }
+
+    public static boolean isProdCdpV2() {
+        return getCurrentEnvironment() == Environment.PRODCDPV2;
+    }
+
 }

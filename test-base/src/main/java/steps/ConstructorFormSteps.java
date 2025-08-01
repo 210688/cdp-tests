@@ -2,9 +2,7 @@ package steps;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import data.enums.CFGetFormIdFromEnv;
 import io.restassured.response.Response;
-import io.restassured.specification.RequestSpecification;
 import models.constructorForm.*;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.dictionary.DictionaryModel;
@@ -15,9 +13,8 @@ import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.util.List;
 
-import static authorization.spec.AuthSpec.getAuthCookieForConstructorForm;
+import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
-import static data.enums.CFGetFormIdFromEnv.getIdValueCf;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -26,16 +23,22 @@ import static utils.FileUtils.readStringFromFile;
 
 public class ConstructorFormSteps {
 
-    private static final RequestSpecification authCookieConstructorForm;
+    //private static final RequestSpecification authCookieConstructorForm;
     private static final Logger logger = LoggerFactory.getLogger(ConstructorFormSteps.class);
     private static int objectVersion;
 
-    static {
+/*    static {
         authCookieConstructorForm = getAuthCookieForConstructorForm();
-    }
+    }*/
+
+/*    static {
+        authCookieConstructorForm = getAuthCookieForConstructorForm();
+    }*/
+
+    //givenServiceUserCdpV2
 
     private static Response postWithCheck(String url, int httpStatusCode) {
-        Response response = authCookieConstructorForm
+        Response response = givenServiceUserCdpV2()
                 .body(new RequestBodyModel())
                 .post(url)
                 .then()
@@ -49,20 +52,33 @@ public class ConstructorFormSteps {
 
     private FormDto createFormData(String stepName, FormDto formData) {
         return step(stepName, () -> {
-            Response response = authCookieConstructorForm
+            Response response = givenServiceUserCdpV2()
                     .body(formData)
-                    .post(LCS_ENDPOINT.getUrl())
+                    .post(CDP_V2_ENDPOINT.getUrl())
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(FormDto.class);
         });
     }
 
+    public static void dictionaryCreateStruct() {
+        step("awdadw", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .get(CT_ENDPOINT.getUrl())
+                    .then()
+                    .log().all()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), 200);
+        });
+    }
+
+
+    //CT_ENDPOINT
+
     public void deleteForm(String stepName, FormDto data) {
         step(stepName, () -> {
-            Response response = authCookieConstructorForm
+            Response response = givenServiceUserCdpV2()
                     .post(LCS_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
@@ -72,7 +88,7 @@ public class ConstructorFormSteps {
 
     public static UserInfo userInfo() {
         return step("Получить данные о пользователе", () -> {
-            Response response = authCookieConstructorForm
+            Response response = givenServiceUserCdpV2()
                     .get(USER_INFO_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
@@ -83,9 +99,9 @@ public class ConstructorFormSteps {
 
     public FolderDto createFolder(FolderDto expectedData) {
         return step("Создать папку", () -> {
-            Response response = authCookieConstructorForm
+            Response response = givenServiceUserCdpV2()
                     .body(expectedData)
-                    .post(LCS_ENDPOINT.getUrl())
+                    .post(CDP_V2_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
@@ -95,8 +111,8 @@ public class ConstructorFormSteps {
 
     public static void getObjectVersionFormModel(String formId) {
         step("Получить версию objectVersion", () -> {
-            Response response = authCookieConstructorForm
-                    .get(FORM_MODEL_ENDPOINT.getUrlNewValue(formId))
+            Response response = givenServiceUserCdpV2()
+                    .get(GEt_OBJECT_ID_ENDPOINT.getUrlNewValue(formId))
                     .then()
                     .extract().response();
 
@@ -110,12 +126,12 @@ public class ConstructorFormSteps {
             try {
                 String url = FORM_MODEL_ENDPOINT.getUrlNewValue(formId);
                 String template = readStringFromFile(getDocumentValueCF("ADD_FORM_BUTTON_DOCUMENT"));
-                String filledJson = template.replace("${VERSION}", String.valueOf(objectVersion));
+                String filledJson = template.replace("{{objectVersion}}", String.valueOf(objectVersion));
 
                 ObjectMapper mapper = new ObjectMapper();
                 JsonNode jsonNode = mapper.readTree(filledJson);
 
-                Response response = authCookieConstructorForm
+                Response response = givenServiceUserCdpV2()
                         .body(filledJson)
                         .put(url)
                         .then()
@@ -142,8 +158,34 @@ public class ConstructorFormSteps {
                 ObjectMapper mapper = new ObjectMapper();
                 JsonNode jsonNode = mapper.readTree(filledJson);
 
-                Response response = authCookieConstructorForm
+                Response response = givenServiceUserCdpV2()
                         .body(filledJson)
+                        .post(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+
+    public static void saveModelDictionary(String dictId, String code, int httpStatusCode) {
+        step("Сохранить модель тестового справочника", () -> {
+            try {
+                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlNewValue(dictId);
+                String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON"));
+                String filledJson = template
+                        .replace("{{code}}", code)
+                        .replace("{{dictId}}", dictId);
+
+                Response response = givenServiceUserCdpV2()
+                        .body(filledJson)
+                        .log().body()
                         .post(url)
                         .then()
                         .extract()
@@ -160,7 +202,7 @@ public class ConstructorFormSteps {
 
     public Response deleteFolder(int folderId) {
         return step("Удаление папки", () ->
-                authCookieConstructorForm
+                givenServiceUserCdpV2()
                         .delete(DELETE_FOLDER_ENDPOINT.getUrl() + folderId)
                         .then()
                         .extract()
@@ -170,7 +212,7 @@ public class ConstructorFormSteps {
 
     public static Response getUserRoles(int httpStatusCode) {
         return step("Получить список групп доступа у пользователя", () -> {
-            Response response = authCookieConstructorForm
+            Response response = givenServiceUserCdpV2()
                     .get(GET_USER_ROLES_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
@@ -181,7 +223,7 @@ public class ConstructorFormSteps {
 
     public static Response getListObjectPlatform(int httpStatusCode) {
         return step("Получить список объектов платформы", () -> {
-            Response response = authCookieConstructorForm
+            Response response = givenServiceUserCdpV2()
                     .get(LCS_ENDPOINT.getUrl() + "/GetAll")
                     .then()
                     .extract().response();
@@ -191,9 +233,10 @@ public class ConstructorFormSteps {
     }
 
     public static Response getDownloadImage(int httpStatusCode) {
+
         return step("Скачать изображение", () -> {
-            Response response = authCookieConstructorForm
-                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + getIdValueCf("IMAGE"))
+            Response response = givenServiceUserCdpV2()
+                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "ea055f97-82f2-467d-a51c-0eca09aefa39")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -203,7 +246,7 @@ public class ConstructorFormSteps {
 
     public static List<PermissionsDtoItem> getUserAccessRightToTheObject(String formId, int httpStatusCode) {
         return step("Получить права доступа пользователя по идентификатору объекта.", () -> {
-            Response response = authCookieConstructorForm
+            Response response = givenServiceUserCdpV2()
                     .get(GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID.getUrlNewValue(formId))
                     .then()
                     .extract().response();
@@ -215,7 +258,7 @@ public class ConstructorFormSteps {
 
     public static void addDictionaryReadAccess(List<PermissionsDtoItem> payload, int httpStatusCode) {
         step("Добавить тестового пользователя с доступом на чтение в тестовый справочник", () -> {
-            Response response = authCookieConstructorForm
+            Response response = givenServiceUserCdpV2()
                     .body(payload)
                     .post(ADD_PERMISSIONS_SUBJECT_ENDPOINT.getUrl())
                     .then()
@@ -228,7 +271,7 @@ public class ConstructorFormSteps {
 
     public static void deleteAllAccessToObject(String formId, int httpStatusCode) {
         step("Удалить все права доступа объекта репозитория.", () -> {
-            Response response = authCookieConstructorForm
+            Response response = givenServiceUserCdpV2()
                     .delete(DELETE_ALL_PERMISSIONS_SUBJECT_ENDPOINT.getUrlNewValue(formId))
                     .then()
                     .extract().response();
@@ -240,8 +283,8 @@ public class ConstructorFormSteps {
 
     public static Response getDownloadPdf(int httpStatusCode) {
         return step("Скачать 'pdf' файл ", () -> {
-            Response response = authCookieConstructorForm
-                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + CFGetFormIdFromEnv.getIdValueCf("DOCUMENT"))
+            Response response = givenServiceUserCdpV2()
+                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "ea055f97-82f2-467d-a51c-0eca09aefa39")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -249,12 +292,13 @@ public class ConstructorFormSteps {
         });
     }
 
+    //CFGetFormIdFromEnv.getIdValueCf("DOCUMENT")
     public static BackendErrorResponse addElementInDictionaryAutotest(String dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
         return step(format("Добавить элемент в справочник %s", dictionaryId), () -> {
 
             String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
 
-            Response response = authCookieConstructorForm
+            Response response = givenServiceUserCdpV2()
                     .body(elementsAttribute)
                     .post(url)
                     .then()
@@ -269,7 +313,7 @@ public class ConstructorFormSteps {
     public static void deleteElementInDictionary(String dictionaryId, int httpStatusCode) {
         String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
         step("Удалить элементы в тестовом справочнике", () -> {
-            Response response = authCookieConstructorForm
+            Response response = givenServiceUserCdpV2()
                     .delete(url)
                     .then()
                     .extract()
@@ -281,7 +325,7 @@ public class ConstructorFormSteps {
     public static DictionaryModel getElementDictionary(String dictionaryId, int httpStatusCode) {
         String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
         return step("Получить данные тестового справочника", () -> {
-            Response response = authCookieConstructorForm
+            Response response = givenServiceUserCdpV2()
                     .get(url)
                     .then()
                     .extract()
