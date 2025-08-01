@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.constructorForm.*;
+import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.dictionary.DictionaryModel;
 import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
@@ -353,6 +354,21 @@ public class ConstructorFormSteps {
             } catch (IllegalArgumentException e) {
                 throw new IllegalStateException("Невозможно преобразовать 'instanceId' в UUID: " + pivotInstanceIdStr, e);
             }
+        });
+    }
+
+    public static Response addFillFact(List<ColumnData> payload, String indicatorId, int httpStatusCode) {
+        String url = CHANGES_CELLS.getUrlNewValue(indicatorId);
+        return step("Отправить запрос на заполнение факта Строка", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .body(payload)
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 
