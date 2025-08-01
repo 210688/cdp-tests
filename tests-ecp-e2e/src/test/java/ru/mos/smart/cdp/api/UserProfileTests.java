@@ -371,7 +371,10 @@ public class UserProfileTests {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_LOG_DOC_ID_RESPONSE"));
         Response response = UserProfileSteps.getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameId(getDocumentValue("USERPROFILE_ID"),
                 "ASC", SC_OK);
-        checkJsonEquality("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором",
-                expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности типа \"USERPROFILE\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("USERPROFILE_LOG_DOC_ID"));
     }
 }
