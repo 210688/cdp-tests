@@ -352,7 +352,26 @@ public class UserProfileTests {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_LOG_DOC_ID_RESPONSE"));
         Response response = UserProfileSteps.getLogEntriesOfDocumentVirtualEntityOfTypeUserprofile("USERPROFILE",
                 getDocumentValue("USERPROFILE_ID"), "ASC", SC_OK);
-        checkJsonEquality("Проверить, что получаем записи лога документа/виртуальной сущности типа \"USERPROFILE\"",
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности типа \"USERPROFILE\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("USERPROFILE_DOC_ID"));
+    }
+
+    @Test
+    @AllureId("24543")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором")
+    @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором")
+    void getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameId() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_LOG_DOC_ID_RESPONSE"));
+        Response response = UserProfileSteps.getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameId(getDocumentValue("USERPROFILE_ID"),
+                "ASC", SC_OK);
+        checkJsonEquality("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором",
                 expectedResponse, response);
     }
 }

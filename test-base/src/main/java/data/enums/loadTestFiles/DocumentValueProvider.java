@@ -378,6 +378,7 @@ public class DocumentValueProvider {
         stageValues.put("ETP_LOG_DOC_ID", "8174ae6c-080a-4192-bd5c-235f01e5343e");
         stageValues.put("ETP_LOG_DOC_ID_RESPONSE", "filesForTests/etp/etp_log_doc_id/stage/response.json");
         stageValues.put("USERPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/userprofile/userprofile_log_doc_id/stage/response.json");
+        stageValues.put("USERPROFILE_LOG_DOC_ID", "9d398457-5c01-470c-8538-acf5fbfe3b55");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -737,6 +738,7 @@ public class DocumentValueProvider {
         preProdValues.put("ETP_LOG_DOC_ID", "c126fb2f-12b2-4169-b85e-768d1981c0c3");
         preProdValues.put("ETP_LOG_DOC_ID_RESPONSE", "filesForTests/etp/etp_log_doc_id/preprod/response.json");
         preProdValues.put("USERPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/userprofile/userprofile_log_doc_id/preprod/response.json");
+        preProdValues.put("USERPROFILE_LOG_DOC_ID", "7a84f92c-47e5-490b-b2f2-f0161df5b2e3");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1059,6 +1061,7 @@ public class DocumentValueProvider {
         prodValues.put("ETP_LOG_DOC_ID", "707cc013-07c9-4ef4-a5e6-d4f1df12d30d");
         prodValues.put("ETP_LOG_DOC_ID_RESPONSE", "filesForTests/etp/etp_log_doc_id/prod/response.json");
         prodValues.put("USERPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/userprofile/userprofile_log_doc_id/prod/response.json");
+        prodValues.put("USERPROFILE_LOG_DOC_ID", "8d46f6b7-aba7-4214-a5cd-e176407b09e6");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
