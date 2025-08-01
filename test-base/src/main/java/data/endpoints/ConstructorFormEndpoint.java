@@ -14,6 +14,7 @@ public enum ConstructorFormEndpoint {
     GEt_OBJECT_ID_ENDPOINT("cards/api/ClientCards/GetObject?id=%s"),
     GET_INSTANCE_ID_ENDPOINT("app/cdpmain/engine/api/Pivot/GetPivotInstanceWithOptions?id=%s"),
     CLOSE_INSTANCE_ENDPOINT("app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s"),
+    CHANGES_CELLS("engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s"),
     DOWNLOAD_FILE_ENDPOINT("filestorage/api/File/"),
     GET_ELEMENT_DICTIONARY("app/cdpmain/dictionaries/v1/%s/values" ),
     LCS_ENDPOINT("app/cdpmain/repository/api/MetaObjects"),

@@ -1,6 +1,7 @@
 package steps;
 
 import io.qameta.allure.Param;
+import io.restassured.response.Response;
 import models.cdp.roles.RoleModelItem;
 import models.constructorForm.BackendErrorResponse;
 import models.constructorForm.FolderDto;
@@ -153,6 +154,24 @@ public class AssertionService {
             assertThat(found)
                     .overridingErrorMessage("Элемент с subjectId='%s' и permissions='%s' не найден в ответе",
                             expectedSubjectId, expectedPermissions)
+                    .isTrue();
+        });
+    }
+
+    public static void checkHasChangesTrue(Response response, String stepName) {
+        step(stepName, () -> {
+            Object value = response.jsonPath().get("hasChanges");
+
+            assertThat(value)
+                    .as("Поле 'hasChanges' должно присутствовать в ответе")
+                    .isNotNull();
+
+            boolean hasChanges = Boolean.parseBoolean(value.toString());
+
+            assertThat(hasChanges)
+                    .overridingErrorMessage(
+                            "Ошибка: ожидалось hasChanges = true, но в ответе найдено %s",
+                            hasChanges)
                     .isTrue();
         });
     }
