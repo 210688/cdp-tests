@@ -479,7 +479,8 @@ public class DictTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"), @Tag("onlyStageAndPreprod"), @Tag("defect")})
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"),
+            @Tag("onlyStageAndPreprod"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Сохранение справочника с обязательным полем \"Наименование справочника\"")
     @Description("Проверить, что при отсутствие заполнения поля \"Наименование справочника\" получаем ошибку \"Не заполнены обязательные поля\"")
