@@ -37,7 +37,7 @@ public class OrgprofileTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Cоздать профиль по организациям из LDAP")
     @Description("Проверить, что создаётся профиль по организациям из LDAP")
     void createAProfileByOrganizationFromLdap() {
