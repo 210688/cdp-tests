@@ -12,6 +12,7 @@ import java.util.Arrays;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static data.endpoints.AccessEndpoint.*;
+import static data.endpoints.CatalogsEndpoint.CATALOGS_SCHEMA_BY_XSD;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -243,6 +244,20 @@ public class AccessSteps {
         return step("Получить списки пользователей для предоставления прав доступа", () -> {
             Response response = givenAuthUser()
                     .get(ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST.getUrl() + fio)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAccess(String anyDocumentTypeCode,
+                                                                                     String docId, String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности определенного типа в access", () -> {
+            String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
+            Response response = givenAuthUser()
+                    .get(url)
                     .then()
                     .extract()
                     .response();
