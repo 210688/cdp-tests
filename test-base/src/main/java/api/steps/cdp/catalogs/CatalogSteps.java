@@ -751,4 +751,19 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getPublishingProcessAndPublishingResultDataById(String publishProcessId , int httpStatusCode) {
+        return step("Получить данные процесса публикации и результата публикации по ид", () -> {
+            String url = String.format("%s/%s/", CATALOGS_DATA_BUFF.getUrl(), publishProcessId);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
+
+
