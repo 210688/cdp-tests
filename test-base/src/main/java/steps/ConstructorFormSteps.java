@@ -16,6 +16,7 @@ import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
+import static data.endpoints.ConstructorFormEndpointCdp2_0.USER_INFO_BY_ID;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -88,6 +89,18 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static UserInfoByUserId getUserInfoById(String userIdentificator) {
+        return step("Получить данные о пользователе по идентификатору", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .get(USER_INFO_BY_ID.getUrlNewValue(userIdentificator))
+                    .then()
+                    .log().all()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), 200);
+            return response.as(UserInfoByUserId.class);
+        });
+    }
+
     public static UserInfo userInfo() {
         return step("Получить данные о пользователе", () -> {
             Response response = givenServiceUserCdpV2()
@@ -98,6 +111,7 @@ public class ConstructorFormSteps {
             return response.as(UserInfo.class);
         });
     }
+
 
     public FolderDto createFolder(FolderDto expectedData) {
         return step("Создать папку", () -> {
@@ -407,6 +421,7 @@ public class ConstructorFormSteps {
             }
         });
     }
+
 
     public static void closeInstance(String instanceId, int httpStatusCode) {
         String url = CLOSE_INSTANCE_ENDPOINT.getUrlNewValue(instanceId);

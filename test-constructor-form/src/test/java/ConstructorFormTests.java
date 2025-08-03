@@ -3,7 +3,6 @@ import helpers.junit.annotations.Component;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FormDto;
-import models.constructorForm.UserInfo;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
@@ -37,19 +36,7 @@ public class ConstructorFormTests{
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
 
 
-    @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("Запросы к ecp-subjects")
-    @AllureId("20728")
-    @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Получить данные о пользователе")
-    @Description("Получить фио, логин, почту, разрешения УЗ под которой ведутся работы")
-    public void userInfoTest() {
-        UserInfo actualUser = userInfo();
-        checkUserData(actualUser, " ecp_autotests ecp_autotests", "test@krlb.ru", "cdp_autotests");
-    }
+
 
     @Test
     @Comment("Запрос выполняется слишком долго")
@@ -76,7 +63,7 @@ public class ConstructorFormTests{
     @Story("Запросы к ecp-subjects")
     @AllureId("20843")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("prodCdpV2")})
     @DisplayName("Список объектов платформы")
     @Description("Проверить получение в ответе списка объектов платформы с описанием каждого объекта")
     public void checkGetListObjectPlatform() throws IOException {
@@ -151,7 +138,7 @@ public class ConstructorFormTests{
     @Story("Изменение показателя")
     @AllureId("21616")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
     @MethodSource("dataProvider")
     void testAddDataInIndicatorWithSave(String testName, List<Object> data) {
@@ -191,7 +178,7 @@ public class ConstructorFormTests{
     @Component("Нумерация")
     @AllureId("20716")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Возврат нумерации")
     @Description("Проверить, что нумерация возвращается")
     void checkReturnNumberingDictionaryTest() {
