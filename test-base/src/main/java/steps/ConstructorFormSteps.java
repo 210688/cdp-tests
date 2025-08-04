@@ -130,6 +130,7 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(GEt_OBJECT_ID_ENDPOINT.getUrlNewValue(formId))
                     .then()
+                    .log().all()
                     .extract().response();
 
             checkStatusCode(response.statusCode(), 200);
@@ -201,7 +202,6 @@ public class ConstructorFormSteps {
 
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
-                        .log().body()
                         .post(url)
                         .then()
                         .extract()

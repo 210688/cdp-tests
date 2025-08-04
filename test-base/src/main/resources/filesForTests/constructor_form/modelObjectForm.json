@@ -1,0 +1,119 @@
+{
+  "cardSourceId": null,
+  "serverModel": {
+    "id": 2835,
+    "name": "Новая форма",
+    "code": "form_autotest_3",
+    "title": null,
+    "entrySettings": {
+      "disableNotificationOfUnsavedData": false,
+      "disableDataEditingSettings": {
+        "disableDataEditingRuleId": null,
+        "conditionExpressionId": null,
+        "exceptionControlIds": []
+      },
+      "controlsDisableSettings": {
+        "disableAllControlsByWorkflow": false,
+        "controlIdsNotDisableByWorkflow": []
+      }
+    },
+    "uiSources": [],
+    "entryDataSources": [],
+    "parameters": [],
+    "binaryConditionsRules": [],
+    "submitValidateRules": [],
+    "expressions": [],
+    "controlsValueCalculateRules": [],
+    "actions": [],
+    "conditionActionIdsOnOpen": [],
+    "actionIdsOnOpen": [],
+    "conditionalActions": [],
+    "selectionSets": [],
+    "reportTemplates": [],
+    "featureFlags": {
+      "enableLog": null,
+      "newDictionaryElementsWithRealId": null,
+      "validateSubmitRulesOnChangeControl": null,
+      "generateEmptyDictionaries": null,
+      "cacheDictionaryRequests": null
+    }
+  },
+  "data": [],
+  "options": {
+    "breakpoints": [
+      {
+        "id": 1,
+        "value": 480,
+        "name": "Телефон. Портретный",
+        "localizedText": {
+          "items": [
+            {
+              "language": "ru",
+              "value": "Телефон. Портретный"
+            }
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "value": 640,
+        "name": "Телефон. Ландшафтный",
+        "localizedText": {
+          "items": [
+            {
+              "language": "ru",
+              "value": "Телефон. Ландшафтный"
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "value": 960,
+        "name": "Планшет. Портретный",
+        "localizedText": {
+          "items": [
+            {
+              "language": "ru",
+              "value": "Планшет. Портретный"
+            }
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "value": 1024,
+        "name": "Планшет. Ландшафтный",
+        "localizedText": {
+          "items": [
+            {
+              "language": "ru",
+              "value": "Планшет. Ландшафтный"
+            }
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "value": 1200,
+        "name": "Ноутбук",
+        "localizedText": {
+          "items": [
+            {
+              "language": "ru",
+              "value": "Ноутбук"
+            }
+          ]
+        }
+      }
+    ],
+    "isContainer": true,
+    "fullScreen": false,
+    "properties": {
+      "shrink": false,
+      "closeOnClickOut": true,
+      "disableSuccessMessage": true
+    }
+  },
+  "objectVersion": 2
+}

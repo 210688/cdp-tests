@@ -1,3 +1,4 @@
+import helpers.constructorForm.FormFactory;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import models.constructorForm.BackendErrorResponse;
@@ -13,7 +14,8 @@ import steps.ConstructorFormSteps;
 import java.util.Arrays;
 import java.util.List;
 
-import static helpers.constructorForm.FormHelpers.createTestDictionary;
+import static helpers.constructorForm.FormFactory.FormType.DICTIONARY;
+import static helpers.constructorForm.FormFactory.FormType.FORM;
 import static steps.AssertionService.checkDictionarySizeAndContents;
 import static steps.AssertionService.checkErrorMessage;
 import static steps.ConstructorFormSteps.*;
@@ -32,9 +34,10 @@ public class DictionaryConstructorFormTests {
     @DisplayName("Добавить элементы в тестовый справочник")
     @Description("Проверить корректность добавления элементов в тестовый справочник")
     void checkCreateAndDeleteElementDictionaryTest() {
-        FormDto createdDictionary = createTestDictionary();
-        int dictionaryId = createdDictionary.getId();
-        String code = createdDictionary.getCode();
+
+        FormDto dto = FormFactory.createForm(DICTIONARY);
+        int dictionaryId = dto.getId();
+        String code = dto.getCode();
         saveModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         Element element1 = new Element(Arrays.asList(1, "Тестовый элемент 1", 1));
@@ -60,9 +63,9 @@ public class DictionaryConstructorFormTests {
     @DisplayName("Добавить и удалить элементы тестового справочника")
     @Description("Проверить, добавления и последующее удаление элементов в тестовом справочнике")
     void checkCreateAndCheckDeleteElementDictionaryTest() {
-        FormDto createdDictionary = createTestDictionary();
-        int dictionaryId = createdDictionary.getId();
-        String code = createdDictionary.getCode();
+        FormDto dto = FormFactory.createForm(DICTIONARY);
+        int dictionaryId = dto.getId();
+        String code = dto.getCode();
         saveModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         Element element1 = new Element(Arrays.asList(1, "Тестовый элемент для проверки заполнения 1", 1));
@@ -90,9 +93,9 @@ public class DictionaryConstructorFormTests {
     @DisplayName("Добавить предельное кол-во символов в справочник")
     @Description("Проверить, что при добавлении в справочник предельного кол-во символов(4001) выдает ошибку")
     void checkAddCharacterLimitInDictionary() {
-        FormDto createdDictionary = createTestDictionary();
-        int dictionaryId = createdDictionary.getId();
-        String code = createdDictionary.getCode();
+        FormDto dto = FormFactory.createForm(DICTIONARY);
+        int dictionaryId = dto.getId();
+        String code = dto.getCode();
         saveModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         Element element1 = new Element(Arrays.asList(1, generateRandomString(4001), 1));
@@ -115,7 +118,9 @@ public class DictionaryConstructorFormTests {
     @DisplayName("Добавить отчет и кнопку")
     @Description("Проверить, что в форму добавляется кнопка сохранить и данные из тестового справочника")
     void checkAddButtonAndElementInForm() {
-        ConstructorFormSteps.getObjectVersionFormModel("2776");
-        ConstructorFormSteps.addButtonAndElementsToForm("2776", 200);
+        FormDto dto = FormFactory.createForm(FORM);
+        int formId = dto.getId();
+        ConstructorFormSteps.getObjectVersionFormModel("2822");
+        ConstructorFormSteps.addButtonAndElementsToForm("2822", 200);
     }
 }

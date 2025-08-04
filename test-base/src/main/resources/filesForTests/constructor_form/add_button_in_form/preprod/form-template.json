@@ -1,9 +1,9 @@
 {
   "cardSourceId": null,
   "serverModel": {
-    "id": 2044,
+    "id": 2823,
     "name": "Форма для добавления кнопки и справочника",
-    "code": "New_ClientCard_13",
+    "code": "New_ClientCard_22",
     "title": null,
     "entrySettings": null,
     "uiSources": [
@@ -114,7 +114,7 @@
     ],
     "entryDataSources": [
       {
-        "dictionaryId": 2042,
+        "dictionaryId": 2825,
         "hierarchyId": null,
         "filter": null,
         "sortingOptions": null,
@@ -141,7 +141,7 @@
         "discriminator": "DictionaryDataSource"
       },
       {
-        "pivotId": 2029,
+        "pivotId": 2826,
         "pivotIdExpressionId": null,
         "parameters": [],
         "focusOnFirstCell": true,
@@ -302,7 +302,5 @@
     }
   },
   "styles": null,
-  "objectVersion": ${
-  "VERSION"
-}
+  "objectVersion": "{{objectVersion}}"
 }

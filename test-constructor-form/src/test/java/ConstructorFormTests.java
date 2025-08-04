@@ -1,3 +1,4 @@
+import helpers.constructorForm.FormFactory;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import io.qameta.allure.*;
@@ -22,7 +23,6 @@ import java.util.stream.Stream;
 
 import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static helpers.DataValueProvider.getDataValues;
-import static helpers.constructorForm.FormHelpers.createTestDictionary;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
@@ -32,10 +32,8 @@ import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.JsonUtils.checkingJsonResponseFromServer;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
-public class ConstructorFormTests{
+public class ConstructorFormTests {
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
-
-
 
 
     @Test
@@ -113,9 +111,10 @@ public class ConstructorFormTests{
     @DisplayName("Добавить доступ на чтение")
     @Description("Проверить, что добавляется доступ на чтение справочника у пользователя")
     public void checkAddUserFromRead() {
-        FormDto createdDictionary = createTestDictionary();
-        int dictionaryId = createdDictionary.getId();
-        String code = createdDictionary.getCode();
+
+        FormDto dto = FormFactory.createForm(FormFactory.FormType.DICTIONARY);
+        int dictionaryId = dto.getId();
+        String code = dto.getCode();
         saveModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         PermissionsDtoItem item = new PermissionsDtoItem()
@@ -142,9 +141,10 @@ public class ConstructorFormTests{
     @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
     @MethodSource("dataProvider")
     void testAddDataInIndicatorWithSave(String testName, List<Object> data) {
-        FormDto createdDictionary = createTestDictionary();
-        int dictionaryId = createdDictionary.getId();
-        String code = createdDictionary.getCode();
+
+        FormDto dto = FormFactory.createForm(FormFactory.FormType.DICTIONARY);
+        int dictionaryId = dto.getId();
+        String code = dto.getCode();
         saveModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         String instanceId = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
