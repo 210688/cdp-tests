@@ -10,10 +10,7 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import utils.FileDownloadManager;
 
 import java.io.IOException;

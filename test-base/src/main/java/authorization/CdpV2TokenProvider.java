@@ -17,7 +17,7 @@ import static org.slf4j.LoggerFactory.getLogger;
 
 public class CdpV2TokenProvider {
 
-    private static final Map<Integer, String> tokenCache = new ConcurrentHashMap<>();
+    private static final Map<Integer,String> tokenCache = new ConcurrentHashMap<>();
     private static final Logger logger = getLogger(CdpV2TokenProvider.class);
     private static final String CLIENT_ID = getClientId();
     private static final String REALM = getRealm();
