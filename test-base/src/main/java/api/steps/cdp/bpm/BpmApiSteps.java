@@ -180,4 +180,43 @@ public class BpmApiSteps {
             return response;
         });
     }
+
+    public static Response getCurrentTaskIds(int httpStatusCode) {
+        return step("Получить идентификаторы текущих задач", () -> {
+            String endpoint = BPM_MY_TASKS_IDS.getUrl();
+            Response response = givenAuthUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getAvailableJavaDelegatesInServiceTasks(int httpStatusCode) {
+        return step("Получить доступные java-делегаты в сервисных задачах", () -> {
+            String endpoint = BPM_JAVA_DELEGATE.getUrl();
+            Response response = givenAuthUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getAvailableEventHandlersInServiceTasks(int httpStatusCode) {
+        return step("Получить доступные обработчиков событий в сервисных задачах", () -> {
+            String endpoint = BPM_JAVA_DELEGATE_LISTENERS.getUrl();
+            Response response = givenAuthUser()
+                    .get(endpoint)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

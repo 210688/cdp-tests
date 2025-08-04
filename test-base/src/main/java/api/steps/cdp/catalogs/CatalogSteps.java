@@ -14,12 +14,7 @@ import java.nio.file.Files;
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.*;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_DICT;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_DICT_ALL;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_DICT_ENTRIES;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_DICT_ENTRIES_DICT_ID;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_NOEMPTY;
-import static data.endpoints.ChedEndpoint.*;
+import static data.endpoints.ChedEndpoint.CHED_CRUD_PATCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getTempFileFromResource;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -717,6 +712,32 @@ public class CatalogSteps {
         return step("Получить информацию обо всех каталогах", () -> {
             String url = String.format("%s/", CATALOGS_ALL.getUrl());
             Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getXsdSchemaDescriptionInJsonFormatByDocumentType(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить описание xsd-схемы в json-формате по типу документа", () -> {
+            String url = String.format("%s/", CATALOGS_SCHEMA_JSON_REPRESENTATION.getUrl() + anyDocumentTypeCode);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getJsonExampleBySchemaName(String xsdSchemaName, int httpStatusCode) {
+        return step("Получить json-пример по имени схемы", () -> {
+            String url = String.format("%s/", CATALOGS_SCHEMA_BY_XSD.getUrl() + xsdSchemaName);
+            Response response = givenAuthUser()
                     .get(url)
                     .then()
                     .extract()

@@ -38,7 +38,10 @@ public enum CatalogsEndpoint {
     CATALOGS_DICT_ENTRIES_DICT_ID("catalogs/dict/entries/"),
     CATALOGS_DICT_ALL("catalogs/dict/all/"),
     CATALOGS_SPECS("catalogs/catalog/specs/"),
-    CATALOGS_ALL("/catalogs/catalog/all/");
+    CATALOGS_ALL("/catalogs/catalog/all/"),
+    CATALOGS_SCHEMA_BY_XSD("/catalogs/schema/sampleByXsd/"),
+    CATALOGS_SCHEMA_JSON_REPRESENTATION("/catalogs/schema/jsonRepresentationByDocType/");
+
 
 
     private final String url;

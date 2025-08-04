@@ -8,9 +8,6 @@ import models.cdp.ched.ChedData;
 import models.cdp.smev.SmevModel;
 import org.apache.http.HttpStatus;
 
-
-import java.io.File;
-import java.nio.file.Files;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
@@ -200,6 +197,18 @@ public class ChedSteps {
             assertThat(actualErrorMessage)
                     .contains(expectedErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - %s, фактическое сообщение - %s", expectedErrorMessage, actualErrorMessage);
+        });
+    }
+
+    public static Response getDocumentWithTheTypeDownloadForAsynchronousFileDownloading(String id, int httpStatusCode) {
+        return step("Получить документ с типом \"DOWNLOAD\" для асинхронной загрузки файлов", () -> {
+            String url = String.format("%s/%s/", CHED_CRUD_UPDATE.getUrl(), id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 }
