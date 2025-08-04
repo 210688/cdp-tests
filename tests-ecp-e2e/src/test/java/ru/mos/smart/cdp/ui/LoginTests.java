@@ -5,10 +5,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import utils.testBase.CdpTestBase;
 
 import static data.enums.QuickLinksBlock.LINKS;

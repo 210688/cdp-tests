@@ -78,7 +78,7 @@ public class DictTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
-            @Tag("flaky")})
+    @Tag("flaky")})
     @Component("Справочники")
     @DisplayName("Поиск системного справочника по \"Наименованию\"")
     @Description("Проверить поиск системного справочника по наименованию с отображением результатов")
