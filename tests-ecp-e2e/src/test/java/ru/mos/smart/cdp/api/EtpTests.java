@@ -196,4 +196,15 @@ public class EtpTests {
         checkJsonEquality("Проверить получаем записи лога и виртуальных сущностей с тем же идентификатором",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24250")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить документы заданного типа \"STATUS-FOR-PGU-STATE\" по массиву идентификаторов")
+    @Description("Проверить получаем документы заданного типа \"STATUS-FOR-PGU-STATE\" по массиву идентификаторов")
+    void getDocumentsOfTheSpecifiedTypeByArrayOfIdentifiers() {
+        EtpSteps.getDocumentsOfTheSpecifiedTypeByArrayOfIdentifiers("STATUS-FOR-PGU-STATE", SC_OK);
+    }
 }
