@@ -7,6 +7,7 @@ import org.openqa.selenium.Cookie;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.Duration;
 import java.util.Map;
 
 import static com.codeborne.selenide.Condition.text;
@@ -135,13 +136,13 @@ public class LoginPage {
     public static void clickEnter() {
         submitButton.click();
         if (!checkErrorMessageDisplay()) {
-            sidebarSystemName.shouldBe(visible, longTimeout());
+            sidebarSystemName.shouldBe(visible, Duration.ofSeconds(120));
         }
     }
 
     @Step("Проверить отображение логотипа 'Правительство Москвы' на главной странице")
     public static void logoMainPageShouldVisible() {
-        sidebarSystemName.should(visible, longTimeout());
+        sidebarSystemName.should(visible, Duration.ofSeconds(120));
     }
 
     private static boolean checkErrorMessageDisplay() {
