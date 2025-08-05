@@ -339,4 +339,42 @@ public class UserProfileTests {
         checkJsonEquality("Проверить получение описания типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24542")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности типа \"USERPROFILE\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности типа \"USERPROFILE\"")
+    void getLogEntriesOfDocumentVirtualEntityOfTypeUserprofile() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_LOG_DOC_ID_RESPONSE"));
+        Response response = UserProfileSteps.getLogEntriesOfDocumentVirtualEntityOfTypeUserprofile("USERPROFILE",
+                getDocumentValue("USERPROFILE_ID"), "ASC", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности типа \"USERPROFILE\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("USERPROFILE_LOG_DOC_ID"));
+    }
+
+    @Test
+    @AllureId("24543")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в userprofile")
+    @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором")
+    void getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdUser() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_LOG_DOC_ID_RESPONSE"));
+        Response response = UserProfileSteps.getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdUser(getDocumentValue("USERPROFILE_ID"),
+                "ASC", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности типа \"USERPROFILE\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("USERPROFILE_LOG_DOC_ID"));
+    }
 }

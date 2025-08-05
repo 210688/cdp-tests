@@ -1,0 +1,16 @@
+{
+    "id": "9d398457-5c01-470c-8538-acf5fbfe3b55",
+    "idDoc": "19788b39-4494-4ce1-bb53-faa6b29d5e31",
+    "docType": "USERPROFILE",
+    "dateEdit": "2023-06-21T11:00:00.764",
+    "userName": "dolgallo_pa",
+    "jsonOnInsert": {
+      "id": "19788b39-4494-4ce1-bb53-faa6b29d5e31",
+      "userprofile": {
+        "login": "mazurov_mm",
+        "documentId": "19788b39-4494-4ce1-bb53-faa6b29d5e31",
+        "departmentCode": "OKL"
+      }
+    },
+    "notes": "Создание профиля нового пользователя LDAP"
+  }

@@ -91,6 +91,7 @@ public class EtpTests {
         performPatchUpdate("2020-03-27T03:24:21.213", "ETP_CRUD_PATCH_ID_CONTROLLER_RESPONSE");
         performPatchUpdate("2024-03-27T03:23:21.213", "ETP_CRUD_PATCH_ID_CONTROLLER_RESPONSE_DATA");
     }
+
     private void performPatchUpdate(String responseDate, String expectedResponseKey) throws IOException {
         List<EtpCrudItem> etpCrudItems = createEtpCrudItems(responseDate);
         String expectedResponse = readStringFromFile(getDocumentValue(expectedResponseKey));
@@ -100,6 +101,7 @@ public class EtpTests {
         checkJsonEquality("Проверить, что частично обновляется документ типа \"STATUS-FOR-PGU-V61\" методом" +
                 " Patch с изменённым значением ResponseDate \"2024-03-27T03:23:21.213\" \"" + responseDate + "\"", expectedResponse, response);
     }
+
     private List<EtpCrudItem> createEtpCrudItems(String responseDate) {
         List<EtpCrudItem> etpCrudItems = new ArrayList<>();
         EtpCrudItem etpCrudItem = new EtpCrudItem()
@@ -162,6 +164,36 @@ public class EtpTests {
         String expectedResponse = readStringFromFile(getDocumentValue("ETP_DOCUMENT_TYPES_PGU-STATUS-V60_RESPONSE"));
         Response response = EtpSteps.getDescriptionOfDocumentTypePguStatusV60(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"PGU-STATUS-V60\" по сервису \"ETP\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24109")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности типа \"STATUS-FOR-PGU-V61\"")
+    @Description("Проверить получаем записи лога документа/виртуальной сущности типа \"STATUS-FOR-PGU-V61\"")
+    void getLogRecordsOfDocumentVirtualEntityOfCertainType() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ETP_LOG_DOC_ID_RESPONSE"));
+        Response response = EtpSteps.getLogRecordsOfDocumentVirtualEntityOfCertainType("STATUS-FOR-PGU-V61",
+                getDocumentValue("ETP_LOG_DOC_ID"), "ASC", SC_OK);
+        checkJsonEquality("Проверить получаем записи лога документа/виртуальной сущности типа \"STATUS-FOR-PGU-V61\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24246")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в etp")
+    @Description("Проверить получаем записи лога и виртуальных сущностей с тем же идентификатором")
+    void getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdEtp() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ETP_LOG_DOC_ID_RESPONSE"));
+        Response response = EtpSteps.getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdEtp(getDocumentValue("ETP_LOG_DOC_ID"),
+                "ASC", SC_OK);
+        checkJsonEquality("Проверить получаем записи лога и виртуальных сущностей с тем же идентификатором",
                 expectedResponse, response);
     }
 }

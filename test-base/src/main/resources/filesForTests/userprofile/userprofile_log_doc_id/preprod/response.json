@@ -1,0 +1,16 @@
+{
+    "id": "342582b6-5ec2-4079-835a-a396b1e9a8cd",
+    "idDoc": "81dd7676-48cc-4ffd-9ec1-4663be6cedb7",
+    "docType": "USERPROFILE",
+    "dateEdit": "2022-04-08T11:29:04.037",
+    "userName": "serviceuser",
+    "jsonOnInsert": {
+      "id": "81dd7676-48cc-4ffd-9ec1-4663be6cedb7",
+      "userprofile": {
+        "login": "soldatov_ks1",
+        "documentId": "81dd7676-48cc-4ffd-9ec1-4663be6cedb7",
+        "departmentCode": "K1"
+      }
+    },
+    "notes": "Создания профиля пользователя на основании данных заявки на регистрацию № 1644"
+  }
