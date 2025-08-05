@@ -144,10 +144,11 @@ public class ReporterTests {
     }
 
     @Test
+    @Flaky
     @AllureId("20274")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Конвертация Html с сохранением результатов")
     @Description("Проверить, что создаётся конвертация Html с сохранением результатов")
     void checkCreationHtmlAndSavingResults() {
