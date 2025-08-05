@@ -375,6 +375,10 @@ public class DocumentValueProvider {
         stageValues.put("BPM_JAVA_DELEGATE_RESPONSE", "filesForTests/bpm/bpm_java_delegate/response.json");
         stageValues.put("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE", "filesForTests/bpm/bpm_java_delegate_listeners/response.json");
         stageValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_RESPONSE", "filesForTests/mdm/mdm_log/stage/response.json");
+        stageValues.put("ETP_LOG_DOC_ID", "8174ae6c-080a-4192-bd5c-235f01e5343e");
+        stageValues.put("ETP_LOG_DOC_ID_RESPONSE", "filesForTests/etp/etp_log_doc_id/stage/response.json");
+        stageValues.put("USERPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/userprofile/userprofile_log_doc_id/stage/response.json");
+        stageValues.put("USERPROFILE_LOG_DOC_ID", "9d398457-5c01-470c-8538-acf5fbfe3b55");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -731,6 +735,10 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_JAVA_DELEGATE_RESPONSE", "filesForTests/bpm/bpm_java_delegate/response.json");
         preProdValues.put("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE", "filesForTests/bpm/bpm_java_delegate_listeners/response.json");
         preProdValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_RESPONSE", "filesForTests/mdm/mdm_log/preprod/response.json");
+        preProdValues.put("ETP_LOG_DOC_ID", "c126fb2f-12b2-4169-b85e-768d1981c0c3");
+        preProdValues.put("ETP_LOG_DOC_ID_RESPONSE", "filesForTests/etp/etp_log_doc_id/preprod/response.json");
+        preProdValues.put("USERPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/userprofile/userprofile_log_doc_id/preprod/response.json");
+        preProdValues.put("USERPROFILE_LOG_DOC_ID", "342582b6-5ec2-4079-835a-a396b1e9a8cd");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1050,6 +1058,10 @@ public class DocumentValueProvider {
         prodValues.put("BPM_JAVA_DELEGATE_RESPONSE", "filesForTests/bpm/bpm_java_delegate/response.json");
         prodValues.put("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE", "filesForTests/bpm/bpm_java_delegate_listeners/response.json");
         prodValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_RESPONSE", "filesForTests/mdm/mdm_log/prod/response.json");
+        prodValues.put("ETP_LOG_DOC_ID", "707cc013-07c9-4ef4-a5e6-d4f1df12d30d");
+        prodValues.put("ETP_LOG_DOC_ID_RESPONSE", "filesForTests/etp/etp_log_doc_id/prod/response.json");
+        prodValues.put("USERPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/userprofile/userprofile_log_doc_id/prod/response.json");
+        prodValues.put("USERPROFILE_LOG_DOC_ID", "6c4a55d1-fe8c-4540-8520-915d82e3151f");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

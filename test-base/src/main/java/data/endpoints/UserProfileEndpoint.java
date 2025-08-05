@@ -11,6 +11,7 @@ public enum UserProfileEndpoint {
     USERPROFILE_CRUD_FIND("app/sys/userprofile/crud/find/"),
     USERPROFILE_DOCUMENT_TYPES_ALL("app/sys/userprofile/documentTypes/all/"),
     USERPROFILE_DOCUMENT_TYPES_USERPROFILE("/app/sys/userprofile/documentTypes/USERPROFILE"),
+    USERPROFILE_LOG_DOC_ID("app/sys/userprofile/log/"),
     GET_GROUPS_FROM_LDAP("mdm/api/v1/openldap/userGroups"),
     USERPROFILE_CRUD_PATCH_ID("app/sys/userprofile/crud/patch/");
 

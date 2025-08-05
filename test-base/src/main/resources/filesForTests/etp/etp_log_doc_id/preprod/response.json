@@ -1,0 +1,43 @@
+[
+  {
+    "id": "9a9ff03d-50f3-4dc3-b548-bf5485a58d8d",
+    "idDoc": "c126fb2f-12b2-4169-b85e-768d1981c0c3",
+    "docType": "STATUS-FOR-PGU-V61",
+    "dateEdit": "2021-04-21T12:53:18.347",
+    "userName": "serviceuser",
+    "jsonOnInsert": {
+      "id": "c126fb2f-12b2-4169-b85e-768d1981c0c3",
+      "statusForPguV6_1Doc": {
+        "id": "c126fb2f-12b2-4169-b85e-768d1981c0c3",
+        "StatusForPGUV6_1": {
+          "docHeader": {
+            "SYSTEM": "OASI",
+            "SERVICE": "56",
+            "PSO_DATE": "2021-04-21T12:53:11.686"
+          },
+          "CoordinateStatusMessage": {
+            "CoordinateStatusDataMessage": {
+              "Note": "К сожалению, произошел технический сбой и заявление не может быть доставлено в Москомархитектуру. Просим Вас отправить заявление повторно.",
+              "Status": {
+                "StatusCode": 103099,
+                "StatusDate": "2021-04-21T12:53:11.725",
+                "StatusTitle": "Технический сбой"
+              },
+              "PlanDate": null,
+              "Department": null,
+              "Responsible": {
+                "JobTitle": "Автоматически",
+                "LastName": "Автоматически",
+                "FirstName": "Автоматически",
+                "MiddleName": "Автоматически"
+              },
+              "ResponseDate": "2021-04-21T12:53:11.725",
+              "ServiceNumber": "0001-9100003-000056-0002332/21"
+            }
+          }
+        }
+      }
+    },
+    "notes": "Прием документа из ПСО"
+  }
+]

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "a7ac4028-4d80-4f7b-b39e-842319a98ebb",
+    "idDoc": "8174ae6c-080a-4192-bd5c-235f01e5343e",
+    "docType": "STATUS-FOR-PGU-V61",
+    "dateEdit": "2023-10-03T10:46:40.597",
+    "userName": "serviceuser_rinrif",
+    "jsonOnInsert": {
+      "id": "8174ae6c-080a-4192-bd5c-235f01e5343e",
+      "note": "Ваше уведомление зарегистрировано. Присвоен регистрационный № 09-УС-19/23-(0)-0 от 03.10.2023.\nПлановый срок рассмотрения уведомления составит не более 7 рабочих дней.",
+      "ssoId": "a312f3ea-b455-25f7-ab43-b23ae4601597",
+      "system": "RINRIF_IZS",
+      "service": "065303",
+      "version": "VERSION_6_1",
+      "typeCode": "xmlStatusForPguEtpV6.1",
+      "statusCode": 1050,
+      "documentType": {
+        "code": "STATUS-FOR-PGU-V61",
+        "name": "Отправка статуса на ПГУ v6.1",
+        "virtual": false,
+        "typeClass": "ru.reinform.cdp.etp.model.StatusForPguDocumentV6_1",
+        "schemaName": "StatusForPGUV6_1Document",
+        "rootNodeClass": "ru.reinform.cdp.etp.status.v61.StatusForPGUV61Doc"
+      },
+      "serviceNumber": "0001-93000415-065303-0000109/23",
+      "statusForPguV6_1Doc": {
+        "id": "8174ae6c-080a-4192-bd5c-235f01e5343e",
+        "StatusForPGUV6_1": {
+          "docHeader": {
+            "ssoId": "a312f3ea-b455-25f7-ab43-b23ae4601597",
+            "DOC_ID": "e2535c67-ddf0-417d-b5d8-1fdc10d16dce",
+            "SYSTEM": "RINRIF_IZS",
+            "SERVICE": "065303",
+            "PSO_DATE": "2023-10-03T10:46:39.896"
+          },
+          "CoordinateStatusMessage": {
+            "CoordinateStatusDataMessage": {
+              "Note": "Ваше уведомление зарегистрировано. Присвоен регистрационный № 09-УС-19/23-(0)-0 от 03.10.2023.\nПлановый срок рассмотрения уведомления составит не более 7 рабочих дней.",
+              "Status": {
+                "StatusCode": 1050,
+                "StatusDate": "2023-10-03T10:46:39.943",
+                "StatusTitle": "Уведомление зарегистрировано"
+              },
+              "PlanDate": "2023-10-11T00:00:00",
+              "Department": null,
+              "Responsible": {
+                "JobTitle": "Автоматически",
+                "LastName": "Автоматически",
+                "FirstName": "Автоматически",
+                "MiddleName": "Автоматически"
+              },
+              "ResponseDate": "2023-10-03T10:46:39.896",
+              "ServiceNumber": "0001-93000415-065303-0000109/23"
+            }
+          }
+        }
+      }
+    },
+    "notes": "Прием документа из ПСО V6.1"
+  }
+]
