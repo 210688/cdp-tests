@@ -1,4 +1,1 @@
-{
-  "username": "serviceuser_autotest",
-  "dssEnabled": false
-}
+{"username":"serviceuser_autotest","dssEnabled":true,"providerId":9}
