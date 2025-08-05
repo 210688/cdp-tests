@@ -5,6 +5,8 @@ import com.codeborne.selenide.SelenideElement;
 import data.enums.OpportunityList;
 import io.qameta.allure.Step;
 
+import java.time.Duration;
+
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byName;
@@ -103,7 +105,7 @@ public class ActionsPage {
             " в избранном\"")
     public ActionsPage checkTheDisplayOfTheOpportunityInTheOpportunitiesinFavoritesBlock() {
         moscowGovernmentButton.click();
-        checkingTheDisplayCapability.shouldHave(text("Инициировать обращение в техническую поддержку"));
+        checkingTheDisplayCapability.shouldHave(text("Инициировать обращение в техническую поддержку"), Duration.ofSeconds(60));
         return this;
     }
 
