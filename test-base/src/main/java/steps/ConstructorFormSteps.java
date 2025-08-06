@@ -248,7 +248,6 @@ public class ConstructorFormSteps {
                     .body(elementsAttribute)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "86cc68ee-3b4f-4d08-ac15-b5d6e24817a2",
+    "idDoc": "707cc013-07c9-4ef4-a5e6-d4f1df12d30d",
+    "docType": "STATUS-FOR-PGU-V61",
+    "dateEdit": "2025-07-31T13:09:45.742",
+    "userName": "serviceuser_oasimka",
+    "jsonOnInsert": {
+      "id": "707cc013-07c9-4ef4-a5e6-d4f1df12d30d",
+      "note": "Направлен запрос правообладателям сетей инженерно-технического обеспечения.",
+      "ssoId": "5abdb4d4-e12f-4ac9-a91b-bd3819b2ddcb",
+      "system": "OASIMKA_GPZU_GU",
+      "service": "130500",
+      "version": "VERSION_6_1",
+      "typeCode": "xmlStatusForPguEtpV6.1",
+      "reasonCode": "1",
+      "statusCode": 1066,
+      "documentType": {
+        "code": "STATUS-FOR-PGU-V61",
+        "name": "Отправка статуса на ПГУ v6.1",
+        "virtual": false,
+        "typeClass": "ru.reinform.cdp.etp.model.StatusForPguDocumentV6_1",
+        "schemaName": "StatusForPGUV6_1Document",
+        "rootNodeClass": "ru.reinform.cdp.etp.status.v61.StatusForPGUV61Doc"
+      },
+      "serviceNumber": "0001-9000120-130500-00006754/25",
+      "statusForPguV6_1Doc": {
+        "id": "707cc013-07c9-4ef4-a5e6-d4f1df12d30d",
+        "StatusForPGUV6_1": {
+          "docHeader": {
+            "ssoId": "5abdb4d4-e12f-4ac9-a91b-bd3819b2ddcb",
+            "DOC_ID": "9bed704d-bcc8-4190-b58f-1750ed30fc0d",
+            "SYSTEM": "OASIMKA_GPZU_GU",
+            "SERVICE": "130500",
+            "PSO_DATE": "2025-07-31T13:09:45.223343"
+          },
+          "CoordinateStatusMessage": {
+            "CoordinateStatusDataMessage": {
+              "Note": "Направлен запрос правообладателям сетей инженерно-технического обеспечения.",
+              "Reason": {
+                "Code": "1"
+              },
+              "Status": {
+                "StatusCode": 1066,
+                "StatusDate": "2025-07-31T13:09:45.223343",
+                "StatusTitle": "Направлен запрос о возможности подключения"
+              },
+              "PlanDate": null,
+              "Department": {
+                "Inn": "7710145589",
+                "Code": null,
+                "Name": "Комитет по архитектуре и градостроительству города Москвы",
+                "Ogrn": "1027739900836",
+                "RegDate": "2000-07-19T00:00:00",
+                "SystemCode": "OASIMKA"
+              },
+              "Responsible": {
+                "Email": "cpgu@mos.ru",
+                "Phone": "+7 (495) 539-55-55",
+                "JobTitle": "оператор Портала",
+                "LastName": "оператор Портала",
+                "FirstName": "оператор Портала",
+                "MiddleName": "оператор Портала"
+              },
+              "ResponseDate": "2025-07-31T13:09:45.223343",
+              "ServiceNumber": "0001-9000120-130500-00006754/25"
+            }
+          }
+        }
+      }
+    },
+    "notes": "Прием документа из ПСО V6.1"
+  }
+]

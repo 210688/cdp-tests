@@ -614,10 +614,38 @@ public class UserProfileSteps {
 
     }
 
-    public static Response getDescriptionOfDocumentTypeUserprofile (int httpStatusCode) {
+    public static Response getDescriptionOfDocumentTypeUserprofile(int httpStatusCode) {
         return step("Получить описание типа документа \"USERPROFILE\" по сервису \"USERPROFILE\"", () -> {
             Response response = givenServiceUser()
                     .get(USERPROFILE_DOCUMENT_TYPES_USERPROFILE.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getLogEntriesOfDocumentVirtualEntityOfTypeUserprofile(String anyDocumentTypeCode, String docId,
+                                                                                 String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности типа \"USERPROFILE\"", () -> {
+            String url = String.format("%s%s/%s/%s/", USERPROFILE_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdUser(String docId,
+                                                                                      String sort, int httpStatusCode) {
+        return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в userprofile", () -> {
+            String url = String.format("%s%s/%s/%s/", USERPROFILE_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
+            Response response = givenServiceUser()
+                    .get(url)
                     .then()
                     .extract()
                     .response();
