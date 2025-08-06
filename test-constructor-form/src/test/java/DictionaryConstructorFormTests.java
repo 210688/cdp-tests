@@ -1,7 +1,8 @@
-import helpers.junit.annotations.CleanupDictionaryAfter;
+import helpers.constructorForm.FormFactory;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import models.constructorForm.BackendErrorResponse;
+import models.constructorForm.FormDto;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
@@ -13,29 +14,31 @@ import steps.ConstructorFormSteps;
 import java.util.Arrays;
 import java.util.List;
 
-import static data.enums.ConstructorFormEnvironmentIds.getId;
+import static helpers.constructorForm.FormFactory.FormType.DICTIONARY;
+import static helpers.constructorForm.FormFactory.FormType.FORM;
 import static steps.AssertionService.checkDictionarySizeAndContents;
 import static steps.AssertionService.checkErrorMessage;
 import static steps.ConstructorFormSteps.*;
 import static utils.RandomUtils.generateRandomString;
 
 public class DictionaryConstructorFormTests {
-    //Integer id = getId("DICT_ID");
-    //String dictionaryId = String.valueOf(id);
 
     @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменение справочника")
-    @CleanupDictionaryAfter("DICT_ID")
     @AllureId("28226")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить элементы в тестовый справочник")
     @Description("Проверить корректность добавления элементов в тестовый справочник")
-    void checkCreateAndDeleteElementDictionaryTest(String dictionaryId) {
-        //int dictionaryId = createDictionaryAndGetId();
+    void checkCreateAndDeleteElementDictionaryTest() {
+
+        FormDto dto = FormFactory.createForm(DICTIONARY);
+        int dictionaryId = dto.getId();
+        String code = dto.getCode();
+        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         Element element1 = new Element(Arrays.asList(1, "Тестовый элемент 1", 1));
         Element element2 = new Element(Arrays.asList(2, "Тестовый элемент 2", 2));
@@ -53,14 +56,18 @@ public class DictionaryConstructorFormTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменение справочника")
-    @CleanupDictionaryAfter("DICT_ID")
     @AllureId("28449")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить и удалить элементы тестового справочника")
     @Description("Проверить, добавления и последующее удаление элементов в тестовом справочнике")
-    void checkCreateAndCheckDeleteElementDictionaryTest(String dictionaryId) {
+    void checkCreateAndCheckDeleteElementDictionaryTest() {
+        FormDto dto = FormFactory.createForm(DICTIONARY);
+        int dictionaryId = dto.getId();
+        String code = dto.getCode();
+        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
+
         Element element1 = new Element(Arrays.asList(1, "Тестовый элемент для проверки заполнения 1", 1));
         Element element2 = new Element(Arrays.asList(2, "Тестовый элемент для проверки заполнения 2", 2));
 
@@ -68,9 +75,10 @@ public class DictionaryConstructorFormTests {
                 Arrays.asList("ID", "NAME", "ORD"),
                 Arrays.asList(element1, element2)
         );
-        addElementInDictionaryAutotest(dictionaryId, dictionaryElementData, 200);
-        deleteElementInDictionary(dictionaryId, 200);
-        DictionaryModel listElementDictionary = getElementDictionary(dictionaryId, 200);
+
+        addElementInDictionaryAutotest(String.valueOf(dictionaryId), dictionaryElementData, 200);
+        deleteElementInDictionary(String.valueOf(dictionaryId), 200);
+        DictionaryModel listElementDictionary = getElementDictionary(String.valueOf(dictionaryId), 200);
         checkDictionarySizeAndContents(listElementDictionary, List.of(), 0);
     }
 
@@ -81,18 +89,21 @@ public class DictionaryConstructorFormTests {
     @AllureId("21761")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить предельное кол-во символов в справочник")
     @Description("Проверить, что при добавлении в справочник предельного кол-во символов(4001) выдает ошибку")
     void checkAddCharacterLimitInDictionary() {
-        Integer id = getId("DICT_LIMIT_CHARACTER");
-        String dictionaryId = String.valueOf(id);
+        FormDto dto = FormFactory.createForm(DICTIONARY);
+        int dictionaryId = dto.getId();
+        String code = dto.getCode();
+        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
+
         Element element1 = new Element(Arrays.asList(1, generateRandomString(4001), 1));
         DictionaryModel invalidData = new DictionaryModel(
                 Arrays.asList("ID", "NAME", "ORD"),
                 List.of(element1)
         );
-        BackendErrorResponse error = addElementInDictionaryAutotest(dictionaryId, invalidData, 500);
+        BackendErrorResponse error = addElementInDictionaryAutotest(String.valueOf(dictionaryId), invalidData, 500);
         checkErrorMessage(error, "value too long for type character varying(4000)");
     }
 
@@ -103,11 +114,13 @@ public class DictionaryConstructorFormTests {
     @AllureId("21610")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить отчет и кнопку")
     @Description("Проверить, что в форму добавляется кнопка сохранить и данные из тестового справочника")
     void checkAddButtonAndElementInForm() {
-        ConstructorFormSteps.getObjectVersionFormModel("2044");
-        ConstructorFormSteps.addButtonAndElementsToForm("2044", 200);
+        FormDto dto = FormFactory.createForm(FORM);
+        int formId = dto.getId();
+        ConstructorFormSteps.getObjectVersionFormModel("2822");
+        ConstructorFormSteps.addButtonAndElementsToForm("2822", 200);
     }
 }

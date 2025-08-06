@@ -8,9 +8,6 @@ import models.cdp.ched.ChedData;
 import models.cdp.smev.SmevModel;
 import org.apache.http.HttpStatus;
 
-
-import java.io.File;
-import java.nio.file.Files;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;

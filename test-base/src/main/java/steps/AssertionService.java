@@ -1,17 +1,15 @@
 package steps;
 
 import io.qameta.allure.Param;
+import io.restassured.response.Response;
 import models.cdp.roles.RoleModelItem;
-import models.constructorForm.BackendErrorResponse;
-import models.constructorForm.FolderDto;
-import models.constructorForm.FormDto;
-import models.constructorForm.UserInfo;
+import models.constructorForm.*;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.dictionary.DictionaryModel;
 import models.user.LoadTestUser;
-import org.assertj.core.api.SoftAssertions;
 
 import java.text.MessageFormat;
+import java.util.Collection;
 import java.util.List;
 
 import static io.qameta.allure.Allure.step;
@@ -157,6 +155,41 @@ public class AssertionService {
         });
     }
 
+    public static void checkHasChangesTrue(Response response, String stepName) {
+        step(stepName, () -> {
+            Object value = response.jsonPath().get("hasChanges");
+
+            assertThat(value)
+                    .as("Поле 'hasChanges' должно присутствовать в ответе")
+                    .isNotNull();
+
+            boolean hasChanges = Boolean.parseBoolean(value.toString());
+
+            assertThat(hasChanges)
+                    .overridingErrorMessage(
+                            "Ошибка: ожидалось hasChanges = true, но в ответе найдено %s",
+                            hasChanges)
+                    .isTrue();
+        });
+    }
+
+    public static void verifyAreRowsColumnsNamesHidden(Response response, String stepName, boolean expectedValue) {
+        step(stepName, () -> {
+            Boolean actualValueView = response.jsonPath().getBoolean("view.areRowsColumnsNamesHidden");
+            assertThat(actualValueView)
+                    .as("Поле 'view.areRowsColumnsNamesHidden' должно присутствовать в ответе и быть " + expectedValue)
+                    .isNotNull()
+                    .isEqualTo(expectedValue);
+
+            // Проверка jsonData.viewSettings.views[0].areRowsColumnsNamesHidden
+            Boolean actualValueViewSettings = response.jsonPath().getBoolean("viewSettings.views[0].areRowsColumnsNamesHidden");
+            assertThat(actualValueViewSettings)
+                    .as("Поле 'viewSettings.views[0].areRowsColumnsNamesHidden' должно присутствовать в ответе и быть " + expectedValue)
+                    .isNotNull()
+                    .isEqualTo(expectedValue);
+        });
+    }
+
     public static void checkDictionarySizeAndContents(@Param(mode = HIDDEN) DictionaryModel actualElementDictionary,
                                                       List<String> expectedNames, int expectedCount) {
 
@@ -179,27 +212,73 @@ public class AssertionService {
                                      String expectedLogin) {
 
         step(String.format("Проверить данные пользователя %s", expectedUserName), () -> {
-            SoftAssertions soft = softAssertions();
 
-            soft.assertThat(actualUserInfo.getUserData().getName())
+            softAssertions()
+                    .assertThat(actualUserInfo.getUserData().getName())
                     .as("Ожидаемое имя пользователя %s, фактическое имя - %s",
                             expectedUserName, actualUserInfo.getUserData().getName())
                     .isEqualTo(expectedUserName);
 
-            soft.assertThat(actualUserInfo.getUserData().getLogin())
+            softAssertions()
+                    .assertThat(actualUserInfo.getUserData().getLogin())
                     .as("Ожидаемый логин для пользователя %s, фактический логин - %s",
                             expectedLogin, actualUserInfo.getUserData().getLogin())
                     .isEqualTo(expectedLogin);
 
-            soft.assertThat(actualUserInfo.getUserData().getEmail())
+            softAssertions()
+                    .assertThat(actualUserInfo.getUserData().getEmail())
                     .as("Ожидаемая почта для пользователя %s - %s, фактическая почта - %s",
                             expectedUserName, expectedEmail, actualUserInfo.getUserData().getEmail())
                     .isEqualTo(expectedEmail);
 
-            soft.assertAll();
+            assertAll();
         });
     }
 
+    public static void checkUserDataByIdentificator(@Param(mode = HIDDEN) UserInfoByUserId actualUserInfo,
+                                                    Collection<String> expectedRoles, String expectedUserName,
+                                                    String expectedEmail, String expectedDisplayName,
+                                                    String expectedFirstName, String expectedLastName) {
+        step(String.format("Проверить данные пользователя %s", expectedUserName), () -> {
+
+            softAssertions()
+                    .assertThat(actualUserInfo.getRoles())
+                    .as("Ожидаемые роли пользователя %s, фактические роли - %s", expectedUserName, actualUserInfo.getRoles())
+                    .containsExactlyInAnyOrderElementsOf(expectedRoles);
+
+            softAssertions()
+                    .assertThat(actualUserInfo.getUserName())
+                    .as("Ожидаемое имя пользователя %s, фактическое имя - %s",
+                            expectedUserName, actualUserInfo.getUserName())
+                    .isEqualTo(expectedUserName);
+
+            softAssertions()
+                    .assertThat(actualUserInfo.getEmail())
+                    .as("Ожидаемая почта для пользователя %s - %s, фактическая почта - %s",
+                            expectedUserName, expectedEmail, actualUserInfo.getEmail())
+                    .isEqualTo(expectedEmail);
+
+            softAssertions()
+                    .assertThat(actualUserInfo.getDisplayName())
+                    .as("Ожидаемое отображаемое имя для пользователя %s, фактическое отображаемое имя - %s",
+                            expectedDisplayName, actualUserInfo.getDisplayName())
+                    .isEqualTo(expectedDisplayName);
+
+            softAssertions()
+                    .assertThat(actualUserInfo.getFirstName())
+                    .as("Ожидаемое имя для пользователя %s, фактическое  имя - %s",
+                            expectedFirstName, actualUserInfo.getFirstName())
+                    .isEqualTo(expectedFirstName);
+
+            softAssertions()
+                    .assertThat(actualUserInfo.getLastName())
+                    .as("Ожидаемая фамилия для пользователя %s, фактическая фамилия - %s",
+                            expectedLastName, actualUserInfo.getLastName())
+                    .isEqualTo(expectedLastName);
+
+            assertAll();
+        });
+    }
 
     public static void checkUserInGroup(@Param(mode = HIDDEN) List<RoleModelItem> actualLisUserAndGroup, String expectedName,
                                         String expectedGroupName) {

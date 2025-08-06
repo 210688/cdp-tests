@@ -1,4 +1,3 @@
-import helpers.constructorForm.FormHelpers;
 import io.qameta.allure.*;
 import models.constructorForm.FormDto;
 import org.junit.jupiter.api.DisplayName;
@@ -15,7 +14,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
 
     @Test
     @AllureId("20835")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs")})
     @DisplayName("Создать форму справочника в папке")
     @Description("Проверить, что создается форма справочника в папке")
     public void checkCreateDictionary() {
@@ -30,7 +29,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
 
     @Test
     @AllureId("20858")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать форму календарного справочника в папке")
     @Description("Проверить, что создается форма календарного справочника в папке")
     public void checkCreateCalendarDictionary() {
@@ -45,7 +44,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
 
     @Test
     @AllureId("20820")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать форму внешнего справочника в папке")
     @Description("Проверить, что создается форма внешнего справочника в папке")
     public void checkCreateExternalDictionary() {
@@ -60,7 +59,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
 
     @Test
     @AllureId("20804")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать форму в папке")
     @Description("Проверить, что создается форма в папке")
     public void checkCreateForm() {
@@ -75,7 +74,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
 
     @Test
     @AllureId("20832")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать форму отчета в папке")
     @Description("Проверить, что создается форма отчёта в папке")
     public void checkCreateReport() {
@@ -90,7 +89,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
 
     @Test
     @AllureId("20834")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать форму показателя в папке")
     @Description("Проверить, что создается форма показателя в папке")
     public void  checkCreateIndicator() {
@@ -105,7 +104,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
 
     @Test
     @AllureId("20821")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать форму методики расчета в папке")
     @Description("Проверить, что создается форма методики расчета в папке")
     public void  checkCreateCalculationMethod() {
@@ -120,7 +119,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
 
     @Test
     @AllureId("27785")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать форму ресурсов в папке")
     @Description("Проверить, что создается форма ресурсов в папке")
     public void  checkCreateResource() {
@@ -135,7 +134,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
 
     @Test
     @AllureId("20844")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать новое соединение с источником в папке")
     @Description("Проверить, что создается новое соединение с источником в папке")
     public void  checkCreateSourceConnection() {
@@ -150,7 +149,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
 
     @Test
     @AllureId("27786")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать уведомления в папке")
     @Description("Проверить, что создаются уведомления в папке")
     public void  checkCreateEventflow() {
@@ -165,7 +164,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
 
     @Test
     @AllureId("27799")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать Граф в папке")
     @Description("Проверить, что создается граф в папке")
     public void  checkCreateGraph() {
@@ -177,12 +176,4 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
         FormDto actualEventflowData = constructorFormSteps.createGraph(graphData);
         lcs.checkCreateGraph(actualEventflowData, folderId);
     }
-
-    @Test
-    public void checkCreat() {
-        FormHelpers.createDictionaryAndGetId();
-    }
-
-
-
 }

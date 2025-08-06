@@ -641,7 +641,7 @@ public class UserProfileSteps {
     }
 
     public static Response getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdUser(String docId,
-                                                                                 String sort, int httpStatusCode) {
+                                                                                      String sort, int httpStatusCode) {
         return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в userprofile", () -> {
             String url = String.format("%s%s/%s/%s/", USERPROFILE_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
             Response response = givenServiceUser()
