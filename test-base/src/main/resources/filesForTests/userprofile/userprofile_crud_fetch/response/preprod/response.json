@@ -1,0 +1,18 @@
+[
+  {
+    "id": "ffd1c0f1-2078-4b67-938f-5a43b802a664",
+    "userprofile": {
+      "documentId": "ffd1c0f1-2078-4b67-938f-5a43b802a664",
+      "login": "marchenkova_sv",
+      "departmentCode": "DEPARTAMENT_GRADOSTROITELNOY_POLITIKI_GORODA_MOSKVI"
+    }
+  },
+  {
+    "id": "fffbb22e-8d13-45f3-8daf-830b764b6d8e",
+    "userprofile": {
+      "documentId": "fffbb22e-8d13-45f3-8daf-830b764b6d8e",
+      "login": "gladkov_mn1",
+      "departmentCode": "INFOGOROD"
+    }
+  }
+]
