@@ -11,16 +11,17 @@ import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
-import static data.endpoints.ConstructorFormEndpointCdp2_0.USER_INFO_BY_ID;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
+import static io.restassured.http.ContentType.MULTIPART;
 import static java.lang.String.format;
 import static utils.FileUtils.readStringFromFile;
 
@@ -28,7 +29,6 @@ public class ConstructorFormSteps {
 
     //private static final RequestSpecification authCookieConstructorForm;
     private static final Logger logger = LoggerFactory.getLogger(ConstructorFormSteps.class);
-    private static int objectVersion;
 
 /*    static {
         authCookieConstructorForm = getAuthCookieForConstructorForm();
@@ -37,8 +37,6 @@ public class ConstructorFormSteps {
 /*    static {
         authCookieConstructorForm = getAuthCookieForConstructorForm();
     }*/
-
-    //givenServiceUserCdpV2
 
     private static Response postWithCheck(String url, int httpStatusCode) {
         Response response = givenServiceUserCdpV2()
@@ -53,48 +51,23 @@ public class ConstructorFormSteps {
     }
 
 
-    private FormDto createFormData(String stepName, FormDto formData) {
+    private ObjectDto createFormData(String stepName, ObjectDto formData) {
         return step(stepName, () -> {
             Response response = givenServiceUserCdpV2()
                     .body(formData)
-                    .post(CDP_V2_ENDPOINT.getUrl())
+                    .post(META_OBJECT_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
-            return response.as(FormDto.class);
-        });
-    }
-
-    public static void dictionaryCreateStruct() {
-        step("awdadw", () -> {
-            Response response = givenServiceUserCdpV2()
-                    .get(CT_ENDPOINT.getUrl())
-                    .then()
-                    .log().all()
-                    .extract().response();
-            checkStatusCode(response.statusCode(), 200);
-        });
-    }
-
-
-    //CT_ENDPOINT
-
-    public void deleteForm(String stepName, FormDto data) {
-        step(stepName, () -> {
-            Response response = givenServiceUserCdpV2()
-                    .post(LCS_ENDPOINT.getUrl())
-                    .then()
-                    .extract().response();
-            checkStatusCode(response.statusCode(), 200);
+            return response.as(ObjectDto.class);
         });
     }
 
     public static UserInfoByUserId getUserInfoById(String userIdentificator) {
         return step("Получить данные о пользователе по идентификатору", () -> {
             Response response = givenServiceUserCdpV2()
-                    .get(USER_INFO_BY_ID.getUrlNewValue(userIdentificator))
+                    .get(USER_INFO_BY_ID.getUrlWithValue(userIdentificator))
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(UserInfoByUserId.class);
@@ -117,7 +90,7 @@ public class ConstructorFormSteps {
         return step("Создать папку", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(expectedData)
-                    .post(CDP_V2_ENDPOINT.getUrl())
+                    .post(META_OBJECT_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
@@ -125,33 +98,25 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void getObjectVersionFormModel(String formId) {
-        step("Получить версию objectVersion", () -> {
-            Response response = givenServiceUserCdpV2()
-                    .get(GEt_OBJECT_ID_ENDPOINT.getUrlNewValue(formId))
-                    .then()
-                    .log().all()
-                    .extract().response();
-
-            checkStatusCode(response.statusCode(), 200);
-            objectVersion = response.jsonPath().getInt("objectVersion");
-        });
-    }
-
-    public static void addButtonAndElementsToForm(String formId, int httpStatusCode) {
+    public static void addButtonAndElementsToForm(String formId, String code, String objectVersion, int httpStatusCode) {
         step("Добавить кнопку и отчет", () -> {
             try {
-                String url = FORM_MODEL_ENDPOINT.getUrlNewValue(formId);
+                String formModelUrl = FORM_MODEL_ENDPOINT.getUrlWithValue(formId);
                 String template = readStringFromFile(getDocumentValueCF("ADD_FORM_BUTTON_DOCUMENT"));
-                String filledJson = template.replace("{{objectVersion}}", String.valueOf(objectVersion));
+                String filledJson = template
+                        .replace("{{formId}}", formId)
+                        .replace("{{code}}", code)
+                        .replace("{{objectVersion}}", objectVersion);
 
                 ObjectMapper mapper = new ObjectMapper();
                 JsonNode jsonNode = mapper.readTree(filledJson);
 
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
-                        .put(url)
+                        .log().body()
+                        .put(formModelUrl)
                         .then()
+                        .log().all()
                         .extract()
                         .response();
 
@@ -168,7 +133,7 @@ public class ConstructorFormSteps {
     public static Response addConnectionAndSaveDictionary(String formId, int httpStatusCode) {
         return step("Добавить соединение и сохранить справочник", () -> {
             try {
-                String url = SAVE_OBJECT_ENDPOINT.getUrlNewValue(formId);
+                String url = SAVE_OBJECT_ENDPOINT.getUrlWithValue(formId);
                 String template = readStringFromFile(getDocumentValueCF("ADD_CONNECTION_IN_EXTERNAL_DICTIONARY"));
                 String filledJson = template.replace("\"id\": \"__EXTERNAL_DICTIONARY__\"", "\"id\": " + formId);
 
@@ -189,41 +154,6 @@ public class ConstructorFormSteps {
                 throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
             }
         });
-    }
-
-    public static void saveModelDictionary(String dictId, String code, int httpStatusCode) {
-        step("Сохранить модель тестового справочника", () -> {
-            try {
-                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlNewValue(dictId);
-                String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON"));
-                String filledJson = template
-                        .replace("{{code}}", code)
-                        .replace("{{dictId}}", dictId);
-
-                Response response = givenServiceUserCdpV2()
-                        .body(filledJson)
-                        .post(url)
-                        .then()
-                        .extract()
-                        .response();
-
-                checkStatusCode(response.statusCode(), httpStatusCode);
-                return response;
-
-            } catch (IOException e) {
-                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
-            }
-        });
-    }
-
-    public Response deleteFolder(int folderId) {
-        return step("Удаление папки", () ->
-                givenServiceUserCdpV2()
-                        .delete(DELETE_FOLDER_ENDPOINT.getUrl() + folderId)
-                        .then()
-                        .extract()
-                        .response()
-        );
     }
 
     public static Response getUserRoles(int httpStatusCode) {
@@ -263,7 +193,7 @@ public class ConstructorFormSteps {
     public static List<PermissionsDtoItem> getUserAccessRightToTheObject(String formId, int httpStatusCode) {
         return step("Получить права доступа пользователя по идентификатору объекта.", () -> {
             Response response = givenServiceUserCdpV2()
-                    .get(GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID.getUrlNewValue(formId))
+                    .get(GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID.getUrlWithValue(formId))
                     .then()
                     .extract().response();
 
@@ -288,7 +218,7 @@ public class ConstructorFormSteps {
     public static void deleteAllAccessToObject(String formId, int httpStatusCode) {
         step("Удалить все права доступа объекта репозитория.", () -> {
             Response response = givenServiceUserCdpV2()
-                    .delete(DELETE_ALL_PERMISSIONS_SUBJECT_ENDPOINT.getUrlNewValue(formId))
+                    .delete(DELETE_ALL_PERMISSIONS_SUBJECT_ENDPOINT.getUrlWithValue(formId))
                     .then()
                     .extract().response();
 
@@ -312,7 +242,7 @@ public class ConstructorFormSteps {
     public static BackendErrorResponse addElementInDictionaryAutotest(String dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
         return step(format("Добавить элемент в справочник %s", dictionaryId), () -> {
 
-            String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
+            String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
 
             Response response = givenServiceUserCdpV2()
                     .body(elementsAttribute)
@@ -327,7 +257,7 @@ public class ConstructorFormSteps {
     }
 
     public static void deleteElementInDictionary(String dictionaryId, int httpStatusCode) {
-        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
+        String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
         step("Удалить элементы в тестовом справочнике", () -> {
             Response response = givenServiceUserCdpV2()
                     .delete(url)
@@ -339,7 +269,7 @@ public class ConstructorFormSteps {
     }
 
     public static DictionaryModel getElementDictionary(String dictionaryId, int httpStatusCode) {
-        String url = DICTIONARY_ENDPOINT.getUrlNewValue(dictionaryId);
+        String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
         return step("Получить данные тестового справочника", () -> {
             Response response = givenServiceUserCdpV2()
                     .get(url)
@@ -352,7 +282,7 @@ public class ConstructorFormSteps {
     }
 
     public static String getPivotInstanceId(String formId, int httpStatusCode) {
-        String url = GET_INSTANCE_ID_ENDPOINT.getUrlNewValue(formId);
+        String url = GET_INSTANCE_ID_ENDPOINT.getUrlWithValue(formId);
 
         return step("Получить 'instanceId' формы созданной в Конструкторе Форм: " + formId, () -> {
             Response response = postWithCheck(url, httpStatusCode);
@@ -373,7 +303,7 @@ public class ConstructorFormSteps {
     }
 
     public static Response addFillFact(List<ColumnData> payload, String indicatorId, int httpStatusCode) {
-        String url = CHANGES_CELLS.getUrlNewValue(indicatorId);
+        String url = CHANGES_CELLS.getUrlWithValue(indicatorId);
         return step("Отправить запрос на заполнение факта Строка", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
@@ -387,12 +317,55 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static FileUploadResponse loadFileInStorage(String storage, File fileToUpload, int httpStatusCode) {
+        String url = LOAD_FILE_IN_STORAGE_TYPE_ENDPOINT.getUrlWithValue(storage) + fileToUpload.getName();
+
+        return step("Загрузить файл в хранилище", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .contentType(MULTIPART)
+                    .multiPart("formFile", fileToUpload, "text/plain")
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(FileUploadResponse.class);
+        });
+    }
+
+    public static Response getFileFromStorage(String fileId, int httpStatusCode) {
+        String url = FILES_STORAGE_ENDPOINT.getUrlWithValue(fileId);
+        return step("Получить файл из хранилище", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .get(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void removeFileInStorage(String fileId, int expectedHttpStatusCode) {
+        step("Удалить созданный файл в хранилище", () -> {
+            String url = FILES_STORAGE_ENDPOINT.getUrlWithValue(fileId);
+            Response response = givenServiceUserCdpV2()
+                    .delete(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+        });
+    }
+
+
     public static Response returnDictionaryNumbering(String formId, int httpStatusCode) {
         Integer externalDictId = getId("DICTIONARY_ID_NUMBERING");
         Integer saveAsDict = getId("TEST_DICTIONARY_ID");
         return step("Возвращение нумерации в справочнике", () -> {
             try {
-                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlNewValue(formId);
+                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithValue(formId);
                 String template = readStringFromFile(getDocumentValueCF("NUMBERING"));
 
                 String filledJson = template
@@ -424,7 +397,7 @@ public class ConstructorFormSteps {
 
 
     public static void closeInstance(String instanceId, int httpStatusCode) {
-        String url = CLOSE_INSTANCE_ENDPOINT.getUrlNewValue(instanceId);
+        String url = CLOSE_INSTANCE_ENDPOINT.getUrlWithValue(instanceId);
 
         step("Закрытие инстанса: " + instanceId, () -> {
             postWithCheck(url, httpStatusCode);
@@ -432,47 +405,60 @@ public class ConstructorFormSteps {
     }
 
 
-    public FormDto createExternalDictionary(FormDto externalDictionaryData) {
+    public ObjectDto createExternalDictionary(ObjectDto externalDictionaryData) {
         return createFormData("Создать внешний справочник", externalDictionaryData);
     }
 
-    public FormDto createDictionary(FormDto dictionaryData) {
+    public ObjectDto createDictionary(ObjectDto dictionaryData) {
         return createFormData("Создать справочник", dictionaryData);
     }
 
-    public FormDto createCalendarDictionary(FormDto calendarDictionaryData) {
+    public ObjectDto createCalendarDictionary(ObjectDto calendarDictionaryData) {
         return createFormData("Создать календарный справочник", calendarDictionaryData);
     }
 
-    public FormDto createForm(FormDto formData) {
+    public ObjectDto createForm(ObjectDto formData) {
         return createFormData("Создать форму", formData);
     }
 
-    public FormDto createReport(FormDto reportData) {
+    public ObjectDto createReport(ObjectDto reportData) {
         return createFormData("Создать форму отчёта", reportData);
     }
 
-    public FormDto createIndicatorForm(FormDto indicator) {
+    public ObjectDto createIndicatorForm(ObjectDto indicator) {
         return createFormData("Создать форму показателя", indicator);
     }
 
-    public FormDto createCalculationMethod(FormDto calculationMethod) {
+    public ObjectDto createCalculationMethod(ObjectDto calculationMethod) {
         return createFormData("Создать форму методики расчета", calculationMethod);
     }
 
-    public FormDto createResourceForm(FormDto resourceMethod) {
+    public ObjectDto createResourceForm(ObjectDto resourceMethod) {
         return createFormData("Создать форму ресурсов", resourceMethod);
     }
 
-    public FormDto createSourceConnectionForm(FormDto sourceConnection) {
+    public ObjectDto createSourceConnectionForm(ObjectDto sourceConnection) {
         return createFormData("Создать Новое соединение с источником", sourceConnection);
     }
 
-    public FormDto createEventflow(FormDto eventflow) {
+    public ObjectDto createEventflow(ObjectDto eventflow) {
         return createFormData("Создать новое уведомление", eventflow);
     }
 
-    public FormDto createGraph(FormDto graph) {
+    public ObjectDto createGraph(ObjectDto graph) {
         return createFormData("Создать граф", graph);
     }
+
+    /*    public static void getObjectVersionFormModel(String formId) {
+        step("Получить версию objectVersion", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .get(GEt_OBJECT_ID_ENDPOINT.getUrlNewValue(formId))
+                    .then()
+                    .log().all()
+                    .extract().response();
+
+            checkStatusCode(response.statusCode(), 200);
+            objectVersion = response.jsonPath().getInt("objectVersion");
+        });
+    }*/
 }

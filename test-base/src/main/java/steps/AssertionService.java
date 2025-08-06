@@ -30,84 +30,84 @@ public class AssertionService {
         });
     }
 
-    public void checkCreateExternalDictionary(FormDto externalDictionary, int expectedFolderId) {
+    public void checkCreateExternalDictionary(ObjectDto externalDictionary, int expectedFolderId) {
         step(format("Проверить, что форма внешнего справочника c идентификатором %d создана в папке с ID %d",
                 externalDictionary.getId(), externalDictionary.getParentId()), () -> {
             checkIdForm(externalDictionary, expectedFolderId);
         });
     }
 
-    public void checkCreateDictionary(FormDto actualDictionary, int expectedFolderId) {
+    public void checkCreateDictionary(ObjectDto actualDictionary, int expectedFolderId) {
         step(format("Проверить, что форма справочника c идентификатором %d создана в папке с ID %d",
                 actualDictionary.getId(), actualDictionary.getParentId()), () -> {
             checkIdForm(actualDictionary, expectedFolderId);
         });
     }
 
-    public void checkCreateCalendarDictionary(FormDto actualCalendarDictionary, int expectedFolderId) {
+    public void checkCreateCalendarDictionary(ObjectDto actualCalendarDictionary, int expectedFolderId) {
         step(format("Проверить, что календарный справочник c идентификатором %d создан в папке с ID %d",
                 actualCalendarDictionary.getId(), actualCalendarDictionary.getParentId()), () -> {
             checkIdForm(actualCalendarDictionary, expectedFolderId);
         });
     }
 
-    public void checkCreateForm(FormDto actualForm, int expectedFolderId) {
+    public void checkCreateForm(ObjectDto actualForm, int expectedFolderId) {
         step(format("Проверить, что форма c идентификатором %d создана в папке с ID %d",
                 actualForm.getId(), actualForm.getParentId()), () -> {
             checkIdForm(actualForm, expectedFolderId);
         });
     }
 
-    public void checkCreateReport(FormDto actualReport, int expectedFolderId) {
+    public void checkCreateReport(ObjectDto actualReport, int expectedFolderId) {
         step(format("Проверить, что отчет c идентификатором %d создан в папке с ID %d",
                 actualReport.getId(), actualReport.getParentId()), () -> {
             checkIdForm(actualReport, expectedFolderId);
         });
     }
 
-    public void checkCreateIndicatorForm(FormDto actualIndicator, int expectedFolderId) {
+    public void checkCreateIndicatorForm(ObjectDto actualIndicator, int expectedFolderId) {
         step(format("Проверить, что форма показателя c идентификатором %d создана в папке с ID %d",
                 actualIndicator.getId(), actualIndicator.getParentId()), () -> {
             checkIdForm(actualIndicator, expectedFolderId);
         });
     }
 
-    public void checkCreateCalculationMethodForm(FormDto actualCalculationMethod, int expectedFolderId) {
+    public void checkCreateCalculationMethodForm(ObjectDto actualCalculationMethod, int expectedFolderId) {
         step(format("Проверить, что форма методики расчета c идентификатором %d создана в папке с ID %d",
                 actualCalculationMethod.getId(), actualCalculationMethod.getParentId()), () -> {
             checkIdForm(actualCalculationMethod, expectedFolderId);
         });
     }
 
-    public void checkCreateResourceForm(FormDto actualResource, int expectedFolderId) {
+    public void checkCreateResourceForm(ObjectDto actualResource, int expectedFolderId) {
         step(format("Проверить, что форма ресурсов c идентификатором %d создана в папке с ID %d",
                 actualResource.getId(), actualResource.getParentId()), () -> {
             checkIdForm(actualResource, expectedFolderId);
         });
     }
 
-    public void checkCreateSourceConnectionForm(FormDto actualSourceConnection, int expectedFolderId) {
+    public void checkCreateSourceConnectionForm(ObjectDto actualSourceConnection, int expectedFolderId) {
         step(format("Проверить, что новое соединение с источником c идентификатором %d создано в папке с ID %d",
                 actualSourceConnection.getId(), actualSourceConnection.getParentId()), () -> {
             checkIdForm(actualSourceConnection, expectedFolderId);
         });
     }
 
-    public void checkCreateEventflow(FormDto actualEventflow, int expectedFolderId) {
+    public void checkCreateEventflow(ObjectDto actualEventflow, int expectedFolderId) {
         step(format("Проверить, что новое уведомление c идентификатором %d создано в папке с ID %d",
                 actualEventflow.getId(), actualEventflow.getParentId()), () -> {
             checkIdForm(actualEventflow, expectedFolderId);
         });
     }
 
-    public void checkCreateGraph(FormDto actualGraph, int expectedFolderId) {
+    public void checkCreateGraph(ObjectDto actualGraph, int expectedFolderId) {
         step(format("Проверить, что граф c идентификатором %d создан в папке с ID %d",
                 actualGraph.getId(), actualGraph.getParentId()), () -> {
             checkIdForm(actualGraph, expectedFolderId);
         });
     }
 
-    private void checkIdForm(FormDto actualForm, int expectedFolderId) {
+    private void checkIdForm(ObjectDto actualForm, int expectedFolderId) {
         assertThat(actualForm.getParentId())
                 .overridingErrorMessage(format("Ошибка: ожидаемый ID папки %d, но найден %d", expectedFolderId, actualForm.getParentId()))
                 .isEqualTo(expectedFolderId);

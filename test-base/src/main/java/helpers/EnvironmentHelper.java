@@ -49,5 +49,4 @@ public class EnvironmentHelper {
     public static boolean isProdCdpV2() {
         return getCurrentEnvironment() == Environment.PRODCDPV2;
     }
-
 }

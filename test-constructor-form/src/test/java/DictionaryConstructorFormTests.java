@@ -1,27 +1,32 @@
-import helpers.constructorForm.FormFactory;
+import api.steps.constructor_form.FormRegistry;
+import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import models.constructorForm.BackendErrorResponse;
-import models.constructorForm.FormDto;
+import models.constructorForm.ObjectDto;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import steps.ConstructorFormSteps;
 
 import java.util.Arrays;
 import java.util.List;
 
-import static helpers.constructorForm.FormFactory.FormType.DICTIONARY;
-import static helpers.constructorForm.FormFactory.FormType.FORM;
+import static api.steps.constructor_form.ObjectSteps.createObject;
+import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
+import static helpers.constructorForm.ObjectFactory.ObjectType.FORM;
 import static steps.AssertionService.checkDictionarySizeAndContents;
 import static steps.AssertionService.checkErrorMessage;
 import static steps.ConstructorFormSteps.*;
+import static steps.ShablonObjectSteps.saveModelDictionary;
+import static steps.ShablonObjectSteps.saveModelForm;
 import static utils.RandomUtils.generateRandomString;
 
+@DeleteObjectFromCreate()
 public class DictionaryConstructorFormTests {
+
 
     @Test
     @Epic("SMART")
@@ -33,10 +38,11 @@ public class DictionaryConstructorFormTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить элементы в тестовый справочник")
     @Description("Проверить корректность добавления элементов в тестовый справочник")
-    void checkCreateAndDeleteElementDictionaryTest() {
+    void checkCreateAndDeleteElementDictionaryTest(FormRegistry formRegistry) {
 
-        FormDto dto = FormFactory.createForm(DICTIONARY);
+        ObjectDto dto = createObject(DICTIONARY);
         int dictionaryId = dto.getId();
+        formRegistry.register(dictionaryId);
         String code = dto.getCode();
         saveModelDictionary(String.valueOf(dictionaryId), code, 200);
 
@@ -62,9 +68,10 @@ public class DictionaryConstructorFormTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить и удалить элементы тестового справочника")
     @Description("Проверить, добавления и последующее удаление элементов в тестовом справочнике")
-    void checkCreateAndCheckDeleteElementDictionaryTest() {
-        FormDto dto = FormFactory.createForm(DICTIONARY);
+    void checkCreateAndCheckDeleteElementDictionaryTest(FormRegistry formRegistry) {
+        ObjectDto dto = createObject(DICTIONARY);
         int dictionaryId = dto.getId();
+        formRegistry.register(dictionaryId);
         String code = dto.getCode();
         saveModelDictionary(String.valueOf(dictionaryId), code, 200);
 
@@ -92,11 +99,16 @@ public class DictionaryConstructorFormTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить предельное кол-во символов в справочник")
     @Description("Проверить, что при добавлении в справочник предельного кол-во символов(4001) выдает ошибку")
-    void checkAddCharacterLimitInDictionary() {
-        FormDto dto = FormFactory.createForm(DICTIONARY);
+    void checkAddCharacterLimitInDictionary(FormRegistry formRegistry) {
+        ObjectDto dto = createObject(DICTIONARY);
         int dictionaryId = dto.getId();
+        formRegistry.register(dictionaryId);
         String code = dto.getCode();
-        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
+        saveModelDictionary(
+                String.valueOf(dictionaryId),
+                code,
+                200
+        );
 
         Element element1 = new Element(Arrays.asList(1, generateRandomString(4001), 1));
         DictionaryModel invalidData = new DictionaryModel(
@@ -117,10 +129,25 @@ public class DictionaryConstructorFormTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить отчет и кнопку")
     @Description("Проверить, что в форму добавляется кнопка сохранить и данные из тестового справочника")
-    void checkAddButtonAndElementInForm() {
-        FormDto dto = FormFactory.createForm(FORM);
+    void checkAddButtonAndElementInForm(FormRegistry formRegistry) {
+        ObjectDto dto = createObject(FORM);
         int formId = dto.getId();
-        ConstructorFormSteps.getObjectVersionFormModel("2822");
-        ConstructorFormSteps.addButtonAndElementsToForm("2822", 200);
+        //formRegistry.register(formId);
+        String code = dto.getCode();
+        int objectVersion = dto.getObjectVersion();
+        saveModelForm(
+                String.valueOf(formId),
+                code,
+                String.valueOf(objectVersion),
+                200
+        );
+        System.out.println(objectVersion);
+        addButtonAndElementsToForm(
+                String.valueOf(formId),
+                code,
+                String.valueOf(objectVersion),
+                200
+        );
+        System.out.println(objectVersion);
     }
 }

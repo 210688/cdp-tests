@@ -1,0 +1,59 @@
+package api.steps.constructor_form;
+
+import helpers.constructorForm.ObjectFactory.ObjectType;
+import io.restassured.response.Response;
+import models.constructorForm.ObjectDto;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
+import static api.steps.constructor_form.ObjectApiClient.createObjectData;
+import static helpers.BaseApiSteps.checkStatusCode;
+import static helpers.constructorForm.ObjectFactory.buildFormData;
+import static io.qameta.allure.Allure.step;
+import static utils.SoftAssertUtils.assertAll;
+import static utils.SoftAssertUtils.softAssertions;
+
+public class ObjectSteps {
+
+    /**
+     * Используем класс для создания объекта.
+     */
+    public static ObjectDto createObject(ObjectType type) {
+        return step("Создание " + type.name().toLowerCase(), () -> {
+            ObjectDto objectData = buildFormData(type);
+            return createObjectData(objectData);
+        });
+    }
+
+    public static Response deleteObjects(List<Integer> objectIds) {
+        return step("Удаление объектов с ID: " + objectIds, () -> {
+            Response response = ObjectApiClient.deleteObjects(objectIds);
+            checkStatusCode(response.statusCode(), 200); //TODO вписать номер дефекта он заведен
+            return response;
+        });
+    }
+
+    public static Response deleteObject(int objectId) {
+        return step("Удаление объекта с ID: " + objectId,
+                () -> deleteObjects(Collections.singletonList(objectId))
+        );
+    }
+
+
+    public static void checkAllStatusesAreSuccessAfterDeletingObjects(Response response) {
+        List<Map<String, Object>> resultList = response.jsonPath().getList("");
+
+        for (Map<String, Object> item : resultList) {
+            Object metaObject = item.get("metaObject");
+            Object status = item.get("status");
+
+            softAssertions()
+                    .assertThat(status)
+                    .as("После удаления объектов статус должен быть 'Success' для metaObject: " + metaObject)
+                    .isEqualTo("Success");
+        }
+        assertAll();
+    }
+}

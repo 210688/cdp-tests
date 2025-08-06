@@ -1,9 +1,9 @@
 {
   "cardSourceId": null,
   "serverModel": {
-    "id": 2835,
+    "id": "{{formId}}",
     "name": "Новая форма",
-    "code": "form_autotest_3",
+    "code": "{{code}}",
     "title": null,
     "entrySettings": {
       "disableNotificationOfUnsavedData": false,
@@ -115,5 +115,5 @@
       "disableSuccessMessage": true
     }
   },
-  "objectVersion": 2
+  "objectVersion": "{{objectVersion}}"
 }
