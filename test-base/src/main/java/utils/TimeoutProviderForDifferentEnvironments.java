@@ -21,7 +21,7 @@ public class TimeoutProviderForDifferentEnvironments {
      * @return 60 сек для PROD, 30 сек для остальных.
      */
     public static Duration defaultTimeout() {
-        return IS_PROD ? Duration.ofSeconds(60) : Duration.ofSeconds(30);
+        return IS_PROD ? Duration.ofSeconds(60) :  Duration.ofSeconds(30);
     }
 
     /**
