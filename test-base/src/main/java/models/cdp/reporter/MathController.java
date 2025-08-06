@@ -1,4 +1,4 @@
-package models.cdp.reporter.gender;
+package models.cdp.reporter;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -8,11 +8,14 @@ import lombok.Getter;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 @Getter
-public class GenderModel{
+public class MathController {
 
-    @JsonProperty("phrase")
-    private String phrase;
+    @JsonProperty("negative")
+    private Boolean negative;
 
-    @JsonProperty("parsed")
-    private Boolean parsed;
+    @JsonProperty("integralPart")
+    private String integralPart;
+
+    @JsonProperty("fractionalPart")
+    private String fractionalPart;
 }

@@ -1,6 +1,5 @@
 package utils;
 
-import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import io.restassured.response.Response;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
@@ -106,23 +105,29 @@ public class FileDownloadManager {
     }
 
     // Проверить содержимое PDF файла, если необходимо
-    public void checkPdfFileContent(String fileName, String expectedContent) {
-        step("Проверить содержимое PDF файла", () -> {
+    private void checkPdfContentInPageRange(String fileName, int startPage, int endPage, String expectedContent) {
+        step(String.format("Проверить содержимое PDF файла '%s' с %d по %d страницу", fileName, startPage, endPage), () -> {
             Path filePath = Path.of(downloadPath, fileName);
-            // Ограничение на размер файла — 5 MB
             try {
                 long maxFileSizeInBytes = 5 * 1024 * 1024;
                 long actualSize = Files.size(filePath);
                 if (actualSize > maxFileSizeInBytes) {
-                    throw new IllegalStateException("PDF-файл слишком большой для анализа: "
-                            + actualSize + " байт (> 5MB)");
+                    throw new IllegalStateException("PDF-файл слишком большой для анализа: " + actualSize + " байт (> 5MB)");
                 }
             } catch (IOException e) {
                 throw new RuntimeException("Ошибка при получении размера файла: " + fileName, e);
             }
 
             try (PDDocument document = PDDocument.load(filePath.toFile())) {
+                int totalPages = document.getNumberOfPages();
+                if (startPage < 1 || endPage > totalPages || startPage > endPage) {
+                    throw new IllegalArgumentException("Неверный диапазон страниц: " + startPage + "-" + endPage);
+                }
+
                 PDFTextStripper pdfTextStripper = new PDFTextStripper();
+                pdfTextStripper.setStartPage(startPage);
+                pdfTextStripper.setEndPage(endPage);
+
                 String contentPdfFile = pdfTextStripper.getText(document);
                 String actualContentResult = contentPdfFile.trim().replaceAll("\\s+", " ");
                 String expectedContentResult = expectedContent.trim().replaceAll("\\s+", " ");
@@ -138,9 +143,40 @@ public class FileDownloadManager {
                 }
 
                 assertThat(actualContentResult)
-                        .as("Содержимое файла не соответствует ожиданиям.")
+                        .as("Содержимое файла не соответствует ожиданиям в диапазоне страниц " + startPage + "-" + endPage)
                         .contains(expectedContentResult);
 
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении PDF файла: " + fileName, e);
+            }
+        });
+    }
+
+    // Метод для проверки всей книги (всех страниц)
+    public void checkPdfFileContent(String fileName, String expectedContent) {
+        try (PDDocument document = PDDocument.load(Path.of(downloadPath, fileName).toFile())) {
+            int totalPages = document.getNumberOfPages();
+            checkPdfContentInPageRange(fileName, 1, totalPages, expectedContent);
+        } catch (IOException e) {
+            throw new RuntimeException("Ошибка при чтении PDF файла: " + fileName, e);
+        }
+    }
+
+    // Метод для проверки конкретной страницы
+    public void checkPdfFileContentOnPage(String fileName, int pageNumber, String expectedContent) {
+        checkPdfContentInPageRange(fileName, pageNumber, pageNumber, expectedContent);
+    }
+
+    public void checkPdfPageCount(String fileName, int expectedPageCount) {
+        step("Проверить количество страниц в PDF файле " + fileName, () -> {
+            Path filePath = Path.of(downloadPath, fileName);
+
+            try (PDDocument document = PDDocument.load(filePath.toFile())) {
+                int actualPageCount = document.getNumberOfPages();
+                if (actualPageCount != expectedPageCount) {
+                    throw new AssertionError(
+                            "Ожидалось страниц: " + expectedPageCount + ", но найдено: " + actualPageCount);
+                }
             } catch (IOException e) {
                 throw new RuntimeException("Ошибка при чтении PDF файла: " + fileName, e);
             }
