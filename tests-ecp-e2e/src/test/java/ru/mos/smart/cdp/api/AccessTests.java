@@ -238,6 +238,21 @@ public class AccessTests {
                 "id",
                 getDocumentValue("ACCESS_LOG_ID"));
     }
+
+    @Test
+    @AllureId("24600")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа \"REQUEST\" по массиву идентификаторов")
+    @Description("Проверить, что получаем документы заданного типа \"REQUEST\" по массиву идентификаторов")
+    void getDocumentsOfTheSpecifiedTypeRequestByArrayOfIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_FETCH_RESPONSE"));
+        Response response = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByArrayOfIdentifiers("REQUEST", SC_OK);
+        checkJsonEquality("Проверить, что получаем документы заданного типа \"REQUEST\" по массиву идентификаторов",
+                expectedResponse, response);
+    }
 }
 
 

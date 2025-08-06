@@ -394,6 +394,8 @@ public class DocumentValueProvider {
         stageValues.put("USERPROFILE_CRUD_FETCH_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch/response/stage/response.json");
         stageValues.put("USERPROFILE_CRUD_FETCH_ID", "006c64b4-8cdc-4cda-a002-57eca304d8f9");
         stageValues.put("USERPROFILE_CRUD_FETCH_ID_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch_id/stage/response.json");
+        stageValues.put("ACCESS_CRUD_FETCH_RESPONSE", "filesForTests/access/access_crud_fetch/response/stage/response.json");
+        stageValues.put("ACCESS_CRUD_FETCH_REQUEST", "filesForTests/access/access_crud_fetch/request/stage/request.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -769,6 +771,8 @@ public class DocumentValueProvider {
         preProdValues.put("USERPROFILE_CRUD_FETCH_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch/response/preprod/response.json");
         preProdValues.put("USERPROFILE_CRUD_FETCH_ID", "ffd1c0f1-2078-4b67-938f-5a43b802a664");
         preProdValues.put("USERPROFILE_CRUD_FETCH_ID_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch_id/preprod/response.json");
+        preProdValues.put("ACCESS_CRUD_FETCH_RESPONSE", "filesForTests/access/access_crud_fetch/response/preprod/response.json");
+        preProdValues.put("ACCESS_CRUD_FETCH_REQUEST", "filesForTests/access/access_crud_fetch/request/preprod/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1107,6 +1111,8 @@ public class DocumentValueProvider {
         prodValues.put("USERPROFILE_CRUD_FETCH_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch/response/prod/response.json");
         prodValues.put("USERPROFILE_CRUD_FETCH_ID", "002d207a-1d23-4c5e-8283-357568937a1e");
         prodValues.put("USERPROFILE_CRUD_FETCH_ID_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch_id/prod/response.json");
+        prodValues.put("ACCESS_CRUD_FETCH_RESPONSE", "filesForTests/access/access_crud_fetch/response/prod/response.json");
+        prodValues.put("ACCESS_CRUD_FETCH_REQUEST", "filesForTests/access/access_crud_fetch/request/prod/request.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
