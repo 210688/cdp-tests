@@ -401,8 +401,11 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Получить документы заданного типа \"USERPROFILE\" по идентификатору")
     @Description("Проверить, что получаем документы документы заданного типа \"USERPROFILE\" по идентификатору")
-    void getDocumentsOfTheSpecifiedTypeUserprofileByIdentifier() {
-        UserProfileSteps.getDocumentsOfTheSpecifiedTypeUserprofileByIdentifier("USERPROFILE",
+    void getDocumentsOfTheSpecifiedTypeUserprofileByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_FETCH_ID_RESPONSE"));
+        Response response = UserProfileSteps.getDocumentsOfTheSpecifiedTypeUserprofileByIdentifier("USERPROFILE",
                 getDocumentValue("USERPROFILE_CRUD_FETCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документы документы заданного типа \"USERPROFILE\" по идентификатору",
+                expectedResponse, response);
     }
 }
