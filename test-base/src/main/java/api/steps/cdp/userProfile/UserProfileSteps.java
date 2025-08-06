@@ -669,6 +669,20 @@ public class UserProfileSteps {
             return response;
         });
     }
+
+    public static Response getDocumentsOfTheSpecifiedTypeUserprofileByIdentifier(String anyDocumentTypeCode, String id,
+                                                                                         int httpStatusCode) {
+        return step("Получить документы заданного типа \"USERPROFILE\" по идентификатору", () -> {
+            String url = String.format("%s%s/%s/", USERPROFILE_CRUD_FETCH.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

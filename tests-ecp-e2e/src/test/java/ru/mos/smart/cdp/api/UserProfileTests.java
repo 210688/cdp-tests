@@ -392,4 +392,17 @@ public class UserProfileTests {
         checkJsonEquality("Проверить, что получаем документы заданного типа \"USERPROFILE\" по массиву идентификаторов",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24549")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа \"USERPROFILE\" по идентификатору")
+    @Description("Проверить, что получаем документы документы заданного типа \"USERPROFILE\" по идентификатору")
+    void getDocumentsOfTheSpecifiedTypeUserprofileByIdentifier() {
+        UserProfileSteps.getDocumentsOfTheSpecifiedTypeUserprofileByIdentifier("USERPROFILE",
+                getDocumentValue("USERPROFILE_CRUD_FETCH_ID"), SC_OK);
+    }
 }
