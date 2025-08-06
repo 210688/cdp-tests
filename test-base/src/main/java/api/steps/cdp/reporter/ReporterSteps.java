@@ -5,19 +5,18 @@ import models.cdp.filestore.reporter.ConverterData;
 import models.cdp.filestore.reporter.ConverterDataSave;
 import models.cdp.reporter.MorpherRequest;
 import models.cdp.reporter.ReporterModel;
-import models.cdp.reporter.RequestParameter;
 import models.cdp.reporter.document.Documents;
 import models.cdp.reporter.fileInfo.FileInfoResponse;
-import models.cdp.reporter.gender.GenderModel;
 import models.cdp.reporter.pdf.AddPdfPageNumberOrLabel;
 import models.cdp.reporter.pdf.PdfPageRequest;
 import models.cdp.reporter.pdf.PdfPageResponse;
 import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
+import utils.MorpherDataUtils;
 
-import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
+import java.util.Optional;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.ReporterEndpoint.*;
@@ -26,6 +25,8 @@ import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static utils.FileUtils.readStringFromFile;
+import static utils.SoftAssertUtils.assertAll;
+import static utils.SoftAssertUtils.softAssertions;
 
 
 public class ReporterSteps {
@@ -76,9 +77,9 @@ public class ReporterSteps {
             String endpoint = SAVE_CONVERTER_RESULT_WORD.getUrl();
             Response response = givenServiceUser()
                     .body(converterData)
+                    .log().body()
                     .put(endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -121,7 +122,6 @@ public class ReporterSteps {
                     .body(fileAttr)
                     .post(endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -129,13 +129,12 @@ public class ReporterSteps {
         });
     }
 
-    public static Response searchFiles(String folderId, int httpStatusCode) {
+    public static Response getFolderContentResponse(String folderId, int httpStatusCode) {
         return step("Поиск файлов в папке " + folderId, () -> {
             String urlWithId = SEARCH_FILES.getUrl().replace("{id}", folderId);
             Response response = givenServiceUser()
                     .get(urlWithId)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -143,8 +142,12 @@ public class ReporterSteps {
         });
     }
 
-    public static List<Response> deleteFilesByIds(List<String> ids, int httpStatusCode) {
-        List<Response> responses = new ArrayList<>();
+    public static List<String> extractVersionSeriesIds(Response folderResponse) {
+        return Optional.ofNullable(folderResponse.jsonPath().getList("files.versionSeriesId", String.class))
+                .orElse(Collections.emptyList());
+    }
+
+    public static void deleteFilesByIds(List<String> ids, int httpStatusCode) {
         String baseUrlTemplate = DELETE_FILES.getUrl();
 
         for (String id : ids) {
@@ -155,9 +158,7 @@ public class ReporterSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            responses.add(response);
         }
-        return responses;
     }
 
     public static Response previewResultAddPage(PdfPageResponse pdfPageResponse, int httpStatusCode) {
@@ -179,6 +180,7 @@ public class ReporterSteps {
             String endpoint = APPEND_PDF_PAGES_PREVIEW.getUrl();
             Response response = givenServiceUser()
                     .body(appendedPdfPageResponse)
+                    .log().body()
                     .post(endpoint)
                     .then()
                     .extract()
@@ -219,7 +221,6 @@ public class ReporterSteps {
     public static FileInfoResponse saveResultAppendedPdfPage(Documents appendedPdfPageResponse, int httpStatusCode) {
         return step("Добавление страниц в pdf-файл и запись результата в хранилище", () -> {
             String endpoint = SAVE_RESULT_APPEND_PDF_PAGES_PREVIEW.getUrl();
-
             Response response = givenServiceUser()
                     .body(appendedPdfPageResponse)
                     .put(endpoint)
@@ -245,31 +246,31 @@ public class ReporterSteps {
         });
     }
 
-    public static Response converterSpellNumber(Map<String, Object> spellNumber, int httpStatusCode) {
+    public static MorpherRequest converterSpellNumber(MorpherDataUtils request, int httpStatusCode) {
         return step("Возвратить числительное прописью", () -> {
             String endpoint = MORPHER_SPELLNUMBER.getUrl();
             Response response = givenServiceUser()
-                    .body(spellNumber)
+                    .body(request)
                     .post(endpoint)
                     .then()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(MorpherRequest.class);
         });
     }
 
-    public static Response converterFioFromIof(Map<String, Object> fio, int httpStatusCode) {
+    public static MorpherRequest converterFioFromIof(MorpherDataUtils requestFio, int httpStatusCode) {
         return step("Возвратить Фамилию И.О. из Имя Отчество Фамилия", () -> {
             String endpoint = MORPHER_FIO_FROM_IOF.getUrl();
             Response response = givenServiceUser()
-                    .body(fio)
+                    .body(requestFio)
                     .post(endpoint)
                     .then()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(MorpherRequest.class);
         });
     }
 
@@ -307,25 +308,24 @@ public class ReporterSteps {
         });
     }
 
-    public static void checkPhrase(Response response, String expectedPhrase) {
-        step("Проверить, что в ответе поле 'phrase' равно 'двести пятьдесят четыре'", () -> {
-            String actualPhrase = response.jsonPath().getString("phrase");
-            assertThat(actualPhrase)
-                    .as("Ожидаемое значение '%s', фактическое '%s' ", expectedPhrase, actualPhrase)
+    public static void checkMorpherResponse(String stepDescription, MorpherRequest request, String expectedPhrase) {
+        step(stepDescription, () -> {
+
+            softAssertions()
+                    .assertThat(request.getPhrase())
+                    .as("Ожидали фразу '%s', но получили '%s'", expectedPhrase, request.getPhrase())
                     .isEqualTo(expectedPhrase);
-        });
-    }
 
-    public static void checkParsed(Response response) {
-        step("Проверить, что в ответе поле 'parsed' равно true", () -> {
-            boolean actualParsed = response.jsonPath().getBoolean("parsed");
-            assertThat(actualParsed)
-                    .as("Ожидали значение 'true', но получили '%s'", actualParsed)
+            softAssertions()
+                    .assertThat(request.isParsed())
+                    .as("Ожидали parsed=true, но получили '%s'", request.isParsed())
                     .isTrue();
+
+            assertAll();
         });
     }
 
-    public static Response morphologicalTransformationsInIofBriefly(MorpherRequest morpherRequest, int httpStatusCode) {
+    public static MorpherRequest morphologicalTransformationsIofInShortIof(MorpherRequest morpherRequest, int httpStatusCode) {
         return step("ИОФ преобразовывается в ИОФ краткое", () -> {
             String endpoint = V1_MORPHER_ABBR_IOF.getUrl();
             Response response = givenServiceUser()
@@ -335,11 +335,11 @@ public class ReporterSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(MorpherRequest.class);
         });
     }
 
-    public static Response morphologicalTransformationsOfTheIofBrieflyFromTheFio(MorpherRequest morpherRequest, int httpStatusCode) {
+    public static MorpherRequest morphologicalNameTransformer(MorpherRequest morpherRequest, int httpStatusCode) {
         return step("ФИО преобразовывается в формат ИОФ", () -> {
             String endpoint = V1_MORPHER_ABBR_IOF_ROM_FIO.getUrl();
             Response response = givenServiceUser()
@@ -349,7 +349,7 @@ public class ReporterSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(MorpherRequest.class);
         });
     }
 
@@ -366,7 +366,7 @@ public class ReporterSteps {
         });
     }
 
-    public static GenderModel determineTheGenderOfTheNounPhrase(RequestParameter requestParameter, int httpStatusCode) {
+    public static MorpherRequest determineGenderOfTheNounPhrase(MorpherDataUtils requestParameter, int httpStatusCode) {
         return step("Определить падеж в словосочетании", () -> {
             String endpoint = REPORTER_V1_MORPHER_GET_SEX.getUrl();
             Response response = givenServiceUser()
@@ -376,11 +376,11 @@ public class ReporterSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(GenderModel.class);
+            return response.as(MorpherRequest.class);
         });
     }
 
-    public static Response determineTheGrammaticalGenderOfNounPhrase(RequestParameter requestParameter, int httpStatusCode) {
+    public static MorpherRequest determineGrammaticalGenderOfNounPhrase(MorpherDataUtils requestParameter, int httpStatusCode) {
         return step("Определить род среднего словосочетания", () -> {
             Response response = givenServiceUser()
                     .body(requestParameter)
@@ -389,16 +389,7 @@ public class ReporterSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
-
-    public static void checkGenderMasculine(String actualGenderValue, GenderModel expectedGenderModel) {
-        step("Проверить" + expectedGenderModel.getPhrase(), () -> {
-            String expectedGenderValue = expectedGenderModel.getPhrase();
-            assertThat(actualGenderValue)
-                    .as("Ожидаемая phrase - [%s], фактическая - [%s]", expectedGenderValue, actualGenderValue)
-                    .isEqualTo(expectedGenderValue);
+            return response.as(MorpherRequest.class);
         });
     }
 
@@ -415,16 +406,15 @@ public class ReporterSteps {
         });
     }
 
-    public static Response fullName(int httpStatusCode) {
+    public static MorpherRequest fullName(MorpherDataUtils requestParameter, int httpStatusCode) {
         return step("Определить ФИО краткое \"Тестов Тест Тестович\"", () -> {
-            String filePath = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST"));
             Response response = givenServiceUser()
-                    .body(filePath)
+                    .body(requestParameter)
                     .post(REPORTER_V1_MORPHER_ABBR_FIO.getUrl())
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(MorpherRequest.class);
         });
     }
 }

@@ -170,4 +170,31 @@ public class EtpSteps {
             return response;
         });
     }
+
+    public static Response getLogRecordsOfDocumentVirtualEntityOfCertainType(String anyDocumentTypeCode, String docId,
+                                                                             String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности определенного типа", () -> {
+            String url = String.format("%s%s/%s/%s/", ETP_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdEtp(String docId, String sort, int httpStatusCode) {
+        return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в etp", () -> {
+            String url = String.format("%s%s/%s/%s/", ETP_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
