@@ -1,5 +1,5 @@
 import io.qameta.allure.*;
-import models.constructorForm.FormDto;
+import models.constructorForm.ObjectDto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -18,12 +18,12 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @DisplayName("Создать форму справочника в папке")
     @Description("Проверить, что создается форма справочника в папке")
     public void checkCreateDictionary() {
-        FormDto dictionaryCreationData  = new FormDto()
+        ObjectDto dictionaryCreationData = new ObjectDto()
                 .setCode("New_Auto_Dictionary")
                 .setName("Справочник для автотестов")
                 .setObjectType("Dictionary")
                 .setParentId(folderId);
-        FormDto actualDictionaryData = constructorFormSteps.createDictionary(dictionaryCreationData);
+        ObjectDto actualDictionaryData = constructorFormSteps.createDictionary(dictionaryCreationData);
         lcs.checkCreateDictionary(actualDictionaryData, folderId);
     }
 
@@ -33,12 +33,12 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @DisplayName("Создать форму календарного справочника в папке")
     @Description("Проверить, что создается форма календарного справочника в папке")
     public void checkCreateCalendarDictionary() {
-        FormDto calendarDictionaryCreationData = new FormDto()
+        ObjectDto calendarDictionaryCreationData = new ObjectDto()
                 .setCode("New_Auto_Calendar")
                 .setName("Календарный справочник из автотеста")
                 .setObjectType("Calendar")
                 .setParentId(folderId);
-        FormDto actualCalendarDictionaryData = constructorFormSteps.createCalendarDictionary(calendarDictionaryCreationData);
+        ObjectDto actualCalendarDictionaryData = constructorFormSteps.createCalendarDictionary(calendarDictionaryCreationData);
         lcs.checkCreateCalendarDictionary(actualCalendarDictionaryData, folderId);
     }
 
@@ -48,12 +48,12 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @DisplayName("Создать форму внешнего справочника в папке")
     @Description("Проверить, что создается форма внешнего справочника в папке")
     public void checkCreateExternalDictionary() {
-        FormDto externalDictionaryCreationData  = new FormDto()
+        ObjectDto externalDictionaryCreationData = new ObjectDto()
                 .setCode("New_Auto_ExternalDictionary")
                 .setName("Внешний справочник для автотеста")
                 .setObjectType("ExternalDictionary")
                 .setParentId(folderId);
-        FormDto actualExternalDictionaryData = constructorFormSteps.createExternalDictionary(externalDictionaryCreationData );
+        ObjectDto actualExternalDictionaryData = constructorFormSteps.createExternalDictionary(externalDictionaryCreationData);
         lcs.checkCreateExternalDictionary(actualExternalDictionaryData, folderId);
     }
 
@@ -63,12 +63,12 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @DisplayName("Создать форму в папке")
     @Description("Проверить, что создается форма в папке")
     public void checkCreateForm() {
-        FormDto formCreationData = new FormDto()
+        ObjectDto formCreationData = new ObjectDto()
                 .setCode("New_Auto_Form")
                 .setName("Форма для автотестов")
                 .setObjectType("ClientCard")
                 .setParentId(folderId);
-        FormDto actualFormData = constructorFormSteps.createForm(formCreationData);
+        ObjectDto actualFormData = constructorFormSteps.createForm(formCreationData);
         lcs.checkCreateForm(actualFormData, folderId);
     }
 
@@ -78,12 +78,12 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @DisplayName("Создать форму отчета в папке")
     @Description("Проверить, что создается форма отчёта в папке")
     public void checkCreateReport() {
-        FormDto reportCreationData = new FormDto()
+        ObjectDto reportCreationData = new ObjectDto()
                 .setCode("New_Auto_Pivot")
                 .setName("Отчет из автотеста")
                 .setObjectType("Pivot")
                 .setParentId(folderId);
-        FormDto actualReportData = constructorFormSteps.createReport(reportCreationData);
+        ObjectDto actualReportData = constructorFormSteps.createReport(reportCreationData);
         lcs.checkCreateReport(actualReportData, folderId);
     }
 
@@ -93,12 +93,12 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @DisplayName("Создать форму показателя в папке")
     @Description("Проверить, что создается форма показателя в папке")
     public void  checkCreateIndicator() {
-        FormDto indicatorData = new FormDto()
+        ObjectDto indicatorData = new ObjectDto()
                 .setCode("New_Auto_Indicator")
                 .setName("Показатель из автотеста")
                 .setObjectType("Indicator")
                 .setParentId(folderId);
-        FormDto actualIndicatorData = constructorFormSteps.createIndicatorForm(indicatorData);
+        ObjectDto actualIndicatorData = constructorFormSteps.createIndicatorForm(indicatorData);
         lcs.checkCreateIndicatorForm(actualIndicatorData, folderId);
     }
 
@@ -108,12 +108,12 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @DisplayName("Создать форму методики расчета в папке")
     @Description("Проверить, что создается форма методики расчета в папке")
     public void  checkCreateCalculationMethod() {
-        FormDto calculationMethodData = new FormDto()
+        ObjectDto calculationMethodData = new ObjectDto()
                 .setCode("New_Auto_CalculationMethod")
                 .setName("методика расчета для автотеста")
                 .setObjectType("CalculationMethod")
                 .setParentId(folderId);
-        FormDto actualCalculationMethodData = constructorFormSteps.createCalculationMethod(calculationMethodData);
+        ObjectDto actualCalculationMethodData = constructorFormSteps.createCalculationMethod(calculationMethodData);
         lcs.checkCreateCalculationMethodForm(actualCalculationMethodData, folderId);
     }
 
@@ -123,12 +123,12 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @DisplayName("Создать форму ресурсов в папке")
     @Description("Проверить, что создается форма ресурсов в папке")
     public void  checkCreateResource() {
-        FormDto resourceData = new FormDto()
+        ObjectDto resourceData = new ObjectDto()
                 .setCode("New_Auto_Resource")
                 .setName("Форма ресурсов для автотеста")
                 .setObjectType("Resource")
                 .setParentId(folderId);
-        FormDto actualResourceData = constructorFormSteps.createResourceForm(resourceData);
+        ObjectDto actualResourceData = constructorFormSteps.createResourceForm(resourceData);
         lcs.checkCreateResourceForm(actualResourceData, folderId);
     }
 
@@ -138,12 +138,12 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @DisplayName("Создать новое соединение с источником в папке")
     @Description("Проверить, что создается новое соединение с источником в папке")
     public void  checkCreateSourceConnection() {
-        FormDto sourceConnectionData = new FormDto()
+        ObjectDto sourceConnectionData = new ObjectDto()
                 .setCode("New_Auto_Connection")
                 .setName("Новое соединение с источником для автотеста")
                 .setObjectType("Connection")
                 .setParentId(folderId);
-        FormDto actualSourceConnectionDataData = constructorFormSteps.createSourceConnectionForm(sourceConnectionData);
+        ObjectDto actualSourceConnectionDataData = constructorFormSteps.createSourceConnectionForm(sourceConnectionData);
         lcs.checkCreateSourceConnectionForm(actualSourceConnectionDataData, folderId);
     }
 
@@ -153,12 +153,12 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @DisplayName("Создать уведомления в папке")
     @Description("Проверить, что создаются уведомления в папке")
     public void  checkCreateEventflow() {
-        FormDto eventflowData = new FormDto()
+        ObjectDto eventflowData = new ObjectDto()
                 .setCode("New_Auto_Eventflow")
                 .setName("Новые уведомления для автотеста")
                 .setObjectType("Eventflow")
                 .setParentId(folderId);
-        FormDto actualEventflowData = constructorFormSteps.createEventflow(eventflowData);
+        ObjectDto actualEventflowData = constructorFormSteps.createEventflow(eventflowData);
         lcs.checkCreateEventflow(actualEventflowData, folderId);
     }
 
@@ -168,12 +168,12 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @DisplayName("Создать Граф в папке")
     @Description("Проверить, что создается граф в папке")
     public void  checkCreateGraph() {
-        FormDto graphData = new FormDto()
+        ObjectDto graphData = new ObjectDto()
                 .setCode("New_Auto_Graph")
                 .setName("Новый граф для автотеста")
                 .setObjectType("Graph")
                 .setParentId(folderId);
-        FormDto actualEventflowData = constructorFormSteps.createGraph(graphData);
+        ObjectDto actualEventflowData = constructorFormSteps.createGraph(graphData);
         lcs.checkCreateGraph(actualEventflowData, folderId);
     }
 }

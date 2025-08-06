@@ -1,9 +1,10 @@
-import helpers.constructorForm.FormFactory;
+import api.steps.constructor_form.ObjectSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.constructorForm.FormDto;
+import models.constructorForm.FileUploadResponse;
+import models.constructorForm.ObjectDto;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
@@ -16,6 +17,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import utils.FileDownloadManager;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
@@ -23,17 +25,27 @@ import java.util.stream.Stream;
 
 import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static helpers.DataValueProvider.getDataValues;
+import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
+import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
+import static steps.FileStorageValidator.validateUploadResponse;
+import static steps.ShablonObjectSteps.saveModelDictionary;
 import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.JsonUtils.checkingJsonResponseFromServer;
+import static utils.RandomUtils.createNewRandomFile;
+import static utils.RandomUtils.generateUniqueFileNameForAutotest;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 public class ConstructorFormTests {
+
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
+    private final String NEW_FILE_RANDOM_NUMBER = generateUniqueFileNameForAutotest();
+    private static final int EXPECTED_FILE_SIZE = 12408;
+    private static final String FILE_NAME = "download_test_file.docx";
 
 
     @Test
@@ -112,9 +124,9 @@ public class ConstructorFormTests {
     @Description("Проверить, что добавляется доступ на чтение справочника у пользователя")
     public void checkAddUserFromRead() {
 
-        FormDto dto = FormFactory.createForm(FormFactory.FormType.DICTIONARY);
-        int dictionaryId = dto.getId();
-        String code = dto.getCode();
+        ObjectDto object = ObjectSteps.createObject(DICTIONARY);
+        int dictionaryId = object.getId();
+        String code = object.getCode();
         saveModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         PermissionsDtoItem item = new PermissionsDtoItem()
@@ -142,7 +154,7 @@ public class ConstructorFormTests {
     @MethodSource("dataProvider")
     void testAddDataInIndicatorWithSave(String testName, List<Object> data) {
 
-        FormDto dto = FormFactory.createForm(FormFactory.FormType.DICTIONARY);
+        ObjectDto dto = ObjectSteps.createObject(DICTIONARY);
         int dictionaryId = dto.getId();
         String code = dto.getCode();
         saveModelDictionary(String.valueOf(dictionaryId), code, 200);
@@ -188,5 +200,92 @@ public class ConstructorFormTests {
         Response response = returnDictionaryNumbering(dictionaryId, 200);
         verifyAreRowsColumnsNamesHidden(response, "Проверить, что поле 'areRowsColumnsNamesHidden' в ответе 'true' ", true);
     }
-}
 
+    @Test
+    @AllureId("31121")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("fileStorage")
+    @Component("Загрузка файла")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление файла в хранилище 'Local' ")
+    @Description("Проверить, что файл загружается в хранилище 'Local' ")
+    void checkLoadFileInLocalStorageTest() {
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileUploadResponse uploadResponse = loadFileInStorage("local", file, 200);
+        validateUploadResponse(uploadResponse);
+    }
+
+    @Test
+    @AllureId("31124")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("FileStorage")
+    @Component("Загрузка файлов")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление файла в хранилище 'Db' ")
+    @Description("Проверить, что файл загружается в хранилище 'Db' ")
+    void checkLoadFileInDbStorageTest() {
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileUploadResponse uploadResponse = loadFileInStorage("Db", file, 200);
+        validateUploadResponse(uploadResponse);
+    }
+
+    @Test
+    @AllureId("31122")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("FileStorage")
+    @Component("Загрузка файлов")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление файла в хранилище 'Nginx' ")
+    @Description("Проверить, что файл загружается в хранилище 'Nginx' ")
+    void checkLoadFileInNginxStorageTest() {
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileUploadResponse uploadResponse = loadFileInStorage("Nginx", file, 200);
+        validateUploadResponse(uploadResponse);
+    }
+
+    @Test
+    @AllureId("31123")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("FileStorage")
+    @Component("Загрузка файлов")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление файла в хранилище 'S3' ")
+    @Description("Проверить, что файл загружается в хранилище 'S3' ")
+    void checkLoadFileInS3StorageTest() {
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileUploadResponse uploadResponse = loadFileInStorage("S3", file, 200);
+        validateUploadResponse(uploadResponse);
+    }
+
+    @Test
+    @AllureId("31125")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("FileStorage")
+    @Component("Скачивание файла")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Скачивание файла из хранилища 'Local' ")
+    @Description("Проверить, что файл скачивается из хранилище 'Local' ")
+    void checkDownloadFileInLocalStorageTest() {
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileUploadResponse uploadResponse = loadFileInStorage("local", file, 200);
+        String fileId = uploadResponse.getFileId();
+        validateUploadResponse(uploadResponse);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        Response response = getFileFromStorage(fileId, 200);
+        fileDownloadManager.downloadAndValidateFile(response);
+        clearTempDirectory(TEMP_PATH);
+        removeFileInStorage(fileId, 200);
+        getFileFromStorage(fileId, 404);
+        //verifyErrorMessage(response, "awdawd");
+    }
+}

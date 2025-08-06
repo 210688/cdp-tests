@@ -1,9 +1,9 @@
 {
   "cardSourceId": null,
   "serverModel": {
-    "id": 2776,
-    "name": "Форма для добавления кнопки и справочника",
-    "code": "New_ClientCard_18",
+    "id": "{{formId}}",
+    "name": "Новая форма",
+    "code": "{{code}}",
     "title": null,
     "uiSources": [
       {
@@ -109,7 +109,7 @@
     ],
     "entryDataSources": [
       {
-        "dictionaryId": 2772,
+        "dictionaryId": 3102,
         "hierarchyId": null,
         "defaultValue": [],
         "defaultValueExpressionId": null,
@@ -120,7 +120,7 @@
         "filePrefix": null,
         "discriminator": "DictionaryDataSource",
         "id": 1,
-        "name": "Новый справочник",
+        "name": "Справочник из автотеста",
         "isReadOnly": false,
         "dataEditRuleIds": [],
         "dataEditExpressionIds": [],
@@ -130,7 +130,7 @@
         "afterSaveActions": []
       },
       {
-        "pivotId": 2775,
+        "pivotId": 3103,
         "pivotIdExpressionId": null,
         "parameters": [],
         "focusOnFirstCell": true,
