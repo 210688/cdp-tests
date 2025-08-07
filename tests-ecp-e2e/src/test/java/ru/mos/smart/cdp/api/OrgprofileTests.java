@@ -270,7 +270,7 @@ public class OrgprofileTests {
                 expectedResponse,
                 response,
                 "id",
-                "200ae5f7-6c21-4330-b68f-254ea18ab702");
+                getDocumentValue("ORGPROFILE_LOG_ID"));
     }
 }
 
