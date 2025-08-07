@@ -18,8 +18,7 @@ import static api.steps.cdp.orgprofile.OrgprofileApiSteps.updateDocumentDataOfTh
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
-import static utils.AssertionUtils.JsonAssertions.checkXmlEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -254,6 +253,24 @@ public class OrgprofileTests {
     @Description("Проверить, что отправяляются уведомления о результатах настройки синонимии")
     void sendNotificationsAboutSynonymySettingsResults() {
         OrgprofileApiSteps.sendNotificationsAboutSynonymySettingsResults("!", SC_NOT_FOUND);
+    }
+
+    @Test
+    @AllureId("24830")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности типа \"ORGPROFILE\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности типа \"ORGPROFILE\"")
+    void getLogRecordsOfDocumentVirtualEntityOfTypeOrgprofile() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_LOG_DOC_ID_RESPONSE"));
+        Response response = OrgprofileApiSteps.getLogRecordsOfDocumentVirtualEntityOfTypeOrgprofile("ORGPROFILE",
+                getDocumentValue("ORGPROFILE_CRUD_PATCH_ID"), "ASC", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности типа \"ORGPROFILE\"",
+                expectedResponse,
+                response,
+                "id",
+                "200ae5f7-6c21-4330-b68f-254ea18ab702");
     }
 }
 

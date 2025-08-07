@@ -396,6 +396,7 @@ public class DocumentValueProvider {
         stageValues.put("USERPROFILE_CRUD_FETCH_ID_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch_id/stage/response.json");
         stageValues.put("ACCESS_CRUD_FETCH_RESPONSE", "filesForTests/access/access_crud_fetch/response/stage/response.json");
         stageValues.put("ACCESS_CRUD_FETCH_REQUEST", "filesForTests/access/access_crud_fetch/request/stage/request.json");
+        stageValues.put("ORGPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/orgprofile/orgprofile_log_id/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();

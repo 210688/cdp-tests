@@ -5,7 +5,9 @@ import models.cdp.orgprofile.OrgprofileAtribut;
 
 import java.util.List;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.AccessEndpoint.ACCESS_CRUD_FETCH;
 import static data.endpoints.Endpoints.ORGPROFILE_CREATE_ORGPROFILE_BY_LDAP_USER_ORG;
 import static data.endpoints.OrgProfileEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -219,6 +221,20 @@ public class OrgprofileApiSteps {
         return step("Отправить уведомления о результатах настройки синонимии", () -> {
             Response response = givenServiceUser()
                     .post(ORGPROFILE_SEND_SYNONYM_NOTIFICATION.getUrl() + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getLogRecordsOfDocumentVirtualEntityOfTypeOrgprofile(String anyDocumentTypeCode, String docId,
+                                                                               String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности типа \"ORGPROFILE\"", () -> {
+            String url = String.format("%s%s/%s/%s/", ORGPROFILE_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
+            Response response = givenAuthUser()
+                    .get(url)
                     .then()
                     .extract()
                     .response();
