@@ -3,8 +3,13 @@ package utils.filestore;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.filestore.FileFolderData;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.List;
+
+import static api.steps.cdp.reporter.ReporterSteps.*;
 
 public class FilestoreUtils {
     private static final Logger logger = LoggerFactory.getLogger(FilestoreUtils.class);
@@ -32,6 +37,14 @@ public class FilestoreUtils {
             }
         } catch (Exception e) {
             logger.error("Ошибка при обработке JSON-ответа", e);
+        }
+    }
+
+    public static void deleteAllFilesFromFolder(FileFolderData folder, int expectedHttpStatusCode) {
+        Response response = getFolderContentResponse(folder.getFolderId(), expectedHttpStatusCode);
+        List<String> versionSeriesIds = extractVersionSeriesIds(response);
+        if (!versionSeriesIds.isEmpty()) {
+            deleteFilesByIds(versionSeriesIds, 204);
         }
     }
 }

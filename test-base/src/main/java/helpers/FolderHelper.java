@@ -5,9 +5,10 @@ import models.constructorForm.FolderDto;
 import steps.AssertionService;
 import steps.ConstructorFormSteps;
 
+import static api.steps.constructor_form.ObjectSteps.checkAllStatusesAreSuccessAfterDeletingObjects;
+import static api.steps.constructor_form.ObjectSteps.deleteObject;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Fail.fail;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class FolderHelper {
     protected static final AssertionService lcs = new AssertionService();
@@ -29,8 +30,8 @@ public class FolderHelper {
 
     public static void deleteFolderWithCreatedElements(int folderId) {
         if (folderId != -1) {
-            Response response = lcsSteps.deleteFolder(folderId);
-            assertEquals(response.getStatusCode(), 200, "Ошибка: Не удалось удалить папку.");
+            Response response = deleteObject(folderId);
+            checkAllStatusesAreSuccessAfterDeletingObjects(response);
         } else {
             fail("Нет действительного folderId. Убедитесь, что папка для создания элементов формы создана");
         }

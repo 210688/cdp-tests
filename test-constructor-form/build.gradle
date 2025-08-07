@@ -133,3 +133,15 @@ task lcs(type: Test) {
         includeTags 'lcs'
     }
 }
+
+tasks.register('preprodCdpV2', Test) {
+    useJUnitPlatform {
+        includeTags 'preprodCdpV2'
+    }
+}
+
+tasks.register('prodCdpV2', Test) {
+    useJUnitPlatform {
+        includeTags 'prodCdpV2'
+    }
+}

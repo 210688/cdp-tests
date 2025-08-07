@@ -8,7 +8,10 @@ import models.cdp.catalog.CatalogDoc;
 import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
 import models.cdp.catalog.catalogCrudUpdate.CatalogDictionary;
 import models.cdp.catalog.catalogCsv.CsvBuild;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 

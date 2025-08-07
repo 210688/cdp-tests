@@ -12,7 +12,6 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.MSGLOG_ENDPOINT;
 import static data.endpoints.EtpEndpoint.*;
-import static data.endpoints.MdmEndpoint.MDM_LOG_DOC_ID_DOC_TYPE_SORT;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
