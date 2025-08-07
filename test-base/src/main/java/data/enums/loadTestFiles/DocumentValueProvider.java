@@ -319,13 +319,9 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_RESPONSE", "filesForTests/filestore/v2_files_parent/response/stage/response.json");
         stageValues.put("FILESTORE_V2_SIGN_ALL_ID", "c5d5fef9-c266-49ef-a0b3-1694905f597e");
         stageValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/stage/response.json");
-        stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
-        stageValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr/response.json");
-        stageValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP", "filesForTests/reporter/v1_match_parse/response.json");
         stageValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
         stageValues.put("CATALOGS_DICT_RESPONSE", "filesForTests/catalogs/catalogs_dict/response.json");
         stageValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/stage/response.json");
-        stageValues.put("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE", "filesForTests/reporter/v1_morpher_get_gender/response.json");
         stageValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
         stageValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         stageValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
@@ -349,7 +345,6 @@ public class DocumentValueProvider {
         stageValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE", "filesForTests/access/access_request/stage/response.json");
         stageValues.put("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE", "filesForTests/orgprofile/orgprofile_get_orgprofiles_by_codes/stage/response.json");
         stageValues.put("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST", "filesForTests/reporter/v1_morpher_abbr_fio/request.json");
-        stageValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
         stageValues.put("DSSSIGN_API_V1_ADMIN_USER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_user/request/request.json");
         stageValues.put("DSSSIGN_API_V1_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
         stageValues.put("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response_404/stage/response.json");
@@ -684,13 +679,9 @@ public class DocumentValueProvider {
         preProdValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_RESPONSE", "filesForTests/filestore/v2_files_parent/response/preprod/response.json");
         preProdValues.put("FILESTORE_V2_SIGN_ALL_ID", "1581c593-ad54-4c76-a75b-aff9fc3f779e");
         preProdValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/preprod/response.json");
-        preProdValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
-        preProdValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr/response.json");
-        preProdValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP", "filesForTests/reporter/v1_match_parse/response.json");
         preProdValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
         preProdValues.put("CATALOGS_DICT_RESPONSE", "filesForTests/catalogs/catalogs_dict/response.json");
         preProdValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/preprod/response.json");
-        preProdValues.put("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE", "filesForTests/reporter/v1_morpher_get_gender/response.json");
         preProdValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         preProdValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
         preProdValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/catalogs/catalog_document_types_all/response.json");
@@ -713,7 +704,6 @@ public class DocumentValueProvider {
         preProdValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE", "filesForTests/access/access_request/preprod/response.json");
         preProdValues.put("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE", "filesForTests/orgprofile/orgprofile_get_orgprofiles_by_codes/preprod/response.json");
         preProdValues.put("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST", "filesForTests/reporter/v1_morpher_abbr_fio/request.json");
-        preProdValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
         preProdValues.put("DSSSIGN_API_V1_ADMIN_USER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_user/request/request.json");
         preProdValues.put("DSSSIGN_API_V1_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
         preProdValues.put("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response_404/preprod/response.json");
@@ -1012,14 +1002,10 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_RESPONSE", "filesForTests/filestore/v2_files_parent/response/prod/response.json");
         prodValues.put("FILESTORE_V2_SIGN_ALL_ID", "3aeb81c4-c36d-4bbf-bf05-63f2602bfb87");
         prodValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/prod/response.json");
-        prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_RESPONSE", "filesForTests/reporter/v1_morpher/response/response.json");
         prodValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
-        prodValues.put("REPORTER_V1_MORPHER_ABBR_IOF_ROM_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr/response.json");
-        prodValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP", "filesForTests/reporter/v1_match_parse/response.json");
         prodValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
         prodValues.put("CATALOGS_DICT_RESPONSE", "filesForTests/catalogs/catalogs_dict/response.json");
         prodValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/prod/response.json");
-        prodValues.put("REPORTER_V1_MORPHER_GET_GENDER_RESPONSE", "filesForTests/reporter/v1_morpher_get_gender/response.json");
         prodValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         prodValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
         prodValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/catalogs/catalog_document_types_all/response.json");
@@ -1042,7 +1028,6 @@ public class DocumentValueProvider {
         prodValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE", "filesForTests/access/access_request/prod/response.json");
         prodValues.put("ORGPROFILE_GET_ORGPROFILES_BY_CODES_RESPONSE", "filesForTests/orgprofile/orgprofile_get_orgprofiles_by_codes/prod/response.json");
         prodValues.put("REPORTER_V1_MORPHER_ABBR_FIO_REQUEST", "filesForTests/reporter/v1_morpher_abbr_fio/request.json");
-        prodValues.put("REPORTER_V1_MORPHER_ABBR_FIO_RESPONSE", "filesForTests/reporter/v1_morpher_abbr_fio/response/response.json");
         prodValues.put("DSSSIGN_API_V1_ADMIN_USER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_user/request/request.json");
         prodValues.put("DSSSIGN_API_V1_ADMIN_USER_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response/response.json");
         prodValues.put("DSSSIGN_API_V1_ADMIN_USER_404_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_user/response_404/prod/response.json");

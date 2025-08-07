@@ -21,7 +21,7 @@ public class ExternalDictionaryConstructorFormTests {
     @Story("Добавить соединение и сохранение справочника")
     @AllureId("20787")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить элементы в тестовый справочник")
     @Description("Проверить добавление соединения и сохранения справочника")
     void checkAddConnectionAndSaveExternalDictionary() throws IOException {

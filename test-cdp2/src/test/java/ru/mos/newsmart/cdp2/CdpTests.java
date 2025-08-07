@@ -1,0 +1,207 @@
+package ru.mos.newsmart.cdp2;
+
+import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Defect;
+import helpers.junit.annotations.Layer;
+import io.qameta.allure.*;
+import models.user.LoadTestUser;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+import utils.testBase.Cdp2TestBase;
+
+import static data.enums.Sidebar.OPPORTUNITIES;
+import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
+import static org.apache.http.HttpStatus.SC_OK;
+
+
+@Epic("ОАСИ")
+@Feature("CDP2")
+@Story("AUTOTEST")
+
+public class CdpTests extends Cdp2TestBase {
+
+    LoadTestUser user = new LoadTestUser(3);
+
+    @Test
+    @AllureId("29390")
+    @Owner("Soldatov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Авторизация")
+    @Description("Проверить успешную авторизацию в систему 'ЕЦП2.0' ")
+    void successfulLoginTest() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+    }
+
+    @Test
+    @AllureId("29385")
+    @Owner("Soldatov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Главная страница")
+    @Description("Проверить отображения элементов Главной страницы")
+    void checkElementMainPageTest() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleSidebar();
+    }
+
+    @Test
+    @AllureId("29386")
+    @Owner("Soldatov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization"),})
+    @DisplayName("Отображение формы Возможности")
+    @Description("Проверить отображения формы Возможности")
+    void checkVisibleTest() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleSidebar();
+        sidebarPage
+                .shouldSeeMenuItem(SERVICES_AND_FUNCTION)
+                .clickSidebarMenu(SERVICES_AND_FUNCTION)
+                .goToSubMenu(SERVICES_AND_FUNCTION, OPPORTUNITIES)
+                .shouldVisibleActions()
+                .shouldVisibleButtonFilter()
+                .shouldVisibleButtonFavourites();
+    }
+
+    @Test
+    @AllureId("28845")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Создание и редактирование госуслуги")
+    @Description("Проверить успешное создание госуслуги и возможность ее редактирования")
+    void checkCreateAndEditGovernmentService() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formAddingGuPage
+                .openFormAddingGuPage()
+                .shouldVisibleFormAddingGu()
+                .createTestGu()
+                .checkOfCreateGu()
+                .getListOfNameGuInDictionary(SC_OK);
+        formGuRegisterPage
+                .openFormGuRegisterPage()
+                .shouldVisibleFormGuRegister()
+                .shouldExistCreatedGu()
+                .openCreatedGu()
+                .shouldVisibleTitleOfCreatedGu()
+                .checkOfCreatedGuFields();
+        formAddingGuPage
+                .openFormAddingGuPage()
+                .shouldVisibleFormAddingGu()
+                .chooseOfCreatedGu()
+                .checkOfCreateGu()
+                .changeOfCreatedGuFields();
+        formGuRegisterPage
+                .openFormGuRegisterPage()
+                .shouldVisibleFormGuRegister()
+                .shouldExistCreatedGu()
+                .openCreatedGu()
+                .shouldVisibleTitleOfCreatedGu()
+                .checkOfCreatedGuFields();
+        navigatorCdp2Steps
+                .getListOfNameGuInDictionary(SC_OK);
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchOfDictGuInTree()
+                .openOfDictGuInSearchResult()
+                .checkAndDeleteDictGuInForCreatedGu();
+        navigatorCdp2Steps
+                .checkGuIsAbsentInDictionary(SC_OK);
+    }
+
+    @Test
+    @AllureId("28834")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Создание и редактирование госфункции")
+    @Description("Проверить успешное создание госфункции и возможность ее редактирования")
+    void checkCreateAndEditGovernmentFunction() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formAddingGfPage
+                .openFormAddingGfPage()
+                .shouldVisibleFormAddingGf()
+                .createTestGf()
+                .checkOfCreateGf()
+                .getListOfNameGfInDictionary(SC_OK);
+        formGfRegisterPage
+                .openFormGfRegisterPage()
+                .shouldVisibleFormGfRegister()
+                .shouldExistCreatedGf()
+                .openCreatedGf()
+                .shouldVisibleTitleOfCreatedGf()
+                .checkOfCreatedGfFields();
+        formAddingGfPage
+                .openFormAddingGfPage()
+                .shouldVisibleFormAddingGf()
+                .chooseOfCreatedGf()
+                .checkOfCreateGf()
+                .changeOfCreatedGfFields();
+        formGfRegisterPage
+                .openFormGfRegisterPage()
+                .shouldVisibleFormGfRegister()
+                .shouldExistCreatedGf()
+                .openCreatedGf()
+                .shouldVisibleTitleOfCreatedGf()
+                .checkOfCreatedGfFields();
+        navigatorCdp2Steps
+                .getListOfNameGfInDictionary(SC_OK);
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchOfDictGfInTree()
+                .openOfDictGfInSearchResult()
+                .checkAndDeleteDictGfInForCreatedGf();
+        navigatorCdp2Steps
+                .checkGfIsAbsentInDictionary(SC_OK);
+    }
+
+    @Test
+    @Defect({"https://itpm.mos.ru/browse/CDP-1932"})
+    @AllureId("28225")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Comment("В данный момент отсутствует проверка актуального количества задач в блоке 'Задачи', реализовать на данном этапе почти невозможно")
+    @DisplayName("Проверка работоспособности Главной страницы")
+    @Description("Проверка функциональности Главной страницы")
+    void checkingTheFunctionalityOfTheMainPage() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .checkActualDateOfMainPage()
+                .checkSystemLinkBlockOfMainPage()
+                .checkTasksBlockExist()
+                .checkNewsBlock()
+                .backToMainPage()
+                .compareActualCounterOfFavouriteRegisterBlock()
+                .backToMainPage()
+                .compareActualCounterOfFavouriteActionsBlock();
+    }
+}

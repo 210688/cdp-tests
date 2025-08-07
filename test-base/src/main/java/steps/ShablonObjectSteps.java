@@ -1,0 +1,67 @@
+package steps;
+
+import io.restassured.response.Response;
+
+import java.io.IOException;
+
+import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static data.endpoints.ConstructorFormEndpoint.SAVE_OBJECT_MODEL_DICTIONARY;
+import static data.endpoints.ConstructorFormEndpoint.SAVE_OBJECT_MODEL_FORM;
+import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
+import static helpers.BaseApiSteps.checkStatusCode;
+import static io.qameta.allure.Allure.step;
+import static utils.FileUtils.readStringFromFile;
+
+public class ShablonObjectSteps {
+
+    public static void saveModelDictionary(String dictId, String code, int httpStatusCode) {
+        step("Сохранить модель тестового справочника", () -> {
+            try {
+                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
+                String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON"));
+                String filledJson = template
+                        .replace("{{code}}", code)
+                        .replace("{{dictId}}", dictId);
+
+                Response response = givenServiceUserCdpV2()
+                        .body(filledJson)
+                        .post(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+
+    public static void saveModelForm(String formId, String code, String objectVersion, int httpStatusCode) {
+        step("Сохранить модель тестовой формы", () -> {
+            try {
+                String url = SAVE_OBJECT_MODEL_FORM.getUrlWithValue(formId);
+                String template = readStringFromFile(getDocumentValueCF("MODEL_FORM_SHABLON"));
+                String filledJson = template
+                        .replace("{{code}}", code)
+                        .replace("{{formId}}", formId)
+                        .replace("{{objectVersion}}", objectVersion);
+
+                Response response = givenServiceUserCdpV2()
+                        .body(filledJson)
+                        .post(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+}

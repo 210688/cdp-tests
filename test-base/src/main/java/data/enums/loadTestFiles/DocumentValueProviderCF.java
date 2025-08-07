@@ -28,12 +28,29 @@ public class DocumentValueProviderCF {
         preProdValues.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/response_templates/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
+        Map<String, String> preprodCdpV2Values = new HashMap<>();
+        preprodCdpV2Values.put("ADD_FORM_BUTTON_DOCUMENT", "filesForTests/constructor_form/form-template.json");
+        preprodCdpV2Values.put("MODEL_DICTIONARY_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectDictionary.json");
+        preprodCdpV2Values.put("MODEL_FORM_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectForm.json");
+        preprodCdpV2Values.put("IMAGE", "ea055f97-82f2-467d-a51c-0eca09aefa39");
+        preprodCdpV2Values.put("USER_INFO_BY_ID", "filesForTests/constructor_form/userInfoById/preprodCdp2/userInfo.json");
+        documentValuesMap.put("PREPRODCDPV2", preprodCdpV2Values);
+
+        Map<String, String> prodCdpV2Values = new HashMap<>();
+        prodCdpV2Values.put("MODEL_DICTIONARY_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectDictionary.json");
+        prodCdpV2Values.put("MODEL_FORM_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectForm.json");
+        documentValuesMap.put("PRODCDPV2", prodCdpV2Values);
+
 
         Map<String, String> prodValues = new HashMap<>();
         prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
+
+
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
+        documentValuesMap.put("PREPRODCDPV2", preprodCdpV2Values);
+        documentValuesMap.put("PRODCDPV2", prodCdpV2Values);
     }
 
     public static String getDocumentValueCF(String key) {
@@ -52,8 +69,13 @@ public class DocumentValueProviderCF {
         } else if (isProd()) {
             logOnce("PROD");
             return "PROD";
+        } else if (isPreprodCdpV2()) {
+            logOnce("PREPRODCDPV2");
+            return "PREPRODCDPV2";
+        } else if (isProdCdpV2()) {
+            logOnce("PRODCDPV2");
+            return "PRODCDPV2";
         }
-
         if (loggedEnvironment == null) {
             logger.warn("Неизвестное окружение, возвращаем значение по умолчанию.");
             loggedEnvironment = "UNKNOWN_ENVIRONMENT";

@@ -14,12 +14,7 @@ import java.nio.file.Files;
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.*;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_DICT;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_DICT_ALL;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_DICT_ENTRIES;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_DICT_ENTRIES_DICT_ID;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_NOEMPTY;
-import static data.endpoints.ChedEndpoint.*;
+import static data.endpoints.ChedEndpoint.CHED_CRUD_PATCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getTempFileFromResource;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -739,9 +734,9 @@ public class CatalogSteps {
         });
     }
 
-    public static Response getJsonExampleBySchemaName(String xsdSchemaName , int httpStatusCode) {
+    public static Response getJsonExampleBySchemaName(String xsdSchemaName, int httpStatusCode) {
         return step("Получить json-пример по имени схемы", () -> {
-            String url = String.format("%s/", CATALOGS_SCHEMA_BY_XSD.getUrl() + xsdSchemaName );
+            String url = String.format("%s/", CATALOGS_SCHEMA_BY_XSD.getUrl() + xsdSchemaName);
             Response response = givenAuthUser()
                     .get(url)
                     .then()

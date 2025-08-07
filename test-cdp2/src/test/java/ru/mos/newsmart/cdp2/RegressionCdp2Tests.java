@@ -1,3 +1,5 @@
+package ru.mos.newsmart.cdp2;
+
 import io.qameta.allure.Owner;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.Tag;
@@ -44,7 +46,7 @@ public class RegressionCdp2Tests {
 //                .get("camunda7-integration/api/CamundaDataSources/GetSources")
 //                .then()
 //                .extract().response();
-//        checkStatusCode(response.statusCode(), 200);
+//        checkStatusCode(response.statusCode(), 200);//
 //    }
 //
 //    }
