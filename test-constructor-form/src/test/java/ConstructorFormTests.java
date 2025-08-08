@@ -205,7 +205,7 @@ public class ConstructorFormTests {
     @AllureId("31121")
     @Epic("SMART")
     @Feature("LCS")
-    @Story("fileStorage")
+    @Story("FileStorage")
     @Component("Загрузка файла")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})

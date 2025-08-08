@@ -26,7 +26,7 @@ public class UserData {
         this.login = getRandomStringText(5);
         this.loginUi = getRandomStringTextUi(5);
         this.displayName = generateRandomFullname();
-        this.job = "Тестовый пользователь для проверки регистрации";
+        this.job = "Тестовый пользователь для автотестов";
         this.organization = "ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
         this.snils = generateRandomSnils();
         this.mail = generateRandomEmailAddress();

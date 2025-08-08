@@ -8,6 +8,7 @@ import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import models.cdp.mdm.MdmList.MdmListItem;
 import models.cdp.mdm.MessageErrorUserRegistration;
+import models.cdp.profileUser.PasswordData;
 import models.cdp.profileUser.UserAccountGroups;
 import models.cdp.profileUser.UserAttributes;
 import models.cdp.profileUser.UserGroups;
@@ -206,6 +207,21 @@ public class UserProfileSteps {
                     .body(registrationAttributes)
                     .post(MDM_SAVE_USER.getUrl())
                     .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+    public static void assignRandomPasswordToUser(PasswordData passwordAttributes, int httpStatusCode) {
+        step("Сгенерировать рандомный пароль пользователю", () -> {
+            Response response = givenServiceUser()
+                    .body(passwordAttributes)
+                    .log().body()
+                    .post(MDM_SAVE_USER_PWD.getUrl())
+                    .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

@@ -17,10 +17,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.SecureRandom;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
-import java.util.UUID;
+import java.util.*;
 import java.util.regex.Pattern;
 
 import static java.lang.String.format;
@@ -33,18 +30,44 @@ import static java.util.regex.Pattern.compile;
 public class RandomUtils {
 
     private static final Logger logger = LoggerFactory.getLogger(RandomUtils.class);
-    private static final Random RANDOM = new Random();
+    private static final String LOWERCASE = "abcdefghijklmnopqrstuvwxyz";
+    private static final String UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    private static final String DIGITS = "0123456789";
     private static final Pattern FILE_NAME_REGEX = compile("^[^<>:\"/|?*]+$");
     private static final String ALPHANUMERIC_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     private static final String ALPHA_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     private static final String SPECIAL_SYMBOLS = "!@#$%^&*№?";
     private static final DateTimeFormatter TIMESTAMP_FORMATTER = ofPattern("yyyyMMdd_HHmmss");
+    private static final SecureRandom random = new SecureRandom();
+
+    public static String generatePassword() {
+        int length = random.nextInt(7) + 9; //Длина пароля от 9 до 15
+
+        List<Character> passwordChars = new ArrayList<>();
+        passwordChars.add(LOWERCASE.charAt(random.nextInt(LOWERCASE.length())));
+        passwordChars.add(UPPERCASE.charAt(random.nextInt(UPPERCASE.length())));
+        passwordChars.add(DIGITS.charAt(random.nextInt(DIGITS.length())));
+
+        String allChars = LOWERCASE + UPPERCASE + DIGITS;
+
+        for (int i = 3; i < length; i++) {
+            passwordChars.add(allChars.charAt(random.nextInt(allChars.length())));
+        }
+        Collections.shuffle(passwordChars, random);
+        StringBuilder password = new StringBuilder();
+        for (char c : passwordChars) {
+            password.append(c);
+        }
+
+        return password.toString();
+    }
+
 
     public static String getRandomString(int length) {
         String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
         StringBuilder result = new StringBuilder();
         while (result.length() < length) {
-            int index = (int) (RANDOM.nextFloat() * SALTCHARS.length());
+            int index = (int) (random.nextFloat() * SALTCHARS.length());
             result.append(SALTCHARS.charAt(index));
         }
 
@@ -54,7 +77,7 @@ public class RandomUtils {
     public static String getRandomSpecSymbol(int length) {
         StringBuilder result = new StringBuilder();
         while (result.length() < length) {
-            int index = RANDOM.nextInt(SPECIAL_SYMBOLS.length());
+            int index = random.nextInt(SPECIAL_SYMBOLS.length());
             result.append(SPECIAL_SYMBOLS.charAt(index));
         }
         return result.toString();
@@ -63,7 +86,7 @@ public class RandomUtils {
     public static String getRandomLatinsCharacters(int length) {
         StringBuilder result = new StringBuilder();
         while (result.length() < length) {
-            int index = RANDOM.nextInt(ALPHA_CHARACTERS.length());
+            int index = random.nextInt(ALPHA_CHARACTERS.length());
             result.append(ALPHA_CHARACTERS.charAt(index));
         }
         return result.toString();
@@ -73,7 +96,7 @@ public class RandomUtils {
         String numbers = "0123456789";
         StringBuilder result = new StringBuilder();
         while (result.length() < length) {
-            int index = RANDOM.nextInt(numbers.length());
+            int index = random.nextInt(numbers.length());
             result.append(numbers.charAt(index));
         }
         return result.toString();
@@ -81,7 +104,6 @@ public class RandomUtils {
 
     public static String generateRandomString(int length) {
         char[] chars = ALPHANUMERIC_CHARACTERS.toCharArray();
-        SecureRandom random = new SecureRandom();
         StringBuilder stringBuilder = new StringBuilder(length);
 
         for (int i = 0; i < length; i++) {
@@ -121,7 +143,7 @@ public class RandomUtils {
     }
 
     public static int getRandomInt(int min, int max) {
-        return RANDOM.nextInt((max - min) + 1) + min;
+        return random.nextInt((max - min) + 1) + min;
     }
 
     public static String randomUUIDGenerator() {
@@ -170,7 +192,7 @@ public class RandomUtils {
         if (words == null || words.isEmpty()) {
             throw new IllegalArgumentException("Неизвестный пол: " + gender);
         }
-        return words.get(RANDOM.nextInt(words.size()));
+        return words.get(random.nextInt(words.size()));
     }
 
     public static File createNewRandomFile(String directoryPath, String fileName, int expectedFileSize, String fileExtension) {

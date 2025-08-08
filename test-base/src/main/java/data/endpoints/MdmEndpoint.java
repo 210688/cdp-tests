@@ -33,6 +33,7 @@ public enum MdmEndpoint {
     MDM_API_V2_USERS_FILTER("app/sys/mdm/api/v2/users/filter?suppressErrors(false"),
     MDM_API_V1_USERS_PARAMETRS("app/sys/mdm/api/v1/users?attrs("),
     MDM_API_V2_USERS_PARAMETRS("app/sys/mdm/api/v2/users"),
+    MDM_SAVE_USER_PWD("app/sys/mdm/api/v1/openldap/saveUserPwd"),
     MDM_API_V1_NSI_DICT_ELEMENTS("app/sys/mdm/api/v1/nsi/dict/elements/"),
     MDM_API_V1_NSI_META_DICT("app/sys/mdm/api/v1/nsi/meta/dict/"),
     MDM_API_V1_DICTIONARY_DTO_BY_IDS("app/sys/mdm/api/v1/dictionary/dto/"),

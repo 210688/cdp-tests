@@ -26,6 +26,8 @@ public class UserAttributes {
     private String cn;
     @JsonProperty("sn")
     private String sn;
+    @JsonProperty("ou")
+    private String ou;
     @JsonProperty("givenName")
     private String givenName;
     @JsonProperty("orgDn")
@@ -40,6 +42,8 @@ public class UserAttributes {
     private String login;
     @JsonProperty("fio")
     private String fio;
+    @JsonProperty("lockCode")
+    private String lockCode;
     @JsonProperty("telephoneNumber")
     private String telephoneNumber;
     @JsonProperty("organization")
@@ -48,8 +52,6 @@ public class UserAttributes {
     private Boolean lock;
     @JsonProperty("lockDescription")
     private String lockDescription;
-    @JsonProperty("lockCode")
-    private String lockCode;
     @JsonProperty("departmentCode")
     private String departmentCode;
     @JsonProperty("groups")
@@ -107,6 +109,11 @@ public class UserAttributes {
 
     public UserAttributes setSn(String sn) {
         this.sn = sn;
+        return this;
+    }
+
+    public UserAttributes setOu(String ou) {
+        this.ou = ou;
         return this;
     }
 

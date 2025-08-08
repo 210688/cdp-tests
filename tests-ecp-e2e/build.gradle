@@ -60,6 +60,8 @@ dependencies {
     testImplementation "com.github.javafaker:javafaker:${javafakerVersion}"
     testImplementation "org.jsoup:jsoup:${jsoupVersion}"
     testImplementation "org.awaitility:awaitility:${awaitilityVersion}"
+    testImplementation("org.apache.poi:poi:5.2.3")
+    testImplementation("org.apache.poi:poi-ooxml:5.2.3")
     // Lombok
     testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
     testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
@@ -74,9 +76,9 @@ compileTestJava {
 }
 tasks.withType(Test) {
     if (System.getProperty("environment") == null) {
-        //System.setProperty("environment", "stage")
+        System.setProperty("environment", "stage")
         //System.setProperty("environment", "prod")
-        System.setProperty("environment", "preprod")
+        //System.setProperty("environment", "preprod")
 
     }
 

@@ -141,7 +141,7 @@ public class DictionaryConstructorFormTests {
                 String.valueOf(objectVersion),
                 200
         );
-        System.out.println(objectVersion);
+
         addButtonAndElementsToForm(
                 String.valueOf(formId),
                 code,
