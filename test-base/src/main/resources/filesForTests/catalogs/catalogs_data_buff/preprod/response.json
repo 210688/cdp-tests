@@ -1,4 +1,22 @@
 {
+  "processId": "BRBTU",
+  "publishProcessId": "f55dd34b-602e-4179-b845-4c83f109839e",
+  "catalogId": "66b445a0-2942-4f11-bc22-ab9248768339",
+  "messageId": "384f7b14-bca6-4122-ba79-0367abd853ae",
+  "messageDate": "2021-03-17T16:28:28.619",
+  "status": 2,
+  "publishResults": [
+    {
+      "id": "4e812c58-d6dc-432e-b3f5-886da8c247be",
+      "status": 1,
+      "message": "Успешно",
+      "detailMessage": "Успешно",
+      "globalId": "11164086",
+      "systemObjectId": "001-GPZU1-4941-2020",
+      "entryId": "50221055-3e64-40b9-a994-c86f0123775f",
+      "action": "save"
+    },
+    {
       "id": "6738ebd7-9739-4b82-a440-22b2261f4b08",
       "status": 1,
       "message": "Данные подписаны",
@@ -7,3 +25,5 @@
       "entryId": "50221055-3e64-40b9-a994-c86f0123775f",
       "action": "subscribe"
     }
+  ]
+}
