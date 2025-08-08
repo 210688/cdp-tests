@@ -800,8 +800,11 @@ public class CatalogsTest {
     void getPublishingProcessAndPublishingResultDataById() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_BUFF_ID_RESPONSE"));
         Response response = CatalogSteps.getPublishingProcessAndPublishingResultDataById(getDocumentValue("CATALOGS_DATA_BUFF_ID"), SC_OK);
-        checkJsonEquality("Проверить, что получаем данные процесса публикации и результата публикации по ид",
-                expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем данные процесса публикации и результата публикации по ид",
+                expectedResponse,
+                response,
+                "id",
+        getDocumentValue("CATALOGS_DATA_BUFF"));
     }
 }
 
