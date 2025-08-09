@@ -210,6 +210,15 @@ public enum ConstructorFormEndpoint {
                     EnvironmentHelper.Environment.PRODCDPV2, "updates/api/Updates/Delete"
             )),
 
+    DELETE_OBJECTS_ENDPOINT
+            (Map.of(
+                    EnvironmentHelper.Environment.STAGE, "app/cdpmain/navigator/#/home",
+                    EnvironmentHelper.Environment.PREPROD, "app/cdpmain/navigator/#/home",
+                    EnvironmentHelper.Environment.PROD, "app/cdpmain/navigator/#/home",
+                    EnvironmentHelper.Environment.PREPRODCDPV2, "updates/api/Updates/Delete",
+                    EnvironmentHelper.Environment.PRODCDPV2, "updates/api/Updates/Delete"
+            )),
+
     SAVE_OBJECT_MODEL_FORM
             (Map.of(
                     EnvironmentHelper.Environment.STAGE, "app/cdpmain/navigator/#/home",

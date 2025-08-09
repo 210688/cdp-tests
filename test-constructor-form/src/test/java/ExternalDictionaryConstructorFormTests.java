@@ -1,5 +1,6 @@
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.constructorForm.ObjectDto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -7,8 +8,9 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import static data.enums.ConstructorFormEnvironmentIds.getId;
+import static api.steps.constructor_form.ObjectSteps.createObject;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
+import static helpers.constructorForm.ObjectFactory.ObjectType.EXTERNAL_DICTIONARY;
 import static steps.ConstructorFormSteps.addConnectionAndSaveDictionary;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
@@ -25,10 +27,15 @@ public class ExternalDictionaryConstructorFormTests {
     @DisplayName("Добавить элементы в тестовый справочник")
     @Description("Проверить добавление соединения и сохранения справочника")
     void checkAddConnectionAndSaveExternalDictionary() throws IOException {
-        Integer id = getId("CONNECTION_DICTIONARY");
-        String dictionaryId = String.valueOf(id);
+        //String expectedResponse = readStringFromFile("filesForTests/addresses/addressesDocumentTypesAllTest.json");
         String expectedResponse = readStringFromFile(getDocumentValueCF("CONNECTION_RESPONSE"));
-        Response response = addConnectionAndSaveDictionary(dictionaryId, 200);
+        ObjectDto dto = createObject(EXTERNAL_DICTIONARY);
+        int dictionaryId = dto.getId();
+        //formRegistry.register(dictionaryId);
+        String code = dto.getCode();
+
+        Response response = addConnectionAndSaveDictionary(String.valueOf(dictionaryId), code, 200);
+
         checkJsonEquality("Проверить, что во внешний справочник добавляется соединение",
                 expectedResponse,
                 response);

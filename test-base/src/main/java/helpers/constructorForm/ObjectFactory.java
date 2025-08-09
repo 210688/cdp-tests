@@ -8,6 +8,7 @@ public class ObjectFactory {
 
     public enum ObjectType {
         DICTIONARY("Dictionary", "dictionary_autotest", "Новый справочник"),
+        EXTERNAL_DICTIONARY("ExternalDictionary", "external_dictionary_autotest", "Новый внешний справочник"),
         FORM("ClientCard", "form_autotest", "Новая форма"),
         FOLDER("Folder", "autoFolder", "Папка для работы с авто-тестами", "autotest");
 

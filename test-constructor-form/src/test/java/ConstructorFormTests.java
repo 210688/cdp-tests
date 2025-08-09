@@ -8,10 +8,7 @@ import models.constructorForm.ObjectDto;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -205,7 +202,7 @@ public class ConstructorFormTests {
     @AllureId("31121")
     @Epic("SMART")
     @Feature("LCS")
-    @Story("fileStorage")
+    @Story("FileStorage")
     @Component("Загрузка файла")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -234,11 +231,13 @@ public class ConstructorFormTests {
     }
 
     @Test
+    @Disabled
     @AllureId("31122")
     @Epic("SMART")
     @Feature("LCS")
     @Story("FileStorage")
     @Component("Загрузка файлов")
+    @Comment("Не актуально")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавление файла в хранилище 'Nginx' ")

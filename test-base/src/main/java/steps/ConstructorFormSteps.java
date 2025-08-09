@@ -130,18 +130,25 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response addConnectionAndSaveDictionary(String formId, int httpStatusCode) {
+    public static Response addConnectionAndSaveDictionary(String dictId, String code, int httpStatusCode) {
         return step("Добавить соединение и сохранить справочник", () -> {
             try {
-                String url = SAVE_OBJECT_ENDPOINT.getUrlWithValue(formId);
-                String template = readStringFromFile(getDocumentValueCF("ADD_CONNECTION_IN_EXTERNAL_DICTIONARY"));
-                String filledJson = template.replace("\"id\": \"__EXTERNAL_DICTIONARY__\"", "\"id\": " + formId);
+                String url = SAVE_OBJECT_ENDPOINT.getUrlWithValue(dictId);
+
+
+                //String template = readStringFromFile(getDocumentValueCF("ADD_CONNECTION_IN_EXTERNAL_DICTIONARY"));
+                String template = readStringFromFile(getDocumentValueCF("CONNECTION_RESPONSE"));
+                String filledJson = template
+                        .replace("{{code}}", code)
+                        .replace("{{dictId}}", dictId);
+                //String filledJson = template.replace("\"id\": \"__EXTERNAL_DICTIONARY__\"", "\"id\": " + formId);
 
                 ObjectMapper mapper = new ObjectMapper();
                 JsonNode jsonNode = mapper.readTree(filledJson);
 
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
+                        .log().all()
                         .post(url)
                         .then()
                         .extract()
