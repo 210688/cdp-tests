@@ -41,7 +41,7 @@ public class UserRegistrationTest {
     String snils = userData.getSnils();
     String telephone = userData.getTelephone();
     private String blockedUserDn;
-    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
+    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "registerUser").toString();
     private static final Logger logger = LoggerFactory.getLogger(UserRegistrationTest.class);
 
 
@@ -114,7 +114,7 @@ public class UserRegistrationTest {
     }
 
     private static class DataUser {
-        private static final AtomicInteger counter = new AtomicInteger(2);
+        private static final AtomicInteger counter = new AtomicInteger(1);
         private static final String EMAIL_DOMAIN = "@test.ru";
 
         public static String getLogin() {
