@@ -32,6 +32,14 @@ public enum ConstructorFormEndpoint {
             EnvironmentHelper.Environment.PRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"
     )),
 
+    SAVE_PIVOT_INSTANCE(Map.of(
+            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
+            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
+            EnvironmentHelper.Environment.PROD, "prod/values/%s",
+            EnvironmentHelper.Environment.PREPRODCDPV2, "engine/api/PivotInstance/SavePivotInstance?instanceId=%s&savePivotInstanceOptions=SaveData",
+            EnvironmentHelper.Environment.PRODCDPV2, "engine/api/PivotInstance/SavePivotInstance?instanceId=%s&savePivotInstanceOptions=SaveData"
+    )),
+
     FORM_MODEL_ENDPOINT(Map.of(
             EnvironmentHelper.Environment.STAGE, "stage/values/%s",
             EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
@@ -144,6 +152,14 @@ public enum ConstructorFormEndpoint {
             EnvironmentHelper.Environment.PRODCDPV2, "subjects/api/Subjects/GetRoles"
     )),
 
+    GET_ROLES_FOR_USER_ENDPOINT(Map.of(
+            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
+            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
+            EnvironmentHelper.Environment.PROD, "prod/values/%s",
+            EnvironmentHelper.Environment.PREPRODCDPV2, "subjects/api/RoleMappings/GetRolesForUser?userId=%s",
+            EnvironmentHelper.Environment.PRODCDPV2, "subjects/api/RoleMappings/GetRolesForUser?userId=%s"
+    )),
+
     SAVE_OBJECT_PIVOT_ENDPOINT(Map.of(
             EnvironmentHelper.Environment.STAGE, "stage/values/%s",
             EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
@@ -210,13 +226,13 @@ public enum ConstructorFormEndpoint {
                     EnvironmentHelper.Environment.PRODCDPV2, "updates/api/Updates/Delete"
             )),
 
-    DELETE_OBJECTS_ENDPOINT
+    CUT_ROWS_IN_DICTIONARY_ENDPOINT
             (Map.of(
                     EnvironmentHelper.Environment.STAGE, "app/cdpmain/navigator/#/home",
                     EnvironmentHelper.Environment.PREPROD, "app/cdpmain/navigator/#/home",
                     EnvironmentHelper.Environment.PROD, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PREPRODCDPV2, "updates/api/Updates/Delete",
-                    EnvironmentHelper.Environment.PRODCDPV2, "updates/api/Updates/Delete"
+                    EnvironmentHelper.Environment.PREPRODCDPV2, "engine/api/PivotInstance/CutRows?pivotInstanceGuid=%s",
+                    EnvironmentHelper.Environment.PRODCDPV2, "engine/api/PivotInstance/CutRows?pivotInstanceGuid=%s"
             )),
 
     SAVE_OBJECT_MODEL_FORM

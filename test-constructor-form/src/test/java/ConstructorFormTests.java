@@ -21,6 +21,8 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import static data.enums.ConstructorFormEnvironmentIds.getId;
+import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
+import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.DataValueProvider.getDataValues;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
@@ -46,7 +48,6 @@ public class ConstructorFormTests {
 
 
     @Test
-    @Comment("Запрос выполняется слишком долго")
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
@@ -56,9 +57,10 @@ public class ConstructorFormTests {
     @DisplayName("Получить группы доступа пользователя")
     @Description("Проверить получение списка групп доступа пользователя")
     public void checkGetUserAccessGroupList() throws IOException {
-        String expectedResult = readStringFromFile(getDataValues("USER_ROLES"));
+        String userIdentificator = getStringValue("USER_IDENTIFICATOR");
+        String expectedResult = readStringFromFile(getDocumentValueCF("USER_ROLES"));
 
-        Response response = getUserRoles(200);
+        Response response = getUserRoles(userIdentificator, 200);
         checkFixJsonResponseFromServer("Проверить получение групп доступа пользователя из под которого выполняется запрос",
                 expectedResult, response);
     }
