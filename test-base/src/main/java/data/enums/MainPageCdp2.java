@@ -13,6 +13,8 @@ public enum MainPageCdp2 {
     TASKS(" Задачи"),
     ACTIONS("Возможности"),
     PUBLICATE_NEWS("Опубликовать новость"),
+    FILTER_VALUE("изменить"),
+    CHANGE_NEWS("Изменить новость"),
     REGISTERS("Реестры"),
     ALL_NEWS("Все новости");
 

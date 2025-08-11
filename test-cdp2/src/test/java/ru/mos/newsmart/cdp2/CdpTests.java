@@ -220,7 +220,17 @@ public class CdpTests extends Cdp2TestBase {
         formActionsPage
                 .openFormActionsPage()
                 .checkExistElements()
-                .checkTheRedirectOfActionHyperlink();
+                .checkTheRedirectOfActionHyperlink()
+                .checkFiltrationByActionNameField()
+                .checkAddingActionInFavourites();
+        mainPage
+                .backToMainPage()
+                .compareActualCounterOfFavouriteActionsBlock()
+                .backToMainPage()
+                .removeFavouriteActionFromBlock();
+        modellerPage
+                .openModellerPage()
+                .uploadDiagrammInModeller();
 
     }
 }

@@ -33,6 +33,8 @@ public class MainPage extends Cdp2TestBaseForPages{
             currentDateOnMainPage = $(".align-items-end"),
             systemLinkBlock = $("trv-collection-manager.align-items-center"),
             mainPageCard = $("div.card-page-view__card"),
+            mainPageFavouriteActionsBlock = $(("formly-field.container_shadows"),4),
+            favInFavouriteActionsBlock = mainPageFavouriteActionsBlock.$(("div.checked"),3),
             moreNewsButton = $(byText("Больше новостей")),
             backToMainPageButton = $("a.logo"),
             allNewsTitle = $("h3.bs-text-ex__h3");
@@ -126,7 +128,6 @@ public class MainPage extends Cdp2TestBaseForPages{
     @Step("Проверка актуального количества реестров в избранном")
     public MainPage compareActualCounterOfFavouriteRegisterBlock() {
         String counterText = mainPageBlocks.get(4).getText();
-
         Pattern pattern = Pattern.compile("(\\d+)$");
         Matcher matcher = pattern.matcher(counterText);
         int expectedFavRegistersCount = 0;
@@ -144,9 +145,27 @@ public class MainPage extends Cdp2TestBaseForPages{
     }
 
     @Step("Проверка актуального количества возможностей в избранном")
+    public MainPage removeFavouriteActionFromBlock() {
+        String counterText = mainPageBlocks.get(5).getText();
+        Pattern pattern = Pattern.compile("(\\d+)$");
+        Matcher matcher = pattern.matcher(counterText);
+        int expectedFavRegistersCount = 0;
+        if (matcher.find()) {
+            expectedFavRegistersCount = Integer.parseInt(matcher.group(1));
+        } else {
+            throw new RuntimeException("Число не найдено в тексте: " + counterText);
+        }
+        favInFavouriteActionsBlock.click();
+        int actualFavActionsCount = formActionsPage.countFavouriteFormActionsPage();
+
+        assert (expectedFavRegistersCount - actualFavActionsCount) == 1 :
+                "Количество избранных возможностей до удаления возможности ("+ expectedFavRegistersCount +
+                        ") не совпадает с количеством после удаления ("+ actualFavActionsCount + ")";
+        return this;
+    }
+    @Step("Проверка удаления возможности из блока избранного на главной странице")
     public MainPage compareActualCounterOfFavouriteActionsBlock() {
         String counterText = mainPageBlocks.get(5).getText();
-
         Pattern pattern = Pattern.compile("(\\d+)$");
         Matcher matcher = pattern.matcher(counterText);
         int expectedFavRegistersCount = 0;

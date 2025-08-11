@@ -1,23 +1,27 @@
 package pages.cdp2;
 
+import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
+import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.$;
-import static data.enums.MainPageCdp2.ACTIONS;
-import static data.enums.MainPageCdp2.PUBLICATE_NEWS;
+import static com.codeborne.selenide.Selenide.*;
+import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class FormActionsPage {
     private static final SelenideElement
             registersBlock = $(".ag-center-cols-clipper"),
+            favouriteRegistersBlockOfActionsPage = $((".ag-center-cols-clipper"),1),
+            allActionsButton = $(byText("Все возможности")),
             sidebarButtonGovermentServiceAndFunctions = $(byText("Госуслуги и функции")),
             sidebarButtonToActions = $(byText("Возможности")),
             titleOfActionsPage = $("h3.bs-text-ex__h3"),
             fav = $("div.checked"),
+            notFav = $("div.cell-check:not(.checked)"),
+            favouriteActionsFormFavoriteActionsPage = favouriteRegistersBlockOfActionsPage.$("div.checked"),
             filterFieldInput = $("input.formly-input-text__control"),
             favoritesButton = $(byText("Избранное")),
             anyActionInRegister = $("div.hyperlinkCell"),
@@ -25,7 +29,12 @@ public class FormActionsPage {
             titleOfPublicateNewsActionCard = $("h4.bs-text-ex__h4"),
             navigationChainInActionCard = $(byText("Карточка возможности")),
             publicateNewsAction = $("div[title=' Опубликовать новость']"),
-            filterButton = $("button.btn-type-text");
+            changeNewsAction = $("div[title=' Изменить новость']"),
+            filterButton = $("button.btn-type-text"),
+            resetButton = $(byText("Сбросить")),
+            confirmFiltrationButton = $("button.btn-type-main");
+    private static final ElementsCollection
+            stackOfFav = $$("div.checked");
 
     @Step("Открыть страницу \"Возможности\"")
     public FormActionsPage openFormActionsPage() {
@@ -51,6 +60,29 @@ public class FormActionsPage {
         titleOfPublicateNewsActionCard.shouldHave(text(String.valueOf(PUBLICATE_NEWS)));
         return this;
     }
+    @Step("Проверка фильтрации по полю 'Наименование возможности'")
+    public FormActionsPage checkFiltrationByActionNameField() {
+        openFormActionsPage();
+        titleOfActionsPage.shouldHave(text(ACTIONS.toString()), ofSeconds(5));
+        filterButton.shouldBe(visible).click();
+        filterFieldInput.shouldBe(visible).setValue(String.valueOf(FILTER_VALUE));
+        confirmFiltrationButton.click();
+        changeNewsAction.shouldBe(visible,ofSeconds(5));
+        resetButton.click();
+        publicateNewsAction.shouldBe(visible,ofSeconds(5));
+        return this;
+    }
+    @Step("Проверка добавления возможности в 'Избранное'")
+    public FormActionsPage checkAddingActionInFavourites() {
+        int currentFavActionsCount = countFavouriteFormActionsPage();
+        notFav.click();
+        favoritesButton.click();
+        int expectedFavActionsOnFavoriteActionsPageCount = countFavouriteFormFavoriteActionsPage();
+        assert (expectedFavActionsOnFavoriteActionsPageCount - currentFavActionsCount) == 1 :
+                "Количество избранных возможностей до добавления возможности ("+ currentFavActionsCount +
+                        ") не совпадает с количеством после добавления ("+ expectedFavActionsOnFavoriteActionsPageCount + ")";
+        return this;
+    }
 
 
     @Step("Получаем количество избранных возможностей пользователя на форме \"Возможности\"")
@@ -58,7 +90,15 @@ public class FormActionsPage {
         openFormActionsPage();
         registersBlock.shouldBe(visible);
         fav.shouldBe(visible);
+        stackOfFav.shouldHave(sizeGreaterThan(3));
         int countFavActions = countFavouriteInBlock(registersBlock, "div.checked");
+        return countFavActions;
+    }
+    @Step("Получаем количество избранных возможностей пользователя на форме \"Избранное\"")
+    public int countFavouriteFormFavoriteActionsPage() {
+        allActionsButton.shouldBe(visible, ofSeconds(5));
+        favouriteActionsFormFavoriteActionsPage.shouldBe(visible, ofSeconds(5));
+        int countFavActions = countFavouriteInBlock(favouriteRegistersBlockOfActionsPage, "div.checked");
         return countFavActions;
     }
 
