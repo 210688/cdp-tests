@@ -114,7 +114,7 @@ public class UserRegistrationTest {
     }
 
     private static class DataUser {
-        private static final AtomicInteger counter = new AtomicInteger(1);
+        private static final AtomicInteger counter = new AtomicInteger(47);
         private static final String EMAIL_DOMAIN = "@test.ru";
 
         public static String getLogin() {
