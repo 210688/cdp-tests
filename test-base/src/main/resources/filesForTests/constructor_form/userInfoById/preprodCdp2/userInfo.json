@@ -1,0 +1,15 @@
+{
+  "roles": [
+    "Эксплуатирующая организация (ЭО)"
+  ],
+  "userName": "ecp_autotests",
+  "email": "test@krlb.ru",
+  "displayName": "ecp_autotests",
+  "firstName": "ecp_autotests",
+  "lastName": "",
+  "phoneNumber": null,
+  "locale": "ru",
+  "isEnabled": true,
+  "id": "4038067d-d74d-4a21-b605-10f3b581661a",
+  "discriminator": "ExtendedUserDto"
+}

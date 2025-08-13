@@ -39,9 +39,6 @@ public class AssertionUtils {
 
                 // Ищем объект по ключу в массиве content
                 JsonNode filteredBlock = findJsonObjectByKey(actualContentArray, filterKey, filterValue);
-                if (filteredBlock == null) {
-                    throw new AssertionError("Объект с " + filterKey + "=" + filterValue + " не найден в ответе");
-                }
 
                 // Сравниваем найденный объект с ожидаемым
                 assertThat(filteredBlock.toString())

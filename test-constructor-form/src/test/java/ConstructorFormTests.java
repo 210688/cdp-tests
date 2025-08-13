@@ -1,54 +1,61 @@
+import api.steps.constructor_form.ObjectSteps;
+import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Component;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.constructorForm.UserInfo;
+import models.constructorForm.FileUploadResponse;
+import models.constructorForm.ObjectDto;
+import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import utils.FileDownloadManager;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Stream;
 
 import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static helpers.DataValueProvider.getDataValues;
+import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
+import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
-import static steps.AssertionService.checkContainsPermission;
-import static steps.AssertionService.checkUserData;
+import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
+import static steps.FileStorageValidator.validateUploadResponse;
+import static steps.ShablonObjectSteps.saveModelDictionary;
 import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.JsonUtils.checkingJsonResponseFromServer;
+import static utils.RandomUtils.createNewRandomFile;
+import static utils.RandomUtils.generateUniqueFileNameForAutotest;
+import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
-public class ConstructorFormTests{
+public class ConstructorFormTests {
+
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
+    private final String NEW_FILE_RANDOM_NUMBER = generateUniqueFileNameForAutotest();
+    private static final int EXPECTED_FILE_SIZE = 12408;
+    private static final String FILE_NAME = "download_test_file.docx";
 
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("Запросы к ecp-subjects")
-    @AllureId("20728")
-    @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs")})
-    @DisplayName("Получить данные о пользователе")
-    @Description("Получить фио, логин, почту, разрешения УЗ под которой ведутся работы")
-    public void userInfoTest() {
-        UserInfo actualUser = userInfo();
-        checkUserData(actualUser, "Тестовый пользователь ЛЦС", "w@krlb.ru", "lcs_autotests");
-    }
-
-    @Test
+    @Comment("Запрос выполняется слишком долго")
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
     @AllureId("20724")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Получить группы доступа пользователя")
     @Description("Проверить получение списка групп доступа пользователя")
     public void checkGetUserAccessGroupList() throws IOException {
@@ -60,12 +67,13 @@ public class ConstructorFormTests{
     }
 
     @Test
+    @Comment("Запрос выполняется слишком долго")
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
     @AllureId("20843")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("prodCdpV2")})
     @DisplayName("Список объектов платформы")
     @Description("Проверить получение в ответе списка объектов платформы с описанием каждого объекта")
     public void checkGetListObjectPlatform() throws IOException {
@@ -81,7 +89,7 @@ public class ConstructorFormTests{
     @Story("Изменение справочника")
     @AllureId("21854")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Скачать файл с расширение .jpg")
     @Description("Проверить, что файл с расширением '.jpg' скачивается")
     public void checkDownloadFileWithExtensionJpg() {
@@ -96,7 +104,7 @@ public class ConstructorFormTests{
     @Story("Изменение справочника")
     @AllureId("21847")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Скачать файл с расширение .pdf")
     @Description("Проверить, что файл с расширением '.pdf' скачивается")
     public void checkDownloadFileWithExtensionPdf() {
@@ -111,25 +119,173 @@ public class ConstructorFormTests{
     @Story("Изменение внешнего справочника")
     @AllureId("20792")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить доступ на чтение")
     @Description("Проверить, что добавляется доступ на чтение справочника у пользователя")
     public void checkAddUserFromRead() {
-        Integer id = getId("DICT_ADD_USER");
-        String dictionaryId = String.valueOf(id);
+
+        ObjectDto object = ObjectSteps.createObject(DICTIONARY);
+        int dictionaryId = object.getId();
+        String code = object.getCode();
+        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         PermissionsDtoItem item = new PermissionsDtoItem()
-                .setSubjectId("kozlov_is")
-                .setPermissions("Read")
+                .setSubjectId("ecp_autotests")
+                .setPermissions("All")
                 .setPermissionObject(new PermissionObject()
                         .setDiscriminator("SimplePermissionObjectDto")
-                        .setMetaObjectId(Integer.valueOf(dictionaryId)));
+                        .setMetaObjectId(dictionaryId));
 
         List<PermissionsDtoItem> payload = Collections.singletonList(item);
         addDictionaryReadAccess(payload, 200);
-        List<PermissionsDtoItem> responseItems = getUserAccessRightToTheObject(dictionaryId, 200);
-        checkContainsPermission(responseItems, "kozlov_is", "Read");
-        deleteAllAccessToObject(dictionaryId, 200);
+        List<PermissionsDtoItem> responseItems = getUserAccessRightToTheObject(String.valueOf(dictionaryId), 200);
+        checkContainsPermission(responseItems, "ecp_autotests", "All");
+        deleteAllAccessToObject(String.valueOf(dictionaryId), 200);
+    }
+
+    @ParameterizedTest(name = "Заполнение факта {0}")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение показателя")
+    @AllureId("21616")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
+    @MethodSource("dataProvider")
+    void testAddDataInIndicatorWithSave(String testName, List<Object> data) {
+
+        ObjectDto dto = ObjectSteps.createObject(DICTIONARY);
+        int dictionaryId = dto.getId();
+        String code = dto.getCode();
+        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
+
+        String instanceId = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
+
+        List<ColumnData> payload = List.of(
+                new ColumnData()
+                        .setColumn(1)
+                        .setRowsDataIndices(List.of(0))
+                        .setData(data)
+        );
+
+        Response response = addFillFact(payload, instanceId, 200);
+        checkHasChangesTrue(response, "Проверка hasChanges = true для данных: " + data);
+    }
+
+    static Stream<Arguments> dataProvider() {
+        return Stream.of(
+                Arguments.of("Строка", List.of("Элемент")),
+                Arguments.of("Вещественное число", List.of(784126)),
+                Arguments.of("Целое число", List.of(5)),
+                Arguments.of("Дата", List.of("2025-07-10T00:00:00.000")),
+                Arguments.of("Логический флаг", List.of(true)),
+                Arguments.of("Длинный текст", List.of("Длинный текст"))
+        );
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение отчета")
+    @Component("Нумерация")
+    @AllureId("20716")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Возврат нумерации")
+    @Description("Проверить, что нумерация возвращается")
+    void checkReturnNumberingDictionaryTest() {
+        Integer id = getId("DICTIONARY_ID_NUMBERING");
+        String dictionaryId = String.valueOf(id);
+
+        Response response = returnDictionaryNumbering(dictionaryId, 200);
+        verifyAreRowsColumnsNamesHidden(response, "Проверить, что поле 'areRowsColumnsNamesHidden' в ответе 'true' ", true);
+    }
+
+    @Test
+    @AllureId("31121")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("fileStorage")
+    @Component("Загрузка файла")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление файла в хранилище 'Local' ")
+    @Description("Проверить, что файл загружается в хранилище 'Local' ")
+    void checkLoadFileInLocalStorageTest() {
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileUploadResponse uploadResponse = loadFileInStorage("local", file, 200);
+        validateUploadResponse(uploadResponse);
+    }
+
+    @Test
+    @AllureId("31124")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("FileStorage")
+    @Component("Загрузка файлов")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление файла в хранилище 'Db' ")
+    @Description("Проверить, что файл загружается в хранилище 'Db' ")
+    void checkLoadFileInDbStorageTest() {
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileUploadResponse uploadResponse = loadFileInStorage("Db", file, 200);
+        validateUploadResponse(uploadResponse);
+    }
+
+    @Test
+    @AllureId("31122")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("FileStorage")
+    @Component("Загрузка файлов")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление файла в хранилище 'Nginx' ")
+    @Description("Проверить, что файл загружается в хранилище 'Nginx' ")
+    void checkLoadFileInNginxStorageTest() {
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileUploadResponse uploadResponse = loadFileInStorage("Nginx", file, 200);
+        validateUploadResponse(uploadResponse);
+    }
+
+    @Test
+    @AllureId("31123")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("FileStorage")
+    @Component("Загрузка файлов")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление файла в хранилище 'S3' ")
+    @Description("Проверить, что файл загружается в хранилище 'S3' ")
+    void checkLoadFileInS3StorageTest() {
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileUploadResponse uploadResponse = loadFileInStorage("S3", file, 200);
+        validateUploadResponse(uploadResponse);
+    }
+
+    @Test
+    @AllureId("31125")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("FileStorage")
+    @Component("Скачивание файла")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Скачивание файла из хранилища 'Local' ")
+    @Description("Проверить, что файл скачивается из хранилище 'Local' ")
+    void checkDownloadFileInLocalStorageTest() {
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileUploadResponse uploadResponse = loadFileInStorage("local", file, 200);
+        String fileId = uploadResponse.getFileId();
+        validateUploadResponse(uploadResponse);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        Response response = getFileFromStorage(fileId, 200);
+        fileDownloadManager.downloadAndValidateFile(response);
+        clearTempDirectory(TEMP_PATH);
+        removeFileInStorage(fileId, 200);
+        getFileFromStorage(fileId, 404);
+        //verifyErrorMessage(response, "awdawd");
     }
 }
-
