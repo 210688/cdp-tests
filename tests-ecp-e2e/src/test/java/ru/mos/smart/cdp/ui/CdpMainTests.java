@@ -33,7 +33,7 @@ public class CdpMainTests extends CdpTestBase {
     @AllureId("21197")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(4)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("cdp"), @Tag("negative"), @Tag("cdpmain"),
             @Tag("platform"), @Tag("flaky")})
     @DisplayName("Найти несуществующую задачу через спец. символы")
@@ -55,7 +55,7 @@ public class CdpMainTests extends CdpTestBase {
     @AllureId("20365")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(29)
+    @UserParameter(5)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
             @Tag("flaky")})
     @DisplayName("Найти возможности")
@@ -108,7 +108,7 @@ public class CdpMainTests extends CdpTestBase {
     @AllureId("20609")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(30)
+    @UserParameter(7)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
             @Tag("flaky")})
     @DisplayName("Добавить реестры в блок \"Избранные реестры\"")
@@ -174,7 +174,7 @@ public class CdpMainTests extends CdpTestBase {
     @AllureId("21312")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(31)
+    @UserParameter(8)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("auth"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
             @Tag("ldap"), @Tag("keycloak")})
     @DisplayName("Открыть ссылку из блока \"Возможности в избранном\"")
@@ -210,7 +210,7 @@ public class CdpMainTests extends CdpTestBase {
     @AllureId("21308")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(32)
+    @UserParameter(9)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("auth"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
             @Tag("ldap"), @Tag("keycloak"), @Tag("flaky")})
     @DisplayName("Открыть реестр в блоке \"Реестры в избранном\"")
@@ -245,7 +245,7 @@ public class CdpMainTests extends CdpTestBase {
     @AllureId("21310")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(33)
+    @UserParameter(10)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("auth"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
             @Tag("ldap"), @Tag("keycloak")})
     @DisplayName("Открыть ссылку из меню блока \"Информационные системы\"")
@@ -264,7 +264,7 @@ public class CdpMainTests extends CdpTestBase {
     @AllureId("21309")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(34)
+    @UserParameter(11)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("auth"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
             @Tag("ldap"), @Tag("keycloak")})
     @DisplayName("Открыть ccылку из блока \"Информационные системы\"")
@@ -281,7 +281,7 @@ public class CdpMainTests extends CdpTestBase {
     @AllureId("21258")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(35)
+    @UserParameter(12)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("auth"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
             @Tag("ldap"), @Tag("keycloak")})
     @DisplayName("Редактировать ссылку в блоке быстрые ссылки")
@@ -302,7 +302,7 @@ public class CdpMainTests extends CdpTestBase {
     @AllureId("21198")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(36)
+    @UserParameter(13)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("negative"), @Tag("platform"), @Tag("cdp"),
             @Tag("cdpmain"), @Tag("flaky")})
     @DisplayName("Проверить работу поиска на странице \"Задачи\" по латинским буквам")
