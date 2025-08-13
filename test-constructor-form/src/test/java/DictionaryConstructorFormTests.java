@@ -3,6 +3,7 @@ import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
+import io.restassured.response.Response;
 import models.constructorForm.BackendErrorResponse;
 import models.constructorForm.ObjectDto;
 import models.dictionary.DictionaryModel;
@@ -18,11 +19,9 @@ import java.util.List;
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectFactory.ObjectType.FORM;
-import static steps.AssertionService.checkDictionarySizeAndContents;
-import static steps.AssertionService.checkErrorMessage;
+import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
-import static steps.ShablonObjectSteps.saveModelDictionary;
-import static steps.ShablonObjectSteps.saveModelForm;
+import static steps.ShablonObjectSteps.*;
 import static utils.RandomUtils.generateRandomString;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
@@ -34,12 +33,12 @@ public class DictionaryConstructorFormTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменение справочника")
-    @AllureId("28226")
+    @AllureId("21759")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить элементы в тестовый справочник")
-    @Description("Проверить корректность добавления элементов в тестовый справочник")
+    @DisplayName("Добавить строки в справочник")
+    @Description("Проверить, что в справочник добавляются строки")
     void checkCreateAndDeleteElementDictionaryTest(FormRegistry formRegistry) {
 
         ObjectDto dto = createObject(DICTIONARY);
@@ -90,6 +89,27 @@ public class DictionaryConstructorFormTests {
         DictionaryModel listElementDictionary = getElementDictionary(String.valueOf(dictionaryId), 200);
         checkDictionarySizeAndContents(listElementDictionary, List.of(), 0);
     }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение справочника")
+    @AllureId("21758")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавить новый атрибуты файл в тестовый справочник")
+    @Description("Проверить, что новый атрибут файл добавляется в тестовый справочник")
+    void checkAddAttributesInDictionaryTest(FormRegistry formRegistry) {
+        ObjectDto dto = createObject(DICTIONARY);
+        int dictionaryId = dto.getId();
+        formRegistry.register(dictionaryId);
+        String code = dto.getCode();
+        Response response = createModelDictionaryFromAttribute(String.valueOf(dictionaryId), code, 200);
+        checkFileAttribute(response);
+    }
+
+
 
     @Test
     @Epic("SMART")
