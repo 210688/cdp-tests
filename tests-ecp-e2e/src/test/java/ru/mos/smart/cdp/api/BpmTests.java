@@ -43,7 +43,7 @@ public class BpmTests {
                 expectedResponse,
                 response,
                 "id",
-                getDocumentValue("BPM_USER_TASKS_I"));
+                getDocumentValue("BPM_USER_TASKS_ID"));
     }
 
     @Test
