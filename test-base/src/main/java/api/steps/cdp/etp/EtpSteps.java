@@ -197,4 +197,32 @@ public class EtpSteps {
             return response;
         });
     }
+
+    public static Response getDocumentsOfTheSpecifiedTypeByArrayOfIdentifiers(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить документы заданного типа \"STATUS-FOR-PGU-STATE\" по массиву идентификаторов", () -> {
+            String url = String.format("%s%s/", ETP_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ETP_CRUD_FETCH_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDocumentsOfTheSpecifiedTypeByIdentifier(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Получить документы заданного \"STATUS-FOR-PGU-STATE\" типа по идентификатору", () -> {
+            String url = String.format("%s%s/%s/", ETP_CRUD_FETCH.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

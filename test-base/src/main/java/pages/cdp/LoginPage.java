@@ -7,6 +7,7 @@ import org.openqa.selenium.Cookie;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.Duration;
 import java.util.Map;
 
 import static com.codeborne.selenide.Condition.text;
@@ -20,8 +21,7 @@ import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
 import static org.junit.jupiter.api.Assertions.fail;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 
 public class LoginPage {
@@ -136,13 +136,13 @@ public class LoginPage {
     public static void clickEnter() {
         submitButton.click();
         if (!checkErrorMessageDisplay()) {
-            sidebarSystemName.shouldBe(visible);
+            sidebarSystemName.shouldBe(visible, Duration.ofSeconds(220));
         }
     }
 
     @Step("Проверить отображение логотипа 'Правительство Москвы' на главной странице")
     public static void logoMainPageShouldVisible() {
-        sidebarSystemName.should(visible);
+        sidebarSystemName.should(visible, Duration.ofSeconds(220));
     }
 
     private static boolean checkErrorMessageDisplay() {

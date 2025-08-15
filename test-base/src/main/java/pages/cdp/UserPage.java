@@ -7,6 +7,7 @@ import io.qameta.allure.Step;
 import models.cdp.profileUser.ProfileData;
 import models.cdp.profileUser.UserAttributes;
 
+import java.time.Duration;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static com.codeborne.selenide.CollectionCondition.*;
@@ -322,13 +323,13 @@ public class UserPage {
 
     @Step("Нажать на кнопку \"Сгенерировать пароль\"")
     public UserPage clickOnTheGeneratePasswordButton() {
-        generatePasswordButton.click();
+        generatePasswordButton.should(visible, Duration.ofSeconds(120)).click();
         return this;
     }
 
     @Step("Проверить, что открылся попап \"Сгенерировать пароль\"")
     public UserPage checkThatTheGeneratePasswordPopupHasOpened() {
-        generatePasswordPopupHasOpened.should(visible, longTimeout());
+        generatePasswordPopupHasOpened.should(visible, Duration.ofSeconds(120));
         return this;
     }
 

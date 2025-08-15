@@ -377,4 +377,19 @@ public class UserProfileTests {
                 "id",
                 getDocumentValue("USERPROFILE_LOG_DOC_ID"));
     }
+
+    @Test
+    @AllureId("24548")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа \"USERPROFILE\" по массиву идентификаторов")
+    @Description("Проверить, что получаем документы заданного типа \"USERPROFILE\" по массиву идентификаторов")
+    void getDocumentsOfTheSpecifiedTypeUserprofileByArrayOfIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_FETCH_RESPONSE"));
+        Response response = UserProfileSteps.getDocumentsOfTheSpecifiedTypeUserprofileByArrayOfIdentifiers("USERPROFILE", SC_OK);
+        checkJsonEquality("Проверить, что получаем документы заданного типа \"USERPROFILE\" по массиву идентификаторов",
+                expectedResponse, response);
+    }
 }
