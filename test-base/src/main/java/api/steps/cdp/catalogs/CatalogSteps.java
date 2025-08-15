@@ -759,6 +759,20 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getLogEntriesOfDocumentVirtualEntityOfCertainTypeInCatalogs(String anyDocumentTypeCode,
+                                                                                       String docId, String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности определенного типа в catalogs", () -> {
+            String url = String.format("%s/%s/%s/%s/", CATALOGS_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

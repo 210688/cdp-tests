@@ -804,6 +804,24 @@ public class CatalogsTest {
                 expectedResponse,
                 response);
     }
+
+    @Test
+    @AllureId("24764")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа в catalogs")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в catalogs")
+    void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInCatalogs() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_LOG_DOC_ID_RESPONSE"));
+        Response response = CatalogSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInCatalogs("CATALOGSPEC",
+                getDocumentValue("CATALOGS_LOG_DOC_ID"), "ASC", SC_OK);
+        checkJsonEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного" +
+                        " типа в catalogs",
+                expectedResponse, response);
+    }
 }
 
 

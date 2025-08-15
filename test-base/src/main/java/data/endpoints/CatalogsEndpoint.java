@@ -41,6 +41,7 @@ public enum CatalogsEndpoint {
     CATALOGS_ALL("/catalogs/catalog/all/"),
     CATALOGS_SCHEMA_BY_XSD("/catalogs/schema/sampleByXsd/"),
     CATALOGS_DATA_BUFF("catalogs/databuff/publishProcess/"),
+    CATALOGS_LOG_DOC_ID("catalogs/log/"),
     CATALOGS_SCHEMA_JSON_REPRESENTATION("/catalogs/schema/jsonRepresentationByDocType/");
 
 
