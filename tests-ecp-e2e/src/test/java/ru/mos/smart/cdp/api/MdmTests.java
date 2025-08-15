@@ -614,6 +614,19 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем записи лога документа типа \"USER\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-1914")
+    @AllureId("23985")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+    @DisplayName("Получить пользователя по логину")
+    @Description("Проверить, что получаем пользователя по логину")
+    void getUserByLogin() {
+        UsersCountApiSteps.getUserByLogin("1", SC_NOT_FOUND);
+    }
 }
 
 

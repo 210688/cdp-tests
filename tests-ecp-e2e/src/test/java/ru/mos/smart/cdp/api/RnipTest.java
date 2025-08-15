@@ -166,7 +166,8 @@ public class RnipTest {
     @AllureId("25120")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"), @Tag("onlyStageAndPreprod"),
+    @Tag("defect")})
     @DisplayName("Получить все начисления")
     @Description("Проверить, что приходят все начисления")
     void getAllAccruals() throws IOException {

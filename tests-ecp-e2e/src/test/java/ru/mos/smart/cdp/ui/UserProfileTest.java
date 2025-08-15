@@ -412,8 +412,8 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Kozlov")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"),
-            @Tag("userprofile"), @Tag("cdp"), @Tag("platform"), @Tag("defect")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"),
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Открыть схему бизнес-процесса \"Предоставление прав доступа по заявке\"")
     @Description("Проверить, что открывается схема бизнес-процесса \"Предоставление прав доступа по заявке\"")
     void openTheBusinessProcessDiagramProvidingAccessRightsUponRequest() {

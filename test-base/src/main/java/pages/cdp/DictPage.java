@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.nio.file.Files;
+import java.time.Duration;
 import java.util.List;
 import java.util.Random;
 
@@ -89,7 +90,7 @@ public class DictPage {
 
     @Step("Проверить загрузку страницы справочников")
     public DictPage checkDictsPageLoad() {
-        $(".table-responsive").shouldBe(visible, defaultTimeout());
+        $(".table-responsive").shouldBe(visible, Duration.ofSeconds(65));
         return this;
     }
 

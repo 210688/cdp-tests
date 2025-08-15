@@ -19,6 +19,7 @@ import java.io.IOException;
 import static api.steps.cdp.access.AccessSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
+import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
@@ -217,6 +218,25 @@ public class AccessTests {
         Response response = AccessSteps.getListsOfUsersToGrantAccessRightsTo("авто", SC_OK);
         checkJsonEquality("Проверить, что по части ФИО получаем пользователей",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24591")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа в access")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в access")
+    void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAccess() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_LOG_DOC_ID_RESPONSE"));
+        Response response = AccessSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAccess("REQUEST",
+                getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в access",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("ACCESS_LOG_ID"));
     }
 }
 

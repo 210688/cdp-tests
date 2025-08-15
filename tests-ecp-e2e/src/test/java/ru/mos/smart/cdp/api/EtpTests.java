@@ -199,4 +199,33 @@ public class EtpTests {
         checkJsonEquality("Проверить получаем записи лога и виртуальных сущностей с тем же идентификатором",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24250")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить документы заданного типа \"STATUS-FOR-PGU-STATE\" по массиву идентификаторов")
+    @Description("Проверить получаем документы заданного типа \"STATUS-FOR-PGU-STATE\" по массиву идентификаторов")
+    void getDocumentsOfTheSpecifiedTypeByArrayOfIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ETP_CRUD_FETCH_RESPONSE"));
+        Response response = EtpSteps.getDocumentsOfTheSpecifiedTypeByArrayOfIdentifiers("STATUS-FOR-PGU-STATE", SC_OK);
+        checkJsonEquality("Проверить получаем документы заданного типа \"STATUS-FOR-PGU-STATE\" по массиву идентификаторов",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24252")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить документы заданного \"STATUS-FOR-PGU-STATE\" типа по идентификатору")
+    @Description("Проверить получаем документы заданного \"STATUS-FOR-PGU-STATE\" типа по идентификатору")
+    void getDocumentsOfTheSpecifiedTypeByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ETP_CRUD_FETCH_ID_RESPONSE"));
+        Response response = EtpSteps.getDocumentsOfTheSpecifiedTypeByIdentifier("STATUS-FOR-PGU-STATE",
+                getDocumentValue("ETP_CRUD_FETCH_ID"), SC_OK);
+        checkJsonEquality("Проверить получаем документы заданного \"STATUS-FOR-PGU-STATE\" типа по идентификатору",
+                expectedResponse, response);
+    }
 }

@@ -214,4 +214,16 @@ public class OrgprofileApiSteps {
             return response;
         });
     }
+
+    public static Response sendNotificationsAboutSynonymySettingsResults(String id, int httpStatusCode) {
+        return step("Отправить уведомления о результатах настройки синонимии", () -> {
+            Response response = givenServiceUser()
+                    .post(ORGPROFILE_SEND_SYNONYM_NOTIFICATION.getUrl() + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

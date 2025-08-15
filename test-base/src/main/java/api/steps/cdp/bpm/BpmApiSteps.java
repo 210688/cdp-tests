@@ -3,6 +3,8 @@ package api.steps.cdp.bpm;
 import io.restassured.response.Response;
 import models.cdp.filestore.FilestoreData;
 
+import java.util.List;
+
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.BpmEndpoint.*;
@@ -10,6 +12,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.*;
 import static utils.FileUtils.readStringFromFile;
 
 public class BpmApiSteps {
@@ -193,6 +196,19 @@ public class BpmApiSteps {
             return response;
         });
     }
+
+    public static Response checkThatWeGetTheIdsOfTheCurrentTasks(Response response) {
+        step("Проверить, что получаем идентификаторы текущих задач", () -> {
+            List<Integer> actualIds = response.jsonPath().getList("$", Integer.class);
+            assertNotNull(actualIds, "Ответ не содержит список ID");
+            assertFalse(actualIds.isEmpty(), "Список ID пуст");
+            for (Integer id : actualIds) {
+                assertTrue(id > 0, "ID задачи должен быть положительным числом");
+            }
+        });
+        return response;
+    }
+
 
     public static Response getAvailableJavaDelegatesInServiceTasks(int httpStatusCode) {
         return step("Получить доступные java-делегаты в сервисных задачах", () -> {

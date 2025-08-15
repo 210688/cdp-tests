@@ -1,0 +1,14 @@
+{
+    "id": "3250276f-c491-45c1-8884-8c55abfa3246",
+    "idDoc": "e47f3c50-9b66-487d-8929-eb27473f135c",
+    "docType": "REQUEST",
+    "dateEdit": "2025-03-01T14:05:19.87",
+    "userName": "gavrilyuk_ad",
+    "jsonPatch": [
+      {
+        "op": "replace",
+        "path": "/request/access/0/check",
+        "value": true
+      }
+    ]
+  }

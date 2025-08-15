@@ -14,6 +14,7 @@ public enum Endpoints {
     AUTH_ENDPOINT("app/sys/auth/user"),
     BATCH_IMPORT_DICTIONARY("app/sys/mdm/api/v2/nsi/dict/import/batch?ignoreErrors=false"),
     IDP_REG_FIRST_LOGIN_FLOW("app/sys/idp-reg/api/v1/is-first-login-flow/"),
+    IDP_REG_API_V1_ACQUIRE("app/sys/idp-reg/api/v1/acquire-profile/"),
     MQETPMV_ENDPOINT("app/sys/mqetpmv/message/send"),
     //BUS_ENDPOINT("app/sys/bus/v1/pubmessage/messageid/next"),
     SYNCBUS("app/sys/bus/v1/syncbus"),

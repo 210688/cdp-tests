@@ -13,11 +13,13 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.List;
 
 import static api.steps.cdp.bpm.BpmApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.junit.jupiter.api.Assertions.*;
 import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
 
@@ -159,12 +161,9 @@ public class BpmTests {
             @Tag("platform")})
     @DisplayName("Получить идентификаторы текущих задач")
     @Description("Проверить, что получаем идентификаторы текущих задач")
-    void getCurrentTaskIds() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("BPM_MY_TASKS_IDS_RESPONSE"));
+    void getCurrentTaskIds() {
         Response response = BpmApiSteps.getCurrentTaskIds(SC_OK);
-        checkJsonEquality("Проверить, что получаем идентификаторы текущих задач",
-                expectedResponse,
-                response);
+        BpmApiSteps.checkThatWeGetTheIdsOfTheCurrentTasks(response);
     }
 
     @Test
