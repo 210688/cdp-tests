@@ -1,6 +1,7 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.idpReg.IdpRegApiSteps;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -31,5 +32,18 @@ public class IdpReg {
         String expectedResponse = readStringFromFile(getDocumentValue("IDP_REG_FIRST_LOGIN_FLOW_RESPONSE"));
         Response response = IdpRegApiSteps.firstLoginFlow(SC_OK);
         IdpRegApiSteps.checkThatTheFirstLoginFlowIsHappening(expectedResponse, response);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-1940")
+    @AllureId("24820")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("idp-reg"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"),
+            @Tag("defect")})
+    @DisplayName("Получить профиль")
+    @Description("Проверить, что приходит профиль")
+    void getProfile() {
+        IdpRegApiSteps.getProfile(SC_OK);
     }
 }

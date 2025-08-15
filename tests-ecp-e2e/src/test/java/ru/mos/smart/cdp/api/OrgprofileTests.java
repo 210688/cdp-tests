@@ -16,6 +16,7 @@ import java.util.List;
 
 import static api.steps.cdp.orgprofile.OrgprofileApiSteps.updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPutParentCode;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.AssertionUtils.JsonAssertions.checkXmlEquality;
@@ -33,7 +34,7 @@ public class OrgprofileTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Cоздать профиль по организациям из LDAP")
     @Description("Проверить, что создаётся профиль по организациям из LDAP")
     void createAProfileByOrganizationFromLdap() {
@@ -240,6 +241,19 @@ public class OrgprofileTests {
         Response response = OrgprofileApiSteps.getOrganizationProfileByCodeKrlb(codes, SC_OK);
         checkJsonEquality("Проверить, что получаем профиль организации по коду \"KL\"",
                 expectedResponse, response);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-1661")
+    @AllureId("24861")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
+            @Tag("defect")})
+    @DisplayName("Отправить уведомления о результатах настройки синонимии")
+    @Description("Проверить, что отправяляются уведомления о результатах настройки синонимии")
+    void sendNotificationsAboutSynonymySettingsResults() {
+        OrgprofileApiSteps.sendNotificationsAboutSynonymySettingsResults("!", SC_NOT_FOUND);
     }
 }
 

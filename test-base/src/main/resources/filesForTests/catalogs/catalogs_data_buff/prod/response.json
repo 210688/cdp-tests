@@ -1,0 +1,29 @@
+{
+  "processId": "YDGOW",
+  "publishProcessId": "0538fd76-9d08-48f9-83b6-fdee15daba0c",
+  "catalogId": "ebae3347-0524-483b-988a-8ec7396595a6",
+  "messageId": "d73872b7-5154-4575-9591-7baeab299dd9",
+  "messageDate": "2024-09-13T00:00:01.145",
+  "status": 2,
+  "publishResults": [
+    {
+      "id": "9d4811b0-0452-462e-92fd-3e07d33f1172",
+      "status": 1,
+      "message": "Успешно",
+      "detailMessage": "Успешно",
+      "globalId": "2699799228",
+      "systemObjectId": "07ef7052-9345-455b-bc1a-be94fa1801a9",
+      "entryId": "a9be3565-9d24-4af6-bf29-69c105bdceae",
+      "action": "save"
+    },
+    {
+      "id": "327068b7-ecf8-4ebd-85ba-d622534ae79f",
+      "status": 1,
+      "message": "Данные подписаны",
+      "globalId": "2699799228",
+      "systemObjectId": "07ef7052-9345-455b-bc1a-be94fa1801a9",
+      "entryId": "a9be3565-9d24-4af6-bf29-69c105bdceae",
+      "action": "subscribe"
+    }
+  ]
+}

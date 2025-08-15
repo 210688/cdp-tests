@@ -118,8 +118,8 @@ public class BusTest {
     @AllureId("24942")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("bus"), @Tag("stage"), @Tag("preprod"),
-            @Tag("prod"), @Tag("cdp"), @Tag("ldap"), @Tag("notificationmanager"), @Tag("platform"), @Tag("defect")})
+    @Tags({@Tag("positive"), @Tag("bus"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ldap"),
+            @Tag("notificationmanager"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить от notificationmanager события об открытии одного конечного уведомления с сохранением статуса о прочтении")
     @Description("Проверить, что получаем от notificationmanager события об открытии одного конечного уведомления с сохранением статуса о прочтении")
     void receiveEventsFromNotificationmanagerAboutOpeningOfOneFinalNotificationWithSavingOfReadStatus() {

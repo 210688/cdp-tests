@@ -1,0 +1,16 @@
+ {
+    "id": "da5dbba3-3c01-4768-adda-92635e47101f",
+    "idDoc": "5ff9cf3b-824b-4572-ac32-bc410579225d",
+    "docType": "REQUEST",
+    "dateEdit": "2021-11-08T10:08:26.462",
+    "userName": "reinform_st",
+    "jsonPatch": [
+      {
+        "op": "add",
+        "path": "/request/files",
+        "value": [
+          "b1f5def9-ce6f-44d8-a330-536b1632c05a"
+        ]
+      }
+    ]
+  }

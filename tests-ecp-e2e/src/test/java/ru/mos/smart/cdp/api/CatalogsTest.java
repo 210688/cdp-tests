@@ -787,6 +787,23 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем json-пример по имени схемы",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24674")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить данные процесса публикации и результата публикации по ид")
+    @Description("Проверить, что получаем данные процесса публикации и результата публикации по ид")
+    void getPublishingProcessAndPublishingResultDataById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_BUFF_ID_RESPONSE"));
+        Response response = CatalogSteps.getPublishingProcessAndPublishingResultDataById(getDocumentValue("CATALOGS_DATA_BUFF_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем данные процесса публикации и результата публикации по ид",
+                expectedResponse,
+                response);
+    }
 }
 
 
