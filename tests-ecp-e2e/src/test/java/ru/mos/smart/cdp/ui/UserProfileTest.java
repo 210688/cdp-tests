@@ -37,6 +37,7 @@ public class UserProfileTest extends CdpTestBase {
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"),
             @Tag("platform"), @Tag("flaky")})
+    @UserParameter(58)
     @DisplayName("Открыть карточку пользователя")
     @Description("Проверить открытие карточки пользователя через интерфейс поиска пользователей, "
             + "в карточке отображаются группы пользователя и личная карточка пользователя")
@@ -98,6 +99,7 @@ public class UserProfileTest extends CdpTestBase {
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("ldap"), @Tag("userprofile"),
             @Tag("platform"), @Tag("flaky")})
+    @UserParameter(60)
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие только латинских и русских букв\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"пароль не соответствует правилам\"")
     void savePasswordHavingOnlyLatinLetters() {

@@ -25,7 +25,7 @@ public class RegistersTests extends CdpTestBase {
     @AllureId("21325")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(42)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("registers"), @Tag("platform"),
             @Tag("positive"), @Tag("mdm"), @Tag("dicts"), @Tag("catalogs")})
     @DisplayName("Поиск реестров по названию")
@@ -45,7 +45,7 @@ public class RegistersTests extends CdpTestBase {
     @AllureId("21326")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(43)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("registers"), @Tag("platform"), @Tag("positive"),
             @Tag("mdm"), @Tag("dicts"), @Tag("catalogs"), @Tag("flaky")})
     @DisplayName("Поиск реестров по обладатель информации")

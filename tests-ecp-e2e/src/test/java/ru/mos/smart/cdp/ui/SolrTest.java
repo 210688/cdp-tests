@@ -25,7 +25,7 @@ public class SolrTest extends CdpTestBase {
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("solr"), @Tag("search"), @Tag("positive"), @Tag("cdp"),
             @Tag("platform")})
-    @UserParameter(1)
+    @UserParameter(57)
     @DisplayName("Скачать отчёт из 'Панели управления данными подсистемы поиска' ")
     @Description("Проверить, что скачивается отчет в формате xlsx")
     void checkSearchSolrCoresTest() {
