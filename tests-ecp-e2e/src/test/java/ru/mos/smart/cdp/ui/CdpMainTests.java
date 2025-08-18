@@ -140,7 +140,7 @@ public class CdpMainTests extends CdpTestBase {
     @AllureId("22038")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(72)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("main"), @Tag("positive"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Добавить возможности в блок \"Возможностей в избранном\"")
     @Description("Проверить добавление возможностей в блок \"Возможностей в избранном\"")
