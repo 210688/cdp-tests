@@ -683,6 +683,19 @@ public class UserProfileSteps {
             return response;
         });
     }
+
+    public static Response getDocumentByUserLogin(String login, int httpStatusCode) {
+        return step("Получить документ по логину пользователя", () -> {
+            String url = String.format("%s%s/", USERPROFILE_BY_LOGIN.getUrl(), login);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
