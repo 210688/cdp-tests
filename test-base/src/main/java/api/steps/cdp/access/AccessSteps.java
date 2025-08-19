@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.util.Arrays;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
+import static authorization.spec.AuthSpec.givenCdpTest72;
 import static data.endpoints.AccessEndpoint.*;
 import static data.endpoints.CatalogsEndpoint.CATALOGS_SCHEMA_BY_XSD;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
