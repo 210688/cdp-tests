@@ -119,7 +119,6 @@ public class AuthSpec {
         RequestSpecification spec = new RequestSpecBuilder()
                 .log(URI)
                 .build();
-
         return baseSpec(spec);
     }
 
