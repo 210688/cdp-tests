@@ -14,6 +14,7 @@ public enum AccessEndpoint {
     ACCESS_CRUD_FIND_IDS("app/sys/access/crud/findIds/"),
     ACCESS_CRUD_UPDATE_ID("app/sys/access/crud/update/"),
     ACCESS_CRUD_PATCH_ID("app/sys/access/crud/patch/"),
+
     ACCESS_ROLENAME("app/sys/access/request/availableForTSRolesList/");
 
     private final String url;

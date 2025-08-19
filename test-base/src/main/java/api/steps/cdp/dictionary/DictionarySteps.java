@@ -32,7 +32,7 @@ public class DictionarySteps {
 
     public static DictionaryAttributes[] getDictionaryData(String dictionaryInfoData, int httpStatusCode) {
         return step("Получить информацию о справочнике", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(MDM_GET_ELEMENT_DICT.getUrl() + dictionaryInfoData)
                     .then()
                     .extract().response();
@@ -69,7 +69,7 @@ public class DictionarySteps {
     public static Response getDictAsCode(String dictCode, int httpStatusCode) {
         return step("Получить справочник по коду", () -> {
             String endpoint = MDM_INFO_AS_DICT.getUrl() + dictCode;
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(endpoint)
                     .then()
                     .extract()
