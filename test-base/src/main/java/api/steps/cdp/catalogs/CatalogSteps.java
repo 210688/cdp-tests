@@ -103,7 +103,7 @@ public class CatalogSteps {
 
     public static Response startTheAutomaticProcessOfPublishingCatalogDataInOdpms(String catalogCode, String sourceCode, int httpStatusCode) {
         return step("Запустить автоматический процесс публикации данных каталога в ОДОПМ", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_ODOPM_START_AUTO_PROCESS.getUrl() + catalogCode + "/" + sourceCode)
                     .then()
                     .extract().response();
@@ -123,7 +123,7 @@ public class CatalogSteps {
 
     public static Response launchTheBusinessProcessOfPublishingCatalogDataInOdpm(String catalogCode, String sourceCode, int httpStatusCode) {
         return step("Запустить бизнес-процесс публикации данных каталога в ОДОПМ", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_ODOPM_START_BPM_PROCESS.getUrl() + catalogCode + "/" + sourceCode)
                     .then()
                     .extract().response();
@@ -135,7 +135,7 @@ public class CatalogSteps {
     public static CsvBuild startGeneratingCsvFilesToDownloadTheCatalogFromTheArchive(String catalogCode, String sourceCode, int httpStatusCode) {
         return step("Запустить генерацию csv файлов для загрузки код каталога и код источника из архива", () -> {
             File tempFile = getTempFileFromResource("filesForTests/catalogs/catalog_csv_build/test.csv");
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .accept("application/json")
                     .contentType("multipart/form-data")
                     .multiPart("file", tempFile, "text/csv")
@@ -180,7 +180,7 @@ public class CatalogSteps {
 
     public static Response startDownloadingAllReferenceBooksAssociatedWithTheSpecifiedDirectoryFromAnExternalExd(String catalogCode, String sourceCode, int httpStatusCode) {
         return step("Запустить загрузку всех связанных с указанным каталогом справочников из внешнего ЕХД", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_DICT.getUrl() + catalogCode + "/" + sourceCode)
                     .then()
                     .extract()
@@ -192,7 +192,7 @@ public class CatalogSteps {
 
     public static Response startUpdateInformationCatalogs(String sourceCode, int catalogCode, int httpStatusCode) {
         return step("Запустить обновление справочной информации в каталогах", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_DICT.getUrl() + sourceCode + "/" + catalogCode)
                     .then()
                     .extract()
@@ -213,7 +213,7 @@ public class CatalogSteps {
 
     public static Response startDownloadingUpdatingInformationAboutAllEhdDirectoriesForTheSpecifiedSource(String sourceCode, int httpStatusCode) {
         return step("Запустить загрузку/обновление информации обо всех справочниках ЕХД для указанного источника", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_DICT_META_DATA.getUrl() + "/" + sourceCode)
                     .then()
                     .extract()
@@ -234,7 +234,7 @@ public class CatalogSteps {
 
     public static Response startDownloadingAllReferenceBooksAssociatedWithTheSpecifiedDirectoryFromAnExternal(String catalogCode, int httpStatusCode) {
         return step("Запустить загрузку/обновление информации обо всех справочниках ЕХД для указанного источника", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_EHD_DICTS.getUrl() + catalogCode)
                     .then()
                     .extract()
@@ -256,7 +256,7 @@ public class CatalogSteps {
     public static void startDownloadingTheCatalogFromTheArchive(String catalogCode, int httpStatusCode) {
         step("Запустить загрузку каталога из архива", () -> {
             File tempFile = getTempFileFromResource("filesForTests/catalogs/catalog_csv_build/test.csv");
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .given()
                     .accept("multipart/form-data")
                     .contentType("multipart/form-data")
@@ -272,7 +272,7 @@ public class CatalogSteps {
 
     public static Response startLoadingUpdatingGeometryData(String sourceCode, String catalogCode, int httpStatusCode) {
         return step("Запустить загрузку/обновление данных геометрии", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_GEO.getUrl() + sourceCode + "/" + catalogCode)
                     .then()
                     .extract()
@@ -285,7 +285,7 @@ public class CatalogSteps {
     public static Response startLoadingUpdatingGeometryDataSrid(String sourceCode, String catalogCode, String srid,
                                                                 int httpStatusCode) {
         return step("Запустить загрузку/обновление данных геометрии(srid)", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_GEO_SRID.getUrl() + sourceCode + "/" + catalogCode + "/" + srid)
                     .then()
                     .extract()
@@ -297,7 +297,7 @@ public class CatalogSteps {
 
     public static Response startDownloadingUpdatingInformationAboutAllEhdDirectories(int httpStatusCode) {
         return step("Запустить загрузку/обновление данных геометрии(srid)", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_EHD_META_DATA_CATALOGS.getUrl())
                     .then()
                     .extract()
@@ -309,7 +309,7 @@ public class CatalogSteps {
 
     public static Response startDownloadingUpdatingSpecificationCatalogEhd(int catalogCode, int httpStatusCode) {
         return step("Запустить загрузку спецификации каталога ЕХД", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_EHD_META_DATA_CATALOG.getUrl() + catalogCode)
                     .then()
                     .extract()
@@ -323,7 +323,7 @@ public class CatalogSteps {
                                                                                      int httpStatusCode) {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_15"));
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestMessage)
                     .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
@@ -338,7 +338,7 @@ public class CatalogSteps {
                                                                                      int httpStatusCode) {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_20"));
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestMessage)
                     .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
@@ -351,7 +351,7 @@ public class CatalogSteps {
 
     public static Response startDownloadingUpdatingInformationAboutAllEhdCatalogs(int httpStatusCode) {
         return step("Загрузка/обновление информации обо всех справочниках ЕХД", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_EHD_META_DATA_DICTS.getUrl())
                     .then()
                     .extract()
@@ -363,7 +363,7 @@ public class CatalogSteps {
 
     public static Response startLoadAndUpdateDictFromExternalEhd(String sourceCode, int catalogCode, int httpStatusCode) {
         return step("Запустить загрузку/обновление справочника из внешнего ЕХД", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_DICT_ONE_DATA.getUrl() + sourceCode + "/" + catalogCode)
                     .then()
                     .extract().response();
@@ -374,7 +374,7 @@ public class CatalogSteps {
 
     public static Response startLoadAndUpdateCatalogFromExternalEhd(String sourceCode, int catalogCode, int httpStatusCode) {
         return step("Запустить загрузку/обновление каталога из внешнего ЕХД по коду источника", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_EHD_CATALOGS.getUrl() + sourceCode + "/" + catalogCode)
                     .then()
                     .extract().response();
@@ -385,7 +385,7 @@ public class CatalogSteps {
 
     public static Response startLoadAndUpdateDictFromEhd(int catalogCode, int httpStatusCode) {
         return step("Запустить загрузку/обновление справочника из внешнего EHD", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_DICT_DATA.getUrl() + catalogCode)
                     .then()
                     .extract().response();
@@ -396,7 +396,7 @@ public class CatalogSteps {
 
     public static Response startLoadAndUpdateCatalogFromEhd(int catalogCode, int httpStatusCode) {
         return step("Запустить загрузку/обновление каталога из внешнего ЕХД", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_EHD_CATALOGS.getUrl() + catalogCode)
                     .then()
                     .extract().response();
@@ -407,7 +407,7 @@ public class CatalogSteps {
 
     public static Response startLoadAndUpdateInformationDictAndCatalogEhd(int httpStatusCode) {
         return step("Запустить загрузку/обновление информации обо всех справочниках и каталогах ЕХД", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .post(CATALOGS_LOAD_EHD_METADATA.getUrl())
                     .then()
                     .extract().response();
@@ -466,7 +466,7 @@ public class CatalogSteps {
                                                                                     int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"CATALOGSPEC\" через JSON Patch (частичное) Patch", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_20"));
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestMessage)
                     .patch(CATALOGS_CRUD_PATCH_ID_PATCH.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
@@ -481,7 +481,7 @@ public class CatalogSteps {
                                                                                     int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"CATALOGSPEC\" через JSON Patch (частичное) Patch", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_15"));
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestMessage)
                     .patch(CATALOGS_CRUD_PATCH_ID_PATCH.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
@@ -494,7 +494,7 @@ public class CatalogSteps {
 
     public static Response getXsdSchemaBySchemaNamePublish(String xsdSchemaName, int httpStatusCode) {
         return step("Получить xsd-схему по имени схемы \"publish\"", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(CATALOGS_SCHEMA_BYXSD.getUrl() + xsdSchemaName)
                     .then()
                     .extract()
@@ -506,7 +506,7 @@ public class CatalogSteps {
 
     public static Response getXsdSchemaForDocumentTypeCatalog(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить xsd-схему по типу документа \"CATALOG\"", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(CATALOGS_SCHEMA_BY_DOCTYPE.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
@@ -518,7 +518,7 @@ public class CatalogSteps {
 
     public static Response getOrGenerateJsonExampleByDocumentTypePublish(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить данные по типу документа \"PUBLISH\"", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(CATALOGS_SCHEMA_SAMPLE_BY_DOCTYPE.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
@@ -533,7 +533,7 @@ public class CatalogSteps {
             String filePath = String.valueOf(getTempFileFromResource(getDocumentValue("CATALOGS_CRUD_FIND_REQUEST")));
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestBody)
                     .post(CATALOGS_CRUD_FIND.getUrl() + anyDocumentTypeCode)
                     .then()
@@ -549,7 +549,7 @@ public class CatalogSteps {
             String filePath = String.valueOf(getTempFileFromResource(getDocumentValue("CATALOGS_CRUD_FIND_REQUEST")));
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestBody)
                     .post(CATALOGS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode)
                     .then()
@@ -563,7 +563,7 @@ public class CatalogSteps {
     public static CatalogAttributs updateDocumentOfSpecifiedTypeDictionaryFull(CatalogAttributs attributsCatalog, String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить документ заданного типа \"DICTIONARY\" (полное)", () -> {
             String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CATALOGS_CRUD_UPDATE.getUrl(), anyDocumentTypeCode, id);
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(attributsCatalog)
                     .put(url)
                     .then()
@@ -606,7 +606,7 @@ public class CatalogSteps {
 
     public static Response getDescriptionAllTypesOfDocumentsCatalogs(int httpStatusCode) {
         return step("Получить описание всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(CATALOGS_DOCUMENT_TYPES_ALL.getUrl())
                     .then()
                     .extract()
@@ -632,7 +632,7 @@ public class CatalogSteps {
 
     public static Response getDescriptionOfDocumentTypeCatalogspec(int httpStatusCode) {
         return step("Получить описание типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(CATALOGS_DOCUMENT_TYPES_CATALOGSPEC.getUrl())
                     .then()
                     .extract()
@@ -724,7 +724,7 @@ public class CatalogSteps {
     public static Response getXsdSchemaDescriptionInJsonFormatByDocumentType(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить описание xsd-схемы в json-формате по типу документа", () -> {
             String url = String.format("%s/", CATALOGS_SCHEMA_JSON_REPRESENTATION.getUrl() + anyDocumentTypeCode);
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(url)
                     .then()
                     .extract()
@@ -737,7 +737,7 @@ public class CatalogSteps {
     public static Response getJsonExampleBySchemaName(String xsdSchemaName, int httpStatusCode) {
         return step("Получить json-пример по имени схемы", () -> {
             String url = String.format("%s/", CATALOGS_SCHEMA_BY_XSD.getUrl() + xsdSchemaName);
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(url)
                     .then()
                     .extract()
@@ -750,7 +750,7 @@ public class CatalogSteps {
     public static Response getPublishingProcessAndPublishingResultDataById(String publishProcessId , int httpStatusCode) {
         return step("Получить данные процесса публикации и результата публикации по ид", () -> {
             String url = String.format("%s/%s/", CATALOGS_DATA_BUFF.getUrl(), publishProcessId);
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(url)
                     .then()
                     .extract()
@@ -764,7 +764,7 @@ public class CatalogSteps {
                                                                                        String docId, String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности определенного типа в catalogs", () -> {
             String url = String.format("%s/%s/%s/%s/", CATALOGS_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(url)
                     .then()
                     .extract()
@@ -778,7 +778,7 @@ public class CatalogSteps {
                                                                                             int httpStatusCode) {
         return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в catalogs", () -> {
             String url = String.format("%s/%s/%s/%s/", CATALOGS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(url)
                     .then()
                     .extract()

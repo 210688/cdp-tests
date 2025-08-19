@@ -96,7 +96,7 @@ public class UserProfileSteps {
     public static void removeGroupUser(UserAccountGroups userGroupUser, int httpStatusCode) {
         String fullDn = userGroupUser.getDn();
         String str = fullDn.split(",")[0];
-        RequestSpecification requestSpecification = givenServiceUser();
+        RequestSpecification requestSpecification = givenAuthUser();
         step(format("Снять группу доступа пользователю %s", str), () -> {
             Response response = requestSpecification
                     .body(userGroupUser)
@@ -123,7 +123,7 @@ public class UserProfileSteps {
     }
 
     public static UserAttributes checkUserGroup(int httpStatusCode) {
-        RequestSpecification requestSpecification = givenServiceUser();
+        RequestSpecification requestSpecification = givenAuthUser();
         return step("Проверить назначенные группы доступа пользователю kutest_k", () -> {
             Response response = requestSpecification
                     .get(CHECK_USER_GROUP.getUrl() + "kutest_k")
@@ -138,7 +138,7 @@ public class UserProfileSteps {
     public void removingUserGroup(UserAttributes actualData, int httpStatusCode) {
         String fullDn = actualData.getDn();
         String str = fullDn.split(",")[0];
-        RequestSpecification requestSpecification = givenServiceUser();
+        RequestSpecification requestSpecification = givenAuthUser();
         step(format("Снять группу доступа пользователю %s", str), () -> {
 
             Response response = requestSpecification
@@ -180,7 +180,7 @@ public class UserProfileSteps {
     public static void changeUserInformationInProfile(UserAttributes dataUserBody, int httpStatusCode) {
         String login = dataUserBody.getUid();
         step(format("Изменить данные пользователя %s в карточке ", login), () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(dataUserBody)
                     .post(MDM_EDIT_DATA_USER_ENDPOINT.getUrl())
                     .then()
@@ -191,7 +191,7 @@ public class UserProfileSteps {
 
     public static Response getListUserGroups(int httpStatusCode) {
         return (step("Получить список всех групп доступа", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(GET_GROUPS_FROM_LDAP.getUrl())
                     .then()
                     .extract().response();
@@ -202,7 +202,7 @@ public class UserProfileSteps {
 
     public static void createUser(UserAttributes registrationAttributes, int httpStatusCode) {
         step("Зарегистрировать пользователя", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(registrationAttributes)
                     .post(MDM_SAVE_USER.getUrl())
                     .then()
@@ -214,7 +214,7 @@ public class UserProfileSteps {
 
     public static MessageErrorUserRegistration errorMessageCreateUser(UserAttributes registrationAttributes, int httpStatusCode) {
         return (step("Зарегистрировать пользователя", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(registrationAttributes)
                     .post(MDM_SAVE_USER.getUrl())
                     .then()

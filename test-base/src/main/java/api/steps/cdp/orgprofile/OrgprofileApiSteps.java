@@ -233,7 +233,7 @@ public class OrgprofileApiSteps {
                                                                                String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности типа \"ORGPROFILE\"", () -> {
             String url = String.format("%s%s/%s/%s/", ORGPROFILE_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(url)
                     .then()
                     .extract()
