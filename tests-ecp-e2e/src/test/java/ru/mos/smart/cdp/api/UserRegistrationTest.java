@@ -56,7 +56,7 @@ public class UserRegistrationTest {
         List<String> registeredUsers = new ArrayList<>();
         try {
 
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < 15; i++) {
                 String login = DataUser.getLogin();
                 String email = DataUser.getEmail(login);
                 UserAttributes regRequestData = new UserAttributes()
@@ -114,7 +114,7 @@ public class UserRegistrationTest {
     }
 
     private static class DataUser {
-        private static final AtomicInteger counter = new AtomicInteger(67);
+        private static final AtomicInteger counter = new AtomicInteger(72);
         private static final String EMAIL_DOMAIN = "@test.ru";
 
         public static String getLogin() {
