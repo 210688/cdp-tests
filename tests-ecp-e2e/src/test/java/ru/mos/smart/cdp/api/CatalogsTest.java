@@ -840,6 +840,19 @@ public class CatalogsTest {
                         " идентификатором в catalogs",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24769")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить документы заданного типа \"CATALOG\" по массиву идентификаторов")
+    @Description("Проверить, что получаем документы заданного типа \"CATALOG\" по массиву идентификаторов")
+    void pleaseReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers() {
+        CatalogSteps.pleaseReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers("CATALOG", SC_OK);
+    }
 }
 
 
