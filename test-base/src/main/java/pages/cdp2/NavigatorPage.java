@@ -6,11 +6,14 @@ import io.qameta.allure.Step;
 import utils.testBase.Cdp2TestBaseForPages;
 
 import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 import static config.ConfigHelper.getWebUrlNavigatorCdp2;
+import static data.enums.NavigatorPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static org.apache.http.HttpStatus.SC_OK;
+import static pages.cdp2.ModellerPage.deployId;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 
@@ -24,7 +27,12 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             buttonDeleteElement = $("button[title='Удалить элемент']"),
             buttonConfirmDeleteElement = $(".btn-red"),
             buttonSaveChangeOfDict = $(".trvi-save"),
+            sortByRealIdButton = $(("span[ref = 'eMenu']"),2),
+            searchFieldByRealId = $("input[placeholder='Найти']"),
+            applyFoundButtonInSearchMenu = $(byText("Применить найденные")),
             welcomeMessage = $("h1.home__title");
+
+
 
 
     @Step("Открыть страницу навигатора на портале ЕЦП 2.0")
@@ -48,13 +56,18 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Ввести в поле поиска \"Найти объекты\" значение \"DICT_GU\"")
     public NavigatorPage searchOfDictGuInTree() {
-        searchField.setValue("DICT_GU");
+        searchField.setValue(String.valueOf(DICTIONARY_OF_GOVERNMENT_SERVICE));
         return this;
     }
 
     @Step("Ввести в поле поиска \"Найти объекты\" значение \"DICT_GF\"")
     public NavigatorPage searchOfDictGfInTree() {
-        searchField.setValue("DICT_GF");
+        searchField.setValue(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION));
+        return this;
+    }
+    @Step("Ввести в поле поиска \"Найти объекты\" значение \"EXTDICT_Definitions\"")
+    public NavigatorPage searchOfExtDictDefInTree() {
+        searchField.setValue(String.valueOf(EXT_DICTIONARY_DEFINITIONS));
         return this;
     }
 
@@ -62,6 +75,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage openOfDictGuInSearchResult() {
         resultSearchDict
                 .shouldHave(text("Реестр ГУ"))
+                .shouldBe(visible)
+                .doubleClick();
+        return this;
+    }
+    @Step("Открыть найденный в результатах поиска справочник \"EXTDICT_Definitions\"")
+    public NavigatorPage openOfExtDictDefInSearchResult() {
+        resultSearchDict
+                .shouldHave(text("Definitions"))
                 .shouldBe(visible)
                 .doubleClick();
         return this;
@@ -121,6 +142,19 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         nameOfCreatedGfInDict.shouldNot(exist);
         return this;
     }
+    @Step("Проверка наличия созданного деплоя по id в справочнике 'EXTDICT_Definitions'")
+    public NavigatorPage checkExistCreatedDeployById() {
+        String processIdLocator;
+        sortByRealIdButton.click();
+        searchFieldByRealId.setValue(deployId);
+        applyFoundButtonInSearchMenu.click();
+        processIdLocator = String.format("div[title='%s']",deployId);
+        SelenideElement createdProcessInDict = $(processIdLocator);
+        createdProcessInDict.should(exist,ofSeconds(5));
+        return this;
+    }
+
+
 
 
 }

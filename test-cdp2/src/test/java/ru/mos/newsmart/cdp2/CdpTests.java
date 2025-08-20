@@ -230,7 +230,22 @@ public class CdpTests extends Cdp2TestBase {
                 .removeFavouriteActionFromBlock();
         modellerPage
                 .openModellerPage()
-                .uploadDiagrammInModeller();
+                .uploadDiagramInModeller()
+                .checkUploadingDiagrammInModeller()
+                .fillingRequiredFieldElementDescriptionForProcess()
+                .changeRequiredFieldNameForProcess()
+                .clickDeployDiagramButton()
+                .enterDeployName()
+                .clickDeployButton()
+                .getDeployId();
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchOfExtDictDefInTree()
+                .openOfExtDictDefInSearchResult()
+                .checkExistCreatedDeployById();
+
 
     }
 }
