@@ -1094,7 +1094,7 @@ public class DocumentValueProvider {
         prodValues.put("ACCESS_LOG_ID_DOC", "e47f3c50-9b66-487d-8929-eb27473f135c");
         prodValues.put("ACCESS_LOG_DOC_ID_RESPONSE", "filesForTests/access/access_log_id/prod/response.json");
         prodValues.put("ACCESS_LOG_ID", "3250276f-c491-45c1-8884-8c55abfa3246");
-        prodValues.put("CATALOGS_DATA_BUFF_ID", "0059be3f-2e55-444b-8df1-35d64e060bd4");
+        prodValues.put("CATALOGS_DATA_BUFF_ID", "0538fd76-9d08-48f9-83b6-fdee15daba0c");
         prodValues.put("CATALOGS_DATA_BUFF_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff/prod/response.json");
         prodValues.put("CATALOGS_LOG_DOC_ID", "705817c7-dab9-4349-bea1-881d8caf0f96");
         prodValues.put("CATALOGS_LOG_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_log_id/prod/response.json");
