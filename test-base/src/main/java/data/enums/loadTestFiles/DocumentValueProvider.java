@@ -397,6 +397,8 @@ public class DocumentValueProvider {
         stageValues.put("ACCESS_CRUD_FETCH_ID", "dafe6a8d-b453-4e76-83fd-920b6e62022e");
         stageValues.put("ACCESS_CRUD_FETCH_ID_RESPONSE", "filesForTests/access/access_crud_fetch_id/stage/response.json");
         stageValues.put("CATALOGS_CRUD_FETCH_REQUEST", "filesForTests/catalogs/catalogs_crud_fetch/request/stage/request.json");
+        stageValues.put("ORGPROFILE_LOG_DOC_ID_ALL_TYPES", "042357c4-57a0-4972-a614-6ff3fc1c86c6");
+        stageValues.put("ORGPROFILE_LOG_DOC_ID_ALL_TYPES_RESPONSE", "filesForTests/orgprofile/orgprofile_log_all_types/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -775,6 +777,8 @@ public class DocumentValueProvider {
         preProdValues.put("ACCESS_CRUD_FETCH_ID", "4afa9c3f-56cb-49c6-a0ce-10dd0eff433a");
         preProdValues.put("ACCESS_CRUD_FETCH_ID_RESPONSE", "filesForTests/access/access_crud_fetch_id/preprod/response.json");
         preProdValues.put("CATALOGS_CRUD_FETCH_REQUEST", "filesForTests/catalogs/catalogs_crud_fetch/request/preprod/request.json");
+        preProdValues.put("ORGPROFILE_LOG_DOC_ID_ALL_TYPES", "01b81603-36b0-472f-a7df-ffb0e2171ea9");
+        preProdValues.put("ORGPROFILE_LOG_DOC_ID_ALL_TYPES_RESPONSE", "filesForTests/orgprofile/orgprofile_log_all_types/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1116,6 +1120,8 @@ public class DocumentValueProvider {
         prodValues.put("ACCESS_CRUD_FETCH_ID", "3c8fb959-3da2-4aa4-b4dc-61d2db588344");
         prodValues.put("ACCESS_CRUD_FETCH_ID_RESPONSE", "filesForTests/access/access_crud_fetch_id/prod/response.json");
         prodValues.put("CATALOGS_CRUD_FETCH_REQUEST", "filesForTests/catalogs/catalogs_crud_fetch/request/prod/request.json");
+        prodValues.put("ORGPROFILE_LOG_DOC_ID_ALL_TYPES", "0081cf3f-d1eb-4bba-9193-96c9fe3afa28");
+        prodValues.put("ORGPROFILE_LOG_DOC_ID_ALL_TYPES_RESPONSE", "filesForTests/orgprofile/orgprofile_log_all_types/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

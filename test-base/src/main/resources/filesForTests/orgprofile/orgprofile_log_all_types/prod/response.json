@@ -1,0 +1,17 @@
+[
+  {
+    "id": "224617b6-84b5-42bb-a9a2-8419dad67ccc",
+    "idDoc": "0081cf3f-d1eb-4bba-9193-96c9fe3afa28",
+    "docType": "ORGPROFILE",
+    "dateEdit": "2023-03-28T12:53:55.808",
+    "userName": "serviceuser",
+    "jsonOnInsert": {
+      "id": "0081cf3f-d1eb-4bba-9193-96c9fe3afa28",
+      "orgprofile": {
+        "code": "LO",
+        "documentId": "0081cf3f-d1eb-4bba-9193-96c9fe3afa28"
+      }
+    },
+    "notes": "Создан методом create контроллера OrgprofileController"
+  }
+]

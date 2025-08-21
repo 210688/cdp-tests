@@ -280,7 +280,12 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить записи лога документа \"ORGPROFILE\" с тем же идентификатором")
     @Description("Проверить, что получаем записи лога документа \"ORGPROFILE\" с тем же идентификатором")
-    void getLogRecordsOfDocumentOrgprofileWithTheSameId() {
+    void getLogRecordsOfDocumentOrgprofileWithTheSameId() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_LOG_DOC_ID_ALL_TYPES_RESPONSE"));
+        Response response = OrgprofileApiSteps.getLogRecordsOfDocumentOrgprofileWithTheSameId(getDocumentValue("ORGPROFILE_LOG_DOC_ID_ALL_TYPES"),
+                "ASC", SC_OK);checkJsonEquality("Проверить, что получаем записи лога документа" +
+                        " \"ORGPROFILE\" с тем же идентификатором",
+                expectedResponse, response);
 
     }
 }
