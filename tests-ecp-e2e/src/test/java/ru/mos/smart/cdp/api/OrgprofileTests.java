@@ -310,9 +310,12 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить документ заданного типа \"ORGPROFILE\"по идентификатору")
     @Description("Проверить, что получаем документ заданного типа \"ORGPROFILE\"по идентификатору")
-    void getDocumentOfTheSpecifiedTypeOrprofileByIdentifier() {
-        OrgprofileApiSteps.getDocumentOfTheSpecifiedTypeOrprofileByIdentifier("ORGPROFILE",
+    void getDocumentOfTheSpecifiedTypeOrprofileByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_FETCH_ID_RESPONSE"));
+        Response response = OrgprofileApiSteps.getDocumentOfTheSpecifiedTypeOrprofileByIdentifier("ORGPROFILE",
                 getDocumentValue("ORGPROFILE_CRUD_FETCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документ заданного типа \"ORGPROFILE\"по идентификатору",
+                expectedResponse, response);
     }
 }
 
