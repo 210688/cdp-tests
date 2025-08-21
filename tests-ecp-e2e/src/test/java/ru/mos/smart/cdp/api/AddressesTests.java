@@ -255,8 +255,21 @@ public class AddressesTests {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FETCH_BY_UNOM_RESPONSE"));
         Response response = AddressesSteps.getDocumentByBtiNumber("1", SC_OK);
         checkJsonEquality("Проверить, что получаем документ по номеру БТИ",
-                        expectedResponse, response);
+                expectedResponse, response);
+    }
 
+    @Test
+    @AllureId("24967")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ")
+    @Description("Проверить, что получаем документы по номерам БТИ")
+    void obtainDocumentsByBtiNumbers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_UNOM_RESPONSE"));
+        Response response = AddressesSteps.obtainDocumentsByBtiNumbers(SC_OK);
+        checkJsonEquality("Проверить, что получаем документы по номерам БТИ",
+                expectedResponse, response);
     }
 }
 

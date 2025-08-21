@@ -370,4 +370,19 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static Response obtainDocumentsByBtiNumbers(int httpStatusCode) {
+        return step("Получить документы по номерам БТИ", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_UNOM.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_UNOM_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
