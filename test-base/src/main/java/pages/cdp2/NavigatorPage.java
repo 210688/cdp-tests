@@ -7,6 +7,7 @@ import utils.testBase.Cdp2TestBaseForPages;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
+import static com.codeborne.selenide.Selectors.byTitle;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 import static config.ConfigHelper.getWebUrlNavigatorCdp2;
@@ -148,9 +149,12 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         sortByRealIdButton.click();
         searchFieldByRealId.setValue(deployId);
         applyFoundButtonInSearchMenu.click();
-        processIdLocator = String.format("div[title='%s']",deployId);
-        SelenideElement createdProcessInDict = $(processIdLocator);
+        //SelenideElement createdProcessInDict = $(".cellDiv").$(byTitle(deployId));
+        SelenideElement createdProcessInDict = $(byText(deployId));
         createdProcessInDict.should(exist,ofSeconds(5));
+        /*processIdLocator = String.format("div[title='%s']",deployId);
+        SelenideElement createdProcessInDict = $(processIdLocator);//Идентификатор версии процесса: process_febr:27:d107f81f-7d63-11f0-9808-3a10b83bf867
+        createdProcessInDict.should(exist,ofSeconds(5));*/
         return this;
     }
 
