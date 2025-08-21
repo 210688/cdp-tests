@@ -1132,7 +1132,7 @@ public class DocumentValueProvider {
         prodValues.put("ORGPROFILE_LOG_DOC_ID_ALL_TYPES_RESPONSE", "filesForTests/orgprofile/orgprofile_log_all_types/prod/response.json");
         prodValues.put("ORGPROFILE_CRUD_FETCH_REQUEST", "filesForTests/orgprofile/orgprofile_crud_fetch/request/prod/request.json");
         prodValues.put("ORGPROFILE_CRUD_FETCH_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch/response/prod/response.json");
-        prodValues.put("ORGPROFILE_CRUD_FETCH_IDE", "008248e8-6a37-440a-9d5a-4e37a6c3a24a");
+        prodValues.put("ORGPROFILE_CRUD_FETCH_ID", "008248e8-6a37-440a-9d5a-4e37a6c3a24a");
         prodValues.put("ORGPROFILE_CRUD_FETCH_ID_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_id/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
