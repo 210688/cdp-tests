@@ -270,4 +270,17 @@ public class OrgprofileApiSteps {
             return response;
         });
     }
+
+    public static Response getDocumentOfTheSpecifiedTypeOrprofileByIdentifier(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Получить документ заданного типа \"ORGPROFILE\"по идентификатору", () -> {
+            String url = String.format("%s%s/%s/", ORGPROFILE_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

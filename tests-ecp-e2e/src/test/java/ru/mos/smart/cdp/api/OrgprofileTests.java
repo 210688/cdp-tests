@@ -302,5 +302,17 @@ public class OrgprofileTests {
         checkJsonEquality("Проверить, что получаем документы заданного типа \"ORGPROFILE\" по массиву идентификаторов",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24850")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"ORGPROFILE\"по идентификатору")
+    @Description("Проверить, что получаем документ заданного типа \"ORGPROFILE\"по идентификатору")
+    void getDocumentOfTheSpecifiedTypeOrprofileByIdentifier() {
+        OrgprofileApiSteps.getDocumentOfTheSpecifiedTypeOrprofileByIdentifier("ORGPROFILE",
+                getDocumentValue("ORGPROFILE_CRUD_FETCH_ID"), SC_OK);
+    }
 }
 

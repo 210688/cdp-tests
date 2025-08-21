@@ -401,6 +401,7 @@ public class DocumentValueProvider {
         stageValues.put("ORGPROFILE_LOG_DOC_ID_ALL_TYPES_RESPONSE", "filesForTests/orgprofile/orgprofile_log_all_types/stage/response.json");
         stageValues.put("ORGPROFILE_CRUD_FETCH_REQUEST", "filesForTests/orgprofile/orgprofile_crud_fetch/request/stage/request.json");
         stageValues.put("ORGPROFILE_CRUD_FETCH_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch/response/stage/response.json");
+        stageValues.put("ORGPROFILE_CRUD_FETCH_ID", "0246aa85-966c-4c5a-b8f1-aaed1b3175aa");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -783,6 +784,7 @@ public class DocumentValueProvider {
         preProdValues.put("ORGPROFILE_LOG_DOC_ID_ALL_TYPES_RESPONSE", "filesForTests/orgprofile/orgprofile_log_all_types/preprod/response.json");
         preProdValues.put("ORGPROFILE_CRUD_FETCH_REQUEST", "filesForTests/orgprofile/orgprofile_crud_fetch/request/preprod/request.json");
         preProdValues.put("ORGPROFILE_CRUD_FETCH_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch/response/preprod/response.json");
+        preProdValues.put("ORGPROFILE_CRUD_FETCH_ID", "01d1224e-0a03-436d-a8e3-0c9ac230a967");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1128,6 +1130,7 @@ public class DocumentValueProvider {
         prodValues.put("ORGPROFILE_LOG_DOC_ID_ALL_TYPES_RESPONSE", "filesForTests/orgprofile/orgprofile_log_all_types/prod/response.json");
         prodValues.put("ORGPROFILE_CRUD_FETCH_REQUEST", "filesForTests/orgprofile/orgprofile_crud_fetch/request/prod/request.json");
         prodValues.put("ORGPROFILE_CRUD_FETCH_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch/response/prod/response.json");
+        prodValues.put("ORGPROFILE_CRUD_FETCH_IDE", "008248e8-6a37-440a-9d5a-4e37a6c3a24a");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
