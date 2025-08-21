@@ -232,7 +232,7 @@ public class AddressesTests {
 
     @Test
     @AllureId("24949")
-    @Owner("Kozlov")
+    @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить документы по идентификаторам")
