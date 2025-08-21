@@ -842,6 +842,7 @@ public class CatalogsTest {
     }
 
     @Test
+    @Comment("Выясняю какие нужны права для учётки serviceuser_autotest")
     @AllureId("24769")
     @Owner("Gordienko")
     @Layer("api")
@@ -850,8 +851,8 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить документы заданного типа \"CATALOG\" по массиву идентификаторов")
     @Description("Проверить, что получаем документы заданного типа \"CATALOG\" по массиву идентификаторов")
-    void pleaseReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers() {
-        CatalogSteps.pleaseReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers("CATALOG", SC_OK);
+    void getReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers() {
+        CatalogSteps.getReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers("CATALOG", SC_OK);
     }
 }
 

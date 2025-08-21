@@ -787,7 +787,7 @@ public class CatalogSteps {
         });
     }
 
-    public static Response pleaseReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers(String anyDocumentTypeCode,
+    public static Response getReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers(String anyDocumentTypeCode,
                                                                                            int httpStatusCode) {
         return step("Получить документы заданного типа \"CATALOG\" по массиву идентификаторов", () -> {
             String url = String.format("%s/%s/", CATALOGS_CRUD_FETCH.getUrl(), anyDocumentTypeCode);

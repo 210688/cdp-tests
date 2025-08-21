@@ -272,5 +272,16 @@ public class OrgprofileTests {
                 "id",
                 getDocumentValue("ORGPROFILE_LOG_ID"));
     }
+
+    @Test
+    @AllureId("24831")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить записи лога документа \"ORGPROFILE\" с тем же идентификатором")
+    @Description("Проверить, что получаем записи лога документа \"ORGPROFILE\" с тем же идентификатором")
+    void getLogRecordsOfDocumentOrgprofileWithTheSameId() {
+
+    }
 }
 
