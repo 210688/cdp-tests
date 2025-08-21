@@ -357,4 +357,17 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static Response getDocumentByBtiNumber(String unom, int httpStatusCode) {
+        return step("Получить документ по номеру БТИ", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING_FETCH_BY_UNOM.getUrl(), unom);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
