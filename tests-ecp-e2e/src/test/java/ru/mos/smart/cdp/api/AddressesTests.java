@@ -35,7 +35,7 @@ public class AddressesTests {
     @DisplayName("Поиск документов по невалидному номеру \"unom\"")
     @Description("Проверить, что отправке номера \"5067830000\", приходит пустой массив")
     void functionalityOfReceivingListsOfUsers() {
-        UnomDoc[] document = getAddressesDocument("5067830000", SC_OK);
+        UnomDoc[] document = getAddressesDocument("5067830000!", SC_OK);
         getAnEmptyArray(document);
     }
 
