@@ -50,7 +50,7 @@ public class AddressesTests {
         String expectedResponse = readStringFromFile("filesForTests/addresses/response/unomResponseBody.json");
         UnomDoc[] document = getAddressesDocument("5067830", SC_OK);
         checkDoc(document, expectedResponse);
-        checkUnom(document, "5067830!");
+        checkUnom(document, "5067830");
     }
 
 
