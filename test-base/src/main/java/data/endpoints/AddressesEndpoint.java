@@ -17,6 +17,7 @@ public enum AddressesEndpoint {
     ADDRESSES_DOCUMENT_TYPES_BUILDING("/app/sys/addresses/documentTypes/BUILDING"),
     ADDRESSES_FIND_BY_GLOBAL_IDS("app/sys/addresses/address/findByGlobalIds"),
     ADDRESSES_BUILDING_FIND_BY_UNOM("app/sys/addresses/building/findByUnoms"),
+    ADDRESSES_BUILDING_FIND_BY_USES("app/sys/addresses/building/findByUses"),
     ADDRESSES_BUILDING_FETCH_BY_UNOM("app/sys/addresses/building/fetchByUnom/"),
     ADDRESSES_IMPORTER_ADDRESS("app/sys/addresses/importer/address/fromCsvResource/");
 

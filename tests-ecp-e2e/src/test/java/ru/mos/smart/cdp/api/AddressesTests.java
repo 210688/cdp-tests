@@ -271,5 +271,19 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем документы по номерам БТИ",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24968")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документ по назначениям \"бойлерная,тепловой пункт\"")
+    @Description("Проверить, что получаем документ по назначениям \"бойлерная,тепловой пункт\"")
+    void getDocumentOnTheAssignmentsBoilerRoomHeatingPoint() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_USES_RESPONSE"));
+        Response response = AddressesSteps.getDocumentOnTheAssignmentsBoilerRoomHeatingPoint(SC_OK);
+        checkJsonEquality("Проверить, что получаем документ по назначениям \"бойлерная,тепловой пункт\"",
+                expectedResponse, response);
+    }
 }
 

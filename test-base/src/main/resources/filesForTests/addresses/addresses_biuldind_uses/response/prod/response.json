@@ -1,0 +1,44 @@
+[
+  {
+    "id": "032288b3-1441-49f7-9e8b-c4e1d9a93aa9",
+    "building": {
+      "documentId": "032288b3-1441-49f7-9e8b-c4e1d9a93aa9",
+      "unom": "2115553",
+      "use": "бойлерная,тепловой пункт",
+      "wallMaterial": "кирпичные",
+      "floor": 0,
+      "constructionYear": 1975,
+      "wearRate": 24,
+      "areaObject": 124,
+      "livingApartment": 0,
+      "livingRoom": 0
+    }
+  },
+  {
+    "id": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "building": {
+      "documentId": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+      "unom": "2117212",
+      "use": "бойлерная,тепловой пункт",
+      "wallMaterial": "кирпичные",
+      "floor": 2,
+      "constructionYear": 1959,
+      "wearRate": 27,
+      "areaObject": 429,
+      "livingApartment": 0,
+      "livingRoom": 0
+    }
+  },
+  {
+    "id": "2b58d01f-b2c6-4893-b4e2-f369e3353407",
+    "building": {
+      "documentId": "2b58d01f-b2c6-4893-b4e2-f369e3353407",
+      "unom": "2131851",
+      "use": "бойлерная,тепловой пункт",
+      "wallMaterial": "кирпичные",
+      "floor": 1,
+      "constructionYear": 1965,
+      "wearRate": 42
+    }
+  }
+]

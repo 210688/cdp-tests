@@ -385,4 +385,19 @@ public class AddressesSteps {
             return response;
         });
     }
+    public static Response getDocumentOnTheAssignmentsBoilerRoomHeatingPoint(int httpStatusCode) {
+        return step("Получить документ по назначениям \"бойлерная,тепловой пункт\"", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_USES.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_USES_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
 }
