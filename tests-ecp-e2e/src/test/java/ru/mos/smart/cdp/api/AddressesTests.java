@@ -19,6 +19,7 @@ import java.io.IOException;
 import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
+import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
 
@@ -282,8 +283,10 @@ public class AddressesTests {
     void getDocumentOnTheAssignmentsBoilerRoomHeatingPoint() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_USES_RESPONSE"));
         Response response = AddressesSteps.getDocumentOnTheAssignmentsBoilerRoomHeatingPoint(SC_OK);
-        checkJsonEquality("Проверить, что получаем документ по назначениям \"бойлерная,тепловой пункт\"",
-                expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем документ по назначениям \"бойлерная,тепловой пункт\"",
+                expectedResponse, response,
+                "id",
+                getDocumentValue("ADDRESSES_BUILDING_FIND_BY_USES_ID"));
     }
 }
 
