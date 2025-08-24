@@ -399,5 +399,17 @@ public class AddressesSteps {
             return response;
         });
     }
-
+    public static Response getLogRecordsOfDocumentVirtualEntityOfCertainTypeBuilding(String anyDocumentTypeCode, String
+            docId, String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности определенного типа \"BUILDING\"", () -> {
+            String url = String.format("%s/%s/%s/%s/", ADDRESSES_LOG.getUrl(), docId, anyDocumentTypeCode, sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

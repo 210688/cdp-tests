@@ -288,5 +288,20 @@ public class AddressesTests {
                 "id",
                 getDocumentValue("ADDRESSES_BUILDING_FIND_BY_USES_ID"));
     }
+
+    @Test
+    @AllureId("24979")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"BUILDING\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"BUILDING\"")
+    void getLogRecordsOfDocumentVirtualEntityOfCertainTypeBuilding() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_LOG_RESPONSE"));
+        Response response = AddressesSteps.getLogRecordsOfDocumentVirtualEntityOfCertainTypeBuilding("BUILDING",
+                "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_OK);
+        checkJsonEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"BUILDING\"",
+                expectedResponse, response);
+    }
 }
 
