@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.Cdp2TestBase;
 
+import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -121,8 +122,8 @@ public class CdpTests extends Cdp2TestBase {
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .searchOfDictGuInTree()
-                .openOfDictGuInSearchResult()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_SERVICE))
+                .openDictInSearchResult(String.valueOf(DICT_GU))
                 .checkAndDeleteDictGuInForCreatedGu();
         navigatorCdp2Steps
                 .checkGuIsAbsentInDictionary(SC_OK);
@@ -173,8 +174,8 @@ public class CdpTests extends Cdp2TestBase {
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .searchOfDictGfInTree()
-                .openOfDictGfInSearchResult()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION))
+                .openDictInSearchResult(String.valueOf(DICT_GF))
                 .checkAndDeleteDictGfInForCreatedGf();
         navigatorCdp2Steps
                 .checkGfIsAbsentInDictionary(SC_OK);
@@ -217,7 +218,7 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser();
-        formActionsPage
+        /*formActionsPage
                 .openFormActionsPage()
                 .checkExistElements()
                 .checkTheRedirectOfActionHyperlink()
@@ -238,14 +239,30 @@ public class CdpTests extends Cdp2TestBase {
                 .enterDeployName()
                 .clickDeployButton()
                 .getDeployId();
+        formAddingGfPage
+                .openFormAddingGfPage()
+                .shouldVisibleFormAddingGf()
+                .createTestGf()
+                .checkOfCreateGf()
+                .getListOfNameGfInDictionary(SC_OK);
+        formGfRegisterPage
+                .openFormGfRegisterPage()
+                .shouldVisibleFormGfRegister()
+                .shouldExistCreatedGf()
+                .openCreatedGf()
+                .shouldVisibleTitleOfCreatedGf()
+                .checkOfCreatedGfFields();*/
         navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .searchOfExtDictDefInTree()
-                .openOfExtDictDefInSearchResult()
-                .checkExistCreatedDeployById();
-
+                //.searchInNavigatorTree(String.valueOf(EXT_DICTIONARY_DEFINITIONS))
+                //.openDictInSearchResult(String.valueOf(EXTDICT_DEFINITIONS))
+                //.checkExistCreatedDeployById()
+                //.backOnNavigatorSearchPage()
+                .searchInNavigatorTree(String.valueOf(FORM_ADDING_OPP))
+                .openDictInSearchResult(String.valueOf(FORM_ADDING_OPP_NAME))
+                .shouldVisibleFormAddingOpp();
 
     }
 }

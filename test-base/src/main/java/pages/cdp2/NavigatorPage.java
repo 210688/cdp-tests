@@ -8,8 +8,7 @@ import utils.testBase.Cdp2TestBaseForPages;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selectors.byTitle;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrlNavigatorCdp2;
 import static data.enums.NavigatorPageCdp2.*;
 import static java.time.Duration.ofSeconds;
@@ -30,10 +29,64 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             buttonSaveChangeOfDict = $(".trvi-save"),
             sortByRealIdButton = $(("span[ref = 'eMenu']"),2),
             searchFieldByRealId = $("input[placeholder='Найти']"),
+            backToNavigationPageButton = $("button.sidebar__navigate"),
             applyFoundButtonInSearchMenu = $(byText("Применить найденные")),
+            formAddingOppText = $(".bs-text-ex__h3"),
+            nameOfProcessField = $$("div").filterBy(Condition.text("Наименование процесса*"))
+                    .first()
+                    .$("input[placeholder='Введите значение']"),
+            descriptionOfProcessField = $$("div").filterBy(Condition.text("Описание процесса*"))
+                    .first()
+                    .$("input[placeholder='Введите значение']"),
+            descriptionOfResultField = $$("div").filterBy(Condition.text("Описание результата*"))
+                    .first()
+                    .$("input[placeholder='Введите значение']"),
+            listOfRegulatoryLegalActsField = $$("div").filterBy(Condition.text("Перечень нормативных правовых актов, регулирующих исполнение процесса"))
+                    .first()
+                    .$("input[placeholder='Введите значение']"),
+            processExecutionTimeField = $$("div").filterBy(Condition.text("Cроки исполнения процесса"))
+                    .first()
+                    .$("input[placeholder='Введите значение']"),
+            idVersionOfProcessField = $$("div").filterBy(Condition.text("Идентификатор версии процесса (схемы из Camunda)*"))
+                    .first()
+                    .$("input[placeholder='Введите значение']"),
+            associatedGuGfField = $$("div").filterBy(Condition.text("Связанная ГУ/ГФ"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            chooseAssociatedGuGf = $(byText("Госфункция")),
+            associatedGfField = $$("div").filterBy(Condition.text("Связанная госфункция*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            chooseCreatedGf = $(byText("Госфункция для автотестов")),
+            responsibleOrganizationsField = $$("div").filterBy(Condition.text("Ответственные организации*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            chooseResponsibleOrganization = $(byText("Главархив Москвы")),
+            informationSystemField = $$("div").filterBy(Condition.text("Информационная система"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            chooseInformationSystem = $(byText("ОАСИ Москомархитектуры")),
+            iconField = $$("div").filterBy(Condition.text("Иконка*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            chooseIcon = $(byText("Автомобиль, салатовый фон")),
+            statusOfProcessField = $$("div").filterBy(Condition.text("Статус процесса*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            chooseStatusOfProcess = $(byText("Активен")),
+            manualLaunchOfActionCheckbox = $("input.formly-checkbox__control"),
+            addOrChangeProcessButton = $(byText("Добавить/изменить процесс")),
             welcomeMessage = $("h1.home__title");
 
-
+    static String valueOfDescriptionOfProcess;
+    static String valueOfDescriptionOfResult;
+    static String valueOfListOfRegulatoryLegalActs;
 
 
     @Step("Открыть страницу навигатора на портале ЕЦП 2.0")
@@ -54,45 +107,23 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         searchField.should(exist);
         return this;
     }
-
-    @Step("Ввести в поле поиска \"Найти объекты\" значение \"DICT_GU\"")
-    public NavigatorPage searchOfDictGuInTree() {
-        searchField.setValue(String.valueOf(DICTIONARY_OF_GOVERNMENT_SERVICE));
+    @Step("Возврат на страницу навигации")
+    public NavigatorPage backOnNavigatorSearchPage() {
+        backToNavigationPageButton.click();
+        searchField.should(exist);
+        return this;
+    }
+    @Step("Ввести в поле поиска \"Найти объекты\" значение '{dictCode}'")
+    public NavigatorPage searchInNavigatorTree(String dictCode) {
+        searchField.clear();
+        searchField.setValue(dictCode);
         return this;
     }
 
-    @Step("Ввести в поле поиска \"Найти объекты\" значение \"DICT_GF\"")
-    public NavigatorPage searchOfDictGfInTree() {
-        searchField.setValue(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION));
-        return this;
-    }
-    @Step("Ввести в поле поиска \"Найти объекты\" значение \"EXTDICT_Definitions\"")
-    public NavigatorPage searchOfExtDictDefInTree() {
-        searchField.setValue(String.valueOf(EXT_DICTIONARY_DEFINITIONS));
-        return this;
-    }
-
-    @Step("Открыть найденный в результатах поиска справочник \"DICT_GU\"")
-    public NavigatorPage openOfDictGuInSearchResult() {
+    @Step("Открыть найденный в результатах поиска справочник '{dictName}'")
+    public NavigatorPage openDictInSearchResult(String dictName) {
         resultSearchDict
-                .shouldHave(text("Реестр ГУ"))
-                .shouldBe(visible)
-                .doubleClick();
-        return this;
-    }
-    @Step("Открыть найденный в результатах поиска справочник \"EXTDICT_Definitions\"")
-    public NavigatorPage openOfExtDictDefInSearchResult() {
-        resultSearchDict
-                .shouldHave(text("Definitions"))
-                .shouldBe(visible)
-                .doubleClick();
-        return this;
-    }
-
-    @Step("Открыть найденный в результатах поиска справочник \"DICT_GF\"")
-    public NavigatorPage openOfDictGfInSearchResult() {
-        resultSearchDict
-                .shouldHave(text("Реестр ГФ"))
+                .shouldHave(text(dictName))
                 .shouldBe(visible)
                 .doubleClick();
         return this;
@@ -129,6 +160,92 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         nameOfCreatedGuInDict.shouldNot(exist);
         return this;
     }
+    @Step("Проверить название заголовка формы 'Добавление/изменение процесса '")
+    public NavigatorPage shouldVisibleFormAddingOpp() {
+        formAddingOppText.shouldHave(text("Добавление/изменение процесса"));
+        return this;
+    }
+    @Step("Ввести в поле 'Наименование процесса' наименование 'Процесс для автотестов'")
+    public NavigatorPage enterNameOfProcess() {
+        nameOfProcessField.setValue(valuesOfProcess.getNameOfProcess());
+        return this;
+    }
+    @Step("Ввести в поле 'Описание процесса' тестовое значение")
+    public NavigatorPage enterDescriptionOfProcess() {
+        valueOfDescriptionOfProcess = valuesOfProcess.getDescriptionOfProcess();
+        descriptionOfProcessField.setValue(valueOfDescriptionOfProcess);
+        return this;
+    }
+    @Step("Ввести в поле 'Описание результата' тестовое значение")
+    public NavigatorPage enterDescriptionOfResult() {
+        valueOfDescriptionOfResult = valuesOfProcess.getDescriptionOfResult();
+        descriptionOfResultField.setValue(valueOfDescriptionOfResult);
+        return this;
+    }
+    @Step("Ввести в поле 'Перечень нормативных правовых актов, регулирующих исполнение процесса' тестовое значение")
+    public NavigatorPage enterListOfRegulatoryLegalActs() {
+        valueOfListOfRegulatoryLegalActs = valuesOfProcess.getListOfRegulatoryLegalActs();
+        listOfRegulatoryLegalActsField.setValue(valueOfListOfRegulatoryLegalActs);
+        return this;
+    }
+    @Step("Ввести в поле 'Cроки исполнения процесса (количество дней)' значение '7'")
+    public NavigatorPage enterProcessExecutionTime() {
+        processExecutionTimeField.setValue(valuesOfProcess.getProcessExecutionTime());
+        return this;
+    }
+    @Step("Ввести в поле 'Идентификатор версии процесса (схемы из Camunda)*' значение из справочника 'Definitions'")
+    public NavigatorPage enterIdVersionOfProcess() {
+        idVersionOfProcessField.setValue(deployId);
+        return this;
+    }
+    @Step("Выбрать в поле 'Связанная ГУ/ГФ' значение 'Госфункция'")
+    public NavigatorPage enterAssociatedGuGfField() {
+        associatedGuGfField.click();
+        chooseAssociatedGuGf.click();
+        return this;
+    }
+    @Step("Выбрать в поле 'Связанная госфункция' созданную госфункцию 'Госфункция для автотестов'")
+    public NavigatorPage enterAssociatedGfField() {
+        associatedGfField.click();
+        chooseCreatedGf.click();
+        associatedGfField.click();
+        return this;
+    }
+    @Step("Выбрать в поле 'Ответственные организации*' значение 'Главархив Москвы'")
+    public NavigatorPage enterResponsibleOrganizationsField() {
+        responsibleOrganizationsField.click();
+        chooseResponsibleOrganization.click();
+        responsibleOrganizationsField.click();
+        return this;
+    }
+    @Step("Выбрать в поле 'Информационная система' значение 'ОАСИ Москомархитектуры'")
+    public NavigatorPage enterInformationSystemField() {
+        informationSystemField.click();
+        chooseInformationSystem.click();
+        return this;
+    }
+    @Step("Выбрать в поле 'Иконка*' значение 'Автомобиль, салатовый фон'")
+    public NavigatorPage enterIconField() {
+        iconField.click();
+        chooseIcon.click();
+        return this;
+    }
+    @Step("Выбрать в поле 'Статус процесса*' значение 'Активен'")
+    public NavigatorPage setStatusOfProcess() {
+        statusOfProcessField.click();
+        chooseStatusOfProcess.click();
+        return this;
+    }
+    @Step("Активировать чекбокс 'Возможность запускается вручную'")
+    public NavigatorPage activateCheckboxOfManualLaunch() {
+        manualLaunchOfActionCheckbox.click();
+        return this;
+    }
+    @Step("Нажать на кнопку 'Добавить/изменить процесс' для создания возможности")
+    public NavigatorPage clickAddingChangeProcessButton() {
+        addOrChangeProcessButton.click();
+        return this;
+    }
 
     @Step("Удаление созданной госфункции 'Госфункция для автотестов' из справочника \"DICT_GF\"")
     public NavigatorPage deleteCreatedGf() {
@@ -155,6 +272,24 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         /*processIdLocator = String.format("div[title='%s']",deployId);
         SelenideElement createdProcessInDict = $(processIdLocator);//Идентификатор версии процесса: process_febr:27:d107f81f-7d63-11f0-9808-3a10b83bf867
         createdProcessInDict.should(exist,ofSeconds(5));*/
+        return this;
+    }
+    @Step("Заполнение полей и создание процесса \"Процесс для автотестов\" на форме \"Добавление/изменение процесса\"")
+    public NavigatorPage createTestProcess() {
+        enterNameOfProcess()
+                .enterDescriptionOfProcess()
+                .enterDescriptionOfResult()
+                .enterListOfRegulatoryLegalActs()
+                .enterProcessExecutionTime()
+                .enterAssociatedGuGfField()
+                .enterAssociatedGfField()
+                .enterResponsibleOrganizationsField()
+                .enterIdVersionOfProcess()
+                .enterInformationSystemField()
+                .enterIconField()
+                .setStatusOfProcess()
+                .activateCheckboxOfManualLaunch()
+                .clickAddingChangeProcessButton();
         return this;
     }
 
