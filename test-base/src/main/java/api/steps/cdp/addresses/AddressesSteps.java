@@ -412,4 +412,17 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static Response getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameId(String docId, String sort, int httpStatusCode) {
+        return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором", () -> {
+            String url = String.format("%s/%s/%s/%s/", ADDRESSES_LOG.getUrl(), docId, "allTypes", sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
