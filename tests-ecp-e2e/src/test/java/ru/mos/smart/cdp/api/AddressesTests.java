@@ -18,7 +18,6 @@ import java.io.IOException;
 
 import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_CREATED;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
@@ -37,7 +36,7 @@ public class AddressesTests {
     @DisplayName("Поиск документов по невалидному номеру \"unom\"")
     @Description("Проверить, что отправке номера \"5067830000\", приходит пустой массив")
     void functionalityOfReceivingListsOfUsers() {
-        UnomDoc[] document = getAddressesDocument("5067830000", SC_CREATED);
+        UnomDoc[] document = getAddressesDocument("5067830000", SC_OK);
         getAnEmptyArray(document);
     }
 
