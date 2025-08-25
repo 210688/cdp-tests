@@ -91,10 +91,24 @@ public class MailTests {
     @Tags({@Tag("mail"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("positive")})
     @DisplayName("Получить описание типа документа \"MAIL\" по сервису \"MAIL\"")
     @Description("Проверить получение описания типа документа \"MAIL\" по сервису \"MAIL\"")
-    void getDescriptionOfAllMailDocumentTypes () throws IOException {
+    void getDescriptionOfAllMailDocumentTypes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MAIL_DOCUMENT_TYPES_ALL_RESPONSE"));
         Response response = MailSteps.getDescriptionOfAllMailDocumentTypes(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"MAIL\" по сервису \"MAIL\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("25059")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("mail"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить документ заданного типа \"MAIL\" по массиву идентификаторов")
+    @Description("Проверить, что получаем документ заданного типа \"MAIL\" по массиву идентификаторов")
+    void getDocumentOfTheSpecifiedTypeMailByAnArrayOfIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MAIL_CRUD_FETCH_RESPONSE"));
+        Response response = MailSteps.getDocumentOfTheSpecifiedTypeMailByAnArrayOfIdentifiers("MAIL", SC_OK);
+        checkJsonEquality("Проверить, что получаем документ заданного типа \"MAIL\" по массиву идентификаторов",
                 expectedResponse, response);
     }
 }
