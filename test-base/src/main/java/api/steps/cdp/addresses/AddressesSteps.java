@@ -440,4 +440,17 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static Response getDocumentOfTheSpecifiedTypeBuildingByIdentifier(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Получить документ заданного типа \"BUILDING\" по идентификатору", () -> {
+            String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
