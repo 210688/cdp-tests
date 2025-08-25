@@ -412,6 +412,8 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_BUILDING_FIND_BY_USES_RESPONSE", "filesForTests/addresses/addresses_biuldind_uses/response/stage/response.json");
         stageValues.put("ADDRESSES_BUILDING_FIND_BY_USES_ID", "2b58d01f-b2c6-4893-b4e2-f369e3353407");
         stageValues.put("ADDRESSES_LOG_RESPONSE", "filesForTests/addresses/addresses_log/stage/response.json");
+        stageValues.put("ADDRESSES_CRUD_FETCH_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request/stage/request.json");
+        stageValues.put("ADDRESSES_CRUD_FETCH_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -805,6 +807,8 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_BUILDING_FIND_BY_USES_RESPONSE", "filesForTests/addresses/addresses_biuldind_uses/response/preprod/response.json");
         preProdValues.put("ADDRESSES_BUILDING_FIND_BY_USES_ID", "765bef38-49af-4d19-8dc8-4af2ffb69d9e");
         preProdValues.put("ADDRESSES_LOG_RESPONSE", "filesForTests/addresses/addresses_log/preprod/response.json");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request/preprod/request.json");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1161,6 +1165,8 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_BUILDING_FIND_BY_USES_RESPONSE", "filesForTests/addresses/addresses_biuldind_uses/response/prod/response.json");
         prodValues.put("ADDRESSES_BUILDING_FIND_BY_USES_ID", "765bef38-49af-4d19-8dc8-4af2ffb69d9e");
         prodValues.put("ADDRESSES_LOG_RESPONSE", "filesForTests/addresses/addresses_log/prod/response.json");
+        prodValues.put("ADDRESSES_CRUD_FETCH_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request/prod/request.json");
+        prodValues.put("ADDRESSES_CRUD_FETCH_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
