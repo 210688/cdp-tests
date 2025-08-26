@@ -218,7 +218,7 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser();
-        /*formActionsPage
+        formActionsPage
                 .openFormActionsPage()
                 .checkExistElements()
                 .checkTheRedirectOfActionHyperlink()
@@ -239,6 +239,13 @@ public class CdpTests extends Cdp2TestBase {
                 .enterDeployName()
                 .clickDeployButton()
                 .getDeployId();
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION))
+                .openDictInSearchResult(String.valueOf(DICT_GF))
+                .checkAndDeleteDictGfInForCreatedGf();
         formAddingGfPage
                 .openFormAddingGfPage()
                 .shouldVisibleFormAddingGf()
@@ -251,18 +258,19 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldExistCreatedGf()
                 .openCreatedGf()
                 .shouldVisibleTitleOfCreatedGf()
-                .checkOfCreatedGfFields();*/
+                .checkOfCreatedGfFields();
         navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                //.searchInNavigatorTree(String.valueOf(EXT_DICTIONARY_DEFINITIONS))
-                //.openDictInSearchResult(String.valueOf(EXTDICT_DEFINITIONS))
-                //.checkExistCreatedDeployById()
-                //.backOnNavigatorSearchPage()
+                .searchInNavigatorTree(String.valueOf(EXT_DICTIONARY_DEFINITIONS))
+                .openDictInSearchResult(String.valueOf(EXTDICT_DEFINITIONS))
+                .checkExistCreatedDeployById()
+                .backOnNavigatorSearchPage()
                 .searchInNavigatorTree(String.valueOf(FORM_ADDING_OPP))
                 .openDictInSearchResult(String.valueOf(FORM_ADDING_OPP_NAME))
-                .shouldVisibleFormAddingOpp();
+                .shouldVisibleFormAddingOpp()
+                .createTestProcess();
 
     }
 }

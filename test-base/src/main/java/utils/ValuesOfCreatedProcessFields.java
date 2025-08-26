@@ -14,6 +14,9 @@ public class ValuesOfCreatedProcessFields {
     private final String listOfRegulatoryLegalActs;
 
     private final String processExecutionTime = "7";
+    private final String bPResponsibleRoleOwner = "Сороксемь";
+    private final String dITSystemOperatorRoleOwner = "Сорокшесть";
+    private final String operatingOrganizationRoleOwner = "Сороквосемь";
 
 
 

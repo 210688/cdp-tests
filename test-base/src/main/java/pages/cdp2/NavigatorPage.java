@@ -27,29 +27,24 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             buttonDeleteElement = $("button[title='Удалить элемент']"),
             buttonConfirmDeleteElement = $(".btn-red"),
             buttonSaveChangeOfDict = $(".trvi-save"),
-            sortByRealIdButton = $(("span[ref = 'eMenu']"),2),
+            sortByRealIdButton = $(("span.ag-header-cell-menu-button"),2),
             searchFieldByRealId = $("input[placeholder='Найти']"),
             backToNavigationPageButton = $("button.sidebar__navigate"),
             applyFoundButtonInSearchMenu = $(byText("Применить найденные")),
             formAddingOppText = $(".bs-text-ex__h3"),
-            nameOfProcessField = $$("div").filterBy(Condition.text("Наименование процесса*"))
-                    .first()
-                    .$("input[placeholder='Введите значение']"),
-            descriptionOfProcessField = $$("div").filterBy(Condition.text("Описание процесса*"))
-                    .first()
-                    .$("input[placeholder='Введите значение']"),
-            descriptionOfResultField = $$("div").filterBy(Condition.text("Описание результата*"))
-                    .first()
-                    .$("input[placeholder='Введите значение']"),
-            listOfRegulatoryLegalActsField = $$("div").filterBy(Condition.text("Перечень нормативных правовых актов, регулирующих исполнение процесса"))
-                    .first()
-                    .$("input[placeholder='Введите значение']"),
-            processExecutionTimeField = $$("div").filterBy(Condition.text("Cроки исполнения процесса"))
-                    .first()
-                    .$("input[placeholder='Введите значение']"),
-            idVersionOfProcessField = $$("div").filterBy(Condition.text("Идентификатор версии процесса (схемы из Camunda)*"))
-                    .first()
-                    .$("input[placeholder='Введите значение']"),
+
+            nameOfProcessField = $x ("//p[contains(text(), 'Наименование процесса*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
+            descriptionOfProcessField = $x("//p[contains(text(), 'Описание процесса*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//textarea[@placeholder='Введите значение']"),
+            descriptionOfResultField = $x("//p[contains(text(), 'Описание результата*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//textarea[@placeholder='Введите значение']"),
+            listOfRegulatoryLegalActsField = $x("//p[contains(text(), 'Перечень нормативных правовых актов, регулирующих исполнение процесса')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//textarea[@placeholder='Введите значение']"),
+            processExecutionTimeField = $x ("//p[contains(text(), 'Cроки исполнения процесса')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
+            idVersionOfProcessField = $x ("//p[contains(text(), 'Идентификатор версии процесса (схемы из Camunda)*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
             associatedGuGfField = $$("div").filterBy(Condition.text("Связанная ГУ/ГФ"))
                     .first()
                     .$$("a")
@@ -65,6 +60,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                     .$$("a")
                     .findBy(Condition.text("Выберите значение")),
             chooseResponsibleOrganization = $(byText("Главархив Москвы")),
+            processOwnerField = $$("div").filterBy(Condition.text("Владелец процесса*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            searchFieldInOwnerList = $("input[placeholder='Найти']"),
+            chooseOperatingOrganizationRoleOwner = $(byTitle("Сороквосемь Сороквосемь ")),
+            chooseBPResponsibleRoleOwner = $(byTitle("Сороксемь Сороксемь ")),
+            chooseDITSystemOperatorRoleOwner = $(byTitle("Сорокшесть Сорокшесть ")),
             informationSystemField = $$("div").filterBy(Condition.text("Информационная система"))
                     .first()
                     .$$("a")
@@ -218,6 +221,18 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         responsibleOrganizationsField.click();
         return this;
     }
+    @Step("Выбрать в поле 'Владелец процесса*' 3 тестовые учетные записи с ролями 'Ответственный за БП', 'Оператор системы ДИТ', 'Эксплуатирующая организация (ЭО)'")
+    public NavigatorPage enterProcessOwnerField() {
+        processOwnerField.click();
+        searchFieldInOwnerList.setValue(valuesOfProcess.getOperatingOrganizationRoleOwner());
+        chooseOperatingOrganizationRoleOwner.click();
+        searchFieldInOwnerList.setValue(valuesOfProcess.getBPResponsibleRoleOwner());
+        chooseBPResponsibleRoleOwner.click();
+        searchFieldInOwnerList.setValue(valuesOfProcess.getDITSystemOperatorRoleOwner());
+        chooseDITSystemOperatorRoleOwner.click();
+        processOwnerField.click();
+        return this;
+    }
     @Step("Выбрать в поле 'Информационная система' значение 'ОАСИ Москомархитектуры'")
     public NavigatorPage enterInformationSystemField() {
         informationSystemField.click();
@@ -263,7 +278,10 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Проверка наличия созданного деплоя по id в справочнике 'EXTDICT_Definitions'")
     public NavigatorPage checkExistCreatedDeployById() {
         String processIdLocator;
-        sortByRealIdButton.click();
+        sortByRealIdButton.hover().click();
+        if(!searchFieldByRealId.isDisplayed())
+        {sortByRealIdButton.click();
+            searchFieldByRealId.shouldBe(visible);}
         searchFieldByRealId.setValue(deployId);
         applyFoundButtonInSearchMenu.click();
         //SelenideElement createdProcessInDict = $(".cellDiv").$(byTitle(deployId));
@@ -284,6 +302,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                 .enterAssociatedGuGfField()
                 .enterAssociatedGfField()
                 .enterResponsibleOrganizationsField()
+                .enterProcessOwnerField()
                 .enterIdVersionOfProcess()
                 .enterInformationSystemField()
                 .enterIconField()
