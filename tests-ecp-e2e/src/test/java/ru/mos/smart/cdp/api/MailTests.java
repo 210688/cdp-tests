@@ -36,7 +36,7 @@ public class MailTests {
     @Description("Проверить, что в ответе пришла модель по запрашиваемому типу документа в формате JSON")
     void mailDocumentTypesTests() {
         MailData mailData = getDocumentsForMail("MAIL", SC_OK);
-        checkDataInUserProfile(mailData, "MAIL!", "Сообщение",
+        checkDataInUserProfile(mailData, "MAIL", "Сообщение",
                 "ru.reinform.cdp.mail.model.MailDocument", "org.cdp.mail.Mail", "mail");
         assertAll();
     }
