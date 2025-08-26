@@ -1,9 +1,12 @@
 package pages.cdp2;
 
 import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import utils.testBase.Cdp2TestBaseForPages;
+
+import java.util.concurrent.TimeUnit;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
@@ -27,7 +30,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             buttonDeleteElement = $("button[title='Удалить элемент']"),
             buttonConfirmDeleteElement = $(".btn-red"),
             buttonSaveChangeOfDict = $(".trvi-save"),
-            sortByRealIdButton = $(("span.ag-header-cell-menu-button"),2),
+            headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
+            sortByRealIdButton = headerHoverOf2Column.$("span.ag-icon-menu"),
             searchFieldByRealId = $("input[placeholder='Найти']"),
             backToNavigationPageButton = $("button.sidebar__navigate"),
             applyFoundButtonInSearchMenu = $(byText("Применить найденные")),
@@ -86,6 +90,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             manualLaunchOfActionCheckbox = $("input.formly-checkbox__control"),
             addOrChangeProcessButton = $(byText("Добавить/изменить процесс")),
             welcomeMessage = $("h1.home__title");
+
+    private static final ElementsCollection
+    sortRealIdButton = $$("span.ag-icon-menu");
 
     static String valueOfDescriptionOfProcess;
     static String valueOfDescriptionOfResult;
@@ -275,14 +282,25 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         nameOfCreatedGfInDict.shouldNot(exist);
         return this;
     }
+
     @Step("Проверка наличия созданного деплоя по id в справочнике 'EXTDICT_Definitions'")
     public NavigatorPage checkExistCreatedDeployById() {
         String processIdLocator;
-        sortByRealIdButton.hover().click();
-        if(!searchFieldByRealId.isDisplayed())
+/*        com.codeborne.selenide.WebDriverRunner.getWebDriver().manage().timeouts().pageLoadTimeout(30, TimeUnit.SECONDS);
+        executeJavaScript("return document.readyState").equals("complete");*/
+        //executeJavaScript("arguments[0].click();", sortByRealIdButton);
+        headerHoverOf2Column.hover().click();
+        sortByRealIdButton.click();
+        /*executeJavaScript(
+                "arguments[0].style.display='block';",
+                sortByRealIdButton.get(2));*/
+        //executeJavaScript("arguments[0].click();", sortByRealIdButton.get(2));
+        //sortByRealIdButton.shouldBe(visible).click();
+        /*if(!searchFieldByRealId.isDisplayed())
         {sortByRealIdButton.click();
-            searchFieldByRealId.shouldBe(visible);}
-        searchFieldByRealId.setValue(deployId);
+            searchFieldByRealId.shouldBe(visible);}*/
+        //sortByRealIdButton.get(2).click();
+        searchFieldByRealId.shouldBe(visible).setValue(deployId);
         applyFoundButtonInSearchMenu.click();
         //SelenideElement createdProcessInDict = $(".cellDiv").$(byTitle(deployId));
         SelenideElement createdProcessInDict = $(byText(deployId));
@@ -307,8 +325,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                 .enterInformationSystemField()
                 .enterIconField()
                 .setStatusOfProcess()
-                .activateCheckboxOfManualLaunch()
-                .clickAddingChangeProcessButton();
+                .activateCheckboxOfManualLaunch();
+                //.clickAddingChangeProcessButton();
         return this;
     }
 
