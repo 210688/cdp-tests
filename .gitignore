@@ -45,7 +45,7 @@ test-base/filesForTemp/
 *.properties
 
 # Разрешаем файлы в папке webConfig
-!src/test-base/main/resources/webConfig/*.properties
+!src/test-base/src/main/resources/webConfig/*.properties
 
 # Исключаем из глобального игнорирования
 !/gradle.properties
