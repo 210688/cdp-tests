@@ -111,4 +111,16 @@ public class MailTests {
         checkJsonEquality("Проверить, что получаем документ заданного типа \"MAIL\" по массиву идентификаторов",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("25060")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("mail"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить документ заданного типа \"MAIL\" по идентификатору")
+    @Description("Проверить, что получаем документ заданного типа \"MAIL\" по идентификатору")
+    void getDocumentOfTheSpecifiedTypeMailByIdentifier() {
+        MailSteps.getDocumentOfTheSpecifiedTypeMailByIdentifier("MAIL",
+                getDocumentValue("MAIL_CRUD_FIND_ID"), SC_OK);
+    }
 }
