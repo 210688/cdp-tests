@@ -63,6 +63,7 @@ public enum MdmEndpoint {
     MDM_API_V1_TIME_TABLE("app/sys/mdm/api/v1/timetable/"),
     MDM_CACHE_NAMES("app/sys/mdm/cache/names/"),
     MDM_LOG_DOC_ID_DOC_TYPE_SORT("app/sys/mdm/log/"),
+    MDM_API_V1_ACCESS_REQUEST("app/sys/mdm/api/v1/accessRequests/"),
     MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR("app/sys/mdm/api/v1/businessCalendar/workOrCalendarDateEnd/");
 
     private final String url;

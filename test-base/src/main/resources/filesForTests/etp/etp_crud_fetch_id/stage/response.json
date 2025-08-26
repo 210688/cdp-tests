@@ -1,0 +1,17 @@
+{
+  "id": "00090c35-1d4d-4f3b-836c-ca2761fd36d2",
+  "statusForPguState": {
+    "documentID": "00090c35-1d4d-4f3b-836c-ca2761fd36d2",
+    "statusForPguStateData": {
+      "status": "Success",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><ns4:StatusForPGUV6_1 xmlns:ns5=\"http://www.innovault.ru/mkasdprv\" xmlns:ns2=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\" xmlns:ns4=\"http://pgu.reinform/status/v6.1\" xmlns:ns3=\"http://mos.ru/gu/service/106501/\"><ns4:docHeader><ns4:SERVICE>106501</ns4:SERVICE><ns4:DOC_ID>f2e43c20-5834-4ff0-8b50-58d4639e363d</ns4:DOC_ID><ns4:PSO_DATE>2024-01-31T13:37:15.798</ns4:PSO_DATE><ns4:ssoId>6456cce4-794f-4929-8161-ebd1a02c1369</ns4:ssoId><ns4:SYSTEM>MKASDPRV_106501</ns4:SYSTEM></ns4:docHeader><ns2:CoordinateStatusMessage><ns2:CoordinateStatusDataMessage><ns2:ResponseDate>2024-01-31T13:37:15.798</ns2:ResponseDate><ns2:PlanDate>2024-02-21T17:00:00</ns2:PlanDate><ns2:Status><ns2:StatusCode>7704</ns2:StatusCode><ns2:StatusTitle>Запрос сведений по МВ направлен</ns2:StatusTitle><ns2:StatusDate>2024-01-31T13:37:15.798</ns2:StatusDate></ns2:Status><ns2:Responsible><ns2:LastName>Автоматически</ns2:LastName><ns2:FirstName>Автоматически</ns2:FirstName><ns2:MiddleName>Автоматически</ns2:MiddleName><ns2:JobTitle>Автоматически</ns2:JobTitle></ns2:Responsible><ns2:Documents/><ns2:Note>Запрос сведений направлен в Росреестр</ns2:Note><ns2:ServiceNumber>0001-9300120-106501-00000212/24</ns2:ServiceNumber><ns2:Reason><ns2:Code>2</ns2:Code></ns2:Reason><ns2:Department><ns2:Name xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/><ns2:Code xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/><ns2:Inn xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/><ns2:Ogrn xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/><ns2:RegDate xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/><ns2:SystemCode xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/></ns2:Department></ns2:CoordinateStatusDataMessage></ns2:CoordinateStatusMessage></ns4:StatusForPGUV6_1>",
+      "documentType": "STATUS-FOR-PGU-V61",
+      "documentId": "077c8b46-0733-4c6c-ba02-48cc0ace3b3c",
+      "maxAttempts": 5,
+      "delay": 60000,
+      "multiplier": 4,
+      "currentAttemptNumber": 1,
+      "shouldMakeAttempt": true
+    }
+  }
+}

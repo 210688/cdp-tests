@@ -374,6 +374,19 @@ public class DocumentValueProvider {
         stageValues.put("ETP_LOG_DOC_ID_RESPONSE", "filesForTests/etp/etp_log_doc_id/stage/response.json");
         stageValues.put("USERPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/userprofile/userprofile_log_doc_id/stage/response.json");
         stageValues.put("USERPROFILE_LOG_DOC_ID", "9d398457-5c01-470c-8538-acf5fbfe3b55");
+        stageValues.put("ACCESS_LOG_ID_DOC", "99ad0734-1682-4772-9bfb-06feb8ec3281");
+        stageValues.put("ACCESS_LOG_DOC_ID_RESPONSE", "filesForTests/access/access_log_id/stage/response.json");
+        stageValues.put("ACCESS_LOG_ID", "8fa1cc08-6593-4adf-b36b-d549989cc072");
+        stageValues.put("CATALOGS_DATA_BUFF_ID", "92b1a283-80b5-4e3f-8ab6-5e3dddd391b0");
+        stageValues.put("CATALOGS_DATA_BUFF_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff/stage/response.json");
+        stageValues.put("CATALOGS_LOG_DOC_ID", "d8c8e020-9ec7-4ff3-b633-4ebd419f97c4");
+        stageValues.put("CATALOGS_LOG_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_log_id/stage/response.json");
+        stageValues.put("ETP_CRUD_FETCH_REQUEST", "filesForTests/etp/etp_crud_fetch/request/stage/request.json");
+        stageValues.put("ETP_CRUD_FETCH_RESPONSE", "filesForTests/etp/etp_crud_fetch/response/stage/response.json");
+        stageValues.put("ETP_CRUD_FETCH_ID", "00090c35-1d4d-4f3b-836c-ca2761fd36d2");
+        stageValues.put("ETP_CRUD_FETCH_ID_RESPONSE", "filesForTests/etp/etp_crud_fetch_id/stage/response.json");
+        stageValues.put("USERPROFILE_CRUD_FETCH_REQUEST", "filesForTests/userprofile/userprofile_crud_fetch/request/stage/request.json");
+        stageValues.put("USERPROFILE_CRUD_FETCH_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch/response/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -729,6 +742,19 @@ public class DocumentValueProvider {
         preProdValues.put("ETP_LOG_DOC_ID_RESPONSE", "filesForTests/etp/etp_log_doc_id/preprod/response.json");
         preProdValues.put("USERPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/userprofile/userprofile_log_doc_id/preprod/response.json");
         preProdValues.put("USERPROFILE_LOG_DOC_ID", "342582b6-5ec2-4079-835a-a396b1e9a8cd");
+        preProdValues.put("ACCESS_LOG_ID_DOC", "5ff9cf3b-824b-4572-ac32-bc410579225d");
+        preProdValues.put("ACCESS_LOG_DOC_ID_RESPONSE", "filesForTests/access/access_log_id/preprod/response.json");
+        preProdValues.put("ACCESS_LOG_ID", "da5dbba3-3c01-4768-adda-92635e47101f");
+        preProdValues.put("CATALOGS_DATA_BUFF_ID", "f55dd34b-602e-4179-b845-4c83f109839e");
+        preProdValues.put("CATALOGS_DATA_BUFF_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff/preprod/response.json");
+        preProdValues.put("CATALOGS_LOG_DOC_ID", "417a9442-d598-46dc-a91b-903b9f457e9e");
+        preProdValues.put("CATALOGS_LOG_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_log_id/preprod/response.json");
+        preProdValues.put("ETP_CRUD_FETCH_REQUEST", "filesForTests/etp/etp_crud_fetch/request/preprod/request.json");
+        preProdValues.put("ETP_CRUD_FETCH_RESPONSE", "filesForTests/etp/etp_crud_fetch/response/preprod/response.json");
+        preProdValues.put("ETP_CRUD_FETCH_ID", "0020e1c5-01a6-42ed-b9dd-037b0e4b4683");
+        preProdValues.put("ETP_CRUD_FETCH_ID_RESPONSE", "filesForTests/etp/etp_crud_fetch_id/preprod/response.json");
+        preProdValues.put("USERPROFILE_CRUD_FETCH_REQUEST", "filesForTests/userprofile/userprofile_crud_fetch/request/preprod/request.json");
+        preProdValues.put("USERPROFILE_CRUD_FETCH_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch/response/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1047,6 +1073,19 @@ public class DocumentValueProvider {
         prodValues.put("ETP_LOG_DOC_ID_RESPONSE", "filesForTests/etp/etp_log_doc_id/prod/response.json");
         prodValues.put("USERPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/userprofile/userprofile_log_doc_id/prod/response.json");
         prodValues.put("USERPROFILE_LOG_DOC_ID", "6c4a55d1-fe8c-4540-8520-915d82e3151f");
+        prodValues.put("ACCESS_LOG_ID_DOC", "e47f3c50-9b66-487d-8929-eb27473f135c");
+        prodValues.put("ACCESS_LOG_DOC_ID_RESPONSE", "filesForTests/access/access_log_id/prod/response.json");
+        prodValues.put("ACCESS_LOG_ID", "3250276f-c491-45c1-8884-8c55abfa3246");
+        prodValues.put("CATALOGS_DATA_BUFF_ID", "0538fd76-9d08-48f9-83b6-fdee15daba0c");
+        prodValues.put("CATALOGS_DATA_BUFF_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff/prod/response.json");
+        prodValues.put("CATALOGS_LOG_DOC_ID", "705817c7-dab9-4349-bea1-881d8caf0f96");
+        prodValues.put("CATALOGS_LOG_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_log_id/prod/response.json");
+        prodValues.put("ETP_CRUD_FETCH_REQUEST", "filesForTests/etp/etp_crud_fetch/request/prod/request.json");
+        prodValues.put("ETP_CRUD_FETCH_RESPONSE", "filesForTests/etp/etp_crud_fetch/response/prod/response.json");
+        prodValues.put("ETP_CRUD_FETCH_ID", "0001b3b3-9c43-42c8-a856-9b2a2d30dc2e");
+        prodValues.put("ETP_CRUD_FETCH_ID_RESPONSE", "filesForTests/etp/etp_crud_fetch_id/prod/response.json");
+        prodValues.put("USERPROFILE_CRUD_FETCH_REQUEST", "filesForTests/userprofile/userprofile_crud_fetch/request/prod/request.json");
+        prodValues.put("USERPROFILE_CRUD_FETCH_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch/response/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

@@ -653,6 +653,22 @@ public class UserProfileSteps {
             return response;
         });
     }
+
+    public static Response getDocumentsOfTheSpecifiedTypeUserprofileByArrayOfIdentifiers(String anyDocumentTypeCode,
+                                                                                       int httpStatusCode) {
+        return step("Получить документы заданного типа \"USERPROFILE\" по массиву идентификаторов", () -> {
+            String url = String.format("%s%s/", USERPROFILE_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_FETCH_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

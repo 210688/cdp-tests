@@ -1,0 +1,36 @@
+[
+  {
+    "id": "0016746e-a49c-44ef-81d2-102001f51192",
+    "statusForPguState": {
+      "documentID": "0016746e-a49c-44ef-81d2-102001f51192",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><ns5:StatusForPGUV6_1 xmlns:ns5=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:ns4=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:ns3=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\"><ns5:docHeader><ns5:SERVICE>108201</ns5:SERVICE><ns5:DOC_ID>c3e2f728-7523-4058-979e-b0761fc400d3</ns5:DOC_ID><ns5:PSO_DATE>2023-11-20T09:19:47.06</ns5:PSO_DATE><ns5:ssoId>1dd1fba9-d296-4def-a9a1-fd93800e49da</ns5:ssoId><ns5:SYSTEM>RINRIF_RV_RS</ns5:SYSTEM></ns5:docHeader><ns3:CoordinateStatusMessage><ns3:CoordinateStatusDataMessage><ns3:ResponseDate>2023-11-20T09:19:47.06</ns3:ResponseDate><ns3:PlanDate>2023-11-23T00:00:00</ns3:PlanDate><ns3:Status><ns3:StatusCode>7705</ns3:StatusCode><ns3:StatusTitle>Сведения на запрос по МВ получены</ns3:StatusTitle><ns3:StatusDate>2023-11-20T09:19:47.109</ns3:StatusDate></ns3:Status><ns3:Responsible><ns3:LastName>Автоматически</ns3:LastName><ns3:FirstName>Автоматически</ns3:FirstName><ns3:MiddleName>Автоматически</ns3:MiddleName><ns3:JobTitle>Автоматически</ns3:JobTitle></ns3:Responsible><ns3:Note>Сведения на запрос получены из: ФНС (Краткая выписка из ЕГРИП)</ns3:Note><ns3:ServiceNumber>0001-9100120-108201-00000100/23</ns3:ServiceNumber><ns3:Reason><ns3:Code>3</ns3:Code></ns3:Reason></ns3:CoordinateStatusDataMessage></ns3:CoordinateStatusMessage></ns5:StatusForPGUV6_1>",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "8e32cc45-becd-4424-bfa8-ff47d855f7d4",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0020e1c5-01a6-42ed-b9dd-037b0e4b4683",
+    "statusForPguState": {
+      "documentID": "0020e1c5-01a6-42ed-b9dd-037b0e4b4683",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><ns3:StatusForPGUV6_1 xmlns:ns6=\"http://www.mggt.ru\" xmlns:ns5=\"http://mos.ru/gu/service/107401/\" xmlns:ns8=\"http://www.computel.org/ogdProtocol\" xmlns:ns7=\"http://cdn.mka.mos.ru/schemas/MkapidsppExecutionDocumentData\" xmlns:ns9=\"http://UCDRUtilityDataLib/Package\" xmlns:ns2=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\" xmlns:ns4=\"http://www.innovault.ru/mkapidspp\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\"><ns3:docHeader><ns3:SERVICE>107401</ns3:SERVICE><ns3:DOC_ID>c9c832a3-2684-4a8f-9105-c3452dc276c6</ns3:DOC_ID><ns3:PSO_DATE>2023-12-21T12:23:17.424</ns3:PSO_DATE><ns3:ssoId>1dd1fba9-d296-4def-a9a1-fd93800e49da</ns3:ssoId><ns3:SYSTEM>mkapidspp</ns3:SYSTEM></ns3:docHeader><ns2:CoordinateStatusMessage><ns2:CoordinateStatusDataMessage><ns2:ResponseDate>2023-12-21T12:23:17.424</ns2:ResponseDate><ns2:PlanDate>2023-12-28T17:00:00</ns2:PlanDate><ns2:Status><ns2:StatusCode>1050</ns2:StatusCode><ns2:StatusTitle>Запрос зарегистрирован</ns2:StatusTitle><ns2:StatusDate>2023-12-21T12:23:17.424</ns2:StatusDate></ns2:Status><ns2:Responsible><ns2:LastName>Автоматически</ns2:LastName><ns2:FirstName>Автоматически</ns2:FirstName><ns2:MiddleName>Автоматически</ns2:MiddleName><ns2:JobTitle>Автоматически</ns2:JobTitle></ns2:Responsible><ns2:Documents/><ns2:Note>Присвоен регистрационный № 423582 от 2023-12-21. Ваш запрос зарегистрирован. Срок рассмотрения запроса составит 7 рабочих дней.</ns2:Note><ns2:ServiceNumber>0001-9100120-107401-00000346/23</ns2:ServiceNumber><ns2:Department><ns2:Code xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/></ns2:Department></ns2:CoordinateStatusDataMessage></ns2:CoordinateStatusMessage></ns3:StatusForPGUV6_1>",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "8f46124e-1270-4532-bc6e-523a2ab796da",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  }
+]
