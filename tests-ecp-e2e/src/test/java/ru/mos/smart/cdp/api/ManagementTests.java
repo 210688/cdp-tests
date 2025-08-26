@@ -83,5 +83,20 @@ public class ManagementTests {
         String expectedResponse = readStringFromFile(getDocumentValue(responseFileKey));
         checkJsonEquality(checkMessage, expectedResponse, response);
     }
+
+    @Test
+    @AllureId("25364")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"USER-REG-REQUEST\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"USER-REG-REQUEST\"")
+    void getLogEntriesOfDocumentVirtualEntityOfCertainTypeUserRegRequest() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MANAGEMENT_LOG_RESPONSE"));
+        Response response = ManagementApiSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeUserRegRequest("USER-REG-REQUEST",
+                getDocumentValue("MANAGEMENT_LOG_ID"), "ASC", SC_OK);
+        checkJsonEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного" +
+                " типа \"USER-REG-REQUEST\"", expectedResponse, response);
+    }
 }
 
