@@ -42,7 +42,7 @@ test-base/filesForTemp/
 /null/
 
 # Игнорируем все .properties в проекте
-# *.properties
+*.properties
 
 # Разрешаем файлы в папке webConfig
 !src/test-base/src/main/resources/webConfig/*.properties
