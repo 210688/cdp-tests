@@ -119,8 +119,11 @@ public class MailTests {
     @Tags({@Tag("mail"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("positive")})
     @DisplayName("Получить документ заданного типа \"MAIL\" по идентификатору")
     @Description("Проверить, что получаем документ заданного типа \"MAIL\" по идентификатору")
-    void getDocumentOfTheSpecifiedTypeMailByIdentifier() {
-        MailSteps.getDocumentOfTheSpecifiedTypeMailByIdentifier("MAIL",
+    void getDocumentOfTheSpecifiedTypeMailByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MAIL_CRUD_FIND_ID_RESPONSE"));
+        Response response = MailSteps.getDocumentOfTheSpecifiedTypeMailByIdentifier("MAIL",
                 getDocumentValue("MAIL_CRUD_FIND_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документ заданного типа \"MAIL\" по идентификатору",
+                expectedResponse, response);
     }
 }
