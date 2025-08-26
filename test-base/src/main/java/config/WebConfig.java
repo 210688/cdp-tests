@@ -30,4 +30,7 @@ public interface WebConfig extends Config {
     String authorizationUrlCdpV2();
     @Key("main.page.url.cdpV2")
     String mainPageUrlCdpV2();
+
+    @Key("application.url")
+    String applicationUrl();
 }

@@ -65,7 +65,6 @@ public class ConfigHelper {
         return webConfig().formGfRegisterUrlCdp2();
     }
 
-
     public static String getWebSecureUrl() {
         return appconfig().webSecureUrl();
     }
@@ -75,7 +74,7 @@ public class ConfigHelper {
     }
 
     public static String getApplicationUrl() {
-        return appconfig().applicationUrl();
+        return webConfig().applicationUrl();
     }
 
     public static String getClientSecret() {
