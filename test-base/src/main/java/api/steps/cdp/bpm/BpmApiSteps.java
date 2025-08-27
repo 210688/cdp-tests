@@ -124,7 +124,7 @@ public class BpmApiSteps {
     public static Response getBpVersionsByBpDefinitionKey(int httpStatusCode) {
         return step("Получить версии БП", () -> {
             String endpoint = BPM_BP_DEFINITIONS_VERSIONS_INFO.getUrl();
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(endpoint)
                     .then()
                     .extract()
