@@ -271,7 +271,7 @@ public class AccessSteps {
         return step("Получить документы заданного типа \"REQUEST\" по массиву идентификаторов", () -> {
             String url = String.format("%s%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
             String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FETCH_REQUEST"));
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(requestBody)
                     .post(url)
                     .then()
