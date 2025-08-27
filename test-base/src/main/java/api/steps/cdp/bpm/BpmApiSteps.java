@@ -187,7 +187,7 @@ public class BpmApiSteps {
     public static Response getCurrentTaskIds(int httpStatusCode) {
         return step("Получить идентификаторы текущих задач", () -> {
             String endpoint = BPM_MY_TASKS_IDS.getUrl();
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(endpoint)
                     .then()
                     .extract()
