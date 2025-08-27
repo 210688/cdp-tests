@@ -631,7 +631,7 @@ public class CatalogSteps {
 
     public static Response getDescriptionOfDocumentTypeCatalogspec(int httpStatusCode) {
         return step("Получить описание типа документа \"CATALOGSPEC\" по модулю \"CATALOGS\"", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(CATALOGS_DOCUMENT_TYPES_CATALOGSPEC.getUrl())
                     .then()
                     .extract()
