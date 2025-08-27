@@ -792,7 +792,7 @@ public class CatalogSteps {
         return step("Получить документы заданного типа \"CATALOG\" по массиву идентификаторов", () -> {
             String url = String.format("%s/%s/", CATALOGS_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
             String requestBody = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FETCH_REQUEST"));
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(requestBody)
                     .post(url)
                     .then()
