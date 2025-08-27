@@ -493,7 +493,7 @@ public class CatalogSteps {
 
     public static Response getXsdSchemaBySchemaNamePublish(String xsdSchemaName, int httpStatusCode) {
         return step("Получить xsd-схему по имени схемы \"publish\"", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(CATALOGS_SCHEMA_BYXSD.getUrl() + xsdSchemaName)
                     .then()
                     .extract()
@@ -505,7 +505,7 @@ public class CatalogSteps {
 
     public static Response getXsdSchemaForDocumentTypeCatalog(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить xsd-схему по типу документа \"CATALOG\"", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(CATALOGS_SCHEMA_BY_DOCTYPE.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
@@ -548,7 +548,7 @@ public class CatalogSteps {
             String filePath = String.valueOf(getTempFileFromResource(getDocumentValue("CATALOGS_CRUD_FIND_REQUEST")));
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(requestBody)
                     .post(CATALOGS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode)
                     .then()
@@ -736,7 +736,7 @@ public class CatalogSteps {
     public static Response getJsonExampleBySchemaName(String xsdSchemaName, int httpStatusCode) {
         return step("Получить json-пример по имени схемы", () -> {
             String url = String.format("%s/", CATALOGS_SCHEMA_BY_XSD.getUrl() + xsdSchemaName);
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .extract()
