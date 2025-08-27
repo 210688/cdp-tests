@@ -242,7 +242,7 @@ public class AccessSteps {
 
     public static Response getListsOfUsersToGrantAccessRightsTo(String fio, int httpStatusCode) {
         return step("Получить списки пользователей для предоставления прав доступа", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST.getUrl() + fio)
                     .then()
                     .extract()
