@@ -749,7 +749,7 @@ public class CatalogSteps {
     public static Response getPublishingProcessAndPublishingResultDataById(String publishProcessId , int httpStatusCode) {
         return step("Получить данные процесса публикации и результата публикации по ид", () -> {
             String url = String.format("%s/%s/", CATALOGS_DATA_BUFF.getUrl(), publishProcessId);
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .extract()
