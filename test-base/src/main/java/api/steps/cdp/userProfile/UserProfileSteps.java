@@ -96,7 +96,7 @@ public class UserProfileSteps {
     public static void removeGroupUser(UserAccountGroups userGroupUser, int httpStatusCode) {
         String fullDn = userGroupUser.getDn();
         String str = fullDn.split(",")[0];
-        RequestSpecification requestSpecification = givenAuthUser();
+        RequestSpecification requestSpecification = givenServiceUser();
         step(format("Снять группу доступа пользователю %s", str), () -> {
             Response response = requestSpecification
                     .body(userGroupUser)
@@ -180,7 +180,7 @@ public class UserProfileSteps {
     public static void changeUserInformationInProfile(UserAttributes dataUserBody, int httpStatusCode) {
         String login = dataUserBody.getUid();
         step(format("Изменить данные пользователя %s в карточке ", login), () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(dataUserBody)
                     .post(MDM_EDIT_DATA_USER_ENDPOINT.getUrl())
                     .then()
@@ -191,7 +191,7 @@ public class UserProfileSteps {
 
     public static Response getListUserGroups(int httpStatusCode) {
         return (step("Получить список всех групп доступа", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(GET_GROUPS_FROM_LDAP.getUrl())
                     .then()
                     .extract().response();

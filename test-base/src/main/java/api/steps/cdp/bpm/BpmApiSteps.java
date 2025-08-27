@@ -174,7 +174,7 @@ public class BpmApiSteps {
     public static Response searchForBpByPartOfTheKeySysregLibsReturnsTheLatestVersions(String processDefinitionKeyLike, int httpStatusCode) {
         return step("Поиск БП по части ключа \"sysreg_Libs\" (возвращает последние версии)", () -> {
             String endpoint = BPM_BP_DEFINITIONS_QUERY.getUrl() + processDefinitionKeyLike + "&suppressErrors=true";
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(endpoint)
                     .then()
                     .extract()
