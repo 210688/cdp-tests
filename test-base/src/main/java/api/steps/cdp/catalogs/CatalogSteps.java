@@ -605,7 +605,7 @@ public class CatalogSteps {
 
     public static Response getDescriptionAllTypesOfDocumentsCatalogs(int httpStatusCode) {
         return step("Получить описание всех типов документов \"CATALOG\",\"SOURCE\",\"DICTIONARY\",\"PUBLISH\",\"CATALOGSPEC\" модуля \"CATALOGS\"", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(CATALOGS_DOCUMENT_TYPES_ALL.getUrl())
                     .then()
                     .extract()
