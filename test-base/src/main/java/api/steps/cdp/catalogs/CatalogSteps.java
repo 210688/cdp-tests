@@ -723,7 +723,7 @@ public class CatalogSteps {
     public static Response getXsdSchemaDescriptionInJsonFormatByDocumentType(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить описание xsd-схемы в json-формате по типу документа", () -> {
             String url = String.format("%s/", CATALOGS_SCHEMA_JSON_REPRESENTATION.getUrl() + anyDocumentTypeCode);
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(url)
                     .then()
                     .extract()
