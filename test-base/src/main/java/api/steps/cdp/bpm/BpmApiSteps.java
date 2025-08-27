@@ -226,7 +226,7 @@ public class BpmApiSteps {
     public static Response getAvailableEventHandlersInServiceTasks(int httpStatusCode) {
         return step("Получить доступные обработчиков событий в сервисных задачах", () -> {
             String endpoint = BPM_JAVA_DELEGATE_LISTENERS.getUrl();
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(endpoint)
                     .then()
                     .extract()
