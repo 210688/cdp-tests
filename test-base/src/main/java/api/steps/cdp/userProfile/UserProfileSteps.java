@@ -214,11 +214,12 @@ public class UserProfileSteps {
 
     public static MessageErrorUserRegistration errorMessageCreateUser(UserAttributes registrationAttributes, int httpStatusCode) {
         return (step("Зарегистрировать пользователя", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(registrationAttributes)
                     .post(MDM_SAVE_USER.getUrl())
                     .then()
-                    .extract().response();
+                    .extract().
+                    response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return (response.as(MessageErrorUserRegistration.class));
         }));
