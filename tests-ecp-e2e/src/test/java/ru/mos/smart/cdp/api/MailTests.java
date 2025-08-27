@@ -107,7 +107,7 @@ public class MailTests {
     @Description("Проверить, что получаем документ заданного типа \"MAIL\" по массиву идентификаторов")
     void getDocumentOfTheSpecifiedTypeMailByAnArrayOfIdentifiers() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MAIL_CRUD_FETCH_RESPONSE"));
-        Response response = MailSteps.getDocumentOfTheSpecifiedTypeMailByAnArrayOfIdentifiers("MAIL", SC_OK);
+        Response response = MailSteps.getDocumentOfTheSpecifiedTypeMailByAnArrayOfIdentifiers("MAIL!", SC_OK);
         checkJsonEquality("Проверить, что получаем документ заданного типа \"MAIL\" по массиву идентификаторов",
                 expectedResponse, response);
     }
@@ -122,7 +122,7 @@ public class MailTests {
     void getDocumentOfTheSpecifiedTypeMailByIdentifier() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MAIL_CRUD_FIND_ID_RESPONSE"));
         Response response = MailSteps.getDocumentOfTheSpecifiedTypeMailByIdentifier("MAIL",
-                getDocumentValue("MAIL_CRUD_FIND_ID!"), SC_OK);
+                getDocumentValue("MAIL_CRUD_FIND_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ заданного типа \"MAIL\" по идентификатору",
                 expectedResponse, response);
     }
