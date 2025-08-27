@@ -53,7 +53,7 @@ public class AccessSteps {
 
     public static RolesListItem[] getListsOfRoles(String roleName, int httpStatusCode) {
         return step("Получить списки ролей для предоставления прав доступа", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(ROLES_LIST.getUrl() + roleName)
                     .then()
                     .extract()
