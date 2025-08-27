@@ -322,7 +322,7 @@ public class CatalogSteps {
                                                                                      int httpStatusCode) {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_15"));
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestMessage)
                     .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
@@ -337,7 +337,7 @@ public class CatalogSteps {
                                                                                      int httpStatusCode) {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_20"));
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestMessage)
                     .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
@@ -465,7 +465,7 @@ public class CatalogSteps {
                                                                                     int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"CATALOGSPEC\" через JSON Patch (частичное) Patch", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_20"));
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestMessage)
                     .patch(CATALOGS_CRUD_PATCH_ID_PATCH.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
@@ -480,7 +480,7 @@ public class CatalogSteps {
                                                                                     int httpStatusCode) {
         return step("Обновить данные документа заданного типа \"CATALOGSPEC\" через JSON Patch (частичное) Patch", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_REQUEST_15"));
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestMessage)
                     .patch(CATALOGS_CRUD_PATCH_ID_PATCH.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
@@ -493,7 +493,7 @@ public class CatalogSteps {
 
     public static Response getXsdSchemaBySchemaNamePublish(String xsdSchemaName, int httpStatusCode) {
         return step("Получить xsd-схему по имени схемы \"publish\"", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(CATALOGS_SCHEMA_BYXSD.getUrl() + xsdSchemaName)
                     .then()
                     .extract()
@@ -532,7 +532,7 @@ public class CatalogSteps {
             String filePath = String.valueOf(getTempFileFromResource(getDocumentValue("CATALOGS_CRUD_FIND_REQUEST")));
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestBody)
                     .post(CATALOGS_CRUD_FIND.getUrl() + anyDocumentTypeCode)
                     .then()
@@ -548,7 +548,7 @@ public class CatalogSteps {
             String filePath = String.valueOf(getTempFileFromResource(getDocumentValue("CATALOGS_CRUD_FIND_REQUEST")));
             File requestMessage = new File(filePath);
             String requestBody = Files.readString(requestMessage.toPath());
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestBody)
                     .post(CATALOGS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode)
                     .then()
@@ -562,7 +562,7 @@ public class CatalogSteps {
     public static CatalogAttributs updateDocumentOfSpecifiedTypeDictionaryFull(CatalogAttributs attributsCatalog, String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить документ заданного типа \"DICTIONARY\" (полное)", () -> {
             String url = String.format("%s/%s/%s?flagReindex=true&skipUnchanged=false", CATALOGS_CRUD_UPDATE.getUrl(), anyDocumentTypeCode, id);
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(attributsCatalog)
                     .put(url)
                     .then()
@@ -736,7 +736,7 @@ public class CatalogSteps {
     public static Response getJsonExampleBySchemaName(String xsdSchemaName, int httpStatusCode) {
         return step("Получить json-пример по имени схемы", () -> {
             String url = String.format("%s/", CATALOGS_SCHEMA_BY_XSD.getUrl() + xsdSchemaName);
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(url)
                     .then()
                     .extract()
