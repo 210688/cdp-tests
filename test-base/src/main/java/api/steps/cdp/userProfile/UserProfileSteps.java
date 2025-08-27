@@ -202,7 +202,7 @@ public class UserProfileSteps {
 
     public static void createUser(UserAttributes registrationAttributes, int httpStatusCode) {
         step("Зарегистрировать пользователя", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(registrationAttributes)
                     .post(MDM_SAVE_USER.getUrl())
                     .then()
