@@ -505,7 +505,7 @@ public class CatalogSteps {
 
     public static Response getXsdSchemaForDocumentTypeCatalog(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить xsd-схему по типу документа \"CATALOG\"", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(CATALOGS_SCHEMA_BY_DOCTYPE.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
