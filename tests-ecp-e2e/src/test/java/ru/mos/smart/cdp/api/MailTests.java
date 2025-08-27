@@ -122,7 +122,7 @@ public class MailTests {
     void getDocumentOfTheSpecifiedTypeMailByIdentifier() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MAIL_CRUD_FIND_ID_RESPONSE"));
         Response response = MailSteps.getDocumentOfTheSpecifiedTypeMailByIdentifier("MAIL",
-                getDocumentValue("MAIL_CRUD_FIND_ID"), SC_OK);
+                getDocumentValue("MAIL_CRUD_FIND_ID!"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ заданного типа \"MAIL\" по идентификатору",
                 expectedResponse, response);
     }
