@@ -777,7 +777,7 @@ public class CatalogSteps {
                                                                                             int httpStatusCode) {
         return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в catalogs", () -> {
             String url = String.format("%s/%s/%s/%s/", CATALOGS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .extract()
