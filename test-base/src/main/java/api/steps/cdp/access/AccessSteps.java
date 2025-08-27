@@ -230,7 +230,7 @@ public class AccessSteps {
 
     public static Response getDescriptionOfDocumentTypeAccess (int httpStatusCode) {
         return step("Получить описание типа документа \"REQUEST\" по сервису \"ACCESS\"", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(ACCESS_DOCUMENT_TYPES_REQUEST.getUrl())
                     .then()
                     .extract()
