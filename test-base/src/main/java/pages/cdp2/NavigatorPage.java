@@ -6,6 +6,9 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import utils.testBase.Cdp2TestBaseForPages;
 
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.concurrent.TimeUnit;
 
 import static com.codeborne.selenide.Condition.*;
@@ -36,18 +39,29 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             backToNavigationPageButton = $("button.sidebar__navigate"),
             applyFoundButtonInSearchMenu = $(byText("Применить найденные")),
             formAddingOppText = $(".bs-text-ex__h3"),
-
-            nameOfProcessField = $x ("//p[contains(text(), 'Наименование процесса*')]" +
-                    "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
+            nameOfProcessField = $x("//p[contains(text(), 'Наименование процесса*')]" +
+            "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
+            nameOfTaskField = $x("//p[contains(text(), 'Наименование задачи*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
+            numberOfPerformanceField = $x("//p[contains(text(), 'Количество исполнителей*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
             descriptionOfProcessField = $x("//p[contains(text(), 'Описание процесса*')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//textarea[@placeholder='Введите значение']"),
+            descriptionOfTaskField = $x("//p[contains(text(), 'Описание задачи')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-start')]//textarea[@placeholder='Введите значение']"),
+            plannedDurationField = $x("//p[contains(text(), 'Планируемая длительность*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
+            taskIdInProcessDiagramField = $x("//p[contains(text(), 'ID задачи на схеме процесса (из Camunda)*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
+            taskFormCodeField = $x("//p[contains(text(), 'Код формы задачи*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
             descriptionOfResultField = $x("//p[contains(text(), 'Описание результата*')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//textarea[@placeholder='Введите значение']"),
             listOfRegulatoryLegalActsField = $x("//p[contains(text(), 'Перечень нормативных правовых актов, регулирующих исполнение процесса')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//textarea[@placeholder='Введите значение']"),
-            processExecutionTimeField = $x ("//p[contains(text(), 'Cроки исполнения процесса')]" +
+            processExecutionTimeField = $x("//p[contains(text(), 'Cроки исполнения процесса')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
-            idVersionOfProcessField = $x ("//p[contains(text(), 'Идентификатор версии процесса (схемы из Camunda)*')]" +
+            idVersionOfProcessField = $x("//p[contains(text(), 'Идентификатор версии процесса (схемы из Camunda)*')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
             associatedGuGfField = $$("div").filterBy(Condition.text("Связанная ГУ/ГФ"))
                     .first()
@@ -87,14 +101,28 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                     .$$("a")
                     .findBy(Condition.text("Выберите значение")),
             chooseStatusOfProcess = $(byText("Активен")),
+            typeOfAssignOfPerformerField = $$("div").filterBy(Condition.text("Тип назначения исполнителя*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            selectFromListTypeOfAssignOfPerformer = $(byText("Выбор из списка")),
+            launchInitiatorTypeOfAssignOfPerformer = $(byText("Инициатор запуска")),
             manualLaunchOfActionCheckbox = $("input.formly-checkbox__control"),
+            useGeneralRuleForCalculatingDeadlinesCheckbox = $("input.formly-checkbox__control", 1),
             addOrChangeProcessButton = $(byText("Добавить/изменить процесс")),
+            addOrChangeTaskButton = $("button.btn-type-basic"),
+            selectorOfActions = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
+            versionOfProcess = $("label.bs-text-ex__descr"),
+            creatingDateOfProcess = $("label.bs-text-ex__descr", 1),
+            informationAboutTasksOfProcessBlock = $("h4.expander__title"),
+            nameOfFirstCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №1']"),
+            nameOfSecondCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №2']"),
+            completeThePublicationProcessButton = $(byText("Завершить публикацию процесса")),
             welcomeMessage = $("h1.home__title");
 
-    private static final ElementsCollection
-    sortRealIdButton = $$("span.ag-icon-menu");
 
     static String valueOfDescriptionOfProcess;
+    static String valueOfDescriptionOfTask;
     static String valueOfDescriptionOfResult;
     static String valueOfListOfRegulatoryLegalActs;
 
@@ -117,12 +145,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         searchField.should(exist);
         return this;
     }
+
     @Step("Возврат на страницу навигации")
     public NavigatorPage backOnNavigatorSearchPage() {
         backToNavigationPageButton.click();
         searchField.should(exist);
         return this;
     }
+
     @Step("Ввести в поле поиска \"Найти объекты\" значение '{dictCode}'")
     public NavigatorPage searchInNavigatorTree(String dictCode) {
         searchField.clear();
@@ -170,50 +200,110 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         nameOfCreatedGuInDict.shouldNot(exist);
         return this;
     }
+
     @Step("Проверить название заголовка формы 'Добавление/изменение процесса '")
     public NavigatorPage shouldVisibleFormAddingOpp() {
         formAddingOppText.shouldHave(text("Добавление/изменение процесса"));
         return this;
     }
+
     @Step("Ввести в поле 'Наименование процесса' наименование 'Процесс для автотестов'")
     public NavigatorPage enterNameOfProcess() {
         nameOfProcessField.setValue(valuesOfProcess.getNameOfProcess());
         return this;
     }
+
+    @Step("Ввести в поле 'Наименование задачи' наименование '{taskName}'")
+    public NavigatorPage enterNameOfTask(String taskName) {
+        nameOfTaskField.setValue(taskName);
+        return this;
+    }
+
     @Step("Ввести в поле 'Описание процесса' тестовое значение")
     public NavigatorPage enterDescriptionOfProcess() {
         valueOfDescriptionOfProcess = valuesOfProcess.getDescriptionOfProcess();
         descriptionOfProcessField.setValue(valueOfDescriptionOfProcess);
         return this;
     }
+
+    @Step("Ввести в поле 'Описание задачи' тестовое значение")
+    public NavigatorPage enterDescriptionOfTask() {
+        valueOfDescriptionOfTask = valuesOfProcess.getDescriptionOfTask();
+        descriptionOfTaskField.setValue(valueOfDescriptionOfTask);
+        return this;
+    }
+
+    @Step("Ввести в поле 'Количество исполнителей' тестовое значение")
+    public NavigatorPage enterNumberOfPerformance() {
+        numberOfPerformanceField.setValue(valuesOfProcess.getNumberOfPerformance());
+        return this;
+    }
+
     @Step("Ввести в поле 'Описание результата' тестовое значение")
     public NavigatorPage enterDescriptionOfResult() {
         valueOfDescriptionOfResult = valuesOfProcess.getDescriptionOfResult();
         descriptionOfResultField.setValue(valueOfDescriptionOfResult);
         return this;
     }
+
     @Step("Ввести в поле 'Перечень нормативных правовых актов, регулирующих исполнение процесса' тестовое значение")
     public NavigatorPage enterListOfRegulatoryLegalActs() {
         valueOfListOfRegulatoryLegalActs = valuesOfProcess.getListOfRegulatoryLegalActs();
         listOfRegulatoryLegalActsField.setValue(valueOfListOfRegulatoryLegalActs);
         return this;
     }
+
     @Step("Ввести в поле 'Cроки исполнения процесса (количество дней)' значение '7'")
     public NavigatorPage enterProcessExecutionTime() {
         processExecutionTimeField.setValue(valuesOfProcess.getProcessExecutionTime());
         return this;
     }
+
+    @Step("Ввести в поле 'Планируемая длительность' значение '1'")
+    public NavigatorPage enterPlannedDuration() {
+        plannedDurationField.setValue(valuesOfProcess.getPlannedDuration());
+        return this;
+    }
+
     @Step("Ввести в поле 'Идентификатор версии процесса (схемы из Camunda)*' значение из справочника 'Definitions'")
     public NavigatorPage enterIdVersionOfProcess() {
         idVersionOfProcessField.setValue(deployId);
         return this;
     }
+
+    @Step("Ввести в поле 'ID задачи на схеме процесса (из Camunda)' значение '{taskId}'")
+    public NavigatorPage enterTaskIdInProcessDiagram(String taskId) {
+        taskIdInProcessDiagramField.setValue(taskId);
+        return this;
+    }
+
+    @Step("Ввести в поле 'Код формы задачи' значение '{taskFormCode}'")
+    public NavigatorPage enterTaskFormCode(String taskFormCode) {
+        taskFormCodeField.setValue(taskFormCode);
+        return this;
+    }
+
     @Step("Выбрать в поле 'Связанная ГУ/ГФ' значение 'Госфункция'")
     public NavigatorPage enterAssociatedGuGfField() {
         associatedGuGfField.click();
         chooseAssociatedGuGf.click();
         return this;
     }
+
+    @Step("Выбрать в поле 'Тип назначения исполнителя' значение 'Выбор из списка'")
+    public NavigatorPage enterSelectFromListTypeOfAssignOfPerformer() {
+        typeOfAssignOfPerformerField.click();
+        selectFromListTypeOfAssignOfPerformer.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Тип назначения исполнителя' значение 'Инициатор запуска'")
+    public NavigatorPage enterLaunchInitiatorTypeOfAssignOfPerformer() {
+        typeOfAssignOfPerformerField.click();
+        launchInitiatorTypeOfAssignOfPerformer.click();
+        return this;
+    }
+
     @Step("Выбрать в поле 'Связанная госфункция' созданную госфункцию 'Госфункция для автотестов'")
     public NavigatorPage enterAssociatedGfField() {
         associatedGfField.click();
@@ -221,6 +311,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         associatedGfField.click();
         return this;
     }
+
     @Step("Выбрать в поле 'Ответственные организации*' значение 'Главархив Москвы'")
     public NavigatorPage enterResponsibleOrganizationsField() {
         responsibleOrganizationsField.click();
@@ -228,6 +319,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         responsibleOrganizationsField.click();
         return this;
     }
+
     @Step("Выбрать в поле 'Владелец процесса*' 3 тестовые учетные записи с ролями 'Ответственный за БП', 'Оператор системы ДИТ', 'Эксплуатирующая организация (ЭО)'")
     public NavigatorPage enterProcessOwnerField() {
         processOwnerField.click();
@@ -240,32 +332,89 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         processOwnerField.click();
         return this;
     }
+
     @Step("Выбрать в поле 'Информационная система' значение 'ОАСИ Москомархитектуры'")
     public NavigatorPage enterInformationSystemField() {
         informationSystemField.click();
         chooseInformationSystem.click();
         return this;
     }
+
     @Step("Выбрать в поле 'Иконка*' значение 'Автомобиль, салатовый фон'")
     public NavigatorPage enterIconField() {
         iconField.click();
         chooseIcon.click();
         return this;
     }
+
     @Step("Выбрать в поле 'Статус процесса*' значение 'Активен'")
     public NavigatorPage setStatusOfProcess() {
         statusOfProcessField.click();
         chooseStatusOfProcess.click();
         return this;
     }
+
     @Step("Активировать чекбокс 'Возможность запускается вручную'")
     public NavigatorPage activateCheckboxOfManualLaunch() {
         manualLaunchOfActionCheckbox.click();
         return this;
     }
+    @Step("Активировать чекбокс 'Используется общее правило расчета дедлайнов'")
+    public NavigatorPage activateCheckboxOfGeneralRuleForCalculatingDeadlines() {
+        useGeneralRuleForCalculatingDeadlinesCheckbox.click();
+        return this;
+    }
+
     @Step("Нажать на кнопку 'Добавить/изменить процесс' для создания возможности")
     public NavigatorPage clickAddingChangeProcessButton() {
         addOrChangeProcessButton.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Добавить/изменить задачу' для создания задачи")
+    public NavigatorPage clickAddOrChangeTaskButton() {
+        addOrChangeTaskButton.shouldNotHave(attribute("disabled"));
+        addOrChangeTaskButton.click();
+        return this;
+    }
+
+    @Step("Проверить создание возможности 'Процесс для автотестов' на форме 'Добавление/изменение процесса'")
+    public NavigatorPage checkOfCreateAction() {
+        selectorOfActions
+                .shouldHave(text(valuesOfProcess.getNameOfProcess()))
+                .shouldBe(visible);
+        checkVersionAndDateOfCreateAction();
+        checkAppearanceBlockOfInformationAboutTasksOfProcess();
+        return this;
+    }
+    @Step("Проверить создание первой задачи 'Задача для автотестов №1' на форме 'Добавление/изменение процесса'")
+    public NavigatorPage checkOfCreateFirstTask() {
+        nameOfFirstCreatedTaskInListOfTasks.shouldBe(visible,ofSeconds(10));
+        return this;
+    }
+    @Step("Проверить создание второй задачи 'Задача для автотестов №2' на форме 'Добавление/изменение процесса'")
+    public NavigatorPage checkOfCreateSecondTask() {
+        nameOfSecondCreatedTaskInListOfTasks.shouldBe(visible,ofSeconds(10));
+        return this;
+    }
+
+    @Step("Проверить отображение номера версии и даты создания версии")
+    public NavigatorPage checkVersionAndDateOfCreateAction() {
+        String actualDate = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+        versionOfProcess.shouldHave(text(valuesOfProcess.getVersionOfCreatedProcess()));
+        creatingDateOfProcess.shouldHave(text(" Дата создания версии: " + actualDate));
+        return this;
+    }
+
+    @Step("Проверить появление блока 'Информация о задачах процесса'")
+    public NavigatorPage checkAppearanceBlockOfInformationAboutTasksOfProcess() {
+        informationAboutTasksOfProcessBlock.shouldHave(text(valuesOfProcess.getInformationAboutTasksOfProcess()));
+        return this;
+    }
+
+    @Step("Проверить появление кнопки 'Завершить публикацию процесса'")
+    public NavigatorPage checkExistButtonOfCompleteThePublicationProcess() {
+        completeThePublicationProcessButton.should(exist);
         return this;
     }
 
@@ -304,12 +453,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         applyFoundButtonInSearchMenu.click();
         //SelenideElement createdProcessInDict = $(".cellDiv").$(byTitle(deployId));
         SelenideElement createdProcessInDict = $(byText(deployId));
-        createdProcessInDict.should(exist,ofSeconds(5));
+        createdProcessInDict.should(exist, ofSeconds(5));
         /*processIdLocator = String.format("div[title='%s']",deployId);
         SelenideElement createdProcessInDict = $(processIdLocator);//Идентификатор версии процесса: process_febr:27:d107f81f-7d63-11f0-9808-3a10b83bf867
         createdProcessInDict.should(exist,ofSeconds(5));*/
         return this;
     }
+
     @Step("Заполнение полей и создание процесса \"Процесс для автотестов\" на форме \"Добавление/изменение процесса\"")
     public NavigatorPage createTestProcess() {
         enterNameOfProcess()
@@ -325,12 +475,37 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                 .enterInformationSystemField()
                 .enterIconField()
                 .setStatusOfProcess()
-                .activateCheckboxOfManualLaunch();
-                //.clickAddingChangeProcessButton();
+                .activateCheckboxOfManualLaunch()
+                .clickAddingChangeProcessButton();
         return this;
     }
 
-
+    @Step("Заполнение полей и создание первой задачи на форме 'Добавление/изменение процесса'")
+    public NavigatorPage createFirstTask() {
+        enterNameOfTask(valuesOfProcess.getNameOfTask1())
+                .enterDescriptionOfTask()
+                .enterNumberOfPerformance()
+                .enterSelectFromListTypeOfAssignOfPerformer()
+                .enterPlannedDuration()
+                .activateCheckboxOfGeneralRuleForCalculatingDeadlines()
+                .enterTaskIdInProcessDiagram(valuesOfProcess.getIdInProcessDiagramForTask1())
+                .enterTaskFormCode(valuesOfProcess.getTaskFormCodeForTask1())
+                .clickAddOrChangeTaskButton();
+        return this;
+    }
+    @Step("Заполнение полей и создание второй задачи на форме 'Добавление/изменение процесса'")
+    public NavigatorPage createSecondTask() {
+        enterNameOfTask(valuesOfProcess.getNameOfTask2())
+                .enterDescriptionOfTask()
+                .enterNumberOfPerformance()
+                .enterSelectFromListTypeOfAssignOfPerformer()
+                .enterPlannedDuration()
+                .activateCheckboxOfGeneralRuleForCalculatingDeadlines()
+                .enterTaskIdInProcessDiagram(valuesOfProcess.getIdInProcessDiagramForTask2())
+                .enterTaskFormCode(valuesOfProcess.getTaskFormCodeForTask2())
+                .clickAddOrChangeTaskButton();
+        return this;
+    }
 
 
 }

@@ -270,7 +270,12 @@ public class CdpTests extends Cdp2TestBase {
                 .searchInNavigatorTree(String.valueOf(FORM_ADDING_OPP))
                 .openDictInSearchResult(String.valueOf(FORM_ADDING_OPP_NAME))
                 .shouldVisibleFormAddingOpp()
-                .createTestProcess();
-
+                .createTestProcess()
+                .checkOfCreateAction()
+                .createFirstTask()
+                .checkOfCreateFirstTask()
+                .createSecondTask()
+                .checkOfCreateSecondTask()
+                .checkExistButtonOfCompleteThePublicationProcess();
     }
 }
