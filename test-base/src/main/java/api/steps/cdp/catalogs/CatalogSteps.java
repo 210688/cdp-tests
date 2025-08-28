@@ -646,6 +646,7 @@ public class CatalogSteps {
         return step("Получить информацию обо всех непустых каталогах", () -> {
             String url = CATALOGS_NOEMPTY.getUrl();
             Response response = givenServiceUser()
+                    .header("Host", "smart.stage-dc-cloud2.passport.local")
                     .get(url)
                     .then()
                     .extract()
@@ -659,6 +660,7 @@ public class CatalogSteps {
         return step("Получить информацию о непустых каталогах по коду источника", () -> {
             String url = String.format("%s/%s/", CATALOGS_NOEMPTY.getUrl(), sourceCode);
             Response response = givenServiceUser()
+                    .header("Host", "smart.stage-dc-cloud2.passport.local")
                     .get(url)
                     .then()
                     .extract()
@@ -738,6 +740,7 @@ public class CatalogSteps {
         return step("Получить json-пример по имени схемы", () -> {
             String url = String.format("%s/", CATALOGS_SCHEMA_BY_XSD.getUrl() + xsdSchemaName);
             Response response = givenAuthUser()
+                    .header("Host", "smart.stage-dc-cloud2.passport.local")
                     .get(url)
                     .then()
                     .extract()

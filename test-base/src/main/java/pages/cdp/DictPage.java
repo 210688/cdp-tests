@@ -433,8 +433,13 @@ public class DictPage {
 
     @Step("Очистить поле \"Наименование справочника\"")
     public DictPage clearFieldNameOfTheDirectory() {
-        nameOfTheDirectory.clear();
-        sleep(10000);
+        nameOfTheDirectory.val("");
+        return this;
+    }
+
+    @Step("Проверить, что в поле \"Ник справочника\" присутствует значение")
+    public DictPage checkFillFieldNameofDictionary(String originalNickValue) {
+        nickDictionary.shouldNotHave(value(originalNickValue), defaultTimeout());
         return this;
     }
 
@@ -470,8 +475,9 @@ public class DictPage {
     }
 
     @Step("Проверить сообщение: {error}")
-    public void checkErrorMessage(String error) {
+    public DictPage checkErrorMessage(String error) {
         typeError.shouldHave(text(error));
+        return this;
     }
 
     @Step("Проверить сообщение: {error}")
