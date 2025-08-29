@@ -3,6 +3,7 @@ package pages.cdp2;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
+import utils.testBase.Cdp2TestBaseForPages;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
@@ -11,7 +12,7 @@ import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 
-public class FormActionsPage {
+public class FormActionsPage extends Cdp2TestBaseForPages {
     private static final SelenideElement
             registersBlock = $(".ag-center-cols-clipper"),
             favouriteRegistersBlockOfActionsPage = $((".ag-center-cols-clipper"),1),
@@ -30,6 +31,7 @@ public class FormActionsPage {
             navigationChainInActionCard = $(byText("Карточка возможности")),
             publicateNewsAction = $("div[title=' Опубликовать новость']"),
             changeNewsAction = $("div[title=' Изменить новость']"),
+            createdAction = $("div[title=' Процесс для автотестов']"),
             filterButton = $("button.btn-type-text"),
             resetButton = $(byText("Сбросить")),
             confirmFiltrationButton = $("button.btn-type-main");
@@ -104,6 +106,16 @@ public class FormActionsPage {
 
     public int countFavouriteInBlock(SelenideElement block, String favourite) {
         return block.$$(favourite).size();
+    }
+    @Step("Открыть созданную возможность в реестре 'Возможности'")
+    public FormActionsPage openCreatedActionInActionsPage() {
+        openFormActionsPage();
+        titleOfActionsPage.shouldHave(text(ACTIONS.toString()), ofSeconds(5));
+        filterButton.shouldBe(visible).click();
+        filterFieldInput.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
+        confirmFiltrationButton.click();
+        createdAction.shouldBe(visible,ofSeconds(5)).click();
+        return this;
     }
 
 }

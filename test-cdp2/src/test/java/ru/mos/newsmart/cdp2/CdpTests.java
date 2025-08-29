@@ -277,5 +277,7 @@ public class CdpTests extends Cdp2TestBase {
                 .createSecondTask()
                 .checkOfCreateSecondTask()
                 .checkExistButtonOfCompleteThePublicationProcess();
+        formActionsPage
+                .openCreatedActionInActionsPage();
     }
 }
