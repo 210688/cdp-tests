@@ -35,7 +35,6 @@ public class DssSignApiSteps {
     public static DssSignProfile getSignUser(int httpStatusCode) {
         return (step("Получить данные из профиля пользователя для подписи", () -> {
             Response response = givenServiceUser()
-                    .header("Host", "smart.stage-dc-cloud2.passport.local")
                     .get(DSSSIGN_ENDPOINT.getUrl() + "api/v1/profile")
                     .then()
                     .log().all()
@@ -253,7 +252,6 @@ public class DssSignApiSteps {
     public static Response mySignatureProfile(int httpStatusCode) {
         return step("Мой профиль для подписи", () -> {
             Response response = givenServiceUser()
-                    .header("Host", "smart.stage-dc-cloud2.passport.local")
                     .get(DSSSIGN_API_V1_PROFILE.getUrl())
                     .then()
                     .extract()

@@ -82,15 +82,9 @@ public class DictPage {
         switchTo().window(1);
     }
 
-/*    @Step("Проверить загрузку страницы справочников")
-    public DictPage checkDictsPageLoad(Sidebar dicts) {
-        $("h2").shouldHave(text(dicts.value()), Duration.defaultTimeout());
-        return this;
-    }*/
-
     @Step("Проверить загрузку страницы справочников")
     public DictPage checkDictsPageLoad() {
-        $(".table-responsive").shouldBe(visible, Duration.ofSeconds(65));
+        $(".table-responsive").shouldBe(visible, defaultTimeout());
         return this;
     }
 
@@ -147,6 +141,12 @@ public class DictPage {
     @Step("Найти справочник \"{dictCode}\" по его коду")
     public DictPage searchDictCode(Dicts dictCode) {
         searchDictCode.val(dictCode.getName());
+        return this;
+    }
+
+    @Step("Найти справочник \"{dictCode}\" по его коду")
+    public DictPage searchDictCode1(String dictCode) {
+        searchDictCode.val(dictCode);
         return this;
     }
 

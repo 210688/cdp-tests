@@ -599,9 +599,9 @@ public class DocumentValueProvider {
         preProdValues.put("MAIL_DOCUMENT_TYPES_RESPONSE", "filesForTests/mail/mail_document_types/response.json");
         preProdValues.put("ERHNM_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/erknm/erknm_document_types_all/response.json");
         preProdValues.put("BPM_BP_DEFINITIONS_PREFIXES_RELOAD_RESPONSE", "filesForTests/bpm/bpm_definitions_prefixes/preprod/response.json");
-        preProdValues.put("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID", "fafd67c8-6a3a-420c-bbe6-7dd8d83ffd59");
+        preProdValues.put("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID", "5d06897b-0534-41a5-92ef-f0568eb27f26");
         preProdValues.put("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM", "OASI");
-        preProdValues.put("FILESTORE_V2_FILES_SYSTEM_CODE_ID", "09f58093-5b51-4512-a774-5e9733cbf1a4");
+        preProdValues.put("FILESTORE_V2_FILES_SYSTEM_CODE_ID", "639e851f-7aa8-440b-880b-7de11451afbc");
         preProdValues.put("MDM_API_V1_USERS_GROUPS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_groups/response.json");
         preProdValues.put("MDM_API_V1_USERS_GROUP_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_group/response.json");
         preProdValues.put("ORGPROFILE_CRUD_FIND_REQUEST", "filesForTests/orgprofile/crud_find/request/preprod/request.json");
