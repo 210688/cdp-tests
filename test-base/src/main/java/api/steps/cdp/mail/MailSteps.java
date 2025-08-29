@@ -5,6 +5,7 @@ import models.cdp.mail.MailData;
 import models.cdp.mail.MailModel;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.AddressesEndpoint.ADDRESSES_CRUD_FETCH;
 import static data.endpoints.Endpoints.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -148,6 +149,21 @@ public class MailSteps {
         return step("Получить описание типа документа \"MAIL\" по сервису \"MAIL\"", () -> {
             Response response = givenServiceUser()
                     .get(MAIL_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDocumentOfTheSpecifiedTypeMailByAnArrayOfIdentifiers(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить документ заданного типа \"MAIL\" по массиву идентификаторов", () -> {
+            String url = String.format("%s/%s/", MAIL_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("MAIL_CRUD_FETCH_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
                     .then()
                     .extract()
                     .response();

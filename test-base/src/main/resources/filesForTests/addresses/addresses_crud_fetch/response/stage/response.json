@@ -1,0 +1,29 @@
+[
+  {
+    "id": "0002b9c0-47fc-4245-b3e3-ed68153e159f",
+    "building": {
+      "documentId": "0002b9c0-47fc-4245-b3e3-ed68153e159f",
+      "unom": "296",
+      "use": "многоквартирный дом",
+      "wallMaterial": "из железобетонных сегментов",
+      "floor": 12,
+      "constructionYear": 1968,
+      "wearRate": 23,
+      "areaObject": 3638,
+      "livingApartment": 84,
+      "livingRoom": 156
+    }
+  },
+  {
+    "id": "0002eaa8-f821-4bad-9da6-cd5186ab7d76",
+    "building": {
+      "documentId": "0002eaa8-f821-4bad-9da6-cd5186ab7d76",
+      "unom": "3900588",
+      "use": "автозаправочная станция",
+      "wallMaterial": "из железобетонных сегментов",
+      "floor": 1,
+      "constructionYear": 1995,
+      "wearRate": 0
+    }
+  }
+]

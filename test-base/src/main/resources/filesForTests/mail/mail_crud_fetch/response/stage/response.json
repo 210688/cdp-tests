@@ -1,0 +1,25 @@
+[
+  {
+    "id": "0001f827-c508-4001-9b01-0a923ae26431",
+    "mail": {
+      "documentId": "0001f827-c508-4001-9b01-0a923ae26431",
+      "dateSend": "2021-11-29T08:16:35.599",
+      "username": "noreply-stage@smart.mos.ru",
+      "mailTo": "fyrsovaau@comfortsoft.ru",
+      "title": "Поступление положительного заключения экспертизы",
+      "systemCode": "UGD",
+      "subsystemCode": "UGD_PS"
+    }
+  },
+  {
+    "id": "00020246-4c10-4eda-b49b-9fa533a4a9fd",
+    "mail": {
+      "documentId": "00020246-4c10-4eda-b49b-9fa533a4a9fd",
+      "dateSend": "2021-04-09T17:52:31.783",
+      "mailTo": "KhizhnyakovAK@refactorx.ru;debug@refactorx.ru;dmitrievayv@refactorx.ru;bortnikovaoy@refactorx.ru",
+      "title": "ПМТ-ИНВ-0513-2021 () Публикация заключения. Для проверки MKAEOO-1470 - 410",
+      "systemCode": "OASIRX",
+      "subsystemCode": "OASIRX_EOO"
+    }
+  }
+]

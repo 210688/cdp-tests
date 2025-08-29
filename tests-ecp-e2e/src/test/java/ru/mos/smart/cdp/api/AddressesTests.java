@@ -318,5 +318,35 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24992")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документы заданного типа \"BUILDING\" по массиву идентификаторов")
+    @Description("Проверить, что получаем документы заданного типа \"BUILDING\" по массиву идентификаторов")
+    void getDocumentsOfTheSpecifiedTypeBuidingByArrayOfIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_RESPONSE"));
+        Response response = AddressesSteps.getDocumentsOfTheSpecifiedTypeBuidingByArrayOfIdentifiers("BUILDING", SC_OK);
+        checkJsonEquality("Проверить, что получаем документы заданного типа \"BUILDING\" по массиву идентификаторов",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24993")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"BUILDING\" по идентификатору")
+    @Description("Проверить, что получаем документ заданного типа \"BUILDING\" по идентификатору")
+    void getDocumentOfTheSpecifiedTypeBuildingByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ID_RESPONSE"));
+        Response response = AddressesSteps.getDocumentOfTheSpecifiedTypeBuildingByIdentifier("BUILDING",
+                "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_OK);
+        checkJsonEquality("Проверить, что получаем документ заданного типа \"BUILDING\" по идентификаторув",
+                expectedResponse, response);
+
+    }
 }
 
