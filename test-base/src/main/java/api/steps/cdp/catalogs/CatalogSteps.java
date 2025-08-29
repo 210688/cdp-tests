@@ -773,6 +773,20 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdInCatalogs(String docId, String sort,
+                                                                                            int httpStatusCode) {
+        return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в catalogs", () -> {
+            String url = String.format("%s/%s/%s/%s/", CATALOGS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
