@@ -204,7 +204,7 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить описание типа документа \"BUILDING\" по приложению \"ADDRESSES\"")
     @Description("Проверить получение описания типа документа \"BUILDING\" по приложению \"ADDRESSES\"")
-    void getDescriptionOfDocumentTypeAddresses () throws IOException {
+    void getDescriptionOfDocumentTypeAddresses() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_DOCUMENT_TYPES_BUILDING_RESPONSE"));
         Response response = AddressesSteps.getDescriptionOfDocumentTypeAddresses(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"BUILDING\" по приложению \"ADDRESSES\"",
@@ -228,6 +228,48 @@ public class AddressesTests {
         );
         String expectedResponse = readStringFromFile(getDocumentValue(responseFileKey));
         checkJsonEquality(checkMessage, expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24949")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документы по идентификаторам")
+    @Description("Проверить, что получаем документы по идентификаторам")
+    void getDocumentsByIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_FIND_BY_GLOBAL_IDS_RESPONSE"));
+        Response response = AddressesSteps.getDocumentsByIdentifiers(SC_OK);
+        checkJsonEquality("Проверить, что получаем документы по идентификаторам",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24953")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документ по номеру БТИ")
+    @Description("Проверить, что получаем документ по номеру БТИ")
+    void getDocumentByBtiNumber() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FETCH_BY_UNOM_RESPONSE"));
+        Response response = AddressesSteps.getDocumentByBtiNumber("1", SC_OK);
+        checkJsonEquality("Проверить, что получаем документ по номеру БТИ",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24967")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ")
+    @Description("Проверить, что получаем документы по номерам БТИ")
+    void obtainDocumentsByBtiNumbers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_UNOM_RESPONSE"));
+        Response response = AddressesSteps.obtainDocumentsByBtiNumbers(SC_OK);
+        checkJsonEquality("Проверить, что получаем документы по номерам БТИ",
+                expectedResponse, response);
     }
 }
 

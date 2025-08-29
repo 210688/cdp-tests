@@ -14,6 +14,7 @@ import java.io.File;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.AccessEndpoint.ACCESS_CRUD_FETCH_ID;
 import static data.endpoints.AddressesEndpoint.*;
 import static data.endpoints.BusEndpoint.BUS_V1_REPORT_FIND_SUBSCR_COUNT;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -342,5 +343,46 @@ public class AddressesSteps {
             return response;
         });
     }
+    public static Response getDocumentsByIdentifiers(int httpStatusCode) {
+        return step("Получить документы по идентификаторам", () -> {
+            String url = String.format("%s/", ADDRESSES_FIND_BY_GLOBAL_IDS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_FIND_BY_GLOBAL_IDS_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 
+    public static Response getDocumentByBtiNumber(String unom, int httpStatusCode) {
+        return step("Получить документ по номеру БТИ", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING_FETCH_BY_UNOM.getUrl(), unom);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response obtainDocumentsByBtiNumbers(int httpStatusCode) {
+        return step("Получить документы по номерам БТИ", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_UNOM.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_UNOM_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
