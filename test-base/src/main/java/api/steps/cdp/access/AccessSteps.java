@@ -41,7 +41,7 @@ public class AccessSteps {
 
     public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
         return step("Получить список пользователей по части ФИО", () -> {
-            Response response = givenAuthUser()
+            Response response = givenCdpTest72()
                     .get(USER_LIST.getUrl() + fio)
                     .then()
                     .extract()

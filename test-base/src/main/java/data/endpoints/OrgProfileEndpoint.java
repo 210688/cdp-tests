@@ -16,6 +16,9 @@ public enum OrgProfileEndpoint {
     ORGPROFILE_GET_ORGPROFILES_BY_CODES("/app/sys/orgprofile/orgprofile/getOrgprofilesByCodes"),
     ORGPROFILE_SEND_SYNONYM_NOTIFICATION("app/sys/orgprofile/orgprofile/sendSynonymNotification?id="),
     ORGPROFILE_LOG_DOC_ID("app/sys/orgprofile/log/"),
+    ORGPROFILE_LOG_DOC_ID_ALL_TYPES("app/sys/orgprofile/log/"),
+    ORGPROFILE_CRUD_FETCH("app/sys/orgprofile/crud/fetch/"),
+    ORGPROFILE_CRUD_FETCH_ID("/app/sys/orgprofile/crud/fetch/"),
     ORGPROFILE_SCHEMA_BY_XSD("app/sys/orgprofile/schema/byXsd/"),
     ORGPROFILE_CRUD_PATCH_ID("app/sys/orgprofile/crud/patch/");
 

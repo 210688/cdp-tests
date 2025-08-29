@@ -242,4 +242,45 @@ public class OrgprofileApiSteps {
             return response;
         });
     }
+
+    public static Response getLogRecordsOfDocumentOrgprofileWithTheSameId(String docId, String sort, int httpStatusCode) {
+        return step("Получить записи лога документа \"ORGPROFILE\" с тем же идентификатором", () -> {
+            String url = String.format("%s%s/%s/%s/", ORGPROFILE_LOG_DOC_ID_ALL_TYPES.getUrl(), docId, "allTypes", sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDocumentsOfTheSpecifiedTypeOrgprofileByArrayOfIdentifiers(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить документы заданного типа \"ORGPROFILE\" по массиву идентификаторов", () -> {
+            String url = String.format("%s%s/", ORGPROFILE_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_FETCH_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDocumentOfTheSpecifiedTypeOrprofileByIdentifier(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Получить документ заданного типа \"ORGPROFILE\"по идентификатору", () -> {
+            String url = String.format("%s%s/%s/", ORGPROFILE_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

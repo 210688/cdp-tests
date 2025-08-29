@@ -1,0 +1,17 @@
+[
+  {
+    "id": "f6d27c2f-a091-45c1-94d6-6bcfd01379e4",
+    "idDoc": "042357c4-57a0-4972-a614-6ff3fc1c86c6",
+    "docType": "ORGPROFILE",
+    "dateEdit": "2024-10-17T15:10:05.714",
+    "userName": "gordienko_os",
+    "jsonOnInsert": {
+      "id": "042357c4-57a0-4972-a614-6ff3fc1c86c6",
+      "orgprofile": {
+        "code": "GBUDO_G._MOSKVY_DSHI_FENIKS",
+        "documentId": "042357c4-57a0-4972-a614-6ff3fc1c86c6"
+      }
+    },
+    "notes": "Создан на основе организации из LDAP огрн:1037700233746"
+  }
+]
