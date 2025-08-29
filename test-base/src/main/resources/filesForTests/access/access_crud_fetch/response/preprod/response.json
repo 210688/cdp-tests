@@ -1,10 +1,10 @@
 [
   {
-    "folderId": "caa96bc3-a142-4e31-9886-253dac929bff",
-    "id": "b7344434-47bb-44b4-906a-c8e957d590dc",
+    "folderId": "30c138d6-7cc3-4acd-9d08-e7834bc75238",
+    "id": "ebb76413-37d2-422c-873e-e87ecaab70de",
     "request": {
-      "documentId": "b7344434-47bb-44b4-906a-c8e957d590dc",
-      "documentNumber": "3",
+      "documentId": "ebb76413-37d2-422c-873e-e87ecaab70de",
+      "documentNumber": "4",
       "documentDate": "2021-10-28",
       "status": {
         "code": "done",
@@ -21,10 +21,10 @@
         {
           "users": [
             {
-              "login": "potapov_rd",
-              "fio": "Потапов Роман Денисович",
-              "organization": "Департамент информационных технологий города Москвы",
-              "mail": "ddawson@murphy.info"
+              "login": "ershova_ni",
+              "fio": "Ершова Наталья Ивановна",
+              "organization": "МОСКОВСКИЙ ФОНД РЕНОВАЦИИ ЖИЛОЙ ЗАСТРОЙКИ",
+              "mail": "szaytseva@reinform.ru"
             }
           ],
           "roles": [
@@ -39,39 +39,46 @@
     }
   },
   {
-    "folderId": "62f7afa7-912b-4786-a7ac-75c54f3d48da",
-    "id": "4afa9c3f-56cb-49c6-a0ce-10dd0eff433a",
+    "folderId": "4ac0e685-2de5-4c59-92cf-1c6a8f65f353",
+    "id": "f81c0d02-462b-4ca4-b79a-ed219ea5e94d",
     "request": {
-      "documentId": "4afa9c3f-56cb-49c6-a0ce-10dd0eff433a",
+      "documentId": "f81c0d02-462b-4ca4-b79a-ed219ea5e94d",
       "documentNumber": "11",
-      "documentDate": "2021-10-29",
+      "documentDate": "2021-11-10",
       "status": {
-        "code": "inwork!",
-        "name": "В работе!"
+        "code": "done",
+        "name": "Завершена"
       },
       "author": {
-        "login": "reinform_st!",
-        "fio": "Реинформ Сваггер Тестирование!",
-        "organization": "Кронверк Лаб!",
-        "mail": "1test@reinform-int.ru"
+        "login": "reinform_st1",
+        "fio": "Реинформ Тестирование Первый",
+        "organization": "Реинформ",
+        "mail": "dmartyushev@reinform-int.ru"
       },
-      "extNumber": "2810/211",
+      "extNumber": "758558776686",
       "access": [
         {
           "users": [
             {
-              "login": "test",
-              "fio": "Тест Тестов Тестович",
-              "organization": "Департамент информационных технологий города Москвы",
-              "mail": "test@murphy.info"
+              "login": "martiakhina_n",
+              "fio": "Мартяхина Наталья",
+              "organization": "ГАУ ИНСТИТУТ ГЕНПЛАНА МОСКВЫ",
+              "mail": "MartyakhinaNV@str.mos.ru"
+            },
+            {
+              "login": "semenova_ta",
+              "fio": "Семенова Татьяна Алексеевна",
+              "organization": "Государственное бюджетное учреждение города МосквыГлавное архитектурно-планировочное управление Москомархитектуры",
+              "mail": "semenovata2@glavapu.mos.ru"
             }
           ],
           "roles": [
             {
-              "code": "oasi_pkr_glavapuAnalisysDev!",
-              "name": "ГлавАпу. Разработчик анализа (ОАСИ. ПКР)"
+              "code": "oasi_pkr_glavapuPassportDev",
+              "name": "ГлавАпу. Разработчик паспорта (ОАСИ. ПКР)"
             }
-          ]
+          ],
+          "check": true
         }
       ]
     }
