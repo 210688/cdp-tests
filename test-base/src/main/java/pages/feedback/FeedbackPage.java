@@ -10,6 +10,7 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.endpoints.ConstructorFormEndpoint.OPEN_FROM_BUILDER_CDPMAIN;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class FeedbackPage {
 
@@ -66,7 +67,7 @@ public class FeedbackPage {
 
     @Step("Проверить, что страница КФ открылась")
     public FeedbackPage checkThatTheCfPageHasOpened() {
-        $(".home__title__container").shouldHave(text("Main"), defaultTimeout());
+        $(".home__title__container").shouldHave(text("Main"), uiTimeout());
         return this;
     }
 
