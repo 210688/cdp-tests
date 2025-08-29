@@ -408,4 +408,19 @@ public class UserProfileTests {
         checkJsonEquality("Проверить, что получаем документы документы заданного типа \"USERPROFILE\" по идентификатору",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24562")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить документ по логину пользователя")
+    @Description("Проверить, что получаем документ по логину пользователя")
+    void getDocumentByUserLogin() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_BY_LOGIN_RESPONSE"));
+        Response response = UserProfileSteps.getDocumentByUserLogin("cdp-test1", SC_OK);
+        checkJsonEquality("Проверить, что получаем документ по логину пользователя",
+                expectedResponse, response);
+    }
 }

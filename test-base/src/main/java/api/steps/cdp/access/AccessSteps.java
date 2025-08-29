@@ -10,7 +10,7 @@ import models.cdp.access.UserProfile.UserProfileItem;
 import java.io.IOException;
 import java.util.Arrays;
 
-import static authorization.spec.AuthSpec.givenAuthUser;
+import static authorization.spec.AuthSpec.*;
 import static data.endpoints.AccessEndpoint.*;
 import static data.endpoints.CatalogsEndpoint.CATALOGS_SCHEMA_BY_XSD;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -274,6 +274,20 @@ public class AccessSteps {
             Response response = givenAuthUser()
                     .body(requestBody)
                     .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDocumentOfTheSpecifiedTypeRequestByIdentifier(String anyDocumentTypeCode, String id, int
+            httpStatusCode) {
+        return step("Получить документ заданного типа \"REQUEST\" по идентификатору", () -> {
+            String url = String.format("%s%s/%s/", ACCESS_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
                     .then()
                     .extract()
                     .response();
