@@ -1,0 +1,15 @@
+{
+    "id": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "building": {
+      "documentId": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+      "unom": "2117212",
+      "use": "бойлерная,тепловой пункт",
+      "wallMaterial": "кирпичные",
+      "floor": 2,
+      "constructionYear": 1959,
+      "wearRate": 27,
+      "areaObject": 429,
+      "livingApartment": 0,
+      "livingRoom": 0
+    }
+  }

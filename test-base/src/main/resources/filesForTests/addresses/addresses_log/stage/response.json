@@ -1,0 +1,49 @@
+[
+  {
+    "id": "f9de6a0c-388e-4ba6-ba88-c6d1a60238dc",
+    "idDoc": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "docType": "BUILDING",
+    "dateEdit": "2023-11-17T20:25:31.145",
+    "userName": "serviceuser",
+    "jsonPatch": [
+      {
+        "op": "add",
+        "path": "/building/documentDate",
+        "value": "2023-11-17"
+      },
+      {
+        "op": "add",
+        "path": "/building/isDeleted",
+        "value": false
+      },
+      {
+        "op": "replace",
+        "path": "/building/areaObject",
+        "value": 428
+      }
+    ],
+    "notes": "BuildingDocumentUpdater proccess"
+  },
+  {
+    "id": "8ef7818f-92a4-4de8-b734-90559aaf3709",
+    "idDoc": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "docType": "BUILDING",
+    "dateEdit": "2025-01-14T12:20:37.845",
+    "userName": "gordienko_os",
+    "jsonPatch": [
+      {
+        "op": "remove",
+        "path": "/building/documentDate"
+      },
+      {
+        "op": "remove",
+        "path": "/building/isDeleted"
+      },
+      {
+        "op": "replace",
+        "path": "/building/areaObject",
+        "value": 429
+      }
+    ]
+  }
+]
