@@ -417,6 +417,7 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_CRUD_FETCH_ID_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/response.json");
         stageValues.put("MAIL_CRUD_FETCH_REQUEST", "filesForTests/mail/mail_crud_fetch/request/stage/request.json");
         stageValues.put("MAIL_CRUD_FETCH_RESPONSE", "filesForTests/mail/mail_crud_fetch/response/stage/response.json");
+        stageValues.put("CATALOGS_CRUD_FETCH_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch/response/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -815,6 +816,7 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_CRUD_FETCH_ID_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/response.json");
         preProdValues.put("MAIL_CRUD_FETCH_REQUEST", "filesForTests/mail/mail_crud_fetch/request/preprod/request.json");
         preProdValues.put("MAIL_CRUD_FETCH_RESPONSE", "filesForTests/mail/mail_crud_fetch/response/preprod/response.json");
+        preProdValues.put("CATALOGS_CRUD_FETCH_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch/response/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1176,6 +1178,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_CRUD_FETCH_ID_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/response.json");
         prodValues.put("MAIL_CRUD_FETCH_REQUEST", "filesForTests/mail/mail_crud_fetch/request/prod/request.json");
         prodValues.put("MAIL_CRUD_FETCH_RESPONSE", "filesForTests/mail/mail_crud_fetch/response/prod/response.json");
+        prodValues.put("CATALOGS_CRUD_FETCH_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch/response/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
