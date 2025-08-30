@@ -346,7 +346,17 @@ public class AddressesTests {
                 "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_OK);
         checkJsonEquality("Проверить, что получаем документ заданного типа \"BUILDING\" по идентификаторув",
                 expectedResponse, response);
+    }
 
+    @Test
+    @AllureId("24955")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документ building")
+    @Description("Проверить, что получаем документ building")
+    void getTheBuildingDocument() {
+        AddressesSteps.getTheBuildingDocument("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
     }
 }
 

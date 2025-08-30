@@ -453,4 +453,17 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static Response getTheBuildingDocument(String id, int httpStatusCode) {
+        return step("Получить документ building", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
