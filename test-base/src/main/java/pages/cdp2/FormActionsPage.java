@@ -2,8 +2,12 @@ package pages.cdp2;
 
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
+import com.codeborne.selenide.WebDriverRunner;
 import io.qameta.allure.Step;
+import utils.ValuesOfCreatedProcessFields;
 import utils.testBase.Cdp2TestBaseForPages;
+
+import java.util.Set;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
@@ -11,8 +15,10 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
+import static pages.cdp2.NavigatorPage.*;
 
-public class FormActionsPage extends Cdp2TestBaseForPages {
+public class FormActionsPage {
+    public ValuesOfCreatedProcessFields valuesOfProcess = new ValuesOfCreatedProcessFields();
     private static final SelenideElement
             registersBlock = $(".ag-center-cols-clipper"),
             favouriteRegistersBlockOfActionsPage = $((".ag-center-cols-clipper"),1),
@@ -34,6 +40,9 @@ public class FormActionsPage extends Cdp2TestBaseForPages {
             createdAction = $("div[title=' Процесс для автотестов']"),
             filterButton = $("button.btn-type-text"),
             resetButton = $(byText("Сбросить")),
+            titleOfCreatedAction = $("h4.bs-text-ex__h4"),
+            filledActionCard = $("div.card-page-view__card"),
+            openMainPageApp = $("button[title='Открыть приложение']"),
             confirmFiltrationButton = $("button.btn-type-main");
     private static final ElementsCollection
             stackOfFav = $$("div.checked");
@@ -109,12 +118,45 @@ public class FormActionsPage extends Cdp2TestBaseForPages {
     }
     @Step("Открыть созданную возможность в реестре 'Возможности'")
     public FormActionsPage openCreatedActionInActionsPage() {
+        clickOpenAppButton();
         openFormActionsPage();
         titleOfActionsPage.shouldHave(text(ACTIONS.toString()), ofSeconds(5));
         filterButton.shouldBe(visible).click();
         filterFieldInput.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
         confirmFiltrationButton.click();
         createdAction.shouldBe(visible,ofSeconds(5)).click();
+        return this;
+    }
+    @Step("Проверить название заголовка карточки созданной возможности 'Процесс для автотестов'")
+    public FormActionsPage shouldVisibleTitleOfCreatedAction() {
+        titleOfCreatedAction.shouldHave(text("Процесс для автотестов"));
+        return this;
+    }
+    @Step("Нажать на кнопку 'Открыть приложение' для перехода на главную страницу")
+    public FormActionsPage clickOpenAppButton() {
+        String navigatorWindow = WebDriverRunner.getWebDriver().getWindowHandle();
+        openMainPageApp.click();
+        Set<String> allWindows = WebDriverRunner.getWebDriver().getWindowHandles();
+        for (String windowHandle : allWindows) {
+            if (!windowHandle.equals(navigatorWindow)) {
+                WebDriverRunner.getWebDriver().switchTo().window(windowHandle);
+                break;
+            }
+        }
+        return this;
+    }
+    @Step("Проверить наличие, заполненных при создании карточки процесса, значений во всех полях")
+    public FormActionsPage checkOfCreatedActionFields() {
+        filledActionCard.shouldHave(text(valuesOfProcess.getResponsibleOrganization()));
+        filledActionCard.shouldHave(text(valuesOfProcess.getOperatingOrganizationRoleOwner()));
+        filledActionCard.shouldHave(text(valuesOfProcess.getBPResponsibleRoleOwner()));
+        filledActionCard.shouldHave(text(valuesOfProcess.getDITSystemOperatorRoleOwner()));
+        filledActionCard.shouldHave(text(valueOfDescriptionOfProcess));
+        filledActionCard.shouldHave(text(valueOfDescriptionOfResult));
+        filledActionCard.shouldHave(text(valueOfListOfRegulatoryLegalActs));
+        filledActionCard.shouldHave(text(valuesOfProcess.getProcessExecutionTime()));
+        filledActionCard.shouldHave(text(valuesOfProcess.getNameOfTask1()));
+        filledActionCard.shouldHave(text(valuesOfProcess.getNameOfTask2()));
         return this;
     }
 

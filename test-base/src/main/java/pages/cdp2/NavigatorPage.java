@@ -498,7 +498,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         enterNameOfTask(valuesOfProcess.getNameOfTask2())
                 .enterDescriptionOfTask()
                 .enterNumberOfPerformance()
-                .enterSelectFromListTypeOfAssignOfPerformer()
+                .enterLaunchInitiatorTypeOfAssignOfPerformer()
                 .enterPlannedDuration()
                 .activateCheckboxOfGeneralRuleForCalculatingDeadlines()
                 .enterTaskIdInProcessDiagram(valuesOfProcess.getIdInProcessDiagramForTask2())

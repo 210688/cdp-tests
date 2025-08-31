@@ -17,6 +17,7 @@ public class ValuesOfCreatedProcessFields {
     private final String idInProcessDiagramForTask2 = "Activity_2d210225";
     private final String taskFormCodeForTask1 = "form_template_copy_2";
     private final String taskFormCodeForTask2 = "form_rejection_template_copy_7";
+    private final String responsibleOrganization = "Главархив Москвы";
     private final String descriptionOfProcess;
     private final String descriptionOfTask;
     private final String descriptionOfResult;
