@@ -276,10 +276,31 @@ public class CdpTests extends Cdp2TestBase {
                 .checkOfCreateFirstTask()
                 .createSecondTask()
                 .checkOfCreateSecondTask()
-                .checkExistButtonOfCompleteThePublicationProcess();
+                .checkExistButtonOfCompleteThePublicationProcess()
+                .clickOpenAppButton();
+        mainPage
+                .checkVisibleMessageForTestUser();
         formActionsPage
                 .openCreatedActionInActionsPage()
                 .shouldVisibleTitleOfCreatedAction()
-                .checkOfCreatedActionFields();
+                .checkOfCreatedActionFields()
+                .clickLaunchButton()
+                .openCreatedActionInActionsPage()
+                .clickLaunchHistoryButton()
+                .clickRegistryOfRunningActionsButton()
+                .checkTableHasRecordOfRunningAction()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
+                .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
+                .checkExistCreatedTasks()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
+                .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
+                .checkTheBindingOfTaskInstanceCode()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_PROCESS_INSTANCES))
+                .openDictInSearchResult(String.valueOf(DICT_ProcessInstances));
     }
 }

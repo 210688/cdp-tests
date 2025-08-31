@@ -1,16 +1,16 @@
 package pages.cdp2;
 
-import com.codeborne.selenide.Condition;
-import com.codeborne.selenide.ElementsCollection;
-import com.codeborne.selenide.SelenideElement;
+import com.codeborne.selenide.*;
 import io.qameta.allure.Step;
 import utils.testBase.Cdp2TestBaseForPages;
 
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
+import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selectors.byTitle;
@@ -34,8 +34,10 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             buttonConfirmDeleteElement = $(".btn-red"),
             buttonSaveChangeOfDict = $(".trvi-save"),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
+            headerHoverOf9Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("9")),
             sortByRealIdButton = headerHoverOf2Column.$("span.ag-icon-menu"),
-            searchFieldByRealId = $("input[placeholder='Найти']"),
+            sortByTaskButton = headerHoverOf9Column.$("span.ag-icon-menu"),
+            searchFieldInColumn = $("input[placeholder='Найти']"),
             backToNavigationPageButton = $("button.sidebar__navigate"),
             applyFoundButtonInSearchMenu = $(byText("Применить найденные")),
             formAddingOppText = $(".bs-text-ex__h3"),
@@ -118,7 +120,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             nameOfFirstCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №1']"),
             nameOfSecondCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №2']"),
             completeThePublicationProcessButton = $(byText("Завершить публикацию процесса")),
+            openMainPageAppButton = $("button[title='Открыть приложение']"),
+            addElementButton = $("button[title='Добавить элемент']"),
+            processInSearchField = $("div.selector-parameters-item__item[title='Процесс для автотестов']"),
+            procFieldInAddedElement = $("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
             welcomeMessage = $("h1.home__title");
+    private static final ElementsCollection
+            stackOfCreatedProcess = $$("div[title='Процесс для автотестов']"),
+            closeTabButton = $$("button.tabs__item__cross");
 
 
     static String valueOfDescriptionOfProcess;
@@ -431,6 +440,19 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         nameOfCreatedGfInDict.shouldNot(exist);
         return this;
     }
+    @Step("Нажать на кнопку 'Открыть приложение' для перехода на главную страницу")
+    public NavigatorPage clickOpenAppButton() {
+        String navigatorWindow = WebDriverRunner.getWebDriver().getWindowHandle();
+        openMainPageAppButton.click();
+        Set<String> allWindows = WebDriverRunner.getWebDriver().getWindowHandles();
+        for (String windowHandle : allWindows) {
+            if (!windowHandle.equals(navigatorWindow)) {
+                WebDriverRunner.getWebDriver().switchTo().window(windowHandle);
+                break;
+            }
+        }
+        return this;
+    }
 
     @Step("Проверка наличия созданного деплоя по id в справочнике 'EXTDICT_Definitions'")
     public NavigatorPage checkExistCreatedDeployById() {
@@ -449,7 +471,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         {sortByRealIdButton.click();
             searchFieldByRealId.shouldBe(visible);}*/
         //sortByRealIdButton.get(2).click();
-        searchFieldByRealId.shouldBe(visible).setValue(deployId);
+        searchFieldInColumn.shouldBe(visible).setValue(deployId);
         applyFoundButtonInSearchMenu.click();
         //SelenideElement createdProcessInDict = $(".cellDiv").$(byTitle(deployId));
         SelenideElement createdProcessInDict = $(byText(deployId));
@@ -457,6 +479,22 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         /*processIdLocator = String.format("div[title='%s']",deployId);
         SelenideElement createdProcessInDict = $(processIdLocator);//Идентификатор версии процесса: process_febr:27:d107f81f-7d63-11f0-9808-3a10b83bf867
         createdProcessInDict.should(exist,ofSeconds(5));*/
+        return this;
+    }
+    @Step("Проверка наличия строк с созданными задачами в справочнике 'DICT_BP_TASKS'")
+    public NavigatorPage checkExistCreatedTasks() {
+        headerHoverOf9Column.hover().click();
+        sortByTaskButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfTask1());
+        applyFoundButtonInSearchMenu.click();
+        SelenideElement firstCreatedTaskInDict = $(byText(valuesOfProcess.getNameOfTask1()));
+        firstCreatedTaskInDict.should(exist, ofSeconds(5));
+        headerHoverOf9Column.hover().click();
+        sortByTaskButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfTask2());
+        applyFoundButtonInSearchMenu.click();
+        SelenideElement secondCreatedTaskInDict = $(byText(valuesOfProcess.getNameOfTask2()));
+        secondCreatedTaskInDict.should(exist, ofSeconds(5));
         return this;
     }
 
@@ -506,6 +544,45 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                 .clickAddOrChangeTaskButton();
         return this;
     }
+    @Step("Нажать на кнопку 'Добавить элемент'")
+    public NavigatorPage clickAddElementButton() {
+        addElementButton.click();
+        return this;
+    }
+    @Step("Закрытие текущей вкладки справочника")
+    public NavigatorPage closeCurrentDictTabInNavigator() {
+        backOnNavigatorSearchPage();
+        closeTabButton.last().click();
+        return this;
+    }
+    @Step("Проверка привязки кода экземпляров задач")
+    public NavigatorPage checkTheBindingOfTaskInstanceCode() {
+        addElementInTableOfDictOpportunityAutorunTrigger();
+        addElementInTableOfDictOpportunityAutorunTrigger();
+        checkExistAddedLinesWithCreatedProcessInTableOfDictOpportunityAutorunTrigger();
+        return this;
+    }
+    @Step("Добавление элемента в таблицу справочника 'DICT_OPPORTUNITY_autorun_trigger'")
+    public NavigatorPage addElementInTableOfDictOpportunityAutorunTrigger() {
+        clickAddElementButton();
+        procFieldInAddedElement.doubleClick();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
+        processInSearchField.shouldBe(visible).click();
+        buttonSaveChangeOfDict.click();
+        return this;
+    }
+    @Step("Проверка наличия добавленных строк с созданными процессами в таблице справочника 'DICT_OPPORTUNITY_autorun_trigger'")
+    public NavigatorPage checkExistAddedLinesWithCreatedProcessInTableOfDictOpportunityAutorunTrigger() {
+        headerHoverOf2Column.hover().click();
+        sortByTaskButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
+        applyFoundButtonInSearchMenu.click();
+        SelenideElement createdProcessInDict = $(byText(valuesOfProcess.getNameOfProcess()));
+        createdProcessInDict.should(exist, ofSeconds(5));
+        stackOfCreatedProcess.shouldHave(size(3));
+        return this;
+    }
+
 
 
 }

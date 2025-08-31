@@ -38,11 +38,17 @@ public class FormActionsPage {
             publicateNewsAction = $("div[title=' Опубликовать новость']"),
             changeNewsAction = $("div[title=' Изменить новость']"),
             createdAction = $("div[title=' Процесс для автотестов']"),
+            editAppButton = $("button[title='Редактировать приложение']"),
             filterButton = $("button.btn-type-text"),
             resetButton = $(byText("Сбросить")),
             titleOfCreatedAction = $("h4.bs-text-ex__h4"),
+            titleOfRunningActionRegister = $("h4.bs-text-ex__h4"),
+            titleOfTasksSection = $("h3.bs-text-ex__h3"),
             filledActionCard = $("div.card-page-view__card"),
-            openMainPageApp = $("button[title='Открыть приложение']"),
+            launchButton = $(byText("Запустить")),
+            launchHistoryButton = $(byText("История запуска")),
+            registryOfRunningActionsButton = $(byText("Перейти к реестру запущенных возможностей")),
+            runningActionRegisterTable = $("div.ag-center-cols-clipper"),
             confirmFiltrationButton = $("button.btn-type-main");
     private static final ElementsCollection
             stackOfFav = $$("div.checked");
@@ -118,7 +124,6 @@ public class FormActionsPage {
     }
     @Step("Открыть созданную возможность в реестре 'Возможности'")
     public FormActionsPage openCreatedActionInActionsPage() {
-        clickOpenAppButton();
         openFormActionsPage();
         titleOfActionsPage.shouldHave(text(ACTIONS.toString()), ofSeconds(5));
         filterButton.shouldBe(visible).click();
@@ -129,20 +134,46 @@ public class FormActionsPage {
     }
     @Step("Проверить название заголовка карточки созданной возможности 'Процесс для автотестов'")
     public FormActionsPage shouldVisibleTitleOfCreatedAction() {
-        titleOfCreatedAction.shouldHave(text("Процесс для автотестов"));
+        titleOfCreatedAction.shouldHave(text(valuesOfProcess.getNameOfProcess()));
         return this;
     }
-    @Step("Нажать на кнопку 'Открыть приложение' для перехода на главную страницу")
-    public FormActionsPage clickOpenAppButton() {
-        String navigatorWindow = WebDriverRunner.getWebDriver().getWindowHandle();
-        openMainPageApp.click();
-        Set<String> allWindows = WebDriverRunner.getWebDriver().getWindowHandles();
-        for (String windowHandle : allWindows) {
-            if (!windowHandle.equals(navigatorWindow)) {
-                WebDriverRunner.getWebDriver().switchTo().window(windowHandle);
-                break;
-            }
-        }
+    @Step("Проверить название заголовка раздела 'Задачи' после редиректа")
+    public FormActionsPage shouldVisibleTitleOfTasksSection() {
+        titleOfTasksSection.shouldHave(text(TASKS.toString()));
+        return this;
+    }
+    @Step("Проверить название заголовка раздела 'Реестр запущенных возможностей' после редиректа")
+    public FormActionsPage shouldVisibleTitleOfRunningActionRegister() {
+        titleOfRunningActionRegister.shouldHave(text(REGISTER_OF_RUNNING_ACTIONS.toString()));
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Запустить' для запуска возможности")
+    public FormActionsPage clickLaunchButton() {
+        launchButton.click();
+        shouldVisibleTitleOfTasksSection();
+        return this;
+    }
+    @Step("Нажать на кнопку 'История запуска' в карточке возможности")
+    public FormActionsPage clickLaunchHistoryButton() {
+        launchHistoryButton.click();
+        shouldVisibleTitleOfTasksSection();
+        return this;
+    }
+    @Step("Нажать на кнопку 'Перейти к реестру запущенных возможностей' в карточке возможности")
+    public FormActionsPage clickRegistryOfRunningActionsButton() {
+        registryOfRunningActionsButton.click();
+        shouldVisibleTitleOfRunningActionRegister();
+        return this;
+    }
+    @Step("Проверка наличия в таблице записи о запущенной возможности")
+    public FormActionsPage checkTableHasRecordOfRunningAction() {
+        runningActionRegisterTable.shouldHave(text(valuesOfProcess.getNameOfProcess()));
+        return this;
+    }
+    @Step("Нажать на кнопку 'Редактировать приложение' для перехода в навигатор")
+    public FormActionsPage clickEditAppButton() {
+        editAppButton.click();
         return this;
     }
     @Step("Проверить наличие, заполненных при создании карточки процесса, значений во всех полях")

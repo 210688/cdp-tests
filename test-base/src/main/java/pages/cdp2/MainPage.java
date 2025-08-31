@@ -36,6 +36,7 @@ public class MainPage extends Cdp2TestBaseForPages{
             mainPageFavouriteActionsBlock = $(("formly-field.container_shadows"),4),
             favInFavouriteActionsBlock = mainPageFavouriteActionsBlock.$(("div.checked"),3),
             moreNewsButton = $(byText("Больше новостей")),
+            editAppButton = $("button[title='Редактировать приложение']"),
             backToMainPageButton = $("a.logo"),
             allNewsTitle = $("h3.bs-text-ex__h3");
     private static final ElementsCollection
@@ -122,6 +123,11 @@ public class MainPage extends Cdp2TestBaseForPages{
     @Step("Проверка редиректа на форму 'Все новости' после нажатия на кнопку 'Больше новостей'")
     public MainPage checkRedirectToNewsForm() {
         allNewsTitle.shouldHave(text(ALL_NEWS.toString()));
+        return this;
+    }
+    @Step("Нажать на кнопку 'Редактировать приложение' для перехода в навигатор")
+    public MainPage clickEditAppButton() {
+        editAppButton.click();
         return this;
     }
 
