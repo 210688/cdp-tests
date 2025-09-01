@@ -113,10 +113,8 @@ public class ConstructorFormSteps {
 
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
-                        .log().body()
                         .put(formModelUrl)
                         .then()
-                        .log().all()
                         .extract()
                         .response();
 
@@ -308,7 +306,6 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -325,7 +322,6 @@ public class ConstructorFormSteps {
                     .multiPart("formFile", fileToUpload, "text/plain")
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -339,7 +335,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -381,7 +376,6 @@ public class ConstructorFormSteps {
                         .body(filledJson)
                         .post(url)
                         .then()
-                        .log().all()
                         .extract()
                         .response();
 

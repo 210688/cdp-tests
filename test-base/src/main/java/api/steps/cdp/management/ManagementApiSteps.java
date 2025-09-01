@@ -73,6 +73,20 @@ public class ManagementApiSteps {
             return response;
         });
     }
+
+    public static Response getLogEntriesOfDocumentVirtualEntityOfCertainTypeUserRegRequest(String anyDocumentTypeCode,
+                                                                                           String docId, String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности определенного типа \"USER-REG-REQUEST\"", () -> {
+            String url = String.format("%s/%s/%s/%s", MANAGEMENT_LOG.getUrl(), docId, anyDocumentTypeCode, sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

@@ -77,7 +77,6 @@ public class ReporterSteps {
             String endpoint = SAVE_CONVERTER_RESULT_WORD.getUrl();
             Response response = givenServiceUser()
                     .body(converterData)
-                    .log().body()
                     .put(endpoint)
                     .then()
                     .extract()
@@ -180,7 +179,6 @@ public class ReporterSteps {
             String endpoint = APPEND_PDF_PAGES_PREVIEW.getUrl();
             Response response = givenServiceUser()
                     .body(appendedPdfPageResponse)
-                    .log().body()
                     .post(endpoint)
                     .then()
                     .extract()

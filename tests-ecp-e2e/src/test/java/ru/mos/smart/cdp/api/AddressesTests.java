@@ -358,8 +358,19 @@ public class AddressesTests {
     void getTheBuildingDocument() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_RESPONSE"));
         Response response = AddressesSteps.getTheBuildingDocument("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
-        checkJsonEquality("Проверить, что получаем документ building",
-                expectedResponse, response);
+        checkJsonEquality("Проверить, что получаем документ building",expectedResponse, response);
+
+    }
+    @AllureId("25011")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документ LAND")
+    @Description("Проверить, что получаем документ LAND")
+    void getLandDocument() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_LAND_ID_RESPONSE"));
+        Response response = AddressesSteps.getLandDocument(getDocumentValue("ADDRESSES_LAND_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документ LAND", expectedResponse, response);
     }
 }
 

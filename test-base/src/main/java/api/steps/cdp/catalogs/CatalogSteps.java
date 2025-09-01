@@ -749,7 +749,7 @@ public class CatalogSteps {
     public static Response getPublishingProcessAndPublishingResultDataById(String publishProcessId , int httpStatusCode) {
         return step("Получить данные процесса публикации и результата публикации по ид", () -> {
             String url = String.format("%s/%s/", CATALOGS_DATA_BUFF.getUrl(), publishProcessId);
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .extract()
@@ -763,7 +763,7 @@ public class CatalogSteps {
                                                                                        String docId, String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности определенного типа в catalogs", () -> {
             String url = String.format("%s/%s/%s/%s/", CATALOGS_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .extract()
@@ -777,7 +777,7 @@ public class CatalogSteps {
                                                                                             int httpStatusCode) {
         return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в catalogs", () -> {
             String url = String.format("%s/%s/%s/%s/", CATALOGS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .extract()
