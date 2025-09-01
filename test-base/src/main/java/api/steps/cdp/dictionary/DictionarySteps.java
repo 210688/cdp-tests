@@ -32,7 +32,7 @@ public class DictionarySteps {
 
     public static DictionaryAttributes[] getDictionaryData(String dictionaryInfoData, int httpStatusCode) {
         return step("Получить информацию о справочнике", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(MDM_GET_ELEMENT_DICT.getUrl() + dictionaryInfoData)
                     .then()
                     .extract().response();

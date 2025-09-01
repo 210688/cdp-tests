@@ -112,7 +112,7 @@ public class BpmApiSteps {
     public static Response getTheBpmApplicationServerVersion(int httpStatusCode) {
         return step("Получить версию сервера BPM-приложения", () -> {
             String endpoint = BPM_INFO_SERVER_VERSION.getUrl();
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(endpoint)
                     .then()
                     .extract()
@@ -124,7 +124,7 @@ public class BpmApiSteps {
     public static Response getBpVersionsByBpDefinitionKey(int httpStatusCode) {
         return step("Получить версии БП", () -> {
             String endpoint = BPM_BP_DEFINITIONS_VERSIONS_INFO.getUrl();
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(endpoint)
                     .then()
                     .extract()
@@ -136,7 +136,7 @@ public class BpmApiSteps {
     public static Response getBpByBpDefinitionId(String processDefinitionId, int httpStatusCode) {
         return step("Получить БП по идентификатору", () -> {
             String endpoint = BPM_BP_DEFINITIONS_INFO.getUrl() + processDefinitionId + "/info";
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(endpoint)
                     .then()
                     .extract()
@@ -148,7 +148,7 @@ public class BpmApiSteps {
     public static Response getBpmnDescriptionsOfABpByBpDefinitionId(String processDefinitionId, int httpStatusCode) {
         return step("Получить BPMN-описания БП по идентификатору определения БП", () -> {
             String endpoint = BPM_BP_DEFINITIONS_BPMN.getUrl() + processDefinitionId + "/bpmn";
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(endpoint)
                     .then()
                     .extract()
@@ -174,7 +174,7 @@ public class BpmApiSteps {
     public static Response searchForBpByPartOfTheKeySysregLibsReturnsTheLatestVersions(String processDefinitionKeyLike, int httpStatusCode) {
         return step("Поиск БП по части ключа \"sysreg_Libs\" (возвращает последние версии)", () -> {
             String endpoint = BPM_BP_DEFINITIONS_QUERY.getUrl() + processDefinitionKeyLike + "&suppressErrors=true";
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(endpoint)
                     .then()
                     .extract()
@@ -213,7 +213,7 @@ public class BpmApiSteps {
     public static Response getAvailableJavaDelegatesInServiceTasks(int httpStatusCode) {
         return step("Получить доступные java-делегаты в сервисных задачах", () -> {
             String endpoint = BPM_JAVA_DELEGATE.getUrl();
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(endpoint)
                     .then()
                     .extract()
@@ -226,7 +226,7 @@ public class BpmApiSteps {
     public static Response getAvailableEventHandlersInServiceTasks(int httpStatusCode) {
         return step("Получить доступные обработчиков событий в сервисных задачах", () -> {
             String endpoint = BPM_JAVA_DELEGATE_LISTENERS.getUrl();
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(endpoint)
                     .then()
                     .extract()
