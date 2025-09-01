@@ -1,6 +1,7 @@
 package steps;
 
 import io.qameta.allure.Param;
+import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import models.cdp.roles.RoleModelItem;
 import models.constructorForm.*;
@@ -205,6 +206,26 @@ public class AssertionService {
                     .containsExactlyInAnyOrderElementsOf(expectedNames);
             assertAll();
         });
+    }
+
+    public static void checkFileAttribute(Response response) {
+        String json = response.getBody().asString();
+        JsonPath jsonPath = new JsonPath(json);
+
+        step("Проверить, что атрибут 'FILE' добавлен в тестовый справочник", () -> {
+            softAssertions()
+                    .assertThat(jsonPath.getInt("dictionaryStructure.attributes[4].id"))
+                    .as("id атрибута").isEqualTo(20);
+
+            softAssertions()
+                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[4].name"))
+                    .as("name четвертого атрибута").isEqualTo("Файл");
+
+            softAssertions()
+                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[4].code"))
+                    .as("code четвертого атрибута").isEqualTo("FILE");
+        });
+        assertAll();
     }
 
     public static void checkUserData(@Param(mode = HIDDEN) UserInfo actualUserInfo,

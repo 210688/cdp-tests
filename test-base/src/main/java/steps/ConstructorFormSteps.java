@@ -128,16 +128,17 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response addConnectionAndSaveDictionary(String formId, int httpStatusCode) {
+    public static Response addConnectionAndSaveDictionary(String dictId, String code, int httpStatusCode) {
         return step("Добавить соединение и сохранить справочник", () -> {
             try {
-                String url = SAVE_OBJECT_ENDPOINT.getUrlWithValue(formId);
-                String template = readStringFromFile(getDocumentValueCF("ADD_CONNECTION_IN_EXTERNAL_DICTIONARY"));
-                String filledJson = template.replace("\"id\": \"__EXTERNAL_DICTIONARY__\"", "\"id\": " + formId);
+                String url = SAVE_OBJECT_ENDPOINT.getUrlWithValue(dictId);
+                String template = readStringFromFile(getDocumentValueCF("CONNECTION_RESPONSE"));
+                String filledJson = template
+                        .replace("{{code}}", code)
+                        .replace("{{dictId}}", dictId);
 
                 ObjectMapper mapper = new ObjectMapper();
                 JsonNode jsonNode = mapper.readTree(filledJson);
-
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
                         .post(url)
@@ -154,16 +155,17 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response getUserRoles(int httpStatusCode) {
+    public static Response getUserRoles(String userId, int httpStatusCode) {
         return step("Получить список групп доступа у пользователя", () -> {
             Response response = givenServiceUserCdpV2()
-                    .get(GET_USER_ROLES_ENDPOINT.getUrl())
+                    .get(GET_ROLES_FOR_USER_ENDPOINT.getUrlWithValue(userId))
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });
     }
+
 
     public static Response getListObjectPlatform(int httpStatusCode) {
         return step("Получить список объектов платформы", () -> {
@@ -278,6 +280,21 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static void savePivotAfterChanges(String pivotInstanceGuid, int httpStatusCode) {
+        String url = SAVE_PIVOT_INSTANCE.getUrlWithValue(pivotInstanceGuid);
+        step("Сохранить изменения объекта после внесения изменений", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+    //SAVE_PIVOT_INSTANCE
+
     public static String getPivotInstanceId(String formId, int httpStatusCode) {
         String url = GET_INSTANCE_ID_ENDPOINT.getUrlWithValue(formId);
 
@@ -385,6 +402,19 @@ public class ConstructorFormSteps {
             } catch (IOException e) {
                 throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
             }
+        });
+    }
+
+    public static void cutRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
+        step("Удалить созданный файл в хранилище", () -> {
+            String url = CUT_ROWS_IN_DICTIONARY_ENDPOINT.getUrlWithValue(pivotInstanceId);
+            Response response = givenServiceUserCdpV2()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
         });
     }
 

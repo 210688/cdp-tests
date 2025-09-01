@@ -1,7 +1,9 @@
 import api.steps.constructor_form.FormRegistry;
+import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
+import io.restassured.response.Response;
 import models.constructorForm.BackendErrorResponse;
 import models.constructorForm.ObjectDto;
 import models.dictionary.DictionaryModel;
@@ -17,12 +19,11 @@ import java.util.List;
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectFactory.ObjectType.FORM;
-import static steps.AssertionService.checkDictionarySizeAndContents;
-import static steps.AssertionService.checkErrorMessage;
+import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
-import static steps.ShablonObjectSteps.saveModelDictionary;
-import static steps.ShablonObjectSteps.saveModelForm;
+import static steps.ShablonObjectSteps.*;
 import static utils.RandomUtils.generateRandomString;
+import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 @DeleteObjectFromCreate()
 public class DictionaryConstructorFormTests {
@@ -32,12 +33,12 @@ public class DictionaryConstructorFormTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменение справочника")
-    @AllureId("28226")
+    @AllureId("21759")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить элементы в тестовый справочник")
-    @Description("Проверить корректность добавления элементов в тестовый справочник")
+    @DisplayName("Добавить строки в справочник")
+    @Description("Проверить, что в справочник добавляются строки")
     void checkCreateAndDeleteElementDictionaryTest(FormRegistry formRegistry) {
 
         ObjectDto dto = createObject(DICTIONARY);
@@ -88,6 +89,64 @@ public class DictionaryConstructorFormTests {
         DictionaryModel listElementDictionary = getElementDictionary(String.valueOf(dictionaryId), 200);
         checkDictionarySizeAndContents(listElementDictionary, List.of(), 0);
     }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение справочника")
+    @AllureId("21758")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавить новый атрибуты файл в тестовый справочник")
+    @Description("Проверить, что новый атрибут файл добавляется в тестовый справочник")
+    void checkAddAttributesInDictionaryTest(FormRegistry formRegistry) {
+        ObjectDto dto = createObject(DICTIONARY);
+        int dictionaryId = dto.getId();
+        formRegistry.register(dictionaryId);
+        String code = dto.getCode();
+        Response response = createModelDictionaryFromAttribute(String.valueOf(dictionaryId), code, 200);
+        checkFileAttribute(response);
+    }
+
+
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение отчёта")
+    @Component("Строки")
+    @AllureId("20766")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Вырезать строку в таблице  в тестовом справочника")
+    @Description("Проверить, что вырезается строка в таблице в тестовом справочнике")
+    void checkCutRowsDictionaryTest(FormRegistry formRegistry) {
+        ObjectDto dto = createObject(DICTIONARY);
+        int dictionaryId = dto.getId();
+        //formRegistry.register(dictionaryId);
+        String code = dto.getCode();
+        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
+
+        Element element1 = new Element(Arrays.asList(1, "Тестовый элемент 1", 1));
+        Element element2 = new Element(Arrays.asList(2, "Тестовый элемент 2", 2));
+        Element element3 = new Element(Arrays.asList(3, "Тестовый элемент 3", 3));
+        Element element4 = new Element(Arrays.asList(4, "Тестовый элемент 4", 4));
+
+        DictionaryModel dictionaryElementData = new DictionaryModel(
+                Arrays.asList("ID", "NAME", "ORD"),
+                Arrays.asList(element1, element2, element3, element4)
+        );
+
+        addElementInDictionaryAutotest(String.valueOf(dictionaryId), dictionaryElementData, 200);
+        String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
+        cutRowsInDictionary(pivotInstanceGuid, new int[]{2}, 200);
+        //savePivotAfterChanges(pivotInstanceGuid, 200);
+        //DictionaryModel listElementDictionary = getElementDictionary(String.valueOf(dictionaryId), 200);
+
+    }
+
 
     @Test
     @Epic("SMART")

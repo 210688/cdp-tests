@@ -30,8 +30,6 @@ bin/
 out/
 logs/
 target/
-**/src/test/resources/config/
-**/src/main/resources/config/
 test-base/filesForTemp/
 .classpath
 .project
@@ -42,3 +40,12 @@ test-base/filesForTemp/
 /gradlew
 /gradlew.bat
 /null/
+
+# Игнорируем все .properties в проекте
+*.properties
+
+
+# Исключаем конкретные файл из игнорирования
+!test-base/src/main/resources/webConfig/*.properties
+!/gradle.properties
+!tests-ecp-e2e/src/test/resources/junit-platform.properties
