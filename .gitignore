@@ -44,9 +44,8 @@ test-base/filesForTemp/
 # Игнорируем все .properties в проекте
 *.properties
 
-# Разрешаем файлы в папке webConfig
-!src/test-base/src/main/resources/webConfig/*.properties
 
-# Исключаем конкретные файлы из игнорирования
+# Исключаем конкретные файл из игнорирования
+!test-base/src/main/resources/webConfig/*.properties
 !/gradle.properties
-!/src/tests-ecp-e2e/src/test/resources/junit-platform.properties
+!tests-ecp-e2e/src/test/resources/junit-platform.properties
