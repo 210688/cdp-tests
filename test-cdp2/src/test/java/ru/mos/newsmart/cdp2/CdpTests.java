@@ -302,6 +302,11 @@ public class CdpTests extends Cdp2TestBase {
                 .checkTheBindingOfTaskInstanceCode()
                 .closeCurrentDictTabInNavigator()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_PROCESS_INSTANCES))
-                .openDictInSearchResult(String.valueOf(DICT_ProcessInstances));
+                .openDictInSearchResult(String.valueOf(DICT_ProcessInstances))
+                .checkExistTwoAddedRecordsInTableOfDictProcessInstances()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
+                .openDictInSearchResult(String.valueOf(DICT_BP_TASKS));
+
     }
 }

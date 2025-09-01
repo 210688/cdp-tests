@@ -4,6 +4,7 @@ import com.codeborne.selenide.*;
 import io.qameta.allure.Step;
 import utils.testBase.Cdp2TestBaseForPages;
 
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -19,6 +20,8 @@ import static config.ConfigHelper.getWebUrlNavigatorCdp2;
 import static data.enums.NavigatorPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static pages.cdp2.ModellerPage.deployId;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
@@ -34,12 +37,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             buttonConfirmDeleteElement = $(".btn-red"),
             buttonSaveChangeOfDict = $(".trvi-save"),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
-            headerHoverOf6Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("6")),
+            headerHoverOf5Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("5")),
             headerHoverOf9Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("9")),
+            headerHoverOf10Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("10")),
             sortByRealIdButton = headerHoverOf2Column.$("span.ag-icon-menu"),
             sortByTaskButton = headerHoverOf9Column.$("span.ag-icon-menu"),
             sortByProcButton = headerHoverOf2Column.$("span.ag-icon-menu"),
-            sortByCreatedDateButton = headerHoverOf6Column.$("span.ag-icon-menu"),
+            sortByIdBusinessProcessButton = headerHoverOf5Column.$("span.ag-icon-menu"),
             searchFieldInColumn = $("input[placeholder='Найти']"),
             backToNavigationPageButton = $("button.sidebar__navigate"),
             applyFoundButtonInSearchMenu = $(byText("Применить найденные")),
@@ -132,6 +136,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             welcomeMessage = $("h1.home__title");
     private static final ElementsCollection
             stackOfCreatedProcess = $$("div[title='Процесс для автотестов']"),
+            addedGUIDInstanceOfActionInColumn = $$("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
             closeTabButton = $$("button.tabs__item__cross");
 
 
@@ -414,7 +419,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить отображение номера версии и даты создания версии")
     public NavigatorPage checkVersionAndDateOfCreateAction() {
-        String actualDate = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+        String actualDate = ZonedDateTime.now(ZoneId.of("Europe/Moscow")).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
         versionOfProcess.shouldHave(text(valuesOfProcess.getVersionOfCreatedProcess()));
         creatingDateOfProcess.shouldHave(text(" Дата создания версии: " + actualDate));
         return this;
@@ -488,7 +493,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
     @Step("Проверка наличия строк с созданными задачами в справочнике 'DICT_BP_TASKS'")
     public NavigatorPage checkExistCreatedTasks() {
-        headerHoverOf9Column.scrollIntoView("{block: 'nearest', inline: 'nearest'}");
+        headerHoverOf10Column.scrollIntoView("{block: 'nearest', inline: 'nearest'}");
         headerHoverOf9Column.hover().click();
         sortByTaskButton.click();
         searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfTask1());
@@ -591,14 +596,19 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
     @Step("Проверка наличия двух добавленных записей в таблице справочника 'DICT_ProcessInstances'")
     public NavigatorPage checkExistTwoAddedRecordsInTableOfDictProcessInstances() {
-        String actualDate = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
-        headerHoverOf6Column.hover().click();
-        sortByCreatedDateButton.click();
-        searchFieldInColumn.shouldBe(visible).setValue(actualDate);
+        headerHoverOf5Column.hover().click();
+        sortByIdBusinessProcessButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
         applyFoundButtonInSearchMenu.click();
         SelenideElement createdProcessInDict = $(byText(valuesOfProcess.getNameOfProcess()));
         createdProcessInDict.should(exist, ofSeconds(5));
         stackOfCreatedProcess.shouldHave(size(3));
+        String actualDate = ZonedDateTime.now(ZoneId.of("Europe/Moscow")).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+        SelenideElement dateOfCreateProcessInDict = $(byText(actualDate));
+        dateOfCreateProcessInDict.should(exist, ofSeconds(5));
+        String firstGUIDInstanceOfAction = addedGUIDInstanceOfActionInColumn.get(1).getText();
+        String secondGUIDInstanceOfAction = addedGUIDInstanceOfActionInColumn.get(2).getText();
+        assertNotEquals(firstGUIDInstanceOfAction,secondGUIDInstanceOfAction);
         return this;
     }
 
