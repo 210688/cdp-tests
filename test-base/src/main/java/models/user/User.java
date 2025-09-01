@@ -20,6 +20,9 @@ public record User(String login, String password) {
             Properties properties = new Properties();
             properties.setProperty("user.number", userNumberString);
             UserConfig userConfig = ConfigFactory.newInstance().create(UserConfig.class, properties);
+            System.out.println("*******************");
+            System.out.println(userConfig.login());
+            System.out.println(userConfig.password());
             return Optional.of(User.of(userConfig.login(), userConfig.password()));
         } catch (Exception e) {
             logger.error("Ошибка загрузки профиля пользователя", e);

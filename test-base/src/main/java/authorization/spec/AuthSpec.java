@@ -126,7 +126,7 @@ public class AuthSpec {
         RequestSpecification spec = new RequestSpecBuilder()
                 .setBaseUri(APPLICATION_URL)
                 .setContentType(JSON)
-                .log(URI)
+                .log(ALL)
                 .addHeader(AUTHORIZATION_HEADER, getBearerTokenForUser(userId))
                 .build();
 

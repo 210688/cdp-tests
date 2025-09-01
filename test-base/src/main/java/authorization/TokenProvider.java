@@ -70,8 +70,10 @@ public class TokenProvider {
                     .contentType(URLENC)
                     .body(data)
                     .when()
+                    .log().all()
                     .post(authorizationUri)
                     .then()
+                    .log().all()
                     .statusCode(200)
                     .extract()
                     .path("access_token");
