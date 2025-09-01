@@ -1,0 +1,80 @@
+{
+  "applyFiltersInPlace": false,
+  "cacheSettings": {
+    "expirationMinutes": 0,
+    "explicitRefresh": false
+  },
+  "discriminator": "ExternalDictionary",
+  "dictionaryStructure": {
+    "id": "{{dictId}}",
+    "name": "Новый внешний справочник",
+    "code": "{{code}}",
+    "description": null,
+    "type": "ExternalDictionary",
+    "tableName": "AuditingAction",
+    "sequenceName": "",
+    "databaseId": 17,
+    "attributes": [
+      {
+        "id": 1,
+        "name": "Id",
+        "code": "Id",
+        "description": "",
+        "dataType": "Integer",
+        "type": "Id",
+        "isNullable": true,
+        "hasMultipleValues": false,
+        "isVisible": true,
+        "isReadOnly": true,
+        "tableName": "",
+        "defaultValue": null,
+        "defaultValueExpression": null,
+        "component": null,
+        "parentAttributeId": null,
+        "locale": null,
+        "isUnique": false,
+        "enableBackValues": false
+      },
+      {
+        "id": 2,
+        "name": "Name",
+        "code": "Name",
+        "description": "",
+        "dataType": "String",
+        "type": "Name",
+        "isNullable": true,
+        "hasMultipleValues": false,
+        "isVisible": true,
+        "isReadOnly": true,
+        "tableName": "",
+        "defaultValue": null,
+        "defaultValueExpression": null,
+        "component": null,
+        "parentAttributeId": null,
+        "locale": null,
+        "isUnique": false,
+        "enableBackValues": false
+      }
+    ],
+    "indexes": []
+  },
+  "id": "{{dictId}}",
+  "name": "Новый внешний справочник",
+  "code": "{{code}}",
+  "author": null,
+  "description": null,
+  "dictionaryType": "ExternalDictionary",
+  "tableName": "AuditingAction",
+  "isHistoryEnabled": false,
+  "databaseId": 17,
+  "isAccessRightsEnabled": false,
+  "isNotificationDisabled": false,
+  "viewOptions": {
+    "limit": null,
+    "filteringAttributes": [],
+    "filtersJoin": "And",
+    "disableRefreshWhenParameterChanged": false,
+    "gridComponent": null
+  },
+  "isDataSourceExternal": true
+}

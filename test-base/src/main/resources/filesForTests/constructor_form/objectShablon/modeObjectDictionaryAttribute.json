@@ -1,0 +1,199 @@
+{
+  "cacheSettings": {
+    "expirationMinutes": null
+  },
+  "discriminator": "TableDictionary",
+  "dictionaryStructure": {
+    "id": "{{dictId}}",
+    "name": "Справочник из автотеста",
+    "code": "{{code}}",
+    "description": null,
+    "type": "TableDictionary",
+    "tableName": "dict_{{dictId}}",
+    "sequenceName": "",
+    "databaseId": 0,
+    "attributes": [
+      {
+        "id": 1,
+        "name": "Идентификатор",
+        "code": "ID",
+        "description": "",
+        "dataType": "Integer",
+        "type": "Id",
+        "isNullable": false,
+        "hasMultipleValues": false,
+        "isVisible": false,
+        "isReadOnly": true,
+        "tableName": "",
+        "identIndex": {
+          "code": null,
+          "isUnique": false,
+          "dbIndexName": null,
+          "fields": [],
+          "isNew": true
+        },
+        "referenceIndex": {
+          "code": null,
+          "isUnique": false,
+          "dbIndexName": null,
+          "fields": [],
+          "isNew": true
+        },
+        "defaultValue": -1,
+        "defaultValueExpression": null,
+        "component": null,
+        "parentAttributeId": null,
+        "locale": null,
+        "isUnique": true
+      },
+      {
+        "id": 2,
+        "name": "Наименование",
+        "code": "NAME",
+        "description": "",
+        "dataType": "String",
+        "type": "Name",
+        "isNullable": false,
+        "hasMultipleValues": false,
+        "isVisible": true,
+        "isReadOnly": false,
+        "tableName": "",
+        "identIndex": {
+          "code": null,
+          "isUnique": false,
+          "dbIndexName": null,
+          "fields": [],
+          "isNew": true
+        },
+        "referenceIndex": {
+          "code": null,
+          "isUnique": false,
+          "dbIndexName": null,
+          "fields": [],
+          "isNew": true
+        },
+        "defaultValue": "Новый элемент",
+        "defaultValueExpression": null,
+        "component": null,
+        "parentAttributeId": null,
+        "locale": null,
+        "isUnique": false
+      },
+      {
+        "id": 3,
+        "name": "Порядок",
+        "code": "ORD",
+        "description": "",
+        "dataType": "Integer",
+        "type": "Ord",
+        "isNullable": true,
+        "hasMultipleValues": false,
+        "isVisible": false,
+        "isReadOnly": false,
+        "tableName": "",
+        "identIndex": {
+          "code": null,
+          "isUnique": false,
+          "dbIndexName": null,
+          "fields": [],
+          "isNew": true
+        },
+        "referenceIndex": {
+          "code": null,
+          "isUnique": false,
+          "dbIndexName": null,
+          "fields": [],
+          "isNew": true
+        },
+        "defaultValue": null,
+        "defaultValueExpression": null,
+        "component": null,
+        "parentAttributeId": null,
+        "locale": null,
+        "isUnique": false
+      },
+      {
+        "id": 4,
+        "name": "Родитель",
+        "code": "PARENT_ID",
+        "description": "",
+        "dataType": "Integer",
+        "type": "ParentId",
+        "isNullable": true,
+        "hasMultipleValues": false,
+        "isVisible": true,
+        "isReadOnly": false,
+        "tableName": "",
+        "identIndex": {
+          "code": null,
+          "isUnique": false,
+          "dbIndexName": null,
+          "fields": [],
+          "isNew": true
+        },
+        "referenceIndex": {
+          "code": null,
+          "isUnique": false,
+          "dbIndexName": null,
+          "fields": [],
+          "isNew": true
+        },
+        "defaultValue": null,
+        "defaultValueExpression": null,
+        "component": null,
+        "parentAttributeId": null,
+        "locale": null,
+        "isUnique": false
+      },
+      {
+        "id": 20,
+        "name": "Файл",
+        "code": "FILE",
+        "dataType": "FileLink",
+        "type": "Custom",
+        "isNullable": true,
+        "hasMultipleValues": false,
+        "isUnique": false
+      },
+      {
+        "id": 21,
+        "name": "Булев тип",
+        "code": "BOOLEAN",
+        "dataType": "Boolean",
+        "type": "Custom",
+        "isNullable": true,
+        "hasMultipleValues": false
+      }
+    ],
+    "indexes": [
+      {
+        "code": "primary_key",
+        "isUnique": true,
+        "dbIndexName": null,
+        "fields": [
+          "ID"
+        ],
+        "isNew": true
+      }
+    ]
+  },
+  "id": "{{dictId}}",
+  "name": "Новый справочник",
+  "code": "{{code}}",
+  "author": "cdp_autotest",
+  "description": null,
+  "dictionaryType": "TableDictionary",
+  "tableName": "dict_{{dictId}}",
+  "isHistoryEnabled": false,
+  "databaseId": 0,
+  "isAccessRightsEnabled": false,
+  "isNotificationDisabled": false,
+  "viewOptions": {
+    "limit": null,
+    "filteringAttributes": [],
+    "filtersJoin": "And",
+    "disableRefreshWhenParameterChanged": false,
+    "gridComponent": null
+  },
+  "isDataSourceExternal": false
+}

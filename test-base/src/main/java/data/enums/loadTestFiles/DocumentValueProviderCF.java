@@ -20,30 +20,38 @@ public class DocumentValueProviderCF {
     static {
         Map<String, String> stageValues = new HashMap<>();
         stageValues.put("ADD_FORM_BUTTON_DOCUMENT", "");
+        stageValues.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/addConnectionExternalDictionaryShablon.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
         preProdValues.put("ADD_FORM_BUTTON_DOCUMENT", "filesForTests/constructor_form/add_button_in_form/preprod/form-template.json");
         preProdValues.put("ADD_CONNECTION_IN_EXTERNAL_DICTIONARY", "filesForTests/constructor_form/add_connection/preprod/form-template.json");
-        preProdValues.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/response_templates/preprod/response.json");
+        preProdValues.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/addConnectionExternalDictionaryShablon.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> preprodCdpV2Values = new HashMap<>();
         preprodCdpV2Values.put("ADD_FORM_BUTTON_DOCUMENT", "filesForTests/constructor_form/form-template.json");
         preprodCdpV2Values.put("MODEL_DICTIONARY_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectDictionary.json");
+        preprodCdpV2Values.put("MODEL_DICTIONARY_SHABLON_ATTRIBUTE", "filesForTests/constructor_form/objectShablon/modeObjectDictionaryAttribute.json");
         preprodCdpV2Values.put("MODEL_FORM_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectForm.json");
         preprodCdpV2Values.put("IMAGE", "ea055f97-82f2-467d-a51c-0eca09aefa39");
         preprodCdpV2Values.put("USER_INFO_BY_ID", "filesForTests/constructor_form/userInfoById/preprodCdp2/userInfo.json");
+        preprodCdpV2Values.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/addConnectionExternalDictionaryShablon.json");
+        preprodCdpV2Values.put("USER_ROLES", "filesForTests/constructor_form/user_roles_from_user.json");
         documentValuesMap.put("PREPRODCDPV2", preprodCdpV2Values);
 
         Map<String, String> prodCdpV2Values = new HashMap<>();
         prodCdpV2Values.put("MODEL_DICTIONARY_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectDictionary.json");
+        prodCdpV2Values.put("MODEL_DICTIONARY_SHABLON_ATTRIBUTE", "filesForTests/constructor_form/objectShablon/modeObjectDictionaryAttribute.json");
         prodCdpV2Values.put("MODEL_FORM_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectForm.json");
+        prodCdpV2Values.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/addConnectionExternalDictionaryShablon.json");
+        prodCdpV2Values.put("USER_ROLES", "filesForTests/constructor_form/user_roles_from_user.json");
         documentValuesMap.put("PRODCDPV2", prodCdpV2Values);
 
 
         Map<String, String> prodValues = new HashMap<>();
         prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
+        prodValues.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/addConnectionExternalDictionaryShablon.json");
 
 
         documentValuesMap.put("STAGE", stageValues);

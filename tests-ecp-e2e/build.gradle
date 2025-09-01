@@ -13,6 +13,7 @@ buildscript {
         javafakerVersion = '1.0.2'
         lombokVersion = '1.18.30'
         awaitilityVersion = '4.2.0'
+        vaultVersion = "5.1.0"
     }
 }
 
@@ -60,6 +61,7 @@ dependencies {
     testImplementation "com.github.javafaker:javafaker:${javafakerVersion}"
     testImplementation "org.jsoup:jsoup:${jsoupVersion}"
     testImplementation "org.awaitility:awaitility:${awaitilityVersion}"
+    testImplementation "com.bettercloud:vault-java-driver:${vaultVersion}"
     // Lombok
     testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
     testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
