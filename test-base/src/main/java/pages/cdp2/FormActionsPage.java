@@ -157,7 +157,7 @@ public class FormActionsPage {
     @Step("Нажать на кнопку 'История запуска' в карточке возможности")
     public FormActionsPage clickLaunchHistoryButton() {
         launchHistoryButton.click();
-        shouldVisibleTitleOfTasksSection();
+        registryOfRunningActionsButton.shouldBe(visible);
         return this;
     }
     @Step("Нажать на кнопку 'Перейти к реестру запущенных возможностей' в карточке возможности")

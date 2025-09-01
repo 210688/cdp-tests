@@ -34,12 +34,17 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             buttonConfirmDeleteElement = $(".btn-red"),
             buttonSaveChangeOfDict = $(".trvi-save"),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
+            headerHoverOf6Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("6")),
             headerHoverOf9Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("9")),
             sortByRealIdButton = headerHoverOf2Column.$("span.ag-icon-menu"),
             sortByTaskButton = headerHoverOf9Column.$("span.ag-icon-menu"),
+            sortByProcButton = headerHoverOf2Column.$("span.ag-icon-menu"),
+            sortByCreatedDateButton = headerHoverOf6Column.$("span.ag-icon-menu"),
             searchFieldInColumn = $("input[placeholder='Найти']"),
             backToNavigationPageButton = $("button.sidebar__navigate"),
             applyFoundButtonInSearchMenu = $(byText("Применить найденные")),
+            applyButtonInSearchMenu = $(byText("Применить")),
+            chooseFoundedElementsInSearchMenu = $(byText("Выбрать найденные")),
             formAddingOppText = $(".bs-text-ex__h3"),
             nameOfProcessField = $x("//p[contains(text(), 'Наименование процесса*')]" +
             "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
@@ -315,7 +320,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Выбрать в поле 'Связанная госфункция' созданную госфункцию 'Госфункция для автотестов'")
     public NavigatorPage enterAssociatedGfField() {
-        associatedGfField.click();
+        associatedGfField.shouldBe(visible).click();
         chooseCreatedGf.click();
         associatedGfField.click();
         return this;
@@ -382,7 +387,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Добавить/изменить задачу' для создания задачи")
     public NavigatorPage clickAddOrChangeTaskButton() {
-        addOrChangeTaskButton.shouldNotHave(attribute("disabled"));
+        addOrChangeTaskButton.shouldHave(attribute("disabled"),ofSeconds(10));
         addOrChangeTaskButton.click();
         return this;
     }
@@ -483,6 +488,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
     @Step("Проверка наличия строк с созданными задачами в справочнике 'DICT_BP_TASKS'")
     public NavigatorPage checkExistCreatedTasks() {
+        headerHoverOf9Column.scrollIntoView("{block: 'nearest', inline: 'nearest'}");
         headerHoverOf9Column.hover().click();
         sortByTaskButton.click();
         searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfTask1());
@@ -492,7 +498,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         headerHoverOf9Column.hover().click();
         sortByTaskButton.click();
         searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfTask2());
-        applyFoundButtonInSearchMenu.click();
+        chooseFoundedElementsInSearchMenu.click();
+        applyButtonInSearchMenu.shouldBe(visible).click();
         SelenideElement secondCreatedTaskInDict = $(byText(valuesOfProcess.getNameOfTask2()));
         secondCreatedTaskInDict.should(exist, ofSeconds(5));
         return this;
@@ -574,8 +581,20 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Проверка наличия добавленных строк с созданными процессами в таблице справочника 'DICT_OPPORTUNITY_autorun_trigger'")
     public NavigatorPage checkExistAddedLinesWithCreatedProcessInTableOfDictOpportunityAutorunTrigger() {
         headerHoverOf2Column.hover().click();
-        sortByTaskButton.click();
+        sortByProcButton.click();
         searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
+        applyFoundButtonInSearchMenu.click();
+        SelenideElement createdProcessInDict = $(byText(valuesOfProcess.getNameOfProcess()));
+        createdProcessInDict.should(exist, ofSeconds(5));
+        stackOfCreatedProcess.shouldHave(size(3));
+        return this;
+    }
+    @Step("Проверка наличия двух добавленных записей в таблице справочника 'DICT_ProcessInstances'")
+    public NavigatorPage checkExistTwoAddedRecordsInTableOfDictProcessInstances() {
+        String actualDate = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+        headerHoverOf6Column.hover().click();
+        sortByCreatedDateButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(actualDate);
         applyFoundButtonInSearchMenu.click();
         SelenideElement createdProcessInDict = $(byText(valuesOfProcess.getNameOfProcess()));
         createdProcessInDict.should(exist, ofSeconds(5));
