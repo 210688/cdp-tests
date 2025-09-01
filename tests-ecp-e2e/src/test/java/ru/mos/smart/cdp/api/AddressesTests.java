@@ -346,7 +346,20 @@ public class AddressesTests {
                 "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_OK);
         checkJsonEquality("Проверить, что получаем документ заданного типа \"BUILDING\" по идентификаторув",
                 expectedResponse, response);
+    }
 
+    @Test
+    @AllureId("25011")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документ LAND")
+    @Description("Проверить, что получаем документ LAND")
+    void getLandDocument() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_LAND_ID_RESPONSE"));
+        Response response = AddressesSteps.getLandDocument(getDocumentValue("ADDRESSES_LAND_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документ LAND",
+                expectedResponse, response);
     }
 }
 

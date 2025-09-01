@@ -171,5 +171,18 @@ public class MailSteps {
             return response;
         });
     }
+
+    public static Response getDocumentOfTheSpecifiedTypeMailByIdentifier(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Получить документ заданного типа \"MAIL\" по идентификатору", () -> {
+            String url = String.format("%s/%s/%s/", MAIL_CRUD_FIND_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
