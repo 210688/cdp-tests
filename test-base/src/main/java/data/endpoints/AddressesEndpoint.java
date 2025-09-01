@@ -15,6 +15,14 @@ public enum AddressesEndpoint {
     ADDRESS_DOCUMENT_TYPES_ALL("app/sys/addresses/documentTypes/all"),
     ADDRESSES_ENDPOINT("app/sys/addresses/"),
     ADDRESSES_DOCUMENT_TYPES_BUILDING("/app/sys/addresses/documentTypes/BUILDING"),
+    ADDRESSES_FIND_BY_GLOBAL_IDS("app/sys/addresses/address/findByGlobalIds"),
+    ADDRESSES_BUILDING_FIND_BY_UNOM("app/sys/addresses/building/findByUnoms"),
+    ADDRESSES_BUILDING_FIND_BY_USES("app/sys/addresses/building/findByUses"),
+    ADDRESSES_CRUD_FETCH("app/sys/addresses/crud/fetch/"),
+    ADDRESSES_LOG("app/sys/addresses/log/"),
+    ADDRESSES_CRUD_FETCH_ID("app/sys/addresses/crud/fetch/"),
+    ADDRESSES_LAND_ID("app/sys/addresses/land/"),
+    ADDRESSES_BUILDING_FETCH_BY_UNOM("app/sys/addresses/building/fetchByUnom/"),
     ADDRESSES_IMPORTER_ADDRESS("app/sys/addresses/importer/address/fromCsvResource/");
 
     private final String url;

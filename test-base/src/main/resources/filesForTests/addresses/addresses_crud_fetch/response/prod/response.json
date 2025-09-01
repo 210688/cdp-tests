@@ -1,0 +1,29 @@
+[
+  {
+    "id": "0002e239-7f05-4326-b095-3e87bb070e57",
+    "building": {
+      "documentId": "0002e239-7f05-4326-b095-3e87bb070e57",
+      "documentDate": "2024-12-25",
+      "unom": "6054190",
+      "use": "многоквартирный дом",
+      "floor": 16,
+      "constructionYear": 2023,
+      "areaObject": 301,
+      "livingApartment": 4,
+      "livingRoom": 8,
+      "isDeleted": false
+    }
+  },
+  {
+    "id": "0002eaa8-f821-4bad-9da6-cd5186ab7d76",
+    "building": {
+      "documentId": "0002eaa8-f821-4bad-9da6-cd5186ab7d76",
+      "unom": "3900588",
+      "use": "автозаправочная станция",
+      "wallMaterial": "из железобетонных сегментов",
+      "floor": 1,
+      "constructionYear": 1995,
+      "wearRate": 0
+    }
+  }
+]

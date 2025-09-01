@@ -1,0 +1,80 @@
+[
+  {
+    "folderId": "3a745892-4c01-4e32-9ecb-ae8a327710ff",
+    "id": "a1857bf5-fbbd-4204-88b7-59ae913ec17f",
+    "request": {
+      "documentId": "a1857bf5-fbbd-4204-88b7-59ae913ec17f",
+      "documentNumber": "4",
+      "documentDate": "2021-10-29",
+      "status": {
+        "code": "inwork!",
+        "name": "В работе!"
+      },
+      "author": {
+        "login": "reinform_st!",
+        "fio": "Реинформ Сваггер Тестирование!",
+        "organization": "Кронверк Лаб!",
+        "mail": "1test@reinform-int.ru"
+      },
+      "extNumber": "2810/211",
+      "access": [
+        {
+          "users": [
+            {
+              "login": "test",
+              "fio": "Тест Тестов Тестович",
+              "organization": "Департамент информационных технологий города Москвы",
+              "mail": "test@murphy.info"
+            }
+          ],
+          "roles": [
+            {
+              "code": "oasi_pkr_glavapuAnalisysDev!",
+              "name": "ГлавАпу. Разработчик анализа (ОАСИ. ПКР)"
+            }
+          ],
+          "check": true
+        }
+      ]
+    }
+  },
+  {
+    "folderId": "05913fe0-553b-4b6a-8b9d-a778ad633324",
+    "id": "6218955a-a688-4035-80bf-e80d0fd0926c",
+    "request": {
+      "documentId": "6218955a-a688-4035-80bf-e80d0fd0926c",
+      "documentNumber": "2",
+      "documentDate": "2022-02-07",
+      "status": {
+        "code": "done",
+        "name": "Завершена"
+      },
+      "author": {
+        "login": "ivanov_ii",
+        "fio": "Иванов Иван Иванович",
+        "organization": "Кронверк Лаб",
+        "mail": "fyrsovaau@comfortsoft.ru"
+      },
+      "extNumber": "2",
+      "access": [
+        {
+          "users": [
+            {
+              "login": "dobriyan_ei",
+              "fio": "Добриян Алена",
+              "organization": "Кронверк Лаб",
+              "mail": "edobriyan@reinform.ru"
+            }
+          ],
+          "roles": [
+            {
+              "code": "UGD_GZK_USER_ONS",
+              "name": "Просмотр РГ по долгострою"
+            }
+          ],
+          "check": true
+        }
+      ]
+    }
+  }
+]

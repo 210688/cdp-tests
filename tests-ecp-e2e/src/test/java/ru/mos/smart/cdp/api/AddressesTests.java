@@ -12,13 +12,17 @@ import models.cdp.addresses.addressesUpdate.BuildingUpdate;
 import models.cdp.addresses.doc.Address;
 import models.cdp.addresses.doc.CreateAddressDocument;
 import models.cdp.unom.UnomDoc;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
 import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
+import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
 
@@ -204,7 +208,7 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить описание типа документа \"BUILDING\" по приложению \"ADDRESSES\"")
     @Description("Проверить получение описания типа документа \"BUILDING\" по приложению \"ADDRESSES\"")
-    void getDescriptionOfDocumentTypeAddresses () throws IOException {
+    void getDescriptionOfDocumentTypeAddresses() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_DOCUMENT_TYPES_BUILDING_RESPONSE"));
         Response response = AddressesSteps.getDescriptionOfDocumentTypeAddresses(SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"BUILDING\" по приложению \"ADDRESSES\"",
@@ -228,6 +232,137 @@ public class AddressesTests {
         );
         String expectedResponse = readStringFromFile(getDocumentValue(responseFileKey));
         checkJsonEquality(checkMessage, expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24949")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документы по идентификаторам")
+    @Description("Проверить, что получаем документы по идентификаторам")
+    void getDocumentsByIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_FIND_BY_GLOBAL_IDS_RESPONSE"));
+        Response response = AddressesSteps.getDocumentsByIdentifiers(SC_OK);
+        checkJsonEquality("Проверить, что получаем документы по идентификаторам",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24953")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документ по номеру БТИ")
+    @Description("Проверить, что получаем документ по номеру БТИ")
+    void getDocumentByBtiNumber() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FETCH_BY_UNOM_RESPONSE"));
+        Response response = AddressesSteps.getDocumentByBtiNumber("1", SC_OK);
+        checkJsonEquality("Проверить, что получаем документ по номеру БТИ",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24967")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ")
+    @Description("Проверить, что получаем документы по номерам БТИ")
+    void obtainDocumentsByBtiNumbers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_UNOM_RESPONSE"));
+        Response response = AddressesSteps.obtainDocumentsByBtiNumbers(SC_OK);
+        checkJsonEquality("Проверить, что получаем документы по номерам БТИ",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24968")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документ по назначениям \"бойлерная,тепловой пункт\"")
+    @Description("Проверить, что получаем документ по назначениям \"бойлерная,тепловой пункт\"")
+    void getDocumentOnTheAssignmentsBoilerRoomHeatingPoint() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_USES_RESPONSE"));
+        Response response = AddressesSteps.getDocumentOnTheAssignmentsBoilerRoomHeatingPoint(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем документ по назначениям \"бойлерная,тепловой пункт\"",
+                expectedResponse, response,
+                "id",
+                getDocumentValue("ADDRESSES_BUILDING_FIND_BY_USES_ID"));
+    }
+
+    @Test
+    @AllureId("24979")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"BUILDING\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"BUILDING\"")
+    void getLogRecordsOfDocumentVirtualEntityOfCertainTypeBuilding() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_LOG_RESPONSE"));
+        Response response = AddressesSteps.getLogRecordsOfDocumentVirtualEntityOfCertainTypeBuilding("BUILDING",
+                "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_OK);
+        checkJsonEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"BUILDING\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24988")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором")
+    @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором")
+    void getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameId() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_LOG_RESPONSE"));
+        Response response = AddressesSteps.getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameId("765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+                "ASC", SC_OK);
+        checkJsonEquality("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24992")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документы заданного типа \"BUILDING\" по массиву идентификаторов")
+    @Description("Проверить, что получаем документы заданного типа \"BUILDING\" по массиву идентификаторов")
+    void getDocumentsOfTheSpecifiedTypeBuidingByArrayOfIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_RESPONSE"));
+        Response response = AddressesSteps.getDocumentsOfTheSpecifiedTypeBuidingByArrayOfIdentifiers("BUILDING", SC_OK);
+        checkJsonEquality("Проверить, что получаем документы заданного типа \"BUILDING\" по массиву идентификаторов",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24993")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"BUILDING\" по идентификатору")
+    @Description("Проверить, что получаем документ заданного типа \"BUILDING\" по идентификатору")
+    void getDocumentOfTheSpecifiedTypeBuildingByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ID_RESPONSE"));
+        Response response = AddressesSteps.getDocumentOfTheSpecifiedTypeBuildingByIdentifier("BUILDING",
+                "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_OK);
+        checkJsonEquality("Проверить, что получаем документ заданного типа \"BUILDING\" по идентификаторув",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("25011")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить документ LAND")
+    @Description("Проверить, что получаем документ LAND")
+    void getLandDocument() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_LAND_ID_RESPONSE"));
+        Response response = AddressesSteps.getLandDocument(getDocumentValue("ADDRESSES_LAND_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документ LAND",
+                expectedResponse, response);
     }
 }
 

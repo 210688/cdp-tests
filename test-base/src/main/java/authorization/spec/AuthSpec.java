@@ -14,7 +14,6 @@ import static authorization.spec.config.RestAssuredBaseSpec.baseSpec;
 import static config.ConfigHelper.*;
 import static data.enums.TestUser.*;
 import static io.restassured.RestAssured.given;
-import static io.restassured.filter.log.LogDetail.ALL;
 import static io.restassured.filter.log.LogDetail.URI;
 import static io.restassured.http.ContentType.JSON;
 import static io.restassured.http.ContentType.MULTIPART;
@@ -30,6 +29,7 @@ public class AuthSpec {
     private static RequestSpecification specServiceUser;
     private static RequestSpecification specServiceUserCdpV2;
     private static RequestSpecification specAuthUser;
+    private static RequestSpecification specCdpTest72;
     private static RequestSpecification specServiceUserMultipart;
     private static RequestSpecification specAuthUserMultipart;
     private static RequestSpecification specNoAuth;
@@ -118,7 +118,6 @@ public class AuthSpec {
         RequestSpecification spec = new RequestSpecBuilder()
                 .log(URI)
                 .build();
-
         return baseSpec(spec);
     }
 
@@ -169,5 +168,12 @@ public class AuthSpec {
         } catch (ExecutionException | InterruptedException | TimeoutException e) {
             throw new RuntimeException("Ошибка получения авторизационных cookie", e);
         }
+    }
+
+    public static RequestSpecification givenCdpTest72() {
+        if (specCdpTest72 == null) {
+            specCdpTest72 = createSpecForUser(CDP_TEST72.getUserId());
+        }
+        return given(specCdpTest72);
     }
 }
