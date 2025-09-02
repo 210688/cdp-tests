@@ -8,7 +8,10 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.orgprofile.OrgprofileAtribut;
 import models.cdp.orgprofile.OrgprofileUpdate;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -18,8 +21,7 @@ import static api.steps.cdp.orgprofile.OrgprofileApiSteps.updateDocumentDataOfTh
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
-import static utils.AssertionUtils.JsonAssertions.checkXmlEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -254,6 +256,69 @@ public class OrgprofileTests {
     @Description("Проверить, что отправяляются уведомления о результатах настройки синонимии")
     void sendNotificationsAboutSynonymySettingsResults() {
         OrgprofileApiSteps.sendNotificationsAboutSynonymySettingsResults("!", SC_NOT_FOUND);
+    }
+
+    @Test
+    @AllureId("24830")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности типа \"ORGPROFILE\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности типа \"ORGPROFILE\"")
+    void getLogRecordsOfDocumentVirtualEntityOfTypeOrgprofile() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_LOG_DOC_ID_RESPONSE"));
+        Response response = OrgprofileApiSteps.getLogRecordsOfDocumentVirtualEntityOfTypeOrgprofile("ORGPROFILE",
+                getDocumentValue("ORGPROFILE_CRUD_PATCH_ID"), "ASC", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности типа \"ORGPROFILE\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("ORGPROFILE_LOG_ID"));
+    }
+
+    @Test
+    @AllureId("24831")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить записи лога документа \"ORGPROFILE\" с тем же идентификатором")
+    @Description("Проверить, что получаем записи лога документа \"ORGPROFILE\" с тем же идентификатором")
+    void getLogRecordsOfDocumentOrgprofileWithTheSameId() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_LOG_DOC_ID_ALL_TYPES_RESPONSE"));
+        Response response = OrgprofileApiSteps.getLogRecordsOfDocumentOrgprofileWithTheSameId(getDocumentValue("ORGPROFILE_LOG_DOC_ID_ALL_TYPES"),
+                "ASC", SC_OK);
+        checkJsonEquality("Проверить, что получаем записи лога документа" +
+                        " \"ORGPROFILE\" с тем же идентификатором",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24849")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить документы заданного типа \"ORGPROFILE\" по массиву идентификаторов")
+    @Description("Проверить, что получаем документы заданного типа \"ORGPROFILE\" по массиву идентификаторов")
+    void getDocumentsOfTheSpecifiedTypeOrgprofileByArrayOfIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_FETCH_RESPONSE"));
+        Response response = OrgprofileApiSteps.getDocumentsOfTheSpecifiedTypeOrgprofileByArrayOfIdentifiers("ORGPROFILE", SC_OK);
+        checkJsonEquality("Проверить, что получаем документы заданного типа \"ORGPROFILE\" по массиву идентификаторов",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24850")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"ORGPROFILE\"по идентификатору")
+    @Description("Проверить, что получаем документ заданного типа \"ORGPROFILE\"по идентификатору")
+    void getDocumentOfTheSpecifiedTypeOrprofileByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_FETCH_ID_RESPONSE"));
+        Response response = OrgprofileApiSteps.getDocumentOfTheSpecifiedTypeOrprofileByIdentifier("ORGPROFILE",
+                getDocumentValue("ORGPROFILE_CRUD_FETCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документ заданного типа \"ORGPROFILE\"по идентификатору",
+                expectedResponse, response);
     }
 }
 

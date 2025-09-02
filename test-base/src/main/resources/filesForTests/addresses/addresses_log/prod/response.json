@@ -1,0 +1,93 @@
+[
+  {
+    "id": "e596fbc4-feb7-46e3-9013-e878dc45feca",
+    "idDoc": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "docType": "BUILDING",
+    "dateEdit": "2019-03-15T01:49:24.23",
+    "userName": "ivanov_ii",
+    "jsonOnInsert": {
+      "building": {
+        "use": "бойлерная,тепловой пункт",
+        "unom": "2117212",
+        "floor": "2",
+        "wearRate": "27",
+        "areaObject": "429",
+        "documentId": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+        "wallMaterial": "кирпичные",
+        "constructionYear": "1959"
+      }
+    }
+  },
+  {
+    "id": "fed3c6d1-c614-403a-9562-8d42d9860530",
+    "idDoc": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "docType": "BUILDING",
+    "dateEdit": "2019-04-26T04:12:04.73",
+    "userName": "ivanov_ii",
+    "jsonPatch": [
+      {
+        "op": "copy",
+        "from": "/building/documentId",
+        "path": "/id"
+      },
+      {
+        "op": "add",
+        "path": "/building/livingApartment",
+        "value": 0
+      },
+      {
+        "op": "add",
+        "path": "/building/livingRoom",
+        "value": 0
+      }
+    ],
+    "notes": "Обновление согласно задачам ISMR-1332 и ISMR-1069"
+  },
+  {
+    "id": "c2076f72-243e-4cc7-b33b-111ba87e8a5b",
+    "idDoc": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "docType": "BUILDING",
+    "dateEdit": "2021-06-11T03:15:31.616",
+    "userName": "serviceuser",
+    "jsonPatch": [
+      {
+        "op": "add",
+        "path": "/building/documentDate",
+        "value": "2021-06-11"
+      },
+      {
+        "op": "add",
+        "path": "/building/isDeleted",
+        "value": false
+      },
+      {
+        "op": "replace",
+        "path": "/building/areaObject",
+        "value": 428
+      }
+    ],
+    "notes": "BuildingDocumentUpdater proccess"
+  },
+  {
+    "id": "8ccfc11d-c6b8-4986-a9be-74e8cbe17b3f",
+    "idDoc": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "docType": "BUILDING",
+    "dateEdit": "2024-08-29T15:12:06.825",
+    "userName": "gordienko_os",
+    "jsonPatch": [
+      {
+        "op": "remove",
+        "path": "/building/documentDate"
+      },
+      {
+        "op": "remove",
+        "path": "/building/isDeleted"
+      },
+      {
+        "op": "replace",
+        "path": "/building/areaObject",
+        "value": 429
+      }
+    ]
+  }
+]

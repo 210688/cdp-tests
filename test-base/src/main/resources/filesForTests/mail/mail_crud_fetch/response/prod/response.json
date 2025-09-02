@@ -1,0 +1,25 @@
+[
+  {
+    "id": "00005272-337f-4026-88f1-2f3a9388d194",
+    "mail": {
+      "documentId": "00005272-337f-4026-88f1-2f3a9388d194",
+      "dateSend": "2025-07-28T10:24:34.825",
+      "username": "noreply@smart.mos.ru",
+      "mailTo": "KorobchanuEY@str.mos.ru",
+      "title": "Результат разбора ошибок сбора данных дома с UNOM 18278",
+      "systemCode": "UGD",
+      "subsystemCode": "UGD_SSR"
+    }
+  },
+  {
+    "id": "00005c10-4150-4def-a2bd-0887b16deab2",
+    "mail": {
+      "documentId": "00005c10-4150-4def-a2bd-0887b16deab2",
+      "dateSend": "2024-12-20T15:59:09.276",
+      "mailTo": "echerepanova@mggt.ru",
+      "title": "Уведомление о предоставлении сведений",
+      "systemCode": "OASIRX",
+      "subsystemCode": "OASIRX_SPRIT"
+    }
+  }
+]

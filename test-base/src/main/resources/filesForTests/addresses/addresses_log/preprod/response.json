@@ -1,0 +1,64 @@
+[
+  {
+    "id": "194b807c-26e0-4c7b-a6e1-0962bf6e7ff1",
+    "idDoc": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "docType": "BUILDING",
+    "dateEdit": "2020-09-08T22:06:44.984",
+    "userName": "serviceuser",
+    "jsonPatch": [
+      {
+        "op": "add",
+        "path": "/building/documentDate",
+        "value": "2020-09-08"
+      },
+      {
+        "op": "add",
+        "path": "/building/isDeleted",
+        "value": false
+      },
+      {
+        "op": "replace",
+        "path": "/building/areaObject",
+        "value": 428
+      }
+    ],
+    "notes": "BuildingDocumentUpdater proccess"
+  },
+  {
+    "id": "01aa0443-8135-41db-acd4-99d1ddef00cb",
+    "idDoc": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "docType": "BUILDING",
+    "dateEdit": "2021-06-16T01:53:39.707",
+    "userName": "serviceuser",
+    "jsonPatch": [
+      {
+        "op": "replace",
+        "path": "/building/documentDate",
+        "value": "2021-06-16"
+      }
+    ],
+    "notes": "BuildingDocumentUpdater proccess"
+  },
+  {
+    "id": "c2c480b9-3658-43fa-b05c-f46af5ec34cd",
+    "idDoc": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "docType": "BUILDING",
+    "dateEdit": "2023-02-22T02:50:24.022",
+    "userName": "soldatov_ks",
+    "jsonPatch": [
+      {
+        "op": "remove",
+        "path": "/building/documentDate"
+      },
+      {
+        "op": "remove",
+        "path": "/building/isDeleted"
+      },
+      {
+        "op": "replace",
+        "path": "/building/areaObject",
+        "value": 429
+      }
+    ]
+  }
+]

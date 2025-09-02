@@ -61,6 +61,7 @@ public class CatalogsTest {
         verifyThatTheRunningAutomaticProcessOfPublishingCatalogDataInOdpsIsDisplayed(expectedResponse, response);
     }
 
+    //application.url=http://smart.stage-dc-cloud2.passport.local
     @Test
     @Comment("На проде нельзя запускать бизнес-процесс")
     @AllureId("24793")
@@ -820,6 +821,57 @@ public class CatalogsTest {
                 getDocumentValue("CATALOGS_LOG_DOC_ID"), "ASC", SC_OK);
         checkJsonEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного" +
                         " типа в catalogs",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24765")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в catalogs")
+    @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в catalogs")
+    void getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdInCatalogs() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_LOG_DOC_ID_RESPONSE"));
+        Response response = CatalogSteps.getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdInCatalogs
+                (getDocumentValue("CATALOGS_LOG_DOC_ID"), "ASC", SC_OK);
+        checkJsonEquality("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же" +
+                        " идентификатором в catalogs",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24769")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить документы заданного типа \"CATALOG\" по массиву идентификаторов")
+    @Description("Проверить, что получаем документы заданного типа \"CATALOG\" по массиву идентификаторов")
+    void getReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FETCH_RESPONSE"));
+        Response response = CatalogSteps.getReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers("CATALOG", SC_OK);
+        checkJsonEquality("Проверить, что получаем документы заданного типа \"CATALOG\" по массиву идентификаторов",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24770")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить документ заданного типа \"CATALOG\" по идентификатору")
+    @Description("Проверить, что получаем документ заданного типа \"CATALOG\" по идентификатору")
+    void getDocumentOfTheSpecifiedTypeCatalogByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FETCH_ID_RESPONSE"));
+        Response response = CatalogSteps.getDocumentOfTheSpecifiedTypeCatalogByIdentifier("CATALOG",
+                getDocumentValue("CATALOGS_CRUD_FETCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документ заданного типа \"CATALOG\" по идентификатору",
                 expectedResponse, response);
     }
 }

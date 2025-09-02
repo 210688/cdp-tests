@@ -3,10 +3,19 @@ package ru.mos.smart.cdp.ui;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
+import helpers.junit.annotations.UserParameterFromVault;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
-import org.junit.jupiter.api.*;
+import models.user.LoadUserFromVault;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import utils.testBase.CdpTestBase;
+
+import java.util.Optional;
 
 import static data.enums.QuickLinksBlock.LINKS;
 import static data.enums.QuickLinksBlock.NAME;
@@ -18,6 +27,8 @@ import static utils.ErrorMessage.*;
 @Feature("CDP")
 @Story("AUTH")
 public class LoginTests extends CdpTestBase {
+
+    private static final Logger log = LoggerFactory.getLogger(LoginTests.class);
 
     @Test
     @AllureId("21204")
@@ -255,6 +266,15 @@ public class LoginTests extends CdpTestBase {
         loginPage.checkLoadMainPage();
         loginPage.clickTheLogoutButtonOnTheMainPage();
         loginPage.checkThatTheUserIsLoggedOutFromTheMainPage();
+    }
+
+    @Test
+    @UserParameterFromVault(1)
+    void checkLoadUserFromVault() {
+        Optional<LoadUserFromVault> optionalUserParameterFromVault = LoadUserFromVault.loadUser(1);
+        LoadUserFromVault loadUserFromVault = optionalUserParameterFromVault.orElseThrow();
+
+        log.info("Берем пользователя из Vault: {} / {}", loadUserFromVault.login(), loadUserFromVault.password());
     }
 }
 

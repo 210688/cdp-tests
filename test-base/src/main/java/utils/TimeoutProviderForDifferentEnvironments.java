@@ -14,14 +14,18 @@ import java.time.Duration;
 public class TimeoutProviderForDifferentEnvironments {
 
     // Определяем переменную IS_PROD, которая определяет запущены ли тесты на продуктивной среде
+    public static final boolean IS_STAGE = EnvironmentHelper.isStage();
+    public static final boolean IS_PREPROD = EnvironmentHelper.isPreprod();
+    public static final boolean IS_PREPROD_CDP2 = EnvironmentHelper.isPreprodCdpV2();
     public static final boolean IS_PROD = EnvironmentHelper.isProd();
+    public static final boolean IS_PROD_CDP2 = EnvironmentHelper.isProdCdpV2();
 
     /**
      * Таймаут по умолчанию — используется для обычных ожиданий.
      * @return 60 сек для PROD, 30 сек для остальных.
      */
     public static Duration defaultTimeout() {
-        return IS_PROD ? Duration.ofSeconds(60) :  Duration.ofSeconds(30);
+        return Duration.ofSeconds((IS_STAGE || IS_PREPROD || IS_PREPROD_CDP2) ? 30 : 60);
     }
 
     /**
@@ -30,7 +34,7 @@ public class TimeoutProviderForDifferentEnvironments {
      * @return 90 сек для PROD, 60 сек для остальных.
      */
     public static Duration uiTimeout() {
-        return IS_PROD ? Duration.ofSeconds(90) : Duration.ofSeconds(60);
+        return Duration.ofSeconds((IS_PROD || IS_PROD_CDP2) ? 90 : 60);
     }
 
     /**
@@ -39,6 +43,6 @@ public class TimeoutProviderForDifferentEnvironments {
      * @return 120 сек для PROD, 90 сек для остальных.
      */
     public static Duration longTimeout() {
-        return IS_PROD ? Duration.ofSeconds(120) : Duration.ofSeconds(90);
+        return Duration.ofSeconds((IS_PROD || IS_PROD_CDP2) ? 120 : 60);
     }
 }

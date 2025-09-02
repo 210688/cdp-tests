@@ -1,0 +1,31 @@
+[
+  {
+    "id": "b6bfded0-46ad-4d17-85e8-db0ea5c971a1",
+    "idDoc": "01b81603-36b0-472f-a7df-ffb0e2171ea9",
+    "docType": "ORGPROFILE",
+    "dateEdit": "2021-10-15T09:48:17.618",
+    "userName": "reinform_st",
+    "jsonOnInsert": {
+      "id": "01b81603-36b0-472f-a7df-ffb0e2171ea9",
+      "orgprofile": {
+        "code": "UPRAVA_RAYONA_STROGINO_GORODA_MOSKVY",
+        "documentId": "01b81603-36b0-472f-a7df-ffb0e2171ea9"
+      }
+    },
+    "notes": "Создан на основе организации из LDAP огрн:1027734009588"
+  },
+  {
+    "id": "7f92a4b2-1dda-430f-81f9-d4a7f8778e70",
+    "idDoc": "01b81603-36b0-472f-a7df-ffb0e2171ea9",
+    "docType": "ORGPROFILE",
+    "dateEdit": "2022-05-24T17:31:58.904",
+    "userName": "abarkov",
+    "jsonPatch": [
+      {
+        "op": "add",
+        "path": "/orgprofile/parentCode",
+        "value": "GBUDO_G._MOSKVY_DMSH_IM._E._GRIGA"
+      }
+    ]
+  }
+]

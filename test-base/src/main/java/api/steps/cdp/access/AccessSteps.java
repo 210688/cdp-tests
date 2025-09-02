@@ -10,9 +10,8 @@ import models.cdp.access.UserProfile.UserProfileItem;
 import java.io.IOException;
 import java.util.Arrays;
 
-import static authorization.spec.AuthSpec.givenAuthUser;
+import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.AccessEndpoint.*;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_SCHEMA_BY_XSD;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -28,7 +27,7 @@ public class AccessSteps {
 
     public static Response sendRequest(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
         return step(stepName, () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(requestBody)
                     .request(method, url)
                     .then()
@@ -41,7 +40,7 @@ public class AccessSteps {
 
     public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
         return step("Получить список пользователей по части ФИО", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(USER_LIST.getUrl() + fio)
                     .then()
                     .extract()
@@ -53,7 +52,7 @@ public class AccessSteps {
 
     public static RolesListItem[] getListsOfRoles(String roleName, int httpStatusCode) {
         return step("Получить списки ролей для предоставления прав доступа", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(ROLES_LIST.getUrl() + roleName)
                     .then()
                     .extract()
@@ -69,7 +68,7 @@ public class AccessSteps {
 
             String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE");
             String requestMessage = readStringFromFile(filePath);
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(requestMessage)
                     .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
@@ -83,7 +82,7 @@ public class AccessSteps {
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutFalse(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_FALSE"));
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(requestMessage)
                     .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
@@ -218,7 +217,7 @@ public class AccessSteps {
 
     public static Response getDescriptionAllTypesOfDocumentsAccess (int httpStatusCode) {
         return step("Получить описание типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
                     .then()
                     .extract()
@@ -230,7 +229,7 @@ public class AccessSteps {
 
     public static Response getDescriptionOfDocumentTypeAccess (int httpStatusCode) {
         return step("Получить описание типа документа \"REQUEST\" по сервису \"ACCESS\"", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(ACCESS_DOCUMENT_TYPES_REQUEST.getUrl())
                     .then()
                     .extract()
@@ -242,7 +241,7 @@ public class AccessSteps {
 
     public static Response getListsOfUsersToGrantAccessRightsTo(String fio, int httpStatusCode) {
         return step("Получить списки пользователей для предоставления прав доступа", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST.getUrl() + fio)
                     .then()
                     .extract()
@@ -256,7 +255,37 @@ public class AccessSteps {
                                                                                      String docId, String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности определенного типа в access", () -> {
             String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDocumentsOfTheSpecifiedTypeRequestByArrayOfIdentifiers(String anyDocumentTypeCode, int
+            httpStatusCode) {
+        return step("Получить документы заданного типа \"REQUEST\" по массиву идентификаторов", () -> {
+            String url = String.format("%s%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FETCH_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDocumentOfTheSpecifiedTypeRequestByIdentifier(String anyDocumentTypeCode, String id, int
+            httpStatusCode) {
+        return step("Получить документ заданного типа \"REQUEST\" по идентификатору", () -> {
+            String url = String.format("%s%s/%s/", ACCESS_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .extract()

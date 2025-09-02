@@ -3,15 +3,7 @@ package api.steps.cdp.management;
 import io.restassured.response.Response;
 import models.cdp.management.ManagementAttribute;
 
-import javax.mail.Folder;
-import javax.mail.Message;
-import javax.mail.Session;
-import javax.mail.Store;
-import java.io.File;
-import java.util.Properties;
-
 import static authorization.spec.AuthSpec.givenServiceUser;
-
 import static data.endpoints.ManagementEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -66,6 +58,20 @@ public class ManagementApiSteps {
             String url = String.format("%s/%s/", MANAGEMENT_API_ACCESS_SEND_NOT, documentId);
             Response response = givenServiceUser()
                     .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getLogEntriesOfDocumentVirtualEntityOfCertainTypeUserRegRequest(String anyDocumentTypeCode,
+                                                                                           String docId, String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности определенного типа \"USER-REG-REQUEST\"", () -> {
+            String url = String.format("%s/%s/%s/%s", MANAGEMENT_LOG.getUrl(), docId, anyDocumentTypeCode, sort);
+            Response response = givenServiceUser()
+                    .get(url)
                     .then()
                     .extract()
                     .response();

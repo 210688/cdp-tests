@@ -1,8 +1,7 @@
 [
   {
-    "service": "065303",
     "version": "VERSION_6_1",
-    "statusCode": 1040,
+    "service": "065303",
     "documentType": {
       "code": "STATUS-FOR-PGU-V61",
       "name": "Отправка статуса на ПГУ v6.1",
@@ -14,6 +13,7 @@
     "system": "RINRIF_IZS",
     "serviceNumber": "0001-93000412-065303-0000109/23",
     "ssoId": "a312f3ea-b455-25f7-ab43-b23ae4601597",
+    "statusCode": 1040,
     "id": "86e5da90-874e-457d-8ca0-6e222a1cab2d",
     "typeCode": "xmlStatusForPguEtpV6.1",
     "statusForPguV6_1Doc": {

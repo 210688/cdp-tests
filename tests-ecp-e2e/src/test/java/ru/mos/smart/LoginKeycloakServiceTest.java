@@ -1,8 +1,6 @@
 package ru.mos.smart;/*
 package ru.mos.smart.tests.cdp;
 
-import io.restassured.RestAssured;
-import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 
 import static ru.mos.smart.helpers.AuthorizationHelper.CLIENT_ID;

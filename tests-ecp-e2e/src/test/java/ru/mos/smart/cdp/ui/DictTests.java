@@ -5,10 +5,7 @@ import com.github.javafaker.Faker;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import models.cdp.dicts.DictionaryData;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import utils.testBase.CdpTestBase;
 
 import java.util.Random;
@@ -29,6 +26,25 @@ public class DictTests extends CdpTestBase {
     private final String nickDict = getRandomStringText(5);
     private final String dictionaryName = generateRandomFullname();
     private final String nickDictionary = getRandomStringText(6);
+
+/*    @BeforeEach
+    public void setUpTestData() {
+        sidebarPage
+                .clickSidebarMenu(SETTINGS)
+                .goToSubMenu(SETTINGS, REFERENCE_BOOKS);
+        dictPage
+                .checkDictsPageLoad()
+                .searchDictCode(DELETE_DICTIONARY_CODE)
+                .inputFilterDeleteInStatus()
+                .checkDeleteDictionary(DELETE_DICTIONARY)
+                .clickOnThePencilButtonInTheDirectory()
+                .checkFormCreateDictionary()
+                .addStatusUsedDictionary()
+                .saveButton()
+                .checkDictsPageLoad();
+    }*/
+
+
 
 
     @Test
@@ -52,6 +68,7 @@ public class DictTests extends CdpTestBase {
                 .goToDict(DICTIONARY_NAME)
                 .checkExportDictionary();
     }
+
 
     @Test
     @AllureId("20515")

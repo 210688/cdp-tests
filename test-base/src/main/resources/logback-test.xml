@@ -13,6 +13,11 @@
         <appender-ref ref="console" />
     </logger>
 
+    <!-- Настройка для Vault -->
+    <logger name="utils.vault" level="DEBUG" additivity="false">
+        <appender-ref ref="console"/>
+    </logger>
+
     <!-- Общий уровень логирования -->
     <root level="INFO">
         <appender-ref ref="console" />

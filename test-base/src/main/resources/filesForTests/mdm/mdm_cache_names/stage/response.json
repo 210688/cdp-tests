@@ -1,5 +1,6 @@
 [
   "CHED_CLASSES",
+  "OASIRX_SB_createdFolders_SB",
   "OASIRX_PMT_createdFolders_PMT",
   "OASIRX_PZZ_createdFolders_EXCHANGE",
   "OASIRX_PKL_createdFolders_PKL",
@@ -16,6 +17,7 @@
   "ldap-orgs-cache",
   "OASIRX_CRD_createdFolders_CRD",
   "buildingIds",
+  "setting",
   "dictionaryGetData",
   "users",
   "kfTokenCache",

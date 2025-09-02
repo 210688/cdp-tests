@@ -1,0 +1,14 @@
+{
+  "id": "3fa970ed-9f4c-405a-ab22-ec1fb405ec5e",
+  "idDoc": "9b014c14-dee7-405f-b68a-77c69070000f",
+  "docType": "ORGPROFILE",
+  "dateEdit": "2025-01-23T13:00:04.909",
+  "userName": "gordienko_os",
+  "jsonPatch": [
+    {
+      "op": "add",
+      "path": "/orgprofile/parentCode",
+      "value": "AO_AEREKO"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "9650b597-b9c9-4fb9-81af-0205b80c8bd5",
+    "idDoc": "0269eab5-1612-42b4-8945-db15f477ddd3",
+    "docType": "USER-REG-REQUEST",
+    "dateEdit": "2024-08-22T16:44:41.487",
+    "userName": "serviceuser",
+    "jsonOnInsert": {
+      "id": "0269eab5-1612-42b4-8945-db15f477ddd3",
+      "DOCUMENT": {
+        "status": {
+          "code": "new",
+          "name": "Заявка подана",
+          "color": "primary"
+        },
+        "regDate": "2024-08-22T16:44:41.387",
+        "regUsers": [
+          {
+            "post": "Начальник группы",
+            "email": "GolopolosovaTN@str.mos.ru",
+            "phone": "4992570911",
+            "snils": "02573295860",
+            "lastName": "Голополосова",
+            "firstName": "Татьяна",
+            "middleName": "Николаевна"
+          }
+        ],
+        "regMethod": "sudir-internal",
+        "regNumber": 1809,
+        "documentId": "0269eab5-1612-42b4-8945-db15f477ddd3",
+        "regCreator": {
+          "fio": "Голополосова Татьяна Николаевна"
+        },
+        "systemCode": "COMMON",
+        "regOrganization": {
+          "inn": "7804004544",
+          "name": "ГБУ Мосгоргеотрест",
+          "ogrn": "1037808001890",
+          "type": "ul",
+          "ldapCode": "GM3"
+        }
+      }
+    }
+  },
+  {
+    "id": "85569fea-684c-4c4e-9feb-f8671730f927",
+    "idDoc": "0269eab5-1612-42b4-8945-db15f477ddd3",
+    "docType": "USER-REG-REQUEST",
+    "dateEdit": "2024-08-22T16:44:48.854",
+    "userName": "serviceuser",
+    "jsonPatch": [
+      {
+        "op": "add",
+        "path": "/DOCUMENT/regUsers/0/login",
+        "value": "golopolosova_tn"
+      }
+    ],
+    "notes": "Server Processing. Build user login"
+  }
+]

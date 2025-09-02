@@ -8,10 +8,7 @@ import models.constructorForm.ObjectDto;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -24,6 +21,8 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import static data.enums.ConstructorFormEnvironmentIds.getId;
+import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
+import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.DataValueProvider.getDataValues;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
@@ -49,7 +48,6 @@ public class ConstructorFormTests {
 
 
     @Test
-    @Comment("Запрос выполняется слишком долго")
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
@@ -59,9 +57,10 @@ public class ConstructorFormTests {
     @DisplayName("Получить группы доступа пользователя")
     @Description("Проверить получение списка групп доступа пользователя")
     public void checkGetUserAccessGroupList() throws IOException {
-        String expectedResult = readStringFromFile(getDataValues("USER_ROLES"));
+        String userIdentificator = getStringValue("USER_IDENTIFICATOR");
+        String expectedResult = readStringFromFile(getDocumentValueCF("USER_ROLES"));
 
-        Response response = getUserRoles(200);
+        Response response = getUserRoles(userIdentificator, 200);
         checkFixJsonResponseFromServer("Проверить получение групп доступа пользователя из под которого выполняется запрос",
                 expectedResult, response);
     }
@@ -205,7 +204,7 @@ public class ConstructorFormTests {
     @AllureId("31121")
     @Epic("SMART")
     @Feature("LCS")
-    @Story("fileStorage")
+    @Story("FileStorage")
     @Component("Загрузка файла")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -234,11 +233,13 @@ public class ConstructorFormTests {
     }
 
     @Test
+    @Disabled
     @AllureId("31122")
     @Epic("SMART")
     @Feature("LCS")
     @Story("FileStorage")
     @Component("Загрузка файлов")
+    @Comment("Не актуально")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавление файла в хранилище 'Nginx' ")

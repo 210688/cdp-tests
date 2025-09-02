@@ -460,9 +460,8 @@ public class FileStoreTest {
     @DisplayName("Определить код системы \"AUTOTEST\", которой принадлежит папка")
     @Description("Проверить, что определяется код системы \"AUTOTEST\", которой принадлежит папка")
     void determineTheSystemCodeThatTheFolderBelongsTo() {
-        String expectedResponse = getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM");
-        Response response = FileStoreSteps.determineTheSystemCodeThatTheFolderBelongsTo(getDocumentValue
-                ("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID"), getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM"), SC_OK);
+        String expectedResponse = "AUTOTEST";
+        Response response = FileStoreSteps.determineTheSystemCodeThatTheFolderBelongsTo(getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID"),  SC_OK);
         checkThatTheSystemCodeToWhichTheFolderBelongsIsDetermined(response, expectedResponse);
     }
 
@@ -474,9 +473,8 @@ public class FileStoreTest {
     @DisplayName("Определить код системы \"AUTOTEST\", которой принадлежит файл")
     @Description("Проверить, что определяется код системы \"AUTOTEST\", которой принадлежит файл")
     void determineTheCodeOfTheSystemToWhichTheFileBelongs() {
-        String expectedResponse = getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM");
-        Response response = FileStoreSteps.determineTheCodeOfTheSystemToWhichTheFileBelongs(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
-                getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM"), SC_OK);
+        String expectedResponse = "AUTOTEST";
+        Response response = FileStoreSteps.determineTheCodeOfTheSystemToWhichTheFileBelongs(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),SC_OK);
         checkThatTheSystemCodeToWhichTheFolderBelongsIsDetermined(response, expectedResponse);
     }
 

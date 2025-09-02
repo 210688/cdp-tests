@@ -4,15 +4,13 @@ import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import models.cdp.profileUser.UserAttributes;
 import models.cdp.profileUser.UserData;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 
-
-import static api.steps.cdp.userProfile.UserProfileSteps.*;
+import static api.steps.cdp.userProfile.UserProfileSteps.createUser;
 import static org.apache.http.HttpStatus.SC_OK;
-import static pages.cdp.UserPage.checkAccountState;
-import static pages.cdp.UserPage.checkMessageBlockAccountUser;
-import static utils.ProfileMessage.LOCK_CODE;
-import static utils.SoftAssertUtils.assertAll;
 
 
 @Epic("OASI")

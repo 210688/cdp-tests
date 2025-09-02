@@ -41,7 +41,7 @@ public class UserProfileTests {
     String snils = userData.getSnils();
     String telephone = userData.getTelephone();
     String userLogin = getUserLogin(27);
-    String user_dn = "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
+    String user_dn = "uid=auth_autotest_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
 
     @Test
     @Comment("Слетели права на стейдже, в работе")
@@ -168,8 +168,7 @@ public class UserProfileTests {
     @AllureId("23522")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"), @Tag("platform"),
-            @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Переместить пользователя в другую организацию через редактирование")
     @Description("Проверить, что происходит осуществление перевода пользователя в другую организацию, " +
             "новая организация отображается в карточке пользователя")
@@ -390,6 +389,37 @@ public class UserProfileTests {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_FETCH_RESPONSE"));
         Response response = UserProfileSteps.getDocumentsOfTheSpecifiedTypeUserprofileByArrayOfIdentifiers("USERPROFILE", SC_OK);
         checkJsonEquality("Проверить, что получаем документы заданного типа \"USERPROFILE\" по массиву идентификаторов",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24549")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа \"USERPROFILE\" по идентификатору")
+    @Description("Проверить, что получаем документы документы заданного типа \"USERPROFILE\" по идентификатору")
+    void getDocumentsOfTheSpecifiedTypeUserprofileByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_FETCH_ID_RESPONSE"));
+        Response response = UserProfileSteps.getDocumentsOfTheSpecifiedTypeUserprofileByIdentifier("USERPROFILE",
+                getDocumentValue("USERPROFILE_CRUD_FETCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документы документы заданного типа \"USERPROFILE\" по идентификатору",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24562")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить документ по логину пользователя")
+    @Description("Проверить, что получаем документ по логину пользователя")
+    void getDocumentByUserLogin() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_BY_LOGIN_RESPONSE"));
+        Response response = UserProfileSteps.getDocumentByUserLogin("cdp-test1", SC_OK);
+        checkJsonEquality("Проверить, что получаем документ по логину пользователя",
                 expectedResponse, response);
     }
 }

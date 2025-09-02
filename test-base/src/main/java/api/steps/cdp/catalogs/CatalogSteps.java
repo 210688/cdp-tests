@@ -750,7 +750,7 @@ public class CatalogSteps {
     public static Response getPublishingProcessAndPublishingResultDataById(String publishProcessId , int httpStatusCode) {
         return step("Получить данные процесса публикации и результата публикации по ид", () -> {
             String url = String.format("%s/%s/", CATALOGS_DATA_BUFF.getUrl(), publishProcessId);
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .extract()
@@ -764,6 +764,50 @@ public class CatalogSteps {
                                                                                        String docId, String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности определенного типа в catalogs", () -> {
             String url = String.format("%s/%s/%s/%s/", CATALOGS_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdInCatalogs(String docId, String sort,
+                                                                                            int httpStatusCode) {
+        return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в catalogs", () -> {
+            String url = String.format("%s/%s/%s/%s/", CATALOGS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers(String anyDocumentTypeCode,
+                                                                                       int httpStatusCode) {
+        return step("Получить документы заданного типа \"CATALOG\" по массиву идентификаторов", () -> {
+            String url = String.format("%s/%s/", CATALOGS_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FETCH_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDocumentOfTheSpecifiedTypeCatalogByIdentifier(String anyDocumentTypeCode, String id,
+                                                                                            int httpStatusCode) {
+        return step("Получить документ заданного типа \"CATALOG\" по идентификатору", () -> {
+            String url = String.format("%s/%s/%s/", CATALOGS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenAuthUser()
                     .get(url)
                     .then()
