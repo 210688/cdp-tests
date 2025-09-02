@@ -802,6 +802,20 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getDirectoryDataByItsCodeAndDataSource(String dictCode, String page, String size, String sourceCode,
+                                                                                            int httpStatusCode) {
+        return step("Получить данные справочника по его коду и источнику данных", () -> {
+            String url = String.format("%s/%s/%s/%s/%s/", CATALOGS_DATA_DICT.getUrl(), sourceCode, dictCode, page, size);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
