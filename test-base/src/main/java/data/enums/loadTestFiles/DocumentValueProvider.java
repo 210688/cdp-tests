@@ -426,7 +426,7 @@ public class DocumentValueProvider {
         stageValues.put("USERPROFILE_USERPROFILE_ID", "006c64b4-8cdc-4cda-a002-57eca304d8f9");
         stageValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/stage/response.json");
         stageValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
-        stageValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/response.json");
+        stageValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -833,7 +833,7 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/preprod/response.json");
         preProdValues.put("USERPROFILE_USERPROFILE_ID", "ffd1c0f1-2078-4b67-938f-5a43b802a664");
         preProdValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
-        preProdValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/response.json");
+        preProdValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1204,7 +1204,7 @@ public class DocumentValueProvider {
         prodValues.put("USERPROFILE_USERPROFILE_ID", "002d207a-1d23-4c5e-8283-357568937a1e");
         prodValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/prod/response.json");
         prodValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
-        prodValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/response.json");
+        prodValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
