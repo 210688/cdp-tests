@@ -1,3 +1,4 @@
+/*
 package utils.vault;
 
 import com.bettercloud.vault.SslConfig;
@@ -18,7 +19,6 @@ public class VaultAppRoleClientImportCert {
 
     private final Vault vaultWithToken;
     private final String vaultSecretPath;
-
 
     public VaultAppRoleClientImportCert() throws VaultException {
         // Получаем окружение
@@ -80,9 +80,11 @@ public class VaultAppRoleClientImportCert {
         }
     }
 
-    /**
+    */
+/**
      * Читаем секрет с Vault и возвращает Map<ключ, значение>
-     */
+ *//*
+
     public Map<String, String> readSecretRaw() throws VaultException {
         log.info("Чтение секрета по пути '{}'", vaultSecretPath);
 
@@ -104,3 +106,4 @@ public class VaultAppRoleClientImportCert {
     }
 }
 
+*/

@@ -1,16 +1,16 @@
 package utils.vault;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.Properties;
 
 public class VaultConfigLoader {
 
     private static final Properties PROPS = new Properties();
-    private static String tempCertPath;
+    private static final Logger log = LoggerFactory.getLogger(VaultConfigLoader.class);
 
     static {
         loadProperties();
@@ -19,8 +19,6 @@ public class VaultConfigLoader {
     private static void loadProperties() {
         String[] possiblePaths = {
                 "config/vault.properties",
-                "META-INF/config/vault.properties",
-                "vault.properties"
         };
 
         for (String path : possiblePaths) {
@@ -29,11 +27,11 @@ public class VaultConfigLoader {
 
                 if (is != null) {
                     PROPS.load(is);
-                    System.out.println("Успешно загружен конфиг из: " + path);
+                    log.info("Успешно загружен конфиг из: " + path);
                     break;
                 }
             } catch (IOException e) {
-                System.err.println("Ошибка при чтении " + path + ": " + e.getMessage());
+                log.error("Ошибка при чтении " + path + ": " + e.getMessage());
             }
         }
 
@@ -58,8 +56,21 @@ public class VaultConfigLoader {
         return PROPS.getProperty("vault.secret.id");
     }
 
-    public static String getCaCertPath() {
-        // Возвращаем путь если был уже создан
+    public static InputStream getCaCertStream() {
+        InputStream is = VaultConfigLoader.class
+                .getClassLoader()
+                .getResourceAsStream("config/vault-oasi-tech.crt");
+
+        if (is == null) {
+            throw new IllegalStateException("CA сертификат не найден в ресурсах!");
+        }
+
+        return is;
+    }
+}
+
+
+/*        // Возвращаем путь если был уже создан
         if (tempCertPath != null) {
             return tempCertPath;
         }
@@ -85,6 +96,5 @@ public class VaultConfigLoader {
         } catch (IOException e) {
             throw new RuntimeException("Ошибка при загрузке сертификата", e);
         }
-    }
-}
+    }*/
 

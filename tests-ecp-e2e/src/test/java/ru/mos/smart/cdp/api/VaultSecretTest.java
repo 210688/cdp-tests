@@ -5,7 +5,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import utils.vault.VaultAppRoleClientImportCert;
+import utils.vault.VaultAppRoleClientImportCertNew;
 import utils.vault.VaultConfigLoader;
 
 import java.util.Map;
@@ -14,19 +14,15 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class VaultSecretTest {
 
-    private static VaultAppRoleClientImportCert vaultClient;
-    private static final String VAULT_URL = "https://vault-oasi-tech.passport.local";
-    private static final String USERNAME = "soldatovks";
-    private static final String PASSWORD = "WBmOdHpM30Qd";
+    private static VaultAppRoleClientImportCertNew vaultClient;
 
     private static final Logger logger = LoggerFactory.getLogger(VaultSecretTest.class);
 
     @BeforeAll
     static void setup() throws VaultException {
         // Инициализация клиента один раз перед тестами
-        vaultClient = new VaultAppRoleClientImportCert();
+        vaultClient = new VaultAppRoleClientImportCertNew();
     }
-
 
     @Test
     void testReadUserSecretss() throws Exception {
@@ -53,12 +49,11 @@ public class VaultSecretTest {
         System.out.println("Vault Address: " + VaultConfigLoader.getAddress());
         System.out.println("Role ID: " + VaultConfigLoader.getRoleId());
         System.out.println("Secret ID: " + (VaultConfigLoader.getSecretId()));
-        System.out.println("CA Cert Path: " + VaultConfigLoader.getCaCertPath());
         System.out.println("Secret Path: " + VaultConfigLoader.getSecretPath());
 
         try {
             System.out.println("\n🔄 Создаем Vault клиент...");
-            VaultAppRoleClientImportCert client = new VaultAppRoleClientImportCert();
+            VaultAppRoleClientImportCertNew client = new VaultAppRoleClientImportCertNew();
             System.out.println("✅ Клиент создан успешно!");
 
             System.out.println("\n📖 Пытаемся прочитать секрет...");
