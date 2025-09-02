@@ -834,6 +834,7 @@ public class DocumentValueProvider {
         preProdValues.put("USERPROFILE_USERPROFILE_ID", "ffd1c0f1-2078-4b67-938f-5a43b802a664");
         preProdValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
         preProdValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/preprod/response.json");
+        preProdValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
