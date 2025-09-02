@@ -3,6 +3,7 @@ package ru.mos.smart.cdp.ui;
 import data.enums.HeaderTableCdp;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
+import helpers.junit.annotations.UserParameterFromVault;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -26,7 +27,7 @@ public class EventmanagerTests extends CdpTestBase {
     @AllureId("21203")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameterFromVault(1)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("eventmanager"), @Tag("negative"), @Tag("cdp"),
             @Tag("platform"), @Tag("miss")})
     @DisplayName("По латинице не находит документ в реестре")
