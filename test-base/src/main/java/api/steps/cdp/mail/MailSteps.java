@@ -5,7 +5,6 @@ import models.cdp.mail.MailData;
 import models.cdp.mail.MailModel;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.AddressesEndpoint.ADDRESSES_CRUD_FETCH;
 import static data.endpoints.Endpoints.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;

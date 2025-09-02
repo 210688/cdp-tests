@@ -11,7 +11,8 @@ import org.assertj.core.api.Assertions;
 import java.io.File;
 import java.nio.file.Files;
 
-import static authorization.spec.AuthSpec.*;
+import static authorization.spec.AuthSpec.givenAuthUser;
+import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.*;
 import static data.endpoints.ChedEndpoint.CHED_CRUD_PATCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -788,7 +789,7 @@ public class CatalogSteps {
     }
 
     public static Response getReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers(String anyDocumentTypeCode,
-                                                                                           int httpStatusCode) {
+                                                                                       int httpStatusCode) {
         return step("Получить документы заданного типа \"CATALOG\" по массиву идентификаторов", () -> {
             String url = String.format("%s/%s/", CATALOGS_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
             String requestBody = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FETCH_REQUEST"));

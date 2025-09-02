@@ -1,14 +1,14 @@
 {
-    "id": "200ae5f7-6c21-4330-b68f-254ea18ab702",
-    "idDoc": "de672b01-a8b4-4386-82be-d81342f59244",
-    "docType": "ORGPROFILE",
-    "dateEdit": "2025-01-23T15:15:13.17",
-    "userName": "serviceuser_autotest",
-    "jsonPatch": [
-      {
-        "op": "replace",
-        "path": "/orgprofile/parentCode",
-        "value": "AO_AEREKO!"
-      }
-    ]
-  }
+  "id": "200ae5f7-6c21-4330-b68f-254ea18ab702",
+  "idDoc": "de672b01-a8b4-4386-82be-d81342f59244",
+  "docType": "ORGPROFILE",
+  "dateEdit": "2025-01-23T15:15:13.17",
+  "userName": "serviceuser_autotest",
+  "jsonPatch": [
+    {
+      "op": "replace",
+      "path": "/orgprofile/parentCode",
+      "value": "AO_AEREKO!"
+    }
+  ]
+}

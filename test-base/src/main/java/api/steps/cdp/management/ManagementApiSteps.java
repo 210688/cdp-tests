@@ -3,15 +3,7 @@ package api.steps.cdp.management;
 import io.restassured.response.Response;
 import models.cdp.management.ManagementAttribute;
 
-import javax.mail.Folder;
-import javax.mail.Message;
-import javax.mail.Session;
-import javax.mail.Store;
-import java.io.File;
-import java.util.Properties;
-
 import static authorization.spec.AuthSpec.givenServiceUser;
-
 import static data.endpoints.ManagementEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;

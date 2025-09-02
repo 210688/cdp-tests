@@ -10,13 +10,10 @@ import models.cdp.addresses.doc.CreateAddressDocument;
 import models.cdp.unom.UnomDoc;
 import org.assertj.core.api.AssertionsForClassTypes;
 
-import java.io.File;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.AccessEndpoint.ACCESS_CRUD_FETCH_ID;
 import static data.endpoints.AddressesEndpoint.*;
-import static data.endpoints.BusEndpoint.BUS_V1_REPORT_FIND_SUBSCR_COUNT;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -343,6 +340,7 @@ public class AddressesSteps {
             return response;
         });
     }
+
     public static Response getDocumentsByIdentifiers(int httpStatusCode) {
         return step("Получить документы по идентификаторам", () -> {
             String url = String.format("%s/", ADDRESSES_FIND_BY_GLOBAL_IDS.getUrl());
@@ -385,6 +383,7 @@ public class AddressesSteps {
             return response;
         });
     }
+
     public static Response getDocumentOnTheAssignmentsBoilerRoomHeatingPoint(int httpStatusCode) {
         return step("Получить документ по назначениям \"бойлерная,тепловой пункт\"", () -> {
             String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_USES.getUrl());
@@ -399,6 +398,7 @@ public class AddressesSteps {
             return response;
         });
     }
+
     public static Response getLogRecordsOfDocumentVirtualEntityOfCertainTypeBuilding(String anyDocumentTypeCode, String
             docId, String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности определенного типа \"BUILDING\"", () -> {
