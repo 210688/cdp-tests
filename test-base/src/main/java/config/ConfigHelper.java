@@ -54,13 +54,6 @@ public class ConfigHelper {
     }
     public static String getModellerUrlCdpV2() {
         return webConfig().modellerUrlCdpV2();
-
-    public static String getFormRegistersUrlCdp2() {
-        return webConfig().formRegistersUrlCdp2();
-    }
-
-    public static String getFormActionsUrlCdp2() {
-        return webConfig().formActionsUrlCdp2();
     }
 
     public static String getFormGfRegisterUrlCdp2() {

@@ -38,8 +38,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             buttonSaveChangeOfDict = $(".trvi-save"),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
             headerHoverOf5Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("5")),
+            headerHoverOf7Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("7")),
             headerHoverOf9Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("9")),
-            headerHoverOf10Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("10")),
             sortByRealIdButton = headerHoverOf2Column.$("span.ag-icon-menu"),
             sortByTaskButton = headerHoverOf9Column.$("span.ag-icon-menu"),
             sortByProcButton = headerHoverOf2Column.$("span.ag-icon-menu"),
@@ -136,7 +136,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             welcomeMessage = $("h1.home__title");
     private static final ElementsCollection
             stackOfCreatedProcess = $$("div[title='Процесс для автотестов']"),
-            addedGUIDInstanceOfActionInColumn = $$("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
+            addedGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
+            usersWhoEndedTaskInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_6']"),
+            tasksGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_9']"),
             closeTabButton = $$("button.tabs__item__cross");
 
 
@@ -493,7 +495,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
     @Step("Проверка наличия строк с созданными задачами в справочнике 'DICT_BP_TASKS'")
     public NavigatorPage checkExistCreatedTasks() {
-        headerHoverOf10Column.scrollIntoView("{block: 'nearest', inline: 'nearest'}");
+        headerHoverOf2Column.shouldBe(visible);
+        headerHoverOf7Column.scrollIntoView("{block: 'nearest', inline: 'center'}");
         headerHoverOf9Column.hover().click();
         sortByTaskButton.click();
         searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfTask1());
@@ -609,6 +612,26 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         String firstGUIDInstanceOfAction = addedGUIDInstanceOfActionInColumn.get(1).getText();
         String secondGUIDInstanceOfAction = addedGUIDInstanceOfActionInColumn.get(2).getText();
         assertNotEquals(firstGUIDInstanceOfAction,secondGUIDInstanceOfAction);
+        return this;
+    }
+    @Step("Проверка наличия добавленных записей о задачах из запущенных возможностей в таблице справочника 'DICT_BP_TASKS'")
+    public NavigatorPage checkExistAddedTaskRecordsInTableOfDictBPTasks() {
+        headerHoverOf2Column.shouldBe(visible);
+        headerHoverOf7Column.scrollIntoView("{block: 'nearest', inline: 'start'}");
+        headerHoverOf9Column.hover().click();
+        sortByTaskButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfBothTask());
+        applyFoundButtonInSearchMenu.click();
+        usersWhoEndedTaskInColumn.get(0).scrollIntoView("{block: 'nearest', inline: 'start'}");
+        SelenideElement firstCreatedTasksInDict = $(byText(valuesOfProcess.getNameOfTask1()));
+        firstCreatedTasksInDict.should(exist, ofSeconds(5));
+        tasksGUIDInstanceOfActionInColumn.shouldHave(size(6));
+        String firstTasksGUIDInstanceOfAction = tasksGUIDInstanceOfActionInColumn.get(0).getText();
+        String secondTasksGUIDInstanceOfAction = tasksGUIDInstanceOfActionInColumn.get(2).getText();
+        String thirdTasksGUIDInstanceOfAction = tasksGUIDInstanceOfActionInColumn.get(4).getText();
+        assertNotEquals(firstTasksGUIDInstanceOfAction,secondTasksGUIDInstanceOfAction);
+        assertNotEquals(secondTasksGUIDInstanceOfAction,thirdTasksGUIDInstanceOfAction);
+        assertNotEquals(firstTasksGUIDInstanceOfAction,thirdTasksGUIDInstanceOfAction);
         return this;
     }
 

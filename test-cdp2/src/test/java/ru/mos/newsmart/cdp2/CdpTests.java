@@ -306,7 +306,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkExistTwoAddedRecordsInTableOfDictProcessInstances()
                 .closeCurrentDictTabInNavigator()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
-                .openDictInSearchResult(String.valueOf(DICT_BP_TASKS));
-
+                .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
+                .checkExistAddedTaskRecordsInTableOfDictBPTasks();
     }
 }
