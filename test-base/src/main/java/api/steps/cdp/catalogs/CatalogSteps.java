@@ -803,6 +803,20 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getDocumentOfTheSpecifiedTypeCatalogByIdentifier(String anyDocumentTypeCode, String id,
+                                                                                            int httpStatusCode) {
+        return step("Получить документ заданного типа \"CATALOG\" по идентификатору", () -> {
+            String url = String.format("%s/%s/%s/", CATALOGS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
