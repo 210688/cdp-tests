@@ -427,7 +427,7 @@ public class DocumentValueProvider {
         stageValues.put("MANAGEMENT_LOG_RESPONSE", "filesForTests/management/management_log/stage/response.json");
         stageValues.put("ADDRESSES_LAND_ID", "1b55d6d2-dadb-468a-bb21-3b4791e660be");
         stageValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/stage/response.json");
-        stageValues.put("BPM_BP_DEFINITIONS_ID", "465806");
+        stageValues.put("BPM_BP_DEFINITIONS_ID", "465758");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
