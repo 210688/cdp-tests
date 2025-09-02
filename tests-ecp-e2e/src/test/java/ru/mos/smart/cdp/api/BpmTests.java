@@ -207,7 +207,7 @@ public class BpmTests {
     @DisplayName("Получить диаграмму инстанса БП по идентификатору")
     @Description("Проверить, что получаем диаграмму инстанса БП по идентификатору")
     void getBpInstanceDiagramById() {
-        Response response = BpmApiSteps.getBpInstanceDiagramById(getDocumentValue("BPM_USER_TASKS_ID"), SC_OK);
+        Response response = BpmApiSteps.getBpInstanceDiagramById(getDocumentValue("BPM_BP_DEFINITIONS_ID"), SC_OK);
         BpmApiSteps.checkThatWeGetTheBpInstanceDiagramById(response);
     }
 }
