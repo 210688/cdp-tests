@@ -67,8 +67,7 @@ public class AccessTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"),
-            @Tag("miss")})
+            @Tag("platform")})
     @DisplayName("Получить списки ролей для предоставления прав доступа")
     @Description("Проверить, что в ответе приходит JSON cо списком имен ролей, содержащих часть роли которая была отправлена в запросе")
     void getListsOfRolesToGrantAccessRights() {
