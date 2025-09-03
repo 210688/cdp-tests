@@ -388,7 +388,7 @@ public class UserPage {
 
     @Step("Ввести пароль из строчных букв")
     public UserPage enterAPasswordInLowercaseLetters() {
-        lettersInThePasswordField.setValue("qwerty1234");
+        lettersInThePasswordField.setValue("qwerty1234").shouldBe(visible, defaultTimeout());
         return this;
     }
 
