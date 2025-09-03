@@ -1,0 +1,138 @@
+[
+  {
+    "processId": "LHMFB",
+    "publishProcessId": "3907389b-e433-4309-ab50-085e494ed232",
+    "catalogId": "5cbdac90-15b6-4c7f-8c64-a7cfb5785d75",
+    "messageId": "22bdc86c-58c0-46f2-9ee8-0df1a737c9a7",
+    "messageDate": "2021-02-03T17:48:06.215",
+    "status": 2,
+    "publishResults": [
+      {
+        "id": "4a6caa54-be0b-4877-8d14-98d3dfbef8ce",
+        "status": -1,
+        "message": "Ошибка",
+        "detailMessage": "\"Атрибут: Описание местоположения\nВведенное значение: \"\"город Москва, 1-я Аэропортовская улица, дом 5А\"\"\nТекст ошибки: Не удалось сопоставить значение город Москва, 1-я Аэропортовская улица, дом 5А с указанным справочником Адресный реестр объектов недвижимости города Москвы (27451),  укажите значение из справочника \n---\nТекст ошибки: Адресный ориентир обязателен для заполнения, если атрибут «Location» не содержит формализованной адресной записи, в противном случае не обязателен для заполнения.\nНазвание условия: проверка адреса\n---\nАтрибут: Административный округ\nТекст ошибки: Необходимо заполнить обязательный атрибут «Административный округ» \n---\nАтрибут: Район\nТекст ошибки: Необходимо заполнить обязательный атрибут «Район» \"",
+        "globalId": "null",
+        "systemObjectId": "85c259b1-36d8-446e-a8a3-284c9fe1cfd2",
+        "entryId": "e7c1f2c1-c0da-4519-b3c8-190223c7df94",
+        "action": "save"
+      }
+    ]
+  },
+  {
+    "processId": "NHZUU",
+    "publishProcessId": "86b41503-8757-4505-aee7-00d68e3888ec",
+    "catalogId": "5cbdac90-15b6-4c7f-8c64-a7cfb5785d75",
+    "messageId": "cc087c6f-0bcf-4f6c-bb48-bd151161b832",
+    "messageDate": "2021-04-08T10:26:14.061",
+    "status": 2,
+    "publishResults": [
+      {
+        "id": "fa66fc96-120f-4a73-afcf-36f5817b6a28",
+        "status": 1,
+        "message": "Успешно",
+        "detailMessage": "Успешно",
+        "globalId": "11167152",
+        "systemObjectId": "52fac3ae-ded6-4f20-a805-73e74bae91ee",
+        "entryId": "3c167d5b-3b94-4de2-9ac7-ead1c171cdda",
+        "action": "save"
+      },
+      {
+        "id": "e78454f7-78e8-4532-856f-c927770bbd8c",
+        "status": 1,
+        "message": "Данные подписаны",
+        "globalId": "11167152",
+        "systemObjectId": "52fac3ae-ded6-4f20-a805-73e74bae91ee",
+        "entryId": "3c167d5b-3b94-4de2-9ac7-ead1c171cdda",
+        "action": "subscribe"
+      }
+    ]
+  },
+  {
+    "processId": "RSQYM",
+    "publishProcessId": "c2d35893-fadf-4c95-95bd-f4c8836ad82c",
+    "catalogId": "5cbdac90-15b6-4c7f-8c64-a7cfb5785d75",
+    "messageId": "a92e5794-ec5d-4bf8-9021-5cd356c4c987",
+    "messageDate": "2021-02-11T11:14:15.235",
+    "status": 2,
+    "publishResults": [
+      {
+        "id": "676a680a-8519-4269-a291-7324e38cb842",
+        "status": 1,
+        "message": "Успешно",
+        "detailMessage": "Успешно",
+        "globalId": "11163789",
+        "systemObjectId": "20a5705f-588a-4bde-aca3-11cd8ce58465",
+        "entryId": "a3292419-cbf7-4f2d-99f4-42c76129c284",
+        "action": "save"
+      },
+      {
+        "id": "3ede2035-6dfe-4773-8437-355bc5fb29eb",
+        "status": 1,
+        "message": "Данные подписаны",
+        "globalId": "11163789",
+        "systemObjectId": "20a5705f-588a-4bde-aca3-11cd8ce58465",
+        "entryId": "a3292419-cbf7-4f2d-99f4-42c76129c284",
+        "action": "subscribe"
+      }
+    ]
+  },
+  {
+    "processId": "UCPMS",
+    "publishProcessId": "e40ddee8-0baa-4bff-9bbd-b0f3d449e38a",
+    "catalogId": "5cbdac90-15b6-4c7f-8c64-a7cfb5785d75",
+    "messageId": "62d66cbb-05f8-4f57-8883-a9f71b2493f7",
+    "messageDate": "2021-03-16T15:39:03.789",
+    "status": 2,
+    "publishResults": [
+      {
+        "id": "f658f124-f7b7-4f77-8fee-bf33df66a482",
+        "status": 1,
+        "message": "Успешно",
+        "detailMessage": "Успешно",
+        "globalId": "11167152",
+        "systemObjectId": "52fac3ae-ded6-4f20-a805-73e74bae91ee",
+        "entryId": "3c167d5b-3b94-4de2-9ac7-ead1c171cdda",
+        "action": "save"
+      },
+      {
+        "id": "2d5726c4-e15e-4928-bf98-733f0389baec",
+        "status": 1,
+        "message": "Данные подписаны",
+        "globalId": "11167152",
+        "systemObjectId": "52fac3ae-ded6-4f20-a805-73e74bae91ee",
+        "entryId": "3c167d5b-3b94-4de2-9ac7-ead1c171cdda",
+        "action": "subscribe"
+      }
+    ]
+  },
+  {
+    "processId": "TDJSP",
+    "publishProcessId": "ed8f9df1-6710-42cc-a858-235a79bdaa77",
+    "catalogId": "5cbdac90-15b6-4c7f-8c64-a7cfb5785d75",
+    "messageId": "c0dc7540-1fec-4fa2-bf04-db71e0164eaa",
+    "messageDate": "2021-04-07T17:54:06.644",
+    "status": 2,
+    "publishResults": [
+      {
+        "id": "d01b03dd-691b-4e79-9488-b66896972f45",
+        "status": 1,
+        "message": "Успешно",
+        "detailMessage": "Успешно",
+        "globalId": "11167152",
+        "systemObjectId": "52fac3ae-ded6-4f20-a805-73e74bae91ee",
+        "entryId": "3c167d5b-3b94-4de2-9ac7-ead1c171cdda",
+        "action": "save"
+      },
+      {
+        "id": "adfbd4f4-122b-40ab-8b45-3a5e0b010dd1",
+        "status": 1,
+        "message": "Данные подписаны",
+        "globalId": "11167152",
+        "systemObjectId": "52fac3ae-ded6-4f20-a805-73e74bae91ee",
+        "entryId": "3c167d5b-3b94-4de2-9ac7-ead1c171cdda",
+        "action": "subscribe"
+      }
+    ]
+  }
+]

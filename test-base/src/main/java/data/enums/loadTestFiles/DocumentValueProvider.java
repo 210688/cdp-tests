@@ -428,6 +428,9 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_LAND_ID", "1b55d6d2-dadb-468a-bb21-3b4791e660be");
         stageValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/stage/response.json");
         stageValues.put("BPM_BP_DEFINITIONS_ID", "465758");
+        stageValues.put("CATALOGS_DATA_BUFF_PUBLISH_CODE", "340");
+        stageValues.put("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE", "MKA");
+        stageValues.put("CATALOGS_DATA_BUFF_PUBLISH_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_publish/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -837,6 +840,9 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_LAND_ID", "0497ab36-5936-4bc2-99ef-f9b2be51c621");
         preProdValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/preprod/response.json");
         preProdValues.put("BPM_BP_DEFINITIONS_ID", "110039");
+        preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_CODE", "340");
+        preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE", "MKA");
+        preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_publish/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1209,6 +1215,9 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_LAND_ID", "17480fce-5926-459e-95e5-8a2e1eae0cc6");
         prodValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/prod/response.json");
         prodValues.put("BPM_BP_DEFINITIONS_ID", "1627616");
+        prodValues.put("CATALOGS_DATA_BUFF_PUBLISH_CODE", "111257");
+        prodValues.put("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE", "UGD_EHD");
+        prodValues.put("CATALOGS_DATA_BUFF_PUBLISH_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_publish/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

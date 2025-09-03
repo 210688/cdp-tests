@@ -874,6 +874,24 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем документ заданного типа \"CATALOG\" по идентификатору",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24675")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить данные процессов публикации и результатов публикации каталога по его коду и источнику данных")
+    @Description("Проверить, что получаем данные процессов публикации и результатов публикации каталога по его коду и источнику данных")
+    void getDataOnPublishingProcessesAndPublishingResultsOfCatalogByItsCodeAndDataSource() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_BUFF_PUBLISH_RESPONSE"));
+        Response response = CatalogSteps.getDataOnPublishingProcessesAndPublishingResultsOfCatalogByItsCodeAndDataSource(getDocumentValue
+                        ("CATALOGS_DATA_BUFF_PUBLISH_CODE"),"0", "16", getDocumentValue
+                ("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документ заданного типа \"CATALOG\" по идентификатору",
+                expectedResponse, response);
+    }
 }
 
 
