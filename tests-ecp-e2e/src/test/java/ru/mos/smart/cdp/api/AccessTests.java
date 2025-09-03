@@ -72,7 +72,7 @@ public class AccessTests {
     @Description("Проверить, что в ответе приходит JSON cо списком имен ролей, содержащих часть роли которая была отправлена в запросе")
     void getListsOfRolesToGrantAccessRights() {
         RolesListItem[] listRoles = getListsOfRoles("Район", SC_OK);
-        checkRolesInList(listRoles, "Мой район - АНО КРР Исполнитель", "MYDISTRICT_USER_ANOKRR");
+        checkRolesInList(listRoles, "Мой район - Гость по планам работ", "MYDISTRICT_GUEST_MP");
     }
 
     @Test
