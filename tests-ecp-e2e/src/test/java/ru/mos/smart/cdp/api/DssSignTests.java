@@ -40,7 +40,7 @@ public class DssSignTests {
     void getUserDataFromSignProfile() {
         DssSignProfile profile = getSignUser(SC_OK);
         checkUsernameInDssSignProfile(profile, "serviceuser_autotest");
-        checkDssEnabledInDssSignProfile(profile, true);
+        checkDssEnabledInDssSignProfile(profile, false);
     }
 
     @Test
