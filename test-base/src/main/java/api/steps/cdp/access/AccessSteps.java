@@ -10,9 +10,8 @@ import models.cdp.access.UserProfile.UserProfileItem;
 import java.io.IOException;
 import java.util.Arrays;
 
-import static authorization.spec.AuthSpec.*;
+import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.AccessEndpoint.*;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_SCHEMA_BY_XSD;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;

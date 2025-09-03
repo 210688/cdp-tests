@@ -1,1 +1,76 @@
-{"id":"1599244","url":"http://smart.prod-dc-cloud2.passport.local/bpm/runtime/tasks/1599244","owner":null,"assignee":null,"delegationState":null,"name":"Проверить пользователя","description":null,"createTime":"2024-04-04T13:22:18.152+03:00","dueDate":"2024-04-05T08:23:00.000+03:00","priority":50,"suspended":false,"taskDefinitionKey":"CheckUsers_ID","tenantId":"","category":null,"formKey":"CheckUsers","parentTaskId":null,"parentTaskUrl":null,"executionId":"1599198","executionUrl":"http://smart.prod-dc-cloud2.passport.local/bpm/runtime/executions/1599198","processInstanceId":"1599198","processInstanceUrl":"http://smart.prod-dc-cloud2.passport.local/bpm/runtime/process-instances/1599198","processDefinitionId":"sysreg_RegisterUsers_prc:10:962508","processDefinitionUrl":"http://smart.prod-dc-cloud2.passport.local/bpm/repository/process-definitions/sysreg_RegisterUsers_prc:10:962508","variables":[{"name":"regUserLogins","type":"serializable","value":null,"valueUrl":"http://smart.prod-dc-cloud2.passport.local/bpm/runtime/tasks/1599244/variables/regUserLogins/data","scope":"global"},{"name":"RegOrganizationTypeVar","type":"string","value":"ul","scope":"global"},{"name":"EntityIdVar","type":"string","value":"18ed258c-5f7a-4e16-af5b-28320785e852","scope":"global"},{"name":"IsNewOrgVar","type":"boolean","value":false,"scope":"global"},{"name":"IdpRequestId","type":"long","value":15364,"scope":"global"},{"name":"RegMethodVar","type":"string","value":"sudir-internal","scope":"global"},{"name":"GroupTaskLocalVar","type":"string","value":"USER_DIT","scope":"local"}],"myTask":true,"delegators":null,"delegator":null,"delegatorFio":null,"candidateUsers":null,"candidateGroups":null}
+{
+  "id": "1599244",
+  "url": "http://smart.prod-dc-cloud2.passport.local/bpm/runtime/tasks/1599244",
+  "owner": null,
+  "assignee": null,
+  "delegationState": null,
+  "name": "Проверить пользователя",
+  "description": null,
+  "createTime": "2024-04-04T13:22:18.152+03:00",
+  "dueDate": "2024-04-05T08:23:00.000+03:00",
+  "priority": 50,
+  "suspended": false,
+  "taskDefinitionKey": "CheckUsers_ID",
+  "tenantId": "",
+  "category": null,
+  "formKey": "CheckUsers",
+  "parentTaskId": null,
+  "parentTaskUrl": null,
+  "executionId": "1599198",
+  "executionUrl": "http://smart.prod-dc-cloud2.passport.local/bpm/runtime/executions/1599198",
+  "processInstanceId": "1599198",
+  "processInstanceUrl": "http://smart.prod-dc-cloud2.passport.local/bpm/runtime/process-instances/1599198",
+  "processDefinitionId": "sysreg_RegisterUsers_prc:10:962508",
+  "processDefinitionUrl": "http://smart.prod-dc-cloud2.passport.local/bpm/repository/process-definitions/sysreg_RegisterUsers_prc:10:962508",
+  "variables": [
+    {
+      "name": "regUserLogins",
+      "type": "serializable",
+      "value": null,
+      "valueUrl": "http://smart.prod-dc-cloud2.passport.local/bpm/runtime/tasks/1599244/variables/regUserLogins/data",
+      "scope": "global"
+    },
+    {
+      "name": "RegOrganizationTypeVar",
+      "type": "string",
+      "value": "ul",
+      "scope": "global"
+    },
+    {
+      "name": "EntityIdVar",
+      "type": "string",
+      "value": "18ed258c-5f7a-4e16-af5b-28320785e852",
+      "scope": "global"
+    },
+    {
+      "name": "IsNewOrgVar",
+      "type": "boolean",
+      "value": false,
+      "scope": "global"
+    },
+    {
+      "name": "IdpRequestId",
+      "type": "long",
+      "value": 15364,
+      "scope": "global"
+    },
+    {
+      "name": "RegMethodVar",
+      "type": "string",
+      "value": "sudir-internal",
+      "scope": "global"
+    },
+    {
+      "name": "GroupTaskLocalVar",
+      "type": "string",
+      "value": "USER_DIT",
+      "scope": "local"
+    }
+  ],
+  "myTask": true,
+  "delegators": null,
+  "delegator": null,
+  "delegatorFio": null,
+  "candidateUsers": null,
+  "candidateGroups": null
+}

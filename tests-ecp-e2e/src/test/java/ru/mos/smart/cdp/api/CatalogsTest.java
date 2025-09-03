@@ -843,7 +843,6 @@ public class CatalogsTest {
     }
 
     @Test
-    @Comment("Выясняю какие нужны права для учётки serviceuser_autotest")
     @AllureId("24769")
     @Owner("Gordienko")
     @Layer("api")
@@ -852,8 +851,28 @@ public class CatalogsTest {
     @Component("Справочники")
     @DisplayName("Получить документы заданного типа \"CATALOG\" по массиву идентификаторов")
     @Description("Проверить, что получаем документы заданного типа \"CATALOG\" по массиву идентификаторов")
-    void getReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers() {
-        CatalogSteps.getReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers("CATALOG", SC_OK);
+    void getReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FETCH_RESPONSE"));
+        Response response = CatalogSteps.getReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers("CATALOG", SC_OK);
+        checkJsonEquality("Проверить, что получаем документы заданного типа \"CATALOG\" по массиву идентификаторов",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24770")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить документ заданного типа \"CATALOG\" по идентификатору")
+    @Description("Проверить, что получаем документ заданного типа \"CATALOG\" по идентификатору")
+    void getDocumentOfTheSpecifiedTypeCatalogByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FETCH_ID_RESPONSE"));
+        Response response = CatalogSteps.getDocumentOfTheSpecifiedTypeCatalogByIdentifier("CATALOG",
+                getDocumentValue("CATALOGS_CRUD_FETCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документ заданного типа \"CATALOG\" по идентификатору",
+                expectedResponse, response);
     }
 
     @Test

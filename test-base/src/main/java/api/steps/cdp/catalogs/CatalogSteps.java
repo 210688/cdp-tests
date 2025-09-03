@@ -788,7 +788,7 @@ public class CatalogSteps {
     }
 
     public static Response getReadTheDocumentsInTheBackTypeCatalogByMassiveIdentifiers(String anyDocumentTypeCode,
-                                                                                           int httpStatusCode) {
+                                                                                       int httpStatusCode) {
         return step("Получить документы заданного типа \"CATALOG\" по массиву идентификаторов", () -> {
             String url = String.format("%s/%s/", CATALOGS_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
             String requestBody = readStringFromFile(getDocumentValue("CATALOGS_CRUD_FETCH_REQUEST"));
@@ -803,8 +803,23 @@ public class CatalogSteps {
         });
     }
 
+    public static Response getDocumentOfTheSpecifiedTypeCatalogByIdentifier(String anyDocumentTypeCode, String id,
+                                                                            int httpStatusCode) {
+        return step("Получить документ заданного типа \"CATALOG\" по идентификатору", () -> {
+            String url = String.format("%s/%s/%s/", CATALOGS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+
     public static Response getDirectoryDataByItsCodeAndDataSource(String dictCode, String page, String size, String sourceCode,
-                                                                                            int httpStatusCode) {
+                                                                  int httpStatusCode) {
         return step("Получить данные справочника по его коду и источнику данных", () -> {
             String url = String.format("%s/%s/%s/%s/%s/", CATALOGS_DATA_DICT.getUrl(), sourceCode, dictCode, page, size);
             Response response = givenServiceUser()
@@ -817,5 +832,3 @@ public class CatalogSteps {
         });
     }
 }
-
-

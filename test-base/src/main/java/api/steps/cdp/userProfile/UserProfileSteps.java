@@ -672,7 +672,7 @@ public class UserProfileSteps {
     }
 
     public static Response getDocumentsOfTheSpecifiedTypeUserprofileByIdentifier(String anyDocumentTypeCode, String id,
-                                                                                         int httpStatusCode) {
+                                                                                 int httpStatusCode) {
         return step("Получить документы заданного типа \"USERPROFILE\" по идентификатору", () -> {
             String url = String.format("%s%s/%s/", USERPROFILE_CRUD_FETCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()

@@ -8,7 +8,10 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.orgprofile.OrgprofileAtribut;
 import models.cdp.orgprofile.OrgprofileUpdate;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.Arrays;

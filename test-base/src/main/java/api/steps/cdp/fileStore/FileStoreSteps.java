@@ -812,11 +812,11 @@ public class FileStoreSteps {
         });
     }
 
-    public static Response determineTheSystemCodeThatTheFolderBelongsTo(String folderid, String systemCode, int httpStatusCode) {
+    public static Response determineTheSystemCodeThatTheFolderBelongsTo(String folderid, int httpStatusCode) {
         return step("Определить код системы \"AUTOTEST\", которой принадлежит папка", () -> {
             Response response = givenServiceUser()
                     .accept("text/plain")
-                    .get(FILESTORE_V2_FOLDER_SYSTEM_CODE.getUrl() + folderid + "?systemCode=" + systemCode)
+                    .get(FILESTORE_V2_FOLDER_SYSTEM_CODE.getUrl() + folderid + "?systemCode=AUTOTEST")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -833,11 +833,11 @@ public class FileStoreSteps {
         });
     }
 
-    public static Response determineTheCodeOfTheSystemToWhichTheFileBelongs(String fileid, String systemCode, int httpStatusCode) {
+    public static Response determineTheCodeOfTheSystemToWhichTheFileBelongs(String fileId,  int httpStatusCode) {
         return step("Определить код системы \"AUTOTEST\", которой принадлежит файл", () -> {
             Response response = givenServiceUser()
                     .accept("text/plain")
-                    .get(FILESTORE_V2_FILES_SYSTEM_CODE.getUrl() + fileid + "?systemCode=" + systemCode)
+                    .get(FILESTORE_V2_FILES_SYSTEM_CODE.getUrl() + fileId + "?systemCode=AUTOTEST")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);

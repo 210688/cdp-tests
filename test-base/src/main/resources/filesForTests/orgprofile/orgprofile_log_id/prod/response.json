@@ -1,14 +1,14 @@
 {
-    "id": "3a2645c3-87a3-4274-ac9e-45d9cf37347e",
-    "idDoc": "97f06e4d-3c5e-4121-be06-ae2b08fe8a4c",
-    "docType": "ORGPROFILE",
-    "dateEdit": "2025-01-23T13:15:03.866",
-    "userName": "gavrilyuk_ad",
-    "jsonOnInsert": {
-      "id": "97f06e4d-3c5e-4121-be06-ae2b08fe8a4c",
-      "orgprofile": {
-        "code": "AO_TVEST",
-        "documentId": "97f06e4d-3c5e-4121-be06-ae2b08fe8a4c"
-      }
+  "id": "3a2645c3-87a3-4274-ac9e-45d9cf37347e",
+  "idDoc": "97f06e4d-3c5e-4121-be06-ae2b08fe8a4c",
+  "docType": "ORGPROFILE",
+  "dateEdit": "2025-01-23T13:15:03.866",
+  "userName": "gavrilyuk_ad",
+  "jsonOnInsert": {
+    "id": "97f06e4d-3c5e-4121-be06-ae2b08fe8a4c",
+    "orgprofile": {
+      "code": "AO_TVEST",
+      "documentId": "97f06e4d-3c5e-4121-be06-ae2b08fe8a4c"
     }
   }
+}

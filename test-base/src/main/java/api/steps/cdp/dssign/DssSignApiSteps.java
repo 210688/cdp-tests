@@ -37,6 +37,7 @@ public class DssSignApiSteps {
             Response response = givenServiceUser()
                     .get(DSSSIGN_ENDPOINT.getUrl() + "api/v1/profile")
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
