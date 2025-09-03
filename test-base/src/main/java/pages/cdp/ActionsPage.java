@@ -13,8 +13,7 @@ import static com.codeborne.selenide.Selectors.byName;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static helpers.AllureAttachments.attachScreenshot;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 /**
  * Страница Возможности
@@ -107,7 +106,7 @@ public class ActionsPage {
             " в избранном\"")
     public ActionsPage checkTheDisplayOfTheOpportunityInTheOpportunitiesinFavoritesBlock() {
         moscowGovernmentButton.click();
-        checkingTheDisplayCapability.shouldHave(text("Инициировать обращение в техническую поддержку"), Duration.ofSeconds(60));
+        checkingTheDisplayCapability.shouldHave(text("Инициировать обращение в техническую поддержку"), uiTimeout());
         return this;
     }
 
