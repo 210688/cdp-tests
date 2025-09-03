@@ -20,6 +20,7 @@ import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class MainPage {
 
@@ -108,7 +109,7 @@ public class MainPage {
     public void checkRegistersMainPage() {
         $("#sidebar_system-name").click();
         //$(".cell-text-ellipsis.hyperlinkCell").should(visible);
-        $("div[title='Адресный реестр']").should(visible, defaultTimeout());
+        $("div[title='Адресный реестр']").should(visible, uiTimeout());
     }
 
     @Step("Проверить отображение блока Новости")
