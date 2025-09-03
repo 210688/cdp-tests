@@ -329,7 +329,7 @@ public class UserPage {
 
     @Step("Проверить, что открылся попап \"Сгенерировать пароль\"")
     public UserPage checkThatTheGeneratePasswordPopupHasOpened() {
-        generatePasswordPopupHasOpened.should(visible, Duration.ofSeconds(120));
+        generatePasswordPopupHasOpened.should(visible, longTimeout());
         return this;
     }
 
