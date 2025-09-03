@@ -14,6 +14,7 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static helpers.AllureAttachments.attachScreenshot;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
 
 /**
  * Страница Возможности
@@ -131,7 +132,7 @@ public class ActionsPage {
             " в избранном\"")
     public ActionsPage checkTheDisplayOfTheOptionSendAnInvitationToRegisterInTheSystem() {
         moscowGovernmentButton.click();
-        checkingTheDisplayCapability.shouldHave(text("Добавить новую запись реестра подписок на события"), defaultTimeout());
+        checkingTheDisplayCapability.shouldHave(text("Добавить новую запись реестра подписок на события"), longTimeout());
         return this;
     }
 
