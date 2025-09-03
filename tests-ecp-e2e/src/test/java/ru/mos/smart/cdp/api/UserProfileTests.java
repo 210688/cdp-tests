@@ -41,7 +41,7 @@ public class UserProfileTests {
     String snils = userData.getSnils();
     String telephone = userData.getTelephone();
     String userLogin = getUserLogin(27);
-    String user_dn = "uid=auth_autotest_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
+    String user_dn = getDocumentValue("USER_DN");
 
     @Test
     @Comment("Слетели права на стейдже, в работе")
