@@ -26,7 +26,7 @@ public class EventmanagerTests extends CdpTestBase {
     @AllureId("21203")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(32)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("eventmanager"), @Tag("negative"), @Tag("cdp"),
             @Tag("platform"), @Tag("miss")})
     @DisplayName("По латинице не находит документ в реестре")
