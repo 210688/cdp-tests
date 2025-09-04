@@ -390,13 +390,14 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
+    @Flaky
     @AllureId("22944")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Создать справочник без одного обязательного поля \"Наименование\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля \"Наименование\"," +
             "при нажатии на кнопку \"Сохранить\" появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля.\"")
