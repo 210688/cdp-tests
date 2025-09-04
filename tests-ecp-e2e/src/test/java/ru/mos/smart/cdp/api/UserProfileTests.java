@@ -40,8 +40,8 @@ public class UserProfileTests {
     String job = userData.getJob();
     String snils = userData.getSnils();
     String telephone = userData.getTelephone();
-    String userLogin = getUserLogin(27);
-    String user_dn = "uid=auth_autotest_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
+    String userLogin = getUserLogin(74);
+    String user_dn = getDocumentValue("MDM_EDIT_DATA_USER_ENDPOINT");
 
     @Test
     @Comment("Слетели права на стейдже, в работе")
