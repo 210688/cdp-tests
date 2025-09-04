@@ -290,12 +290,13 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
+    @Flaky
     @AllureId("21856")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
     @DisplayName("Cоздать справочник с пустыми обязательными полями")
     @Description("Проверить, что при создании справочника с пустыми обязательными полями и нажатии кнопки Сохранить " +
