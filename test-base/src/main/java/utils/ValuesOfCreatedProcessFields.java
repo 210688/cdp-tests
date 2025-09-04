@@ -12,6 +12,7 @@ public class ValuesOfCreatedProcessFields {
     private final String nameOfTask1 = "Задача для автотестов №1";
     private final String nameOfTask2 = "Задача для автотестов №2";
     private final String nameOfBothTask = "Задача для автотестов";
+    private final String descriptionOfCreatedTask = "FromAutotest";
     private final String numberOfPerformance = "1";
     private final String plannedDuration = "1";
     private final String idInProcessDiagramForTask1 = "Activity_210225";

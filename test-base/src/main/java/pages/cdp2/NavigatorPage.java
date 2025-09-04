@@ -44,6 +44,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             sortByTaskButton = headerHoverOf9Column.$("span.ag-icon-menu"),
             sortByProcButton = headerHoverOf2Column.$("span.ag-icon-menu"),
             sortByIdBusinessProcessButton = headerHoverOf5Column.$("span.ag-icon-menu"),
+            sortByTaskDescriptionButton = headerHoverOf5Column.$("span.ag-icon-menu"),
             searchFieldInColumn = $("input[placeholder='Найти']"),
             backToNavigationPageButton = $("button.sidebar__navigate"),
             applyFoundButtonInSearchMenu = $(byText("Применить найденные")),
@@ -128,6 +129,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             informationAboutTasksOfProcessBlock = $("h4.expander__title"),
             nameOfFirstCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №1']"),
             nameOfSecondCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №2']"),
+            descriptionOfCreatedTasksInDict = $x("//div[contains (text(), 'FromAutotest')]"),
+            cellOfDescriptionOfCreatedTasksInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_4']"),
             completeThePublicationProcessButton = $(byText("Завершить публикацию процесса")),
             openMainPageAppButton = $("button[title='Открыть приложение']"),
             addElementButton = $("button[title='Добавить элемент']"),
@@ -139,6 +142,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             addedGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
             usersWhoEndedTaskInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_6']"),
             tasksGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_9']"),
+            descriptionsOfCreatedTasksInDict = $$(byText("FromAutotest")),
             closeTabButton = $$("button.tabs__item__cross");
 
 
@@ -452,6 +456,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         nameOfCreatedGfInDict.shouldNot(exist);
         return this;
     }
+
     @Step("Нажать на кнопку 'Открыть приложение' для перехода на главную страницу")
     public NavigatorPage clickOpenAppButton() {
         String navigatorWindow = WebDriverRunner.getWebDriver().getWindowHandle();
@@ -634,6 +639,34 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         assertNotEquals(firstTasksGUIDInstanceOfAction,thirdTasksGUIDInstanceOfAction);
         return this;
     }
+    @Step("Удаление добавленных записей из таблицы справочника 'DICT_BP_TASKS'")
+    public NavigatorPage checkAndDeleteAddedTaskRecordsInTableOfDictBPTasks() {
+        if(navigatorCdp2Steps.checkCreatedTaskRecordsInDictionary(SC_OK)) {
+        headerHoverOf5Column.shouldBe(visible).hover().click();
+        sortByTaskDescriptionButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getDescriptionOfCreatedTask());
+            descriptionOfCreatedTasksInDict.should(exist);
+            applyFoundButtonInSearchMenu.click();
+            cellOfDescriptionOfCreatedTasksInDict.should(exist, ofSeconds(5));
+            if (!descriptionsOfCreatedTasksInDict.isEmpty()) {
+                deleteCreatedTaskRecords();
+            }
+        }
+        return this;
+    }
+    @Step("Удаление добавленных записей задач из справочника 'DICT_BP_TASKS'")
+    public NavigatorPage deleteCreatedTaskRecords() {
+            while (descriptionOfCreatedTasksInDict.exists()) {
+                descriptionOfCreatedTasksInDict.click();
+                buttonDeleteElement.click();
+                buttonConfirmDeleteElement.click();
+                buttonSaveChangeOfDict.click();
+            }
+
+        descriptionOfCreatedTasksInDict.shouldNot(exist);
+        return this;
+    }
+
 
 
 
