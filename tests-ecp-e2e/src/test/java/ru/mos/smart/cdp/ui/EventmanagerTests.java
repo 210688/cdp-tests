@@ -47,7 +47,7 @@ public class EventmanagerTests extends CdpTestBase {
     @AllureId("21137")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(33)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("eventmanager"), @Tag("positive"), @Tag("cdp"),
             @Tag("platform"), @Tag("miss")})
     @DisplayName("Отображение заголовков и заполнение данных в карточке \"Подписка на уведомления о событиях\"")
