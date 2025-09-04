@@ -69,7 +69,7 @@ public class LoginTests extends CdpTestBase {
     @AllureId("21122")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(24)
+    @UserParameter(76)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
             @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
     @DisplayName("Авторизоваться на портале с отсутствием любых прав на портале")
