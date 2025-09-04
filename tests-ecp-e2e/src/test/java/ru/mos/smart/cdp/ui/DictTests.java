@@ -51,7 +51,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("20342")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(14)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("miss")})
     @DisplayName("Скачать и сохранить справочник в формате JSON")
@@ -75,7 +75,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("20515")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(15)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
             @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
@@ -94,7 +94,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("21254")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(16)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
     @Tag("flaky")})
     @Component("Справочники")
@@ -115,7 +115,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("19922")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(17)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"),
             @Tag("onlyStageAndPreprod"), @Tag("platform"), @Tag("flaky")})
@@ -165,6 +165,8 @@ public class DictTests extends CdpTestBase {
     @AllureId("21311")
     @Owner("Soldatov")
     @Layer("ui")
+    @UserParameter(18)
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive")})
     @UserParameter(1)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
     @Tag("platform"), @Tag("flaky")})
@@ -204,6 +206,8 @@ public class DictTests extends CdpTestBase {
     @UserParameter(1)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"),
             @Tag("flaky")})
+    @UserParameter(19)
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
     @Component("Справочники")
     @DisplayName("Редактировать данные в справочнике")
     @Description("Проверить, что отредактированные данные в справочнике сохраняются")
@@ -229,7 +233,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("21196")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(20)
     @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts")})
     @Component("Справочники")
     @DisplayName("Редактирование справочника без обязательного поля \"Код подраздела\"")
@@ -255,7 +259,7 @@ public class DictTests extends CdpTestBase {
     @Defect({"https://itpm.mos.ru/browse/CDP-1429"})
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(21)
     @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Редактирование справочника без обязательных полей")
@@ -278,7 +282,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("21852")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(22)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Очистить поле поиска справочника в системных справочниках")
@@ -299,7 +303,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("21856")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(23)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
             @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
@@ -321,7 +325,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("22665")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(24)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
             @Tag("platform")})
     @Component("Справочники")
@@ -347,7 +351,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("21858")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(25)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
             @Tag("platform")})
     @Component("Справочники")
@@ -371,7 +375,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("23098")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(26)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
             @Tag("platform"), @Tag("flaky")})
@@ -399,7 +403,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("22944")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(27)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
             @Tag("platform"), @Tag("flaky")})
@@ -423,7 +427,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("23148")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(28)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
             @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
@@ -449,7 +453,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("23103")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(29)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
             @Tag("platform")})
     @Component("Справочники")
@@ -473,7 +477,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("23104")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(30)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
             @Tag("platform"), @Tag("flaky")})
@@ -502,7 +506,7 @@ public class DictTests extends CdpTestBase {
     @AllureId("23159")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(31)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"),
             @Tag("onlyStageAndPreprod"), @Tag("defect")})
     @Component("Справочники")

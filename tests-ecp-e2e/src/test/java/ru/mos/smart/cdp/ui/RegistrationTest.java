@@ -40,7 +40,7 @@ public class RegistrationTest extends CdpTestBase {
     @AllureId("20518")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(26)
+    @UserParameter(44)
     @DisplayName("Регистрация пользователя с обязательными полями")
     @Description("Проверить, что пользователь успешно зарегистрирован в системе с обязательными полями " +
             "(Учетное имя, ФИО, СНИЛС, Должность, Электронная почта, Телефон, Организация)")
@@ -70,7 +70,7 @@ public class RegistrationTest extends CdpTestBase {
     @AllureId("22593")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(26)
+    @UserParameter(45)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("negative"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Регистрация пользователя c незаполненными обязательными полями" +
             "(Учетное имя, ФИО, СНИЛС, Должность, Электронная почта, Телефон, Организация)")
@@ -96,7 +96,7 @@ public class RegistrationTest extends CdpTestBase {
     @AllureId("21172")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(26)
+    @UserParameter(46)
     @DisplayName("Регистрация пользователя cо всеми пустыми полями")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполнении всех полях на странице регистрации пользователя " +
             "появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля\"")
@@ -121,7 +121,7 @@ public class RegistrationTest extends CdpTestBase {
     @AllureId("22591")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(26)
+    @UserParameter(47)
     @DisplayName("Регистрация пользователя со всеми полями")
     @Description("Проверить, что пользователь успешно зарегистрирован в системе со всеми полями")
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
@@ -150,7 +150,7 @@ public class RegistrationTest extends CdpTestBase {
     @AllureId("22592")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(26)
+    @UserParameter(48)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Логин\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Логин\" на странице регистрации пользователя " +
@@ -175,7 +175,7 @@ public class RegistrationTest extends CdpTestBase {
     @AllureId("21545")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(26)
+    @UserParameter(49)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"ФИО\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"ФИО\" на странице регистрации пользователя " +
@@ -200,7 +200,7 @@ public class RegistrationTest extends CdpTestBase {
     @AllureId("21520")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(26)
+    @UserParameter(50)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Снилс\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Снилс\" на странице регистрации пользователя " +
@@ -226,7 +226,7 @@ public class RegistrationTest extends CdpTestBase {
     @AllureId("21148")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(26)
+    @UserParameter(51)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Должность\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Должность\" " +
@@ -251,7 +251,7 @@ public class RegistrationTest extends CdpTestBase {
     @AllureId("22059")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(26)
+    @UserParameter(52)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
             @Tag("platform"), @Tag("flaky")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Электронная почта\"")
@@ -279,6 +279,8 @@ public class RegistrationTest extends CdpTestBase {
     @AllureId("22060")
     @Owner("Soldatov")
     @Layer("ui")
+    @UserParameter(53)
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
     @UserParameter(26)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
     @Tag("platform"), @Tag("flaky")})
@@ -305,7 +307,7 @@ public class RegistrationTest extends CdpTestBase {
     @AllureId("21546")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(26)
+    @UserParameter(54)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Организации\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Организации\" " +
@@ -331,7 +333,7 @@ public class RegistrationTest extends CdpTestBase {
     @AllureId("22208")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(26)
+    @UserParameter(55)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
             @Tag("platform"), @Tag("flaky")})
     @DisplayName("Ввод латинских символов в поле \"Должность\" на странице регистрации пользователя")
