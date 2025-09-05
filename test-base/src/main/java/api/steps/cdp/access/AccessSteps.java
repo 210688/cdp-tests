@@ -27,7 +27,7 @@ public class AccessSteps {
 
     public static Response sendRequest(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
         return step(stepName, () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestBody)
                     .request(method, url)
                     .then()
