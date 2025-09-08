@@ -882,15 +882,30 @@ public class CatalogsTest {
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
+
     @DisplayName("Получить данные процессов публикации и результатов публикации каталога по его коду и источнику данных")
     @Description("Проверить, что получаем данные процессов публикации и результатов публикации каталога по его коду и источнику данных")
     void getDataOnPublishingProcessesAndPublishingResultsOfCatalogByItsCodeAndDataSource() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_BUFF_PUBLISH_RESPONSE"));
         Response response = CatalogSteps.getDataOnPublishingProcessesAndPublishingResultsOfCatalogByItsCodeAndDataSource(getDocumentValue
-                        ("CATALOGS_DATA_BUFF_PUBLISH_CODE"),"0", "16", getDocumentValue
+                ("CATALOGS_DATA_BUFF_PUBLISH_CODE"), "0", "16", getDocumentValue
                 ("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE"), SC_OK);
         checkJsonEquality("Проверить, что получаем данные процессов публикации и результатов публикации" +
-                        " каталога по его коду и источнику данных", expectedResponse, response);
+                " каталога по его коду и источнику данных", expectedResponse, response);
+    }
+        @Test
+        @AllureId("24687")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+                @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить данные справочника по его коду и источнику данных")
+    @Description("Проверить, что получаем данные справочника по его коду и источнику данных")
+    void getDirectoryDataByItsCodeAndDataSource() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_DICT_RESPONSE"));
+        Response response = CatalogSteps.getDirectoryDataByItsCodeAndDataSource("989", "0", "16", "EHD", SC_OK);
+        checkJsonEquality("Проверить, что получаем данные справочника по его коду и источнику данных",
+                expectedResponse, response);
     }
 }
 
