@@ -89,4 +89,17 @@ public class SmevApiSteps {
             return response;
         });
     }
+
+    public static Response getRequestTypeDataAndDescriptionsOfRequestSchemaParametersIncludedInServiceProperties(String requestTypeId, int httpStatusCode) {
+        return step("Получить данные типа запроса и описания параметров схемы запроса, входящих в состав ServiceProperties", () -> {
+            String url = String.format("%s/%s?includeSchemas=false", SMEV_REQUESTS_TYPES.getUrl(), requestTypeId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
