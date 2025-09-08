@@ -1,7 +1,6 @@
 import api.steps.constructor_form.FormRegistry;
-import helpers.junit.annotations.Component;
-import helpers.junit.annotations.DeleteObjectFromCreate;
-import helpers.junit.annotations.Layer;
+import helpers.constructorForm.ModelHelper;
+import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.BackendErrorResponse;
@@ -17,6 +16,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
+import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectFactory.ObjectType.FORM;
 import static steps.AssertionService.*;
@@ -28,36 +28,6 @@ import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdForm
 @DeleteObjectFromCreate()
 public class DictionaryConstructorFormTests {
 
-
-    @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("Изменение справочника")
-    @AllureId("21759")
-    @Owner("Soldatov")
-    @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить строки в справочник")
-    @Description("Проверить, что в справочник добавляются строки")
-    void checkCreateAndDeleteElementDictionaryTest(FormRegistry formRegistry) {
-
-        ObjectDto dto = createObject(DICTIONARY);
-        int dictionaryId = dto.getId();
-        formRegistry.register(dictionaryId);
-        String code = dto.getCode();
-        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
-
-        Element element1 = new Element(Arrays.asList(1, "Тестовый элемент 1", 1));
-        Element element2 = new Element(Arrays.asList(2, "Тестовый элемент 2", 2));
-
-        DictionaryModel dictionaryElementData = new DictionaryModel(
-                Arrays.asList("ID", "NAME", "ORD"),
-                Arrays.asList(element1, element2)
-        );
-        addElementInDictionaryAutotest(String.valueOf(dictionaryId), dictionaryElementData, 200);
-        DictionaryModel listElementDictionary = getElementDictionary(String.valueOf(dictionaryId), 200);
-        checkDictionarySizeAndContents(listElementDictionary, List.of("Тестовый элемент 1", "Тестовый элемент 2"), 2);
-    }
 
     @Test
     @Epic("SMART")
@@ -84,10 +54,10 @@ public class DictionaryConstructorFormTests {
                 Arrays.asList(element1, element2)
         );
 
-        addElementInDictionaryAutotest(String.valueOf(dictionaryId), dictionaryElementData, 200);
+        addElementToDictionary(String.valueOf(dictionaryId), dictionaryElementData, 200);
         deleteElementInDictionary(String.valueOf(dictionaryId), 200);
-        DictionaryModel listElementDictionary = getElementDictionary(String.valueOf(dictionaryId), 200);
-        checkDictionarySizeAndContents(listElementDictionary, List.of(), 0);
+        DictionaryModel listElementDictionary = getDictionaryElements(String.valueOf(dictionaryId), 200);
+        checkDictionaryContents(listElementDictionary, List.of(), 0);
     }
 
     @Test
@@ -110,18 +80,19 @@ public class DictionaryConstructorFormTests {
     }
 
 
-
     @Test
     @Epic("SMART")
     @Feature("LCS")
+    @Action("Переместить строку")
     @Story("Изменение отчёта")
     @Component("Строки")
+    @Modules("Переместить строку")
     @AllureId("20766")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Вырезать строку в таблице  в тестовом справочника")
-    @Description("Проверить, что вырезается строка в таблице в тестовом справочнике")
+    @DisplayName("Вырезать строку")
+    @Description("Проверить, что вырезается строка")
     void checkCutRowsDictionaryTest(FormRegistry formRegistry) {
         ObjectDto dto = createObject(DICTIONARY);
         int dictionaryId = dto.getId();
@@ -129,17 +100,17 @@ public class DictionaryConstructorFormTests {
         String code = dto.getCode();
         saveModelDictionary(String.valueOf(dictionaryId), code, 200);
 
-        Element element1 = new Element(Arrays.asList(1, "Тестовый элемент 1", 1));
-        Element element2 = new Element(Arrays.asList(2, "Тестовый элемент 2", 2));
-        Element element3 = new Element(Arrays.asList(3, "Тестовый элемент 3", 3));
-        Element element4 = new Element(Arrays.asList(4, "Тестовый элемент 4", 4));
+        Element testElement1 = new Element(Arrays.asList(1, "Тестовый элемент 1", 1));
+        Element testElement2 = new Element(Arrays.asList(2, "Тестовый элемент 2", 2));
 
         DictionaryModel dictionaryElementData = new DictionaryModel(
                 Arrays.asList("ID", "NAME", "ORD"),
-                Arrays.asList(element1, element2, element3, element4)
+                Arrays.asList(testElement1, testElement2)
         );
 
-        addElementInDictionaryAutotest(String.valueOf(dictionaryId), dictionaryElementData, 200);
+        addElementToDictionary(String.valueOf(dictionaryId), dictionaryElementData, 200);
+        DictionaryModel listElementDictionary = getDictionaryElements(String.valueOf(dictionaryId), 200);
+        checkDictionaryContents(listElementDictionary, List.of("Тестовый элемент 1", "Тестовый элемент 2"), 2);
         String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
         cutRowsInDictionary(pivotInstanceGuid, new int[]{2}, 200);
         //savePivotAfterChanges(pivotInstanceGuid, 200);
@@ -174,7 +145,7 @@ public class DictionaryConstructorFormTests {
                 Arrays.asList("ID", "NAME", "ORD"),
                 List.of(element1)
         );
-        BackendErrorResponse error = addElementInDictionaryAutotest(String.valueOf(dictionaryId), invalidData, 500);
+        BackendErrorResponse error = addElementToDictionary(String.valueOf(dictionaryId), invalidData, 500);
         checkErrorMessage(error, "value too long for type character varying(4000)");
     }
 
@@ -208,5 +179,46 @@ public class DictionaryConstructorFormTests {
                 200
         );
         System.out.println(objectVersion);
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Action("Переместить строку")
+    @Story("Изменения отчета")
+    @Component("Строки")
+    @Modules("Переместить строку")
+    @AllureId("20783")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Вставить строку на ее порядковое место")
+    @Description("Проверить вставку строки на свое порядковое место")
+    void checkAddLineToPositionInDictionary(FormRegistry formRegistry) {
+        ObjectDto dictionary = createObject(DICTIONARY);
+        int dictionaryId = dictionary.getId();
+        formRegistry.register(dictionaryId);
+        String dictionaryCode = dictionary.getCode();
+
+        saveModelDictionary(String.valueOf(dictionaryId), dictionaryCode, 200);
+
+        Element testElement = new Element(Arrays.asList(1, "Тестовый элемент для копирования", 1));
+        DictionaryModel dictionaryData = new DictionaryModel(
+                Arrays.asList("ID", "NAME", "ORD"),
+                List.of(testElement)
+        );
+
+        addElementToDictionary(String.valueOf(dictionaryId), dictionaryData, 200);
+        DictionaryModel initialElements = getDictionaryElements(String.valueOf(dictionaryId), 200);
+        checkDictionaryContents(initialElements, List.of("Тестовый элемент для копирования"), 1);
+
+        String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
+        copyDictionaryRows(pivotInstanceGuid, new int[]{0}, 200);
+        pasteDictionaryRows(pivotInstanceGuid, 0, 200);
+        savePivotChanges(pivotInstanceGuid, 200);
+
+        DictionaryModel elementsAfterCopy = getDictionaryElements(String.valueOf(dictionaryId), 200);
+        checkDictionaryContents(elementsAfterCopy,
+                List.of("Тестовый элемент для копирования", "Тестовый элемент для копирования"), 2);
     }
 }

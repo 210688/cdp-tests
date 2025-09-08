@@ -41,7 +41,6 @@ public class ObjectSteps {
         );
     }
 
-
     public static void checkAllStatusesAreSuccessAfterDeletingObjects(Response response) {
         List<Map<String, Object>> resultList = response.jsonPath().getList("");
 
