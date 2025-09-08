@@ -428,6 +428,10 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_LAND_ID", "1b55d6d2-dadb-468a-bb21-3b4791e660be");
         stageValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/stage/response.json");
         stageValues.put("USER_DN", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
+        stageValues.put("USERPROFILE_USERPROFILE_ID", "006c64b4-8cdc-4cda-a002-57eca304d8f9");
+        stageValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/stage/response.json");
+        stageValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
+        stageValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -837,6 +841,10 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_LAND_ID", "0497ab36-5936-4bc2-99ef-f9b2be51c621");
         preProdValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/preprod/response.json");
         preProdValues.put("USER_DN", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
+        preProdValues.put("USERPROFILE_USERPROFILE_ID", "ffd1c0f1-2078-4b67-938f-5a43b802a664");
+        preProdValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
+        preProdValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/preprod/response.json");
+        preProdValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1209,6 +1217,10 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_LAND_ID", "17480fce-5926-459e-95e5-8a2e1eae0cc6");
         prodValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/prod/response.json");
         prodValues.put("USER_DN", "uid=auth_autotest_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
+        prodValues.put("USERPROFILE_USERPROFILE_ID", "002d207a-1d23-4c5e-8283-357568937a1e");
+        prodValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/prod/response.json");
+        prodValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
+        prodValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
