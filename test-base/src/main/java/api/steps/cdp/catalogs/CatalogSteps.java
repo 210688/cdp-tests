@@ -11,8 +11,7 @@ import org.assertj.core.api.Assertions;
 import java.io.File;
 import java.nio.file.Files;
 
-import static authorization.spec.AuthSpec.givenAuthUser;
-import static authorization.spec.AuthSpec.givenServiceUser;
+import static authorization.spec.AuthSpec.*;
 import static data.endpoints.CatalogsEndpoint.*;
 import static data.endpoints.ChedEndpoint.CHED_CRUD_PATCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -805,7 +804,7 @@ public class CatalogSteps {
     }
 
     public static Response getDocumentOfTheSpecifiedTypeCatalogByIdentifier(String anyDocumentTypeCode, String id,
-                                                                                            int httpStatusCode) {
+                                                                            int httpStatusCode) {
         return step("Получить документ заданного типа \"CATALOG\" по идентификатору", () -> {
             String url = String.format("%s/%s/%s/", CATALOGS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, id);
             Response response = givenAuthUser()
@@ -817,6 +816,19 @@ public class CatalogSteps {
             return response;
         });
     }
+
+
+    public static Response getDirectoryDataByItsCodeAndDataSource(String dictCode, String page, String size, String sourceCode,
+                                                                  int httpStatusCode) {
+        return step("Получить данные справочника по его коду и источнику данных", () -> {
+            String url = String.format("%s/%s/%s/%s/%s/", CATALOGS_DATA_DICT.getUrl(), sourceCode, dictCode, page, size);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
-
-

@@ -42,10 +42,9 @@ public enum CatalogsEndpoint {
     CATALOGS_SCHEMA_BY_XSD("/catalogs/schema/sampleByXsd/"),
     CATALOGS_DATA_BUFF("catalogs/databuff/publishProcess/"),
     CATALOGS_LOG_DOC_ID("catalogs/log/"),
+    CATALOGS_DATA_DICT("catalogs/data/dict/"),
     CATALOGS_CRUD_FETCH("catalogs/crud/fetch/"),
     CATALOGS_SCHEMA_JSON_REPRESENTATION("/catalogs/schema/jsonRepresentationByDocType/");
-
-
 
     private final String url;
 

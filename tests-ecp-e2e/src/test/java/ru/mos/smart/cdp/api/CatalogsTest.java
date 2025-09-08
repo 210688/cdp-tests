@@ -875,6 +875,22 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем документ заданного типа \"CATALOG\" по идентификатору",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24687")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
+            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+    @Component("Справочники")
+    @DisplayName("Получить данные справочника по его коду и источнику данных")
+    @Description("Проверить, что получаем данные справочника по его коду и источнику данных")
+    void getDirectoryDataByItsCodeAndDataSource() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_DICT_RESPONSE"));
+        Response response = CatalogSteps.getDirectoryDataByItsCodeAndDataSource("989", "0", "16", "EHD", SC_OK);
+        checkJsonEquality("Проверить, что получаем данные справочника по его коду и источнику данных",
+                expectedResponse, response);
+    }
 }
 
 
