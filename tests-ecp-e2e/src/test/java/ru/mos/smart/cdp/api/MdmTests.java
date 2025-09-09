@@ -84,7 +84,7 @@ public class MdmTests {
         checkThatTheRequestIsSavedElementAndComesInTheResponseOk(response, expectedResponse);
         permanentlyDeleteAnElementByCode("autotests25", "777", SC_OK);
         String expectedResponses = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_DELETE_RESPONSE"));
-        Response element = resendingADeletionFromTheDirectory("autotests25", "777", SC_INTERNAL_SERVER_ERROR);
+        Response element = resendingADeletionFromTheDirectory("777", "autotests25", SC_INTERNAL_SERVER_ERROR);
         checkThatTheElementIsRemovedFromTheDirectory(expectedResponses, element);
     }
 

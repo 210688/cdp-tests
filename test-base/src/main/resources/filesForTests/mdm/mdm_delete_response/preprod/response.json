@@ -1,1 +1,32 @@
-{"exception":"ru.reinform.cdp.exception.RIException","message":"element 777 not found in dictionary autotests25","stackTrace":["Exception ru.reinform.cdp.exception.RIException: element 777 not found in dictionary autotests25","++  at ru.reinform.cdp.mdm.rest.logic.NsiEditLogic.removeElement(NsiEditLogic.java:53)","++  at ru.reinform.cdp.mdm.rest.logic.NsiEditLogic.removeElementByCode(NsiEditLogic.java:97)","++  at ru.reinform.cdp.mdm.rest.logic.NsiEditLogic$$FastClassBySpringCGLIB$$a0d10cdc.invoke(<generated>)","...","--  at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:691)","++  at ru.reinform.cdp.mdm.rest.logic.NsiEditLogic$$EnhancerBySpringCGLIB$$2688e833.removeElementByCode(<generated>)","++  at ru.reinform.cdp.mdm.rest.controller.NsiController.removeElementByCode(NsiController.java:295)","...","--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)","++  at ru.reinform.cdp.utils.rest.filter.ThreadLocalContextFilter.doFilterInternal(ThreadLocalContextFilter.java:70)","...","--  at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:334)","++  at ru.reinform.cdp.security.security.JwtAuthenticationFilter.successfulAuthentication(JwtAuthenticationFilter.java:75)","...","--  at java.lang.Thread.run(Thread.java:748)"],"userMessages":["Безвозвратное удаление элемента по коду: внутренняя ошибка сервера"],"processingCode":null,"supportCode":null,"additionalInfo":{}}
+{
+  "exception": "java.lang.RuntimeException",
+  "message": "java.lang.RuntimeException: Dict 777 not found",
+  "stackTrace": [
+    "Exception java.lang.RuntimeException: Dict 777 not found",
+    "++  at ru.reinform.cdp.mdm.db.dicts.NsiDictionary.readDictMetadata(NsiDictionary.java:94)",
+    "++  at ru.reinform.cdp.mdm.db.dicts.NsiDictionary.readDictData(NsiDictionary.java:101)",
+    "++  at ru.reinform.cdp.mdm.db.dicts.NsiDictionary.<init>(NsiDictionary.java:80)",
+    "++  at ru.reinform.cdp.mdm.db.dicts.NsiDictionary.<init>(NsiDictionary.java:69)",
+    "++  at ru.reinform.cdp.mdm.rest.logic.NsiLogic.getDictFiltered(NsiLogic.java:64)",
+    "++  at ru.reinform.cdp.mdm.rest.logic.NsiEditLogic.removeElementByCode(NsiEditLogic.java:96)",
+    "++  at ru.reinform.cdp.mdm.rest.logic.NsiEditLogic$$FastClassBySpringCGLIB$$a0d10cdc.invoke(<generated>)",
+    "...",
+    "--  at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:691)",
+    "++  at ru.reinform.cdp.mdm.rest.logic.NsiEditLogic$$EnhancerBySpringCGLIB$$2688e833.removeElementByCode(<generated>)",
+    "++  at ru.reinform.cdp.mdm.rest.controller.NsiController.removeElementByCode(NsiController.java:295)",
+    "...",
+    "--  at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)",
+    "++  at ru.reinform.cdp.utils.rest.filter.ThreadLocalContextFilter.doFilterInternal(ThreadLocalContextFilter.java:70)",
+    "...",
+    "--  at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:334)",
+    "++  at ru.reinform.cdp.security.security.JwtAuthenticationFilter.successfulAuthentication(JwtAuthenticationFilter.java:75)",
+    "...",
+    "--  at java.lang.Thread.run(Thread.java:748)"
+  ],
+  "userMessages": [
+    "Безвозвратное удаление элемента по коду: внутренняя ошибка сервера"
+  ],
+  "processingCode": null,
+  "supportCode": null,
+  "additionalInfo": null
+}
