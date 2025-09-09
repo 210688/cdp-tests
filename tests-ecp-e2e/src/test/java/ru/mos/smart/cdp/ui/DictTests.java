@@ -166,8 +166,6 @@ public class DictTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(18)
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive")})
-    @UserParameter(1)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
     @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
@@ -203,11 +201,9 @@ public class DictTests extends CdpTestBase {
     @AllureId("21314")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(1)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"),
             @Tag("flaky")})
     @UserParameter(19)
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
     @Component("Справочники")
     @DisplayName("Редактировать данные в справочнике")
     @Description("Проверить, что отредактированные данные в справочнике сохраняются")

@@ -388,8 +388,6 @@ public class UserProfileTest extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(69)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform")})
-    @UserParameter(1)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие строчных букв\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"Наличие прописных букв\"")

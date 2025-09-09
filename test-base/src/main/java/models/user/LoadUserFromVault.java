@@ -17,6 +17,7 @@ public record LoadUserFromVault(String login, String password) {
     public static Optional<LoadUserFromVault> loadUser(int userNumber) {
         try {
             VaultAppRoleClient vaultClient = new VaultAppRoleClient();
+
             Map<String, String> secret = vaultClient.readSecretRaw();
 
             String loginKey = "user" + userNumber + ".login";

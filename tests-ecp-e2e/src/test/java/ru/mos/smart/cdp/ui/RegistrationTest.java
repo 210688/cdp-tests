@@ -280,8 +280,6 @@ public class RegistrationTest extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(53)
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
-    @UserParameter(26)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
     @Tag("platform"), @Tag("flaky")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Телефон\"")
