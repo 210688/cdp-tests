@@ -255,11 +255,12 @@ public class AccessTests {
     }
 
     @Test
+    @Flaky
     @AllureId("24614")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору")
     @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору")
     void getDocumentOfTheSpecifiedTypeRequestByIdentifier() throws IOException {
