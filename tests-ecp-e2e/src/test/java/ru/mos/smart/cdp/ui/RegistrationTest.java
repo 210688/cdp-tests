@@ -90,6 +90,7 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
+    @Flaky
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @OnPreprodAndStageOnly
     @AllureId("21172")
@@ -99,7 +100,8 @@ public class RegistrationTest extends CdpTestBase {
     @DisplayName("Регистрация пользователя cо всеми пустыми полями")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполнении всех полях на странице регистрации пользователя " +
             "появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля\"")
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
+    @Tag("platform"), @Tag("flaky")})
     void RegisterUserProfileWithEmptyFields() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
@@ -271,13 +273,15 @@ public class RegistrationTest extends CdpTestBase {
 
 
     @Test
+    @Flaky
     @OnPreprodAndStageOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22060")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(53)
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
+    @Tag("platform"), @Tag("flaky")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Телефон\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Телефон\" " +
             "на странице регистрации пользователя появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля\"")

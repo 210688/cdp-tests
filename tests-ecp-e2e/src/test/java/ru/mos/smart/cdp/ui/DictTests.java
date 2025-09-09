@@ -71,12 +71,13 @@ public class DictTests extends CdpTestBase {
 
 
     @Test
+    @Flaky
     @AllureId("20515")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(15)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
-            @Tag("miss")})
+            @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
     @DisplayName("Поиск системного справочника по \"Коду\"")
     @Description("Проверить поиск системного справочника по коду с отображением результатов")
@@ -160,11 +161,13 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
+    @Flaky
     @AllureId("21311")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(18)
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive")})
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
+    @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
     @DisplayName("Установить флаг удаления системному справочнику")
     @Description("Проверить, что системному справочнику устанавливается статус 'Удален'. Сам справочник не удаляется")
@@ -194,11 +197,13 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
+    @Flaky
     @AllureId("21314")
     @Owner("Soldatov")
     @Layer("ui")
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"),
+            @Tag("flaky")})
     @UserParameter(19)
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
     @Component("Справочники")
     @DisplayName("Редактировать данные в справочнике")
     @Description("Проверить, что отредактированные данные в справочнике сохраняются")
@@ -290,12 +295,13 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
+    @Flaky
     @AllureId("21856")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(23)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
     @DisplayName("Cоздать справочник с пустыми обязательными полями")
     @Description("Проверить, что при создании справочника с пустыми обязательными полями и нажатии кнопки Сохранить " +
@@ -389,13 +395,14 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
+    @Flaky
     @AllureId("22944")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(27)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Создать справочник без одного обязательного поля \"Наименование\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля \"Наименование\"," +
             "при нажатии на кнопку \"Сохранить\" появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля.\"")

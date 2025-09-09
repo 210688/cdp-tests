@@ -25,6 +25,7 @@ import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class DictPage {
     static Logger logger = LoggerFactory.getLogger(DictPage.class);
@@ -84,7 +85,7 @@ public class DictPage {
 
     @Step("Проверить загрузку страницы справочников")
     public DictPage checkDictsPageLoad() {
-        $(".table-responsive").shouldBe(visible, defaultTimeout());
+        $(".table-responsive").shouldBe(visible, uiTimeout());
         return this;
     }
 

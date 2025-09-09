@@ -3,6 +3,7 @@ package ru.mos.smart.cdp.ui;
 import data.enums.HeaderTableCdp;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
+import helpers.junit.annotations.UserParameterFromVault;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;

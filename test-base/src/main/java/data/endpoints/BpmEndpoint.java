@@ -17,6 +17,7 @@ public enum BpmEndpoint {
     BPM_MY_TASKS_IDS("app/sys/bpm/bpmytasks/ids"),
     BPM_JAVA_DELEGATE("app/sys/bpm/javaDelegate/delegates"),
     BPM_JAVA_DELEGATE_LISTENERS("app/sys/bpm/javaDelegate/listeners"),
+    BPM_BP_DEFINITIONS("app/sys/bpm/bpdefinitions/processInstance/"),
     BPM_MANAGER_BPMYTASKS("app/sys/bpm-manager/bpmytasks/recompile/apgr");
 
     private final String url;

@@ -10,7 +10,9 @@ import models.cdp.mdm.UsersCountItem;
 import java.util.Arrays;
 import java.util.List;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.CatalogsEndpoint.CATALOGS_CRUD_FETCH;
 import static data.endpoints.MdmEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -659,6 +661,21 @@ public class UsersCountApiSteps {
             String url = String.format("%s%s/", MDM_API_V1_ACCESS_REQUEST.getUrl(), login);
             Response response = givenServiceUser()
                     .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getGroupsForMultipleUsersAsAnAssociativeArray(int httpStatusCode) {
+        return step("Получить группы по нескольким пользователям в виде ассоциативного массива", () -> {
+            String url = String.format("%s", MDM_API_V1_USERS_USER_GROUPS.getUrl() + "?suppressErrors=false");
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_USER_GROUPS_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
                     .then()
                     .extract()
                     .response();
