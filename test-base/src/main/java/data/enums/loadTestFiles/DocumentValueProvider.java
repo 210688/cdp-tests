@@ -532,7 +532,7 @@ public class DocumentValueProvider {
         preProdValues.put("DSSSIGN_API_V1_ADMIN_RESPONSE", "filesForTests/dssign/admin_v1/admin_provider/preprod/response.json");
         preProdValues.put("FILESTORE_V2_FOLDER_REQUEST", "filesForTests/filestore/v2_folder_attributes/request.json");
         preProdValues.put("FILESTORE_V2_FOLDER_RESPONSE", "filesForTests/filestore/v2_folder_attributes/response/preprod/response.json");
-        preProdValues.put("FILESTORE_V2_FOLDER_ID", "fafd67c8-6a3a-420c-bbe6-7dd8d83ffd59");
+        preProdValues.put("FILESTORE_V2_FOLDER_ID", "13864232-e0d7-47ee-83fc-128920360f06");
         preProdValues.put("ADDRESSES_IMPORTER_ADDRESS_RESPONSE", "TSNMO");
         preProdValues.put("MDM_API_V1_NSI_DICT_INCREMENT_REQUEST", "filesForTests/mdm/mdm_increment/request.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_INCREMENT_RESPONSE", "filesForTests/mdm/mdm_increment/response/preprod/response.json");
