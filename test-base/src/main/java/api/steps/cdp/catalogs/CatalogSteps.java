@@ -818,6 +818,21 @@ public class CatalogSteps {
     }
 
 
+    public static Response getDataOnPublishingProcessesAndPublishingResultsOfCatalogByItsCodeAndDataSource
+            (String catalogCode, String page, String size, String sourceCode, int httpStatusCode) {
+        return step("Получить данные процессов публикации и результатов публикации каталога по его коду и источнику данных", () -> {
+            String url = String.format("%s/%s/%s/%s/%s/", CATALOGS_DATA_BUFF_PUBLISH.getUrl(), sourceCode, catalogCode, page, size);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+
+        });
+    }
+
     public static Response getDirectoryDataByItsCodeAndDataSource(String dictCode, String page, String size, String sourceCode,
                                                                   int httpStatusCode) {
         return step("Получить данные справочника по его коду и источнику данных", () -> {

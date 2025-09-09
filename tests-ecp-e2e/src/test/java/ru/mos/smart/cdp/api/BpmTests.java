@@ -197,4 +197,17 @@ public class BpmTests {
                 expectedResponse,
                 response);
     }
+
+    @Test
+    @AllureId("24196")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить диаграмму инстанса БП по идентификатору")
+    @Description("Проверить, что получаем диаграмму инстанса БП по идентификатору")
+    void getBpInstanceDiagramById() {
+        Response response = BpmApiSteps.getBpInstanceDiagramById(getDocumentValue("BPM_BP_DEFINITIONS_ID"), SC_OK);
+        BpmApiSteps.checkThatWeGetTheBpInstanceDiagramById(response);
+    }
 }
