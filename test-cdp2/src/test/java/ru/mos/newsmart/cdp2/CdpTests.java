@@ -218,7 +218,7 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser();
-/*        formActionsPage
+        /*formActionsPage
                 .openFormActionsPage()
                 .checkExistElements()
                 .checkTheRedirectOfActionHyperlink()
@@ -229,6 +229,21 @@ public class CdpTests extends Cdp2TestBase {
                 .compareActualCounterOfFavouriteActionsBlock()
                 .backToMainPage()
                 .removeFavouriteActionFromBlock();
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
+                .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
+                .checkAndDeleteAddedTaskRecordsInTableOfDictBPTasks()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_PROCESS_INSTANCES))
+                .openDictInSearchResult(String.valueOf(DICT_ProcessInstances))
+                .checkAndDeleteAddedRecordsInTableOfDictProcessInstances()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
+                .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
+                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger();
         modellerPage
                 .openModellerPage()
                 .uploadDiagramInModeller()
@@ -258,10 +273,10 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldExistCreatedGf()
                 .openCreatedGf()
                 .shouldVisibleTitleOfCreatedGf()
-                .checkOfCreatedGfFields();*/
+                .checkOfCreatedGfFields();
         navigatorPage
                 .openNavigatorPageCdp2()
-/*                .checkVisibleMessageOnNavigatorHomePage()
+                .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
                 .searchInNavigatorTree(String.valueOf(EXT_DICTIONARY_DEFINITIONS))
                 .openDictInSearchResult(String.valueOf(EXTDICT_DEFINITIONS))
@@ -290,10 +305,10 @@ public class CdpTests extends Cdp2TestBase {
                 .clickRegistryOfRunningActionsButton()
                 .checkTableHasRecordOfRunningAction()
                 .clickEditAppButton();
-        navigatorPage*/
+        navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-/*                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
                 .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
                 .checkExistCreatedTasks()
                 .closeCurrentDictTabInNavigator()
@@ -308,9 +323,21 @@ public class CdpTests extends Cdp2TestBase {
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
                 .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
                 .checkExistAddedTaskRecordsInTableOfDictBPTasks()
-                .closeCurrentDictTabInNavigator()*/
+                .closeCurrentDictTabInNavigator()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
                 .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
-                .checkAndDeleteAddedTaskRecordsInTableOfDictBPTasks();
+                .checkAndDeleteAddedTaskRecordsInTableOfDictBPTasks()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_PROCESS_INSTANCES))
+                .openDictInSearchResult(String.valueOf(DICT_ProcessInstances))
+                .checkAndDeleteAddedRecordsInTableOfDictProcessInstances()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
+                .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
+                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger();*/
+        modellerPage
+                .openModellerPage()
+                .checkAndDeleteOfUploadedDeploy();
+
     }
 }

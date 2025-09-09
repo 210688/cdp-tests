@@ -7,7 +7,9 @@ public enum ModellerPageCdp2 {
     NAME_OF_DIAGRAM("Тестовый БП для автотеста"),
     MODAL_WINDOW_FOR_ENTERING_NAME_OF_DEPLOY("Имя деплоя"),
     NAME_OF_DEPLOY("Тестовый деплой для автотеста"),
+    DELETE_DEPLOY("Удаление"),
     DEPLOYMENT_COMPLETED_SUCCESSFULLY("Деплой успешно завершен"),
+    DIAGRAM_MANAGER("Менеджер диаграмм"),
     DESCRIPTION_OF_ELEMENT("Описание БП для автотеста");
 
     private final String value;

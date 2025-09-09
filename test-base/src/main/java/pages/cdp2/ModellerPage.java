@@ -1,18 +1,21 @@
 package pages.cdp2;
 
+import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selectors.byText;
+import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getModellerUrlCdpV2;
 import static data.enums.ModellerPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 
 public class ModellerPage {
     private static final SelenideElement
+
     uploadFileToModeller = $("input[type='file']"),
     descriptionDropDownButton = $("div[title = 'Описание']"),
     basicSettingsDropDownButton = $("div[title = 'Основные настройки']"),
@@ -22,9 +25,23 @@ public class ModellerPage {
     modalWindowForEnteringDeployName = $("label[for='deploymentName']"),
     fieldForEnteringDeployName = $("input#deploymentName"),
     deployButton = $("button.btn-primary"),
+    deleteInListOfDiagramManagerButton = $("button.icon-delete"),
+    confirmDeleteButton = $("button.btn-danger"),
+    closeModalWindowOfDiagramManagerButton = $("button.icon-close"),
+    openDiagramManagerButton = $("button[title = 'Открыть менеджер диаграмм']"),
+    modalWindowOfDiagramManager = $("div.modal-content"),
+    modalWindowOfDeployDelete = $("h3.modal-title"),
+    searchFieldInDiagramManagerWindow = $("input[placeholder='Наименование диаграммы']"),
+    groupOfUploadedDiagrams = $(byText("Тестовый БП")),
+    wrapperArrowOfUploadedDiagrams = $("chevronrighticon.p-icon-wrapper"),
     notificationWindowOfSuccessfulDeploy = $("h3.modal-title"),
     processVersionID = $("div.modal-body p"),
     nameOfUploadFileToModeller = $("span.name");
+    private static final ElementsCollection
+
+    stackOfDeleteInListOfDiagramManagerButton = $$("button.icon-delete"),
+    nameOfCreatedDeployInDiagramManagerWindow = $$x("//span[contains(text(), 'Тестовый деплой для автотеста')]");
+
 
     static String deployId;
 
@@ -97,6 +114,39 @@ public class ModellerPage {
         }
         return message.substring(index);
     }
+    @Step("Проверка на наличие загруженного деплоя и его удаление")
+    public ModellerPage checkAndDeleteOfUploadedDeploy() {
+        openDiagramManagerButton.shouldBe(visible).click();
+        modalWindowOfDiagramManager.shouldHave(text(String.valueOf(DIAGRAM_MANAGER)));
+        searchFieldInDiagramManagerWindow.shouldBe(visible).setValue(String.valueOf(NAME_OF_DEPLOY));
+        groupOfUploadedDiagrams.shouldBe(visible);
+        wrapperArrowOfUploadedDiagrams.click();
+        boolean isPresent;
+        try {
+            nameOfCreatedDeployInDiagramManagerWindow.shouldHave(CollectionCondition.sizeGreaterThan(0),ofSeconds(5));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            deleteDeploy();
+
+        }
+        return this;
+    }
+    @Step("Удаление деплоя")
+    public ModellerPage deleteDeploy() {
+        //deleteInListOfDiagramManagerButton.click();
+        stackOfDeleteInListOfDiagramManagerButton.get(1).click();
+        modalWindowOfDeployDelete.shouldBe(visible).shouldHave(text(String.valueOf(DELETE_DEPLOY)));
+        confirmDeleteButton.shouldBe(visible).click();
+        modalWindowOfDeployDelete.shouldNot(visible);
+        closeModalWindowOfDiagramManagerButton.click();
+        modalWindowOfDiagramManager.shouldNot(visible);
+        checkAndDeleteOfUploadedDeploy();
+        return this;
+    }
+
 
 
 
