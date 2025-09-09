@@ -22,13 +22,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.softAssertions;
 
-
 public class AccessSteps {
 
 
     public static Response sendRequest(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
         return step(stepName, () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestBody)
                     .request(method, url)
                     .then()
@@ -216,7 +215,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response getDescriptionAllTypesOfDocumentsAccess (int httpStatusCode) {
+    public static Response getDescriptionAllTypesOfDocumentsAccess(int httpStatusCode) {
         return step("Получить описание типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"", () -> {
             Response response = givenServiceUser()
                     .get(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
@@ -228,7 +227,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response getDescriptionOfDocumentTypeAccess (int httpStatusCode) {
+    public static Response getDescriptionOfDocumentTypeAccess(int httpStatusCode) {
         return step("Получить описание типа документа \"REQUEST\" по сервису \"ACCESS\"", () -> {
             Response response = givenServiceUser()
                     .get(ACCESS_DOCUMENT_TYPES_REQUEST.getUrl())

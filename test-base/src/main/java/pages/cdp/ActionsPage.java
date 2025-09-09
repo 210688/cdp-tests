@@ -43,9 +43,8 @@ public class ActionsPage {
 
     @Step("Запустить бизнес-процесс {businessProcess}")
     public void openToBusinessProcess(OpportunityList businessProcess) {
-        buttonFilter.should(visible).click();
-        businessProcessInputField.should(visible);
-        businessProcessInputField.setValue(businessProcess.value());
+        buttonFilter.should(visible, defaultTimeout()).click();
+        businessProcessInputField.should(visible, defaultTimeout());
         $(byText(businessProcess.value())).click();
     }
 

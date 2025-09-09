@@ -137,12 +137,14 @@ public class LoginPage {
         submitButton.shouldBe(visible, longTimeout()).click();
         if (!checkErrorMessageDisplay()) {
             sidebarSystemName.shouldBe(visible, longTimeout());
+
         }
     }
 
     @Step("Проверить отображение логотипа 'Правительство Москвы' на главной странице")
     public static void logoMainPageShouldVisible() {
         sidebarSystemName.should(visible, longTimeout());
+
     }
 
     private static boolean checkErrorMessageDisplay() {
