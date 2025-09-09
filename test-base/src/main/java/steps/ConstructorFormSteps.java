@@ -286,7 +286,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -412,7 +411,6 @@ public class ConstructorFormSteps {
                     .body(requestBody)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
         });
@@ -477,7 +475,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(GEt_OBJECT_ID_ENDPOINT.getUrlNewValue(formId))
                     .then()
-                    .log().all()
                     .extract().response();
 
             checkStatusCode(response.statusCode(), 200);

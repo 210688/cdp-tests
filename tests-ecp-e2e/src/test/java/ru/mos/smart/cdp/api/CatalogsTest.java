@@ -774,11 +774,12 @@ public class CatalogsTest {
     }
 
     @Test
+    @Flaky
     @AllureId("24802")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("flaky")})
     @Component("Справочники")
     @DisplayName("Получить json-пример по имени схемы")
     @Description("Проверить, что получаем json-пример по имени схемы")

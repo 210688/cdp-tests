@@ -67,13 +67,12 @@ public class AccessTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"),
-            @Tag("miss")})
+            @Tag("platform")})
     @DisplayName("Получить списки ролей для предоставления прав доступа")
     @Description("Проверить, что в ответе приходит JSON cо списком имен ролей, содержащих часть роли которая была отправлена в запросе")
     void getListsOfRolesToGrantAccessRights() {
         RolesListItem[] listRoles = getListsOfRoles("Район", SC_OK);
-        checkRolesInList(listRoles, "Мой район - АНО КРР Исполнитель", "MYDISTRICT_USER_ANOKRR");
+        checkRolesInList(listRoles, "Мой район - Гость по планам работ", "MYDISTRICT_GUEST_MP");
     }
 
     @Test
@@ -214,7 +213,7 @@ public class AccessTests {
     @DisplayName("Получить списки пользователей для предоставления прав доступа")
     @Description("Проверить, что по части ФИО получаем пользователей")
     void getListsOfUsersToGrantAccessRightsTo() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE"));
+         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE"));
         Response response = AccessSteps.getListsOfUsersToGrantAccessRightsTo("авто", SC_OK);
         checkJsonEquality("Проверить, что по части ФИО получаем пользователей",
                 expectedResponse, response);

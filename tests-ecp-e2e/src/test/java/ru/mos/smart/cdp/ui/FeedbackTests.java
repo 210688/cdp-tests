@@ -12,7 +12,7 @@ import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 @Epic("OASI")
 @Feature("CDP")
 @Story("FEEDBACK")
-@UserParameter(1)
+@UserParameter(34)
 @Layer("ui")
 public class FeedbackTests extends CdpTestBase {
 

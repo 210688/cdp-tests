@@ -10,6 +10,7 @@ import models.cdp.access.UserProfile.UserProfileItem;
 import java.io.IOException;
 import java.util.Arrays;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.AccessEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -40,7 +41,7 @@ public class AccessSteps {
 
     public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
         return step("Получить список пользователей по части ФИО", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(USER_LIST.getUrl() + fio)
                     .then()
                     .extract()
@@ -52,7 +53,7 @@ public class AccessSteps {
 
     public static RolesListItem[] getListsOfRoles(String roleName, int httpStatusCode) {
         return step("Получить списки ролей для предоставления прав доступа", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(ROLES_LIST.getUrl() + roleName)
                     .then()
                     .extract()
@@ -241,7 +242,7 @@ public class AccessSteps {
 
     public static Response getListsOfUsersToGrantAccessRightsTo(String fio, int httpStatusCode) {
         return step("Получить списки пользователей для предоставления прав доступа", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST.getUrl() + fio)
                     .then()
                     .extract()

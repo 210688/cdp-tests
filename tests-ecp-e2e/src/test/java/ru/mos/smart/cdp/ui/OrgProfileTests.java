@@ -25,7 +25,7 @@ public class OrgProfileTests extends CdpTestBase {
     @AllureId("21185")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(35)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
             @Tag("platform"), @Tag("flaky")})
     @DisplayName("Ввод спец. символов в фильтр \"Название\"")
@@ -47,7 +47,7 @@ public class OrgProfileTests extends CdpTestBase {
     @AllureId("21184")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(36)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
             @Tag("platform"), @Tag("flaky")})
     @DisplayName("Ввод латинских букв в фильтр \"Название\" ")
@@ -69,7 +69,7 @@ public class OrgProfileTests extends CdpTestBase {
     @AllureId("21180")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(37)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
             @Tag("platform")})
     @DisplayName("Не находит \"Название реестра\" при вводе латиницы")
@@ -90,7 +90,7 @@ public class OrgProfileTests extends CdpTestBase {
     @AllureId("21181")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(38)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
             @Tag("platform")})
     @DisplayName("Ввод спец. символов в фильтр \"Название реестра\" ")
@@ -111,7 +111,7 @@ public class OrgProfileTests extends CdpTestBase {
     @AllureId("21182")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(39)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
             @Tag("platform")})
     @DisplayName("Ввод латинских букв в фильтр \"Обладатель информации\"")
@@ -132,7 +132,7 @@ public class OrgProfileTests extends CdpTestBase {
     @AllureId("21183")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(40)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
             @Tag("platform")})
     @DisplayName("Поиск Обладателя информации реестра по фильтру \"Обладатель информации\" через специальные символы")
@@ -154,7 +154,7 @@ public class OrgProfileTests extends CdpTestBase {
     @AllureId("20157")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(41)
     @Tags({@Tag("positive"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"), @Tag("defect")})
     @DisplayName("Открыть карточку профиля организации")
     @Description("Проверить, что открывается карточка в реестре \"Профиль организации\"")
