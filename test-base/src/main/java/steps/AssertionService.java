@@ -1,6 +1,7 @@
 package steps;
 
 import io.qameta.allure.Param;
+import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import models.cdp.roles.RoleModelItem;
@@ -8,7 +9,9 @@ import models.constructorForm.*;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.dictionary.DictionaryModel;
 import models.user.LoadTestUser;
+import utils.SchemaUtils;
 
+import java.io.File;
 import java.text.MessageFormat;
 import java.util.Collection;
 import java.util.List;
@@ -191,8 +194,8 @@ public class AssertionService {
         });
     }
 
-    public static void checkDictionarySizeAndContents(@Param(mode = HIDDEN) DictionaryModel actualElementDictionary,
-                                                      List<String> expectedNames, int expectedCount) {
+    public static void checkDictionaryContents(@Param(mode = HIDDEN) DictionaryModel actualElementDictionary,
+                                               List<String> expectedNames, int expectedCount) {
 
         step(format("Проверить, что в тестовый справочник добавлено %d записи и он содержит: %s",
                 expectedCount, expectedNames), () -> {
@@ -316,6 +319,17 @@ public class AssertionService {
                             expectedName, expectedGroupName, foundUSer.getName())
                     .isEqualTo(expectedGroupName);
             assertAll();
+        });
+    }
+
+    public static void validateResponseSchema(Response response, String schemaName) {
+        step(String.format("Проверить, что ответ соответствует схеме %s", schemaName), () -> {
+            File schemaFile = SchemaUtils.getSchema(schemaName);
+                response.then().assertThat()
+                        .body(JsonSchemaValidator.matchesJsonSchema(schemaFile));
+            assertThat(response.getBody().asString())
+                    .as("Ответ не должен быть пустым")
+                    .isNotBlank();
         });
     }
 }

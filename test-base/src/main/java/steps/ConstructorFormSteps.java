@@ -13,7 +13,10 @@ import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
@@ -170,7 +173,7 @@ public class ConstructorFormSteps {
     public static Response getListObjectPlatform(int httpStatusCode) {
         return step("Получить список объектов платформы", () -> {
             Response response = givenServiceUserCdpV2()
-                    .get(LCS_ENDPOINT.getUrl() + "/GetAll")
+                    .get(CDP_V2_ENDPOINT.getUrl() + "/GetAll")
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -238,8 +241,7 @@ public class ConstructorFormSteps {
         });
     }
 
-    //CFGetFormIdFromEnv.getIdValueCf("DOCUMENT")
-    public static BackendErrorResponse addElementInDictionaryAutotest(String dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
+    public static BackendErrorResponse addElementToDictionary(String dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
         return step(format("Добавить элемент в справочник %s", dictionaryId), () -> {
 
             String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
@@ -267,7 +269,7 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static DictionaryModel getElementDictionary(String dictionaryId, int httpStatusCode) {
+    public static DictionaryModel getDictionaryElements(String dictionaryId, int httpStatusCode) {
         String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
         return step("Получить данные тестового справочника", () -> {
             Response response = givenServiceUserCdpV2()
@@ -280,7 +282,7 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void savePivotAfterChanges(String pivotInstanceGuid, int httpStatusCode) {
+    public static void savePivotChanges(String pivotInstanceGuid, int httpStatusCode) {
         String url = SAVE_PIVOT_INSTANCE.getUrlWithValue(pivotInstanceGuid);
         step("Сохранить изменения объекта после внесения изменений", () -> {
             Response response = givenServiceUserCdpV2()
@@ -292,25 +294,23 @@ public class ConstructorFormSteps {
         });
     }
 
-    //SAVE_PIVOT_INSTANCE
-
     public static String getPivotInstanceId(String formId, int httpStatusCode) {
         String url = GET_INSTANCE_ID_ENDPOINT.getUrlWithValue(formId);
 
-        return step("Получить 'instanceId' формы созданной в Конструкторе Форм: " + formId, () -> {
+        return step("Получить 'pivotInstanceId' формы созданной в Конструкторе Форм: " + formId, () -> {
             Response response = postWithCheck(url, httpStatusCode);
 
             FormElementModel form = response.as(FormElementModel.class);
             String pivotInstanceIdStr = form.getInstanceId();
 
             if (pivotInstanceIdStr == null || pivotInstanceIdStr.isBlank()) {
-                throw new IllegalStateException("Поле 'instanceId' отсутствует или пустое в ответе");
+                throw new IllegalStateException("Поле 'pivotInstanceId' отсутствует или пустое в ответе");
             }
 
             try {
                 return pivotInstanceIdStr;
             } catch (IllegalArgumentException e) {
-                throw new IllegalStateException("Невозможно преобразовать 'instanceId' в UUID: " + pivotInstanceIdStr, e);
+                throw new IllegalStateException("Невозможно преобразовать 'pivotInstanceId' в UUID: " + pivotInstanceIdStr, e);
             }
         });
     }
@@ -407,6 +407,59 @@ public class ConstructorFormSteps {
     public static void cutRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
         step("Удалить созданный файл в хранилище", () -> {
             String url = CUT_ROWS_IN_DICTIONARY_ENDPOINT.getUrlWithValue(pivotInstanceId);
+            Response response = givenServiceUserCdpV2()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+        });
+    }
+
+    public static void copyDictionaryRows(String pivotInstanceId, int[] rowsBody, int expectedHttpStatusCode) {
+        step("Скопировать строку  из таблицы", () -> {
+            String url = COPY_ROWS_FROM_DICTIONARY.getUrlWithValue(pivotInstanceId);
+            Response response = givenServiceUserCdpV2()
+                    .body(rowsBody)
+                    .post(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+        });
+    }
+
+    public static void pasteDictionaryRows(String pivotInstanceId, int rowsBody, int expectedHttpStatusCode) {
+        step(String.format("Вставить скопированные строки с позиции %s", (rowsBody)), () -> {
+            String url = PASTE_ROWS_FROM_DICTIONARY.getUrlTwoWithValue(pivotInstanceId, String.valueOf(rowsBody));
+            Response response = givenServiceUserCdpV2()
+                    .body(rowsBody)
+                    .post(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+        });
+    }
+
+    public static void pasteRowsInDictionaryBuck(String pivotInstanceId, int[] rowsBody, int expectedHttpStatusCode) {
+        step(String.format("Вставить скопированные строки с позиции %s", Arrays.toString(rowsBody)), () -> {
+            String url = PASTE_ROWS_FROM_DICTIONARY.getUrlTwoWithValue(pivotInstanceId, Arrays.toString(rowsBody));
+            Response response = givenServiceUserCdpV2()
+                    .body(rowsBody)
+                    .post(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+        });
+    }
+
+    public static void subscribeRowsInDictionary(String pivotInstanceId, int[] rowsBody, int expectedHttpStatusCode) {
+        step(String.format("Вставить скопированные строки с позиции %s", Arrays.toString(rowsBody)), () -> {
+            String url = SUBSCRIBE_ROWS_FROM_DICTIONARY.getUrlTwoWithValue(pivotInstanceId, Arrays.toString(rowsBody));
+
+            Map<String, int[]> requestBody = new HashMap<>();
+            requestBody.put("rows", rowsBody);
+            requestBody.put("requestedRows", rowsBody);
+
             Response response = givenServiceUserCdpV2()
                     .body(requestBody)
                     .post(url)
