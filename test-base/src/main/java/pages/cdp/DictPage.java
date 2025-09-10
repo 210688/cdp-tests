@@ -312,7 +312,7 @@ public class DictPage {
 
     @Step("Установить статус \"Удален\" в форме редактирования справочника")
     public DictPage addStatusDeleteDictionary() {
-        setStatusDeleteDictionary.shouldBe(visible, defaultTimeout()).click();
+        setStatusDeleteDictionary.click();
         return this;
     }
 
