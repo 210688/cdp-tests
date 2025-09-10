@@ -288,7 +288,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -412,7 +411,6 @@ public class ConstructorFormSteps {
                     .body(requestBody)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
         });
@@ -423,7 +421,6 @@ public class ConstructorFormSteps {
             String url = COPY_ROWS_FROM_DICTIONARY.getUrlWithValue(pivotInstanceId);
             Response response = givenServiceUserCdpV2()
                     .body(rowsBody)
-                    .log().all()
                     .post(url)
                     .then()
                     .extract().response();
@@ -436,7 +433,6 @@ public class ConstructorFormSteps {
             String url = PASTE_ROWS_FROM_DICTIONARY.getUrlTwoWithValue(pivotInstanceId, String.valueOf(rowsBody));
             Response response = givenServiceUserCdpV2()
                     .body(rowsBody)
-                    .log().all()
                     .post(url)
                     .then()
                     .extract().response();
@@ -449,7 +445,6 @@ public class ConstructorFormSteps {
             String url = PASTE_ROWS_FROM_DICTIONARY.getUrlTwoWithValue(pivotInstanceId, Arrays.toString(rowsBody));
             Response response = givenServiceUserCdpV2()
                     .body(rowsBody)
-                    .log().all()
                     .post(url)
                     .then()
                     .extract().response();
@@ -467,7 +462,6 @@ public class ConstructorFormSteps {
 
             Response response = givenServiceUserCdpV2()
                     .body(requestBody)
-                    .log().all()
                     .post(url)
                     .then()
                     .extract().response();
