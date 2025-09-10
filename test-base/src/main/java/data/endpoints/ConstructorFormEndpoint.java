@@ -204,9 +204,9 @@ public enum ConstructorFormEndpoint {
     )),
 
     OPEN_FROM_BUILDER_CDPMAIN(Map.of(
-            STAGE, "app/cdpmain/navigator/#/home",
-            PREPROD, "app/cdpmain/navigator/#/home",
-            PROD, "app/cdpmain/navigator/#/home",
+            STAGE, "/app/cdpmain/navigator/#/home",
+            PREPROD, "/app/cdpmain/navigator/#/home",
+            PROD, "/app/cdpmain/navigator/#/home",
             PREPRODCDPV2, "dictionaries/api/DictionaryModel/CreateTableDictionaryModelTemplate",
             PRODCDPV2, "dictionaries/api/DictionaryModel/CreateTableDictionaryModelTemplate"
     )),
