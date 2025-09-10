@@ -10,7 +10,8 @@ import models.cdp.access.UserProfile.UserProfileItem;
 import java.io.IOException;
 import java.util.Arrays;
 
-import static authorization.spec.AuthSpec.*;
+import static authorization.spec.AuthSpec.givenAuthUser;
+import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.AccessEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -20,7 +21,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.softAssertions;
-
 
 public class AccessSteps {
 
@@ -215,7 +215,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response getDescriptionAllTypesOfDocumentsAccess (int httpStatusCode) {
+    public static Response getDescriptionAllTypesOfDocumentsAccess(int httpStatusCode) {
         return step("Получить описание типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"", () -> {
             Response response = givenServiceUser()
                     .get(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
@@ -227,7 +227,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response getDescriptionOfDocumentTypeAccess (int httpStatusCode) {
+    public static Response getDescriptionOfDocumentTypeAccess(int httpStatusCode) {
         return step("Получить описание типа документа \"REQUEST\" по сервису \"ACCESS\"", () -> {
             Response response = givenServiceUser()
                     .get(ACCESS_DOCUMENT_TYPES_REQUEST.getUrl())
@@ -241,7 +241,7 @@ public class AccessSteps {
 
     public static Response getListsOfUsersToGrantAccessRightsTo(String fio, int httpStatusCode) {
         return step("Получить списки пользователей для предоставления прав доступа", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST.getUrl() + fio)
                     .then()
                     .extract()
