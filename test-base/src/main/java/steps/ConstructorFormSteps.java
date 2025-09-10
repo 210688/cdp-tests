@@ -13,10 +13,10 @@ import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
@@ -528,7 +528,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(GEt_OBJECT_ID_ENDPOINT.getUrlNewValue(formId))
                     .then()
-                    .log().all()
                     .extract().response();
 
             checkStatusCode(response.statusCode(), 200);

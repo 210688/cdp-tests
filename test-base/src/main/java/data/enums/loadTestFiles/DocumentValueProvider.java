@@ -427,6 +427,18 @@ public class DocumentValueProvider {
         stageValues.put("MANAGEMENT_LOG_RESPONSE", "filesForTests/management/management_log/stage/response.json");
         stageValues.put("ADDRESSES_LAND_ID", "1b55d6d2-dadb-468a-bb21-3b4791e660be");
         stageValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/stage/response.json");
+        stageValues.put("MDM_EDIT_DATA_USER_ENDPOINT", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
+        stageValues.put("USER_DN", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
+        stageValues.put("BPM_BP_DEFINITIONS_ID", "465758");
+        stageValues.put("CATALOGS_DATA_BUFF_PUBLISH_CODE", "340");
+        stageValues.put("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE", "MKA");
+        stageValues.put("CATALOGS_DATA_BUFF_PUBLISH_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_publish/stage/response.json");
+        stageValues.put("MDM_API_V1_USERS_USER_GROUPS_REQUEST", "filesForTests/mdm/mdm_api_v1_users_user_group/request/request.json");
+        stageValues.put("MDM_API_V1_USERS_USER_GROUPS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_group/response/stage/response.json");
+        stageValues.put("USERPROFILE_USERPROFILE_ID", "006c64b4-8cdc-4cda-a002-57eca304d8f9");
+        stageValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/stage/response.json");
+        stageValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
+        stageValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -835,6 +847,19 @@ public class DocumentValueProvider {
         preProdValues.put("MANAGEMENT_LOG_RESPONSE", "filesForTests/management/management_log/preprod/response.json");
         preProdValues.put("ADDRESSES_LAND_ID", "0497ab36-5936-4bc2-99ef-f9b2be51c621");
         preProdValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/preprod/response.json");
+        preProdValues.put("MDM_EDIT_DATA_USER_ENDPOINT", "uid=auth_autotest_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
+        preProdValues.put("USER_DN", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
+        preProdValues.put("BPM_BP_DEFINITIONS_ID", "110039");
+        preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_CODE", "340");
+        preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE", "MKA");
+        preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_publish/preprod/response.json");
+        preProdValues.put("MDM_API_V1_USERS_USER_GROUPS_REQUEST", "filesForTests/mdm/mdm_api_v1_users_user_group/request/request.json");
+        preProdValues.put("MDM_API_V1_USERS_USER_GROUPS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_group/response/preprod/response.json");
+        preProdValues.put("USERPROFILE_USERPROFILE_ID", "ffd1c0f1-2078-4b67-938f-5a43b802a664");
+        preProdValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
+        preProdValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/preprod/response.json");
+        preProdValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/preprod/response.json");
+
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1206,6 +1231,18 @@ public class DocumentValueProvider {
         prodValues.put("MANAGEMENT_LOG_RESPONSE", "filesForTests/management/management_log/prod/response.json");
         prodValues.put("ADDRESSES_LAND_ID", "17480fce-5926-459e-95e5-8a2e1eae0cc6");
         prodValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/prod/response.json");
+        prodValues.put("MDM_EDIT_DATA_USER_ENDPOINT", "uid=auth_autotest_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
+        prodValues.put("USER_DN", "uid=auth_autotest_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
+        prodValues.put("BPM_BP_DEFINITIONS_ID", "1627616");
+        prodValues.put("CATALOGS_DATA_BUFF_PUBLISH_CODE", "111257");
+        prodValues.put("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE", "UGD_EHD");
+        prodValues.put("CATALOGS_DATA_BUFF_PUBLISH_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_publish/prod/response.json");
+        prodValues.put("MDM_API_V1_USERS_USER_GROUPS_REQUEST", "filesForTests/mdm/mdm_api_v1_users_user_group/request/request.json");
+        prodValues.put("MDM_API_V1_USERS_USER_GROUPS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_group/response/prod/response.json");
+        prodValues.put("USERPROFILE_USERPROFILE_ID", "002d207a-1d23-4c5e-8283-357568937a1e");
+        prodValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/prod/response.json");
+        prodValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
+        prodValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

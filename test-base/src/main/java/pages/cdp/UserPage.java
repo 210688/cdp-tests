@@ -329,7 +329,7 @@ public class UserPage {
 
     @Step("Проверить, что открылся попап \"Сгенерировать пароль\"")
     public UserPage checkThatTheGeneratePasswordPopupHasOpened() {
-        generatePasswordPopupHasOpened.should(visible, Duration.ofSeconds(120));
+        generatePasswordPopupHasOpened.should(visible, longTimeout());
         return this;
     }
 
@@ -388,7 +388,7 @@ public class UserPage {
 
     @Step("Ввести пароль из строчных букв")
     public UserPage enterAPasswordInLowercaseLetters() {
-        lettersInThePasswordField.setValue("qwerty1234");
+        lettersInThePasswordField.setValue("qwerty1234").shouldBe(visible, defaultTimeout());
         return this;
     }
 

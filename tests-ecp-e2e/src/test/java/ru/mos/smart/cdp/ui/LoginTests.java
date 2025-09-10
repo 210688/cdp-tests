@@ -69,7 +69,7 @@ public class LoginTests extends CdpTestBase {
     @AllureId("21122")
     @Owner("Soldatov")
     @Layer("ui")
-    @UserParameter(24)
+    @UserParameter(76)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
             @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
     @DisplayName("Авторизоваться на портале с отсутствием любых прав на портале")
@@ -197,7 +197,7 @@ public class LoginTests extends CdpTestBase {
     @AllureId("21259")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(2)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
             @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
     @DisplayName("Удалить ссылку в блоке \"Быстрые ссылки\"")
@@ -217,7 +217,7 @@ public class LoginTests extends CdpTestBase {
     @AllureId("21260")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(1)
+    @UserParameter(3)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
             @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Добавить некорректные ссылки в блок \"Быстрые ссылки\"")
