@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.filestore.FilestoreData;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
 
@@ -98,14 +99,22 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static Response resendingADeletionFromTheDirectory(String nickDict, String code, int httpStatusCode) {
+    public static FilestoreData resendingADeletionFromTheDirectory(String nickDict, String code, int httpStatusCode) {
         return step("Повторная отправка удаления из справочника", () -> {
             Response response = givenServiceUser()
                     .delete(MDM_API_V1_NSI_DICT_REMOVE.getUrl() + nickDict + "/byCode/" + code)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(FilestoreData.class);
+        });
+    }
+    public static void checkIfTheElementIsDeletedByCode(FilestoreData actualUserMessage, String expectedUserMessage) {
+        step("Проверить, что элемент удалён по коду" + expectedUserMessage, () -> {
+            String actualUserMessagesValue = actualUserMessage.getUserMessages().toString();
+            assertThat(actualUserMessagesValue)
+                    .as("Ожидаемый код каталога - %s, фактический - %s", expectedUserMessage, actualUserMessagesValue)
+                    .isEqualTo(expectedUserMessage);
         });
     }
 

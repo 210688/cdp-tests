@@ -8,6 +8,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.filestore.FilestoreData;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
 import org.junit.jupiter.api.DisplayName;
@@ -19,6 +20,7 @@ import utils.FileDownloadManager;
 import java.io.IOException;
 import java.util.List;
 
+import static api.steps.cdp.fileStore.FileStoreSteps.checkFile;
 import static api.steps.cdp.mdm.MdmSteps.*;
 import static api.steps.cdp.mdm.UsersCountApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -83,9 +85,9 @@ public class MdmTests {
         Response response = saveItem(SC_OK);
         checkThatTheRequestIsSavedElementAndComesInTheResponseOk(response, expectedResponse);
         permanentlyDeleteAnElementByCode("autotests25", "777", SC_OK);
-        String expectedResponses = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_DELETE_RESPONSE"));
-        Response element = resendingADeletionFromTheDirectory("autotests25", "777", SC_INTERNAL_SERVER_ERROR);
-        checkThatTheElementIsRemovedFromTheDirectory(expectedResponses, element);
+        FilestoreData userMessage = resendingADeletionFromTheDirectory("777", "autotests25", SC_INTERNAL_SERVER_ERROR);
+        checkIfTheElementIsDeletedByCode(userMessage, "[Безвозвратное удаление элемента по коду: внутренняя ошибка сервера]");
+
     }
 
     @Test
