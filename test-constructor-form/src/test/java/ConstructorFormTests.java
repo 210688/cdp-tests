@@ -66,7 +66,6 @@ public class ConstructorFormTests {
     }
 
     @Test
-    @Comment("Запрос выполняется слишком долго")
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
@@ -74,12 +73,10 @@ public class ConstructorFormTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("prodCdpV2")})
     @DisplayName("Список объектов платформы")
-    @Description("Проверить получение в ответе списка объектов платформы с описанием каждого объекта")
-    public void checkGetListObjectPlatform() throws IOException {
-        String expectedResult = readStringFromFile(getDataValues("LIST_OBJECT_PLATFORM"));
+    @Description("Проверить получение в ответе списка объектов платформы")
+    public void checkGetListObjectPlatform() {
         Response response = getListObjectPlatform(200);
-        checkingJsonResponseFromServer("Проверить получение в ответе списка объектов платформы с описанием каждого объекта",
-                expectedResult, response);
+        validateResponseSchema(response, "getAllObjectPlatform.json");
     }
 
     @Test
