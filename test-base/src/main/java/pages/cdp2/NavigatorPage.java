@@ -18,7 +18,7 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selectors.byTitle;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrlNavigatorCdp2;
-import static data.enums.ModellerPageCdp2.NAME_OF_DIAGRAM;
+import static data.enums.ModellerPageCdp2.*;
 import static data.enums.NavigatorPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -31,12 +31,33 @@ import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 public class NavigatorPage extends Cdp2TestBaseForPages {
     private static final SelenideElement
             enterToNavigatorSearch = $(".home__main__item__icon.home__icon__navigator"),
+            tabNavigatorButton = $("div.navigator-tab"),
             searchField = $("input[placeholder='Найти объекты']"),
+            rolesAndUsersRegisterButton = $("button.sidebar__roles"),
+            createDropDownButton = $("button.ui-add__trigger"),
+            createFolderButton = $("button.ui-add__dropdown__item div.md-objecttype-folder"),
+            createDictionaryButton = $("button.ui-add__dropdown__item div.md-objecttype-dictionary"),
+            createdNewItem = $("button.-focused"),
+            createdNewDictionary = $("button.-focused div.ui-object__name"),
+            propertiesOfCreatedNewFolder = $("li.nav-item a.trvi-property"),
+            nameFieldOfCreatedNewItem = $("input.rowControlName"),
+            operatingOrganisationRole = $(byText("Эксплуатирующая организация (ЭО)")),
+            constructorButton = $(byText("Конструктор")),
+            doneButton = $("div.custom-dialog__footer button.btn-primary"),
+            addedAttributeInColumn = $x("//span[text()='Тест']"),
+            constructorModalWindow = $("div.modal-content"),
+            addNewAttributeString = $("div.dictionary-constructor__add"),
+            nameOfAttribute = $("input[title='Новый атрибут 4']"),
+            codeOfAttribute = $("input[title='CODE_4']"),
+            searchInUsersListField = $("div.edit__top__right input.ui-input"),
+            tableOfUsers = $("div.users-table"),
             resultSearchDict = $(".navigator__search_results__item__name"),
             nameOfCreatedGuInDict = $("div[title='Госуслуга для автотестов']"),
             nameOfCreatedGfInDict = $("div[title='Госфункция для автотестов']"),
             buttonDeleteElement = $("button[title='Удалить элемент']"),
+            deleteElementFromRootFolderButton = $("div.navigator__main__toolbar button[title='Удалить']"),
             buttonConfirmDeleteElement = $(".btn-red"),
+            modalWindowOfDeleteElement = $("h4.modal-title"),
             buttonSaveChangeOfDict = $(".trvi-save"),
             refreshOfDictButton = $("div.edit__top span.trvi-refresh"),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
@@ -138,9 +159,15 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             cellOfDescriptionOfCreatedTasksInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_4']"),
             cellOfNameOfCreatedBusinessProcessInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_2']"),
             cellOfProcOfCreatedProcessInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_1']"),
+            closeRoleAndUsersTabButton = $x("//button[@title='Роли и Пользователи']/ancestor::div[contains(@class,'tabs__item')]//button[contains(@class,'tabs__item__cross')]"),
             completeThePublicationProcessButton = $(byText("Завершить публикацию процесса")),
+            clearSearchFieldButton = $("button.search_clear"),
+            backToRootFolderButton = $("div.navigator__main__breadcrumbs button.ui-link"),
             openMainPageAppButton = $("button[title='Открыть приложение']"),
             addElementButton = $("button[title='Добавить элемент']"),
+            createdFolderInTree = $("div[title='Папка для автотестов']"),
+            createdFolderInRootFolder = $("button[title='Папка для автотестов']"),
+            titleOfCreatedDictionary = $("label[title='Справочник для автотеста']"),
             processInSearchField = $("div.selector-parameters-item__item[title='Процесс для автотестов']"),
             procFieldInAddedElement = $("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
             loadingIndicator = $("div.edit__main div.loading-indicator"),
@@ -153,6 +180,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             descriptionsOfCreatedTasksInDict = $$x("//div[contains(text(), 'FromAutotest')]"),
             nameOfCreatedProcessInDict = $$x("//div[contains(text(), 'Процесс для автотестов')]"),
             nameOfCreatedBusinessProcessInDict = $$x("//div[contains(text(), 'Тестовый БП для автотеста')]"),
+            typeOfDataAttribute = $$("a[title='Строка']"),
+            stackOfAddedElements = $$("div[title='Новый элемент']"),
             closeTabButton = $$("button.tabs__item__cross");
 
 
@@ -180,6 +209,143 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         searchField.should(exist);
         return this;
     }
+    @Step("Проверка роли пользователя (ЭО)")
+    public NavigatorPage checkUserRole() {
+        rolesAndUsersRegisterButton.click();
+        operatingOrganisationRole.shouldBe(visible).click();
+        searchInUsersListField.setValue(valuesOfProcess.getOperatingOrganizationRoleOwnerLogin());
+        tableOfUsers.shouldHave(text(valuesOfProcess.getOperatingOrganizationRoleOwnerLogin()));
+        return this;
+    }
+    @Step("Создать папку для тестирования в корневой директории")
+    public NavigatorPage createTestFolderInRootDirectory() {
+        createDropDownButton.click();
+        createFolderButton.shouldBe(visible).click();
+        createdNewItem.shouldBe(visible).click();
+        //propertiesOfCreatedNewFolder.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        nameFieldOfCreatedNewItem.shouldBe(visible).setValue(String.valueOf(NAME_OF_FOLDER)).pressEnter();
+        //propertiesOfCreatedNewFolder.click();
+        createdFolderInRootFolder.shouldBe(visible);
+        searchInNavigatorTree(String.valueOf(NAME_OF_FOLDER));
+        openDictInSearchResult(String.valueOf(NAME_OF_FOLDER));
+        return this;
+    }
+    @Step("Создать справочник в тестовой папке")
+    public NavigatorPage createDictInTestFolder() {
+        createDropDownButton.click();
+        createDictionaryButton.shouldBe(visible).click();
+        createdNewItem.shouldBe(visible).click();
+        nameFieldOfCreatedNewItem.shouldBe(visible).setValue(String.valueOf(NAME_OF_DICT)).pressEnter();
+        createdNewDictionary.doubleClick();
+        return this;
+    }
+    @Step("Открыть созданный справочник")
+    public NavigatorPage openCreatedDict() {
+        createdNewDictionary.doubleClick();
+        checkNameOfCreatedDict();
+        return this;
+    }
+    @Step("Нажать на кнопку 'Конструктор' в созданном справочнике")
+    public NavigatorPage clickOnConstructorButton() {
+        constructorButton.shouldBe(visible).click();
+        constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
+        clickOnAddNewAttributeString();
+        fillingFields();
+        clickOnDoneButton();
+        return this;
+    }
+    @Step("Нажать на строку 'Добавить новый атрибут'")
+    public NavigatorPage clickOnAddNewAttributeString() {
+        addNewAttributeString.click();
+        constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
+        return this;
+    }
+    @Step("Заполнить поля")
+    public NavigatorPage fillingFields() {
+        nameOfAttribute.setValue(String.valueOf(NAME_OF_ATTRIBUTE));
+        codeOfAttribute.setValue(String.valueOf(CODE_OF_ATTRIBUTE));
+        typeOfDataAttribute.last().should(exist);
+        return this;
+    }
+    @Step("Нажать на кнопку 'Готово'")
+    public NavigatorPage clickOnDoneButton() {
+        doneButton.click();
+        addedAttributeInColumn.shouldBe(visible);
+        return this;
+    }
+    @Step("Нажать на кнопку '+' три раза для добавления трех элементов")
+    public NavigatorPage clickOnAddButtonThreeTimesForAddThreeElements() {
+        clickAddElementButton();
+        clickAddElementButton();
+        clickAddElementButton();
+        stackOfAddedElements.shouldHave(size(3));
+        return this;
+    }
+    @Step("Нажать кнопку 'Сохранить'")
+    public NavigatorPage clickOnSaveButton() {
+        buttonSaveChangeOfDict.click();
+        loadingIndicator.shouldNotBe(visible,ofSeconds(10));
+        refreshOfDictButton.shouldBe(visible).click();
+        loadingIndicator.shouldNotBe(visible,ofSeconds(10));
+        return this;
+    }
+    @Step("Выделить ячейку добавленного элемента и нажать кнопку 'Удалить'")
+    public NavigatorPage selectCellOfAddedElementAndClickOnDeleteButton() {
+        stackOfAddedElements.first().click();
+        buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        buttonConfirmDeleteElement.click();
+        return this;
+    }
+    @Step("Сохранить справочник")
+    public NavigatorPage saveTheDictionary() {
+        buttonSaveChangeOfDict.click();
+        loadingIndicator.shouldNotBe(visible,ofSeconds(10));
+        refreshOfDictButton.shouldBe(visible).click();
+        loadingIndicator.shouldNotBe(visible,ofSeconds(10));
+        stackOfAddedElements.shouldHave(size(2));
+        return this;
+    }
+    @Step("Проверить название справочника")
+    public NavigatorPage checkNameOfCreatedDict() {
+        titleOfCreatedDictionary.shouldBe(visible);
+        return this;
+    }
+    @Step("Очистить поле поиска")
+    public NavigatorPage clearSearchField() {
+        clearSearchFieldButton.click();
+        return this;
+    }
+    @Step("Вернуться в корневую папку")
+    public NavigatorPage backToRootFolder() {
+        backToRootFolderButton.click();
+        return this;
+    }
+    @Step("Проверка на наличие созданного тестового справочника и папки и их удаление")
+    public NavigatorPage checkAndDeleteCreatedTestDictAndFolder() {
+        searchInNavigatorTree(String.valueOf(NAME_OF_FOLDER));
+        boolean isExist;
+        try {
+            resultSearchDict.shouldHave(text(String.valueOf(NAME_OF_FOLDER)));
+            isExist = true;
+        } catch (AssertionError e) {
+            isExist = false;
+        }
+        if (isExist) {
+            clearSearchField();
+            backToRootFolder();
+            createdFolderInRootFolder.shouldBe(visible).click();
+            deleteElementFromRootFolderButton.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            modalWindowOfDeleteElement.should(exist).shouldHave(text(String.valueOf(DELETING_MODAL_WINDOW)));
+            buttonConfirmDeleteElement.click();
+            checkAndDeleteCreatedTestDictAndFolder();
+        }
+        tabNavigatorButton.click();
+
+
+
+        return this;
+    }
+
 
     @Step("Возврат на страницу навигации")
     public NavigatorPage backOnNavigatorSearchPage() {
@@ -583,6 +749,12 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage closeCurrentDictTabInNavigator() {
         backOnNavigatorSearchPage();
         closeTabButton.last().click();
+        return this;
+    }
+    @Step("Закрытие вкладки 'Роли и Пользователи'")
+    public NavigatorPage closeRoleAndUsersTabInNavigator() {
+        backOnNavigatorSearchPage();
+        closeRoleAndUsersTabButton.click();
         return this;
     }
     @Step("Проверка привязки кода экземпляров задач")

@@ -5,12 +5,11 @@ import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import utils.testBase.Cdp2TestBase;
 
+import static data.enums.ModellerPageCdp2.NAME_OF_DICT;
+import static data.enums.ModellerPageCdp2.NAME_OF_FOLDER;
 import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
@@ -207,6 +206,8 @@ public class CdpTests extends Cdp2TestBase {
     }
     @Test
     @AllureId("28747")
+    @Disabled
+    @Comment("Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -338,6 +339,41 @@ public class CdpTests extends Cdp2TestBase {
         /*modellerPage
                 .openModellerPage()
                 .checkAndDeleteOfUploadedDeploy();*/// 3
+    }
 
+    @Test
+    @AllureId("28983")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверка работоспособности справочника")
+    @Description("Проверить успешное создание справочника, возможность его поиска и редактирования")
+    void checkingTheFunctionalityOfTheDictionary() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkAndDeleteCreatedTestDictAndFolder()
+                .checkUserRole()
+                .closeRoleAndUsersTabInNavigator()
+                .createTestFolderInRootDirectory()
+                .createDictInTestFolder()
+                .openCreatedDict()
+                .clickOnConstructorButton()
+                .clickOnAddButtonThreeTimesForAddThreeElements()
+                .clickOnSaveButton()
+                .selectCellOfAddedElementAndClickOnDeleteButton()
+                .saveTheDictionary()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(NAME_OF_DICT))
+                .openDictInSearchResult(String.valueOf(NAME_OF_DICT))
+                .checkNameOfCreatedDict()
+                .closeCurrentDictTabInNavigator()
+                .checkAndDeleteCreatedTestDictAndFolder();
     }
 }
