@@ -110,4 +110,15 @@ public class SmevTests {
                         " входящих в состав ServiceProperties",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("23901")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Получить данные запроса БР")
+    @Description("Проверить, что получаем данные данные запроса БР")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void getBrRequestData() {
+        SmevApiSteps.getBrRequestData(getDocumentValue("SMEV_REQUESTS_ID"), SC_OK);
+    }
 }

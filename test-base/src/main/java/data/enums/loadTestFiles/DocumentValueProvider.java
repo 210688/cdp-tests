@@ -439,6 +439,7 @@ public class DocumentValueProvider {
         stageValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/stage/response.json");
         stageValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
         stageValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/stage/response.json");
+        stageValues.put("SMEV_REQUESTS_ID", "5018c4d6-ccf9-4cc5-bac8-c3d33b070097");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -859,6 +860,7 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
         preProdValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/preprod/response.json");
         preProdValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/preprod/response.json");
+        preProdValues.put("SMEV_REQUESTS_ID", "c7b54436-5f18-4c39-9538-cadca92d0eeb");
 
         documentValuesMap.put("PREPROD", preProdValues);
 
@@ -1243,6 +1245,7 @@ public class DocumentValueProvider {
         prodValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/prod/response.json");
         prodValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
         prodValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/prod/response.json");
+        prodValues.put("SMEV_REQUESTS_ID", "c15c7b06-7fc5-4e4b-bb04-02d0df249820");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
