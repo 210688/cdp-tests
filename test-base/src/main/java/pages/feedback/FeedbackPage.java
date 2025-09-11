@@ -97,7 +97,7 @@ public class FeedbackPage {
 
     @Step("Нажать на элемент лонин пользователя \"test_regression\"")
     public FeedbackPage clickOnTheUsersLoginElementTest_Regression() {
-        $(byText("test_regression")).click();
+        $(byText("cdp-test34")).click();
         return this;
     }
 
@@ -133,7 +133,7 @@ public class FeedbackPage {
 
     @Step("Проверить, что удалился элемент \"test_regression\"")
     public FeedbackPage checkThatTheTest_RegressionElementHasBeenRemoved() {
-        $(byText("test_regression")).shouldNot(exist);
+        $(byText("cdp-test34")).shouldNot(exist);
         return this;
     }
 }

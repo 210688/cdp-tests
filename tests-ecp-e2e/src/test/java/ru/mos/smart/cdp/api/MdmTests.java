@@ -522,11 +522,12 @@ public class MdmTests {
     }
 
     @Test
+    @Flaky
     @AllureId("24389")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm")})
+            @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
     @DisplayName("Получить группы пользователя")
     @Description("Проверить, что получаем группы пользователся по логину \"test_regression\"")
     void getUserGroups() throws IOException {
@@ -601,11 +602,12 @@ public class MdmTests {
     }
 
     @Test
+    @Flaky
     @AllureId("24000")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm")})
+            @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
     @DisplayName("Получить записи лога документа типа \"USER\"")
     @Description("Проверить, что получаем записи лога документа типа \"USER\"")
     void getLogEntriesOfDocumentTypeUser() throws IOException {
@@ -626,6 +628,22 @@ public class MdmTests {
     @Description("Проверить, что получаем пользователя по логину")
     void getUserByLogin() {
         UsersCountApiSteps.getUserByLogin("1", SC_NOT_FOUND);
+    }
+
+    @Test
+    @AllureId("24390")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+    @DisplayName("Получить группы по нескольким пользователям в виде ассоциативного массива")
+    @Description("Проверить, что получаем группы по нескольким пользователям в виде ассоциативного массива")
+    void getGroupsForMultipleUsersAsAnAssociativeArray() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_USER_GROUPS_RESPONSE"));
+        Response response = UsersCountApiSteps.getGroupsForMultipleUsersAsAnAssociativeArray(SC_OK);
+        checkJsonEquality("Проверить, что получаем группы по нескольким пользователям в виде ассоциативного массива",
+                expectedResponse, response);
+
     }
 }
 

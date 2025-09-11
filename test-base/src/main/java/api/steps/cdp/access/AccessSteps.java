@@ -10,6 +10,7 @@ import models.cdp.access.UserProfile.UserProfileItem;
 import java.io.IOException;
 import java.util.Arrays;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.AccessEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -21,13 +22,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.softAssertions;
 
-
 public class AccessSteps {
 
 
     public static Response sendRequest(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
         return step(stepName, () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestBody)
                     .request(method, url)
                     .then()
@@ -40,7 +40,7 @@ public class AccessSteps {
 
     public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
         return step("Получить список пользователей по части ФИО", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(USER_LIST.getUrl() + fio)
                     .then()
                     .extract()
@@ -52,7 +52,7 @@ public class AccessSteps {
 
     public static RolesListItem[] getListsOfRoles(String roleName, int httpStatusCode) {
         return step("Получить списки ролей для предоставления прав доступа", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(ROLES_LIST.getUrl() + roleName)
                     .then()
                     .extract()
@@ -215,7 +215,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response getDescriptionAllTypesOfDocumentsAccess (int httpStatusCode) {
+    public static Response getDescriptionAllTypesOfDocumentsAccess(int httpStatusCode) {
         return step("Получить описание типов документов \"REQUEST\", \"MAIL\" по сервису \"ACCESS\"", () -> {
             Response response = givenServiceUser()
                     .get(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
@@ -227,7 +227,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response getDescriptionOfDocumentTypeAccess (int httpStatusCode) {
+    public static Response getDescriptionOfDocumentTypeAccess(int httpStatusCode) {
         return step("Получить описание типа документа \"REQUEST\" по сервису \"ACCESS\"", () -> {
             Response response = givenServiceUser()
                     .get(ACCESS_DOCUMENT_TYPES_REQUEST.getUrl())
@@ -241,7 +241,7 @@ public class AccessSteps {
 
     public static Response getListsOfUsersToGrantAccessRightsTo(String fio, int httpStatusCode) {
         return step("Получить списки пользователей для предоставления прав доступа", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST.getUrl() + fio)
                     .then()
                     .extract()

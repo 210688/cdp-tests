@@ -15,6 +15,7 @@ import static data.enums.ResponseFromServer.JSON_PARSE_ERROR;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEqualityArray;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -69,7 +70,7 @@ public class SmevTests {
     @DisplayName("Прием входящего сообщения ПСО для getEgrnExtractRealty")
     @Description("Проверить, что приходят входящие сообщения ПСО для getEgrnExtractRealty")
     @Tags({@Tag("negative"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-    @Tag("platform")})
+            @Tag("platform")})
     void checkReceivingIncomingPsoMessageGetGrnExtractRealty() {
         SmevModel smevModel = getGetEgrnExtractRealtyMessage("getEgrnExtractRealty", "202410101208", SC_OK);
         String id = smevModel.getId();
@@ -92,6 +93,21 @@ public class SmevTests {
                 response,
                 "id",
                 getDocumentValue("SMEV_REQUESTS_FIND_PAGE_ID"));
+    }
 
+    @Test
+    @AllureId("24061")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Получить данные типа запроса и описания параметров схемы запроса, входящих в состав ServiceProperties")
+    @Description("Проверить, что получаем данные типа запроса и описания параметров схемы запроса, входящих в состав ServiceProperties")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void getRequestTypeDataAndDescriptionsOfRequestSchemaParametersIncludedInServiceProperties() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_TYPES_RESPONSE"));
+        Response response = SmevApiSteps.getRequestTypeDataAndDescriptionsOfRequestSchemaParametersIncludedInServiceProperties
+                ("getTuMoek_10090", SC_OK);
+        checkJsonEquality("Проверить, что получаем данные типа запроса и описания параметров схемы запроса," +
+                        " входящих в состав ServiceProperties",
+                expectedResponse, response);
     }
 }

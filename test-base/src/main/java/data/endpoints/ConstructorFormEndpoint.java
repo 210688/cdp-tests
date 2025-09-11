@@ -1,252 +1,282 @@
 package data.endpoints;
 
 import helpers.EnvironmentHelper;
+import helpers.EnvironmentHelper.Environment;
 import lombok.Getter;
 
 import java.util.Map;
+
+import static helpers.EnvironmentHelper.Environment.*;
 
 @Getter
 public enum ConstructorFormEndpoint {
 
     META_OBJECT_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "app/cdpmain/repository/api/MetaObjects/",
-            EnvironmentHelper.Environment.PREPROD, "app/cdpmain/repository/api/MetaObjects/",
-            EnvironmentHelper.Environment.PROD, "app/cdpmain/repository/api/MetaObjects/",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "repository/api/MetaObjects/",
-            EnvironmentHelper.Environment.PRODCDPV2, "repository/api/MetaObjects/"
+            STAGE, "app/cdpmain/repository/api/MetaObjects/",
+            PREPROD, "app/cdpmain/repository/api/MetaObjects/",
+            PROD, "app/cdpmain/repository/api/MetaObjects/",
+            PREPRODCDPV2, "repository/api/MetaObjects/",
+            PRODCDPV2, "repository/api/MetaObjects/"
     )),
 
     DICTIONARY_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "dictionaries/v1/%s/values",
-            EnvironmentHelper.Environment.PRODCDPV2, "dictionaries/v1/%s/values"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "dictionaries/v1/%s/values",
+            PRODCDPV2, "dictionaries/v1/%s/values"
     )),
 
     SAVE_OBJECT_MODEL_DICTIONARY(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s",
-            EnvironmentHelper.Environment.PRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s",
+            PRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"
     )),
 
     SAVE_PIVOT_INSTANCE(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "engine/api/PivotInstance/SavePivotInstance?instanceId=%s&savePivotInstanceOptions=SaveData",
-            EnvironmentHelper.Environment.PRODCDPV2, "engine/api/PivotInstance/SavePivotInstance?instanceId=%s&savePivotInstanceOptions=SaveData"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "engine/api/PivotInstance/SavePivotInstance?instanceId=%s&savePivotInstanceOptions=SaveData",
+            PRODCDPV2, "engine/api/PivotInstance/SavePivotInstance?instanceId=%s&savePivotInstanceOptions=SaveData"
     )),
 
     FORM_MODEL_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "cards/api/FormModel/%s",
-            EnvironmentHelper.Environment.PRODCDPV2, "cards/api/FormModel/%s"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "cards/api/FormModel/%s",
+            PRODCDPV2, "cards/api/FormModel/%s"
     )),
 
     GEt_OBJECT_ID_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "cards/api/ClientCards/GetObject?id=%s",
-            EnvironmentHelper.Environment.PRODCDPV2, "cards/api/ClientCards/GetObject?id=%s"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "cards/api/ClientCards/GetObject?id=%s",
+            PRODCDPV2, "cards/api/ClientCards/GetObject?id=%s"
     )),
 
     GET_INSTANCE_ID_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "engine/api/Pivot/GetPivotInstanceWithOptions?id=%s",
-            EnvironmentHelper.Environment.PRODCDPV2, "engine/api/Pivot/GetPivotInstanceWithOptions?id=%s"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "engine/api/Pivot/GetPivotInstanceWithOptions?id=%s",
+            PRODCDPV2, "engine/api/Pivot/GetPivotInstanceWithOptions?id=%s"
     )),
 
     CLOSE_INSTANCE_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
-            EnvironmentHelper.Environment.PREPROD, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
-            EnvironmentHelper.Environment.PROD, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
-            EnvironmentHelper.Environment.PRODCDPV2, "dictionaries/v1/%s/values"
+            STAGE, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
+            PREPROD, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
+            PROD, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
+            PREPRODCDPV2, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
+            PRODCDPV2, "dictionaries/v1/%s/values"
     )),
 
     SAVE_OBJECT_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s",
-            EnvironmentHelper.Environment.PRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s",
+            PRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"
     )),
 
     CHANGES_CELLS(Map.of(
-            EnvironmentHelper.Environment.STAGE, "engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s",
-            EnvironmentHelper.Environment.PREPROD, "engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s",
-            EnvironmentHelper.Environment.PRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"
+            STAGE, "engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s",
+            PREPROD, "engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s",
+            PRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"
     )),
 
     DOWNLOAD_FILE_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "filestorage/api/File/",
-            EnvironmentHelper.Environment.PRODCDPV2, "filestorage/api/File/"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "filestorage/api/File/",
+            PRODCDPV2, "filestorage/api/File/"
     )),
 
     LOAD_FILE_IN_STORAGE_TYPE_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "filestorage/api/File/AddFile/%s/",
-            EnvironmentHelper.Environment.PRODCDPV2, "filestorage/api/File/AddFile/%s/"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "filestorage/api/File/AddFile/%s/",
+            PRODCDPV2, "filestorage/api/File/AddFile/%s/"
     )),
 
     FILES_STORAGE_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "filestorage/api/File/%s/",
-            EnvironmentHelper.Environment.PRODCDPV2, "filestorage/api/File/%s/"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "filestorage/api/File/%s/",
+            PRODCDPV2, "filestorage/api/File/%s/"
     )),
 
     GET_ELEMENT_DICTIONARY(Map.of(
-            EnvironmentHelper.Environment.STAGE, "app/cdpmain/dictionaries/v1/%s/values",
-            EnvironmentHelper.Environment.PREPROD, "app/cdpmain/dictionaries/v1/%s/values",
-            EnvironmentHelper.Environment.PROD, "app/cdpmain/dictionaries/v1/%s/values",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "dictionaries/v1/%s/values",
-            EnvironmentHelper.Environment.PRODCDPV2, "dictionaries/v1/%s/values"
+            STAGE, "app/cdpmain/dictionaries/v1/%s/values",
+            PREPROD, "app/cdpmain/dictionaries/v1/%s/values",
+            PROD, "app/cdpmain/dictionaries/v1/%s/values",
+            PREPRODCDPV2, "dictionaries/v1/%s/values",
+            PRODCDPV2, "dictionaries/v1/%s/values"
     )),
 
     LCS_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "app/cdpmain/repository/api/MetaObjects",
-            EnvironmentHelper.Environment.PREPROD, "app/cdpmain/repository/api/MetaObjects",
-            EnvironmentHelper.Environment.PROD, "app/cdpmain/repository/api/MetaObjects",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s",
-            EnvironmentHelper.Environment.PRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"
+            STAGE, "app/cdpmain/repository/api/MetaObjects",
+            PREPROD, "app/cdpmain/repository/api/MetaObjects",
+            PROD, "app/cdpmain/repository/api/MetaObjects",
+            PREPRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s",
+            PRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"
     )),
 
     CDP_V2_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "repository/api/MetaObjects",
-            EnvironmentHelper.Environment.PRODCDPV2, "repository/api/MetaObjects"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "repository/api/MetaObjects",
+            PRODCDPV2, "repository/api/MetaObjects"
     )),
 
     USER_INFO_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "subjects/api/Authorization/UserInfo",
-            EnvironmentHelper.Environment.PRODCDPV2, "subjects/api/Authorization/UserInfo"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "subjects/api/Authorization/UserInfo",
+            PRODCDPV2, "subjects/api/Authorization/UserInfo"
     )),
 
     GET_USER_ROLES_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "subjects/api/Subjects/GetRoles",
-            EnvironmentHelper.Environment.PRODCDPV2, "subjects/api/Subjects/GetRoles"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "subjects/api/Subjects/GetRoles",
+            PRODCDPV2, "subjects/api/Subjects/GetRoles"
     )),
 
     GET_ROLES_FOR_USER_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "subjects/api/RoleMappings/GetRolesForUser?userId=%s",
-            EnvironmentHelper.Environment.PRODCDPV2, "subjects/api/RoleMappings/GetRolesForUser?userId=%s"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "subjects/api/RoleMappings/GetRolesForUser?userId=%s",
+            PRODCDPV2, "subjects/api/RoleMappings/GetRolesForUser?userId=%s"
     )),
 
     SAVE_OBJECT_PIVOT_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "engine/api/Pivot/SaveObject?pivotId=%s",
-            EnvironmentHelper.Environment.PRODCDPV2, "engine/api/Pivot/SaveObject?pivotId=%s"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "engine/api/Pivot/SaveObject?pivotId=%s",
+            PRODCDPV2, "engine/api/Pivot/SaveObject?pivotId=%s"
     )),
 
     GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "repository/api/SubjectsPermissions/GetSubjectPermissionsByMetaObjectId?metaObjectId=%s",
-            EnvironmentHelper.Environment.PRODCDPV2, "repository/api/SubjectsPermissions/GetSubjectPermissionsByMetaObjectId?metaObjectId=%s"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "repository/api/SubjectsPermissions/GetSubjectPermissionsByMetaObjectId?metaObjectId=%s",
+            PRODCDPV2, "repository/api/SubjectsPermissions/GetSubjectPermissionsByMetaObjectId?metaObjectId=%s"
     )),
 
     ADD_PERMISSIONS_SUBJECT_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "repository/api/SubjectsPermissions/AddSubjectsPermissions",
-            EnvironmentHelper.Environment.PRODCDPV2, "repository/api/SubjectsPermissions/AddSubjectsPermissions"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "repository/api/SubjectsPermissions/AddSubjectsPermissions",
+            PRODCDPV2, "repository/api/SubjectsPermissions/AddSubjectsPermissions"
     )),
 
     DELETE_ALL_PERMISSIONS_SUBJECT_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "repository/api/SubjectsPermissions/ClearPermissions?metaObjectId=%s",
-            EnvironmentHelper.Environment.PRODCDPV2, "repository/api/SubjectsPermissions/ClearPermissions?metaObjectId=%s"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "repository/api/SubjectsPermissions/ClearPermissions?metaObjectId=%s",
+            PRODCDPV2, "repository/api/SubjectsPermissions/ClearPermissions?metaObjectId=%s"
     )),
 
     CT_ENDPOINT(Map.of(
-            EnvironmentHelper.Environment.STAGE, "stage/values/%s",
-            EnvironmentHelper.Environment.PREPROD, "preprod/values/%s",
-            EnvironmentHelper.Environment.PROD, "prod/values/%s",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "dictionaries/api/DictionaryModel/CreateTableDictionaryModelTemplate",
-            EnvironmentHelper.Environment.PRODCDPV2, "dictionaries/api/DictionaryModel/CreateTableDictionaryModelTemplate"
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "dictionaries/api/DictionaryModel/CreateTableDictionaryModelTemplate",
+            PRODCDPV2, "dictionaries/api/DictionaryModel/CreateTableDictionaryModelTemplate"
     )),
 
     OPEN_FROM_BUILDER_CDPMAIN(Map.of(
-            EnvironmentHelper.Environment.STAGE, "/app/cdpmain/navigator/#/home",
-            EnvironmentHelper.Environment.PREPROD, "/app/cdpmain/navigator/#/home",
-            EnvironmentHelper.Environment.PROD, "/app/cdpmain/navigator/#/home",
-            EnvironmentHelper.Environment.PREPRODCDPV2, "dictionaries/api/DictionaryModel/CreateTableDictionaryModelTemplate",
-            EnvironmentHelper.Environment.PRODCDPV2, "dictionaries/api/DictionaryModel/CreateTableDictionaryModelTemplate"
+            STAGE, "app/cdpmain/navigator/#/home",
+            PREPROD, "app/cdpmain/navigator/#/home",
+            PROD, "app/cdpmain/navigator/#/home",
+            PREPRODCDPV2, "dictionaries/api/DictionaryModel/CreateTableDictionaryModelTemplate",
+            PRODCDPV2, "dictionaries/api/DictionaryModel/CreateTableDictionaryModelTemplate"
     )),
 
     USER_INFO_BY_ID
             (Map.of(
-                    EnvironmentHelper.Environment.STAGE, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PREPROD, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PROD, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PREPRODCDPV2, "subjects/api/Users/GetUserById?userId=%s",
-                    EnvironmentHelper.Environment.PRODCDPV2, "subjects/api/Users/GetUserById?userId=%s"
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "subjects/api/Users/GetUserById?userId=%s",
+                    PRODCDPV2, "subjects/api/Users/GetUserById?userId=%s"
             )),
 
     DELETE_OBJECTS_ENDPOINT
             (Map.of(
-                    EnvironmentHelper.Environment.STAGE, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PREPROD, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PROD, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PREPRODCDPV2, "updates/api/Updates/Delete",
-                    EnvironmentHelper.Environment.PRODCDPV2, "updates/api/Updates/Delete"
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "updates/api/Updates/Delete",
+                    PRODCDPV2, "updates/api/Updates/Delete"
             )),
 
     CUT_ROWS_IN_DICTIONARY_ENDPOINT
             (Map.of(
-                    EnvironmentHelper.Environment.STAGE, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PREPROD, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PROD, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PREPRODCDPV2, "engine/api/PivotInstance/CutRows?pivotInstanceGuid=%s",
-                    EnvironmentHelper.Environment.PRODCDPV2, "engine/api/PivotInstance/CutRows?pivotInstanceGuid=%s"
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "engine/api/PivotInstance/CutRows?pivotInstanceGuid=%s",
+                    PRODCDPV2, "engine/api/PivotInstance/CutRows?pivotInstanceGuid=%s"
             )),
 
     SAVE_OBJECT_MODEL_FORM
             (Map.of(
-                    EnvironmentHelper.Environment.STAGE, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PREPROD, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PROD, "app/cdpmain/navigator/#/home",
-                    EnvironmentHelper.Environment.PREPRODCDPV2, "cards/api/ClientCards/SaveObject?id=%s",
-                    EnvironmentHelper.Environment.PRODCDPV2, "cards/api/ClientCards/SaveObject?id=%s"
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "cards/api/ClientCards/SaveObject?id=%s",
+                    PRODCDPV2, "cards/api/ClientCards/SaveObject?id=%s"
+            )),
+
+    COPY_ROWS_FROM_DICTIONARY
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "engine/api/PivotInstance/CopyRows?pivotInstanceGuid=%s",
+                    PRODCDPV2, "engine/api/PivotInstance/CopyRows?pivotInstanceGuid=%s"
+            )),
+
+    PASTE_ROWS_FROM_DICTIONARY
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "engine/api/PivotInstance/PasteRows?pivotInstanceGuid=%s&targetRow=%s&position=BelowRow",
+                    PRODCDPV2, "engine/api/PivotInstance/PasteRows?pivotInstanceGuid=%s&targetRow=%s&position=BelowRow"
+            )),
+
+    SUBSCRIBE_ROWS_FROM_DICTIONARY
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "engine/api/PivotInstance/SubscribeRowsData?pivotInstanceGuid=%s",
+                    PRODCDPV2, "engine/api/PivotInstance/v?pivotInstanceGuid=%s"
             ));
 
-    private final Map<EnvironmentHelper.Environment, String> urlsByEnv;
+    private final Map<Environment, String> urlsByEnv;
 
-    ConstructorFormEndpoint(Map<EnvironmentHelper.Environment, String> urlsByEnv) {
+    ConstructorFormEndpoint(Map<Environment, String> urlsByEnv) {
         this.urlsByEnv = urlsByEnv;
     }
 
@@ -254,7 +284,7 @@ public enum ConstructorFormEndpoint {
      * Возвращает URL без подстановки
      */
     public String getUrl() {
-        EnvironmentHelper.Environment env = EnvironmentHelper.getCurrentEnvironment();
+        Environment env = EnvironmentHelper.getCurrentEnvironment();
         String url = urlsByEnv.get(env);
         if (url == null) {
             throw new IllegalStateException("URL не определён для окружения: " + env);
@@ -268,7 +298,11 @@ public enum ConstructorFormEndpoint {
     public String getUrlWithValue(String value) {
         return String.format(getUrl(), value);
     }
+
+    /**
+     * Возвращает URL с подстановкой двух параметров
+     */
+    public String getUrlTwoWithValue(String pivotInstanceGuid,  String targetRow) {
+        return String.format(getUrl(), pivotInstanceGuid, targetRow);
+    }
 }
-
-
-

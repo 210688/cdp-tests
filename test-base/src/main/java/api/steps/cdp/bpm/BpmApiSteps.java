@@ -8,6 +8,7 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.BpmEndpoint.*;
+import static data.endpoints.CatalogsEndpoint.CATALOGS_CRUD_FETCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -232,6 +233,30 @@ public class BpmApiSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getBpInstanceDiagramById(String processInstanceId, int httpStatusCode) {
+        return step("Получить диаграмму инстанса БП по идентификатору", () -> {
+            String url = String.format("%s%s/diagram", BPM_BP_DEFINITIONS.getUrl(), processInstanceId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response checkThatWeGetTheBpInstanceDiagramById(Response response) {
+        return step("Проверить, что получаем диаграмму инстанса БП по идентификатору", () -> {
+            // Проверка Content-Type
+            assertEquals("image/png", response.getHeader("Content-Type"), "Неверный Content-Type");
+            // Проверка, что тело не пустое
+            byte[] bodyBytes = response.asByteArray();
+            assertTrue(bodyBytes.length > 0, "Тело ответа пустое, диаграмма не получена");
             return response;
         });
     }

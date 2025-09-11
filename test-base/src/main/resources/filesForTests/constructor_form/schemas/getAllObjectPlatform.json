@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "integer" },
+      "name": { "type": "string" },
+      "objectType": {
+        "anyOf": [
+          { "enum": ["Folder", "Connection"] },
+          { "type": "string" }
+        ]
+      },
+      "description": { "type": ["string", "null"] },
+      "createdAt": { "type": "string", "format": "date-time" },
+      "updatedAt": { "type": ["string", "null"], "format": "date-time" }
+    },
+    "required": ["id", "name", "objectType"],
+    "additionalProperties": true
+  }
+}

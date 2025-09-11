@@ -3,6 +3,7 @@ package ru.mos.smart.cdp.ui;
 import data.enums.HeaderTableCdp;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
+import helpers.junit.annotations.UserParameterFromVault;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -28,7 +29,7 @@ public class EventmanagerTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(32)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("eventmanager"), @Tag("negative"), @Tag("cdp"),
-            @Tag("platform"), @Tag("miss")})
+            @Tag("platform")})
     @DisplayName("По латинице не находит документ в реестре")
     @Description("Проверить, что в поле поиск нет фильтрации по латинским буквам в реестре")
     void noFilteringByLatinLettersInTheRegistry() {

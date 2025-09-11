@@ -13,7 +13,7 @@ import static com.codeborne.selenide.Selectors.byName;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static helpers.AllureAttachments.attachScreenshot;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 /**
  * Страница Возможности
@@ -43,9 +43,8 @@ public class ActionsPage {
 
     @Step("Запустить бизнес-процесс {businessProcess}")
     public void openToBusinessProcess(OpportunityList businessProcess) {
-        buttonFilter.should(visible, defaultTimeout());
+        buttonFilter.should(visible, defaultTimeout()).click();
         businessProcessInputField.should(visible, defaultTimeout());
-        businessProcessInputField.setValue(businessProcess.value());
         $(byText(businessProcess.value())).click();
     }
 
@@ -96,9 +95,9 @@ public class ActionsPage {
     @Step("Добавить возможность в блок \"Возможностей в избранном\"")
     public ActionsPage addFeaturesToTheBlock() {
         filterButton.click();
-        sleep(25000);
+        sleep(15000);
         clickOnTheStar.click();
-        sleep(8000);
+        sleep(5000);
         return this;
     }
 
@@ -106,7 +105,7 @@ public class ActionsPage {
             " в избранном\"")
     public ActionsPage checkTheDisplayOfTheOpportunityInTheOpportunitiesinFavoritesBlock() {
         moscowGovernmentButton.click();
-        checkingTheDisplayCapability.shouldHave(text("Инициировать обращение в техническую поддержку"), Duration.ofSeconds(60));
+        checkingTheDisplayCapability.shouldHave(text("Инициировать обращение в техническую поддержку"), uiTimeout());
         return this;
     }
 
@@ -131,7 +130,7 @@ public class ActionsPage {
             " в избранном\"")
     public ActionsPage checkTheDisplayOfTheOptionSendAnInvitationToRegisterInTheSystem() {
         moscowGovernmentButton.click();
-        checkingTheDisplayCapability.shouldHave(text("Добавить новую запись реестра подписок на события"), defaultTimeout());
+        checkingTheDisplayCapability.shouldHave(text("Добавить новую запись реестра подписок на события"), longTimeout());
         return this;
     }
 

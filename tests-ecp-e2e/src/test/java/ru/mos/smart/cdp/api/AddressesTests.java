@@ -263,10 +263,12 @@ public class AddressesTests {
     }
 
     @Test
+    @Flaky
     @AllureId("24967")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Получить документы по номерам БТИ")
     @Description("Проверить, что получаем документы по номерам БТИ")
     void obtainDocumentsByBtiNumbers() throws IOException {

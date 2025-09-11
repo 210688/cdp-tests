@@ -40,8 +40,10 @@ public class UserProfileTests {
     String job = userData.getJob();
     String snils = userData.getSnils();
     String telephone = userData.getTelephone();
-    String userLogin = getUserLogin(27);
-    String user_dn = "uid=auth_autotest_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
+
+    String userLogin = getUserLogin(74);
+    String user_dn = getDocumentValue("MDM_EDIT_DATA_USER_ENDPOINT");
+
 
     @Test
     @Comment("Слетели права на стейдже, в работе")
@@ -420,6 +422,21 @@ public class UserProfileTests {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_BY_LOGIN_RESPONSE"));
         Response response = UserProfileSteps.getDocumentByUserLogin("cdp-test1", SC_OK);
         checkJsonEquality("Проверить, что получаем документ по логину пользователя",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24559")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить документ USERPROFILE")
+    @Description("Проверить, что получаем документ USERPROFILE")
+    void getUserprofileDocument() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_USERPROFILE_ID_RESPONSE"));
+        Response response = UserProfileSteps.getUserprofileDocument(getDocumentValue("USERPROFILE_USERPROFILE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документ USERPROFILE",
                 expectedResponse, response);
     }
 }

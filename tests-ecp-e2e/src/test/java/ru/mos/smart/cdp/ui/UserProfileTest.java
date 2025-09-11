@@ -18,7 +18,6 @@ import static utils.DataUtils.*;
 @Feature("CDP")
 @Story("USERPROFILE")
 @Layer("ui")
-@UserParameter(26)
 public class UserProfileTest extends CdpTestBase {
     private final UserData userData = new UserData();
 
@@ -35,9 +34,9 @@ public class UserProfileTest extends CdpTestBase {
     @AllureId("20340")
     @Owner("Soldatov")
     @Layer("ui")
+    @UserParameter(57)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"),
             @Tag("platform"), @Tag("flaky")})
-    @UserParameter(58)
     @DisplayName("Открыть карточку пользователя")
     @Description("Проверить открытие карточки пользователя через интерфейс поиска пользователей, "
             + "в карточке отображаются группы пользователя и личная карточка пользователя")
@@ -59,6 +58,7 @@ public class UserProfileTest extends CdpTestBase {
     @Comment("Посмотреть в сторону апи")
     @Owner("Soldatov")
     @Layer("ui")
+    @UserParameter(58)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"), @Tag("onlyStageAndPreprod"),
             @Tag("platform"), @Tag("flaky")})
     @OnPreprodAndStageOnly
@@ -97,9 +97,9 @@ public class UserProfileTest extends CdpTestBase {
     @AllureId("21549")
     @Owner("Gordienko")
     @Layer("ui")
+    @UserParameter(59)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("ldap"), @Tag("userprofile"),
             @Tag("platform"), @Tag("flaky")})
-    @UserParameter(60)
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие только латинских и русских букв\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"пароль не соответствует правилам\"")
     void savePasswordHavingOnlyLatinLetters() {
@@ -122,12 +122,13 @@ public class UserProfileTest extends CdpTestBase {
     }
 
     @Test
+    @Flaky
     @AllureId("21550")
     @Owner("Gordienko")
     @Layer("ui")
+    @UserParameter(60)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("ldap"), @Tag("userprofile"),
-            @Tag("platform")})
-    @UserParameter(61)
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие только латинских букв\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"наличие только латинских букв\"")
     void savePasswordWithLatinLetters() {
@@ -153,9 +154,9 @@ public class UserProfileTest extends CdpTestBase {
     @AllureId("21551")
     @Owner("Gordienko")
     @Layer("ui")
+    @UserParameter(61)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("ldap"), @Tag("userprofile"),
             @Tag("platform")})
-    @UserParameter(62)
     @DisplayName("Сохранить пароль  не соответствующего условию \"Число символов от 9 до 15\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"Число символов от 9 до 15\"")
     void savingAPasswordWithNumberOfCharactersFrom9To15() {
@@ -181,7 +182,7 @@ public class UserProfileTest extends CdpTestBase {
     @AllureId("20166")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(63)
+    @UserParameter(62)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"),
             @Tag("platform")})
     @DisplayName("Сгенерировать новый пароль пользователю")
@@ -208,7 +209,7 @@ public class UserProfileTest extends CdpTestBase {
     @AllureId("21518")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(64)
+    @UserParameter(63)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("platform"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"), @Tag("onlyStageAndPreprod"), @Tag("defect")})
     @DisplayName("Создать бизнес-процесс с наименованием \"Автотест\"")
     @Description("Проверить, что бизнес-процесс с наименованием \"Автотест\" успешно создается и доступен к просмотру")
@@ -245,7 +246,7 @@ public class UserProfileTest extends CdpTestBase {
     @AllureId("21513")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(65)
+    @UserParameter(64)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Создать реестр информационных объектов при отсутствии обязательных полей")
     @Description("Проверить создание реестра информационных объектов, без одного обязательного поля")
@@ -277,7 +278,7 @@ public class UserProfileTest extends CdpTestBase {
     @AllureId("21512")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(66)
+    @UserParameter(65)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("userprofile"), @Tag("onlyStageAndPreprod"), @Tag("defect")})
     @DisplayName("Создать реестр информационных объектов")
     @Description("Проверить, что реестр информационных объектов создаётся")
@@ -306,7 +307,7 @@ public class UserProfileTest extends CdpTestBase {
     @AllureId("21517")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(67)
+    @UserParameter(66)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform")})
     @DisplayName("Шаблон код процесса при создании бизнес-процесса")
     @Description("Проверить ошибку при заполнении кода процесса при создании бизнес-процесса не по шаблону")
@@ -334,7 +335,7 @@ public class UserProfileTest extends CdpTestBase {
     @AllureId("21521")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(68)
+    @UserParameter(67)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("negative"), @Tag("userprofile"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Отображение сообщения \"Некорректная электронная почта!\" в заявке на регистрацию пользователя")
     @Description("Проверить сообщение \"Некорректная электронная почта!\" при вводе почты cпец. символов")
@@ -357,7 +358,7 @@ public class UserProfileTest extends CdpTestBase {
     @AllureId("21548")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(69)
+    @UserParameter(68)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"),
             @Tag("flaky")})
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие прописных букв\"")
@@ -382,11 +383,12 @@ public class UserProfileTest extends CdpTestBase {
     }
 
     @Test
+    @Flaky
     @AllureId("21547")
     @Owner("Gordienko")
     @Layer("ui")
-    @UserParameter(70)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform")})
+    @UserParameter(69)
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие строчных букв\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"Наличие прописных букв\"")
     void savePasswordThatDoesNotMeetTheLowercaseLettersCondition() {
@@ -413,7 +415,7 @@ public class UserProfileTest extends CdpTestBase {
     @AllureId("20195")
     @Owner("Kozlov")
     @Layer("ui")
-    @UserParameter(71)
+    @UserParameter(70)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"),
             @Tag("platform"), @Tag("defect")})
     @DisplayName("Открыть схему бизнес-процесса \"Предоставление прав доступа по заявке\"")
