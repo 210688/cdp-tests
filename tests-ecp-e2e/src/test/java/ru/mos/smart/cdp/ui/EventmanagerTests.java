@@ -29,7 +29,7 @@ public class EventmanagerTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(32)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("eventmanager"), @Tag("negative"), @Tag("cdp"),
-            @Tag("platform"), @Tag("miss")})
+            @Tag("platform")})
     @DisplayName("По латинице не находит документ в реестре")
     @Description("Проверить, что в поле поиск нет фильтрации по латинским буквам в реестре")
     void noFilteringByLatinLettersInTheRegistry() {
