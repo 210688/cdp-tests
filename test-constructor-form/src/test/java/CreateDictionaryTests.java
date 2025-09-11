@@ -22,7 +22,7 @@ import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
-import static steps.ShablonObjectSteps.saveModelDictionary;
+import static steps.ShablonObjectSteps.createModelDictionary;
 import static utils.RandomUtils.generateRandomString;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
@@ -97,9 +97,9 @@ public class CreateDictionaryTests {
         savePivotChanges(pivotInstanceGuid, 200);
         DictionaryModel elementsAfterCopy = getDictionaryElements(String.valueOf(dictionaryId), 200);
         checkDictionaryContents(elementsAfterCopy, List.of(
-                "Тестовый элемент для проверки заполнения 1",
-                "Тестовый элемент для проверки заполнения 1",
-                "Тестовый элемент для проверки заполнения 2"),
+                        "Тестовый элемент для проверки заполнения 1",
+                        "Тестовый элемент для проверки заполнения 1",
+                        "Тестовый элемент для проверки заполнения 2"),
                 3);
     }
 
@@ -159,35 +159,23 @@ public class CreateDictionaryTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить предельное кол-во символов в справочник")
     @Description("Проверить, что при добавлении в справочник предельного кол-во символов(4001) выдает ошибку")
-    void checkAddCharacterLimitInDictionary() {
+    void checkAddCharacterLimitInDictionary(FormRegistry formRegistry) {
         ObjectDto dto = createObject(DICTIONARY);
         int dictionaryId = dto.getId();
+        formRegistry.register(dictionaryId);
+        String code = dto.getCode();
+        createModelDictionary(
+                String.valueOf(dictionaryId),
+                code,
+                200
+        );
 
-        String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
-        System.out.println(pivotInstanceGuid);
-
-
-/*        Element element1 = new Element(Arrays.asList(1, generateRandomString(4001), 1));
+        Element element1 = new Element(Arrays.asList(1, generateRandomString(4001), 1));
         DictionaryModel invalidData = new DictionaryModel(
                 Arrays.asList("ID", "NAME", "ORD"),
                 List.of(element1)
-        );*/
-
-        //addElementToDictionary(String.valueOf(dictionaryId), invalidData, 500);
-        //DictionaryModel initialElements = getDictionaryElements(String.valueOf(dictionaryId), 200);
-        //String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
-
-  /*      Element element1 = new Element(Arrays.asList(1, generateRandomString(4001), 1));
-        DictionaryModel invalidData = new DictionaryModel(
-                Arrays.asList("ID", "NAME", "ORD"),
-                List.of(element1)
-        );*/
-        //BackendErrorResponse error = addElementToDictionary(String.valueOf(dictionaryId), invalidData, 500);
-        //DictionaryModel initialElements = getDictionaryElements(String.valueOf(dictionaryId), 500);
-        //String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
-
-        //closeInstance(pivotInstanceGuid, 200);
-        //checkErrorMessage(error, "value too long for type character varying(4000)");
+        );
+        BackendErrorResponse error = addElementToDictionary(String.valueOf(dictionaryId), invalidData, 500);
+        checkErrorMessage(error, "value too long for type character varying(4000)");
     }
-
 }

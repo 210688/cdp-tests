@@ -9,7 +9,7 @@ import java.util.Arrays;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
-import static steps.ShablonObjectSteps.saveModelDictionary;
+import static steps.ShablonObjectSteps.createModelDictionary;
 
 public class ModelHelper {
 
@@ -58,7 +58,7 @@ public class ModelHelper {
 
     private static DictionarySetupResult setupDictionaryInternal(int dictionaryId, String code) {
 
-        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
+        createModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         Element testElement1 = new Element(Arrays.asList(1, "Тестовый элемент для проверки заполнения 1", 1));
         Element testElement2 = new Element(Arrays.asList(2, "Тестовый элемент для проверки заполнения 2", 2));

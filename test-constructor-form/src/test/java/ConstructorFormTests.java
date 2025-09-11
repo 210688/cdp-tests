@@ -23,7 +23,6 @@ import java.util.stream.Stream;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
-import static helpers.DataValueProvider.getDataValues;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
@@ -31,10 +30,9 @@ import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.FileStorageValidator.validateUploadResponse;
-import static steps.ShablonObjectSteps.saveModelDictionary;
+import static steps.ShablonObjectSteps.createModelDictionary;
 import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
-import static utils.JsonUtils.checkingJsonResponseFromServer;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
@@ -123,7 +121,7 @@ public class ConstructorFormTests {
         ObjectDto object = ObjectSteps.createObject(DICTIONARY);
         int dictionaryId = object.getId();
         String code = object.getCode();
-        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
+        createModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         PermissionsDtoItem item = new PermissionsDtoItem()
                 .setSubjectId("ecp_autotests")
@@ -153,7 +151,7 @@ public class ConstructorFormTests {
         ObjectDto dto = ObjectSteps.createObject(DICTIONARY);
         int dictionaryId = dto.getId();
         String code = dto.getCode();
-        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
+        createModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         String instanceId = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
 

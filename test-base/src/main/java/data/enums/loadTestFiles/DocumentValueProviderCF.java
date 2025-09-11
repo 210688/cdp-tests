@@ -32,6 +32,7 @@ public class DocumentValueProviderCF {
         Map<String, String> preprodCdpV2Values = new HashMap<>();
         preprodCdpV2Values.put("ADD_FORM_BUTTON_DOCUMENT", "filesForTests/constructor_form/form-template.json");
         preprodCdpV2Values.put("MODEL_DICTIONARY_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectDictionary.json");
+        preprodCdpV2Values.put("MODEL_REPORT_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectReport.json");
         preprodCdpV2Values.put("MODEL_DICTIONARY_SHABLON_ATTRIBUTE", "filesForTests/constructor_form/objectShablon/modeObjectDictionaryAttribute.json");
         preprodCdpV2Values.put("MODEL_FORM_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectForm.json");
         preprodCdpV2Values.put("IMAGE", "ea055f97-82f2-467d-a51c-0eca09aefa39");
@@ -44,6 +45,7 @@ public class DocumentValueProviderCF {
         prodCdpV2Values.put("MODEL_DICTIONARY_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectDictionary.json");
         prodCdpV2Values.put("MODEL_DICTIONARY_SHABLON_ATTRIBUTE", "filesForTests/constructor_form/objectShablon/modeObjectDictionaryAttribute.json");
         prodCdpV2Values.put("MODEL_FORM_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectForm.json");
+        prodCdpV2Values.put("MODEL_REPORT_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectReport.json");
         prodCdpV2Values.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/addConnectionExternalDictionaryShablon.json");
         prodCdpV2Values.put("USER_ROLES", "filesForTests/constructor_form/user_roles_from_user.json");
         documentValuesMap.put("PRODCDPV2", prodCdpV2Values);

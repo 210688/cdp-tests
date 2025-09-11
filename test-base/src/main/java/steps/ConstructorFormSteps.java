@@ -36,7 +36,6 @@ public class ConstructorFormSteps {
     private static Response postWithCheck(String url, int httpStatusCode) {
         Response response = givenServiceUserCdpV2()
                 .body(new RequestBodyModel())
-                .log().body()
                 .post(url)
                 .then()
                 .extract()
