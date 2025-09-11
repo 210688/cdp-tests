@@ -118,7 +118,10 @@ public class SmevTests {
     @DisplayName("Получить данные запроса БР")
     @Description("Проверить, что получаем данные данные запроса БР")
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
-    void getBrRequestData() {
-        SmevApiSteps.getBrRequestData(getDocumentValue("SMEV_REQUESTS_ID"), SC_OK);
+    void getBrRequestData() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_RESPONSE"));
+        Response response = SmevApiSteps.getBrRequestData(getDocumentValue("SMEV_REQUESTS_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем данные данные запроса БР",
+                expectedResponse, response);
     }
 }

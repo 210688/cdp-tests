@@ -1,0 +1,32 @@
+{
+  "id": "c15c7b06-7fc5-4e4b-bb04-02d0df249820",
+  "requestNumber": "BR-BUS-00000-667610",
+  "requestType": "getApartmentData",
+  "requestName": "Единый жилищный документ",
+  "requestSubject": "Объекты",
+  "documentTypeCode": "760",
+  "busMessageId": 20568539,
+  "serviceNumber": "0874-9000155-067801-119784/22",
+  "taskNumber": "0874-9000155-067801-119784/22/1",
+  "guCode": "067801",
+  "requestDate": "2022-12-23T10:39:13.13",
+  "orgProfile": "UGD",
+  "includeBinaryView": false,
+  "ackDate": "2022-12-23T10:39:26.262",
+  "responseDate": "2022-12-23T10:39:26.46321",
+  "statusCode": 1004,
+  "statusDescription": "Получен ответ из ФОИВ/ОИВ по запросу документа",
+  "responseOchdPosted": false,
+  "requestParameters": [
+    {
+      "name": "address1_line3",
+      "description": "Квартира",
+      "value": "5"
+    },
+    {
+      "name": "unom",
+      "description": "Адрес БТИ (UNOM)",
+      "value": "4401929"
+    }
+  ]
+}
