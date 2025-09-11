@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,20 +31,12 @@ import static utils.FileUtils.readStringFromFile;
 
 public class ConstructorFormSteps {
 
-    //private static final RequestSpecification authCookieConstructorForm;
     private static final Logger logger = LoggerFactory.getLogger(ConstructorFormSteps.class);
-
-/*    static {
-        authCookieConstructorForm = getAuthCookieForConstructorForm();
-    }*/
-
-/*    static {
-        authCookieConstructorForm = getAuthCookieForConstructorForm();
-    }*/
 
     private static Response postWithCheck(String url, int httpStatusCode) {
         Response response = givenServiceUserCdpV2()
                 .body(new RequestBodyModel())
+                .log().body()
                 .post(url)
                 .then()
                 .extract()
@@ -387,7 +380,6 @@ public class ConstructorFormSteps {
                 ObjectMapper mapper = new ObjectMapper();
                 JsonNode jsonNode = mapper.readTree(filledJson);
 
-
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
                         .post(url)
@@ -411,6 +403,7 @@ public class ConstructorFormSteps {
                     .body(requestBody)
                     .post(url)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
         });
@@ -472,7 +465,6 @@ public class ConstructorFormSteps {
 
     public static void closeInstance(String instanceId, int httpStatusCode) {
         String url = CLOSE_INSTANCE_ENDPOINT.getUrlWithValue(instanceId);
-
         step("Закрытие инстанса: " + instanceId, () -> {
             postWithCheck(url, httpStatusCode);
         });

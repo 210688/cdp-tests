@@ -72,7 +72,7 @@ public enum ConstructorFormEndpoint {
             PREPROD, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
             PROD, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
             PREPRODCDPV2, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
-            PRODCDPV2, "dictionaries/v1/%s/values"
+            PRODCDPV2, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s"
     )),
 
     SAVE_OBJECT_ENDPOINT(Map.of(
