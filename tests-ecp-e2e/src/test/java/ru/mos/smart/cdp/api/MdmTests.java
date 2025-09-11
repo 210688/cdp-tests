@@ -653,9 +653,11 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить данные для плагина solr-code-gen по коду подсистемы")
     @Description("Проверить, что получаем данные для плагина solr-code-gen по коду подсистемы")
-    void getDataForSolrCodeGenPluginBySubsystemCode() {
-        UsersCountApiSteps.getDataForSolrCodeGenPluginBySubsystemCode("AUTOTEST", SC_OK);
-
+    void getDataForSolrCodeGenPluginBySubsystemCode() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_RESPONSE"));
+        Response response = UsersCountApiSteps.getDataForSolrCodeGenPluginBySubsystemCode("AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что получаем данные для плагина solr-code-gen по коду подсистемы",
+                expectedResponse, response);
     }
 }
 

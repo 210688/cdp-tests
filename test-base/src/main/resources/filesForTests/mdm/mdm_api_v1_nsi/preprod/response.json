@@ -1,0 +1,534 @@
+{
+  "nsiNickDict": "DocumentTypes",
+  "expandLinksMode": "DEEP",
+  "exportFlag": false,
+  "blobFlag": false,
+  "dictFilter": {
+    "nickDict": "DocumentTypes",
+    "nickAttr": "subsystem",
+    "nickAttrLink": "code",
+    "comparison": "EQUAL",
+    "valuesAttr": [
+      "c2867561-0725-4bcc-a9f6-2def9ae3a1e7"
+    ],
+    "includeDeleted": false,
+    "attrsSubset": [
+      "code",
+      "name",
+      "subsystem",
+      "fields",
+      "noIndex"
+    ]
+  },
+  "dict": {
+    "nick": "DocumentTypes",
+    "name": "Типы документов",
+    "hierarchyDict": 0,
+    "deleted": 0,
+    "sysName": "COMMON",
+    "note": null,
+    "context": "SYSTEM",
+    "transfer": 0,
+    "metaAttributes": [
+      {
+        "nick": "code",
+        "name": "Код типа",
+        "typeAttr": "string",
+        "nickDictLink": null,
+        "arrayAttr": 0,
+        "required": 1,
+        "deleted": 0,
+        "note": null,
+        "orders": 0,
+        "unique": 1
+      },
+      {
+        "nick": "name",
+        "name": "Название типа",
+        "typeAttr": "string",
+        "nickDictLink": null,
+        "arrayAttr": 0,
+        "required": 1,
+        "deleted": 0,
+        "note": null,
+        "orders": 1,
+        "unique": 1
+      },
+      {
+        "nick": "solrCore",
+        "name": "Ядро SOLR",
+        "typeAttr": "link",
+        "nickDictLink": "SearchSolrCores",
+        "arrayAttr": 0,
+        "required": 0,
+        "deleted": 0,
+        "note": null,
+        "orders": 2,
+        "unique": 0
+      },
+      {
+        "nick": "fields",
+        "name": "Список полей",
+        "typeAttr": "link",
+        "nickDictLink": "SearchFields",
+        "arrayAttr": 1,
+        "required": 0,
+        "deleted": 0,
+        "note": null,
+        "orders": 3,
+        "unique": 0
+      },
+      {
+        "nick": "virtTypes",
+        "name": "Виртуальные типы документов",
+        "typeAttr": "string",
+        "nickDictLink": "null",
+        "arrayAttr": 1,
+        "required": 0,
+        "deleted": 0,
+        "note": null,
+        "orders": 4,
+        "unique": 0
+      },
+      {
+        "nick": "virtual",
+        "name": "Виртуальный",
+        "typeAttr": "boolean",
+        "nickDictLink": null,
+        "arrayAttr": 0,
+        "required": 1,
+        "deleted": 0,
+        "note": null,
+        "orders": 5,
+        "unique": 0
+      },
+      {
+        "nick": "subsystem",
+        "name": "Подсистема",
+        "typeAttr": "link",
+        "nickDictLink": "SubSystems",
+        "arrayAttr": 0,
+        "required": 1,
+        "deleted": 0,
+        "note": null,
+        "orders": 6,
+        "unique": 0
+      },
+      {
+        "nick": "systemCode",
+        "name": "Система",
+        "typeAttr": "link",
+        "nickDictLink": "Systems",
+        "arrayAttr": 0,
+        "required": 1,
+        "deleted": 0,
+        "note": null,
+        "orders": 7,
+        "unique": 0
+      },
+      {
+        "nick": "informationObject",
+        "name": "Модель ИО",
+        "typeAttr": "link",
+        "nickDictLink": "InformationObjectRegister",
+        "arrayAttr": 0,
+        "required": 0,
+        "deleted": 0,
+        "note": null,
+        "orders": 8,
+        "unique": 0
+      },
+      {
+        "nick": "noIndex",
+        "name": "Не индексировать",
+        "typeAttr": "boolean",
+        "nickDictLink": null,
+        "arrayAttr": 0,
+        "required": 0,
+        "deleted": 0,
+        "note": null,
+        "orders": 9,
+        "unique": 0
+      }
+    ],
+    "elements": [
+      {
+        "id": "90612f72-0ec8-40f1-b5b7-0e316d31bb95",
+        "dateCreate": "2024-12-03T11:26:07.000+00:00",
+        "deleted": 0,
+        "dateDeleted": null,
+        "note": null,
+        "sortValue": null,
+        "parentId": null,
+        "values": [
+          {
+            "id": "82147d80-ad34-4e68-a09c-15eb56699735",
+            "nick": "code",
+            "valueAttr": "AUTOTEST_AUTOTEST",
+            "deleted": 0,
+            "dateDelete": null,
+            "orders": 0
+          },
+          {
+            "id": "87799576-99b8-4fa6-9d5c-2b796668def9",
+            "nick": "name",
+            "valueAttr": "Тип документа для AUTOTEST",
+            "deleted": 0,
+            "dateDelete": null,
+            "orders": 0
+          },
+          {
+            "id": "44405206-02bd-4e1d-9a5b-a07fe107034c",
+            "nick": "subsystem",
+            "valueAttr": {
+              "nsiNickDict": "SubSystems",
+              "expandLinksMode": null,
+              "exportFlag": false,
+              "blobFlag": false,
+              "dictFilter": null,
+              "dict": {
+                "nick": "SubSystems",
+                "name": "Подсистемы",
+                "hierarchyDict": 0,
+                "deleted": 0,
+                "sysName": "COMMON",
+                "note": null,
+                "context": "SYSTEM",
+                "transfer": null,
+                "metaAttributes": [
+                  {
+                    "nick": "code",
+                    "name": "Код подсистемы",
+                    "typeAttr": "string",
+                    "nickDictLink": null,
+                    "arrayAttr": 0,
+                    "required": 1,
+                    "deleted": 0,
+                    "note": null,
+                    "orders": 0,
+                    "unique": 1
+                  },
+                  {
+                    "nick": "name",
+                    "name": "Наименование подсистемы",
+                    "typeAttr": "string",
+                    "nickDictLink": null,
+                    "arrayAttr": 0,
+                    "required": 1,
+                    "deleted": 0,
+                    "note": null,
+                    "orders": 1,
+                    "unique": 1
+                  },
+                  {
+                    "nick": "appUrl",
+                    "name": "Ссылка на приложение",
+                    "typeAttr": "string",
+                    "nickDictLink": null,
+                    "arrayAttr": 0,
+                    "required": 0,
+                    "deleted": 0,
+                    "note": null,
+                    "orders": 2,
+                    "unique": 0
+                  },
+                  {
+                    "nick": "system",
+                    "name": "Система",
+                    "typeAttr": "link",
+                    "nickDictLink": "Systems",
+                    "arrayAttr": 0,
+                    "required": 1,
+                    "deleted": 0,
+                    "note": null,
+                    "orders": 3,
+                    "unique": 0
+                  },
+                  {
+                    "nick": "filestoreUrl",
+                    "name": "URL движка ХД",
+                    "typeAttr": "string",
+                    "nickDictLink": null,
+                    "arrayAttr": 0,
+                    "required": 0,
+                    "deleted": 0,
+                    "note": "при незаполненном значении используется выделенный ХД системы или системный ХД",
+                    "orders": 4,
+                    "unique": 0
+                  },
+                  {
+                    "nick": "alfrescoFolderName",
+                    "name": "Имя папки в Alfresco",
+                    "typeAttr": "string",
+                    "nickDictLink": null,
+                    "arrayAttr": 0,
+                    "required": 0,
+                    "deleted": 0,
+                    "note": null,
+                    "orders": 5,
+                    "unique": 0
+                  }
+                ],
+                "elements": [
+                  {
+                    "id": "c2867561-0725-4bcc-a9f6-2def9ae3a1e7",
+                    "dateCreate": "2024-07-17T06:18:27.000+00:00",
+                    "deleted": 0,
+                    "dateDeleted": null,
+                    "note": null,
+                    "sortValue": null,
+                    "parentId": null,
+                    "values": [
+                      {
+                        "id": "fce00c41-b26c-4472-baa0-5bfaa051880a",
+                        "nick": "code",
+                        "valueAttr": "AUTOTEST",
+                        "deleted": 0,
+                        "dateDelete": null,
+                        "orders": 0
+                      },
+                      {
+                        "id": "b7cf2e07-7a9e-4cc8-bb21-a0fbc41c456d",
+                        "nick": "name",
+                        "valueAttr": "АВТОТЕСТ",
+                        "deleted": 0,
+                        "dateDelete": null,
+                        "orders": 0
+                      },
+                      {
+                        "id": "0f1c9037-77b4-4d13-915d-6a35b729871a",
+                        "nick": "system",
+                        "valueAttr": {
+                          "nsiNickDict": "Systems",
+                          "expandLinksMode": null,
+                          "exportFlag": false,
+                          "blobFlag": false,
+                          "dictFilter": null,
+                          "dict": {
+                            "nick": "Systems",
+                            "name": "Системы",
+                            "hierarchyDict": 0,
+                            "deleted": 0,
+                            "sysName": "COMMON",
+                            "note": null,
+                            "context": "SYSTEM",
+                            "transfer": null,
+                            "metaAttributes": [
+                              {
+                                "nick": "code",
+                                "name": "Код системы",
+                                "typeAttr": "string",
+                                "nickDictLink": null,
+                                "arrayAttr": 0,
+                                "required": 1,
+                                "deleted": 0,
+                                "note": null,
+                                "orders": 0,
+                                "unique": 1
+                              },
+                              {
+                                "nick": "name",
+                                "name": "Наименование системы",
+                                "typeAttr": "string",
+                                "nickDictLink": null,
+                                "arrayAttr": 0,
+                                "required": 1,
+                                "deleted": 0,
+                                "note": null,
+                                "orders": 1,
+                                "unique": 0
+                              },
+                              {
+                                "nick": "developer",
+                                "name": "Разработчик",
+                                "typeAttr": "string",
+                                "nickDictLink": null,
+                                "arrayAttr": 0,
+                                "required": 0,
+                                "deleted": 0,
+                                "note": null,
+                                "orders": 2,
+                                "unique": 0
+                              },
+                              {
+                                "nick": "oiv",
+                                "name": "Орган исполнительной власти",
+                                "typeAttr": "string",
+                                "nickDictLink": null,
+                                "arrayAttr": 0,
+                                "required": 1,
+                                "deleted": 0,
+                                "note": null,
+                                "orders": 3,
+                                "unique": 0
+                              },
+                              {
+                                "nick": "url",
+                                "name": "URL системы",
+                                "typeAttr": "string",
+                                "nickDictLink": null,
+                                "arrayAttr": 0,
+                                "required": 0,
+                                "deleted": 0,
+                                "note": null,
+                                "orders": 4,
+                                "unique": 0
+                              },
+                              {
+                                "nick": "bpmUrl",
+                                "name": "URL движка БП",
+                                "typeAttr": "string",
+                                "nickDictLink": null,
+                                "arrayAttr": 0,
+                                "required": 0,
+                                "deleted": 0,
+                                "note": null,
+                                "orders": 5,
+                                "unique": 0
+                              },
+                              {
+                                "nick": "filestoreUrl",
+                                "name": "URL движка ХД",
+                                "typeAttr": "string",
+                                "nickDictLink": null,
+                                "arrayAttr": 0,
+                                "required": 0,
+                                "deleted": 0,
+                                "note": "при незаполненном значении используется системный ХД",
+                                "orders": 6,
+                                "unique": 0
+                              },
+                              {
+                                "nick": "alfrescoFolderName",
+                                "name": "Имя папки в Alfresco",
+                                "typeAttr": "string",
+                                "nickDictLink": null,
+                                "arrayAttr": 0,
+                                "required": 0,
+                                "deleted": 0,
+                                "note": null,
+                                "orders": 7,
+                                "unique": 1
+                              },
+                              {
+                                "nick": "parent",
+                                "name": "Имя системы для QLIK",
+                                "typeAttr": "string",
+                                "nickDictLink": null,
+                                "arrayAttr": 0,
+                                "required": 0,
+                                "deleted": 0,
+                                "note": "для аналитики",
+                                "orders": 8,
+                                "unique": 0
+                              },
+                              {
+                                "nick": "description",
+                                "name": "Описание",
+                                "typeAttr": "string",
+                                "nickDictLink": null,
+                                "arrayAttr": 0,
+                                "required": 0,
+                                "deleted": 0,
+                                "note": null,
+                                "orders": 9,
+                                "unique": 0
+                              },
+                              {
+                                "nick": "external",
+                                "name": "Внешняя система",
+                                "typeAttr": "boolean",
+                                "nickDictLink": null,
+                                "arrayAttr": 0,
+                                "required": 0,
+                                "deleted": 0,
+                                "note": null,
+                                "orders": 10,
+                                "unique": 0
+                              },
+                              {
+                                "nick": "storageCode",
+                                "name": "Код внешнего хранилища для новых объектов",
+                                "typeAttr": "string",
+                                "nickDictLink": null,
+                                "arrayAttr": 1,
+                                "required": 0,
+                                "deleted": 0,
+                                "note": null,
+                                "orders": 11,
+                                "unique": 0
+                              }
+                            ],
+                            "elements": [
+                              {
+                                "id": "d25ba58d-c87f-49e9-adf1-225c36ab27e5",
+                                "dateCreate": "2024-07-22T14:53:28.000+00:00",
+                                "deleted": 0,
+                                "dateDeleted": null,
+                                "note": null,
+                                "sortValue": null,
+                                "parentId": null,
+                                "values": [
+                                  {
+                                    "id": "426d46bb-c15b-4465-bd9b-1173ce1704cc",
+                                    "nick": "alfrescoFolderName",
+                                    "valueAttr": "ИС АВТОТЕСТ",
+                                    "deleted": 0,
+                                    "dateDelete": null,
+                                    "orders": 0
+                                  },
+                                  {
+                                    "id": "72c40472-01cc-4b7f-ac23-2a8236ca62f3",
+                                    "nick": "code",
+                                    "valueAttr": "AUTOTEST",
+                                    "deleted": 0,
+                                    "dateDelete": null,
+                                    "orders": 0
+                                  },
+                                  {
+                                    "id": "29ea8fd4-fb3d-4d5b-a168-530291b4c43f",
+                                    "nick": "developer",
+                                    "valueAttr": "Кронверк-Лаб",
+                                    "deleted": 0,
+                                    "dateDelete": null,
+                                    "orders": 0
+                                  },
+                                  {
+                                    "id": "aab60ff8-1761-4852-88d1-5840fdf86f22",
+                                    "nick": "name",
+                                    "valueAttr": "АВТОТЕСТ",
+                                    "deleted": 0,
+                                    "dateDelete": null,
+                                    "orders": 0
+                                  },
+                                  {
+                                    "id": "c5432756-373c-4324-9655-fad9aa127565",
+                                    "nick": "oiv",
+                                    "valueAttr": "КРЛБ",
+                                    "deleted": 0,
+                                    "dateDelete": null,
+                                    "orders": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "deleted": 0,
+                        "dateDelete": null,
+                        "orders": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "deleted": 0,
+            "dateDelete": null,
+            "orders": 0
+          }
+        ]
+      }
+    ]
+  }
+}
