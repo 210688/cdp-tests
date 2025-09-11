@@ -683,5 +683,18 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getDataForSolrCodeGenPluginBySubsystemCode(String subSystemCode, int httpStatusCode) {
+        return step("Получить данные для плагина solr-code-gen по коду подсистемы", () -> {
+            String url = String.format("%s%s/", MDM_API_V1_NSI.getUrl(), subSystemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

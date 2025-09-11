@@ -64,6 +64,7 @@ public enum MdmEndpoint {
     MDM_CACHE_NAMES("app/sys/mdm/cache/names/"),
     MDM_LOG_DOC_ID_DOC_TYPE_SORT("app/sys/mdm/log/"),
     MDM_API_V1_ACCESS_REQUEST("app/sys/mdm/api/v1/accessRequests/"),
+    MDM_API_V1_NSI("app/sys/mdm/api/v1/nsi/solr-code-gen/"),
     MDM_API_V1_USERS_USER_GROUPS("app/sys/mdm/api/v1/users/userGroups/map"),
     MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR("app/sys/mdm/api/v1/businessCalendar/workOrCalendarDateEnd/");
 
