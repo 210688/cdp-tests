@@ -16,6 +16,8 @@ import static com.codeborne.selenide.Selectors.byTitle;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrlNavigatorCdp2;
 import static data.enums.ModellerPageCdp2.*;
+import static data.enums.NavigatorPageCdp2.*;
+import static data.enums.NavigatorPageCdp2.DICT_GU;
 import static java.time.Duration.ofSeconds;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -379,12 +381,36 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         }
         return this;
     }
+    @Step("Проверка справочника \"DICT_GU\" на наличие созданных госуслуг 'Госуслуга для автотестов' и их удаление")
+    public NavigatorPage preCheckAndDeleteDictGuInForCreatedGu() {
+        if (navigatorCdp2Steps.checkCreatedGuInDictionary(SC_OK)) {
+            openNavigatorPageCdp2()
+                    .checkVisibleMessageOnNavigatorHomePage()
+                    .openNavigatorSearch()
+                    .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_SERVICE))
+                    .openDictInSearchResult(String.valueOf(DICT_GU))
+                    .checkAndDeleteDictGuInForCreatedGu();
+        }
+        return this;
+    }
 
     @Step("Проверка справочника \"DICT_GF\" на наличие созданных госфункций 'Госфункция для автотестов' и их удаление")
     public NavigatorPage checkAndDeleteDictGfInForCreatedGf() {
         if (navigatorCdp2Steps.checkCreatedGfInDictionary(SC_OK)) {
             nameOfCreatedGfInDict.should(Condition.exist);
             deleteCreatedGf();
+        }
+        return this;
+    }
+    @Step("Предварительная проверка справочника \"DICT_GF\" на наличие созданных госфункций 'Госфункция для автотестов' и их удаление")
+    public NavigatorPage preCheckAndDeleteDictGfInForCreatedGf() {
+        if (navigatorCdp2Steps.checkCreatedGfInDictionary(SC_OK)) {
+            openNavigatorPageCdp2()
+                    .checkVisibleMessageOnNavigatorHomePage()
+                    .openNavigatorSearch()
+                    .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION))
+                    .openDictInSearchResult(String.valueOf(DICT_GF))
+                    .checkAndDeleteDictGfInForCreatedGf();
         }
         return this;
     }

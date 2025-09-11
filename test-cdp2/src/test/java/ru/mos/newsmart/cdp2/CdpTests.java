@@ -89,6 +89,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser();
+        navigatorPage
+                .preCheckAndDeleteDictGuInForCreatedGu();
         formAddingGuPage
                 .openFormAddingGuPage()
                 .shouldVisibleFormAddingGu()
@@ -141,6 +143,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser();
+        navigatorPage
+                .preCheckAndDeleteDictGfInForCreatedGf();
         formAddingGfPage
                 .openFormAddingGfPage()
                 .shouldVisibleFormAddingGf()
