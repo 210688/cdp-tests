@@ -894,12 +894,13 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем данные процессов публикации и результатов публикации" +
                 " каталога по его коду и источнику данных", expectedResponse, response);
     }
-        @Test
-        @AllureId("24687")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
-                @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+
+    @Test
+    @AllureId("24687")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить данные справочника по его коду и источнику данных")
     @Description("Проверить, что получаем данные справочника по его коду и источнику данных")
     void getDirectoryDataByItsCodeAndDataSource() throws IOException {
@@ -907,6 +908,23 @@ public class CatalogsTest {
         Response response = CatalogSteps.getDirectoryDataByItsCodeAndDataSource("989", "0", "16", "EHD", SC_OK);
         checkJsonEquality("Проверить, что получаем данные справочника по его коду и источнику данных",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24671")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить данные временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации")
+    @Description("Проверить, что получаем данные временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации")
+    void getTemporaryDirectoryDataByItsCodeAndDataSourceFilteredByPublicationStatuses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_RESPONSE"));
+        Response response = CatalogSteps.getTemporaryDirectoryDataByItsCodeAndDataSourceFilteredByPublicationStatuses
+                (getDocumentValue("CATALOGS_DATA_BUFF_PUBLISH_CODE"), "0", "16", getDocumentValue
+                        ("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE"), "TRUE", SC_OK);
+        checkJsonEquality("Проверить, что получаем данные временного каталога по его коду и источнику данных," +
+                        " отфильтрованных по статусам публикации", expectedResponse, response);
     }
 }
 

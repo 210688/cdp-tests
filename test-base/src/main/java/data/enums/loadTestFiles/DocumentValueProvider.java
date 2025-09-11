@@ -442,6 +442,7 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_ID", "5018c4d6-ccf9-4cc5-bac8-c3d33b070097");
         stageValues.put("SMEV_REQUESTS_RESPONSE", "filesForTests/smev/smev_request/stage/response.json");
         stageValues.put("MDM_API_V1_NSI_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi/stage/response.json");
+        stageValues.put("CATALOGS_DATA_BUFF_CATALOG_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -865,6 +866,7 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_ID", "c7b54436-5f18-4c39-9538-cadca92d0eeb");
         preProdValues.put("SMEV_REQUESTS_RESPONSE", "filesForTests/smev/smev_request/preprod/response.json");
         preProdValues.put("MDM_API_V1_NSI_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi/preprod/response.json");
+        preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1251,6 +1253,7 @@ public class DocumentValueProvider {
         prodValues.put("SMEV_REQUESTS_ID", "c15c7b06-7fc5-4e4b-bb04-02d0df249820");
         prodValues.put("SMEV_REQUESTS_RESPONSE", "filesForTests/smev/smev_request/prod/response.json");
         prodValues.put("MDM_API_V1_NSI_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi/prod/response.json");
+        prodValues.put("CATALOGS_DATA_BUFF_CATALOG_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
