@@ -3,10 +3,8 @@ package pages.cdp2;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
-import utils.testBase.Cdp2TestBase;
 import utils.testBase.Cdp2TestBaseForPages;
 
-import java.time.Duration;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -22,10 +20,8 @@ import static com.codeborne.selenide.Selenide.$$;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
-public class MainPage extends Cdp2TestBaseForPages{
+public class MainPage extends Cdp2TestBaseForPages {
 
 
     private static final SelenideElement
@@ -33,8 +29,8 @@ public class MainPage extends Cdp2TestBaseForPages{
             currentDateOnMainPage = $(".align-items-end"),
             systemLinkBlock = $("trv-collection-manager.align-items-center"),
             mainPageCard = $("div.card-page-view__card"),
-            mainPageFavouriteActionsBlock = $(("formly-field.container_shadows"),4),
-            favInFavouriteActionsBlock = mainPageFavouriteActionsBlock.$(("div.checked"),3),
+            mainPageFavouriteActionsBlock = $(("formly-field.container_shadows"), 4),
+            favInFavouriteActionsBlock = mainPageFavouriteActionsBlock.$(("div.checked"), 3),
             moreNewsButton = $(byText("Больше новостей")),
             editAppButton = $("button[title='Редактировать приложение']"),
             backToMainPageButton = $("a.logo"),
@@ -125,6 +121,7 @@ public class MainPage extends Cdp2TestBaseForPages{
         allNewsTitle.shouldHave(text(ALL_NEWS.toString()));
         return this;
     }
+
     @Step("Нажать на кнопку 'Редактировать приложение' для перехода в навигатор")
     public MainPage clickEditAppButton() {
         editAppButton.click();
@@ -165,10 +162,11 @@ public class MainPage extends Cdp2TestBaseForPages{
         int actualFavActionsCount = formActionsPage.countFavouriteFormActionsPage();
 
         assert (expectedFavRegistersCount - actualFavActionsCount) == 1 :
-                "Количество избранных возможностей до удаления возможности ("+ expectedFavRegistersCount +
-                        ") не совпадает с количеством после удаления ("+ actualFavActionsCount + ")";
+                "Количество избранных возможностей до удаления возможности (" + expectedFavRegistersCount +
+                        ") не совпадает с количеством после удаления (" + actualFavActionsCount + ")";
         return this;
     }
+
     @Step("Проверка удаления возможности из блока избранного на главной странице")
     public MainPage compareActualCounterOfFavouriteActionsBlock() {
         String counterText = mainPageBlocks.get(5).getText();

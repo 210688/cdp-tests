@@ -21,7 +21,7 @@ public class FormActionsPage {
     public ValuesOfCreatedProcessFields valuesOfProcess = new ValuesOfCreatedProcessFields();
     private static final SelenideElement
             registersBlock = $(".ag-center-cols-clipper"),
-            favouriteRegistersBlockOfActionsPage = $((".ag-center-cols-clipper"),1),
+            favouriteRegistersBlockOfActionsPage = $((".ag-center-cols-clipper"), 1),
             allActionsButton = $(byText("Все возможности")),
             sidebarButtonGovermentServiceAndFunctions = $(byText("Госуслуги и функции")),
             sidebarButtonToActions = $(byText("Возможности")),
@@ -60,6 +60,7 @@ public class FormActionsPage {
         titleOfActionsPage.shouldHave(text(ACTIONS.toString()), ofSeconds(15));
         return this;
     }
+
     @Step("Проверка наличия элементов на странице \"Возможности\"")
     public FormActionsPage checkExistElements() {
         titleOfActionsPage.shouldHave(text(ACTIONS.toString()), ofSeconds(5));
@@ -70,6 +71,7 @@ public class FormActionsPage {
         paginationButtons.shouldBe(visible);
         return this;
     }
+
     @Step("Проверка перехода по гиперссылке возможности 'Опубликовать новость'")
     public FormActionsPage checkTheRedirectOfActionHyperlink() {
         publicateNewsAction.shouldBe(visible).click();
@@ -77,6 +79,7 @@ public class FormActionsPage {
         titleOfPublicateNewsActionCard.shouldHave(text(String.valueOf(PUBLICATE_NEWS)));
         return this;
     }
+
     @Step("Проверка фильтрации по полю 'Наименование возможности'")
     public FormActionsPage checkFiltrationByActionNameField() {
         openFormActionsPage();
@@ -84,11 +87,12 @@ public class FormActionsPage {
         filterButton.shouldBe(visible).click();
         filterFieldInput.shouldBe(visible).setValue(String.valueOf(FILTER_VALUE));
         confirmFiltrationButton.click();
-        changeNewsAction.shouldBe(visible,ofSeconds(5));
+        changeNewsAction.shouldBe(visible, ofSeconds(5));
         resetButton.click();
-        publicateNewsAction.shouldBe(visible,ofSeconds(5));
+        publicateNewsAction.shouldBe(visible, ofSeconds(5));
         return this;
     }
+
     @Step("Проверка добавления возможности в 'Избранное'")
     public FormActionsPage checkAddingActionInFavourites() {
         int currentFavActionsCount = countFavouriteFormActionsPage();
@@ -96,8 +100,8 @@ public class FormActionsPage {
         favoritesButton.click();
         int expectedFavActionsOnFavoriteActionsPageCount = countFavouriteFormFavoriteActionsPage();
         assert (expectedFavActionsOnFavoriteActionsPageCount - currentFavActionsCount) == 1 :
-                "Количество избранных возможностей до добавления возможности ("+ currentFavActionsCount +
-                        ") не совпадает с количеством после добавления ("+ expectedFavActionsOnFavoriteActionsPageCount + ")";
+                "Количество избранных возможностей до добавления возможности (" + currentFavActionsCount +
+                        ") не совпадает с количеством после добавления (" + expectedFavActionsOnFavoriteActionsPageCount + ")";
         return this;
     }
 
@@ -111,6 +115,7 @@ public class FormActionsPage {
         int countFavActions = countFavouriteInBlock(registersBlock, "div.checked");
         return countFavActions;
     }
+
     @Step("Получаем количество избранных возможностей пользователя на форме \"Избранное\"")
     public int countFavouriteFormFavoriteActionsPage() {
         allActionsButton.shouldBe(visible, ofSeconds(5));
@@ -122,6 +127,7 @@ public class FormActionsPage {
     public int countFavouriteInBlock(SelenideElement block, String favourite) {
         return block.$$(favourite).size();
     }
+
     @Step("Открыть созданную возможность в реестре 'Возможности'")
     public FormActionsPage openCreatedActionInActionsPage() {
         openFormActionsPage();
@@ -129,19 +135,22 @@ public class FormActionsPage {
         filterButton.shouldBe(visible).click();
         filterFieldInput.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
         confirmFiltrationButton.click();
-        createdAction.shouldBe(visible,ofSeconds(5)).click();
+        createdAction.shouldBe(visible, ofSeconds(5)).click();
         return this;
     }
+
     @Step("Проверить название заголовка карточки созданной возможности 'Процесс для автотестов'")
     public FormActionsPage shouldVisibleTitleOfCreatedAction() {
         titleOfCreatedAction.shouldHave(text(valuesOfProcess.getNameOfProcess()));
         return this;
     }
+
     @Step("Проверить название заголовка раздела 'Задачи' после редиректа")
     public FormActionsPage shouldVisibleTitleOfTasksSection() {
         titleOfTasksSection.shouldHave(text(TASKS.toString()));
         return this;
     }
+
     @Step("Проверить название заголовка раздела 'Реестр запущенных возможностей' после редиректа")
     public FormActionsPage shouldVisibleTitleOfRunningActionRegister() {
         titleOfRunningActionRegister.shouldHave(text(REGISTER_OF_RUNNING_ACTIONS.toString()));
@@ -154,28 +163,33 @@ public class FormActionsPage {
         shouldVisibleTitleOfTasksSection();
         return this;
     }
+
     @Step("Нажать на кнопку 'История запуска' в карточке возможности")
     public FormActionsPage clickLaunchHistoryButton() {
         launchHistoryButton.click();
         registryOfRunningActionsButton.shouldBe(visible);
         return this;
     }
+
     @Step("Нажать на кнопку 'Перейти к реестру запущенных возможностей' в карточке возможности")
     public FormActionsPage clickRegistryOfRunningActionsButton() {
         registryOfRunningActionsButton.click();
         shouldVisibleTitleOfRunningActionRegister();
         return this;
     }
+
     @Step("Проверка наличия в таблице записи о запущенной возможности")
     public FormActionsPage checkTableHasRecordOfRunningAction() {
         runningActionRegisterTable.shouldHave(text(valuesOfProcess.getNameOfProcess()));
         return this;
     }
+
     @Step("Нажать на кнопку 'Редактировать приложение' для перехода в навигатор")
     public FormActionsPage clickEditAppButton() {
         editAppButton.click();
         return this;
     }
+
     @Step("Проверить наличие, заполненных при создании карточки процесса, значений во всех полях")
     public FormActionsPage checkOfCreatedActionFields() {
         filledActionCard.shouldHave(text(valuesOfProcess.getResponsibleOrganization()));

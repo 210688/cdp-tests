@@ -207,6 +207,7 @@ public class CdpTests extends Cdp2TestBase {
     @Test
     @AllureId("28747")
     @Disabled
+    @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
     @Comment("Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
     @Owner("Kozlov")
     @Layer("UI")
@@ -230,7 +231,7 @@ public class CdpTests extends Cdp2TestBase {
                 .compareActualCounterOfFavouriteActionsBlock()
                 .backToMainPage()
                 .removeFavouriteActionFromBlock();
-        /*navigatorPage
+        navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
@@ -244,7 +245,7 @@ public class CdpTests extends Cdp2TestBase {
                 .closeCurrentDictTabInNavigator()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
                 .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
-                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger();*/
+                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger();
         modellerPage
                 .openModellerPage()
                 .uploadDiagramInModeller()
@@ -324,21 +325,21 @@ public class CdpTests extends Cdp2TestBase {
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
                 .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
                 .checkExistAddedTaskRecordsInTableOfDictBPTasks()
-                .closeCurrentDictTabInNavigator();
-                /*.searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
                 .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
                 .checkAndDeleteAddedTaskRecordsInTableOfDictBPTasks() //1
                 .closeCurrentDictTabInNavigator()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_PROCESS_INSTANCES))
                 .openDictInSearchResult(String.valueOf(DICT_ProcessInstances))
                 .checkAndDeleteAddedRecordsInTableOfDictProcessInstances() //2
-                .closeCurrentDictTabInNavigator();*/
-                /*.searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
                 .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
-                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger();*/ //4
-        /*modellerPage
+                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger(); //4
+        modellerPage
                 .openModellerPage()
-                .checkAndDeleteOfUploadedDeploy();*/// 3
+                .checkAndDeleteOfUploadedDeploy();// 3
     }
 
     @Test
