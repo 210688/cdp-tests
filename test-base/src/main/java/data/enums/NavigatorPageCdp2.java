@@ -16,6 +16,8 @@ public enum NavigatorPageCdp2 {
     EXTDICT_DEFINITIONS("Definitions"),
     DICT_OPPORTUNITY_AUTORUN_TRIGGER("Справочник-триггер"),
     DICT_ProcessInstances("Статусы экземпляров возможностей"),
+    NAME_OF_DICT("Справочник для автотеста"),
+    NAME_OF_REPORT("Отчет для автотеста"),
     DICT_BP_TASKS("Статусы задач");
 
     private final String value;

@@ -11,6 +11,7 @@ import java.util.Set;
 
 import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.DragAndDropOptions.to;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selectors.byTitle;
 import static com.codeborne.selenide.Selenide.*;
@@ -33,6 +34,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             createDropDownButton = $("button.ui-add__trigger"),
             createFolderButton = $("button.ui-add__dropdown__item div.md-objecttype-folder"),
             createDictionaryButton = $("button.ui-add__dropdown__item div.md-objecttype-dictionary"),
+            createReportButton = $("button.ui-add__dropdown__item div.md-objecttype-report"),
             createdNewItem = $("button.-focused"),
             createdNewDictionary = $("button.-focused div.ui-object__name"),
             nameFieldOfCreatedNewItem = $("input.rowControlName"),
@@ -159,6 +161,10 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             addElementButton = $("button[title='Добавить элемент']"),
             createdFolderInRootFolder = $("button[title='Папка для автотестов']"),
             titleOfCreatedDictionary = $("label[title='Справочник для автотеста']"),
+            titleOfCreatedReport = $("label[title='Отчет для автотеста']"),
+            createdDictInTreeOfDicts = $("div#rows div[title='Справочник для автотеста']"),
+            areaFieldToDrop = $("div#rows div.pivot-treeview"),
+            droppedDictIntoAreaField = $("div#rows div.pivot-treeview div[title='Справочник для автотеста']"),
             processInSearchField = $("div.selector-parameters-item__item[title='Процесс для автотестов']"),
             procFieldInAddedElement = $("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
             loadingIndicator = $("div.edit__main div.loading-indicator"),
@@ -230,6 +236,15 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         createdNewDictionary.doubleClick();
         return this;
     }
+    @Step("Создать отчет в тестовой папке")
+    public NavigatorPage createReportInTestFolder() {
+        createDropDownButton.click();
+        createReportButton.shouldBe(visible).click();
+        createdNewItem.shouldBe(visible).click();
+        nameFieldOfCreatedNewItem.shouldBe(visible).setValue(String.valueOf(NAME_OF_REPORT)).pressEnter();
+        createdNewDictionary.doubleClick();
+        return this;
+    }
 
     @Step("Открыть созданный справочник")
     public NavigatorPage openCreatedDict() {
@@ -237,9 +252,15 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         checkNameOfCreatedDict();
         return this;
     }
+    @Step("Открыть созданный отчет")
+    public NavigatorPage openCreatedReport() {
+        createdNewDictionary.doubleClick();
+        checkNameOfCreatedReport();
+        return this;
+    }
 
     @Step("Нажать на кнопку 'Конструктор' в созданном справочнике")
-    public NavigatorPage clickOnConstructorButton() {
+    public NavigatorPage clickOnConstructorButtonInCreatedDict() {
         constructorButton.shouldBe(visible).click();
         constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
         clickOnAddNewAttributeString();
@@ -247,10 +268,26 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         clickOnDoneButton();
         return this;
     }
+    @Step("Нажать на кнопку 'Конструктор' в созданном отчете")
+    public NavigatorPage clickOnConstructorButtonInCreatedReport() {
+        constructorButton.shouldBe(visible).click();
+        constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
+
+        clickOnDoneButton();
+        return this;
+    }
 
     @Step("Нажать на строку 'Добавить новый атрибут'")
     public NavigatorPage clickOnAddNewAttributeString() {
         addNewAttributeString.click();
+        constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
+        return this;
+    }
+    @Step("Перетащить созданный тестовый справочник 'Справочник для автотеста' в поле 'Области'")
+    public NavigatorPage dragTheCreatedTestDictIntoAreaField() {
+        createdDictInTreeOfDicts.shouldBe(visible);
+        createdDictInTreeOfDicts.dragAndDrop(to(areaFieldToDrop));
+        areaFieldToDrop.shouldHave(text(String.valueOf(NAME_OF_DICT)));
         constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
         return this;
     }
@@ -309,6 +346,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Проверить название справочника")
     public NavigatorPage checkNameOfCreatedDict() {
         titleOfCreatedDictionary.shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверить название отчета")
+    public NavigatorPage checkNameOfCreatedReport() {
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        titleOfCreatedReport.shouldBe(visible);
         return this;
     }
 

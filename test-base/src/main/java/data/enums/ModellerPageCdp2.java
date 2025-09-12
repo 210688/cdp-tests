@@ -10,7 +10,6 @@ public enum ModellerPageCdp2 {
     DELETE_DEPLOY("Удаление"),
     NAME_OF_FOLDER("Папка для автотестов"),
     DELETING_MODAL_WINDOW("Удаление объекта"),
-    NAME_OF_DICT("Справочник для автотеста"),
     NAME_OF_ATTRIBUTE("Тест"),
     CODE_OF_ATTRIBUTE("TEST"),
     DICTIONARY_CONSTRUCTOR("Конструктор справочника"),
