@@ -1,6 +1,7 @@
 package helpers.constructorForm;
 
 import api.steps.constructor_form.FormRegistry;
+import helpers.constructorForm.ObjectFactory.ObjectType;
 import models.constructorForm.ObjectDto;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
@@ -50,8 +51,8 @@ public class ModelHelper {
      *
      * @return результат создания словаря
      */
-    public static DictionarySetupResult setupTestDictionaryWithoutCleanup() {
-        ObjectDto dto = createObject(DICTIONARY);
+    public static DictionarySetupResult setupTestDictionaryWithoutCleanup(ObjectType objectType) {
+        ObjectDto dto = createObject(objectType);
         int dictionaryId = dto.getId();
         return setupDictionaryInternal(dictionaryId, dto.getCode());
     }

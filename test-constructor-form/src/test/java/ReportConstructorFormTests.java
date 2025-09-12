@@ -1,14 +1,26 @@
+import api.steps.constructor_form.FormRegistry;
 import api.steps.constructor_form.ObjectSteps;
+import helpers.constructorForm.ModelHelper;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import models.constructorForm.ObjectDto;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
+import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
+import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectFactory.ObjectType.FORM_REPORT;
+import static steps.AssertionService.checkDictionaryContents;
 import static steps.AssertionService.checkInstanceId;
+import static steps.ConstructorFormSteps.addElementToDictionary;
+import static steps.ConstructorFormSteps.getDictionaryElements;
 import static steps.ShablonObjectSteps.createModelReport;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
@@ -30,6 +42,23 @@ public class ReportConstructorFormTests {
         createModelReport(String.valueOf(reportId), code, 200);
         String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(reportId), 200);
         checkInstanceId(pivotInstanceGuid);
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение отчета")
+    //@AllureId("21759")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавить строки в справочник добавленный в отчет")
+    @Description("Проверить, что в справочник добавленный к отчету добавляются строки")
+    void checkAddElementReportFormTest() {
+        ObjectDto object = ObjectSteps.createObject(FORM_REPORT);
+        int reportId = object.getId();
+        String code = object.getCode();
+        createModelReport(String.valueOf(reportId), code, 200);
 
     }
 }

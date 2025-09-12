@@ -11,6 +11,14 @@ import static helpers.EnvironmentHelper.Environment.*;
 @Getter
 public enum ConstructorFormEndpoint {
 
+    ADD_ROWS(Map.of(
+            STAGE, "app/cdpmain/repository/api/MetaObjects/",
+            PREPROD, "app/cdpmain/repository/api/MetaObjects/",
+            PROD, "app/cdpmain/repository/api/MetaObjects/",
+            PREPRODCDPV2, "engine/api/PivotInstance/AddRows?pivotInstanceGuid=%s&position=BelowRow",
+            PRODCDPV2, "engine/api/PivotInstance/AddRows?pivotInstanceGuid=%s&position=BelowRow\""
+    )),
+
     META_OBJECT_ENDPOINT(Map.of(
             STAGE, "app/cdpmain/repository/api/MetaObjects/",
             PREPROD, "app/cdpmain/repository/api/MetaObjects/",

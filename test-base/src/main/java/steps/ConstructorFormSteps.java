@@ -249,6 +249,23 @@ public class ConstructorFormSteps {
         });
     }
 
+/*    public static void addElementToReportForm(String reportId, int httpStatusCode) {
+         step(format("Добавить элемент в отчет %s", reportId), () -> {
+
+            String url = ADD_ROWS.getUrlWithValue(reportId);
+
+            Response response = givenServiceUserCdpV2()
+                    .body(elementsAttribute)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }*/
+
+    ///engine/api/PivotInstance/AddRows?pivotInstanceGuid={{pivotInstance}}&position=BelowRow
+
     public static void deleteElementInDictionary(String dictionaryId, int httpStatusCode) {
         String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
         step("Удалить элементы в тестовом справочнике", () -> {

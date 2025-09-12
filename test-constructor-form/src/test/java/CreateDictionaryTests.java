@@ -117,7 +117,7 @@ public class CreateDictionaryTests {
     @DisplayName("Вырезать строку")
     @Description("Проверить, что вырезается строка")
     void checkCutRowsDictionaryTest(FormRegistry formRegistry) {
-        ModelHelper.DictionarySetupResult result = setupTestDictionaryWithoutCleanup();
+        ModelHelper.DictionarySetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
