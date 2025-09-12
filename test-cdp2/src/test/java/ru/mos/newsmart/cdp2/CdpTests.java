@@ -330,6 +330,10 @@ public class CdpTests extends Cdp2TestBase {
                 .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
                 .checkExistAddedTaskRecordsInTableOfDictBPTasks()
                 .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION))
+                .openDictInSearchResult(String.valueOf(DICT_GF))
+                .checkAndDeleteDictGfInForCreatedGf()
+                .closeCurrentDictTabInNavigator()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
                 .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
                 .checkAndDeleteAddedTaskRecordsInTableOfDictBPTasks() //1
