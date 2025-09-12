@@ -325,11 +325,20 @@ public class AssertionService {
     public static void validateResponseSchema(Response response, String schemaName) {
         step(String.format("Проверить, что ответ соответствует схеме %s", schemaName), () -> {
             File schemaFile = SchemaUtils.getSchema(schemaName);
-                response.then().assertThat()
-                        .body(JsonSchemaValidator.matchesJsonSchema(schemaFile));
+            response.then().assertThat()
+                    .body(JsonSchemaValidator.matchesJsonSchema(schemaFile));
             assertThat(response.getBody().asString())
                     .as("Ответ не должен быть пустым")
                     .isNotBlank();
+        });
+    }
+
+    public static void checkInstanceId(String instanceId) {
+        step(String.format("Проверить, что в ответе присутствует InstanceId: %s", instanceId), () -> {
+            assertThat(instanceId)
+                    .isNotNull()
+                    .isNotEmpty()
+                    .matches("[0-9a-fA-F]+(-[0-9a-fA-F]+)+");
         });
     }
 }

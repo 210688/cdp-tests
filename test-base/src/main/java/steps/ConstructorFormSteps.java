@@ -31,16 +31,7 @@ import static utils.FileUtils.readStringFromFile;
 
 public class ConstructorFormSteps {
 
-    //private static final RequestSpecification authCookieConstructorForm;
     private static final Logger logger = LoggerFactory.getLogger(ConstructorFormSteps.class);
-
-/*    static {
-        authCookieConstructorForm = getAuthCookieForConstructorForm();
-    }*/
-
-/*    static {
-        authCookieConstructorForm = getAuthCookieForConstructorForm();
-    }*/
 
     private static Response postWithCheck(String url, int httpStatusCode) {
         Response response = givenServiceUserCdpV2()
@@ -258,6 +249,23 @@ public class ConstructorFormSteps {
         });
     }
 
+/*    public static void addElementToReportForm(String reportId, int httpStatusCode) {
+         step(format("Добавить элемент в отчет %s", reportId), () -> {
+
+            String url = ADD_ROWS.getUrlWithValue(reportId);
+
+            Response response = givenServiceUserCdpV2()
+                    .body(elementsAttribute)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }*/
+
+    ///engine/api/PivotInstance/AddRows?pivotInstanceGuid={{pivotInstance}}&position=BelowRow
+
     public static void deleteElementInDictionary(String dictionaryId, int httpStatusCode) {
         String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
         step("Удалить элементы в тестовом справочнике", () -> {
@@ -388,7 +396,6 @@ public class ConstructorFormSteps {
                 ObjectMapper mapper = new ObjectMapper();
                 JsonNode jsonNode = mapper.readTree(filledJson);
 
-
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
                         .post(url)
@@ -412,6 +419,7 @@ public class ConstructorFormSteps {
                     .body(requestBody)
                     .post(url)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
         });
@@ -473,7 +481,6 @@ public class ConstructorFormSteps {
 
     public static void closeInstance(String instanceId, int httpStatusCode) {
         String url = CLOSE_INSTANCE_ENDPOINT.getUrlWithValue(instanceId);
-
         step("Закрытие инстанса: " + instanceId, () -> {
             postWithCheck(url, httpStatusCode);
         });

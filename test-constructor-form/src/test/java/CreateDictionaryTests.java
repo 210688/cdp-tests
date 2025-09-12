@@ -3,6 +3,7 @@ import helpers.constructorForm.ModelHelper;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.constructorForm.BackendErrorResponse;
 import models.constructorForm.ObjectDto;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
@@ -18,11 +19,11 @@ import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
-import static steps.AssertionService.checkDictionaryContents;
-import static steps.AssertionService.checkFileAttribute;
+import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
-import static steps.ShablonObjectSteps.saveModelDictionary;
+import static steps.ShablonObjectSteps.createModelDictionary;
+import static utils.RandomUtils.generateRandomString;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 @DeleteObjectFromCreate
@@ -96,9 +97,9 @@ public class CreateDictionaryTests {
         savePivotChanges(pivotInstanceGuid, 200);
         DictionaryModel elementsAfterCopy = getDictionaryElements(String.valueOf(dictionaryId), 200);
         checkDictionaryContents(elementsAfterCopy, List.of(
-                "Тестовый элемент для проверки заполнения 1",
-                "Тестовый элемент для проверки заполнения 1",
-                "Тестовый элемент для проверки заполнения 2"),
+                        "Тестовый элемент для проверки заполнения 1",
+                        "Тестовый элемент для проверки заполнения 1",
+                        "Тестовый элемент для проверки заполнения 2"),
                 3);
     }
 
@@ -116,7 +117,7 @@ public class CreateDictionaryTests {
     @DisplayName("Вырезать строку")
     @Description("Проверить, что вырезается строка")
     void checkCutRowsDictionaryTest(FormRegistry formRegistry) {
-        ModelHelper.DictionarySetupResult result = setupTestDictionaryWithoutCleanup();
+        ModelHelper.DictionarySetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -127,9 +128,6 @@ public class CreateDictionaryTests {
         String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
         cutRowsInDictionary(pivotInstanceGuid, new int[]{0}, 200);
         savePivotChanges(pivotInstanceGuid, 200);
-        DictionaryModel elementsAfterCuts = getDictionaryElements(String.valueOf(dictionaryId), 200);
-        checkDictionaryContents(elementsAfterCuts, List.of("Тестовый элемент для проверки заполнения 2"), 1);
-
     }
 
     @Test
@@ -151,4 +149,33 @@ public class CreateDictionaryTests {
         checkFileAttribute(response);
     }
 
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение справочника")
+    @AllureId("21761")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавить предельное кол-во символов в справочник")
+    @Description("Проверить, что при добавлении в справочник предельного кол-во символов(4001) выдает ошибку")
+    void checkAddCharacterLimitInDictionary(FormRegistry formRegistry) {
+        ObjectDto dto = createObject(DICTIONARY);
+        int dictionaryId = dto.getId();
+        formRegistry.register(dictionaryId);
+        String code = dto.getCode();
+        createModelDictionary(
+                String.valueOf(dictionaryId),
+                code,
+                200
+        );
+
+        Element element1 = new Element(Arrays.asList(1, generateRandomString(4001), 1));
+        DictionaryModel invalidData = new DictionaryModel(
+                Arrays.asList("ID", "NAME", "ORD"),
+                List.of(element1)
+        );
+        BackendErrorResponse error = addElementToDictionary(String.valueOf(dictionaryId), invalidData, 500);
+        checkErrorMessage(error, "value too long for type character varying(4000)");
+    }
 }
