@@ -33,7 +33,7 @@ public class FormGuRegisterPage {
 
     @Step("Проверить название заголовка формы 'Реестр государственных услуг'")
     public FormGuRegisterPage shouldVisibleFormGuRegister() {
-        formGuRegisterText.shouldHave(text("Реестр тест государственных услуг"));
+        formGuRegisterText.shouldHave(text("Реестр государственных услуг"));
         return this;
     }
 
