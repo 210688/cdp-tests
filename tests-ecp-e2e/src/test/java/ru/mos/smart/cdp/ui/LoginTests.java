@@ -168,12 +168,11 @@ public class LoginTests extends CdpTestBase {
 
     @Test
     @AllureId("20607")
-    @Comment("Была забита форма записями, оказалось что у неё есть свой лимит, почистил ее и тест начал работать")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
-            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("stage_preprod"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"), @Tag("cdp-gateway"),
+            @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
     @DisplayName("Добавить быстрые ссылки в блок")
     @Description("Проверить возможность добавления быстрых ссылок")
     void quickLinksBlockShouldBeDisplayedAfterSuccessLogin() {
