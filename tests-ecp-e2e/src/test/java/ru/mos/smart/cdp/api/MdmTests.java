@@ -654,8 +654,11 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm"), @Tag("defect")})
     @DisplayName("Получить все элементы справочника в версии 2")
     @Description("Проверить, что получаем все элементы справочника в версии 2")
-    void getAllDirectoryItemsInVersionTwo() {
-        UsersCountApiSteps.getAllDirectoryItemsInVersionTwo("autotests24", SC_OK);
+    void getAllDirectoryItemsInVersionTwo() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V2_DICTIONARY_DTO_RESPONSE"));
+        Response response = UsersCountApiSteps.getAllDirectoryItemsInVersionTwo("autotests24", SC_OK);
+        checkJsonEquality("Проверить, что получаем все элементы справочника в версии 2",
+                expectedResponse, response);
     }
 }
 

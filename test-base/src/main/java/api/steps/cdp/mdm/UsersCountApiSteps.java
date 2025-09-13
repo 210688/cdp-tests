@@ -686,7 +686,7 @@ public class UsersCountApiSteps {
 
     public static Response getAllDirectoryItemsInVersionTwo(String nickDict, int httpStatusCode) {
         return step("Получить все элементы справочника в версии 2", () -> {
-            String url = String.format("%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true%s/", MDM_API_V2_DICTIONARY_DTO.getUrl(), nickDict);
+            String url = String.format("%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V2_DICTIONARY_DTO.getUrl(), nickDict);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
