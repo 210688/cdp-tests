@@ -171,7 +171,7 @@ public class LoginTests extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(1)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"), @Tag("cdp-gateway"),
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"), @Tag("cdp-gateway"),
             @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
     @DisplayName("Добавить быстрые ссылки в блок")
     @Description("Проверить возможность добавления быстрых ссылок")
