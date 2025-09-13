@@ -645,6 +645,18 @@ public class MdmTests {
                 expectedResponse, response);
 
     }
+
+    @Test
+    @AllureId("23984")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+    @DisplayName("Получить все элементы справочника в версии 2")
+    @Description("Проверить, что получаем все элементы справочника в версии 2")
+    void getAllDirectoryItemsInVersionTwo() {
+        UsersCountApiSteps.getAllDirectoryItemsInVersionTwo("autotests24", SC_OK);
+    }
 }
 
 
