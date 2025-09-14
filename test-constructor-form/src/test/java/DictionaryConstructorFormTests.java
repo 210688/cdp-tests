@@ -32,7 +32,7 @@ public class DictionaryConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение формы")
+    @Story("Изменения формы")
     @AllureId("21610")
     @Owner("Soldatov")
     @Layer("api")
