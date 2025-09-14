@@ -418,6 +418,13 @@ public class CdpTests extends Cdp2TestBase {
                 .checkNameOfCreatedDict()
                 .closeCurrentDictTabInNavigator()
                 .createReportInTestFolder()
-                .openCreatedReport();
+                .openCreatedReport()
+                .clickOnConstructorButtonInCreatedReport()
+                .dragTheCreatedTestDictIntoAreaField()
+                .dragRowAttributesToAreaFieldOnColumnsTab()
+                .clickOnDoneButtonToCloseReportConstructorWindow()
+                .clickOnConstructorButtonInCreatedReport()
+                .openConstructorReportOnParamsTab()
+                .addNewParameter();
     }
 }

@@ -41,6 +41,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             operatingOrganisationRole = $(byText("Эксплуатирующая организация (ЭО)")),
             constructorButton = $(byText("Конструктор")),
             doneButton = $("div.custom-dialog__footer button.btn-primary"),
+            doneButtonInReportConstructorWindow = $("div.window-footer button.btn-primary"),
+            headerOfReportTable = $("div.ag-header-container"),
+            reportTable = $("div.ag-center-cols-clipper"),
             addedAttributeInColumn = $x("//span[text()='Тест']"),
             constructorModalWindow = $("div.modal-content"),
             addNewAttributeString = $("div.dictionary-constructor__add"),
@@ -155,6 +158,17 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             cellOfProcOfCreatedProcessInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_1']"),
             closeRoleAndUsersTabButton = $x("//button[@title='Роли и Пользователи']/ancestor::div[contains(@class,'tabs__item')]//button[contains(@class,'tabs__item__cross')]"),
             completeThePublicationProcessButton = $(byText("Завершить публикацию процесса")),
+            columnsTab = $(byText("Столбцы")),
+            paramsTab = $(byText("Параметры")),
+            linesTab = $x("//a[text()='Строки']"),
+            paramsCenterPanel = $("div#params div.constructor-center-panel label.title-label"),
+            addButtonInParamsCenterPanel = $("div#params div.constructor-center-panel label.title-label"),
+            newAddedParameter = $("div[title='Новое значение']"),
+            nameOfNewAddedParameter = $("div[title='Новое значение']"),
+            selectorOfTypeAddedParameter = $("div.combo a.selector-parameters-item__value"),
+            canHaveEmptyValueCheckBoxAddedParameter = $("bsc-ui-checkbox[title='Может иметь пустые значения']"),
+            enableCheckBoxOfCanHaveEmptyValueCheckBoxAddedParameter = $("bsc-ui-checkbox[title='Может иметь пустые значения'] div.checked"),
+            selectStringOfTypeAddedParameter = $("div[itemid='String']"),
             clearSearchFieldButton = $("button.search_clear"),
             backToRootFolderButton = $("div.navigator__main__breadcrumbs button.ui-link"),
             openMainPageAppButton = $("button[title='Открыть приложение']"),
@@ -163,8 +177,18 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             titleOfCreatedDictionary = $("label[title='Справочник для автотеста']"),
             titleOfCreatedReport = $("label[title='Отчет для автотеста']"),
             createdDictInTreeOfDicts = $("div#rows div[title='Справочник для автотеста']"),
-            areaFieldToDrop = $("div#rows div.pivot-treeview"),
-            droppedDictIntoAreaField = $("div#rows div.pivot-treeview div[title='Справочник для автотеста']"),
+            rowAttributeIdentifier = $("div[title='Идентификатор']"),
+            rowAttributeName = $("div[title='Наименование']"),
+            rowAttributeOrder = $("div[title='Порядок']"),
+            rowAttributeParent = $("div[title='Родитель']"),
+            rowAttributeTest = $("div[title='Тест']"),
+            areaFieldToDropInRows = $("div#rows div.pivot-treeview"),
+            addedDictInAreasOfLinesTab = $("div#rows div.pivot-treeview div[title='Справочник для автотеста']"),
+            filterButtonInAddedDict = $("button.buttons__right"),
+            addFilterButtonInAddedDict = $("bsc-ui-elements-panel#elements span.trvi-add"),
+            filterPanelInAddedDict = $("div.filter-panel"),
+            areaFieldToDropInColumns = $("div#columns div.pivot-treeview"),
+            //droppedDictIntoAreaField = $("div#rows div.pivot-treeview div[title='Справочник для автотеста']"),
             processInSearchField = $("div.selector-parameters-item__item[title='Процесс для автотестов']"),
             procFieldInAddedElement = $("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
             loadingIndicator = $("div.edit__main div.loading-indicator"),
@@ -272,8 +296,6 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage clickOnConstructorButtonInCreatedReport() {
         constructorButton.shouldBe(visible).click();
         constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
-
-        clickOnDoneButton();
         return this;
     }
 
@@ -286,9 +308,76 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Перетащить созданный тестовый справочник 'Справочник для автотеста' в поле 'Области'")
     public NavigatorPage dragTheCreatedTestDictIntoAreaField() {
         createdDictInTreeOfDicts.shouldBe(visible);
-        createdDictInTreeOfDicts.dragAndDrop(to(areaFieldToDrop));
-        areaFieldToDrop.shouldHave(text(String.valueOf(NAME_OF_DICT)));
-        constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
+        createdDictInTreeOfDicts.dragAndDrop(to(areaFieldToDropInRows));
+        areaFieldToDropInRows.shouldHave(text(String.valueOf(NAME_OF_DICT)));
+        return this;
+    }
+    @Step("Перетащить атрибуты строк из вкладки 'Столбцы' в поле 'Области'")
+    public NavigatorPage dragRowAttributesToAreaFieldOnColumnsTab() {
+        clickOnColumnsTab();
+        /*rowAttributeIdentifier.doubleClick();
+        areaFieldToDropInColumns.shouldHave(text(String.valueOf(DRAGGED_ATTRIBUTE_IDENTIFIER)));*/
+        dragAttributeToAreaField(rowAttributeIdentifier, String.valueOf(DRAGGED_ATTRIBUTE_IDENTIFIER));
+        /*rowAttributeName.doubleClick();
+        areaFieldToDropInColumns.shouldHave(text(String.valueOf(DRAGGED_ATTRIBUTE_NAME)));*/
+        dragAttributeToAreaField(rowAttributeName, String.valueOf(DRAGGED_ATTRIBUTE_NAME));
+        /*rowAttributeOrder.doubleClick();
+        areaFieldToDropInColumns.shouldHave(text(String.valueOf(DRAGGED_ATTRIBUTE_ORDER)));*/
+        dragAttributeToAreaField(rowAttributeOrder, String.valueOf(DRAGGED_ATTRIBUTE_ORDER));
+        /*rowAttributeParent.doubleClick();
+        areaFieldToDropInColumns.shouldHave(text(String.valueOf(DRAGGED_ATTRIBUTE_PARENT)));*/
+        dragAttributeToAreaField(rowAttributeParent, String.valueOf(DRAGGED_ATTRIBUTE_PARENT));
+        /*rowAttributeTest.doubleClick();
+        areaFieldToDropInColumns.shouldHave(text(String.valueOf(DRAGGED_ATTRIBUTE_TEST)));*/
+        dragAttributeToAreaField(rowAttributeTest, String.valueOf(DRAGGED_ATTRIBUTE_TEST));
+        return this;
+    }
+    @Step("Нажать на вкладку 'Столбцы'")
+    public NavigatorPage clickOnColumnsTab() {
+        columnsTab.click();
+        return this;
+    }
+    @Step("Нажать на вкладку 'Параметры'")
+    public NavigatorPage clickOnParamsTab() {
+        paramsTab.click();
+        return this;
+    }
+    @Step("Нажать на вкладку 'Строки'")
+    public NavigatorPage clickOnLinesTab() {
+        linesTab.click();
+        return this;
+    }
+    @Step("Открыть Конструктор отчета на вкладке 'Параметры'")
+    public NavigatorPage openConstructorReportOnParamsTab() {
+        clickOnParamsTab();
+        paramsCenterPanel.shouldHave(text("Параметры"));
+        return this;
+    }
+    @Step("Открыть меню настройки фильтров на вкладке 'Строки'")
+    public NavigatorPage openFilterSettingsMenuOnLinesTab() {
+        clickOnLinesTab();
+        addedDictInAreasOfLinesTab.shouldBe(visible).click();
+        filterButtonInAddedDict.shouldBe(visible).click();
+        addFilterButtonInAddedDict.click();
+        filterPanelInAddedDict.shouldHave(text("Атрибут"));
+        return this;
+    }
+    @Step("Добавление нового параметра")
+    public NavigatorPage addNewParameter() {
+        addButtonInParamsCenterPanel.click();
+        newAddedParameter.shouldBe(visible);
+        nameOfNewAddedParameter.setValue(String.valueOf(NAME_OF_PARAMETER));
+        selectorOfTypeAddedParameter.click();
+        selectStringOfTypeAddedParameter.shouldBe(visible).click();
+        selectorOfTypeAddedParameter.shouldHave(text(String.valueOf(TYPE_OF_PARAMETER)));
+        canHaveEmptyValueCheckBoxAddedParameter.click();
+        enableCheckBoxOfCanHaveEmptyValueCheckBoxAddedParameter.shouldBe(visible);
+        return this;
+    }
+    @Step("Перенос атрибута {attr} в поле 'Области'")
+    public NavigatorPage dragAttributeToAreaField(SelenideElement attr, String valueInArea) {
+        attr.doubleClick();
+        areaFieldToDropInColumns.shouldHave(text(valueInArea));
         return this;
     }
 
@@ -304,6 +393,28 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage clickOnDoneButton() {
         doneButton.click();
         addedAttributeInColumn.shouldBe(visible);
+        return this;
+    }
+    @Step("Нажать на кнопку 'Готово' для закрытия окна конструктора отчета")
+    public NavigatorPage clickOnDoneButtonToCloseReportConstructorWindow() {
+        doneButtonInReportConstructorWindow.click();
+        checkTheReportDisplaysElementsAndAttributesOfTestDict();
+        return this;
+    }
+    @Step("Проверить что в отчете отображаются элементы и атрибуты тестового справочника")
+    public NavigatorPage checkTheReportDisplaysElementsAndAttributesOfTestDict() {
+        headerOfReportTable.shouldHave(text(String.valueOf(ATTRIBUTE_IDENTIFIER)))
+                .shouldHave(text(String.valueOf(ATTRIBUTE_NAME)))
+                .shouldHave(text(String.valueOf(ATTRIBUTE_ORDER)))
+                .shouldHave(text(String.valueOf(ATTRIBUTE_PARENT)))
+                .shouldHave(text(String.valueOf(ATTRIBUTE_TEST)));
+
+        headerOfReportTable.shouldHave(text(String.valueOf(ATTRIBUTE_ORDER)));
+        headerOfReportTable.shouldHave(text(String.valueOf(ATTRIBUTE_PARENT)));
+        headerOfReportTable.shouldHave(text(String.valueOf(ATTRIBUTE_TEST)));
+        reportTable.shouldHave(text(String.valueOf(DEFAULT_NEW_ELEMENT_NAME)));
+        reportTable.shouldHave(text(String.valueOf(SECOND_ELEMENT_ID)));
+        reportTable.shouldHave(text(String.valueOf(THIRD_ELEMENT_ID)));
         return this;
     }
 
