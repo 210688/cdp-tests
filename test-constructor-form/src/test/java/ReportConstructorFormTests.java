@@ -29,8 +29,8 @@ public class ReportConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение отчета")
-    //@AllureId("20792")
+    @Story("Изменения отчета")
+    @AllureId("31389")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Форма отчета со справочником")
@@ -47,8 +47,8 @@ public class ReportConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение отчета")
-    //@AllureId("21759")
+    @Story("Изменения отчета")
+    @AllureId("31390")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -59,6 +59,5 @@ public class ReportConstructorFormTests {
         int reportId = object.getId();
         String code = object.getCode();
         createModelReport(String.valueOf(reportId), code, 200);
-
     }
 }

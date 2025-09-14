@@ -32,7 +32,8 @@ public class CreateDictionaryTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение справочника")
+    @Story("Изменения справочника")
+    @Component("История изменений / Добавление атрибута")
     @AllureId("21759")
     @Owner("Soldatov")
     @Layer("api")
@@ -52,7 +53,8 @@ public class CreateDictionaryTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение справочника")
+    @Story("Изменения справочника")
+    @Component("История изменений / Добавление атрибута")
     @AllureId("28449")
     @Owner("Soldatov")
     @Layer("api")
@@ -72,8 +74,8 @@ public class CreateDictionaryTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Action("Переместить строку")
     @Story("Изменения отчета")
+    @Action("Переместить строку")
     @Component("Строки")
     @Modules("Переместить строку")
     @AllureId("20783")
@@ -106,10 +108,9 @@ public class CreateDictionaryTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Action("Переместить строку")
-    @Story("Изменение отчёта")
+    @Story("Изменения отчёта")
     @Component("Строки")
-    @Modules("Переместить строку")
+    @Modules("Вырезать/Вставить строку")
     @AllureId("20766")
     @Owner("Soldatov")
     @Layer("api")
@@ -133,7 +134,8 @@ public class CreateDictionaryTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение справочника")
+    @Story("Изменения справочника")
+    @Component("История изменений / Добавление атрибута")
     @AllureId("21758")
     @Owner("Soldatov")
     @Layer("api")
@@ -152,7 +154,8 @@ public class CreateDictionaryTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение справочника")
+    @Story("Изменения справочника")
+    @Component("История изменений / Добавление атрибута")
     @AllureId("21761")
     @Owner("Soldatov")
     @Layer("api")
