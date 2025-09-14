@@ -3,9 +3,12 @@ package steps;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.reporter.MorpherRequest;
+import models.cdp.reporter.fileInfo.FileInfoResponse;
 import models.constructorForm.*;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionsDtoItem;
+import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.DictionaryModel;
 import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
 import org.slf4j.Logger;
@@ -22,11 +25,13 @@ import java.util.Map;
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static io.restassured.http.ContentType.MULTIPART;
 import static java.lang.String.format;
+import static org.assertj.core.api.Assertions.assertThat;
 import static utils.FileUtils.readStringFromFile;
 
 public class ConstructorFormSteps {
@@ -458,6 +463,19 @@ public class ConstructorFormSteps {
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+        });
+    }
+
+    public static ValidateSchema getSchemaValidate(String fileName, int expectedHttpStatusCode) {
+        return step("Отправить запрос на валидацию схемы", () -> {
+            String jsonValidate = readStringFromFile(getDocumentValueCF(fileName));
+            Response response = givenServiceUserCdpV2()
+                    .body(jsonValidate)
+                    .post(VALIDATE_REQUEST.getUrl())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ValidateSchema.class);
         });
     }
 
