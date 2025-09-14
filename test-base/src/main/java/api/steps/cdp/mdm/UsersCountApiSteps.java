@@ -696,5 +696,18 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getAllNsiControllerDirectoryEntries(String nickDict, int httpStatusCode) {
+        return step("Получить все элементы справочника nsi-controller", () -> {
+            String url = String.format("%s/%s?deleted=true&expandLinksMode=DEEP", MDM_API_V1_NSI_DICT_ELEMENTS.getUrl(), nickDict);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

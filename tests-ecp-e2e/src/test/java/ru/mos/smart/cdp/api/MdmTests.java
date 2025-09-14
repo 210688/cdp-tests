@@ -660,6 +660,18 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем все элементы справочника в версии 2",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24422")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+    @DisplayName("Получить все элементы справочника nsi-controller")
+    @Description("Проверить, что получаем все элементы справочника nsi-controller")
+    void getAllNsiControllerDirectoryEntries() {
+        UsersCountApiSteps.getAllNsiControllerDirectoryEntries("autotests24", SC_OK);
+    }
 }
 
 
