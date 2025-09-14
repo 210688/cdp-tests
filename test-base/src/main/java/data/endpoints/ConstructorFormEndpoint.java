@@ -273,6 +273,15 @@ public enum ConstructorFormEndpoint {
                     PRODCDPV2, "engine/api/PivotInstance/PasteRows?pivotInstanceGuid=%s&targetRow=%s&position=BelowRow"
             )),
 
+    VALIDATE_REQUEST
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "engine/api/Pivot/ValidatePivotRequest",
+                    PRODCDPV2, "engine/api/Pivot/ValidatePivotRequest"
+            )),
+
     SUBSCRIBE_ROWS_FROM_DICTIONARY
             (Map.of(
                     STAGE, "app/cdpmain/navigator/#/home",

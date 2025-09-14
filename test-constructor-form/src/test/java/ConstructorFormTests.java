@@ -8,6 +8,7 @@ import models.constructorForm.ObjectDto;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
+import models.constructorForm.validateShema.ValidateSchema;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -282,6 +283,50 @@ public class ConstructorFormTests {
         clearTempDirectory(TEMP_PATH);
         removeFileInStorage(fileId, 200);
         getFileFromStorage(fileId, 404);
-        //verifyErrorMessage(response, "awdawd");
+    }
+
+    @Test
+    @AllureId("20751")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение отчета")
+    @Component("Фильтр выпадающих списков")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Валидация")
+    @Description("Проверить, что валидация успешна")
+    void checkValidateSuccessTest() {
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA",200);
+        checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
+    }
+
+    @Test
+    @AllureId("20794")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение отчета")
+    @Component("Фильтр боковика")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Валидация")
+    @Description("Проверить получение успешной валидации при отправке схемы")
+    void checkValidateReportSchemaSuccessTest() {
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_REPORT",200);
+        checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
+    }
+
+    @Test
+    @AllureId("20829")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменение отчета")
+    @Component("Составные фильтры")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Валидация запроса с составными фильтрами")
+    @Description("Проверить получение успешной валидации при отправке схемы с составным фильтром")
+    void checkValidationQueryCompositeFiltersTest() {
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_COMPOSITE_FILTER",200);
+        checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
     }
 }

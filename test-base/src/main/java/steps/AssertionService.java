@@ -4,12 +4,16 @@ import io.qameta.allure.Param;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
+import models.cdp.profileUser.UserAttributes;
 import models.cdp.roles.RoleModelItem;
 import models.constructorForm.*;
 import models.constructorForm.permissions.PermissionsDtoItem;
+import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.DictionaryModel;
 import models.user.LoadTestUser;
+import org.assertj.core.api.SoftAssertions;
 import utils.SchemaUtils;
+import utils.SoftAssertUtils;
 
 import java.io.File;
 import java.text.MessageFormat;
@@ -20,6 +24,7 @@ import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.SoftAssertUtils.*;
 import static utils.SoftAssertUtils.assertAll;
 import static utils.SoftAssertUtils.softAssertions;
 
@@ -341,4 +346,22 @@ public class AssertionService {
                     .matches("[0-9a-fA-F]+(-[0-9a-fA-F]+)+");
         });
     }
+
+    public static void checkResponseStatusAndValidSchema(ValidateSchema validateSchema, String expectedStatus, Boolean expectedIsValid) {
+        step(String.format("Проверить, что валидация успешна в ответе приходят 'status': %s и 'isValid': %s", expectedStatus, expectedIsValid), () -> {
+            String actualResponseMessage = validateSchema.getStatus();
+            softAssertions()
+                    .assertThat(actualResponseMessage)
+                    .as("Ожидаемый статус - %s, фактический - %s", expectedStatus, actualResponseMessage)
+                    .isEqualTo(expectedStatus);
+
+            Boolean actualIsValid = validateSchema.getIsValid();
+            softAssertions()
+                    .assertThat(actualIsValid)
+                    .as("Ожидаемый статус - %s, фактический - %s", expectedIsValid, actualIsValid)
+                    .isEqualTo(expectedIsValid);
+            assertAll();
+        });
+    }
 }
+
