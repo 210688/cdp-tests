@@ -81,7 +81,7 @@ public class ConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение справочника")
+    @Story("Изменения справочника")
     @AllureId("21854")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -96,7 +96,7 @@ public class ConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение справочника")
+    @Story("Изменения справочника")
     @AllureId("21847")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -111,7 +111,7 @@ public class ConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение внешнего справочника")
+    @Story("Изменения внешнего справочника")
     @AllureId("20792")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -141,13 +141,13 @@ public class ConstructorFormTests {
     @ParameterizedTest(name = "Заполнение факта {0}")
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение показателя")
+    @Story("Изменения показателя")
     @AllureId("21616")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
     @MethodSource("dataProvider")
-    void testAddDataInIndicatorWithSave(String testName, List<Object> data) {
+    void testAddDataInIndicatorWithSave(List<Object> data) {
 
         ObjectDto dto = ObjectSteps.createObject(DICTIONARY);
         int dictionaryId = dto.getId();
@@ -181,7 +181,7 @@ public class ConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение отчета")
+    @Story("Изменения отчета")
     @Component("Нумерация")
     @AllureId("20716")
     @Owner("Soldatov")
@@ -289,7 +289,7 @@ public class ConstructorFormTests {
     @AllureId("20751")
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение отчета")
+    @Story("Изменения отчета")
     @Component("Фильтр выпадающих списков")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
