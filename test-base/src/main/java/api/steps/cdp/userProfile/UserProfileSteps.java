@@ -180,7 +180,7 @@ public class UserProfileSteps {
     public static void changeUserInformationInProfile(UserAttributes dataUserBody, int httpStatusCode) {
         String login = dataUserBody.getUid();
         step(format("Изменить данные пользователя %s в карточке ", login), () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(dataUserBody)
                     .post(MDM_EDIT_DATA_USER_ENDPOINT.getUrl())
                     .then()
