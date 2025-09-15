@@ -249,7 +249,11 @@ public class CdpTests extends Cdp2TestBase {
                 .closeCurrentDictTabInNavigator()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
                 .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
-                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger();
+                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS))
+                .openDictInSearchResult(String.valueOf(DICT_BP))
+                .checkAndDeleteAddedProcessInTableOfDictBusinessProcess();;
         modellerPage
                 .openModellerPage()
                 .uploadDiagramInModeller()
@@ -344,7 +348,11 @@ public class CdpTests extends Cdp2TestBase {
                 .closeCurrentDictTabInNavigator()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
                 .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
-                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger(); //4
+                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger()//4
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS))
+                .openDictInSearchResult(String.valueOf(DICT_BP))
+                .checkAndDeleteAddedProcessInTableOfDictBusinessProcess(); //5
         /*modellerPage
                 .openModellerPage()
                 .checkAndDeleteOfUploadedDeploy();*/// 3

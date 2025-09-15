@@ -56,7 +56,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             buttonSaveChangeOfDict = $(".trvi-save"),
             refreshOfDictButton = $("div.edit__top span.trvi-refresh"),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
-            headerHoverOf3Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("3")),
+            headerHoverOf4Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("4")),
             headerHoverOf5Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("5")),
             headerHoverOf7Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("7")),
             headerHoverOf9Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("9")),
@@ -65,6 +65,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             sortByProcButton = headerHoverOf2Column.$("span.ag-icon-menu"),
             sortByIdBusinessProcessButton = headerHoverOf5Column.$("span.ag-icon-menu"),
             sortByTaskDescriptionButton = headerHoverOf5Column.$("span.ag-icon-menu"),
+            sortByNameOfBusinessProcessButton = headerHoverOf4Column.$("span.ag-icon-menu"),
             searchFieldInColumn = $("input[placeholder='Найти']"),
             backToNavigationPageButton = $("button.sidebar__navigate"),
             applyFoundButtonInSearchMenu = $("bsc-ui-column-context-menu.columnContextMenu button.btn-primary"),
@@ -150,6 +151,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             nameOfFirstCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №1']"),
             nameOfSecondCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №2']"),
             cellOfDescriptionOfCreatedTasksInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_4']"),
+            cellOfNameOfCreatedBPInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
             cellOfProcOfCreatedProcessInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_1']"),
             closeRoleAndUsersTabButton = $x("//button[@title='Роли и Пользователи']/ancestor::div[contains(@class,'tabs__item')]//button[contains(@class,'tabs__item__cross')]"),
             completeThePublicationProcessButton = $(byText("Завершить публикацию процесса")),
@@ -930,6 +932,38 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             nameOfCreatedProcessInDict.first().should(exist, ofSeconds(5));
             deleteCreatedProcessRecordsInTableOfDictOpportunityAutorunTrigger();
         }
+        return this;
+    }
+    @Step("Проверка на наличие добавленных процессов из таблицы справочника 'DICT_BP")
+    public NavigatorPage checkAndDeleteAddedProcessInTableOfDictBusinessProcess() {
+        headerHoverOf4Column.shouldBe(visible).hover().click();
+        sortByNameOfBusinessProcessButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
+        boolean isPresent;
+        try {
+            nameOfCreatedProcessInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(5));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            applyFoundButtonInSearchMenu.click();
+            nameOfCreatedProcessInDict.first().should(exist, ofSeconds(5));
+            deleteCreatedBusinessProcessRecordsInTableOfDictBusinessProcess();
+        }
+        return this;
+    }
+    @Step("Удаление добавленных записей бизнес процессов из справочника 'DICT_BP'")
+    public NavigatorPage deleteCreatedBusinessProcessRecordsInTableOfDictBusinessProcess() {
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        cellOfNameOfCreatedBPInDict.should(visible, ofSeconds(5)).click();
+        buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        buttonConfirmDeleteElement.click();
+        buttonSaveChangeOfDict.click();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        refreshOfDictButton.shouldBe(visible).click();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        checkAndDeleteAddedProcessInTableOfDictBusinessProcess();
         return this;
     }
 
