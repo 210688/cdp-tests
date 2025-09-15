@@ -669,8 +669,11 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm"), @Tag("defect")})
     @DisplayName("Получить все элементы справочника nsi-controller")
     @Description("Проверить, что получаем все элементы справочника nsi-controller")
-    void getAllNsiControllerDirectoryEntries() {
-        UsersCountApiSteps.getAllNsiControllerDirectoryEntries("autotests24", SC_OK);
+    void getAllNsiControllerDirectoryEntries() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_ELEMENTS_RESPONSE"));
+        Response response = UsersCountApiSteps.getAllNsiControllerDirectoryEntries("autotests24", SC_OK);
+        checkJsonEquality("Проверить, что получаем все элементы справочника nsi-controller",
+                expectedResponse, response);
     }
 }
 
