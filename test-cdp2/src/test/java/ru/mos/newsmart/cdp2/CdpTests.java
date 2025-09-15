@@ -210,7 +210,7 @@ public class CdpTests extends Cdp2TestBase {
     }
     @Test
     @AllureId("28747")
-    @Disabled
+    //@Disabled
     @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
     @Comment("Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
     @Owner("Kozlov")
@@ -345,9 +345,9 @@ public class CdpTests extends Cdp2TestBase {
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
                 .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
                 .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger(); //4
-        modellerPage
+        /*modellerPage
                 .openModellerPage()
-                .checkAndDeleteOfUploadedDeploy();// 3
+                .checkAndDeleteOfUploadedDeploy();*/// 3
     }
 
     @Test
