@@ -142,7 +142,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             launchInitiatorTypeOfAssignOfPerformer = $(byText("Инициатор запуска")),
             manualLaunchOfActionCheckbox = $("input.formly-checkbox__control"),
             useGeneralRuleForCalculatingDeadlinesCheckbox = $("input.formly-checkbox__control", 1),
-            addOrChangeProcessButton = $(byText("Добавить/изменить процесс")),
+            addOrChangeProcessButton = $("button.btn-type-main"),
             addOrChangeTaskButton = $("button.btn-type-basic"),
             selectorOfActions = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
             versionOfProcess = $("label.bs-text-ex__descr"),
@@ -163,7 +163,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             titleOfCreatedDictionary = $("label[title='Справочник для автотеста']"),
             processInSearchField = $("div.selector-parameters-item__item[title='Процесс для автотестов']"),
             procFieldInAddedElement = $("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
+            filtrationModalWindow = $("bsc-ui-column-context-menu.columnContextMenu"),
             loadingIndicator = $("div.edit__main div.loading-indicator"),
+            cancelButton = $x("//button[contains(text(), 'Отмена')]"),
             welcomeMessage = $("h1.home__title");
     private static final ElementsCollection
             stackOfCreatedProcess = $$("div[title='Процесс для автотестов']"),
@@ -172,6 +174,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             tasksGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_9']"),
             descriptionsOfCreatedTasksInDict = $$x("//div[contains(text(), 'FromAutotest')]"),
             nameOfCreatedProcessInDict = $$x("//div[contains(text(), 'Процесс для автотестов')]"),
+            //filtrationModalWindow = $$("bsc-ui-column-context-menu.columnContextMenu"),
             typeOfDataAttribute = $$("a[title='Строка']"),
             stackOfAddedElements = $$("div[title='Новый элемент']"),
             closeTabButton = $$("button.tabs__item__cross");
@@ -516,7 +519,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Выбрать в поле 'Связанная ГУ/ГФ' значение 'Госфункция'")
     public NavigatorPage enterAssociatedGuGfField() {
         associatedGuGfField.click();
-        chooseAssociatedGuGf.click();
+        chooseAssociatedGuGf.shouldBe(visible).click();
         return this;
     }
 
@@ -598,7 +601,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Добавить/изменить процесс' для создания возможности")
     public NavigatorPage clickAddingChangeProcessButton() {
-        addOrChangeProcessButton.click();
+        addOrChangeProcessButton.scrollTo().shouldHave(attribute("disabled"), ofSeconds(10)).click();
         return this;
     }
 
@@ -655,8 +658,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage deleteCreatedGf() {
         while (navigatorCdp2Steps.checkCreatedGfInDictionary(SC_OK)) {
             while (nameOfCreatedGfInDict.exists()) {
-                nameOfCreatedGfInDict.click();
-                buttonDeleteElement.click();
+                nameOfCreatedGfInDict.should(visible, ofSeconds(5)).doubleClick();
+                buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
                 buttonConfirmDeleteElement.click();
                 buttonSaveChangeOfDict.click();
             }
@@ -760,7 +763,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Добавить элемент'")
     public NavigatorPage clickAddElementButton() {
-        addElementButton.click();
+        addElementButton.shouldNotHave(attribute("disabled"), ofSeconds(5)).click();
         return this;
     }
 
@@ -789,7 +792,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Добавление элемента в таблицу справочника 'DICT_OPPORTUNITY_autorun_trigger'")
     public NavigatorPage addElementInTableOfDictOpportunityAutorunTrigger() {
         clickAddElementButton();
-        procFieldInAddedElement.doubleClick();
+        procFieldInAddedElement.shouldBe(visible).doubleClick();
         searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
         processInSearchField.shouldBe(visible).click();
         buttonSaveChangeOfDict.click();
@@ -854,7 +857,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getDescriptionOfCreatedTask());
         boolean isPresent;
         try {
-            descriptionsOfCreatedTasksInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(5));
+            descriptionsOfCreatedTasksInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(3));
             isPresent = true;
         } catch (AssertionError e) {
             isPresent = false;
@@ -870,14 +873,24 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Удаление добавленных записей задач из справочника 'DICT_BP_TASKS'")
     public NavigatorPage deleteCreatedTaskRecordsInTableOfDictBPTasks() {
         loadingIndicator.shouldNotBe(visible, ofSeconds(10));
-        cellOfDescriptionOfCreatedTasksInDict.should(visible, ofSeconds(5)).click();
-        buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
-        buttonConfirmDeleteElement.click();
-        buttonSaveChangeOfDict.click();
-        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
-        refreshOfDictButton.shouldBe(visible).click();
-        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
-        checkAndDeleteAddedTaskRecordsInTableOfDictBPTasks();
+        boolean isPresent;
+        try {
+            cellOfDescriptionOfCreatedTasksInDict.should(visible, ofSeconds(3)).shouldHave(text(valuesOfProcess.getDescriptionOfCreatedTask()));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            if(!canClick(cellOfDescriptionOfCreatedTasksInDict)){checkFiltrationModalWindowStillExist();}
+            cellOfDescriptionOfCreatedTasksInDict.click();
+            buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            buttonConfirmDeleteElement.click();
+            buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            checkAndDeleteAddedTaskRecordsInTableOfDictBPTasks();
+        }
         return this;
     }
 
@@ -888,7 +901,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
         boolean isPresent;
         try {
-            nameOfCreatedProcessInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(5));
+            nameOfCreatedProcessInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(3));
             isPresent = true;
         } catch (AssertionError e) {
             isPresent = false;
@@ -903,15 +916,25 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Удаление добавленных записей задач из справочника 'DICT_ProcessInstances'")
     public NavigatorPage deleteCreatedProcessRecordsInTableOfDictProcessInstances() {
-        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
-        cellOfDescriptionOfCreatedTasksInDict.should(visible, ofSeconds(5)).click();
-        buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
-        buttonConfirmDeleteElement.click();
-        buttonSaveChangeOfDict.click();
-        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
-        refreshOfDictButton.shouldBe(visible).click();
-        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
-        checkAndDeleteAddedRecordsInTableOfDictProcessInstances();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        boolean isPresent;
+        try {
+            cellOfDescriptionOfCreatedTasksInDict.should(visible, ofSeconds(3)).shouldHave(text(valuesOfProcess.getNameOfProcess()));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            if(!canClick(cellOfDescriptionOfCreatedTasksInDict)){checkFiltrationModalWindowStillExist();}
+            cellOfDescriptionOfCreatedTasksInDict.click();
+            buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            buttonConfirmDeleteElement.click();
+            buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            checkAndDeleteAddedRecordsInTableOfDictProcessInstances();
+        }
         return this;
     }
 
@@ -922,7 +945,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
         boolean isPresent;
         try {
-            nameOfCreatedProcessInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(5));
+            nameOfCreatedProcessInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(3));
             isPresent = true;
         } catch (AssertionError e) {
             isPresent = false;
@@ -941,7 +964,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
         boolean isPresent;
         try {
-            nameOfCreatedProcessInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(5));
+            nameOfCreatedProcessInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(3));
             isPresent = true;
         } catch (AssertionError e) {
             isPresent = false;
@@ -955,30 +978,75 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
     @Step("Удаление добавленных записей бизнес процессов из справочника 'DICT_BP'")
     public NavigatorPage deleteCreatedBusinessProcessRecordsInTableOfDictBusinessProcess() {
-        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
-        cellOfNameOfCreatedBPInDict.should(visible, ofSeconds(5)).click();
-        buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
-        buttonConfirmDeleteElement.click();
-        buttonSaveChangeOfDict.click();
-        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
-        refreshOfDictButton.shouldBe(visible).click();
-        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
-        checkAndDeleteAddedProcessInTableOfDictBusinessProcess();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        boolean isPresent;
+        try {
+            cellOfNameOfCreatedBPInDict.should(visible, ofSeconds(3)).shouldHave(text(valuesOfProcess.getNameOfProcess()));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            if(!canClick(cellOfNameOfCreatedBPInDict)){checkFiltrationModalWindowStillExist();}
+            cellOfNameOfCreatedBPInDict.click();
+            buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            buttonConfirmDeleteElement.click();
+            buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            checkAndDeleteAddedProcessInTableOfDictBusinessProcess();
+            }
         return this;
     }
 
     @Step("Удаление добавленных записей задач из справочника 'DICT_OPPORTUNITY_autorun_trigger'")
     public NavigatorPage deleteCreatedProcessRecordsInTableOfDictOpportunityAutorunTrigger() {
-        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
-        cellOfProcOfCreatedProcessInDict.should(visible, ofSeconds(5)).click();
-        buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
-        buttonConfirmDeleteElement.click();
-        buttonSaveChangeOfDict.click();
-        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
-        refreshOfDictButton.shouldBe(visible).click();
-        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
-        checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        boolean isPresent;
+        try {
+            cellOfProcOfCreatedProcessInDict.should(visible, ofSeconds(3)).shouldHave(text(valuesOfProcess.getNameOfProcess()));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            if(!canClick(cellOfProcOfCreatedProcessInDict)){checkFiltrationModalWindowStillExist();}
+            cellOfProcOfCreatedProcessInDict.click();
+            buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            buttonConfirmDeleteElement.click();
+            buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger();
+            }
         return this;
+    }
+    public NavigatorPage checkFiltrationModalWindowStillExist() {
+        boolean isExist;
+        try {
+            filtrationModalWindow.should(visible, ofSeconds(2)).shouldHave(text("Сбросить"));
+            isExist = true;
+        } catch (AssertionError e) {
+            isExist = false;
+        }
+        if (isExist) {
+            cancelButton.click();
+        }
+        return this;
+    }
+
+    public boolean canClick(SelenideElement element) {
+        boolean isDisplayed = element.isDisplayed();
+        Boolean result = executeJavaScript(
+                "const rect = arguments[0].getBoundingClientRect();" +
+                        "const centerX = rect.x + rect.width/2;" +
+                        "const centerY = rect.y + rect.height/2;" +
+                        "const el = document.elementFromPoint(centerX, centerY);" +
+                        "return arguments[0] === el || arguments[0].contains(el);",
+                element
+        );
+        return isDisplayed && Boolean.TRUE.equals(result);
     }
 
 

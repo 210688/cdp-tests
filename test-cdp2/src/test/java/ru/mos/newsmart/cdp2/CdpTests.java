@@ -253,7 +253,8 @@ public class CdpTests extends Cdp2TestBase {
                 .closeCurrentDictTabInNavigator()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS))
                 .openDictInSearchResult(String.valueOf(DICT_BP))
-                .checkAndDeleteAddedProcessInTableOfDictBusinessProcess();;
+                .checkAndDeleteAddedProcessInTableOfDictBusinessProcess()
+                .closeCurrentDictTabInNavigator();
         modellerPage
                 .openModellerPage()
                 .uploadDiagramInModeller()
@@ -270,7 +271,8 @@ public class CdpTests extends Cdp2TestBase {
                 .openNavigatorSearch()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION))
                 .openDictInSearchResult(String.valueOf(DICT_GF))
-                .checkAndDeleteDictGfInForCreatedGf();
+                .checkAndDeleteDictGfInForCreatedGf()
+                .closeCurrentDictTabInNavigator();
         formAddingGfPage
                 .openFormAddingGfPage()
                 .shouldVisibleFormAddingGf()

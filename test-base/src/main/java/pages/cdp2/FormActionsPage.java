@@ -21,14 +21,14 @@ public class FormActionsPage {
     public ValuesOfCreatedProcessFields valuesOfProcess = new ValuesOfCreatedProcessFields();
     private static final SelenideElement
             registersBlock = $(".ag-center-cols-clipper"),
-            favouriteRegistersBlockOfActionsPage = $((".ag-center-cols-clipper"), 1),
+            //favouriteRegistersBlockOfActionsPage = $((".ag-center-cols-clipper"), 1),
             allActionsButton = $(byText("Все возможности")),
             sidebarButtonGovermentServiceAndFunctions = $(byText("Госуслуги и функции")),
             sidebarButtonToActions = $(byText("Возможности")),
             titleOfActionsPage = $("h3.bs-text-ex__h3"),
             fav = $("div.checked"),
             notFav = $("div.cell-check:not(.checked)"),
-            favouriteActionsFormFavoriteActionsPage = favouriteRegistersBlockOfActionsPage.$("div.checked"),
+            //favouriteActionsFormFavoriteActionsPage = favouriteRegistersBlockOfActionsPage.get(1).$("div.checked"),
             filterFieldInput = $("input.formly-input-text__control"),
             favoritesButton = $(byText("Избранное")),
             anyActionInRegister = $("div.hyperlinkCell"),
@@ -51,6 +51,7 @@ public class FormActionsPage {
             runningActionRegisterTable = $("div.ag-center-cols-clipper"),
             confirmFiltrationButton = $("button.btn-type-main");
     private static final ElementsCollection
+            favouriteRegistersBlockOfActionsPage = $$(".ag-center-cols-clipper"),
             stackOfFav = $$("div.checked");
 
     @Step("Открыть страницу \"Возможности\"")
@@ -119,13 +120,17 @@ public class FormActionsPage {
     @Step("Получаем количество избранных возможностей пользователя на форме \"Избранное\"")
     public int countFavouriteFormFavoriteActionsPage() {
         allActionsButton.shouldBe(visible, ofSeconds(5));
-        favouriteActionsFormFavoriteActionsPage.shouldBe(visible, ofSeconds(5));
-        int countFavActions = countFavouriteInBlock(favouriteRegistersBlockOfActionsPage, "div.checked");
+        //favouriteActionsFormFavoriteActionsPage.shouldBe(visible, ofSeconds(5));
+        favouriteRegistersBlockOfActionsPage.get(1).shouldBe(visible, ofSeconds(5));
+        int countFavActions = countFavouriteInChosenBlock(favouriteRegistersBlockOfActionsPage, "div.checked");
         return countFavActions;
     }
 
     public int countFavouriteInBlock(SelenideElement block, String favourite) {
         return block.$$(favourite).size();
+    }
+    public int countFavouriteInChosenBlock(ElementsCollection block, String favourite) {
+        return block.get(1).$$(favourite).size();
     }
 
     @Step("Открыть созданную возможность в реестре 'Возможности'")
