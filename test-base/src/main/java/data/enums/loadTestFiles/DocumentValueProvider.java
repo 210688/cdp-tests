@@ -539,7 +539,7 @@ public class DocumentValueProvider {
         preProdValues.put("DSSSIGN_API_V1_ADMIN_RESPONSE", "filesForTests/dssign/admin_v1/admin_provider/preprod/response.json");
         preProdValues.put("FILESTORE_V2_FOLDER_REQUEST", "filesForTests/filestore/v2_folder_attributes/request.json");
         preProdValues.put("FILESTORE_V2_FOLDER_RESPONSE", "filesForTests/filestore/v2_folder_attributes/response/preprod/response.json");
-        preProdValues.put("FILESTORE_V2_FOLDER_ID", "fafd67c8-6a3a-420c-bbe6-7dd8d83ffd59");
+        preProdValues.put("FILESTORE_V2_FOLDER_ID", "13864232-e0d7-47ee-83fc-128920360f06");
         preProdValues.put("ADDRESSES_IMPORTER_ADDRESS_RESPONSE", "TSNMO");
         preProdValues.put("MDM_API_V1_NSI_DICT_INCREMENT_REQUEST", "filesForTests/mdm/mdm_increment/request.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_INCREMENT_RESPONSE", "filesForTests/mdm/mdm_increment/response/preprod/response.json");
@@ -847,7 +847,7 @@ public class DocumentValueProvider {
         preProdValues.put("MANAGEMENT_LOG_RESPONSE", "filesForTests/management/management_log/preprod/response.json");
         preProdValues.put("ADDRESSES_LAND_ID", "0497ab36-5936-4bc2-99ef-f9b2be51c621");
         preProdValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/preprod/response.json");
-        preProdValues.put("MDM_EDIT_DATA_USER_ENDPOINT", "uid=auth_autotest_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
+        preProdValues.put("MDM_EDIT_DATA_USER_ENDPOINT", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
         preProdValues.put("USER_DN", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
         preProdValues.put("BPM_BP_DEFINITIONS_ID", "110039");
         preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_CODE", "340");

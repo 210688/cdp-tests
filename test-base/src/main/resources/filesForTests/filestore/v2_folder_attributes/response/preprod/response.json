@@ -1,8 +1,8 @@
 {
-  "id": "fafd67c8-6a3a-420c-bbe6-7dd8d83ffd59",
-  "parentId": "5c4c3cff-2418-4e71-a41e-e24a8cc9311a",
-  "path": "/ИС ОАСИ (predprod)/name/971e5a0e-df37-4f56-872a-354ffa243e00",
-  "name": "971e5a0e-df37-4f56-872a-354ffa243e00",
+  "id": "13864232-e0d7-47ee-83fc-128920360f06",
+  "parentId": "4e6371d4-67d5-4061-9531-c1fa0bbb9739",
+  "path": "/ИС АВТОТЕСТ (predprod)/all",
+  "name": "all",
   "attrs": {
     "folderTypeID": "string!",
     "folderEntityID": "string!",
