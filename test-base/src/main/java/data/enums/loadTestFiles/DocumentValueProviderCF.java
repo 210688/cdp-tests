@@ -39,9 +39,10 @@ public class DocumentValueProviderCF {
         preprodCdpV2Values.put("USER_INFO_BY_ID", "filesForTests/constructor_form/userInfoById/preprodCdp2/userInfo.json");
         preprodCdpV2Values.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/addConnectionExternalDictionaryShablon.json");
         preprodCdpV2Values.put("USER_ROLES", "filesForTests/constructor_form/user_roles_from_user.json");
-        preprodCdpV2Values.put("VALIDATE_SCHEMA", "filesForTests/constructor_form/validate_schema.json");
-        preprodCdpV2Values.put("VALIDATE_SCHEMA_REPORT", "filesForTests/constructor_form/validate_schema_report.json");
-        preprodCdpV2Values.put("VALIDATE_SCHEMA_COMPOSITE_FILTER", "filesForTests/constructor_form/validate_schema_composite filters.json");
+        preprodCdpV2Values.put("VALIDATE_SCHEMA", "filesForTests/constructor_form/preprod/validate_schema.json");
+        preprodCdpV2Values.put("VALIDATE_SCHEMA_REPORT", "filesForTests/constructor_form/preprod/validate_schema_report.json");
+        preprodCdpV2Values.put("VALIDATE_SCHEMA_COMPOSITE_FILTER", "filesForTests/constructor_form/preprod/validate_schema_composite filters.json");
+        preprodCdpV2Values.put("VALIDATE_SCHEMA_CHANGE_REPORT", "filesForTests/constructor_form/preprod/report_change_schema.json");
         documentValuesMap.put("PREPRODCDPV2", preprodCdpV2Values);
 
         Map<String, String> prodCdpV2Values = new HashMap<>();
@@ -51,6 +52,10 @@ public class DocumentValueProviderCF {
         prodCdpV2Values.put("MODEL_REPORT_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectReport.json");
         prodCdpV2Values.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/addConnectionExternalDictionaryShablon.json");
         prodCdpV2Values.put("USER_ROLES", "filesForTests/constructor_form/user_roles_from_user.json");
+        prodCdpV2Values.put("VALIDATE_SCHEMA", "filesForTests/constructor_form/prod/validate_schema.json");
+        prodCdpV2Values.put("VALIDATE_SCHEMA_REPORT", "filesForTests/constructor_form/prod/validate_schema_report.json");
+        prodCdpV2Values.put("VALIDATE_SCHEMA_COMPOSITE_FILTER", "filesForTests/constructor_form/prod/validate_schema_composite filters.json");
+        prodCdpV2Values.put("VALIDATE_SCHEMA_CHANGE_REPORT", "filesForTests/constructor_form/prod/report_change_schema.json");
         documentValuesMap.put("PRODCDPV2", prodCdpV2Values);
 
 

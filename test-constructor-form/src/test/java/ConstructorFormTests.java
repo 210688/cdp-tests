@@ -329,4 +329,19 @@ public class ConstructorFormTests {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_COMPOSITE_FILTER",200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
     }
+
+    @Test
+    @AllureId("20840")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения отчета")
+    @Component("Составные фильтры")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Валидация")
+    @Description("Проверить получение успешной валидации при отправке схемы c изменённым отчетом")
+    void checkValidationSchemaChangeReportTest() {
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_CHANGE_REPORT",200);
+        checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
+    }
 }
