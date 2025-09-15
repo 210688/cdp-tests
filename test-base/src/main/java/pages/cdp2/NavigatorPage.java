@@ -601,13 +601,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Добавить/изменить процесс' для создания возможности")
     public NavigatorPage clickAddingChangeProcessButton() {
-        addOrChangeProcessButton.scrollTo().shouldHave(attribute("disabled"), ofSeconds(10)).click();
+        addOrChangeProcessButton.shouldNotBe(disabled, ofSeconds(10)).click();
         return this;
     }
 
     @Step("Нажать на кнопку 'Добавить/изменить задачу' для создания задачи")
     public NavigatorPage clickAddOrChangeTaskButton() {
-        addOrChangeTaskButton.shouldHave(attribute("disabled"), ofSeconds(10));
+        addOrChangeTaskButton.shouldNotBe(disabled, ofSeconds(10));
         addOrChangeTaskButton.click();
         return this;
     }
