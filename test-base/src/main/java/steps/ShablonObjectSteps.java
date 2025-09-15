@@ -6,8 +6,7 @@ import io.restassured.response.Response;
 import java.io.IOException;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
-import static data.endpoints.ConstructorFormEndpoint.SAVE_OBJECT_MODEL_DICTIONARY;
-import static data.endpoints.ConstructorFormEndpoint.SAVE_OBJECT_MODEL_FORM;
+import static data.endpoints.ConstructorFormEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -16,7 +15,7 @@ import static utils.FileUtils.readStringFromFile;
 
 public class ShablonObjectSteps {
 
-    public static void saveModelDictionary(String dictId, String code, int httpStatusCode) {
+    public static void createModelDictionary(String dictId, String code, int httpStatusCode) {
         step(format("Создать модель тестового справочника c dictId=%s", dictId), () -> {
             try {
                 String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
@@ -25,6 +24,34 @@ public class ShablonObjectSteps {
                 String filledJson = template
                         .replace("{{code}}", code)
                         .replace("{{dictId}}", dictId);
+
+                new ObjectMapper().readTree(filledJson);
+
+                Response response = givenServiceUserCdpV2()
+                        .body(filledJson)
+                        .post(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+
+    public static void createModelReport(String reportId, String code, int httpStatusCode) {
+        step(format("Создать модель тестового отчета c reportId=%s", reportId), () -> {
+            try {
+                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithValue(reportId);
+                String template = readStringFromFile(getDocumentValueCF("MODEL_REPORT_SHABLON"));
+
+                String filledJson = template
+                        .replace("{{code}}", code)
+                        .replace("{{reportId}}", reportId);
 
                 new ObjectMapper().readTree(filledJson);
 
@@ -72,8 +99,6 @@ public class ShablonObjectSteps {
                     }
                 });
     }
-
-
 
     public static void saveModelForm(String formId, String code, String objectVersion, int httpStatusCode) {
         step("Сохранить модель тестовой формы", () -> {

@@ -645,7 +645,18 @@ public class MdmTests {
         Response response = UsersCountApiSteps.getGroupsForMultipleUsersAsAnAssociativeArray(SC_OK);
         checkJsonEquality("Проверить, что получаем группы по нескольким пользователям в виде ассоциативного массива",
                 expectedResponse, response);
+    }
 
+    @Test
+    @AllureId("23984")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+    @DisplayName("Получить все элементы справочника в версии 2")
+    @Description("Проверить, что получаем все элементы справочника в версии 2")
+    void getAllDirectoryItemsInVersionTwo() {
+        UsersCountApiSteps.getAllDirectoryItemsInVersionTwo("autotests24", SC_OK);
     }
 }
 
