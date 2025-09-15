@@ -10,7 +10,7 @@
           "forceAddVirtualElement": false,
           "groupingMethod": "Default",
           "virtualElements": [],
-          "dictionaryId": 3574,
+          "dictionaryId": 3587,
           "filter": {
             "value": null,
             "skipIfValueNull": true,
@@ -49,7 +49,7 @@
         {
           "dictionaryAttributes": [
             {
-              "dictionaryId": 3574,
+              "dictionaryId": 3587,
               "attribute": {
                 "discriminator": "OwnAttributeDefinitionDto",
                 "id": 1
@@ -99,7 +99,7 @@
         {
           "dictionaryAttributes": [
             {
-              "dictionaryId": 3574,
+              "dictionaryId": 3587,
               "attribute": {
                 "discriminator": "OwnAttributeDefinitionDto",
                 "id": 2
@@ -149,7 +149,7 @@
         {
           "dictionaryAttributes": [
             {
-              "dictionaryId": 3574,
+              "dictionaryId": 3587,
               "attribute": {
                 "discriminator": "OwnAttributeDefinitionDto",
                 "id": 3
@@ -199,7 +199,7 @@
         {
           "dictionaryAttributes": [
             {
-              "dictionaryId": 3574,
+              "dictionaryId": 3587,
               "attribute": {
                 "discriminator": "OwnAttributeDefinitionDto",
                 "id": 4
@@ -259,9 +259,9 @@
     "formulas": [],
     "parameters": [
       {
-        "dictionaryId": 3574,
+        "dictionaryId": 3587,
         "options": {
-          "dictionaryId": 3574
+          "dictionaryId": 3587
         },
         "discriminator": "DictionaryParameterDto",
         "defaultValue": [],
@@ -384,8 +384,8 @@
         }
       ]
     },
-    "code": "validation_autoDictionary",
-    "id": 3103,
-    "name": "Справочник для проверки валидации"
+    "code": "Report_autoDictionary_saved_as",
+    "id": 3591,
+    "name": "Справочник из автотеста сохраненный как"
   }
 }
