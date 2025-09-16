@@ -68,6 +68,7 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(USER_INFO_BY_ID.getUrlWithValue(userIdentificator))
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(UserInfoByUserId.class);
@@ -336,6 +337,7 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

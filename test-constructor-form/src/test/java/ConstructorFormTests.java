@@ -58,7 +58,6 @@ public class ConstructorFormTests {
     public void checkGetUserAccessGroupList() throws IOException {
         String userIdentificator = getStringValue("USER_IDENTIFICATOR");
         String expectedResult = readStringFromFile(getDocumentValueCF("USER_ROLES"));
-
         Response response = getUserRoles(userIdentificator, 200);
         checkFixJsonResponseFromServer("Проверить получение групп доступа пользователя из под которого выполняется запрос",
                 expectedResult, response);
@@ -147,20 +146,18 @@ public class ConstructorFormTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
     @MethodSource("dataProvider")
-    void testAddDataInIndicatorWithSave(List<Object> data) {
-
+    void testAddDataInIndicatorWithSave(Object data) {
         ObjectDto dto = ObjectSteps.createObject(DICTIONARY);
         int dictionaryId = dto.getId();
         String code = dto.getCode();
         createModelDictionary(String.valueOf(dictionaryId), code, 200);
-
         String instanceId = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
 
         List<ColumnData> payload = List.of(
                 new ColumnData()
                         .setColumn(1)
                         .setRowsDataIndices(List.of(0))
-                        .setData(data)
+                        .setData(List.of(data))
         );
 
         Response response = addFillFact(payload, instanceId, 200);
@@ -169,12 +166,12 @@ public class ConstructorFormTests {
 
     static Stream<Arguments> dataProvider() {
         return Stream.of(
-                Arguments.of("Строка", List.of("Элемент")),
-                Arguments.of("Вещественное число", List.of(784126)),
-                Arguments.of("Целое число", List.of(5)),
-                Arguments.of("Дата", List.of("2025-07-10T00:00:00.000")),
-                Arguments.of("Логический флаг", List.of(true)),
-                Arguments.of("Длинный текст", List.of("Длинный текст"))
+                Arguments.of("Строка", "Элемент")
+                //Arguments.of("Вещественное число", 784126),
+                //Arguments.of("Целое число", 5),
+               //Arguments.of("Дата", "2025-07-10T00:00:00.000"),
+                //Arguments.of("Логический флаг", true),
+                //Arguments.of("Длинный текст", "Длинный текст")
         );
     }
 

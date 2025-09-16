@@ -95,8 +95,8 @@ public enum ConstructorFormEndpoint {
             STAGE, "engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s",
             PREPROD, "engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s",
             PROD, "prod/values/%s",
-            PREPRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s",
-            PRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"
+            PREPRODCDPV2, "engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s",
+            PRODCDPV2, "engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s"
     )),
 
     DOWNLOAD_FILE_ENDPOINT(Map.of(
