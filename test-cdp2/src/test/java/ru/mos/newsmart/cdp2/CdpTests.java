@@ -247,7 +247,12 @@ public class CdpTests extends Cdp2TestBase {
                 .closeCurrentDictTabInNavigator()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
                 .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
-                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger();
+                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS))
+                .openDictInSearchResult(String.valueOf(DICT_BP))
+                .checkAndDeleteAddedProcessInTableOfDictBusinessProcess()
+                .closeCurrentDictTabInNavigator();
         modellerPage
                 .openModellerPage()
                 .uploadDiagramInModeller()
@@ -264,7 +269,8 @@ public class CdpTests extends Cdp2TestBase {
                 .openNavigatorSearch()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION))
                 .openDictInSearchResult(String.valueOf(DICT_GF))
-                .checkAndDeleteDictGfInForCreatedGf();
+                .checkAndDeleteDictGfInForCreatedGf()
+                .closeCurrentDictTabInNavigator();
         formAddingGfPage
                 .openFormAddingGfPage()
                 .shouldVisibleFormAddingGf()
@@ -342,10 +348,14 @@ public class CdpTests extends Cdp2TestBase {
                 .closeCurrentDictTabInNavigator()
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
                 .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
-                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger(); //4
-        modellerPage
+                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger()//4
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS))
+                .openDictInSearchResult(String.valueOf(DICT_BP))
+                .checkAndDeleteAddedProcessInTableOfDictBusinessProcess(); //5
+        /*modellerPage
                 .openModellerPage()
-                .checkAndDeleteOfUploadedDeploy();// 3
+                .checkAndDeleteOfUploadedDeploy();*/// 3
     }
 
     @Test

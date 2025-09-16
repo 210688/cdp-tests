@@ -7,6 +7,7 @@ public enum NavigatorPageCdp2 {
     DICTIONARY_OF_GOVERNMENT_FUNCTION("DICT_GF"),
     EXT_DICTIONARY_DEFINITIONS("EXTDICT_Definitions"),
     DICTIONARY_OF_BUSINESS_PROCESS_TASKS("DICT_BP_TASKS"),
+    DICTIONARY_OF_BUSINESS_PROCESS("DICT_BP"),
     DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER("DICT_OPPORTUNITY_autorun_trigger"),
     DICTIONARY_PROCESS_INSTANCES("DICT_ProcessInstances"),
     FORM_ADDING_OPP("FORM_ADDIDNG_OPP"),
@@ -16,6 +17,8 @@ public enum NavigatorPageCdp2 {
     EXTDICT_DEFINITIONS("Definitions"),
     DICT_OPPORTUNITY_AUTORUN_TRIGGER("Справочник-триггер"),
     DICT_ProcessInstances("Статусы экземпляров возможностей"),
+    DICT_BP_TASKS("Статусы задач"),
+    DICT_BP("Реестр возможностей"),
     NAME_OF_DICT("Справочник для автотеста"),
     DRAGGED_ATTRIBUTE_IDENTIFIER("Справочник для автотеста.Идентификатор"),
     ATTRIBUTE_IDENTIFIER("Идентификатор"),
@@ -32,8 +35,7 @@ public enum NavigatorPageCdp2 {
     THIRD_ELEMENT_ID("3"),
     NAME_OF_PARAMETER("Идентификатор"),
     TYPE_OF_PARAMETER("Строка"),
-    NAME_OF_REPORT("Отчет для автотеста"),
-    DICT_BP_TASKS("Статусы задач");
+    NAME_OF_REPORT("Отчет для автотеста");
 
     private final String value;
 
