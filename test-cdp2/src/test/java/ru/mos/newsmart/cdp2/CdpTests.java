@@ -210,7 +210,7 @@ public class CdpTests extends Cdp2TestBase {
     }
     @Test
     @AllureId("28747")
-    //@Disabled
+    @Disabled
     @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
     @Comment("Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
     @Owner("Kozlov")
