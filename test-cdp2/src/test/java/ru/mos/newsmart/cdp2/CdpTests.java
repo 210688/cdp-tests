@@ -5,12 +5,12 @@ import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import utils.testBase.Cdp2TestBase;
 
+import static data.enums.ModellerPageCdp2.NAME_OF_DICT;
+import static data.enums.ModellerPageCdp2.NAME_OF_FOLDER;
+import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -89,6 +89,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser();
+        navigatorPage
+                .preCheckAndDeleteDictGuInForCreatedGu();
         formAddingGuPage
                 .openFormAddingGuPage()
                 .shouldVisibleFormAddingGu()
@@ -121,8 +123,8 @@ public class CdpTests extends Cdp2TestBase {
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .searchOfDictGuInTree()
-                .openOfDictGuInSearchResult()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_SERVICE))
+                .openDictInSearchResult(String.valueOf(DICT_GU))
                 .checkAndDeleteDictGuInForCreatedGu();
         navigatorCdp2Steps
                 .checkGuIsAbsentInDictionary(SC_OK);
@@ -141,6 +143,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser();
+        navigatorPage
+                .preCheckAndDeleteDictGfInForCreatedGf();
         formAddingGfPage
                 .openFormAddingGfPage()
                 .shouldVisibleFormAddingGf()
@@ -173,8 +177,8 @@ public class CdpTests extends Cdp2TestBase {
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .searchOfDictGfInTree()
-                .openOfDictGfInSearchResult()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION))
+                .openDictInSearchResult(String.valueOf(DICT_GF))
                 .checkAndDeleteDictGfInForCreatedGf();
         navigatorCdp2Steps
                 .checkGfIsAbsentInDictionary(SC_OK);
@@ -203,5 +207,192 @@ public class CdpTests extends Cdp2TestBase {
                 .compareActualCounterOfFavouriteRegisterBlock()
                 .backToMainPage()
                 .compareActualCounterOfFavouriteActionsBlock();
+    }
+    @Test
+    @AllureId("28747")
+    @Disabled
+    @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
+    @Comment("Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName(" Проверка функциональности раздела Возможности")
+    @Description("Проверка отображения элементов интерфейса, работоспособности раздела, создание, запуск и редактирование возможности")
+    void checkTheFunctionalityOfActionSection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openFormActionsPage()
+                .checkExistElements()
+                .checkTheRedirectOfActionHyperlink()
+                .checkFiltrationByActionNameField()
+                .checkAddingActionInFavourites();
+        mainPage
+                .backToMainPage()
+                .compareActualCounterOfFavouriteActionsBlock()
+                .backToMainPage()
+                .removeFavouriteActionFromBlock();
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
+                .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
+                .checkAndDeleteAddedTaskRecordsInTableOfDictBPTasks()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_PROCESS_INSTANCES))
+                .openDictInSearchResult(String.valueOf(DICT_ProcessInstances))
+                .checkAndDeleteAddedRecordsInTableOfDictProcessInstances()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
+                .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
+                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS))
+                .openDictInSearchResult(String.valueOf(DICT_BP))
+                .checkAndDeleteAddedProcessInTableOfDictBusinessProcess()
+                .closeCurrentDictTabInNavigator();
+        modellerPage
+                .openModellerPage()
+                .uploadDiagramInModeller()
+                .checkUploadingDiagrammInModeller()
+                .fillingRequiredFieldElementDescriptionForProcess()
+                .changeRequiredFieldNameForProcess()
+                .clickDeployDiagramButton()
+                .enterDeployName()
+                .clickDeployButton()
+                .getDeployId();
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION))
+                .openDictInSearchResult(String.valueOf(DICT_GF))
+                .checkAndDeleteDictGfInForCreatedGf()
+                .closeCurrentDictTabInNavigator();
+        formAddingGfPage
+                .openFormAddingGfPage()
+                .shouldVisibleFormAddingGf()
+                .createTestGf()
+                .checkOfCreateGf()
+                .getListOfNameGfInDictionary(SC_OK);
+        formGfRegisterPage
+                .openFormGfRegisterPage()
+                .shouldVisibleFormGfRegister()
+                .shouldExistCreatedGf()
+                .openCreatedGf()
+                .shouldVisibleTitleOfCreatedGf()
+                .checkOfCreatedGfFields();
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(EXT_DICTIONARY_DEFINITIONS))
+                .openDictInSearchResult(String.valueOf(EXTDICT_DEFINITIONS))
+                .checkExistCreatedDeployById()
+                .backOnNavigatorSearchPage()
+                .searchInNavigatorTree(String.valueOf(FORM_ADDING_OPP))
+                .openDictInSearchResult(String.valueOf(FORM_ADDING_OPP_NAME))
+                .shouldVisibleFormAddingOpp()
+                .createTestProcess()
+                .checkOfCreateAction()
+                .createFirstTask()
+                .checkOfCreateFirstTask()
+                .createSecondTask()
+                .checkOfCreateSecondTask()
+                .checkExistButtonOfCompleteThePublicationProcess()
+                .clickOpenAppButton();
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openCreatedActionInActionsPage()
+                .shouldVisibleTitleOfCreatedAction()
+                .checkOfCreatedActionFields()
+                .clickLaunchButton()
+                .openCreatedActionInActionsPage()
+                .clickLaunchHistoryButton()
+                .clickRegistryOfRunningActionsButton()
+                .checkTableHasRecordOfRunningAction()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
+                .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
+                .checkExistCreatedTasks()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
+                .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
+                .checkTheBindingOfTaskInstanceCode()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_PROCESS_INSTANCES))
+                .openDictInSearchResult(String.valueOf(DICT_ProcessInstances))
+                .checkExistTwoAddedRecordsInTableOfDictProcessInstances()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
+                .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
+                .checkExistAddedTaskRecordsInTableOfDictBPTasks()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION))
+                .openDictInSearchResult(String.valueOf(DICT_GF))
+                .checkAndDeleteDictGfInForCreatedGf()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS_TASKS))
+                .openDictInSearchResult(String.valueOf(DICT_BP_TASKS))
+                .checkAndDeleteAddedTaskRecordsInTableOfDictBPTasks() //1
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_PROCESS_INSTANCES))
+                .openDictInSearchResult(String.valueOf(DICT_ProcessInstances))
+                .checkAndDeleteAddedRecordsInTableOfDictProcessInstances() //2
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_OPPORTUNITY_AUTORUN_TRIGGER))
+                .openDictInSearchResult(String.valueOf(DICT_OPPORTUNITY_AUTORUN_TRIGGER))
+                .checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger()//4
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS))
+                .openDictInSearchResult(String.valueOf(DICT_BP))
+                .checkAndDeleteAddedProcessInTableOfDictBusinessProcess(); //5
+        /*modellerPage
+                .openModellerPage()
+                .checkAndDeleteOfUploadedDeploy();*/// 3
+    }
+
+    @Test
+    @AllureId("28983")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверка работоспособности справочника")
+    @Description("Проверить успешное создание справочника, возможность его поиска и редактирования")
+    void checkingTheFunctionalityOfTheDictionary() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkAndDeleteCreatedTestDictAndFolder()
+                .checkUserRole()
+                .closeRoleAndUsersTabInNavigator()
+                .createTestFolderInRootDirectory()
+                .createDictInTestFolder()
+                .openCreatedDict()
+                .clickOnConstructorButton()
+                .clickOnAddButtonThreeTimesForAddThreeElements()
+                .clickOnSaveButton()
+                .selectCellOfAddedElementAndClickOnDeleteButton()
+                .saveTheDictionary()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(NAME_OF_DICT))
+                .openDictInSearchResult(String.valueOf(NAME_OF_DICT))
+                .checkNameOfCreatedDict()
+                .closeCurrentDictTabInNavigator()
+                .checkAndDeleteCreatedTestDictAndFolder();
     }
 }

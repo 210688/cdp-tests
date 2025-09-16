@@ -67,7 +67,7 @@ public class SidebarPage {
         return this;
     }
 
-    @Step("Проверить наличие кнопки 'Фильтр' ")
+    @Step("Проверить наличие кнопки 'Избранное' ")
     public SidebarPage shouldVisibleButtonFavourites() {
         buttonFavourites.shouldHave(text("Избранное"), defaultTimeout());
         return this;
