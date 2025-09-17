@@ -1,5 +1,5 @@
 import api.steps.constructor_form.FormRegistry;
-import helpers.constructorForm.ModelHelper;
+import helpers.constructorForm.ModelHelper.DictionarySetupResult;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -21,8 +21,8 @@ import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutClea
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
-import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
 import static steps.ShablonObjectSteps.createModelDictionary;
+import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
 import static utils.RandomUtils.generateRandomString;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
@@ -41,7 +41,7 @@ public class CreateDictionaryTests {
     @DisplayName("Добавить строки в справочник")
     @Description("Проверить, что в справочник добавляются строки")
     void checkCreateAndDeleteElementDictionaryTest(FormRegistry formRegistry) {
-        ModelHelper.DictionarySetupResult result = setupTestDictionaryWithCleanup(formRegistry);
+        DictionarySetupResult result = setupTestDictionaryWithCleanup(formRegistry);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
         addElementToDictionary(String.valueOf(dictionaryId), model, 200);
@@ -62,7 +62,7 @@ public class CreateDictionaryTests {
     @DisplayName("Добавить и удалить элементы тестового справочника")
     @Description("Проверить, добавления и последующее удаление элементов в тестовом справочнике")
     void checkCreateAndCheckDeleteElementDictionaryTest(FormRegistry formRegistry) {
-        ModelHelper.DictionarySetupResult result = setupTestDictionaryWithCleanup(formRegistry);
+        DictionarySetupResult result = setupTestDictionaryWithCleanup(formRegistry);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
         addElementToDictionary(String.valueOf(dictionaryId), model, 200);
@@ -85,7 +85,7 @@ public class CreateDictionaryTests {
     @DisplayName("Вставить строку на ее порядковое место")
     @Description("Проверить вставку строки на свое порядковое место")
     void checkAddLineToPositionInDictionary(FormRegistry formRegistry) {
-        ModelHelper.DictionarySetupResult result = setupTestDictionaryWithCleanup(formRegistry);
+        DictionarySetupResult result = setupTestDictionaryWithCleanup(formRegistry);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -118,7 +118,7 @@ public class CreateDictionaryTests {
     @DisplayName("Вырезать строку")
     @Description("Проверить, что вырезается строка")
     void checkCutRowsDictionaryTest(FormRegistry formRegistry) {
-        ModelHelper.DictionarySetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        DictionarySetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
