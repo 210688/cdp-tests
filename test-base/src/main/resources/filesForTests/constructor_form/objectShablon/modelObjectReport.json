@@ -1,0 +1,233 @@
+{
+  "workflowId": null,
+  "leftHeader": {
+    "useLazyDataLoadingStrategy": false,
+    "dictionaries": [
+      {
+        "missingDictionaryMethodFilling": "ByFilter",
+        "cartesianOptions": "Default",
+        "forceAddVirtualElement": true,
+        "groupingMethod": "Default",
+        "virtualElements": [],
+        "dictionaryId": 3524,
+        "filter": {
+          "value": null,
+          "skipIfValueNull": false,
+          "areRawValues": false,
+          "attributeId": null,
+          "attribute": {
+            "discriminator": "OwnAttributeDefinitionDto",
+            "id": 1
+          },
+          "conditionType": "AllElements",
+          "discriminator": "ValueConditionalDictionaryFilterDto",
+          "inversion": false
+        },
+        "hierarchyId": null,
+        "limit": null,
+        "limitOptions": null
+      }
+    ],
+    "compoundBlocks": [],
+    "useCompoundBlocks": false,
+    "virtualElementsHaveUndefinedValues": false,
+    "dictionaryAttributesLinks": [],
+    "specialFilters": {
+      "filtersByDataOptions": {
+        "filtersByData": [],
+        "needRestoreFullHierachy": false,
+        "joinOption": "Or"
+      },
+      "dictionaryAttributesLinks": [],
+      "needRestoreFullHierachy": false,
+      "needRestoreVirtualElementsHierachy": true,
+      "restoreElements": []
+    },
+    "totalElements": [],
+    "isEditable": false
+  },
+  "topHeader": {
+    "topHeaderItems": [
+      {
+        "dictionaryAttributes": [
+          {
+            "dictionaryId": 3524,
+            "attribute": {
+              "discriminator": "OwnAttributeDefinitionDto",
+              "id": 1
+            },
+            "attributeId": 1,
+            "displayAttributeType": "AttributeName",
+            "displayAttributeName": null,
+            "addFirstElementValue": false,
+            "overwriteNotFirstElementValues": true,
+            "delimiter": ", ",
+            "hideAttributeNameInHeader": false,
+            "headerNameDelimiter": " / ",
+            "duplicateValuesForNextDictionaries": true,
+            "duplicateValuesForNextRows": true,
+            "skippedFilterAttributesByLink": []
+          }
+        ],
+        "hasImage": false,
+        "discriminator": "AttributeHeaderItemDto"
+      },
+      {
+        "dictionaryAttributes": [
+          {
+            "dictionaryId": 3524,
+            "attribute": {
+              "discriminator": "OwnAttributeDefinitionDto",
+              "id": 2
+            },
+            "attributeId": 2,
+            "displayAttributeType": "AttributeName",
+            "displayAttributeName": null,
+            "addFirstElementValue": false,
+            "overwriteNotFirstElementValues": true,
+            "delimiter": ", ",
+            "hideAttributeNameInHeader": false,
+            "headerNameDelimiter": " / ",
+            "duplicateValuesForNextDictionaries": true,
+            "duplicateValuesForNextRows": true,
+            "skippedFilterAttributesByLink": []
+          }
+        ],
+        "hasImage": false,
+        "discriminator": "AttributeHeaderItemDto"
+      },
+      {
+        "dictionaryAttributes": [
+          {
+            "dictionaryId": 3524,
+            "attribute": {
+              "discriminator": "OwnAttributeDefinitionDto",
+              "id": 3
+            },
+            "attributeId": 3,
+            "displayAttributeType": "AttributeName",
+            "displayAttributeName": null,
+            "addFirstElementValue": false,
+            "overwriteNotFirstElementValues": true,
+            "delimiter": ", ",
+            "hideAttributeNameInHeader": false,
+            "headerNameDelimiter": " / ",
+            "duplicateValuesForNextDictionaries": true,
+            "duplicateValuesForNextRows": true,
+            "skippedFilterAttributesByLink": []
+          }
+        ],
+        "hasImage": false,
+        "discriminator": "AttributeHeaderItemDto"
+      }
+    ],
+    "needFilterAttributesByLinks": false,
+    "enableFilterByLinks": false,
+    "autoConvertSelectionHeaderItem": true,
+    "numerationSettings": {
+      "enabled": true,
+      "showEmptyNumbers": true,
+      "template": "[N]"
+    }
+  },
+  "formulas": [],
+  "parameters": [],
+  "styles": [],
+  "styleOptions": [],
+  "stylesTemplate": [],
+  "view": {
+    "isTopHeaderHidden": false,
+    "areRowsColumnsNamesHidden": false,
+    "isStylesTemplateEnabled": false,
+    "topHeaderStyleId": null,
+    "leftHeaderExpandedLevel": 2,
+    "ignoreVirtualExpandedLevel": null,
+    "fixedColumn": null,
+    "emptyValueDisplayString": null,
+    "disabledEvents": [],
+    "disableVirtualScroll": false,
+    "defaultRowPixelHeight": null,
+    "gridComponent": null,
+    "disableRefreshWhenParameterChanged": false,
+    "maxRowsCount": null,
+    "sortings": [],
+    "buttons": [],
+    "isReadOnly": false,
+    "clientSettings": null,
+    "stylesTemplate": [],
+    "columnsWidth": {},
+    "columnsFormat": {},
+    "id": 0,
+    "name": null
+  },
+  "viewSettings": {
+    "defaultViewId": 0,
+    "views": [
+      {
+        "isTopHeaderHidden": false,
+        "areRowsColumnsNamesHidden": false,
+        "transposeOptions": {
+          "enabled": false,
+          "firstColumnWidth": 300,
+          "notFirstDefaultColumnWidth": 150,
+          "leftHeaderStyleId": null,
+          "needTakeHeaderNamesFromFirstColumn": null,
+          "takeHeaderNamesFromFirstColumns": null,
+          "columnsOptions": []
+        },
+        "isStylesTemplateEnabled": false,
+        "topHeaderStyleId": null,
+        "leftHeaderExpandedLevel": 2,
+        "ignoreVirtualExpandedLevel": null,
+        "fixedColumn": null,
+        "pagingOptions": {
+          "enabled": false,
+          "rowsCount": 25
+        },
+        "emptyValueDisplayString": null,
+        "disabledEvents": [],
+        "disableVirtualScroll": false,
+        "defaultRowPixelHeight": null,
+        "gridComponent": null,
+        "disableRefreshWhenParameterChanged": false,
+        "maxRowsCount": null,
+        "sortings": [],
+        "buttons": [],
+        "filters": {
+          "filters": [],
+          "showParentRows": null
+        },
+        "isReadOnly": false,
+        "leftHeaderElementsCount": {
+          "commonName": null,
+          "hideCommon": false,
+          "dictionaries": []
+        },
+        "clientSettings": null,
+        "stylesTemplate": [],
+        "columnsWidth": {},
+        "columnsFormat": {},
+        "id": 0,
+        "name": "Базовый вид"
+      }
+    ]
+  },
+  "settings": {
+    "forceRefreshOnSave": false,
+    "refreshOnSaveAfterRowsAction": true,
+    "useNewAggregator": false,
+    "useNextElementIdsForAddRow": false,
+    "alwaysAddTemporaryRow": false,
+    "shouldCalculateFormulas": null,
+    "isOnline": false,
+    "exportSettings": [],
+    "enableAutoSave": null,
+    "ignoreDisabledCalculationFormulas": null,
+    "isLongLived": null,
+    "shouldApplyOnlySelfChanges": false,
+    "enableCustomPivotSettings": true
+  },
+  "code": "{{code}}",
+  "id": "{{reportId}}",
+  "name": "Новый отчет"
+}

@@ -11,6 +11,14 @@ import static helpers.EnvironmentHelper.Environment.*;
 @Getter
 public enum ConstructorFormEndpoint {
 
+    ADD_ROWS(Map.of(
+            STAGE, "app/cdpmain/repository/api/MetaObjects/",
+            PREPROD, "app/cdpmain/repository/api/MetaObjects/",
+            PROD, "app/cdpmain/repository/api/MetaObjects/",
+            PREPRODCDPV2, "engine/api/PivotInstance/AddRows?pivotInstanceGuid=%s&position=BelowRow",
+            PRODCDPV2, "engine/api/PivotInstance/AddRows?pivotInstanceGuid=%s&position=BelowRow\""
+    )),
+
     META_OBJECT_ENDPOINT(Map.of(
             STAGE, "app/cdpmain/repository/api/MetaObjects/",
             PREPROD, "app/cdpmain/repository/api/MetaObjects/",
@@ -72,7 +80,7 @@ public enum ConstructorFormEndpoint {
             PREPROD, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
             PROD, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
             PREPRODCDPV2, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s",
-            PRODCDPV2, "dictionaries/v1/%s/values"
+            PRODCDPV2, "app/cdpmain/engine/api/Pivot/ClosePivotInstance?pivotInstanceGuid=%s"
     )),
 
     SAVE_OBJECT_ENDPOINT(Map.of(
@@ -263,6 +271,15 @@ public enum ConstructorFormEndpoint {
                     PROD, "app/cdpmain/navigator/#/home",
                     PREPRODCDPV2, "engine/api/PivotInstance/PasteRows?pivotInstanceGuid=%s&targetRow=%s&position=BelowRow",
                     PRODCDPV2, "engine/api/PivotInstance/PasteRows?pivotInstanceGuid=%s&targetRow=%s&position=BelowRow"
+            )),
+
+    VALIDATE_REQUEST
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "engine/api/Pivot/ValidatePivotRequest",
+                    PRODCDPV2, "engine/api/Pivot/ValidatePivotRequest"
             )),
 
     SUBSCRIBE_ROWS_FROM_DICTIONARY

@@ -8,6 +8,7 @@ import models.constructorForm.ObjectDto;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
+import models.constructorForm.validateShema.ValidateSchema;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -23,7 +24,6 @@ import java.util.stream.Stream;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
-import static helpers.DataValueProvider.getDataValues;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
@@ -31,10 +31,9 @@ import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.FileStorageValidator.validateUploadResponse;
-import static steps.ShablonObjectSteps.saveModelDictionary;
+import static steps.ShablonObjectSteps.createModelDictionary;
 import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
-import static utils.JsonUtils.checkingJsonResponseFromServer;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
@@ -82,7 +81,7 @@ public class ConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение справочника")
+    @Story("Изменения справочника")
     @AllureId("21854")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -97,7 +96,7 @@ public class ConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение справочника")
+    @Story("Изменения справочника")
     @AllureId("21847")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -112,7 +111,7 @@ public class ConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение внешнего справочника")
+    @Story("Изменения внешнего справочника")
     @AllureId("20792")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -123,7 +122,7 @@ public class ConstructorFormTests {
         ObjectDto object = ObjectSteps.createObject(DICTIONARY);
         int dictionaryId = object.getId();
         String code = object.getCode();
-        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
+        createModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         PermissionsDtoItem item = new PermissionsDtoItem()
                 .setSubjectId("ecp_autotests")
@@ -142,18 +141,18 @@ public class ConstructorFormTests {
     @ParameterizedTest(name = "Заполнение факта {0}")
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение показателя")
+    @Story("Изменения показателя")
     @AllureId("21616")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
     @MethodSource("dataProvider")
-    void testAddDataInIndicatorWithSave(String testName, List<Object> data) {
+    void testAddDataInIndicatorWithSave(List<Object> data) {
 
         ObjectDto dto = ObjectSteps.createObject(DICTIONARY);
         int dictionaryId = dto.getId();
         String code = dto.getCode();
-        saveModelDictionary(String.valueOf(dictionaryId), code, 200);
+        createModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         String instanceId = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
 
@@ -182,7 +181,7 @@ public class ConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение отчета")
+    @Story("Изменения отчета")
     @Component("Нумерация")
     @AllureId("20716")
     @Owner("Soldatov")
@@ -284,6 +283,65 @@ public class ConstructorFormTests {
         clearTempDirectory(TEMP_PATH);
         removeFileInStorage(fileId, 200);
         getFileFromStorage(fileId, 404);
-        //verifyErrorMessage(response, "awdawd");
+    }
+
+    @Test
+    @AllureId("20751")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения отчета")
+    @Component("Фильтр выпадающих списков")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Валидация")
+    @Description("Проверить, что валидация успешна")
+    void checkValidateSuccessTest() {
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA",200);
+        checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
+    }
+
+    @Test
+    @AllureId("20794")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения отчета")
+    @Component("Фильтр боковика")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Валидация")
+    @Description("Проверить получение успешной валидации при отправке схемы")
+    void checkValidateReportSchemaSuccessTest() {
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_REPORT",200);
+        checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
+    }
+
+    @Test
+    @AllureId("20829")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения отчета")
+    @Component("Составные фильтры")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Валидация запроса с составными фильтрами")
+    @Description("Проверить получение успешной валидации при отправке схемы с составным фильтром")
+    void checkValidationQueryCompositeFiltersTest() {
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_COMPOSITE_FILTER",200);
+        checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
+    }
+
+    @Test
+    @AllureId("20840")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения отчета")
+    @Component("Составные фильтры")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Валидация")
+    @Description("Проверить получение успешной валидации при отправке схемы c изменённым отчетом")
+    void checkValidationSchemaChangeReportTest() {
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_CHANGE_REPORT",200);
+        checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
     }
 }

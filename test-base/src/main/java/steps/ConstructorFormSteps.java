@@ -3,9 +3,12 @@ package steps;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.reporter.MorpherRequest;
+import models.cdp.reporter.fileInfo.FileInfoResponse;
 import models.constructorForm.*;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionsDtoItem;
+import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.DictionaryModel;
 import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
 import org.slf4j.Logger;
@@ -22,25 +25,18 @@ import java.util.Map;
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static io.restassured.http.ContentType.MULTIPART;
 import static java.lang.String.format;
+import static org.assertj.core.api.Assertions.assertThat;
 import static utils.FileUtils.readStringFromFile;
 
 public class ConstructorFormSteps {
 
-    //private static final RequestSpecification authCookieConstructorForm;
     private static final Logger logger = LoggerFactory.getLogger(ConstructorFormSteps.class);
-
-/*    static {
-        authCookieConstructorForm = getAuthCookieForConstructorForm();
-    }*/
-
-/*    static {
-        authCookieConstructorForm = getAuthCookieForConstructorForm();
-    }*/
 
     private static Response postWithCheck(String url, int httpStatusCode) {
         Response response = givenServiceUserCdpV2()
@@ -258,6 +254,23 @@ public class ConstructorFormSteps {
         });
     }
 
+/*    public static void addElementToReportForm(String reportId, int httpStatusCode) {
+         step(format("Добавить элемент в отчет %s", reportId), () -> {
+
+            String url = ADD_ROWS.getUrlWithValue(reportId);
+
+            Response response = givenServiceUserCdpV2()
+                    .body(elementsAttribute)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }*/
+
+    ///engine/api/PivotInstance/AddRows?pivotInstanceGuid={{pivotInstance}}&position=BelowRow
+
     public static void deleteElementInDictionary(String dictionaryId, int httpStatusCode) {
         String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
         step("Удалить элементы в тестовом справочнике", () -> {
@@ -388,7 +401,6 @@ public class ConstructorFormSteps {
                 ObjectMapper mapper = new ObjectMapper();
                 JsonNode jsonNode = mapper.readTree(filledJson);
 
-
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
                         .post(url)
@@ -412,6 +424,7 @@ public class ConstructorFormSteps {
                     .body(requestBody)
                     .post(url)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
         });
@@ -453,6 +466,19 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static ValidateSchema getSchemaValidate(String fileName, int expectedHttpStatusCode) {
+        return step("Отправить запрос на валидацию схемы", () -> {
+            String jsonValidate = readStringFromFile(getDocumentValueCF(fileName));
+            Response response = givenServiceUserCdpV2()
+                    .body(jsonValidate)
+                    .post(VALIDATE_REQUEST.getUrl())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ValidateSchema.class);
+        });
+    }
+
     public static void subscribeRowsInDictionary(String pivotInstanceId, int[] rowsBody, int expectedHttpStatusCode) {
         step(String.format("Вставить скопированные строки с позиции %s", Arrays.toString(rowsBody)), () -> {
             String url = SUBSCRIBE_ROWS_FROM_DICTIONARY.getUrlTwoWithValue(pivotInstanceId, Arrays.toString(rowsBody));
@@ -473,7 +499,6 @@ public class ConstructorFormSteps {
 
     public static void closeInstance(String instanceId, int httpStatusCode) {
         String url = CLOSE_INSTANCE_ENDPOINT.getUrlWithValue(instanceId);
-
         step("Закрытие инстанса: " + instanceId, () -> {
             postWithCheck(url, httpStatusCode);
         });

@@ -1,5 +1,7 @@
 package helpers.constructorForm;
 
+import data.enums.ConstructorFormEnvironmentIds;
+import helpers.EnvironmentHelper;
 import models.constructorForm.ObjectDto;
 
 import static io.qameta.allure.Allure.step;
@@ -7,9 +9,10 @@ import static io.qameta.allure.Allure.step;
 public class ObjectFactory {
 
     public enum ObjectType {
-        DICTIONARY("Dictionary", "dictionary_autotest", "Новый справочник"),
-        EXTERNAL_DICTIONARY("ExternalDictionary", "external_dictionary_autotest", "Новый внешний справочник"),
-        FORM("ClientCard", "form_autotest", "Новая форма"),
+        DICTIONARY("Dictionary", "dictionary_autotest", "Справочник в рамках автотеста"),
+        EXTERNAL_DICTIONARY("ExternalDictionary", "external_dictionary_autotest", "Внешний справочник в рамках автотеста"),
+        FORM_REPORT("Pivot", "report_autotest", "Отчет в рамках автотеста"),
+        FORM("ClientCard", "form_autotest", "Форма в рамках автотеста"),
         FOLDER("Folder", "autoFolder", "Папка для работы с авто-тестами", "autotest");
 
         final String objectType;
@@ -33,7 +36,7 @@ public class ObjectFactory {
         }
     }
 
-    private static final int DEFAULT_FOLDER_ID_FROM_AUTOTEST = 2729;
+    private static final int DEFAULT_FOLDER_ID_FROM_AUTOTEST = ConstructorFormEnvironmentIds.getId("DEFAULT_FOLDER_AUTOTEST");
 
     /**
      * Сборка DTO по типу.

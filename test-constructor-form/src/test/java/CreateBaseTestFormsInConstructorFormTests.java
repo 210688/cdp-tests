@@ -59,7 +59,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
 
     @Test
     @AllureId("20804")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать форму в папке")
     @Description("Проверить, что создается форма в папке")
     public void checkCreateForm() {

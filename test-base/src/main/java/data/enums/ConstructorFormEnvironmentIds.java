@@ -20,10 +20,13 @@ public class ConstructorFormEnvironmentIds {
                     "CONNECTION_DICTIONARY", 2063
             ),
             "PREPROD_CDP2", Map.of(
-                    "USER_IDENTIFICATOR", "4038067d-d74d-4a21-b605-10f3b581661a"
+                    "USER_IDENTIFICATOR", "4038067d-d74d-4a21-b605-10f3b581661a",
+                    "DEFAULT_FOLDER_AUTOTEST", 2729
+
             ),
             "PROD_CDP2", Map.of(
-                    "USER_IDENTIFICATOR", "4038067d-d74d-4a21-b605-10f3b581661a"
+                    "USER_IDENTIFICATOR", "4038067d-d74d-4a21-b605-10f3b581661a",
+                    "DEFAULT_FOLDER_AUTOTEST", 2715
             )
     );
 

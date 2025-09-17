@@ -1,30 +1,189 @@
 package pages.cdp2;
 
-import com.codeborne.selenide.Condition;
-import com.codeborne.selenide.SelenideElement;
+import com.codeborne.selenide.*;
 import io.qameta.allure.Step;
 import utils.testBase.Cdp2TestBaseForPages;
 
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Set;
+
+import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.Selectors.byText;
+import static com.codeborne.selenide.Selectors.byTitle;
+import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrlNavigatorCdp2;
+import static data.enums.ModellerPageCdp2.*;
+import static data.enums.NavigatorPageCdp2.*;
+import static data.enums.NavigatorPageCdp2.DICT_GU;
 import static java.time.Duration.ofSeconds;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static pages.cdp2.ModellerPage.deployId;
 
 
 public class NavigatorPage extends Cdp2TestBaseForPages {
     private static final SelenideElement
             enterToNavigatorSearch = $(".home__main__item__icon.home__icon__navigator"),
+            tabNavigatorButton = $("div.navigator-tab"),
             searchField = $("input[placeholder='Найти объекты']"),
+            rolesAndUsersRegisterButton = $("button.sidebar__roles"),
+            createDropDownButton = $("button.ui-add__trigger"),
+            createFolderButton = $("button.ui-add__dropdown__item div.md-objecttype-folder"),
+            createDictionaryButton = $("button.ui-add__dropdown__item div.md-objecttype-dictionary"),
+            createdNewItem = $("button.-focused"),
+            createdNewDictionary = $("button.-focused div.ui-object__name"),
+            nameFieldOfCreatedNewItem = $("input.rowControlName"),
+            operatingOrganisationRole = $(byText("Эксплуатирующая организация (ЭО)")),
+            constructorButton = $(byText("Конструктор")),
+            doneButton = $("div.custom-dialog__footer button.btn-primary"),
+            addedAttributeInColumn = $x("//span[text()='Тест']"),
+            constructorModalWindow = $("div.modal-content"),
+            addNewAttributeString = $("div.dictionary-constructor__add"),
+            nameOfAttribute = $("input[title='Новый атрибут 4']"),
+            codeOfAttribute = $("input[title='CODE_4']"),
+            searchInUsersListField = $("div.edit__top__right input.ui-input"),
+            tableOfUsers = $("div.users-table"),
             resultSearchDict = $(".navigator__search_results__item__name"),
             nameOfCreatedGuInDict = $("div[title='Госуслуга для автотестов']"),
             nameOfCreatedGfInDict = $("div[title='Госфункция для автотестов']"),
             buttonDeleteElement = $("button[title='Удалить элемент']"),
+            deleteElementFromRootFolderButton = $("div.navigator__main__toolbar button[title='Удалить']"),
             buttonConfirmDeleteElement = $(".btn-red"),
+            modalWindowOfDeleteElement = $("h4.modal-title"),
             buttonSaveChangeOfDict = $(".trvi-save"),
+            refreshOfDictButton = $("div.edit__top span.trvi-refresh"),
+            headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
+            headerHoverOf4Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("4")),
+            headerHoverOf5Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("5")),
+            headerHoverOf7Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("7")),
+            headerHoverOf9Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("9")),
+            sortByRealIdButton = headerHoverOf2Column.$("span.ag-icon-menu"),
+            sortByTaskButton = headerHoverOf9Column.$("span.ag-icon-menu"),
+            sortByProcButton = headerHoverOf2Column.$("span.ag-icon-menu"),
+            sortByIdBusinessProcessButton = headerHoverOf5Column.$("span.ag-icon-menu"),
+            sortByTaskDescriptionButton = headerHoverOf5Column.$("span.ag-icon-menu"),
+            sortByNameOfBusinessProcessButton = headerHoverOf4Column.$("span.ag-icon-menu"),
+            searchFieldInColumn = $("input[placeholder='Найти']"),
+            backToNavigationPageButton = $("button.sidebar__navigate"),
+            applyFoundButtonInSearchMenu = $("bsc-ui-column-context-menu.columnContextMenu button.btn-primary"),
+            applyButtonInSearchMenu = $(byText("Применить")),
+            chooseFoundedElementsInSearchMenu = $(byText("Выбрать найденные")),
+            formAddingOppText = $(".bs-text-ex__h3"),
+            nameOfProcessField = $x("//p[contains(text(), 'Наименование процесса*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
+            nameOfTaskField = $x("//p[contains(text(), 'Наименование задачи*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
+            numberOfPerformanceField = $x("//p[contains(text(), 'Количество исполнителей*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
+            descriptionOfProcessField = $x("//p[contains(text(), 'Описание процесса*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//textarea[@placeholder='Введите значение']"),
+            descriptionOfTaskField = $x("//p[contains(text(), 'Описание задачи')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-start')]//textarea[@placeholder='Введите значение']"),
+            plannedDurationField = $x("//p[contains(text(), 'Планируемая длительность*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
+            taskIdInProcessDiagramField = $x("//p[contains(text(), 'ID задачи на схеме процесса (из Camunda)*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
+            taskFormCodeField = $x("//p[contains(text(), 'Код формы задачи*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
+            descriptionOfResultField = $x("//p[contains(text(), 'Описание результата*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//textarea[@placeholder='Введите значение']"),
+            listOfRegulatoryLegalActsField = $x("//p[contains(text(), 'Перечень нормативных правовых актов, регулирующих исполнение процесса')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//textarea[@placeholder='Введите значение']"),
+            processExecutionTimeField = $x("//p[contains(text(), 'Cроки исполнения процесса')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
+            idVersionOfProcessField = $x("//p[contains(text(), 'Идентификатор версии процесса (схемы из Camunda)*')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
+            associatedGuGfField = $$("div").filterBy(Condition.text("Связанная ГУ/ГФ"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            chooseAssociatedGuGf = $(byText("Госфункция")),
+            associatedGfField = $$("div").filterBy(Condition.text("Связанная госфункция*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            chooseCreatedGf = $(byText("Госфункция для автотестов")),
+            responsibleOrganizationsField = $$("div").filterBy(Condition.text("Ответственные организации*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            chooseResponsibleOrganization = $(byText("Главархив Москвы")),
+            processOwnerField = $$("div").filterBy(Condition.text("Владелец процесса*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            searchFieldInOwnerList = $("input[placeholder='Найти']"),
+            chooseOperatingOrganizationRoleOwner = $(byTitle("Сороквосемь Сороквосемь ")),
+            chooseBPResponsibleRoleOwner = $(byTitle("Сороксемь Сороксемь ")),
+            chooseDITSystemOperatorRoleOwner = $(byTitle("Сорокшесть Сорокшесть ")),
+            informationSystemField = $$("div").filterBy(Condition.text("Информационная система"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            chooseInformationSystem = $(byText("ОАСИ Москомархитектуры")),
+            iconField = $$("div").filterBy(Condition.text("Иконка*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            chooseIcon = $(byText("Автомобиль, салатовый фон")),
+            statusOfProcessField = $$("div").filterBy(Condition.text("Статус процесса*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            chooseStatusOfProcess = $(byText("Активен")),
+            typeOfAssignOfPerformerField = $$("div").filterBy(Condition.text("Тип назначения исполнителя*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            selectFromListTypeOfAssignOfPerformer = $(byText("Выбор из списка")),
+            launchInitiatorTypeOfAssignOfPerformer = $(byText("Инициатор запуска")),
+            manualLaunchOfActionCheckbox = $("input.formly-checkbox__control"),
+            useGeneralRuleForCalculatingDeadlinesCheckbox = $("input.formly-checkbox__control", 1),
+            addOrChangeProcessButton = $("button.btn-type-main"),
+            addOrChangeTaskButton = $("button.btn-type-basic"),
+            selectorOfActions = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
+            versionOfProcess = $("label.bs-text-ex__descr"),
+            creatingDateOfProcess = $("label.bs-text-ex__descr", 1),
+            informationAboutTasksOfProcessBlock = $("h4.expander__title"),
+            nameOfFirstCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №1']"),
+            nameOfSecondCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №2']"),
+            cellOfDescriptionOfCreatedTasksInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_4']"),
+            cellOfNameOfCreatedBPInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
+            cellOfProcOfCreatedProcessInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_1']"),
+            closeRoleAndUsersTabButton = $x("//button[@title='Роли и Пользователи']/ancestor::div[contains(@class,'tabs__item')]//button[contains(@class,'tabs__item__cross')]"),
+            completeThePublicationProcessButton = $(byText("Завершить публикацию процесса")),
+            clearSearchFieldButton = $("button.search_clear"),
+            backToRootFolderButton = $("div.navigator__main__breadcrumbs button.ui-link"),
+            openMainPageAppButton = $("button[title='Открыть приложение']"),
+            addElementButton = $("button[title='Добавить элемент']"),
+            createdFolderInRootFolder = $("button[title='Папка для автотестов']"),
+            titleOfCreatedDictionary = $("label[title='Справочник для автотеста']"),
+            processInSearchField = $("div.selector-parameters-item__item[title='Процесс для автотестов']"),
+            procFieldInAddedElement = $("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
+            filtrationModalWindow = $("bsc-ui-column-context-menu.columnContextMenu"),
+            loadingIndicator = $("div.edit__main div.loading-indicator"),
+            cancelButton = $x("//button[contains(text(), 'Отмена')]"),
             welcomeMessage = $("h1.home__title");
+    private static final ElementsCollection
+            stackOfCreatedProcess = $$("div[title='Процесс для автотестов']"),
+            addedGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
+            usersWhoEndedTaskInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_6']"),
+            tasksGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_9']"),
+            descriptionsOfCreatedTasksInDict = $$x("//div[contains(text(), 'FromAutotest')]"),
+            nameOfCreatedProcessInDict = $$x("//div[contains(text(), 'Процесс для автотестов')]"),
+            //filtrationModalWindow = $$("bsc-ui-column-context-menu.columnContextMenu"),
+            typeOfDataAttribute = $$("a[title='Строка']"),
+            stackOfAddedElements = $$("div[title='Новый элемент']"),
+            closeTabButton = $$("button.tabs__item__cross");
+
+
+    static String valueOfDescriptionOfProcess;
+    static String valueOfDescriptionOfTask;
+    static String valueOfDescriptionOfResult;
+    static String valueOfListOfRegulatoryLegalActs;
 
 
     @Step("Открыть страницу навигатора на портале ЕЦП 2.0")
@@ -46,31 +205,174 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Ввести в поле поиска \"Найти объекты\" значение \"DICT_GU\"")
-    public NavigatorPage searchOfDictGuInTree() {
-        searchField.setValue("DICT_GU");
+    @Step("Проверка роли пользователя (ЭО)")
+    public NavigatorPage checkUserRole() {
+        rolesAndUsersRegisterButton.click();
+        operatingOrganisationRole.shouldBe(visible).click();
+        searchInUsersListField.setValue(valuesOfProcess.getOperatingOrganizationRoleOwnerLogin());
+        tableOfUsers.shouldHave(text(valuesOfProcess.getOperatingOrganizationRoleOwnerLogin()));
         return this;
     }
 
-    @Step("Ввести в поле поиска \"Найти объекты\" значение \"DICT_GF\"")
-    public NavigatorPage searchOfDictGfInTree() {
-        searchField.setValue("DICT_GF");
+    @Step("Создать папку для тестирования в корневой директории")
+    public NavigatorPage createTestFolderInRootDirectory() {
+        createDropDownButton.click();
+        createFolderButton.shouldBe(visible).click();
+        createdNewItem.shouldBe(visible).click();
+        nameFieldOfCreatedNewItem.shouldBe(visible).setValue(String.valueOf(NAME_OF_FOLDER)).pressEnter();
+        createdFolderInRootFolder.shouldBe(visible);
+        searchInNavigatorTree(String.valueOf(NAME_OF_FOLDER));
+        openDictInSearchResult(String.valueOf(NAME_OF_FOLDER));
         return this;
     }
 
-    @Step("Открыть найденный в результатах поиска справочник \"DICT_GU\"")
-    public NavigatorPage openOfDictGuInSearchResult() {
+    @Step("Создать справочник в тестовой папке")
+    public NavigatorPage createDictInTestFolder() {
+        createDropDownButton.click();
+        createDictionaryButton.shouldBe(visible).click();
+        createdNewItem.shouldBe(visible).click();
+        nameFieldOfCreatedNewItem.shouldBe(visible).setValue(String.valueOf(NAME_OF_DICT)).pressEnter();
+        createdNewDictionary.doubleClick();
+        return this;
+    }
+
+    @Step("Открыть созданный справочник")
+    public NavigatorPage openCreatedDict() {
+        createdNewDictionary.doubleClick();
+        checkNameOfCreatedDict();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Конструктор' в созданном справочнике")
+    public NavigatorPage clickOnConstructorButton() {
+        constructorButton.shouldBe(visible).click();
+        constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
+        clickOnAddNewAttributeString();
+        fillingFields();
+        clickOnDoneButton();
+        return this;
+    }
+
+    @Step("Нажать на строку 'Добавить новый атрибут'")
+    public NavigatorPage clickOnAddNewAttributeString() {
+        addNewAttributeString.click();
+        constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
+        return this;
+    }
+
+    @Step("Заполнить поля")
+    public NavigatorPage fillingFields() {
+        nameOfAttribute.setValue(String.valueOf(NAME_OF_ATTRIBUTE));
+        codeOfAttribute.setValue(String.valueOf(CODE_OF_ATTRIBUTE));
+        typeOfDataAttribute.last().should(exist);
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Готово'")
+    public NavigatorPage clickOnDoneButton() {
+        doneButton.click();
+        addedAttributeInColumn.shouldBe(visible);
+        return this;
+    }
+
+    @Step("Нажать на кнопку '+' три раза для добавления трех элементов")
+    public NavigatorPage clickOnAddButtonThreeTimesForAddThreeElements() {
+        clickAddElementButton();
+        clickAddElementButton();
+        clickAddElementButton();
+        stackOfAddedElements.shouldHave(size(3));
+        return this;
+    }
+
+    @Step("Нажать кнопку 'Сохранить'")
+    public NavigatorPage clickOnSaveButton() {
+        buttonSaveChangeOfDict.click();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        refreshOfDictButton.shouldBe(visible).click();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        return this;
+    }
+
+    @Step("Выделить ячейку добавленного элемента и нажать кнопку 'Удалить'")
+    public NavigatorPage selectCellOfAddedElementAndClickOnDeleteButton() {
+        stackOfAddedElements.first().click();
+        buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        buttonConfirmDeleteElement.click();
+        return this;
+    }
+
+    @Step("Сохранить справочник")
+    public NavigatorPage saveTheDictionary() {
+        buttonSaveChangeOfDict.click();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        refreshOfDictButton.shouldBe(visible).click();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        stackOfAddedElements.shouldHave(size(2));
+        return this;
+    }
+
+    @Step("Проверить название справочника")
+    public NavigatorPage checkNameOfCreatedDict() {
+        titleOfCreatedDictionary.shouldBe(visible);
+        return this;
+    }
+
+    @Step("Очистить поле поиска")
+    public NavigatorPage clearSearchField() {
+        clearSearchFieldButton.click();
+        return this;
+    }
+
+    @Step("Вернуться в корневую папку")
+    public NavigatorPage backToRootFolder() {
+        backToRootFolderButton.click();
+        return this;
+    }
+
+    @Step("Проверка на наличие созданного тестового справочника и папки и их удаление")
+    public NavigatorPage checkAndDeleteCreatedTestDictAndFolder() {
+        searchInNavigatorTree(String.valueOf(NAME_OF_FOLDER));
+        boolean isExist;
+        try {
+            resultSearchDict.shouldHave(text(String.valueOf(NAME_OF_FOLDER)));
+            isExist = true;
+        } catch (AssertionError e) {
+            isExist = false;
+        }
+        if (isExist) {
+            clearSearchField();
+            backToRootFolder();
+            createdFolderInRootFolder.shouldBe(visible).click();
+            deleteElementFromRootFolderButton.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            modalWindowOfDeleteElement.should(exist).shouldHave(text(String.valueOf(DELETING_MODAL_WINDOW)));
+            buttonConfirmDeleteElement.click();
+            checkAndDeleteCreatedTestDictAndFolder();
+        }
+        tabNavigatorButton.click();
+
+
+        return this;
+    }
+
+
+    @Step("Возврат на страницу навигации")
+    public NavigatorPage backOnNavigatorSearchPage() {
+        backToNavigationPageButton.click();
+        searchField.should(exist);
+        return this;
+    }
+
+    @Step("Ввести в поле поиска \"Найти объекты\" значение '{dictCode}'")
+    public NavigatorPage searchInNavigatorTree(String dictCode) {
+        searchField.clear();
+        searchField.setValue(dictCode);
+        return this;
+    }
+
+    @Step("Открыть найденный в результатах поиска справочник '{dictName}'")
+    public NavigatorPage openDictInSearchResult(String dictName) {
         resultSearchDict
-                .shouldHave(text("Реестр ГУ"))
-                .shouldBe(visible)
-                .doubleClick();
-        return this;
-    }
-
-    @Step("Открыть найденный в результатах поиска справочник \"DICT_GF\"")
-    public NavigatorPage openOfDictGfInSearchResult() {
-        resultSearchDict
-                .shouldHave(text("Реестр ГФ"))
+                .shouldHave(text(dictName))
                 .shouldBe(visible)
                 .doubleClick();
         return this;
@@ -84,12 +386,36 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         }
         return this;
     }
+    @Step("Проверка справочника \"DICT_GU\" на наличие созданных госуслуг 'Госуслуга для автотестов' и их удаление")
+    public NavigatorPage preCheckAndDeleteDictGuInForCreatedGu() {
+        if (navigatorCdp2Steps.checkCreatedGuInDictionary(SC_OK)) {
+            openNavigatorPageCdp2()
+                    .checkVisibleMessageOnNavigatorHomePage()
+                    .openNavigatorSearch()
+                    .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_SERVICE))
+                    .openDictInSearchResult(String.valueOf(DICT_GU))
+                    .checkAndDeleteDictGuInForCreatedGu();
+        }
+        return this;
+    }
 
     @Step("Проверка справочника \"DICT_GF\" на наличие созданных госфункций 'Госфункция для автотестов' и их удаление")
     public NavigatorPage checkAndDeleteDictGfInForCreatedGf() {
         if (navigatorCdp2Steps.checkCreatedGfInDictionary(SC_OK)) {
             nameOfCreatedGfInDict.should(Condition.exist);
             deleteCreatedGf();
+        }
+        return this;
+    }
+    @Step("Предварительная проверка справочника \"DICT_GF\" на наличие созданных госфункций 'Госфункция для автотестов' и их удаление")
+    public NavigatorPage preCheckAndDeleteDictGfInForCreatedGf() {
+        if (navigatorCdp2Steps.checkCreatedGfInDictionary(SC_OK)) {
+            openNavigatorPageCdp2()
+                    .checkVisibleMessageOnNavigatorHomePage()
+                    .openNavigatorSearch()
+                    .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION))
+                    .openDictInSearchResult(String.valueOf(DICT_GF))
+                    .checkAndDeleteDictGfInForCreatedGf();
         }
         return this;
     }
@@ -108,18 +434,619 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверить название заголовка формы 'Добавление/изменение процесса '")
+    public NavigatorPage shouldVisibleFormAddingOpp() {
+        formAddingOppText.shouldHave(text("Добавление/изменение процесса"));
+        return this;
+    }
+
+    @Step("Ввести в поле 'Наименование процесса' наименование 'Процесс для автотестов'")
+    public NavigatorPage enterNameOfProcess() {
+        nameOfProcessField.setValue(valuesOfProcess.getNameOfProcess());
+        return this;
+    }
+
+    @Step("Ввести в поле 'Наименование задачи' наименование '{taskName}'")
+    public NavigatorPage enterNameOfTask(String taskName) {
+        nameOfTaskField.setValue(taskName);
+        return this;
+    }
+
+    @Step("Ввести в поле 'Описание процесса' тестовое значение")
+    public NavigatorPage enterDescriptionOfProcess() {
+        valueOfDescriptionOfProcess = valuesOfProcess.getDescriptionOfProcess();
+        descriptionOfProcessField.setValue(valueOfDescriptionOfProcess);
+        return this;
+    }
+
+    @Step("Ввести в поле 'Описание задачи' тестовое значение")
+    public NavigatorPage enterDescriptionOfTask() {
+        valueOfDescriptionOfTask = valuesOfProcess.getDescriptionOfTask();
+        descriptionOfTaskField.setValue(valueOfDescriptionOfTask);
+        return this;
+    }
+
+    @Step("Ввести в поле 'Количество исполнителей' тестовое значение")
+    public NavigatorPage enterNumberOfPerformance() {
+        numberOfPerformanceField.setValue(valuesOfProcess.getNumberOfPerformance());
+        return this;
+    }
+
+    @Step("Ввести в поле 'Описание результата' тестовое значение")
+    public NavigatorPage enterDescriptionOfResult() {
+        valueOfDescriptionOfResult = valuesOfProcess.getDescriptionOfResult();
+        descriptionOfResultField.setValue(valueOfDescriptionOfResult);
+        return this;
+    }
+
+    @Step("Ввести в поле 'Перечень нормативных правовых актов, регулирующих исполнение процесса' тестовое значение")
+    public NavigatorPage enterListOfRegulatoryLegalActs() {
+        valueOfListOfRegulatoryLegalActs = valuesOfProcess.getListOfRegulatoryLegalActs();
+        listOfRegulatoryLegalActsField.setValue(valueOfListOfRegulatoryLegalActs);
+        return this;
+    }
+
+    @Step("Ввести в поле 'Cроки исполнения процесса (количество дней)' значение '7'")
+    public NavigatorPage enterProcessExecutionTime() {
+        processExecutionTimeField.setValue(valuesOfProcess.getProcessExecutionTime());
+        return this;
+    }
+
+    @Step("Ввести в поле 'Планируемая длительность' значение '1'")
+    public NavigatorPage enterPlannedDuration() {
+        plannedDurationField.setValue(valuesOfProcess.getPlannedDuration());
+        return this;
+    }
+
+    @Step("Ввести в поле 'Идентификатор версии процесса (схемы из Camunda)*' значение из справочника 'Definitions'")
+    public NavigatorPage enterIdVersionOfProcess() {
+        idVersionOfProcessField.setValue(deployId);
+        return this;
+    }
+
+    @Step("Ввести в поле 'ID задачи на схеме процесса (из Camunda)' значение '{taskId}'")
+    public NavigatorPage enterTaskIdInProcessDiagram(String taskId) {
+        taskIdInProcessDiagramField.setValue(taskId);
+        return this;
+    }
+
+    @Step("Ввести в поле 'Код формы задачи' значение '{taskFormCode}'")
+    public NavigatorPage enterTaskFormCode(String taskFormCode) {
+        taskFormCodeField.setValue(taskFormCode);
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Связанная ГУ/ГФ' значение 'Госфункция'")
+    public NavigatorPage enterAssociatedGuGfField() {
+        associatedGuGfField.click();
+        chooseAssociatedGuGf.shouldBe(visible).click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Тип назначения исполнителя' значение 'Выбор из списка'")
+    public NavigatorPage enterSelectFromListTypeOfAssignOfPerformer() {
+        typeOfAssignOfPerformerField.click();
+        selectFromListTypeOfAssignOfPerformer.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Тип назначения исполнителя' значение 'Инициатор запуска'")
+    public NavigatorPage enterLaunchInitiatorTypeOfAssignOfPerformer() {
+        typeOfAssignOfPerformerField.click();
+        launchInitiatorTypeOfAssignOfPerformer.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Связанная госфункция' созданную госфункцию 'Госфункция для автотестов'")
+    public NavigatorPage enterAssociatedGfField() {
+        associatedGfField.shouldBe(visible).click();
+        chooseCreatedGf.click();
+        associatedGfField.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Ответственные организации*' значение 'Главархив Москвы'")
+    public NavigatorPage enterResponsibleOrganizationsField() {
+        responsibleOrganizationsField.click();
+        chooseResponsibleOrganization.click();
+        responsibleOrganizationsField.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Владелец процесса*' 3 тестовые учетные записи с ролями 'Ответственный за БП', 'Оператор системы ДИТ', 'Эксплуатирующая организация (ЭО)'")
+    public NavigatorPage enterProcessOwnerField() {
+        processOwnerField.click();
+        searchFieldInOwnerList.setValue(valuesOfProcess.getOperatingOrganizationRoleOwner());
+        chooseOperatingOrganizationRoleOwner.click();
+        searchFieldInOwnerList.setValue(valuesOfProcess.getBPResponsibleRoleOwner());
+        chooseBPResponsibleRoleOwner.click();
+        searchFieldInOwnerList.setValue(valuesOfProcess.getDITSystemOperatorRoleOwner());
+        chooseDITSystemOperatorRoleOwner.click();
+        processOwnerField.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Информационная система' значение 'ОАСИ Москомархитектуры'")
+    public NavigatorPage enterInformationSystemField() {
+        informationSystemField.click();
+        chooseInformationSystem.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Иконка*' значение 'Автомобиль, салатовый фон'")
+    public NavigatorPage enterIconField() {
+        iconField.click();
+        chooseIcon.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Статус процесса*' значение 'Активен'")
+    public NavigatorPage setStatusOfProcess() {
+        statusOfProcessField.click();
+        chooseStatusOfProcess.click();
+        return this;
+    }
+
+    @Step("Активировать чекбокс 'Возможность запускается вручную'")
+    public NavigatorPage activateCheckboxOfManualLaunch() {
+        manualLaunchOfActionCheckbox.click();
+        return this;
+    }
+
+    @Step("Активировать чекбокс 'Используется общее правило расчета дедлайнов'")
+    public NavigatorPage activateCheckboxOfGeneralRuleForCalculatingDeadlines() {
+        useGeneralRuleForCalculatingDeadlinesCheckbox.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Добавить/изменить процесс' для создания возможности")
+    public NavigatorPage clickAddingChangeProcessButton() {
+        addOrChangeProcessButton.shouldNotBe(disabled, ofSeconds(10)).click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Добавить/изменить задачу' для создания задачи")
+    public NavigatorPage clickAddOrChangeTaskButton() {
+        addOrChangeTaskButton.shouldNotBe(disabled, ofSeconds(10));
+        addOrChangeTaskButton.click();
+        return this;
+    }
+
+    @Step("Проверить создание возможности 'Процесс для автотестов' на форме 'Добавление/изменение процесса'")
+    public NavigatorPage checkOfCreateAction() {
+        selectorOfActions
+                .shouldHave(text(valuesOfProcess.getNameOfProcess()))
+                .shouldBe(visible);
+        checkVersionAndDateOfCreateAction();
+        checkAppearanceBlockOfInformationAboutTasksOfProcess();
+        return this;
+    }
+
+    @Step("Проверить создание первой задачи 'Задача для автотестов №1' на форме 'Добавление/изменение процесса'")
+    public NavigatorPage checkOfCreateFirstTask() {
+        nameOfFirstCreatedTaskInListOfTasks.shouldBe(visible, ofSeconds(10));
+        return this;
+    }
+
+    @Step("Проверить создание второй задачи 'Задача для автотестов №2' на форме 'Добавление/изменение процесса'")
+    public NavigatorPage checkOfCreateSecondTask() {
+        nameOfSecondCreatedTaskInListOfTasks.shouldBe(visible, ofSeconds(10));
+        return this;
+    }
+
+    @Step("Проверить отображение номера версии и даты создания версии")
+    public NavigatorPage checkVersionAndDateOfCreateAction() {
+        String actualDate = ZonedDateTime.now(ZoneId.of("Europe/Moscow")).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+        versionOfProcess.shouldHave(text(valuesOfProcess.getVersionOfCreatedProcess()));
+        creatingDateOfProcess.shouldHave(text(" Дата создания версии: " + actualDate));
+        return this;
+    }
+
+    @Step("Проверить появление блока 'Информация о задачах процесса'")
+    public NavigatorPage checkAppearanceBlockOfInformationAboutTasksOfProcess() {
+        informationAboutTasksOfProcessBlock.shouldHave(text(valuesOfProcess.getInformationAboutTasksOfProcess()));
+        return this;
+    }
+
+    @Step("Проверить появление кнопки 'Завершить публикацию процесса'")
+    public NavigatorPage checkExistButtonOfCompleteThePublicationProcess() {
+        completeThePublicationProcessButton.should(exist);
+        return this;
+    }
+
     @Step("Удаление созданной госфункции 'Госфункция для автотестов' из справочника \"DICT_GF\"")
     public NavigatorPage deleteCreatedGf() {
         while (navigatorCdp2Steps.checkCreatedGfInDictionary(SC_OK)) {
             while (nameOfCreatedGfInDict.exists()) {
-                nameOfCreatedGfInDict.click();
-                buttonDeleteElement.click();
+                nameOfCreatedGfInDict.should(visible, ofSeconds(5)).doubleClick();
+                buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
                 buttonConfirmDeleteElement.click();
                 buttonSaveChangeOfDict.click();
             }
         }
         nameOfCreatedGfInDict.shouldNot(exist);
         return this;
+    }
+
+    @Step("Нажать на кнопку 'Открыть приложение' для перехода на главную страницу")
+    public NavigatorPage clickOpenAppButton() {
+        String navigatorWindow = WebDriverRunner.getWebDriver().getWindowHandle();
+        openMainPageAppButton.click();
+        Set<String> allWindows = WebDriverRunner.getWebDriver().getWindowHandles();
+        for (String windowHandle : allWindows) {
+            if (!windowHandle.equals(navigatorWindow)) {
+                WebDriverRunner.getWebDriver().switchTo().window(windowHandle);
+                break;
+            }
+        }
+        return this;
+    }
+
+    @Step("Проверка наличия созданного деплоя по id в справочнике 'EXTDICT_Definitions'")
+    public NavigatorPage checkExistCreatedDeployById() {
+        headerHoverOf2Column.hover().click();
+        sortByRealIdButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(deployId);
+        applyFoundButtonInSearchMenu.click();
+        SelenideElement createdProcessInDict = $(byText(deployId));
+        createdProcessInDict.should(exist, ofSeconds(5));
+        return this;
+    }
+
+    @Step("Проверка наличия строк с созданными задачами в справочнике 'DICT_BP_TASKS'")
+    public NavigatorPage checkExistCreatedTasks() {
+        headerHoverOf2Column.shouldBe(visible);
+        headerHoverOf7Column.scrollIntoView("{block: 'nearest', inline: 'center'}");
+        headerHoverOf9Column.hover().click();
+        sortByTaskButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfTask1());
+        applyFoundButtonInSearchMenu.click();
+        SelenideElement firstCreatedTaskInDict = $(byText(valuesOfProcess.getNameOfTask1()));
+        firstCreatedTaskInDict.should(exist, ofSeconds(5));
+        headerHoverOf9Column.hover().click();
+        sortByTaskButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfTask2());
+        chooseFoundedElementsInSearchMenu.click();
+        applyButtonInSearchMenu.shouldBe(visible).click();
+        SelenideElement secondCreatedTaskInDict = $(byText(valuesOfProcess.getNameOfTask2()));
+        secondCreatedTaskInDict.should(exist, ofSeconds(5));
+        return this;
+    }
+
+    @Step("Заполнение полей и создание процесса \"Процесс для автотестов\" на форме \"Добавление/изменение процесса\"")
+    public NavigatorPage createTestProcess() {
+        enterNameOfProcess()
+                .enterDescriptionOfProcess()
+                .enterDescriptionOfResult()
+                .enterListOfRegulatoryLegalActs()
+                .enterProcessExecutionTime()
+                .enterAssociatedGuGfField()
+                .enterAssociatedGfField()
+                .enterResponsibleOrganizationsField()
+                .enterProcessOwnerField()
+                .enterIdVersionOfProcess()
+                .enterInformationSystemField()
+                .enterIconField()
+                .setStatusOfProcess()
+                .activateCheckboxOfManualLaunch()
+                .clickAddingChangeProcessButton();
+        return this;
+    }
+
+    @Step("Заполнение полей и создание первой задачи на форме 'Добавление/изменение процесса'")
+    public NavigatorPage createFirstTask() {
+        enterNameOfTask(valuesOfProcess.getNameOfTask1())
+                .enterDescriptionOfTask()
+                .enterNumberOfPerformance()
+                .enterSelectFromListTypeOfAssignOfPerformer()
+                .enterPlannedDuration()
+                .activateCheckboxOfGeneralRuleForCalculatingDeadlines()
+                .enterTaskIdInProcessDiagram(valuesOfProcess.getIdInProcessDiagramForTask1())
+                .enterTaskFormCode(valuesOfProcess.getTaskFormCodeForTask1())
+                .clickAddOrChangeTaskButton();
+        return this;
+    }
+
+    @Step("Заполнение полей и создание второй задачи на форме 'Добавление/изменение процесса'")
+    public NavigatorPage createSecondTask() {
+        enterNameOfTask(valuesOfProcess.getNameOfTask2())
+                .enterDescriptionOfTask()
+                .enterNumberOfPerformance()
+                .enterLaunchInitiatorTypeOfAssignOfPerformer()
+                .enterPlannedDuration()
+                .activateCheckboxOfGeneralRuleForCalculatingDeadlines()
+                .enterTaskIdInProcessDiagram(valuesOfProcess.getIdInProcessDiagramForTask2())
+                .enterTaskFormCode(valuesOfProcess.getTaskFormCodeForTask2())
+                .clickAddOrChangeTaskButton();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Добавить элемент'")
+    public NavigatorPage clickAddElementButton() {
+        addElementButton.shouldNotHave(attribute("disabled"), ofSeconds(5)).click();
+        return this;
+    }
+
+    @Step("Закрытие текущей вкладки справочника")
+    public NavigatorPage closeCurrentDictTabInNavigator() {
+        backOnNavigatorSearchPage();
+        closeTabButton.last().click();
+        return this;
+    }
+
+    @Step("Закрытие вкладки 'Роли и Пользователи'")
+    public NavigatorPage closeRoleAndUsersTabInNavigator() {
+        backOnNavigatorSearchPage();
+        closeRoleAndUsersTabButton.click();
+        return this;
+    }
+
+    @Step("Проверка привязки кода экземпляров задач")
+    public NavigatorPage checkTheBindingOfTaskInstanceCode() {
+        addElementInTableOfDictOpportunityAutorunTrigger();
+        addElementInTableOfDictOpportunityAutorunTrigger();
+        checkExistAddedLinesWithCreatedProcessInTableOfDictOpportunityAutorunTrigger();
+        return this;
+    }
+
+    @Step("Добавление элемента в таблицу справочника 'DICT_OPPORTUNITY_autorun_trigger'")
+    public NavigatorPage addElementInTableOfDictOpportunityAutorunTrigger() {
+        clickAddElementButton();
+        procFieldInAddedElement.shouldBe(visible).doubleClick();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
+        processInSearchField.shouldBe(visible).click();
+        buttonSaveChangeOfDict.click();
+        return this;
+    }
+
+    @Step("Проверка наличия добавленных строк с созданными процессами в таблице справочника 'DICT_OPPORTUNITY_autorun_trigger'")
+    public NavigatorPage checkExistAddedLinesWithCreatedProcessInTableOfDictOpportunityAutorunTrigger() {
+        headerHoverOf2Column.hover().click();
+        sortByProcButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
+        applyFoundButtonInSearchMenu.click();
+        SelenideElement createdProcessInDict = $(byText(valuesOfProcess.getNameOfProcess()));
+        createdProcessInDict.should(exist, ofSeconds(5));
+        stackOfCreatedProcess.shouldHave(size(3));
+        return this;
+    }
+
+    @Step("Проверка наличия двух добавленных записей в таблице справочника 'DICT_ProcessInstances'")
+    public NavigatorPage checkExistTwoAddedRecordsInTableOfDictProcessInstances() {
+        headerHoverOf5Column.hover().click();
+        sortByIdBusinessProcessButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
+        applyFoundButtonInSearchMenu.click();
+        SelenideElement createdProcessInDict = $(byText(valuesOfProcess.getNameOfProcess()));
+        createdProcessInDict.should(exist, ofSeconds(5));
+        stackOfCreatedProcess.shouldHave(size(3));
+        String actualDate = ZonedDateTime.now(ZoneId.of("Europe/Moscow")).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+        SelenideElement dateOfCreateProcessInDict = $(byText(actualDate));
+        dateOfCreateProcessInDict.should(exist, ofSeconds(5));
+        String firstGUIDInstanceOfAction = addedGUIDInstanceOfActionInColumn.get(1).getText();
+        String secondGUIDInstanceOfAction = addedGUIDInstanceOfActionInColumn.get(2).getText();
+        assertNotEquals(firstGUIDInstanceOfAction, secondGUIDInstanceOfAction);
+        return this;
+    }
+
+    @Step("Проверка наличия добавленных записей о задачах из запущенных возможностей в таблице справочника 'DICT_BP_TASKS'")
+    public NavigatorPage checkExistAddedTaskRecordsInTableOfDictBPTasks() {
+        headerHoverOf2Column.shouldBe(visible);
+        headerHoverOf7Column.scrollIntoView("{block: 'nearest', inline: 'start'}");
+        headerHoverOf9Column.hover().click();
+        sortByTaskButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfBothTask());
+        applyFoundButtonInSearchMenu.click();
+        usersWhoEndedTaskInColumn.get(0).scrollIntoView("{block: 'nearest', inline: 'start'}");
+        SelenideElement firstCreatedTasksInDict = $(byText(valuesOfProcess.getNameOfTask1()));
+        firstCreatedTasksInDict.should(exist, ofSeconds(5));
+        tasksGUIDInstanceOfActionInColumn.shouldHave(size(6));
+        String firstTasksGUIDInstanceOfAction = tasksGUIDInstanceOfActionInColumn.get(0).getText();
+        String secondTasksGUIDInstanceOfAction = tasksGUIDInstanceOfActionInColumn.get(2).getText();
+        String thirdTasksGUIDInstanceOfAction = tasksGUIDInstanceOfActionInColumn.get(4).getText();
+        assertNotEquals(firstTasksGUIDInstanceOfAction, secondTasksGUIDInstanceOfAction);
+        assertNotEquals(secondTasksGUIDInstanceOfAction, thirdTasksGUIDInstanceOfAction);
+        assertNotEquals(firstTasksGUIDInstanceOfAction, thirdTasksGUIDInstanceOfAction);
+        return this;
+    }
+
+    @Step("Проверка на наличие добавленных записей из таблицы справочника 'DICT_BP_TASKS' и их удаление")
+    public NavigatorPage checkAndDeleteAddedTaskRecordsInTableOfDictBPTasks() {
+        headerHoverOf5Column.shouldBe(visible).hover().click();
+        sortByTaskDescriptionButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getDescriptionOfCreatedTask());
+        boolean isPresent;
+        try {
+            descriptionsOfCreatedTasksInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(3));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            applyFoundButtonInSearchMenu.click();
+            descriptionsOfCreatedTasksInDict.first().should(exist, ofSeconds(5));
+            deleteCreatedTaskRecordsInTableOfDictBPTasks();
+        }
+        return this;
+    }
+
+    @Step("Удаление добавленных записей задач из справочника 'DICT_BP_TASKS'")
+    public NavigatorPage deleteCreatedTaskRecordsInTableOfDictBPTasks() {
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        boolean isPresent;
+        try {
+            cellOfDescriptionOfCreatedTasksInDict.should(visible, ofSeconds(3)).shouldHave(text(valuesOfProcess.getDescriptionOfCreatedTask()));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            if(!canClick(cellOfDescriptionOfCreatedTasksInDict)){checkFiltrationModalWindowStillExist();}
+            cellOfDescriptionOfCreatedTasksInDict.click();
+            buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            buttonConfirmDeleteElement.click();
+            buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            checkAndDeleteAddedTaskRecordsInTableOfDictBPTasks();
+        }
+        return this;
+    }
+
+    @Step("Проверка на наличие добавленных записей из таблицы справочника 'DICT_ProcessInstances' и их удаление")
+    public NavigatorPage checkAndDeleteAddedRecordsInTableOfDictProcessInstances() {
+        headerHoverOf5Column.shouldBe(visible).hover().click();
+        sortByIdBusinessProcessButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
+        boolean isPresent;
+        try {
+            nameOfCreatedProcessInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(3));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            applyFoundButtonInSearchMenu.click();
+            nameOfCreatedProcessInDict.first().should(exist, ofSeconds(5));
+            deleteCreatedProcessRecordsInTableOfDictProcessInstances();
+        }
+        return this;
+    }
+
+    @Step("Удаление добавленных записей задач из справочника 'DICT_ProcessInstances'")
+    public NavigatorPage deleteCreatedProcessRecordsInTableOfDictProcessInstances() {
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        boolean isPresent;
+        try {
+            cellOfDescriptionOfCreatedTasksInDict.should(visible, ofSeconds(3)).shouldHave(text(valuesOfProcess.getNameOfProcess()));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            if(!canClick(cellOfDescriptionOfCreatedTasksInDict)){checkFiltrationModalWindowStillExist();}
+            cellOfDescriptionOfCreatedTasksInDict.click();
+            buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            buttonConfirmDeleteElement.click();
+            buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            checkAndDeleteAddedRecordsInTableOfDictProcessInstances();
+        }
+        return this;
+    }
+
+    @Step("Проверка на наличие добавленных элементов из таблицы справочника 'DICT_OPPORTUNITY_autorun_trigger' и их удаление")
+    public NavigatorPage checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger() {
+        headerHoverOf2Column.shouldBe(visible).hover().click();
+        sortByProcButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
+        boolean isPresent;
+        try {
+            nameOfCreatedProcessInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(3));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            applyFoundButtonInSearchMenu.click();
+            nameOfCreatedProcessInDict.first().should(exist, ofSeconds(5));
+            deleteCreatedProcessRecordsInTableOfDictOpportunityAutorunTrigger();
+        }
+        return this;
+    }
+    @Step("Проверка на наличие добавленных процессов из таблицы справочника 'DICT_BP")
+    public NavigatorPage checkAndDeleteAddedProcessInTableOfDictBusinessProcess() {
+        headerHoverOf4Column.shouldBe(visible).hover().click();
+        sortByNameOfBusinessProcessButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
+        boolean isPresent;
+        try {
+            nameOfCreatedProcessInDict.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(3));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            applyFoundButtonInSearchMenu.click();
+            nameOfCreatedProcessInDict.first().should(exist, ofSeconds(5));
+            deleteCreatedBusinessProcessRecordsInTableOfDictBusinessProcess();
+        }
+        return this;
+    }
+    @Step("Удаление добавленных записей бизнес процессов из справочника 'DICT_BP'")
+    public NavigatorPage deleteCreatedBusinessProcessRecordsInTableOfDictBusinessProcess() {
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        boolean isPresent;
+        try {
+            cellOfNameOfCreatedBPInDict.should(visible, ofSeconds(3)).shouldHave(text(valuesOfProcess.getNameOfProcess()));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            if(!canClick(cellOfNameOfCreatedBPInDict)){checkFiltrationModalWindowStillExist();}
+            cellOfNameOfCreatedBPInDict.click();
+            buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            buttonConfirmDeleteElement.click();
+            buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            checkAndDeleteAddedProcessInTableOfDictBusinessProcess();
+            }
+        return this;
+    }
+
+    @Step("Удаление добавленных записей задач из справочника 'DICT_OPPORTUNITY_autorun_trigger'")
+    public NavigatorPage deleteCreatedProcessRecordsInTableOfDictOpportunityAutorunTrigger() {
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        boolean isPresent;
+        try {
+            cellOfProcOfCreatedProcessInDict.should(visible, ofSeconds(3)).shouldHave(text(valuesOfProcess.getNameOfProcess()));
+            isPresent = true;
+        } catch (AssertionError e) {
+            isPresent = false;
+        }
+        if (isPresent) {
+            if(!canClick(cellOfProcOfCreatedProcessInDict)){checkFiltrationModalWindowStillExist();}
+            cellOfProcOfCreatedProcessInDict.click();
+            buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            buttonConfirmDeleteElement.click();
+            buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+            checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger();
+            }
+        return this;
+    }
+    public NavigatorPage checkFiltrationModalWindowStillExist() {
+        boolean isExist;
+        try {
+            filtrationModalWindow.should(visible, ofSeconds(2)).shouldHave(text("Сбросить"));
+            isExist = true;
+        } catch (AssertionError e) {
+            isExist = false;
+        }
+        if (isExist) {
+            cancelButton.click();
+        }
+        return this;
+    }
+
+    public boolean canClick(SelenideElement element) {
+        boolean isDisplayed = element.isDisplayed();
+        Boolean result = executeJavaScript(
+                "const rect = arguments[0].getBoundingClientRect();" +
+                        "const centerX = rect.x + rect.width/2;" +
+                        "const centerY = rect.y + rect.height/2;" +
+                        "const el = document.elementFromPoint(centerX, centerY);" +
+                        "return arguments[0] === el || arguments[0].contains(el);",
+                element
+        );
+        return isDisplayed && Boolean.TRUE.equals(result);
     }
 
 
