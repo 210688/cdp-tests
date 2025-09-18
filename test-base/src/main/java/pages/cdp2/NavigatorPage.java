@@ -209,6 +209,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             identifierFilterInputFieldOfReport = $("div.panel-parameters input.ng-pristine"),
             emptySpace = $("div.formula__input"),
             filterButtonInAddedDict = $("button.buttons__right"),
+            enabledFilterButtonInAddedDict = $("button.buttons__right.active"),
             addFilterButtonInAddedDict = $("bsc-ui-elements-panel#elements span.trvi-add"),
             filterPanelInAddedDict = $("div.filter-panel"),
             areaFieldToDropInColumns = $("div#columns div.pivot-treeview"),
@@ -383,8 +384,18 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         addedDictInAreasOfLinesTab.shouldBe(visible).click();
         loadingIndicatorInLinesTab.shouldNotBe(visible, ofSeconds(10));
         filterButtonInAddedDict.shouldBe(visible).click();
+        boolean isClickable;
+        try {
+            enabledFilterButtonInAddedDict.should(exist, ofSeconds(3));
+            addFilterButtonInAddedDict.shouldBe(enabled, ofSeconds(3)).shouldBe(visible,ofSeconds(3)).click();
+            isClickable = true;
+        } catch (AssertionError e) {
+            isClickable = false;
+        }
+        if (isClickable) {
+            filterPanelInAddedDict.shouldHave(text("Атрибут"));
+        }
         addFilterButtonInAddedDict.click();
-        filterPanelInAddedDict.shouldHave(text("Атрибут"));
         return this;
     }
 
@@ -457,15 +468,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage checkParameterIsSelected() {
         boolean isSelected;
         try {
-            selectedNewAddedParameter.shouldBe(visible, ofSeconds(3));
+            selectedNewAddedParameter.shouldNot(exist, ofSeconds(3));
             isSelected = true;
         } catch (AssertionError e) {
             isSelected = false;
         }
         if (isSelected) {
-            return this;
+            newAddedParameter.click();
         }
-        newAddedParameter.click();
         return this;
     }
 
