@@ -12,14 +12,12 @@ import java.util.Set;
 
 import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.DragAndDropOptions.to;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selectors.byTitle;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrlNavigatorCdp2;
 import static data.enums.ModellerPageCdp2.*;
 import static data.enums.NavigatorPageCdp2.*;
-import static data.enums.NavigatorPageCdp2.DICT_GU;
 import static java.time.Duration.ofSeconds;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -29,7 +27,6 @@ import static pages.cdp2.ModellerPage.deployId;
 public class NavigatorPage extends Cdp2TestBaseForPages {
     private static final SelenideElement
             enterToNavigatorSearch = $(".home__main__item__icon.home__icon__navigator"),
-            tabNavigatorButton = $("div.navigator-tab"),
             searchField = $("input[placeholder='Найти объекты']"),
             rolesAndUsersRegisterButton = $("button.sidebar__roles"),
             createDropDownButton = $("button.ui-add__trigger"),
@@ -174,13 +171,11 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             addButtonInParamsCenterPanel = $("div#params div.constructor-center-panel span.trvi-add"),
             newAddedParameter = $("div[title='Новое значение']"),
             selectedNewAddedParameter = $("div[title='Новое значение'] div.checked"),
-            settingsButtonOfNewAddedParameter = $("div[title='Новое значение'] div.tree_view_flag"),
             nameOfNewAddedParameter = $("div.name input.ui-input"),
             selectorOfTypeAddedParameter = $("div.combo a.selector-parameters-item__value"),
             canHaveEmptyValueCheckBoxAddedParameter = $("bsc-ui-checkbox[title='Может иметь пустые значения']"),
             enableCheckBoxOfCanHaveEmptyValueCheckBoxAddedParameter = $("bsc-ui-checkbox[title='Может иметь пустые значения'] div.checked"),
             selectStringOfTypeAddedParameter = $("div[itemid='String']"),
-            clearSearchFieldButton = $("button.search_clear"),
             backToRootFolderButton = $("em.trvi-home"),
             openMainPageAppButton = $("button[title='Открыть приложение']"),
             addElementButton = $("button[title='Добавить элемент']"),
@@ -217,7 +212,6 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             addFilterButtonInAddedDict = $("bsc-ui-elements-panel#elements span.trvi-add"),
             filterPanelInAddedDict = $("div.filter-panel"),
             areaFieldToDropInColumns = $("div#columns div.pivot-treeview"),
-            //droppedDictIntoAreaField = $("div#rows div.pivot-treeview div[title='Справочник для автотеста']"),
             processInSearchField = $("div.selector-parameters-item__item[title='Процесс для автотестов']"),
             procFieldInAddedElement = $("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
             filtrationModalWindow = $("bsc-ui-column-context-menu.columnContextMenu"),
@@ -233,7 +227,6 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             tasksGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_9']"),
             descriptionsOfCreatedTasksInDict = $$x("//div[contains(text(), 'FromAutotest')]"),
             nameOfCreatedProcessInDict = $$x("//div[contains(text(), 'Процесс для автотестов')]"),
-            //filtrationModalWindow = $$("bsc-ui-column-context-menu.columnContextMenu"),
             typeOfDataAttribute = $$("a[title='Строка']"),
             stackOfAddedElements = $$("div[title='Новый элемент']"),
             closeTabButton = $$("button.tabs__item__cross");
@@ -272,11 +265,6 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         tableOfUsers.shouldHave(text(valuesOfProcess.getOperatingOrganizationRoleOwnerLogin()));
         return this;
     }
-/*    @Step("Вернуться на главную страницу навигатора")
-    public NavigatorPage returnOnMainPageOfNavigator() {
-        tabNavigatorButton.click();
-        return this;
-    }*/
 
     @Step("Создать папку для тестирования в корневой директории")
     public NavigatorPage createTestFolderInRootDirectory() {
@@ -296,16 +284,15 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         createDictionaryButton.shouldBe(visible).click();
         createdNewItem.shouldBe(visible).click();
         nameFieldOfCreatedNewItem.shouldBe(visible).setValue(String.valueOf(NAME_OF_DICT)).pressEnter();
-        //createdNewDictionary.doubleClick();
         return this;
     }
+
     @Step("Создать отчет в тестовой папке")
     public NavigatorPage createReportInTestFolder() {
         createDropDownButton.click();
         createReportButton.shouldBe(visible).click();
         createdNewItem.shouldBe(visible).click();
         nameFieldOfCreatedNewItem.shouldBe(visible).setValue(String.valueOf(NAME_OF_REPORT)).pressEnter();
-        //createdNewDictionary.doubleClick();
         return this;
     }
 
@@ -315,6 +302,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         checkNameOfCreatedDict();
         return this;
     }
+
     @Step("Открыть созданный отчет")
     public NavigatorPage openCreatedReport() {
         createdNewDictionary.doubleClick();
@@ -331,6 +319,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         clickOnDoneButton();
         return this;
     }
+
     @Step("Нажать на кнопку 'Конструктор' в созданном отчете")
     public NavigatorPage clickOnConstructorButtonInCreatedReport() {
         constructorButton.shouldBe(visible).click();
@@ -344,54 +333,50 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
         return this;
     }
+
     @Step("Перетащить созданный тестовый справочник 'Справочник для авто теста' в поле 'Области'")
     public NavigatorPage dragTheCreatedTestDictIntoAreaField() {
         createdDictInTreeOfDicts.shouldBe(visible).doubleClick();
-        //createdDictInTreeOfDicts.dragAndDrop(to(areaFieldToDropInRows));
         areaFieldToDropInRows.shouldHave(text(String.valueOf(NAME_OF_DICT)));
         return this;
     }
+
     @Step("Перетащить атрибуты строк из вкладки 'Столбцы' в поле 'Области'")
     public NavigatorPage dragRowAttributesToAreaFieldOnColumnsTab() {
         clickOnColumnsTab();
-        /*rowAttributeIdentifier.doubleClick();
-        areaFieldToDropInColumns.shouldHave(text(String.valueOf(DRAGGED_ATTRIBUTE_IDENTIFIER)));*/
         dragAttributeToAreaField(rowAttributeIdentifier, String.valueOf(DRAGGED_ATTRIBUTE_IDENTIFIER));
-        /*rowAttributeName.doubleClick();
-        areaFieldToDropInColumns.shouldHave(text(String.valueOf(DRAGGED_ATTRIBUTE_NAME)));*/
         dragAttributeToAreaField(rowAttributeName, String.valueOf(DRAGGED_ATTRIBUTE_NAME));
-        /*rowAttributeOrder.doubleClick();
-        areaFieldToDropInColumns.shouldHave(text(String.valueOf(DRAGGED_ATTRIBUTE_ORDER)));*/
         dragAttributeToAreaField(rowAttributeOrder, String.valueOf(DRAGGED_ATTRIBUTE_ORDER));
-        /*rowAttributeParent.doubleClick();
-        areaFieldToDropInColumns.shouldHave(text(String.valueOf(DRAGGED_ATTRIBUTE_PARENT)));*/
         dragAttributeToAreaField(rowAttributeParent, String.valueOf(DRAGGED_ATTRIBUTE_PARENT));
-        /*rowAttributeTest.doubleClick();
-        areaFieldToDropInColumns.shouldHave(text(String.valueOf(DRAGGED_ATTRIBUTE_TEST)));*/
         dragAttributeToAreaField(rowAttributeTest, String.valueOf(DRAGGED_ATTRIBUTE_TEST));
         return this;
     }
+
     @Step("Нажать на вкладку 'Столбцы'")
     public NavigatorPage clickOnColumnsTab() {
         columnsTab.click();
         return this;
     }
+
     @Step("Нажать на вкладку 'Параметры'")
     public NavigatorPage clickOnParamsTab() {
         paramsTab.click();
         return this;
     }
+
     @Step("Нажать на вкладку 'Строки'")
     public NavigatorPage clickOnLinesTab() {
         linesTab.click();
         return this;
     }
+
     @Step("Открыть Конструктор отчета на вкладке 'Параметры'")
     public NavigatorPage openConstructorReportOnParamsTab() {
         clickOnParamsTab();
         paramsCenterPanel.shouldHave(text("Параметры"));
         return this;
     }
+
     @Step("Открыть меню настройки фильтров на вкладке 'Строки'")
     public NavigatorPage openFilterSettingsMenuOnLinesTab() {
         clickOnLinesTab();
@@ -402,6 +387,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         filterPanelInAddedDict.shouldHave(text("Атрибут"));
         return this;
     }
+
     @Step("Настроить фильтр на вкладке 'Строки'")
     public NavigatorPage setUpFilterOnLinesTab() {
         selectorOfFilterAttributeOfLinesTab.shouldBe(visible).click();
@@ -418,6 +404,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         configuredParameterTypeOfLinesTab.shouldBe(visible);
         return this;
     }
+
     @Step("Включить пропуск пустых значений на настроенном фильтре")
     public NavigatorPage enableSkippingEmptyValuesOnConfiguredFilter() {
         threeDotsButtonFilterOfLinesTab.click();
@@ -425,6 +412,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         groupingBlockOfParameterSkipEmptyValuesFilterOfLinesTab.shouldBe(visible);
         return this;
     }
+
     @Step("Проверить отображение фильтра 'Идентификатор' и элементов справочника")
     public NavigatorPage checkDisplayOfIdentifierFilterAndElementsOfDict() {
         loadingIndicator.shouldNotBe(visible, ofSeconds(10));
@@ -432,14 +420,15 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         checkTheReportDisplaysElementsAndAttributesOfTestDict();
         return this;
     }
+
     @Step("В параметре 'Идентификатор' ввести существующий идентификатор")
     public NavigatorPage enterInIdentifierParameterFilterAnExistingIdentifier() {
         identifierFilterInputFieldOfReport.setValue(String.valueOf(NavigatorPageCdp2.THIRD_ELEMENT_ID));
         emptySpace.click();
-        //loadingIndicator.shouldBe(visible);
         loadingIndicator.shouldNotBe(visible, ofSeconds(5));
         return this;
     }
+
     @Step("Проверить что в отчете остался только элемент с указанным идентификатором")
     public NavigatorPage checkThatOnlyTheElementWithTheSpecifiedIDRemainsInTheReport() {
         headerHoverOf1Column.shouldBe(visible).hover().click();
@@ -450,11 +439,11 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         emptySpace.click();
         return this;
     }
+
     @Step("Добавление нового параметра")
     public NavigatorPage addNewParameter() {
         addButtonInParamsCenterPanel.shouldBe(visible).click();
         newAddedParameter.shouldBe(visible);
-        //selectedNewAddedParameter.shouldBe(visible);
         nameOfNewAddedParameter.shouldBe(visible).setValue(String.valueOf(NAME_OF_PARAMETER));
         checkParameterIsSelected();
         selectorOfTypeAddedParameter.shouldBe(visible).click();
@@ -479,6 +468,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         newAddedParameter.click();
         return this;
     }
+
     @Step("Перенос атрибута {attr} в поле 'Области'")
     public NavigatorPage dragAttributeToAreaField(SelenideElement attr, String valueInArea) {
         attr.doubleClick();
@@ -500,17 +490,20 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         addedAttributeInColumn.shouldBe(visible);
         return this;
     }
+
     @Step("Нажать на кнопку 'Готово' для закрытия окна конструктора отчета")
     public NavigatorPage clickOnDoneButtonToCloseReportConstructorWindow() {
         doneButtonInReportConstructorWindow.click();
         loadingIndicator.shouldNotBe(visible, ofSeconds(10));
         return this;
     }
+
     @Step("Сохранить отчет")
     public NavigatorPage saveReport() {
         buttonSaveChangeOfDict.click();
         return this;
     }
+
     @Step("Проверить что в отчете отображаются элементы и атрибуты тестового справочника")
     public NavigatorPage checkTheReportDisplaysElementsAndAttributesOfTestDict() {
         headerOfReportTable.shouldHave(text(String.valueOf(ATTRIBUTE_IDENTIFIER)))
@@ -577,12 +570,6 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Очистить поле поиска")
-    public NavigatorPage clearSearchField() {
-        clearSearchFieldButton.click();
-        return this;
-    }
-
     @Step("Вернуться в корневую папку")
     public NavigatorPage backToRootFolder() {
         backToRootFolderButton.click();
@@ -602,17 +589,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             isExist = false;
         }
         if (isExist) {
-            //clearSearchField();
             backToRootFolder();
-            /*createdFolderInRootFolder.shouldBe(visible).click();
-            deleteElementFromRootFolderButton.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
-            modalWindowOfDeleteElement.should(exist).shouldHave(text(String.valueOf(DELETING_MODAL_WINDOW)));
-            buttonConfirmDeleteElement.click();*/
             deleteTestFolderFromRootFolder();
             checkAndDeleteCreatedTestDictAndFolder();
         }
         return this;
     }
+
     @Step("Удаление тестовой папки из корневой папки")
     public NavigatorPage deleteTestFolderFromRootFolder() {
         boolean isExist;
@@ -666,6 +649,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         }
         return this;
     }
+
     @Step("Проверка справочника \"DICT_GU\" на наличие созданных госуслуг 'Госуслуга для автотестов' и их удаление")
     public NavigatorPage preCheckAndDeleteDictGuInForCreatedGu() {
         if (navigatorCdp2Steps.checkCreatedGuInDictionary(SC_OK)) {
@@ -687,6 +671,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         }
         return this;
     }
+
     @Step("Предварительная проверка справочника \"DICT_GF\" на наличие созданных госфункций 'Госфункция для автотестов' и их удаление")
     public NavigatorPage preCheckAndDeleteDictGfInForCreatedGf() {
         if (navigatorCdp2Steps.checkCreatedGfInDictionary(SC_OK)) {
@@ -1161,7 +1146,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             isPresent = false;
         }
         if (isPresent) {
-            if(!canClick(cellOfDescriptionOfCreatedTasksInDict)){checkFiltrationModalWindowStillExist();}
+            if (!canClick(cellOfDescriptionOfCreatedTasksInDict)) {
+                checkFiltrationModalWindowStillExist();
+            }
             cellOfDescriptionOfCreatedTasksInDict.click();
             buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
             buttonConfirmDeleteElement.click();
@@ -1196,7 +1183,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Удаление добавленных записей задач из справочника 'DICT_ProcessInstances'")
     public NavigatorPage deleteCreatedProcessRecordsInTableOfDictProcessInstances() {
-            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
         boolean isPresent;
         try {
             cellOfDescriptionOfCreatedTasksInDict.should(visible, ofSeconds(3)).shouldHave(text(valuesOfProcess.getNameOfProcess()));
@@ -1205,7 +1192,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             isPresent = false;
         }
         if (isPresent) {
-            if(!canClick(cellOfDescriptionOfCreatedTasksInDict)){checkFiltrationModalWindowStillExist();}
+            if (!canClick(cellOfDescriptionOfCreatedTasksInDict)) {
+                checkFiltrationModalWindowStillExist();
+            }
             cellOfDescriptionOfCreatedTasksInDict.click();
             buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
             buttonConfirmDeleteElement.click();
@@ -1237,6 +1226,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         }
         return this;
     }
+
     @Step("Проверка на наличие добавленных процессов из таблицы справочника 'DICT_BP")
     public NavigatorPage checkAndDeleteAddedProcessInTableOfDictBusinessProcess() {
         headerHoverOf4Column.shouldBe(visible).hover().click();
@@ -1256,9 +1246,10 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         }
         return this;
     }
+
     @Step("Удаление добавленных записей бизнес процессов из справочника 'DICT_BP'")
     public NavigatorPage deleteCreatedBusinessProcessRecordsInTableOfDictBusinessProcess() {
-            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
         boolean isPresent;
         try {
             cellOfNameOfCreatedBPInDict.should(visible, ofSeconds(3)).shouldHave(text(valuesOfProcess.getNameOfProcess()));
@@ -1267,7 +1258,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             isPresent = false;
         }
         if (isPresent) {
-            if(!canClick(cellOfNameOfCreatedBPInDict)){checkFiltrationModalWindowStillExist();}
+            if (!canClick(cellOfNameOfCreatedBPInDict)) {
+                checkFiltrationModalWindowStillExist();
+            }
             cellOfNameOfCreatedBPInDict.click();
             buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
             buttonConfirmDeleteElement.click();
@@ -1275,13 +1268,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             loadingIndicator.shouldNotBe(visible, ofSeconds(10));
             refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
             checkAndDeleteAddedProcessInTableOfDictBusinessProcess();
-            }
+        }
         return this;
     }
 
     @Step("Удаление добавленных записей задач из справочника 'DICT_OPPORTUNITY_autorun_trigger'")
     public NavigatorPage deleteCreatedProcessRecordsInTableOfDictOpportunityAutorunTrigger() {
-            loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
         boolean isPresent;
         try {
             cellOfProcOfCreatedProcessInDict.should(visible, ofSeconds(3)).shouldHave(text(valuesOfProcess.getNameOfProcess()));
@@ -1290,7 +1283,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             isPresent = false;
         }
         if (isPresent) {
-            if(!canClick(cellOfProcOfCreatedProcessInDict)){checkFiltrationModalWindowStillExist();}
+            if (!canClick(cellOfProcOfCreatedProcessInDict)) {
+                checkFiltrationModalWindowStillExist();
+            }
             cellOfProcOfCreatedProcessInDict.click();
             buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
             buttonConfirmDeleteElement.click();
@@ -1299,9 +1294,10 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
             loadingIndicator.shouldNotBe(visible, ofSeconds(10));
             checkAndDeleteAddedElementsInTableOfDictOpportunityAutorunTrigger();
-            }
+        }
         return this;
     }
+
     public NavigatorPage checkFiltrationModalWindowStillExist() {
         boolean isExist;
         try {

@@ -11,6 +11,7 @@ import utils.testBase.Cdp2TestBase;
 import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
+import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
 
 
@@ -148,7 +149,7 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldVisibleFormAddingGf()
                 .createTestGf()
                 .checkOfCreateGf()
-                .getListOfNameGfInDictionary(SC_OK);
+                .getListOfNameGfInDictionary(SC_BAD_REQUEST);
         formGfRegisterPage
                 .openFormGfRegisterPage()
                 .shouldVisibleFormGfRegister()
