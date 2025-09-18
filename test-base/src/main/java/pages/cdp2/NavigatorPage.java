@@ -1,6 +1,7 @@
 package pages.cdp2;
 
 import com.codeborne.selenide.*;
+import data.enums.NavigatorPageCdp2;
 import io.qameta.allure.Step;
 import utils.testBase.Cdp2TestBaseForPages;
 
@@ -60,6 +61,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             modalWindowOfDeleteElement = $("h4.modal-title"),
             buttonSaveChangeOfDict = $(".trvi-save"),
             refreshOfDictButton = $("div.edit__top span.trvi-refresh"),
+            refreshOfRootFolderButton = $("button.trvi-refresh"),
+            headerHoverOf1Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("1")),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
             headerHoverOf4Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("4")),
             headerHoverOf5Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("5")),
@@ -68,10 +71,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             sortByRealIdButton = headerHoverOf2Column.$("span.ag-icon-menu"),
             sortByTaskButton = headerHoverOf9Column.$("span.ag-icon-menu"),
             sortByProcButton = headerHoverOf2Column.$("span.ag-icon-menu"),
+            sortByIdentifierButton = headerHoverOf1Column.$("span.ag-icon-menu"),
             sortByIdBusinessProcessButton = headerHoverOf5Column.$("span.ag-icon-menu"),
             sortByTaskDescriptionButton = headerHoverOf5Column.$("span.ag-icon-menu"),
             sortByNameOfBusinessProcessButton = headerHoverOf4Column.$("span.ag-icon-menu"),
             searchFieldInColumn = $("input[placeholder='Найти']"),
+            fieldOfAllElementsInFiltrationWindowOfColumn = $("bsc-ui-treeview.treeview_distinct"),
+            thirdElementInFiltrationWindowOfColumn = $("bsc-ui-treeview.treeview_distinct div[itemid='3']"),
+            secondElementInFiltrationWindowOfColumn = $("bsc-ui-treeview.treeview_distinct div[itemid='2']"),
             backToNavigationPageButton = $("button.sidebar__navigate"),
             applyFoundButtonInSearchMenu = $("bsc-ui-column-context-menu.columnContextMenu button.btn-primary"),
             applyButtonInSearchMenu = $(byText("Применить")),
@@ -164,28 +171,46 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             paramsTab = $(byText("Параметры")),
             linesTab = $x("//a[text()='Строки']"),
             paramsCenterPanel = $("div#params div.constructor-center-panel label.title-label"),
-            addButtonInParamsCenterPanel = $("div#params div.constructor-center-panel label.title-label"),
+            addButtonInParamsCenterPanel = $("div#params div.constructor-center-panel span.trvi-add"),
             newAddedParameter = $("div[title='Новое значение']"),
-            nameOfNewAddedParameter = $("div[title='Новое значение']"),
+            nameOfNewAddedParameter = $("div.name input.ui-input"),
             selectorOfTypeAddedParameter = $("div.combo a.selector-parameters-item__value"),
             canHaveEmptyValueCheckBoxAddedParameter = $("bsc-ui-checkbox[title='Может иметь пустые значения']"),
             enableCheckBoxOfCanHaveEmptyValueCheckBoxAddedParameter = $("bsc-ui-checkbox[title='Может иметь пустые значения'] div.checked"),
             selectStringOfTypeAddedParameter = $("div[itemid='String']"),
             clearSearchFieldButton = $("button.search_clear"),
-            backToRootFolderButton = $("div.navigator__main__breadcrumbs button.ui-link"),
+            backToRootFolderButton = $("em.trvi-home"),
             openMainPageAppButton = $("button[title='Открыть приложение']"),
             addElementButton = $("button[title='Добавить элемент']"),
             createdFolderInRootFolder = $("button[title='Папка для автотестов']"),
-            titleOfCreatedDictionary = $("label[title='Справочник для автотеста']"),
-            titleOfCreatedReport = $("label[title='Отчет для автотеста']"),
-            createdDictInTreeOfDicts = $("div#rows div[title='Справочник для автотеста']"),
+            titleOfCreatedDictionary = $("label[title='Справочник для авто теста']"),
+            titleOfCreatedReport = $("label[title='Отчет для авто теста']"),
+            createdDictInTreeOfDicts = $("div#rows div[title='Справочник для авто теста']"),
             rowAttributeIdentifier = $("div[title='Идентификатор']"),
             rowAttributeName = $("div[title='Наименование']"),
             rowAttributeOrder = $("div[title='Порядок']"),
             rowAttributeParent = $("div[title='Родитель']"),
             rowAttributeTest = $("div[title='Тест']"),
             areaFieldToDropInRows = $("div#rows div.pivot-treeview"),
-            addedDictInAreasOfLinesTab = $("div#rows div.pivot-treeview div[title='Справочник для автотеста']"),
+            addedDictInAreasOfLinesTab = $("div#rows div.pivot-treeview div[title='Справочник для авто теста']"),
+            selectorOfFilterAttributeOfLinesTab = $("div.flex-grow-2 a[title='Не выбран']"),
+            configuredSelectorOfFilterAttributeOfLinesTab = $("div.flex-grow-2 a[title='Идентификатор']"),
+            setOfFilterAttributeOfLinesTab = $("div.selector-parameters__body div[title='Идентификатор']"),
+            selectorOfFilterConditionOfLinesTab = $("a[title='Равно']"),
+            setOfFilterConditionOfLinesTab = $("div[title='В коллекции']"),
+            configuredSelectorOfFilterConditionOfLinesTab = $("a[title='В коллекции']"),
+            selectorOfFilterTypeOfLinesTab = $("div[title='Значение']"),
+            setOfFilterTypeOfLinesTab = $("div[title='Параметр']"),
+            configuredSelectorOfFilterTypeOfLinesTab = $("div.selector-parameters-item div[title='Параметр']"),
+            selectorOfParameterTypeOfLinesTab = $("div.filter__td__control a[title='Не выбран']"),
+            setOfParameterTypeOfLinesTab = $("div.selector-parameters-attribute div[title='Идентификатор']"),
+            configuredParameterTypeOfLinesTab = $("div.filter__td__control a[title='Идентификатор']"),
+            threeDotsButtonFilterOfLinesTab = $("button.filter__icon"),
+            setOfParameterSkipEmptyValuesFilterOfLinesTab = $x("//span[text()='Пропускать пустые значения']"),
+            groupingBlockOfParameterSkipEmptyValuesFilterOfLinesTab = $("div.grouping-block__line"),
+            identifierFilterOfReport = $("div.panel-parameters label.parameter__label"),
+            identifierFilterInputFieldOfReport = $("div.panel-parameters input.ng-pristine"),
+            emptySpace = $("div.formula__input"),
             filterButtonInAddedDict = $("button.buttons__right"),
             addFilterButtonInAddedDict = $("bsc-ui-elements-panel#elements span.trvi-add"),
             filterPanelInAddedDict = $("div.filter-panel"),
@@ -195,6 +220,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             procFieldInAddedElement = $("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
             filtrationModalWindow = $("bsc-ui-column-context-menu.columnContextMenu"),
             loadingIndicator = $("div.edit__main div.loading-indicator"),
+            loadingIndicatorInRootFolder = $("div.navigator__main__content div.loading-indicator"),
             cancelButton = $x("//button[contains(text(), 'Отмена')]"),
             welcomeMessage = $("h1.home__title");
     private static final ElementsCollection
@@ -243,6 +269,11 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         tableOfUsers.shouldHave(text(valuesOfProcess.getOperatingOrganizationRoleOwnerLogin()));
         return this;
     }
+/*    @Step("Вернуться на главную страницу навигатора")
+    public NavigatorPage returnOnMainPageOfNavigator() {
+        tabNavigatorButton.click();
+        return this;
+    }*/
 
     @Step("Создать папку для тестирования в корневой директории")
     public NavigatorPage createTestFolderInRootDirectory() {
@@ -262,7 +293,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         createDictionaryButton.shouldBe(visible).click();
         createdNewItem.shouldBe(visible).click();
         nameFieldOfCreatedNewItem.shouldBe(visible).setValue(String.valueOf(NAME_OF_DICT)).pressEnter();
-        createdNewDictionary.doubleClick();
+        //createdNewDictionary.doubleClick();
         return this;
     }
     @Step("Создать отчет в тестовой папке")
@@ -271,7 +302,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         createReportButton.shouldBe(visible).click();
         createdNewItem.shouldBe(visible).click();
         nameFieldOfCreatedNewItem.shouldBe(visible).setValue(String.valueOf(NAME_OF_REPORT)).pressEnter();
-        createdNewDictionary.doubleClick();
+        //createdNewDictionary.doubleClick();
         return this;
     }
 
@@ -300,7 +331,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Нажать на кнопку 'Конструктор' в созданном отчете")
     public NavigatorPage clickOnConstructorButtonInCreatedReport() {
         constructorButton.shouldBe(visible).click();
-        constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
+        constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(REPORT_CONSTRUCTOR)));
         return this;
     }
 
@@ -310,10 +341,10 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(DICTIONARY_CONSTRUCTOR)));
         return this;
     }
-    @Step("Перетащить созданный тестовый справочник 'Справочник для автотеста' в поле 'Области'")
+    @Step("Перетащить созданный тестовый справочник 'Справочник для авто теста' в поле 'Области'")
     public NavigatorPage dragTheCreatedTestDictIntoAreaField() {
-        createdDictInTreeOfDicts.shouldBe(visible);
-        createdDictInTreeOfDicts.dragAndDrop(to(areaFieldToDropInRows));
+        createdDictInTreeOfDicts.shouldBe(visible).doubleClick();
+        //createdDictInTreeOfDicts.dragAndDrop(to(areaFieldToDropInRows));
         areaFieldToDropInRows.shouldHave(text(String.valueOf(NAME_OF_DICT)));
         return this;
     }
@@ -367,15 +398,64 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         filterPanelInAddedDict.shouldHave(text("Атрибут"));
         return this;
     }
+    @Step("Настроить фильтр на вкладке 'Строки'")
+    public NavigatorPage setUpFilterOnLinesTab() {
+        selectorOfFilterAttributeOfLinesTab.shouldBe(visible).click();
+        setOfFilterAttributeOfLinesTab.shouldBe(visible).click();
+        configuredSelectorOfFilterAttributeOfLinesTab.shouldHave(text(String.valueOf(NavigatorPageCdp2.NAME_OF_PARAMETER)));
+        selectorOfFilterConditionOfLinesTab.shouldBe(visible).click();
+        setOfFilterConditionOfLinesTab.shouldBe(visible).click();
+        configuredSelectorOfFilterConditionOfLinesTab.shouldBe(visible);
+        selectorOfFilterTypeOfLinesTab.shouldBe(visible).click();
+        setOfFilterTypeOfLinesTab.shouldBe(visible).click();
+        configuredSelectorOfFilterTypeOfLinesTab.shouldBe(visible);
+        selectorOfParameterTypeOfLinesTab.shouldBe(visible).click();
+        setOfParameterTypeOfLinesTab.shouldBe(visible).click();
+        configuredParameterTypeOfLinesTab.shouldBe(visible);
+        return this;
+    }
+    @Step("Включить пропуск пустых значений на настроенном фильтре")
+    public NavigatorPage enableSkippingEmptyValuesOnConfiguredFilter() {
+        threeDotsButtonFilterOfLinesTab.click();
+        setOfParameterSkipEmptyValuesFilterOfLinesTab.shouldBe(visible).click();
+        groupingBlockOfParameterSkipEmptyValuesFilterOfLinesTab.shouldBe(visible);
+        return this;
+    }
+    @Step("Проверить отображение фильтра 'Идентификатор' и элементов справочника")
+    public NavigatorPage checkDisplayOfIdentifierFilterAndElementsOfDict() {
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        identifierFilterOfReport.shouldBe(visible).shouldHave(text(String.valueOf(NavigatorPageCdp2.NAME_OF_PARAMETER)));
+        checkTheReportDisplaysElementsAndAttributesOfTestDict();
+        return this;
+    }
+    @Step("В параметре 'Идентификатор' ввести существующий идентификатор")
+    public NavigatorPage enterInIdentifierParameterFilterAnExistingIdentifier() {
+        identifierFilterInputFieldOfReport.setValue(String.valueOf(NavigatorPageCdp2.THIRD_ELEMENT_ID));
+        emptySpace.click();
+        //loadingIndicator.shouldBe(visible);
+        loadingIndicator.shouldNotBe(visible, ofSeconds(5));
+        return this;
+    }
+    @Step("Проверить что в отчете остался только элемент с указанным идентификатором")
+    public NavigatorPage checkThatOnlyTheElementWithTheSpecifiedIDRemainsInTheReport() {
+        headerHoverOf1Column.shouldBe(visible).hover().click();
+        sortByIdentifierButton.click();
+        fieldOfAllElementsInFiltrationWindowOfColumn.shouldBe(visible);
+        thirdElementInFiltrationWindowOfColumn.shouldBe(visible);
+        secondElementInFiltrationWindowOfColumn.shouldNotBe(visible);
+        emptySpace.click();
+        return this;
+    }
     @Step("Добавление нового параметра")
     public NavigatorPage addNewParameter() {
-        addButtonInParamsCenterPanel.click();
-        newAddedParameter.shouldBe(visible);
-        nameOfNewAddedParameter.setValue(String.valueOf(NAME_OF_PARAMETER));
-        selectorOfTypeAddedParameter.click();
+        addButtonInParamsCenterPanel.shouldBe(visible).click();
+        newAddedParameter.shouldBe(visible).click();
+        nameOfNewAddedParameter.shouldBe(visible).clear();
+        nameOfNewAddedParameter.shouldBe(visible).setValue(String.valueOf(NAME_OF_PARAMETER));
+        selectorOfTypeAddedParameter.shouldBe(visible).click();
         selectStringOfTypeAddedParameter.shouldBe(visible).click();
-        selectorOfTypeAddedParameter.shouldHave(text(String.valueOf(TYPE_OF_PARAMETER)));
-        canHaveEmptyValueCheckBoxAddedParameter.click();
+        selectorOfTypeAddedParameter.shouldBe(visible).shouldHave(text(String.valueOf(TYPE_OF_PARAMETER)));
+        canHaveEmptyValueCheckBoxAddedParameter.shouldBe(visible).click();
         enableCheckBoxOfCanHaveEmptyValueCheckBoxAddedParameter.shouldBe(visible);
         return this;
     }
@@ -403,7 +483,12 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Нажать на кнопку 'Готово' для закрытия окна конструктора отчета")
     public NavigatorPage clickOnDoneButtonToCloseReportConstructorWindow() {
         doneButtonInReportConstructorWindow.click();
-        checkTheReportDisplaysElementsAndAttributesOfTestDict();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        return this;
+    }
+    @Step("Сохранить отчет")
+    public NavigatorPage saveReport() {
+        buttonSaveChangeOfDict.click();
         return this;
     }
     @Step("Проверить что в отчете отображаются элементы и атрибуты тестового справочника")
@@ -486,6 +571,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверка на наличие созданного тестового справочника и папки и их удаление")
     public NavigatorPage checkAndDeleteCreatedTestDictAndFolder() {
+        refreshOfRootFolderButton.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        loadingIndicatorInRootFolder.shouldNotBe(visible, ofSeconds(10));
         searchInNavigatorTree(String.valueOf(NAME_OF_FOLDER));
         boolean isExist;
         try {
@@ -495,17 +582,35 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             isExist = false;
         }
         if (isExist) {
-            clearSearchField();
+            //clearSearchField();
             backToRootFolder();
+            /*createdFolderInRootFolder.shouldBe(visible).click();
+            deleteElementFromRootFolderButton.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            modalWindowOfDeleteElement.should(exist).shouldHave(text(String.valueOf(DELETING_MODAL_WINDOW)));
+            buttonConfirmDeleteElement.click();*/
+            deleteTestFolderFromRootFolder();
+            checkAndDeleteCreatedTestDictAndFolder();
+        }
+        return this;
+    }
+    @Step("Удаление тестовой папки из корневой папки")
+    public NavigatorPage deleteTestFolderFromRootFolder() {
+        boolean isExist;
+        try {
             createdFolderInRootFolder.shouldBe(visible).click();
+            isExist = true;
+        } catch (AssertionError e) {
+            isExist = false;
+        }
+        if (isExist) {
             deleteElementFromRootFolderButton.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
             modalWindowOfDeleteElement.should(exist).shouldHave(text(String.valueOf(DELETING_MODAL_WINDOW)));
             buttonConfirmDeleteElement.click();
+            loadingIndicatorInRootFolder.shouldNotBe(visible, ofSeconds(10));
+            refreshOfRootFolderButton.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+            loadingIndicatorInRootFolder.shouldNotBe(visible, ofSeconds(10));
             checkAndDeleteCreatedTestDictAndFolder();
         }
-        tabNavigatorButton.click();
-
-
         return this;
     }
 
@@ -517,10 +622,10 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Ввести в поле поиска \"Найти объекты\" значение '{dictCode}'")
+    @Step("Очистить поле поиска \"Найти объекты\" и ввести значение '{dictCode}'")
     public NavigatorPage searchInNavigatorTree(String dictCode) {
-        searchField.clear();
-        searchField.setValue(dictCode);
+        searchField.shouldBe(visible).clear();
+        searchField.shouldBe(visible).setValue(dictCode);
         return this;
     }
 

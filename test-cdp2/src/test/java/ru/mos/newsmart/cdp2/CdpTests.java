@@ -412,6 +412,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
                 .checkAndDeleteCreatedTestDictAndFolder()
+                //.returnOnMainPageOfNavigator()
                 .checkUserRole()
                 .closeRoleAndUsersTabInNavigator()
                 .createTestFolderInRootDirectory()
@@ -433,8 +434,23 @@ public class CdpTests extends Cdp2TestBase {
                 .dragTheCreatedTestDictIntoAreaField()
                 .dragRowAttributesToAreaFieldOnColumnsTab()
                 .clickOnDoneButtonToCloseReportConstructorWindow()
+                .checkTheReportDisplaysElementsAndAttributesOfTestDict()
                 .clickOnConstructorButtonInCreatedReport()
                 .openConstructorReportOnParamsTab()
-                .addNewParameter();
+                .addNewParameter()
+                .openFilterSettingsMenuOnLinesTab()
+                .setUpFilterOnLinesTab()
+                .enableSkippingEmptyValuesOnConfiguredFilter()
+                .clickOnDoneButtonToCloseReportConstructorWindow()
+                .saveReport()
+                .checkDisplayOfIdentifierFilterAndElementsOfDict()
+                .enterInIdentifierParameterFilterAnExistingIdentifier()
+                .checkThatOnlyTheElementWithTheSpecifiedIDRemainsInTheReport()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(NAME_OF_REPORT))
+                .openDictInSearchResult(String.valueOf(NAME_OF_REPORT))
+                .checkNameOfCreatedReport()
+                .closeCurrentDictTabInNavigator()
+                .checkAndDeleteCreatedTestDictAndFolder();
     }
 }

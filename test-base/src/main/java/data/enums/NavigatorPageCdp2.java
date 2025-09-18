@@ -19,23 +19,26 @@ public enum NavigatorPageCdp2 {
     DICT_ProcessInstances("Статусы экземпляров возможностей"),
     DICT_BP_TASKS("Статусы задач"),
     DICT_BP("Реестр возможностей"),
-    NAME_OF_DICT("Справочник для автотеста"),
-    DRAGGED_ATTRIBUTE_IDENTIFIER("Справочник для автотеста.Идентификатор"),
+    NAME_OF_FOLDER("Папка для автотестов"),
+    DICTIONARY_CONSTRUCTOR("Конструктор справочника"),
+    REPORT_CONSTRUCTOR("Строки"),
+    NAME_OF_DICT("Справочник для авто теста"),
+    DRAGGED_ATTRIBUTE_IDENTIFIER("Справочник для авто теста.Идентификатор"),
     ATTRIBUTE_IDENTIFIER("Идентификатор"),
-    DRAGGED_ATTRIBUTE_NAME("Справочник для автотеста.Наименование"),
+    DRAGGED_ATTRIBUTE_NAME("Справочник для авто теста.Наименование"),
     ATTRIBUTE_NAME("Наименование"),
-    DRAGGED_ATTRIBUTE_ORDER("Справочник для автотеста.Порядок"),
+    DRAGGED_ATTRIBUTE_ORDER("Справочник для авто теста.Порядок"),
     ATTRIBUTE_ORDER("Порядок"),
-    DRAGGED_ATTRIBUTE_PARENT("Справочник для автотеста.Родитель"),
+    DRAGGED_ATTRIBUTE_PARENT("Справочник для авто теста.Родитель"),
     ATTRIBUTE_PARENT("Родитель"),
-    DRAGGED_ATTRIBUTE_TEST("Справочник для автотеста.Тест"),
+    DRAGGED_ATTRIBUTE_TEST("Справочник для авто теста.Тест"),
     ATTRIBUTE_TEST("Тест"),
     DEFAULT_NEW_ELEMENT_NAME("Новый элемент"),
     SECOND_ELEMENT_ID("2"),
     THIRD_ELEMENT_ID("3"),
     NAME_OF_PARAMETER("Идентификатор"),
     TYPE_OF_PARAMETER("Строка"),
-    NAME_OF_REPORT("Отчет для автотеста");
+    NAME_OF_REPORT("Отчет для авто теста");
 
     private final String value;
 
