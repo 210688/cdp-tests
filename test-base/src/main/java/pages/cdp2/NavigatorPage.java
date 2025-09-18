@@ -383,8 +383,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage openFilterSettingsMenuOnLinesTab() {
         clickOnLinesTab();
         addedDictInAreasOfLinesTab.shouldBe(visible).click();
-        checkDictIsSelected();
         loadingIndicatorInLinesTab.shouldNotBe(visible, ofSeconds(10));
+        checkDictIsSelected();
         boolean isClickable;
         try {
             enabledFilterButtonInAddedDict.should(exist, ofSeconds(3));
