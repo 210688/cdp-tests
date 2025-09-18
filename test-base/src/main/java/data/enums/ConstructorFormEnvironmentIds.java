@@ -5,7 +5,7 @@ import java.util.Map;
 import static helpers.EnvironmentHelper.*;
 
 public class ConstructorFormEnvironmentIds {
-    private static final Map<String, Map<String, Object>> ENVIRONMENT_VALUES = Map.of(
+    private static final Map<String, Map<String, Object>> ENV_CONFIG = Map.of(
             "STAGE", Map.of(
                     "DICT_ID", 5268,
                     "ADD_DICT_BUTTON_AND_REPORT", 5334
@@ -20,32 +20,26 @@ public class ConstructorFormEnvironmentIds {
                     "CONNECTION_DICTIONARY", 2063
             ),
             "PREPROD_CDP2", Map.of(
-                    "USER_IDENTIFICATOR", "4038067d-d74d-4a21-b605-10f3b581661a"
+                    "USER_IDENTIFICATOR", "564aa035-479e-4ecd-ac77-bc668b1c9917",
+                    "DEFAULT_FOLDER_AUTOTEST", 2729
+
             ),
             "PROD_CDP2", Map.of(
-                    "USER_IDENTIFICATOR", "4038067d-d74d-4a21-b605-10f3b581661a"
+                    "USER_IDENTIFICATOR", "2c659d02-9eb0-42c0-ac87-4a23113cac63",
+                    "DEFAULT_FOLDER_AUTOTEST", 2715
             )
     );
 
-    public static String getCurrentEnvironmentKey() {
-        if (isStage()) return "STAGE";
-        if (isPreprod()) return "PREPROD";
-        if (isProd()) return "PROD";
-        if (isPreprodCdpV2()) return "PREPROD_CDP2";
-        if (isProdCdpV2()) return "PROD_CDP2";
-        return "UNKNOWN_ENVIRONMENT";
-    }
+    public static String CURRENT_ENV =
+            isStage() ? "STAGE" :
+                    isPreprod() ? "PREPROD" :
+                            isProd() ? "PROD" :
+                                    isPreprodCdpV2() ? "PREPROD_CDP2" :
+                                            isProdCdpV2() ? "PROD_CDP2" : "UNKNOWN";
 
     public static Integer getId(String key) {
-        String env = getCurrentEnvironmentKey();
-        Map<String, Object> envMap = ENVIRONMENT_VALUES.get(env);
-        if (envMap == null) {
-            throw new IllegalStateException("Нет настроек для окружения: " + env);
-        }
-        Object value = envMap.get(key);
-        if (value == null) {
-            throw new IllegalArgumentException("Нет значения для ключа: " + key + " в окружении: " + env);
-        }
+        Object value = getValue(key);
+
         if (value instanceof Integer) {
             return (Integer) value;
         }
@@ -53,26 +47,45 @@ public class ConstructorFormEnvironmentIds {
             try {
                 return Integer.parseInt((String) value);
             } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("Значение для ключа " + key + " не является числом: " + value);
+                throw new IllegalArgumentException(
+                        String.format("Значение для ключа '%s' не является числом: %s", key, value)
+                );
             }
         }
-        throw new IllegalArgumentException("Неподдерживаемый тип значения для ключа " + key + ": " + value.getClass());
+        throw new IllegalArgumentException(
+                String.format("Неподдерживаемый тип значения для ключа '%s': %s", key,
+                        value.getClass().getSimpleName())
+        );
     }
 
     public static String getStringValue(String key) {
-        String env = getCurrentEnvironmentKey();
-        Map<String, Object> envMap = ENVIRONMENT_VALUES.get(env);
-        if (envMap == null) {
-            throw new IllegalStateException("Нет настроек для окружения: " + env);
-        }
-        Object value = envMap.get(key);
-        if (value == null) {
-            throw new IllegalArgumentException("Нет значения для ключа: " + key + " в окружении: " + env);
-        }
+        Object value = getValue(key);
+
         if (value instanceof String) {
             return (String) value;
         }
-        throw new IllegalArgumentException("Значение для ключа " + key + " не является строкой: " + value);
+        if (value instanceof Integer) {
+            return String.valueOf(value);
+        }
+        throw new IllegalArgumentException(
+                String.format("Значение для ключа '%s' не является строкой: %s", key, value)
+        );
     }
 
+    private static Object getValue(String key) {
+        Map<String, Object> config = ENV_CONFIG.get(CURRENT_ENV);
+        if (config == null) {
+            throw new IllegalStateException(
+                    String.format("Нет настроек для окружения: %s", CURRENT_ENV)
+            );
+        }
+
+        Object value = config.get(key);
+        if (value == null) {
+            throw new IllegalArgumentException(
+                    String.format("Ключ '%s' не найден в окружении '%s'", key, CURRENT_ENV)
+            );
+        }
+        return value;
+    }
 }
