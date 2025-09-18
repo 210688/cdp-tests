@@ -412,7 +412,6 @@ public class CdpTests extends Cdp2TestBase {
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
                 .checkAndDeleteCreatedTestDictAndFolder()
-                //.returnOnMainPageOfNavigator()
                 .checkUserRole()
                 .closeRoleAndUsersTabInNavigator()
                 .createTestFolderInRootDirectory()

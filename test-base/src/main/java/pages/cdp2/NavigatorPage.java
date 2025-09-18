@@ -173,6 +173,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             paramsCenterPanel = $("div#params div.constructor-center-panel label.title-label"),
             addButtonInParamsCenterPanel = $("div#params div.constructor-center-panel span.trvi-add"),
             newAddedParameter = $("div[title='Новое значение']"),
+            selectedNewAddedParameter = $("div[title='Новое значение'] div.checked"),
+            settingsButtonOfNewAddedParameter = $("div[title='Новое значение'] div.tree_view_flag"),
             nameOfNewAddedParameter = $("div.name input.ui-input"),
             selectorOfTypeAddedParameter = $("div.combo a.selector-parameters-item__value"),
             canHaveEmptyValueCheckBoxAddedParameter = $("bsc-ui-checkbox[title='Может иметь пустые значения']"),
@@ -220,6 +222,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             procFieldInAddedElement = $("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
             filtrationModalWindow = $("bsc-ui-column-context-menu.columnContextMenu"),
             loadingIndicator = $("div.edit__main div.loading-indicator"),
+            loadingIndicatorInLinesTab = $("div.dictElementsContainer div.loading-indicator"),
             loadingIndicatorInRootFolder = $("div.navigator__main__content div.loading-indicator"),
             cancelButton = $x("//button[contains(text(), 'Отмена')]"),
             welcomeMessage = $("h1.home__title");
@@ -393,6 +396,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage openFilterSettingsMenuOnLinesTab() {
         clickOnLinesTab();
         addedDictInAreasOfLinesTab.shouldBe(visible).click();
+        loadingIndicatorInLinesTab.shouldNotBe(visible, ofSeconds(10));
         filterButtonInAddedDict.shouldBe(visible).click();
         addFilterButtonInAddedDict.click();
         filterPanelInAddedDict.shouldHave(text("Атрибут"));
@@ -449,14 +453,30 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Добавление нового параметра")
     public NavigatorPage addNewParameter() {
         addButtonInParamsCenterPanel.shouldBe(visible).click();
-        newAddedParameter.shouldBe(visible).click();
-        nameOfNewAddedParameter.shouldBe(visible).clear();
+        newAddedParameter.shouldBe(visible);
+        //selectedNewAddedParameter.shouldBe(visible);
         nameOfNewAddedParameter.shouldBe(visible).setValue(String.valueOf(NAME_OF_PARAMETER));
+        checkParameterIsSelected();
         selectorOfTypeAddedParameter.shouldBe(visible).click();
         selectStringOfTypeAddedParameter.shouldBe(visible).click();
         selectorOfTypeAddedParameter.shouldBe(visible).shouldHave(text(String.valueOf(TYPE_OF_PARAMETER)));
         canHaveEmptyValueCheckBoxAddedParameter.shouldBe(visible).click();
         enableCheckBoxOfCanHaveEmptyValueCheckBoxAddedParameter.shouldBe(visible);
+        return this;
+    }
+
+    public NavigatorPage checkParameterIsSelected() {
+        boolean isSelected;
+        try {
+            selectedNewAddedParameter.shouldBe(visible, ofSeconds(3));
+            isSelected = true;
+        } catch (AssertionError e) {
+            isSelected = false;
+        }
+        if (isSelected) {
+            return this;
+        }
+        newAddedParameter.click();
         return this;
     }
     @Step("Перенос атрибута {attr} в поле 'Области'")
