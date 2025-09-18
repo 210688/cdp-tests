@@ -439,6 +439,7 @@ public class DocumentValueProvider {
         stageValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/stage/response.json");
         stageValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
         stageValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/stage/response.json");
+        stageValues.put("MDM_API_V2_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v2_dictionary_dto/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -859,6 +860,7 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
         preProdValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/preprod/response.json");
         preProdValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/preprod/response.json");
+        preProdValues.put("MDM_API_V2_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v2_dictionary_dto/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
 
@@ -1242,6 +1244,7 @@ public class DocumentValueProvider {
         prodValues.put("USERPROFILE_USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_id/prod/response.json");
         prodValues.put("SMEV_REQUESTS_TYPES_RESPONSE", "filesForTests/smev/smev_request_types/response.json");
         prodValues.put("CATALOGS_DATA_DICT_RESPONSE", "filesForTests/catalogs/catalogs_data_dict/prod/response.json");
+        prodValues.put("MDM_API_V2_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v2_dictionary_dto/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

@@ -687,7 +687,20 @@ public class UsersCountApiSteps {
 
     public static Response getAllDirectoryItemsInVersionTwo(String nickDict, int httpStatusCode) {
         return step("Получить все элементы справочника в версии 2", () -> {
-            String url = String.format("%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true%s/", MDM_API_V2_DICTIONARY_DTO.getUrl(), nickDict);
+            String url = String.format("%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V2_DICTIONARY_DTO.getUrl(), nickDict);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getAllNsiControllerDirectoryEntries(String nickDict, int httpStatusCode) {
+        return step("Получить все элементы справочника nsi-controller", () -> {
+            String url = String.format("%s/%s?deleted=true&expandLinksMode=DEEP", MDM_API_V1_NSI_DICT_ELEMENTS.getUrl(), nickDict);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
