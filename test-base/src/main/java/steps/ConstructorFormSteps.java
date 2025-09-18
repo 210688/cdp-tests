@@ -3,8 +3,6 @@ package steps;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
-import models.cdp.reporter.MorpherRequest;
-import models.cdp.reporter.fileInfo.FileInfoResponse;
 import models.constructorForm.*;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionsDtoItem;
@@ -25,7 +23,6 @@ import java.util.Map;
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
-import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -68,7 +65,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(USER_INFO_BY_ID.getUrlWithValue(userIdentificator))
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(UserInfoByUserId.class);
@@ -241,9 +237,7 @@ public class ConstructorFormSteps {
 
     public static BackendErrorResponse addElementToDictionary(String dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
         return step(format("Добавить элемент в справочник %s", dictionaryId), () -> {
-
             String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
-
             Response response = givenServiceUserCdpV2()
                     .body(elementsAttribute)
                     .post(url)
@@ -337,7 +331,6 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -345,7 +338,7 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static FileUploadResponse loadFileInStorage(String storage, File fileToUpload, int httpStatusCode) {
+    public static FileUploadResult loadFileInStorage(String storage, File fileToUpload, int httpStatusCode) {
         String url = LOAD_FILE_IN_STORAGE_TYPE_ENDPOINT.getUrlWithValue(storage) + fileToUpload.getName();
 
         return step("Загрузить файл в хранилище", () -> {
@@ -357,7 +350,7 @@ public class ConstructorFormSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(FileUploadResponse.class);
+            return response.as(FileUploadResult.class);
         });
     }
 
@@ -385,6 +378,16 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static void removeFileInStoragee(int expectedHttpStatusCode) {
+        step("Удалить созданный файл в хранилище", () -> {
+            String url = "filestorage/tus";
+            Response response = givenServiceUserCdpV2()
+                    .post(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+        });
+    }
 
     public static Response returnDictionaryNumbering(String formId, int httpStatusCode) {
         Integer externalDictId = getId("DICTIONARY_ID_NUMBERING");
@@ -426,7 +429,6 @@ public class ConstructorFormSteps {
                     .body(requestBody)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
         });

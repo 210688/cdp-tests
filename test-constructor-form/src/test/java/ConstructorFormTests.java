@@ -3,7 +3,7 @@ import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.constructorForm.FileUploadResponse;
+import models.constructorForm.FileUploadResult;
 import models.constructorForm.ObjectDto;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionObject;
@@ -205,7 +205,7 @@ public class ConstructorFormTests {
     @Description("Проверить, что файл загружается в хранилище 'Local' ")
     void checkLoadFileInLocalStorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
-        FileUploadResponse uploadResponse = loadFileInStorage("local", file, 200);
+        FileUploadResult uploadResponse = loadFileInStorage("local", file, 200);
         validateUploadResponse(uploadResponse);
     }
 
@@ -221,7 +221,7 @@ public class ConstructorFormTests {
     @Description("Проверить, что файл загружается в хранилище 'Db' ")
     void checkLoadFileInDbStorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
-        FileUploadResponse uploadResponse = loadFileInStorage("Db", file, 200);
+        FileUploadResult uploadResponse = loadFileInStorage("Db", file, 200);
         validateUploadResponse(uploadResponse);
     }
 
@@ -239,7 +239,7 @@ public class ConstructorFormTests {
     @Description("Проверить, что файл загружается в хранилище 'Nginx' ")
     void checkLoadFileInNginxStorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
-        FileUploadResponse uploadResponse = loadFileInStorage("Nginx", file, 200);
+        FileUploadResult uploadResponse = loadFileInStorage("Nginx", file, 200);
         validateUploadResponse(uploadResponse);
     }
 
@@ -255,7 +255,7 @@ public class ConstructorFormTests {
     @Description("Проверить, что файл загружается в хранилище 'S3' ")
     void checkLoadFileInS3StorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
-        FileUploadResponse uploadResponse = loadFileInStorage("S3", file, 200);
+        FileUploadResult uploadResponse = loadFileInStorage("S3", file, 200);
         validateUploadResponse(uploadResponse);
     }
 
@@ -271,7 +271,7 @@ public class ConstructorFormTests {
     @Description("Проверить, что файл скачивается из хранилище 'Local' ")
     void checkDownloadFileInLocalStorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
-        FileUploadResponse uploadResponse = loadFileInStorage("local", file, 200);
+        FileUploadResult uploadResponse = loadFileInStorage("local", file, 200);
         String fileId = uploadResponse.getFileId();
         validateUploadResponse(uploadResponse);
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);

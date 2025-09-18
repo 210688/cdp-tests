@@ -7,7 +7,7 @@ import lombok.Getter;
 @Getter
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class FileUploadResponse {
+public class FileUploadResult {
     private String fileId;
     private String fileUrl;
 }
