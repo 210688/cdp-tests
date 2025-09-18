@@ -190,6 +190,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             rowAttributeTest = $("div[title='Тест']"),
             areaFieldToDropInRows = $("div#rows div.pivot-treeview"),
             addedDictInAreasOfLinesTab = $("div#rows div.pivot-treeview div[title='Справочник для авто теста']"),
+            selectedAddedDictInAreasOfLinesTab = $("div#rows div.pivot-treeview div[title='Справочник для авто теста']"),
             selectorOfFilterAttributeOfLinesTab = $("div.flex-grow-2 a[title='Не выбран']"),
             configuredSelectorOfFilterAttributeOfLinesTab = $("div.flex-grow-2 a[title='Идентификатор']"),
             setOfFilterAttributeOfLinesTab = $("div.selector-parameters__body div[title='Идентификатор']"),
@@ -382,8 +383,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage openFilterSettingsMenuOnLinesTab() {
         clickOnLinesTab();
         addedDictInAreasOfLinesTab.shouldBe(visible).click();
+        checkDictIsSelected();
         loadingIndicatorInLinesTab.shouldNotBe(visible, ofSeconds(10));
-        filterButtonInAddedDict.shouldBe(visible).click();
         boolean isClickable;
         try {
             enabledFilterButtonInAddedDict.should(exist, ofSeconds(3));
@@ -395,7 +396,21 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         if (isClickable) {
             filterPanelInAddedDict.shouldHave(text("Атрибут"));
         }
+        filterButtonInAddedDict.shouldBe(visible).click();
         addFilterButtonInAddedDict.click();
+        return this;
+    }
+    public NavigatorPage checkDictIsSelected() {
+        boolean isSelected;
+        try {
+            selectedAddedDictInAreasOfLinesTab.shouldNot(exist, ofSeconds(3));
+            isSelected = true;
+        } catch (AssertionError e) {
+            isSelected = false;
+        }
+        if (isSelected) {
+            addedDictInAreasOfLinesTab.click();
+        }
         return this;
     }
 
