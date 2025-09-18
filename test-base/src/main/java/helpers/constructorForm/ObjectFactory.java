@@ -1,5 +1,7 @@
 package helpers.constructorForm;
 
+import data.enums.ConstructorFormEnvironmentIds;
+import helpers.EnvironmentHelper;
 import models.constructorForm.ObjectDto;
 
 import static io.qameta.allure.Allure.step;
@@ -34,7 +36,7 @@ public class ObjectFactory {
         }
     }
 
-    private static final int DEFAULT_FOLDER_ID_FROM_AUTOTEST = 2729;
+    private static final int DEFAULT_FOLDER_ID_FROM_AUTOTEST = ConstructorFormEnvironmentIds.getId("DEFAULT_FOLDER_AUTOTEST");
 
     /**
      * Сборка DTO по типу.

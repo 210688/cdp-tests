@@ -95,8 +95,8 @@ public enum ConstructorFormEndpoint {
             STAGE, "engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s",
             PREPROD, "engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s",
             PROD, "prod/values/%s",
-            PREPRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s",
-            PRODCDPV2, "dictionaries/api/DictionaryModel/SaveObject?dictionaryId=%s"
+            PREPRODCDPV2, "engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s",
+            PRODCDPV2, "engine/api/Pivot/ChangeCells?pivotInstanceGuid=%s"
     )),
 
     DOWNLOAD_FILE_ENDPOINT(Map.of(
@@ -271,6 +271,15 @@ public enum ConstructorFormEndpoint {
                     PROD, "app/cdpmain/navigator/#/home",
                     PREPRODCDPV2, "engine/api/PivotInstance/PasteRows?pivotInstanceGuid=%s&targetRow=%s&position=BelowRow",
                     PRODCDPV2, "engine/api/PivotInstance/PasteRows?pivotInstanceGuid=%s&targetRow=%s&position=BelowRow"
+            )),
+
+    VALIDATE_REQUEST
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "engine/api/Pivot/ValidatePivotRequest",
+                    PRODCDPV2, "engine/api/Pivot/ValidatePivotRequest"
             )),
 
     SUBSCRIBE_ROWS_FROM_DICTIONARY

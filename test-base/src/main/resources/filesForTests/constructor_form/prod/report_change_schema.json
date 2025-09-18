@@ -1,0 +1,71 @@
+{
+    "pivot": {
+        "leftHeader": {
+            "dictionaries": [
+                {
+                    "forceAddVirtualElement": true,
+                    "dictionaryId": 2858,
+                    "filter": {
+                        "value": null,
+                        "attribute": {
+                            "discriminator": "OwnAttributeDefinitionDto",
+                            "id": 1
+                        },
+                        "conditionType": "AllElements",
+                        "discriminator": "ValueConditionalDictionaryFilterDto"
+                    }
+                }
+            ],
+            "specialFilters": {
+                "filtersByDataOptions": {
+                    "filtersByData": [],
+                    "needRestoreFullHierachy": false,
+                    "joinOption": "Or"
+                },
+                "dictionaryAttributesLinks": []
+            }
+        },
+        "topHeader": {
+            "topHeaderItems": [
+                {
+                    "dictionaryAttributes": [
+                        {
+                            "dictionaryId": 2858,
+                            "attribute": {
+                                "discriminator": "OwnAttributeDefinitionDto",
+                                "id": 2
+                            },
+                            "displayAttributeType": "AttributeName"
+                        }
+                    ],
+                    "discriminator": "AttributeHeaderItemDto"
+                },
+                {
+                    "name": "показатель для автотеста",
+                    "indicatorId": 2857,
+                    "isVisible": true,
+                    "dictionaries": [
+                        {
+                            "dictionaryId": 2858,
+                            "filter": {
+                                "value": null,
+                                "attribute": {
+                                    "discriminator": "OwnAttributeDefinitionDto",
+                                    "id": 1
+                                },
+                                "conditionType": "AllElements",
+                                "discriminator": "ValueConditionalDictionaryFilterDto"
+                            }
+                        }
+                    ],
+                    "discriminator": "IndicatorOptionsDto"
+                }
+            ]
+        },
+        "parameters": [],
+        "styleOptions": [],
+        "code": "auto_pivot",
+        "id": 2855,
+        "name": "Отчет для автотеста"
+    }
+}

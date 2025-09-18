@@ -32,7 +32,7 @@ public class DictionaryConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение формы")
+    @Story("Изменения формы")
     @AllureId("21610")
     @Owner("Soldatov")
     @Layer("api")
@@ -42,7 +42,7 @@ public class DictionaryConstructorFormTests {
     void checkAddButtonAndElementInForm(FormRegistry formRegistry) {
         ObjectDto dto = createObject(FORM);
         int formId = dto.getId();
-        formRegistry.register(formId);
+        //formRegistry.register(formId);
         String code = dto.getCode();
         int objectVersion = dto.getObjectVersion();
         saveModelForm(
