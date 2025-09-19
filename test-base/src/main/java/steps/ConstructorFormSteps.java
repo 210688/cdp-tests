@@ -508,6 +508,22 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static Response writeFileToCell(String pivotId, Object payload, int httpStatusCode) {
+        String url = CHANGES_CELLS.getUrlWithValue(pivotId);
+        return step("Отправить запрос на запись ссылки на файл в ячейку", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .body(payload)
+                    .log().body()
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
 
     public ObjectDto createExternalDictionary(ObjectDto externalDictionaryData) {
         return createFormData("Создать внешний справочник", externalDictionaryData);

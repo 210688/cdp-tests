@@ -178,7 +178,7 @@ public class ShablonObjectSteps {
 
             return new ObjectMapper().writeValueAsString(rootNode);
         } catch (IOException e) {
-            return json; // Если ошибка - возвращаем исходный JSON
+            return json;
         }
     }
 }

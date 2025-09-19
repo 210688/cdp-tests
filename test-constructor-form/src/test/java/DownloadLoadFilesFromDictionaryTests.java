@@ -2,6 +2,8 @@ import helpers.constructorForm.ModelHelper;
 import helpers.constructorForm.ModelHelper.DictionarySetupResult;
 import helpers.junit.annotations.Component;
 import io.qameta.allure.*;
+import io.restassured.response.Response;
+import models.constructorForm.FileUploadRequest;
 import models.constructorForm.FileUploadResult;
 import models.dictionary.DictionaryModel;
 import models.dictionary.FileUploadDto;
@@ -11,6 +13,8 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
+import java.util.List;
+import java.util.Map;
 
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
@@ -41,7 +45,7 @@ public class DownloadLoadFilesFromDictionaryTests {
     @DisplayName("Загрузить файл с расширением .txt в справочник")
     @Description("Проверить, что можно загрузить текстовый файл")
     void createAndAddElementToCellDictionary() {
-        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "txt");
 
         DictionarySetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, true);
         int dictionaryId = result.getDictionaryId();
@@ -56,10 +60,28 @@ public class DownloadLoadFilesFromDictionaryTests {
                 .formFile(file)
                 .discriminator("DictionaryFileLinkInfoDto")
                 .build();
-        FileUploadResult uploadResponse = loadFileInDictionaryCell("Local", "test.txt", request, 200);
+        FileUploadResult uploadResponse = loadFileInDictionaryCell("Local", "testFile.txt", request, 200);
         validateUploadResponse(uploadResponse);
-
-
+        List<Map<String, Object>> payload = createCellPayload(uploadResponse, file);
+        Response cellResponse = writeFileToCell(pivotInstanceGuid, payload, 200);
         savePivotChanges(pivotInstanceGuid, 200);
+    }
+
+    private List<Map<String, Object>> createCellPayload(FileUploadResult uploadResponse, File file) {
+        return List.of(
+                Map.of(
+                        "column", 3, // число, не массив!
+                        "rowsDataIndices", List.of(0), // массив с одним элементом
+                        "data", List.of(List.of( // массив массивов
+                                Map.of(
+                                        "fileName", file.getName(),
+                                        "downloadLink", "/api/file/" + uploadResponse.getFileId(),
+                                        "fileId", uploadResponse.getFileId(),
+                                        "uploadDate", java.time.LocalDate.now().toString(),
+                                        "size", (int) file.length()
+                                )
+                        ))
+                )
+        );
     }
 }

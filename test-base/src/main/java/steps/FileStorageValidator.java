@@ -4,6 +4,8 @@ import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
 import models.dictionary.FileUploadDto;
+import org.assertj.core.api.SoftAssertions;
+import utils.SoftAssertUtils;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.ADD_FILE_FOR_DICTIONARY_ENDPOINT;
@@ -11,6 +13,8 @@ import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static io.restassured.http.ContentType.MULTIPART;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.SoftAssertUtils.assertAll;
+import static utils.SoftAssertUtils.softAssertions;
 
 public class FileStorageValidator {
 
@@ -37,15 +41,25 @@ public class FileStorageValidator {
     }
 
     public static void validateUploadResponse(FileUploadResult response) {
-        assertThat(response.getFileId())
+        SoftAssertions softly = softAssertions();
+
+        String fileId = response.getFileId();
+
+        softly.assertThat(fileId)
                 .as("Проверить, что файлу присвоен ID")
                 .isNotBlank();
 
-        assertThat(response.getFileUrl())
-                .as("Проверить, что файлу присвоен URL и в ответе присутвует ID файла")
+        softly.assertThat(fileId.length())
+                .as("Длина fileId должна быть 37 символов")
+                .isEqualTo(36);
+
+        softly.assertThat(response.getFileUrl())
+                .as("Проверить, что файлу присвоен URL и в ответе присутствует ID файла")
                 .isNotBlank()
                 .startsWith("/api/file/")
                 .contains(response.getFileId());
+
+        assertAll();
     }
 
     public static void verifyErrorMessage(Response response, String expectedMessage) {
