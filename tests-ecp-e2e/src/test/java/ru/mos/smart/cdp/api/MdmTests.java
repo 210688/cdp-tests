@@ -8,6 +8,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.filestore.FilestoreData;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
 import org.junit.jupiter.api.DisplayName;
@@ -83,9 +84,8 @@ public class MdmTests {
         Response response = saveItem(SC_OK);
         checkThatTheRequestIsSavedElementAndComesInTheResponseOk(response, expectedResponse);
         permanentlyDeleteAnElementByCode("autotests25", "777", SC_OK);
-        String expectedResponses = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_DELETE_RESPONSE"));
-        Response element = resendingADeletionFromTheDirectory("autotests25", "777", SC_INTERNAL_SERVER_ERROR);
-        checkThatTheElementIsRemovedFromTheDirectory(expectedResponses, element);
+        FilestoreData userMessage = resendingADeletionFromTheDirectory("777", "autotests25", SC_INTERNAL_SERVER_ERROR);
+        checkIfTheElementIsDeletedByCode(userMessage, "[Безвозвратное удаление элемента по коду: внутренняя ошибка сервера]");
     }
 
     @Test
@@ -658,6 +658,36 @@ public class MdmTests {
         Response response = UsersCountApiSteps.getDataForSolrCodeGenPluginBySubsystemCode("AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что получаем данные для плагина solr-code-gen по коду подсистемы",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23984")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+    @DisplayName("Получить все элементы справочника в версии 2")
+    @Description("Проверить, что получаем все элементы справочника в версии 2")
+    void getAllDirectoryItemsInVersionTwo() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V2_DICTIONARY_DTO_RESPONSE"));
+        Response response = UsersCountApiSteps.getAllDirectoryItemsInVersionTwo("autotests24", SC_OK);
+        checkJsonEquality("Проверить, что получаем все элементы справочника в версии 2",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24422")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+    @DisplayName("Получить все элементы справочника nsi-controller")
+    @Description("Проверить, что получаем все элементы справочника nsi-controller")
+    void getAllNsiControllerDirectoryEntries() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_ELEMENTS_RESPONSE"));
+        Response response = UsersCountApiSteps.getAllNsiControllerDirectoryEntries("autotests24", SC_OK);
+        checkJsonEquality("Проверить, что получаем все элементы справочника nsi-controller",
+        expectedResponse, response);
     }
 }
 

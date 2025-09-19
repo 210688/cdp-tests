@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.filestore.FilestoreData;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
 
@@ -98,14 +99,14 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static Response resendingADeletionFromTheDirectory(String nickDict, String code, int httpStatusCode) {
+    public static FilestoreData resendingADeletionFromTheDirectory(String nickDict, String code, int httpStatusCode) {
         return step("Повторная отправка удаления из справочника", () -> {
             Response response = givenServiceUser()
                     .delete(MDM_API_V1_NSI_DICT_REMOVE.getUrl() + nickDict + "/byCode/" + code)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(FilestoreData.class);
         });
     }
 
@@ -404,7 +405,7 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static void checkThatLocalDateTimeIsConvertedToDate(Response response, String expectedResponse)  {
+    public static void checkThatLocalDateTimeIsConvertedToDate(Response response, String expectedResponse) {
         step("Проверить, что происходит перевод LocalDateTime \"1701587730000\" в Date \"2023-12-03T10:15:30\"", () -> {
             String actualResponse = response.asString().trim();
             assertThat(actualResponse)
@@ -696,5 +697,41 @@ public class UsersCountApiSteps {
             return response;
         });
     }
-}
+
+        public static Response getAllDirectoryItemsInVersionTwo(String nickDict, int httpStatusCode){
+            return step("Получить все элементы справочника в версии 2", () -> {
+                String url = String.format("%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V2_DICTIONARY_DTO.getUrl(), nickDict);
+                Response response = givenServiceUser()
+                        .get(url)
+                        .then()
+                        .extract()
+                        .response();
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+            });
+        }
+
+
+        public static Response getAllNsiControllerDirectoryEntries(String nickDict,int httpStatusCode){
+            return step("Получить все элементы справочника nsi-controller", () -> {
+                String url = String.format("%s/%s?deleted=true&expandLinksMode=DEEP", MDM_API_V1_NSI_DICT_ELEMENTS.getUrl(), nickDict);
+                Response response = givenServiceUser()
+                        .get(url)
+                        .then()
+                        .extract()
+                        .response();
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+            });
+        }
+
+        public static void checkIfTheElementIsDeletedByCode(FilestoreData actualUserMessage, String expectedUserMessage){
+            step("Проверить, что элемент удалён по коду" + expectedUserMessage, () -> {
+                String actualUserMessagesValue = actualUserMessage.getUserMessages().toString();
+                assertThat(actualUserMessagesValue)
+                        .as("Ожидаемый код каталога - %s, фактический - %s", expectedUserMessage, actualUserMessagesValue)
+                        .isEqualTo(expectedUserMessage);
+            });
+        }
+    }
 

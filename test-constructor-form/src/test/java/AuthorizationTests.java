@@ -37,10 +37,11 @@ public class AuthorizationTests {
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
     @Owner("Soldatov")
+    @AllureId("31117")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Получить данные о пользователе по идентификатору")
     @Description("Проверить, что в ответе приходят данные о пользователе ('userName, email, displayName, firstName, lastName),")
-    public void userInfoByIdentificatorTest() throws IOException {
+    public void userInfoByIdentificatorTest() {
         String userIdentificator = getStringValue("USER_IDENTIFICATOR");
         UserDataEnvironmentConfig userData = UserDataEnvironmentConfig.getByIdConfig();
         UserInfoByUserId expectedUserInfo = getUserInfoById((userIdentificator));

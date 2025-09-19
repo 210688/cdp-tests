@@ -9,6 +9,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import pages.cdp2.*;
 import utils.ValuesOfCreatedGfFields;
 import utils.ValuesOfCreatedGuFields;
+import utils.ValuesOfCreatedProcessFields;
 
 import static helpers.DriverSelenoidConfig.configureSelenide;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
@@ -23,6 +24,7 @@ public class Cdp2TestBaseForPages {
     public NavigatorCdp2Steps navigatorCdp2Steps = new NavigatorCdp2Steps();
     public ValuesOfCreatedGuFields valuesOfGu = new ValuesOfCreatedGuFields();
     public ValuesOfCreatedGfFields valuesOfGf = new ValuesOfCreatedGfFields();
+    public ValuesOfCreatedProcessFields valuesOfProcess = new ValuesOfCreatedProcessFields();
 
 
 }

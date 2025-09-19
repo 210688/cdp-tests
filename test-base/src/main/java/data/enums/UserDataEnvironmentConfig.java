@@ -6,37 +6,20 @@ import java.util.List;
 
 public enum UserDataEnvironmentConfig {
     USER_DATA_PREPROD_CDP_2_0(
-            "ecp_autotests",
-            "test@krlb.ru",
-            "ecp_autotests",
-            null,
-            null,
-            null
+            "cdp_autotest",
+            "autotest@krlb.ru",
+            "Пользователь Автотест",
+            "Пользователь",
+            "Автотест",
+            List.of("Эксплуатирующая организация (ЭО)")
     ),
     USER_DATA_PROD_CDP_2_0(
             "cdp_autotest",
             "test@krlb.ru",
             "cdp_autotest",
-            null,
-            null,
-            null
-    ),
-    USER_DATA_BY_ID_PREPROD_CDP_2_0(
-            "asdasd",
-            "asdadasdasd",
-            "adsds",
-            "asdsa",
-            "dsds",
-            List.of("Эксция (ЭО)")
-    ),
-
-    USER_DATA_BY_ID_PROD_CDP_2(
-            "asdasd",
-            "asdadasdasd",
-            "adsds",
-            "asdsa",
-            "dsds",
-            List.of("Эксция (ЭО)")
+            "cdp_autotest",
+            "",
+            List.of("Эксплуатирующая организация (ЭО)")
     );
 
     public final String username;
