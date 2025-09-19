@@ -403,14 +403,15 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage checkDictIsSelected() {
         boolean isSelected;
         try {
-            selectedAddedDictInAreasOfLinesTab.shouldNot(exist, ofSeconds(3));
+            selectedAddedDictInAreasOfLinesTab.should(exist, ofSeconds(3));
             isSelected = true;
         } catch (AssertionError e) {
             isSelected = false;
         }
         if (isSelected) {
-            addedDictInAreasOfLinesTab.click();
+            return this;
         }
+        addedDictInAreasOfLinesTab.click();
         return this;
     }
 
