@@ -21,14 +21,12 @@ public class FormActionsPage {
     public ValuesOfCreatedProcessFields valuesOfProcess = new ValuesOfCreatedProcessFields();
     private static final SelenideElement
             registersBlock = $(".ag-center-cols-clipper"),
-            //favouriteRegistersBlockOfActionsPage = $((".ag-center-cols-clipper"), 1),
             allActionsButton = $(byText("Все возможности")),
             sidebarButtonGovermentServiceAndFunctions = $(byText("Госуслуги и функции")),
             sidebarButtonToActions = $(byText("Возможности")),
             titleOfActionsPage = $("h3.bs-text-ex__h3"),
             fav = $("div.checked"),
             notFav = $("div.cell-check:not(.checked)"),
-            //favouriteActionsFormFavoriteActionsPage = favouriteRegistersBlockOfActionsPage.get(1).$("div.checked"),
             filterFieldInput = $("input.formly-input-text__control"),
             favoritesButton = $(byText("Избранное")),
             anyActionInRegister = $("div.hyperlinkCell"),
