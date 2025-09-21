@@ -1,5 +1,6 @@
 package steps;
 
+import io.qameta.allure.Step;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
@@ -19,20 +20,19 @@ import static utils.SoftAssertUtils.softAssertions;
 public class FileStorageValidator {
 
     public static FileUploadResult loadFileInDictionaryCell(String storageType, String fileName,
-                                                         FileUploadDto request, int expectedHttpStatusCode ) {
+                                                            FileUploadDto request, int expectedHttpStatusCode) {
         String url = ADD_FILE_FOR_DICTIONARY_ENDPOINT.getUrlTwoWithValue(storageType, fileName);
 
         return step("Загрузить файл в ячейку словаря", () -> {
             Response response = givenServiceUserCdpV2()
                     .contentType(MULTIPART)
-                    .multiPart("ElementId", request.getElementId() )
-                    .multiPart("AttributeId", request.getAttributeId() )
+                    .multiPart("ElementId", request.getElementId())
+                    .multiPart("AttributeId", request.getAttributeId())
                     .multiPart("MetaObjectId", request.getMetaObjectId())
                     .multiPart("MetaObjectType", request.getMetaObjectType())
                     .multiPart("formFile", request.getFormFile(), "application/text/plain")
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -40,20 +40,23 @@ public class FileStorageValidator {
         });
     }
 
+    @Step("Проверить, что файл успешно загружен присутствует 'ID' файла, файл начинается с '/api/file/', длина файла 37 символов")
     public static void validateUploadResponse(FileUploadResult response) {
-        SoftAssertions softly = softAssertions();
 
         String fileId = response.getFileId();
 
-        softly.assertThat(fileId)
+        softAssertions()
+                .assertThat(fileId)
                 .as("Проверить, что файлу присвоен ID")
                 .isNotBlank();
 
-        softly.assertThat(fileId.length())
+        softAssertions()
+                .assertThat(fileId.length())
                 .as("Длина fileId должна быть 37 символов")
                 .isEqualTo(36);
 
-        softly.assertThat(response.getFileUrl())
+        softAssertions()
+                .assertThat(response.getFileUrl())
                 .as("Проверить, что файлу присвоен URL и в ответе присутствует ID файла")
                 .isNotBlank()
                 .startsWith("/api/file/")

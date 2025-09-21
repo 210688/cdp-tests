@@ -17,12 +17,10 @@ import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
-import static steps.ShablonObjectSteps.createModelDictionary;
-import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
+import static steps.ShablonObjectSteps.*;
 import static utils.RandomUtils.generateRandomString;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
@@ -33,7 +31,7 @@ public class CreateDictionaryTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("21759")
     @Owner("Soldatov")
     @Layer("api")
@@ -75,8 +73,8 @@ public class CreateDictionaryTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения отчета")
-    @Action("Переместить строку")
     @Component("Строки")
+    @Action("Переместить строку")
     @Modules("Переместить строку")
     @AllureId("20783")
     @Owner("Soldatov")
@@ -115,40 +113,46 @@ public class CreateDictionaryTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Вырезать строку")
-    @Description("Проверить, что вырезается строка")
+    @DisplayName("Вырезать строку из справочника")
+    @Description("Проверить, что вырезается строка с текстом из справочника")
     void checkCutRowsDictionaryTest(FormRegistry formRegistry) {
-        DictionarySetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
-        int dictionaryId = result.getDictionaryId();
-        DictionaryModel model = result.getDictionaryModel();
+        ObjectDto dto = createObject(DICTIONARY);
+        int dictionaryId = dto.getId();
+        String code = dto.getCode();
+        createModelDictionary(String.valueOf(dictionaryId), code, 200);
 
-        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
-        DictionaryModel initialElements = getDictionaryElements(String.valueOf(dictionaryId), 200);
-        checkDictionaryContents(initialElements, List.of("Тестовый элемент для проверки заполнения 1",
-                "Тестовый элемент для проверки заполнения 2"), 2);
+        Element element1 = new Element(Arrays.asList(1, "Тестовый элемент 1", 1));
+
+        DictionaryModel dictionaryElementData = new DictionaryModel(
+                Arrays.asList("ID", "NAME", "ORD"),
+                List.of(element1)
+        );
+        addElementToDictionary(String.valueOf(dictionaryId), dictionaryElementData, 200);
         String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
-        cutRowsInDictionary(pivotInstanceGuid, new int[]{0}, 200);
-        savePivotChanges(pivotInstanceGuid, 200);
+        Response response = cutRowsInDictionary(pivotInstanceGuid, new int[]{0}, 200);
+        checkCutRows(response);
     }
+
 
     @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
-    @AllureId("21758")
+    @AllureId("21553")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить новый атрибуты файл в тестовый справочник")
-    @Description("Проверить, что новый атрибут файл добавляется в тестовый справочник")
+    @DisplayName("Добавить столбцы/строки в справочник")
+    @Description("Проверить, что добавляются столбцы и строки в справочник, а также есть записи этих изменений")
     void checkAddAttributesInDictionaryTest(FormRegistry formRegistry) {
         ObjectDto dto = createObject(DICTIONARY);
         int dictionaryId = dto.getId();
         formRegistry.register(dictionaryId);
         String code = dto.getCode();
         Response response = createModelDictionaryFromAttribute(String.valueOf(dictionaryId), code, 200);
-        checkFileAttribute(response);
+        checkAddFileAttributeFromDictionary(response);
+        checkAddBooleanAttributeFromDictionary(response);
     }
 
     @Test
@@ -167,11 +171,7 @@ public class CreateDictionaryTests {
         int dictionaryId = dto.getId();
         formRegistry.register(dictionaryId);
         String code = dto.getCode();
-        createModelDictionary(
-                String.valueOf(dictionaryId),
-                code,
-                200
-        );
+        createModelDictionary(String.valueOf(dictionaryId), code, 200);
 
         Element element1 = new Element(Arrays.asList(1, generateRandomString(4001), 1));
         DictionaryModel invalidData = new DictionaryModel(

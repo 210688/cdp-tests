@@ -7,17 +7,17 @@ import models.constructorForm.*;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
+import models.dictionary.CellFileData;
+import models.dictionary.CellPayload;
 import models.dictionary.DictionaryModel;
+import models.dictionary.FileStructura.PivotInstanceDataDto;
 import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
@@ -284,6 +284,7 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -422,8 +423,8 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void cutRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
-        step("Удалить созданный файл в хранилище", () -> {
+    public static Response cutRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
+        return step("Вырезать строку из справочника", () -> {
             String url = CUT_ROWS_IN_DICTIONARY_ENDPOINT.getUrlWithValue(pivotInstanceId);
             Response response = givenServiceUserCdpV2()
                     .body(requestBody)
@@ -431,6 +432,7 @@ public class ConstructorFormSteps {
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
         });
     }
 
@@ -508,19 +510,18 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response writeFileToCell(String pivotId, Object payload, int httpStatusCode) {
+    public static PivotInstanceDataDto writeFileToCell(String pivotId, Object payload, int httpStatusCode) {
         String url = CHANGES_CELLS.getUrlWithValue(pivotId);
         return step("Отправить запрос на запись ссылки на файл в ячейку", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
-                    .log().body()
                     .post(url)
                     .then()
                     .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(PivotInstanceDataDto.class);
         });
     }
 
