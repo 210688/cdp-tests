@@ -190,7 +190,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             rowAttributeTest = $("div[title='Тест']"),
             areaFieldToDropInRows = $("div#rows div.pivot-treeview"),
             addedDictInAreasOfLinesTab = $("div#rows div.pivot-treeview div[title='Справочник для авто теста']"),
-            selectedAddedDictInAreasOfLinesTab = $("div#rows div.pivot-treeview div[title='Справочник для авто теста']"),
+            //selectedAddedDictInAreasOfLinesTab = $("div#rows div.pivot-treeview div.checked"),
+            selectedAddedDictInAreasOfLinesTab = $("div#rows div.pivot-treeview div.cell-check"),
             selectorOfFilterAttributeOfLinesTab = $("div.flex-grow-2 a[title='Не выбран']"),
             configuredSelectorOfFilterAttributeOfLinesTab = $("div.flex-grow-2 a[title='Идентификатор']"),
             setOfFilterAttributeOfLinesTab = $("div.selector-parameters__body div[title='Идентификатор']"),
@@ -209,9 +210,12 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             identifierFilterOfReport = $("div.panel-parameters label.parameter__label"),
             identifierFilterInputFieldOfReport = $("div.panel-parameters input.ng-pristine"),
             emptySpace = $("div.formula__input"),
-            filterButtonInAddedDict = $("button.buttons__right"),
-            enabledFilterButtonInAddedDict = $("button.buttons__right.active"),
-            addFilterButtonInAddedDict = $("bsc-ui-elements-panel#elements span.trvi-add"),
+            filterButtonInAddedDict = $("div.buttons button.buttons__right"),
+            //filterButtonInAddedDict = $x("//button[text()=' Фильтр ']"),
+            //enabledFilterButtonInAddedDict = $("div.buttons button.buttons__right.active"),
+            enabledFilterButtonInAddedDict = $("div.buttons button.buttons__right"),
+            //addFilterButtonInAddedDict = $("bsc-ui-elements-panel#elements span.trvi-add"),
+            addFilterButtonInAddedDict = $("bsc-ui-elements-panel#elements div.ui-toolbar span.trvi-add"),
             filterPanelInAddedDict = $("div.filter-panel"),
             areaFieldToDropInColumns = $("div#columns div.pivot-treeview"),
             processInSearchField = $("div.selector-parameters-item__item[title='Процесс для автотестов']"),
@@ -385,35 +389,86 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         addedDictInAreasOfLinesTab.shouldBe(visible).click();
         loadingIndicatorInLinesTab.shouldNotBe(visible, ofSeconds(10));
         checkDictIsSelected();
-        boolean isClickable;
-        try {
-            enabledFilterButtonInAddedDict.should(exist, ofSeconds(3));
-            addFilterButtonInAddedDict.shouldBe(enabled, ofSeconds(3)).shouldBe(visible,ofSeconds(3)).click();
-            isClickable = true;
-        } catch (AssertionError e) {
-            isClickable = false;
-        }
-        if (isClickable) {
-            filterPanelInAddedDict.shouldHave(text("Атрибут"));
-        }
-        filterButtonInAddedDict.shouldBe(visible).click();
-        addFilterButtonInAddedDict.click();
         return this;
     }
     public NavigatorPage checkDictIsSelected() {
         boolean isSelected;
         try {
-            selectedAddedDictInAreasOfLinesTab.should(exist, ofSeconds(3));
+            //selectedAddedDictInAreasOfLinesTab.shouldBe(visible, ofSeconds(3));
+            selectedAddedDictInAreasOfLinesTab.shouldHave(cssClass("checked"),ofSeconds(3));
             isSelected = true;
         } catch (AssertionError e) {
             isSelected = false;
         }
         if (isSelected) {
+            filterButtonInAddedDict.shouldBe(visible,ofSeconds(3)).click();
+            checkFilterButtonIsEnabled();
+            //checkFilterButtonIsEnabled();
+            return this;
+        }else {
+            addedDictInAreasOfLinesTab.click();
+            checkDictIsSelected();
             return this;
         }
-        addedDictInAreasOfLinesTab.click();
-        return this;
     }
+
+/*    public NavigatorPage checkFilterButtonIsEnabled() {
+        boolean isClickable;
+        try {
+            enabledFilterButtonInAddedDict.shouldHave(cssClass("active"),ofSeconds(3));
+            //addFilterButtonInAddedDict.shouldBe(enabled, ofSeconds(3)).shouldBe(visible,ofSeconds(3)).click();
+            isClickable = true;
+        } catch (AssertionError e) {
+            isClickable = false;
+        }
+        if (isClickable) {
+            addFilterButtonInAddedDict.shouldBe(visible,ofSeconds(3)).click();
+            filterPanelInAddedDict.shouldHave(text("Атрибут"));
+        }else {
+            checkDictIsSelected();
+        }
+        return this;
+    }*/
+        /*public NavigatorPage checkDictIsSelected() {
+        boolean isSelected = selectedAddedDictInAreasOfLinesTab.has(cssClass("checked"));
+
+        if (isSelected) {
+            filterButtonInAddedDict.shouldBe(visible).click();
+            //checkFilterButtonIsEnabled();
+            return this;
+        }else {
+            addedDictInAreasOfLinesTab.click();
+            checkDictIsSelected();
+            return this;
+        }
+    }*/
+/*    public NavigatorPage checkFilterButtonIsEnabled() {
+        boolean isClickable = enabledFilterButtonInAddedDict.has(cssClass("active"));
+
+        if (isClickable) {
+            addFilterButtonInAddedDict.shouldBe(visible,ofSeconds(3)).click();
+            filterPanelInAddedDict.shouldHave(text("Атрибут"));
+        }else {
+            filterButtonInAddedDict.shouldBe(visible).click();
+            checkFilterButtonIsEnabled();
+        }
+        return this;
+    }*/
+public NavigatorPage checkFilterButtonIsEnabled() {
+    // Ждём, пока элемент получит класс "active" — до 5 секунд
+    try {
+        enabledFilterButtonInAddedDict.shouldHave(cssClass("active"), ofSeconds(5));
+        // Если класс "active" появился, выполнить клик и ожидания
+        addFilterButtonInAddedDict.shouldBe(visible, ofSeconds(3)).click();
+        filterPanelInAddedDict.shouldHave(text("Атрибут"));
+    } catch (AssertionError e) {
+        // Если класс не появился за 5 секунд — считаем, что фильтр не активен,
+        // кликаем на кнопку и рекурсивно вызываем метод заново (можно добавить ограничение по глубине вызовов)
+        filterButtonInAddedDict.shouldBe(visible,ofSeconds(3)).click();
+        return checkFilterButtonIsEnabled();  // рекурсия — можно заменить на цикл при необходимости
+    }
+    return this;
+}
 
     @Step("Настроить фильтр на вкладке 'Строки'")
     public NavigatorPage setUpFilterOnLinesTab() {
