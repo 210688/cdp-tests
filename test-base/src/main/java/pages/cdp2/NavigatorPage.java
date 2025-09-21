@@ -387,36 +387,37 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         checkDictIsSelected();
         return this;
     }
+
     public NavigatorPage checkDictIsSelected() {
         boolean isSelected;
         try {
-            selectedAddedDictInAreasOfLinesTab.shouldHave(cssClass("checked"),ofSeconds(3));
+            selectedAddedDictInAreasOfLinesTab.shouldHave(cssClass("checked"), ofSeconds(3));
             isSelected = true;
         } catch (AssertionError e) {
             isSelected = false;
         }
         if (isSelected) {
-            filterButtonInAddedDict.shouldBe(visible,ofSeconds(3)).click();
+            filterButtonInAddedDict.shouldBe(visible, ofSeconds(3)).click();
             checkFilterButtonIsEnabled();
             return this;
-        }else {
+        } else {
             addedDictInAreasOfLinesTab.click();
             checkDictIsSelected();
             return this;
         }
     }
 
-public NavigatorPage checkFilterButtonIsEnabled() {
-    try {
-        enabledFilterButtonInAddedDict.shouldHave(cssClass("active"), ofSeconds(5));
-        addFilterButtonInAddedDict.shouldBe(visible, ofSeconds(3)).click();
-        filterPanelInAddedDict.shouldHave(text("Атрибут"));
-    } catch (AssertionError e) {
-        filterButtonInAddedDict.shouldBe(visible,ofSeconds(3)).click();
-        return checkFilterButtonIsEnabled();
+    public NavigatorPage checkFilterButtonIsEnabled() {
+        try {
+            enabledFilterButtonInAddedDict.shouldHave(cssClass("active"), ofSeconds(5));
+            addFilterButtonInAddedDict.shouldBe(visible, ofSeconds(3)).click();
+            filterPanelInAddedDict.shouldHave(text("Атрибут"));
+        } catch (AssertionError e) {
+            filterButtonInAddedDict.shouldBe(visible, ofSeconds(3)).click();
+            return checkFilterButtonIsEnabled();
+        }
+        return this;
     }
-    return this;
-}
 
     @Step("Настроить фильтр на вкладке 'Строки'")
     public NavigatorPage setUpFilterOnLinesTab() {
