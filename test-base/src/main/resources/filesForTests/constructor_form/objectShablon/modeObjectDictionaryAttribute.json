@@ -113,39 +113,6 @@
         "isUnique": false
       },
       {
-        "id": 4,
-        "name": "Родитель",
-        "code": "PARENT_ID",
-        "description": "",
-        "dataType": "Integer",
-        "type": "ParentId",
-        "isNullable": true,
-        "hasMultipleValues": false,
-        "isVisible": true,
-        "isReadOnly": false,
-        "tableName": "",
-        "identIndex": {
-          "code": null,
-          "isUnique": false,
-          "dbIndexName": null,
-          "fields": [],
-          "isNew": true
-        },
-        "referenceIndex": {
-          "code": null,
-          "isUnique": false,
-          "dbIndexName": null,
-          "fields": [],
-          "isNew": true
-        },
-        "defaultValue": null,
-        "defaultValueExpression": null,
-        "component": null,
-        "parentAttributeId": null,
-        "locale": null,
-        "isUnique": false
-      },
-      {
         "id": 20,
         "name": "Файл",
         "code": "FILE",

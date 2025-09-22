@@ -3,29 +3,26 @@ package steps;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
-import models.cdp.reporter.MorpherRequest;
-import models.cdp.reporter.fileInfo.FileInfoResponse;
 import models.constructorForm.*;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
+import models.dictionary.CellFileData;
+import models.dictionary.CellPayload;
 import models.dictionary.DictionaryModel;
+import models.dictionary.FileStructura.PivotInstanceDataDto;
 import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
-import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -68,7 +65,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(USER_INFO_BY_ID.getUrlWithValue(userIdentificator))
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(UserInfoByUserId.class);
@@ -241,9 +237,7 @@ public class ConstructorFormSteps {
 
     public static BackendErrorResponse addElementToDictionary(String dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
         return step(format("Добавить элемент в справочник %s", dictionaryId), () -> {
-
             String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
-
             Response response = givenServiceUserCdpV2()
                     .body(elementsAttribute)
                     .post(url)
@@ -290,6 +284,7 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -337,7 +332,6 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -345,7 +339,7 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static FileUploadResponse loadFileInStorage(String storage, File fileToUpload, int httpStatusCode) {
+    public static FileUploadResult loadFileInStorage(String storage, File fileToUpload, int httpStatusCode) {
         String url = LOAD_FILE_IN_STORAGE_TYPE_ENDPOINT.getUrlWithValue(storage) + fileToUpload.getName();
 
         return step("Загрузить файл в хранилище", () -> {
@@ -357,7 +351,7 @@ public class ConstructorFormSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(FileUploadResponse.class);
+            return response.as(FileUploadResult.class);
         });
     }
 
@@ -385,6 +379,16 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static void removeFileInStoragee(int expectedHttpStatusCode) {
+        step("Удалить созданный файл в хранилище", () -> {
+            String url = "filestorage/tus";
+            Response response = givenServiceUserCdpV2()
+                    .post(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+        });
+    }
 
     public static Response returnDictionaryNumbering(String formId, int httpStatusCode) {
         Integer externalDictId = getId("DICTIONARY_ID_NUMBERING");
@@ -419,16 +423,16 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void cutRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
-        step("Удалить созданный файл в хранилище", () -> {
+    public static Response cutRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
+        return step("Вырезать строку из справочника", () -> {
             String url = CUT_ROWS_IN_DICTIONARY_ENDPOINT.getUrlWithValue(pivotInstanceId);
             Response response = givenServiceUserCdpV2()
                     .body(requestBody)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
         });
     }
 
@@ -503,6 +507,21 @@ public class ConstructorFormSteps {
         String url = CLOSE_INSTANCE_ENDPOINT.getUrlWithValue(instanceId);
         step("Закрытие инстанса: " + instanceId, () -> {
             postWithCheck(url, httpStatusCode);
+        });
+    }
+
+    public static PivotInstanceDataDto writeFileToCell(String pivotId, Object payload, int httpStatusCode) {
+        String url = CHANGES_CELLS.getUrlWithValue(pivotId);
+        return step("Отправить запрос на запись ссылки на файл в ячейку", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .body(payload)
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(PivotInstanceDataDto.class);
         });
     }
 

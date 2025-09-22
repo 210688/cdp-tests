@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectFactory.ObjectType.FORM_REPORT;
@@ -36,7 +37,7 @@ public class ReportConstructorFormTests {
     @DisplayName("Форма отчета со справочником")
     @Description("Проверить, что создается тестовая форма отчета с добавленным справочником")
     public void checkCreateReportForm() {
-        ObjectDto object = ObjectSteps.createObject(FORM_REPORT);
+        ObjectDto object = createObject(FORM_REPORT);
         int reportId = object.getId();
         String code = object.getCode();
         createModelReport(String.valueOf(reportId), code, 200);
@@ -55,7 +56,7 @@ public class ReportConstructorFormTests {
     @DisplayName("Добавить строки в справочник добавленный в отчет")
     @Description("Проверить, что в справочник добавленный к отчету добавляются строки")
     void checkAddElementReportFormTest() {
-        ObjectDto object = ObjectSteps.createObject(FORM_REPORT);
+        ObjectDto object = createObject(FORM_REPORT);
         int reportId = object.getId();
         String code = object.getCode();
         createModelReport(String.valueOf(reportId), code, 200);

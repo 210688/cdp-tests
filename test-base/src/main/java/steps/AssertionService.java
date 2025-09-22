@@ -6,9 +6,12 @@ import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import models.cdp.profileUser.UserAttributes;
 import models.cdp.roles.RoleModelItem;
+import models.cdp.solr.CoresAndTypes;
 import models.constructorForm.*;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
+import models.dictionary.CellFileData;
+import models.dictionary.CellPayload;
 import models.dictionary.DictionaryModel;
 import models.user.LoadTestUser;
 import org.assertj.core.api.SoftAssertions;
@@ -19,11 +22,13 @@ import java.io.File;
 import java.text.MessageFormat;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.notNullValue;
 import static utils.SoftAssertUtils.*;
 import static utils.SoftAssertUtils.assertAll;
 import static utils.SoftAssertUtils.softAssertions;
@@ -216,22 +221,42 @@ public class AssertionService {
         });
     }
 
-    public static void checkFileAttribute(Response response) {
+    public static void checkAddFileAttributeFromDictionary(Response response) {
         String json = response.getBody().asString();
         JsonPath jsonPath = new JsonPath(json);
 
         step("Проверить, что атрибут 'FILE' добавлен в тестовый справочник", () -> {
             softAssertions()
-                    .assertThat(jsonPath.getInt("dictionaryStructure.attributes[4].id"))
+                    .assertThat(jsonPath.getInt("dictionaryStructure.attributes[3].id"))
                     .as("id атрибута").isEqualTo(20);
 
             softAssertions()
-                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[4].name"))
+                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[3].name"))
                     .as("name четвертого атрибута").isEqualTo("Файл");
 
             softAssertions()
-                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[4].code"))
+                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[3].code"))
                     .as("code четвертого атрибута").isEqualTo("FILE");
+        });
+        assertAll();
+    }
+
+    public static void checkAddBooleanAttributeFromDictionary(Response response) {
+        String json = response.getBody().asString();
+        JsonPath jsonPath = new JsonPath(json);
+
+        step("Проверить, что атрибут 'BOOLEAN' добавлен в тестовый справочник", () -> {
+            softAssertions()
+                    .assertThat(jsonPath.getInt("dictionaryStructure.attributes[4].id"))
+                    .as("id атрибута").isEqualTo(21);
+
+            softAssertions()
+                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[4].name"))
+                    .as("name четвертого атрибута").isEqualTo("Булев тип");
+
+            softAssertions()
+                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[4].code"))
+                    .as("code четвертого атрибута").isEqualTo("BOOLEAN");
         });
         assertAll();
     }
@@ -335,6 +360,8 @@ public class AssertionService {
             assertThat(response.getBody().asString())
                     .as("Ответ не должен быть пустым")
                     .isNotBlank();
+
+
         });
     }
 
@@ -346,6 +373,14 @@ public class AssertionService {
                     .matches("[0-9a-fA-F]+(-[0-9a-fA-F]+)+");
         });
     }
+
+    public static void checkCutRows(Response response) {
+        step("Проверить, что из справочника/отчета вырезается строка", () -> {
+            response.then()
+                    .body("metaData.find { it.value == 0 }", notNullValue());
+        });
+    }
+
 
     public static void checkResponseStatusAndValidSchema(ValidateSchema validateSchema, String expectedStatus, Boolean expectedIsValid) {
         step(String.format("Проверить, что валидация успешна в ответе приходят 'status': %s и 'isValid': %s", expectedStatus, expectedIsValid), () -> {
