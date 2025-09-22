@@ -49,33 +49,37 @@ public class ShablonObjectSteps {
         });
     }
 
-    public static void createModelDictionary(String dictId, String code, int httpStatusCode) {
-        step(format("Создать модель тестового справочника c dictId=%s", dictId), () -> {
-            try {
-                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
-                String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON"));
+    public static Response createModelDictionaryFromAttribute(String dictId, String code, int httpStatusCode) {
+        return step(format("Создать модель тестового справочника c dictId=%s, добавленными атрибутами", dictId),
+                () -> {
+                    try {
+                        String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
+                        String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON_ATTRIBUTE"));
 
-                String filledJson = template
-                        .replace("{{code}}", code)
-                        .replace("{{dictId}}", dictId);
+                        String filledJson = template
+                                .replace("{{code}}", code)
+                                .replace("{{dictId}}", dictId);
 
-                new ObjectMapper().readTree(filledJson);
+                        new ObjectMapper().readTree(filledJson);
 
-                Response response = givenServiceUserCdpV2()
-                        .body(filledJson)
-                        .post(url)
-                        .then()
-                        .extract()
-                        .response();
+                        Response response = givenServiceUserCdpV2()
+                                .body(filledJson)
+                                .post(url)
+                                .then()
+                                .extract()
+                                .response();
 
-                checkStatusCode(response.statusCode(), httpStatusCode);
-                return response;
+                        checkStatusCode(response.statusCode(), httpStatusCode);
+                        return response;
 
-            } catch (IOException e) {
-                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
-            }
-        });
+                    } catch (IOException e) {
+                        throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+                    }
+                });
     }
+
+
+
 
     public static void createModelReport(String reportId, String code, int httpStatusCode) {
         step(format("Создать модель тестового отчета c reportId=%s", reportId), () -> {
@@ -105,34 +109,7 @@ public class ShablonObjectSteps {
         });
     }
 
-    public static Response createModelDictionaryFromAttribute(String dictId, String code, int httpStatusCode) {
-        return step(format("Создать модель тестового справочника c dictId=%s, добавленными атрибутами", dictId),
-                () -> {
-                    try {
-                        String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
-                        String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON_ATTRIBUTE"));
 
-                        String filledJson = template
-                                .replace("{{code}}", code)
-                                .replace("{{dictId}}", dictId);
-
-                        new ObjectMapper().readTree(filledJson);
-
-                        Response response = givenServiceUserCdpV2()
-                                .body(filledJson)
-                                .post(url)
-                                .then()
-                                .extract()
-                                .response();
-
-                        checkStatusCode(response.statusCode(), httpStatusCode);
-                        return response;
-
-                    } catch (IOException e) {
-                        throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
-                    }
-                });
-    }
 
     public static void saveModelForm(String formId, String code, String objectVersion, int httpStatusCode) {
         step("Сохранить модель тестовой формы", () -> {
@@ -180,5 +157,33 @@ public class ShablonObjectSteps {
         } catch (IOException e) {
             return json;
         }
+    }
+
+    public static void createModelDictionary(String dictId, String code, int httpStatusCode) {
+        step(format("Создать модель тестового справочника c dictId=%s", dictId), () -> {
+            try {
+                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
+                String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON"));
+
+                String filledJson = template
+                        .replace("{{code}}", code)
+                        .replace("{{dictId}}", dictId);
+
+                new ObjectMapper().readTree(filledJson);
+
+                Response response = givenServiceUserCdpV2()
+                        .body(filledJson)
+                        .post(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
     }
 }

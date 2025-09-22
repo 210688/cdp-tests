@@ -5,7 +5,7 @@ import models.constructorForm.FolderDto;
 import steps.AssertionService;
 import steps.ConstructorFormSteps;
 
-import static api.steps.constructor_form.ObjectSteps.checkAllStatusesAreSuccessAfterDeletingObjects;
+import static api.steps.constructor_form.ObjectSteps.verifyDeletionSuccess;
 import static api.steps.constructor_form.ObjectSteps.deleteObject;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Fail.fail;
@@ -31,7 +31,7 @@ public class FolderHelper {
     public static void deleteFolderWithCreatedElements(int folderId) {
         if (folderId != -1) {
             Response response = deleteObject(folderId);
-            checkAllStatusesAreSuccessAfterDeletingObjects(response);
+            verifyDeletionSuccess(response);
         } else {
             fail("Нет действительного folderId. Убедитесь, что папка для создания элементов формы создана");
         }

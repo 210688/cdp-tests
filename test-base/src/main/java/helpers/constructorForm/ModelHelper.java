@@ -54,7 +54,8 @@ public class ModelHelper {
     }
 
     // С очисткой (WithCleanup)
-    public static DictionarySetupResult setupTestDictionaryWithCleanup(FormRegistry formRegistry, boolean withFileAttribute, List<TestElementData> elementsData) {
+    public static DictionarySetupResult setupTestDictionaryWithCleanup(FormRegistry formRegistry,
+                                                                       boolean withFileAttribute, List<TestElementData> elementsData) {
         ObjectDto dto = createObject(DICTIONARY);
         int dictionaryId = dto.getId();
         formRegistry.register(dictionaryId);
@@ -94,7 +95,8 @@ public class ModelHelper {
         return setupTestDictionaryWithoutCleanup(objectType, false);
     }
 
-    private static DictionarySetupResult setupDictionaryInternal(int dictionaryId, String code, boolean withFileAttribute, List<TestElementData> elementsData) {
+    private static DictionarySetupResult setupDictionaryInternal(int dictionaryId, String code,
+                                                                 boolean withFileAttribute, List<TestElementData> elementsData) {
         createModelDictionary_new(String.valueOf(dictionaryId), code, withFileAttribute, 200);
 
         List<Element> elements = elementsData.stream()

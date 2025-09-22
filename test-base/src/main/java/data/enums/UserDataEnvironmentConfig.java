@@ -6,12 +6,12 @@ import java.util.List;
 
 public enum UserDataEnvironmentConfig {
     USER_DATA_PREPROD_CDP_2_0(
-            "cdp_autotest",
-            "autotest@krlb.ru",
-            "Пользователь Автотест",
-            "Пользователь",
-            "Автотест",
-            List.of("Эксплуатирующая организация (ЭО)")
+            "ecp_autotests",
+            "test@krlb.ru",
+            "ecp_autotests",
+            "ecp_autotests",
+            "ecp_autotests",
+            List.of("Эксплуатиsdрующая организация (ЭО)")
     ),
     USER_DATA_PROD_CDP_2_0(
             "cdp_autotest",

@@ -1,6 +1,8 @@
+import api.steps.constructor_form.FormRegistry;
 import api.steps.constructor_form.ObjectSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
+import helpers.junit.annotations.DeleteObjectFromCreate;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
@@ -12,6 +14,7 @@ import models.constructorForm.validateShema.ValidateSchema;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import utils.FileDownloadManager;
 
@@ -25,6 +28,7 @@ import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
+import static helpers.constructorForm.ObjectFactory.ObjectType.FORM_REPORT;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
@@ -175,7 +179,7 @@ public class ConstructorFormTests {
         );
     }
 
-    @Test
+    @DeleteObjectFromCreate
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения отчета")
@@ -183,14 +187,24 @@ public class ConstructorFormTests {
     @AllureId("20716")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Возврат нумерации")
-    @Description("Проверить, что нумерация возвращается")
-    void checkReturnNumberingDictionaryTest() {
-        Integer id = getId("DICTIONARY_ID_NUMBERING");
-        String dictionaryId = String.valueOf(id);
-
-        Response response = returnDictionaryNumbering(dictionaryId, 200);
-        verifyAreRowsColumnsNamesHidden(response, "Проверить, что поле 'areRowsColumnsNamesHidden' в ответе 'true' ", true);
+    @DisplayName("Возврат / Скрытие нумерации")
+    @Description("Проверить, что нумерация возвращается и скрывается")
+    @ParameterizedTest
+    @CsvSource({
+            "true, true",
+            "false, false",
+    })
+    void checkReturnNumberingDictionaryTest(String requestParam, boolean expectedValue, FormRegistry formRegistry) {
+        ObjectDto object = ObjectSteps.createObject(FORM_REPORT);
+        int dictionaryId = object.getId();
+        formRegistry.register(dictionaryId);
+        Response response = returnDictionaryNumbering(
+                String.valueOf(dictionaryId),
+                requestParam,
+                200);
+        verifyAreRowsColumnsNamesHidden(response,
+                String.format("Проверить, что поле 'areRowsColumnsNamesHidden' в ответе '%s'", expectedValue),
+                expectedValue);
     }
 
     @Test

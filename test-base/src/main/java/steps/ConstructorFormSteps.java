@@ -76,6 +76,7 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(USER_INFO_ENDPOINT.getUrl())
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(UserInfo.class);
@@ -390,22 +391,17 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response returnDictionaryNumbering(String formId, int httpStatusCode) {
-        Integer externalDictId = getId("DICTIONARY_ID_NUMBERING");
-        Integer saveAsDict = getId("TEST_DICTIONARY_ID");
-        return step("Возвращение нумерации в справочнике", () -> {
+    public static Response returnDictionaryNumbering(String dictId, String column, int httpStatusCode) {
+        return step(format("Возвращение / Скрытие нумерации в справочнике=%s", dictId), () -> {
             try {
-                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithValue(formId);
+                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithValue(dictId);
                 String template = readStringFromFile(getDocumentValueCF("NUMBERING"));
 
                 String filledJson = template
-                        .replace("\"dictionaryId\": \"__EXTERNAL_DICTIONARY__\"",
-                                "\"dictionaryId\": \"" + externalDictId + "\"")
-                        .replace("\"id\": \"_SAVE_AS_DICT_\"",
-                                "\"id\": \"" + saveAsDict + "\"");
+                        .replace("{{dictId}}", dictId)
+                        .replace("{{column}}", column);
 
-                ObjectMapper mapper = new ObjectMapper();
-                JsonNode jsonNode = mapper.readTree(filledJson);
+                new ObjectMapper().readTree(filledJson);
 
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
