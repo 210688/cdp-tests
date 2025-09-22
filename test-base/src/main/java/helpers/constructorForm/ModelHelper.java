@@ -7,6 +7,8 @@ import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
 
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
@@ -14,6 +16,10 @@ import static steps.ShablonObjectSteps.createModelDictionary;
 import static steps.ShablonObjectSteps.createModelDictionary_new;
 
 public class ModelHelper {
+    public static final TestElementData DEFAULT_ELEMENT_1 = new TestElementData(1,
+            "Тестовый элемент для проверки заполнения 1", 1);
+    public static final TestElementData DEFAULT_ELEMENT_2 = new TestElementData(2,
+            "Тестовый элемент для проверки заполнения 2", 2);
 
     public static class DictionarySetupResult {
         private final int dictionaryId;
@@ -34,49 +40,71 @@ public class ModelHelper {
     }
 
     /**
-     * Метод создает тестовый словарь с автоматической очисткой после теста
-     *
-     * @param formRegistry реестр для регистрации на очистку
-     * @return результат создания словаря
+     * Record для описания тестового элемента словаря.
      */
-    public static DictionarySetupResult setupTestDictionaryWithCleanup(FormRegistry formRegistry, boolean withFileAttribute) {
+    public record TestElementData(int id, String name, int order) {
+
+        /**
+         * Преобразуем данные тестового элемента в объект Element.
+         * @return новый объект Element с данными id, name и order
+         */
+        public Element toElement() {
+            return new Element(Arrays.asList(id, name, order));
+        }
+    }
+
+    // С очисткой (WithCleanup)
+    public static DictionarySetupResult setupTestDictionaryWithCleanup(FormRegistry formRegistry, boolean withFileAttribute, List<TestElementData> elementsData) {
         ObjectDto dto = createObject(DICTIONARY);
         int dictionaryId = dto.getId();
         formRegistry.register(dictionaryId);
-        return setupDictionaryInternal(dictionaryId, dto.getCode(), withFileAttribute);
+        return setupDictionaryInternal(dictionaryId, dto.getCode(), withFileAttribute, elementsData);
+    }
+
+    /**
+     * Метод создает тестовый словарь с автоматической очисткой после теста
+     * Использует элементы по умолчанию
+     */
+    public static DictionarySetupResult setupTestDictionaryWithCleanup(FormRegistry formRegistry, boolean withFileAttribute) {
+        return setupTestDictionaryWithCleanup(formRegistry, withFileAttribute,
+                List.of(DEFAULT_ELEMENT_1, DEFAULT_ELEMENT_2));
+    }
+
+    public static DictionarySetupResult setupTestDictionaryWithCleanup(FormRegistry formRegistry) {
+        return setupTestDictionaryWithCleanup(formRegistry, false);
+    }
+
+    // Без очистки (WithoutCleanup)
+    public static DictionarySetupResult setupTestDictionaryWithoutCleanup(ObjectType objectType, boolean withFileAttribute, List<TestElementData> elementsData) {
+        ObjectDto dto = createObject(objectType);
+        int dictionaryId = dto.getId();
+        return setupDictionaryInternal(dictionaryId, dto.getCode(), withFileAttribute, elementsData);
     }
 
     /**
      * Метод создает тестовый словарь БЕЗ автоматической очистки
-     * Словарь останется в системе после завершения теста
-     *
-     * @return результат создания словаря
+     * Использует элементы по умолчанию
      */
     public static DictionarySetupResult setupTestDictionaryWithoutCleanup(ObjectType objectType, boolean withFileAttribute) {
-        ObjectDto dto = createObject(objectType);
-        int dictionaryId = dto.getId();
-        return setupDictionaryInternal(dictionaryId, dto.getCode(), withFileAttribute);
-    }
-
-    private static DictionarySetupResult setupDictionaryInternal(int dictionaryId, String code, boolean withFileAttribute) {
-
-        createModelDictionary_new(String.valueOf(dictionaryId), code, withFileAttribute, 200);
-
-        Element testElement1 = new Element(Arrays.asList(1, "Тестовый элемент для проверки заполнения 1", 1));
-        Element testElement2 = new Element(Arrays.asList(2, "Тестовый элемент для проверки заполнения 2", 2));
-
-        DictionaryModel dictionaryElementData = new DictionaryModel(
-                Arrays.asList("ID", "NAME", "ORD"),
-                Arrays.asList(testElement1, testElement2)
-        );
-        return new DictionarySetupResult(dictionaryId, dictionaryElementData);
-    }
-
-    public static DictionarySetupResult setupTestDictionaryWithCleanup(FormRegistry formRegistry) {
-        return setupTestDictionaryWithCleanup(formRegistry, false); // по умолчанию false
+        return setupTestDictionaryWithoutCleanup(objectType, withFileAttribute,
+                List.of(DEFAULT_ELEMENT_1, DEFAULT_ELEMENT_2));
     }
 
     public static DictionarySetupResult setupTestDictionaryWithoutCleanup(ObjectType objectType) {
-        return setupTestDictionaryWithoutCleanup(objectType, false); // по умолчанию false
+        return setupTestDictionaryWithoutCleanup(objectType, false);
+    }
+
+    private static DictionarySetupResult setupDictionaryInternal(int dictionaryId, String code, boolean withFileAttribute, List<TestElementData> elementsData) {
+        createModelDictionary_new(String.valueOf(dictionaryId), code, withFileAttribute, 200);
+
+        List<Element> elements = elementsData.stream()
+                .map(TestElementData::toElement)
+                .collect(Collectors.toList());
+
+        DictionaryModel dictionaryElementData = new DictionaryModel(
+                Arrays.asList("ID", "NAME", "ORD"),
+                elements
+        );
+        return new DictionarySetupResult(dictionaryId, dictionaryElementData);
     }
 }

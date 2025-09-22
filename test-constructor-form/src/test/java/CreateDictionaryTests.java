@@ -1,5 +1,7 @@
 import api.steps.constructor_form.FormRegistry;
+import helpers.constructorForm.ModelHelper;
 import helpers.constructorForm.ModelHelper.DictionarySetupResult;
+import helpers.constructorForm.ModelHelper.TestElementData;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -17,6 +19,7 @@ import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
+import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
@@ -116,18 +119,17 @@ public class CreateDictionaryTests {
     @DisplayName("Вырезать строку из справочника")
     @Description("Проверить, что вырезается строка с текстом из справочника")
     void checkCutRowsDictionaryTest(FormRegistry formRegistry) {
-        ObjectDto dto = createObject(DICTIONARY);
-        int dictionaryId = dto.getId();
-        String code = dto.getCode();
-        createModelDictionary(String.valueOf(dictionaryId), code, 200);
-
-        Element element1 = new Element(Arrays.asList(1, "Тестовый элемент 1", 1));
-
-        DictionaryModel dictionaryElementData = new DictionaryModel(
-                Arrays.asList("ID", "NAME", "ORD"),
-                List.of(element1)
+        List<TestElementData> customElements = List.of(
+                new TestElementData(1, "Тестовый элемент для проверки вырезания строки", 1)
         );
-        addElementToDictionary(String.valueOf(dictionaryId), dictionaryElementData, 200);
+        DictionarySetupResult result = setupTestDictionaryWithoutCleanup(
+                DICTIONARY,
+                false,
+                customElements
+        );
+        int dictionaryId = result.getDictionaryId();
+        DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
         String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
         Response response = cutRowsInDictionary(pivotInstanceGuid, new int[]{0}, 200);
         checkCutRows(response);
@@ -139,7 +141,7 @@ public class CreateDictionaryTests {
     @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
-    @AllureId("21553")
+    @AllureId("21758")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
