@@ -1,6 +1,8 @@
 import api.steps.constructor_form.FormRegistry;
-import helpers.constructorForm.ModelHelper.DictionarySetupResult;
+import helpers.constructorForm.ModelHelper.FormSetupResult;
 import helpers.constructorForm.ModelHelper.TestElementData;
+import helpers.constructorForm.ObjectFactory;
+import helpers.constructorForm.ObjectFactory.ObjectType;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -37,7 +39,7 @@ public class CreateDictionaryTests {
     @DisplayName("Добавить строки в справочник")
     @Description("Проверить, что в справочник добавляются строки")
     void checkCreateAndDeleteElementDictionaryTest(FormRegistry formRegistry) {
-        DictionarySetupResult result = setupTestDictionaryWithCleanup(formRegistry);
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -60,7 +62,7 @@ public class CreateDictionaryTests {
     @DisplayName("Добавить и удалить элементы тестового справочника")
     @Description("Проверить, добавления и последующее удаление элементов в тестовом справочнике")
     void checkCreateAndCheckDeleteElementDictionaryTest(FormRegistry formRegistry) {
-        DictionarySetupResult result = setupTestDictionaryWithCleanup(formRegistry);
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -85,7 +87,7 @@ public class CreateDictionaryTests {
     @DisplayName("Вставить строку на ее порядковое место")
     @Description("Проверить вставку строки на свое порядковое место")
     void checkAddLineToPositionInDictionary(FormRegistry formRegistry) {
-        DictionarySetupResult result = setupTestDictionaryWithCleanup(formRegistry);
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -121,10 +123,14 @@ public class CreateDictionaryTests {
     @Description("Проверить, что вырезается строка с текстом из справочника")
     void checkCutRowsDictionaryTest(FormRegistry formRegistry) {
         List<TestElementData> customElements = List.of(
-                new TestElementData(1, "Тестовый элемент для проверки вырезания строки", 1)
+                new TestElementData(
+                        1,
+                        "Тестовый элемент для проверки вырезания строки",
+                        1)
         );
-        DictionarySetupResult result = setupTestDictionaryWithCleanup(
+        FormSetupResult result = setupTestDictionaryWithCleanup(
                 formRegistry,
+                DICTIONARY,
                 false,
                 customElements
         );

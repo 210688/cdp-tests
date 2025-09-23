@@ -1,5 +1,6 @@
 import api.steps.constructor_form.FormRegistry;
 import api.steps.constructor_form.ObjectSteps;
+import helpers.constructorForm.ModelHelper;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
@@ -11,6 +12,7 @@ import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
+import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -27,6 +29,7 @@ import java.util.stream.Stream;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
+import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectFactory.ObjectType.FORM_REPORT;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
@@ -178,6 +181,20 @@ public class ConstructorFormTests {
                 //Arguments.of("Длинный текст", "Длинный текст")
         );
     }
+
+/*    List<ModelHelper.TestElementData> customElements = List.of(
+            new ModelHelper.TestElementData(1, "Тестовый элемент для проверки вырезания строки", 1)
+    );
+    ModelHelper.DictionarySetupResult result = setupTestDictionaryWithCleanup(
+            formRegistry,
+            false,
+            customElements
+    );
+    int dictionaryId = result.getDictionaryId();
+    DictionaryModel model = result.getDictionaryModel();
+    addElementToDictionary(String.valueOf(dictionaryId), model, 200);
+
+    String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);*/
 
     @DeleteObjectFromCreate
     @Epic("SMART")

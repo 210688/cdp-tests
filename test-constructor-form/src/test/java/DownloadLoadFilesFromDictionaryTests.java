@@ -1,5 +1,5 @@
 import helpers.constructorForm.ModelHelper;
-import helpers.constructorForm.ModelHelper.DictionarySetupResult;
+import helpers.constructorForm.ModelHelper.FormSetupResult;
 import helpers.junit.annotations.Component;
 import io.qameta.allure.*;
 import models.builders.CellPayloadBuilder;
@@ -20,7 +20,6 @@ import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static steps.ConstructorFormSteps.*;
-import static steps.DateValidator.validateUploadDateIsTodayOrYesterday;
 import static steps.DynamicFileValidator.validateFileUploadResponse;
 import static steps.FileStorageValidator.loadFileInDictionaryCell;
 import static steps.FileStorageValidator.validateUploadResponse;
@@ -50,7 +49,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_TXT, EXPECTED_FILE_SIZE, "txt");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.txt";
 
-        DictionarySetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, true);
+        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, true);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -95,7 +94,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_XML, EXPECTED_FILE_SIZE, "xml");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.xml";
 
-        DictionarySetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, true);
+        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, true);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
