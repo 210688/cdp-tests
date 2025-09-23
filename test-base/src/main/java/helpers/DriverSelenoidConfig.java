@@ -68,7 +68,7 @@ public class DriverSelenoidConfig {
         chromeOptions.setPageLoadStrategy(PageLoadStrategy.EAGER);
         chromeOptions.addArguments("--disable-gpu");
         chromeOptions.addArguments("--disable-extensions");
-        //chromeOptions.addArguments("--start-maximized");
+        chromeOptions.addArguments("--start-maximized");
         chromeOptions.addArguments("--user-agent=" + DEFAULT_USER_AGENT);
 
         //chromeOptions.setCapability("enableVNC", true);
