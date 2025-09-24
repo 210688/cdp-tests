@@ -78,10 +78,7 @@ public class ShablonObjectSteps {
                 });
     }
 
-
-
-
-    public static void createModelReport(String reportId, String code, int httpStatusCode) {
+    public static void createModelReport(String reportId, String code, int dictionaryId,  int httpStatusCode) {
         step(format("Создать модель тестового отчета c reportId=%s", reportId), () -> {
             try {
                 String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithValue(reportId);
@@ -89,7 +86,8 @@ public class ShablonObjectSteps {
 
                 String filledJson = template
                         .replace("{{code}}", code)
-                        .replace("{{reportId}}", reportId);
+                        .replace("{{reportId}}", reportId)
+                        .replace("{{dictionaryId}}", String.valueOf(dictionaryId));
 
                 new ObjectMapper().readTree(filledJson);
 

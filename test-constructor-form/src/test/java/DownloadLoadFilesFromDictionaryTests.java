@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.util.List;
 
+import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
@@ -49,7 +50,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_TXT, EXPECTED_FILE_SIZE, "txt");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.txt";
 
-        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, true);
+        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, true, DEFAULT_ATTRIBUTES);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -94,7 +95,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_XML, EXPECTED_FILE_SIZE, "xml");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.xml";
 
-        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, true);
+        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, true, DEFAULT_ATTRIBUTES);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 

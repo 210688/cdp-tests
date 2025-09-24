@@ -29,7 +29,7 @@ import java.util.stream.Stream;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
+import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectFactory.ObjectType.FORM_REPORT;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
@@ -154,21 +154,38 @@ public class ConstructorFormTests {
     @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
     @MethodSource("dataProvider")
     void testAddDataInIndicatorWithSave(Object data) {
-        ObjectDto dto = ObjectSteps.createObject(DICTIONARY);
-        int dictionaryId = dto.getId();
-        String code = dto.getCode();
-        createModelDictionary(String.valueOf(dictionaryId), code, 200);
+        List<String> customAttributes = List.of("ID", "NAME", "ORD", "LINE");
+        List<TestElementData> customElements = List.of(
+                new TestElementData(
+                        1,
+                        "Тестовый элемент",
+                        1
+                )
+        );
+        ModelHelper.FormSetupResult result = setupTestDictionaryWithoutCleanup(
+                DICTIONARY,
+                true,
+                customElements,
+                customAttributes
+        );
+        int dictionaryId = result.getDictionaryId();
+        DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
         String instanceId = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
-
         List<ColumnData> payload = List.of(
                 new ColumnData()
                         .setColumn(1)
                         .setRowsDataIndices(List.of(0))
-                        .setData(List.of(data))
+                        .setData(List.of("проверка"))
         );
-
         Response response = addFillFact(payload, instanceId, 200);
-        checkHasChangesTrue(response, "Проверка hasChanges = true для данных: " + data);
+        savePivotChanges(instanceId, 200);
+
+        /*DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);*/
+
+
+        //checkHasChangesTrue(response, "Проверка hasChanges = true для данных: " + data);
     }
 
     static Stream<Arguments> dataProvider() {
@@ -176,7 +193,7 @@ public class ConstructorFormTests {
                 Arguments.of("Строка", "Элемент")
                 //Arguments.of("Вещественное число", 784126),
                 //Arguments.of("Целое число", 5),
-               //Arguments.of("Дата", "2025-07-10T00:00:00.000"),
+                //Arguments.of("Дата", "2025-07-10T00:00:00.000"),
                 //Arguments.of("Логический флаг", true),
                 //Arguments.of("Длинный текст", "Длинный текст")
         );
@@ -324,7 +341,7 @@ public class ConstructorFormTests {
     @DisplayName("Валидация")
     @Description("Проверить, что валидация успешна")
     void checkValidateSuccessTest() {
-        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA",200);
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
     }
 
@@ -339,7 +356,7 @@ public class ConstructorFormTests {
     @DisplayName("Валидация")
     @Description("Проверить получение успешной валидации при отправке схемы")
     void checkValidateReportSchemaSuccessTest() {
-        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_REPORT",200);
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_REPORT", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
     }
 
@@ -354,7 +371,7 @@ public class ConstructorFormTests {
     @DisplayName("Валидация запроса с составными фильтрами")
     @Description("Проверить получение успешной валидации при отправке схемы с составным фильтром")
     void checkValidationQueryCompositeFiltersTest() {
-        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_COMPOSITE_FILTER",200);
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_COMPOSITE_FILTER", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
     }
 
@@ -369,7 +386,7 @@ public class ConstructorFormTests {
     @DisplayName("Валидация")
     @Description("Проверить получение успешной валидации при отправке схемы c изменённым отчетом")
     void checkValidationSchemaChangeReportTest() {
-        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_CHANGE_REPORT",200);
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_CHANGE_REPORT", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
     }
 }

@@ -16,8 +16,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
+import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
@@ -132,7 +131,8 @@ public class CreateDictionaryTests {
                 formRegistry,
                 DICTIONARY,
                 false,
-                customElements
+                customElements,
+                DEFAULT_ATTRIBUTES
         );
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();

@@ -241,9 +241,10 @@ public class ConstructorFormSteps {
             String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
             Response response = givenServiceUserCdpV2()
                     .body(elementsAttribute)
+                    .log().body()
                     .post(url)
                     .then()
-                    .log().all()
+                    //.log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -332,8 +333,10 @@ public class ConstructorFormSteps {
         return step("Отправить запрос на заполнение факта Строка", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
+                    .log().body()
                     .post(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
