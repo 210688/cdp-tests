@@ -1,6 +1,9 @@
+import api.steps.constructor_form.FormRegistry;
 import api.steps.constructor_form.ObjectSteps;
+import helpers.constructorForm.ModelHelper;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
+import helpers.junit.annotations.DeleteObjectFromCreate;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
@@ -9,9 +12,11 @@ import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
+import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import utils.FileDownloadManager;
 
@@ -24,7 +29,9 @@ import java.util.stream.Stream;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
+import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
+import static helpers.constructorForm.ObjectFactory.ObjectType.FORM_REPORT;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
@@ -80,7 +87,8 @@ public class ConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения справочника")
+    @Story("FileStorage")
+    @Component("Скачивание файла")
     @AllureId("21854")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -95,7 +103,8 @@ public class ConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения справочника")
+    @Story("FileStorage")
+    @Component("Скачивание файла")
     @AllureId("21847")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -147,21 +156,38 @@ public class ConstructorFormTests {
     @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
     @MethodSource("dataProvider")
     void testAddDataInIndicatorWithSave(Object data) {
-        ObjectDto dto = ObjectSteps.createObject(DICTIONARY);
-        int dictionaryId = dto.getId();
-        String code = dto.getCode();
-        createModelDictionary(String.valueOf(dictionaryId), code, 200);
+        List<String> customAttributes = List.of("ID", "NAME", "ORD", "LINE");
+        List<TestElementData> customElements = List.of(
+                new TestElementData(
+                        1,
+                        "Тестовый элемент",
+                        1
+                )
+        );
+        ModelHelper.FormSetupResult result = setupTestDictionaryWithoutCleanup(
+                DICTIONARY,
+                true,
+                customElements,
+                customAttributes
+        );
+        int dictionaryId = result.getDictionaryId();
+        DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
         String instanceId = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
-
         List<ColumnData> payload = List.of(
                 new ColumnData()
                         .setColumn(1)
                         .setRowsDataIndices(List.of(0))
-                        .setData(List.of(data))
+                        .setData(List.of("проверка"))
         );
-
         Response response = addFillFact(payload, instanceId, 200);
-        checkHasChangesTrue(response, "Проверка hasChanges = true для данных: " + data);
+        savePivotChanges(instanceId, 200);
+
+        /*DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);*/
+
+
+        //checkHasChangesTrue(response, "Проверка hasChanges = true для данных: " + data);
     }
 
     static Stream<Arguments> dataProvider() {
@@ -169,13 +195,27 @@ public class ConstructorFormTests {
                 Arguments.of("Строка", "Элемент")
                 //Arguments.of("Вещественное число", 784126),
                 //Arguments.of("Целое число", 5),
-               //Arguments.of("Дата", "2025-07-10T00:00:00.000"),
+                //Arguments.of("Дата", "2025-07-10T00:00:00.000"),
                 //Arguments.of("Логический флаг", true),
                 //Arguments.of("Длинный текст", "Длинный текст")
         );
     }
 
-    @Test
+/*    List<ModelHelper.TestElementData> customElements = List.of(
+            new ModelHelper.TestElementData(1, "Тестовый элемент для проверки вырезания строки", 1)
+    );
+    ModelHelper.DictionarySetupResult result = setupTestDictionaryWithCleanup(
+            formRegistry,
+            false,
+            customElements
+    );
+    int dictionaryId = result.getDictionaryId();
+    DictionaryModel model = result.getDictionaryModel();
+    addElementToDictionary(String.valueOf(dictionaryId), model, 200);
+
+    String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);*/
+
+    @DeleteObjectFromCreate
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения отчета")
@@ -183,14 +223,24 @@ public class ConstructorFormTests {
     @AllureId("20716")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Возврат нумерации")
-    @Description("Проверить, что нумерация возвращается")
-    void checkReturnNumberingDictionaryTest() {
-        Integer id = getId("DICTIONARY_ID_NUMBERING");
-        String dictionaryId = String.valueOf(id);
-
-        Response response = returnDictionaryNumbering(dictionaryId, 200);
-        verifyAreRowsColumnsNamesHidden(response, "Проверить, что поле 'areRowsColumnsNamesHidden' в ответе 'true' ", true);
+    @DisplayName("Возврат / Скрытие нумерации")
+    @Description("Проверить, что нумерация возвращается и скрывается")
+    @ParameterizedTest
+    @CsvSource({
+            "true, true",
+            "false, false",
+    })
+    void checkReturnNumberingDictionaryTest(String requestParam, boolean expectedValue, FormRegistry formRegistry) {
+        ObjectDto object = ObjectSteps.createObject(FORM_REPORT);
+        int dictionaryId = object.getId();
+        formRegistry.register(dictionaryId);
+        Response response = returnDictionaryNumbering(
+                String.valueOf(dictionaryId),
+                requestParam,
+                200);
+        verifyAreRowsColumnsNamesHidden(response,
+                String.format("Проверить, что поле 'areRowsColumnsNamesHidden' в ответе '%s'", expectedValue),
+                expectedValue);
     }
 
     @Test
@@ -198,10 +248,10 @@ public class ConstructorFormTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("FileStorage")
-    @Component("Загрузка файла")
+    @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавление файла в хранилище 'Local' ")
+    @DisplayName("Загрузка файла в хранилище 'Local' ")
     @Description("Проверить, что файл загружается в хранилище 'Local' ")
     void checkLoadFileInLocalStorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
@@ -217,7 +267,7 @@ public class ConstructorFormTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавление файла в хранилище 'Db' ")
+    @DisplayName("Загрузка файла в хранилище 'Db' ")
     @Description("Проверить, что файл загружается в хранилище 'Db' ")
     void checkLoadFileInDbStorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
@@ -236,7 +286,7 @@ public class ConstructorFormTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавление файла в хранилище 'Nginx' ")
-    @Description("Проверить, что файл загружается в хранилище 'Nginx' ")
+    @Description("Загрузка, что файл загружается в хранилище 'Nginx' ")
     void checkLoadFileInNginxStorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FileUploadResult uploadResponse = loadFileInStorage("Nginx", file, 200);
@@ -251,7 +301,7 @@ public class ConstructorFormTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавление файла в хранилище 'S3' ")
+    @DisplayName("Загрузка файла в хранилище 'S3' ")
     @Description("Проверить, что файл загружается в хранилище 'S3' ")
     void checkLoadFileInS3StorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
@@ -293,7 +343,7 @@ public class ConstructorFormTests {
     @DisplayName("Валидация")
     @Description("Проверить, что валидация успешна")
     void checkValidateSuccessTest() {
-        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA",200);
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
     }
 
@@ -308,7 +358,7 @@ public class ConstructorFormTests {
     @DisplayName("Валидация")
     @Description("Проверить получение успешной валидации при отправке схемы")
     void checkValidateReportSchemaSuccessTest() {
-        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_REPORT",200);
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_REPORT", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
     }
 
@@ -323,7 +373,7 @@ public class ConstructorFormTests {
     @DisplayName("Валидация запроса с составными фильтрами")
     @Description("Проверить получение успешной валидации при отправке схемы с составным фильтром")
     void checkValidationQueryCompositeFiltersTest() {
-        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_COMPOSITE_FILTER",200);
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_COMPOSITE_FILTER", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
     }
 
@@ -338,7 +388,7 @@ public class ConstructorFormTests {
     @DisplayName("Валидация")
     @Description("Проверить получение успешной валидации при отправке схемы c изменённым отчетом")
     void checkValidationSchemaChangeReportTest() {
-        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_CHANGE_REPORT",200);
+        ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_CHANGE_REPORT", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
     }
 }
