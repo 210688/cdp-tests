@@ -14,6 +14,7 @@ import java.io.IOException;
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.constructorForm.ObjectFactory.ObjectType.EXTERNAL_DICTIONARY;
+import static io.qameta.allure.Allure.step;
 import static steps.ConstructorFormSteps.addConnectionAndSaveDictionary;
 import static utils.FileUtils.readStringFromFile;
 
