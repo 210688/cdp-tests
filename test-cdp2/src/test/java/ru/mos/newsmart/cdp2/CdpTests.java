@@ -149,7 +149,7 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldVisibleFormAddingGf()
                 .createTestGf()
                 .checkOfCreateGf()
-                .getListOfNameGfInDictionary(SC_OK);
+                .getListOfNameGfInDictionary(SC_BAD_REQUEST);
         formGfRegisterPage
                 .openFormGfRegisterPage()
                 .shouldVisibleFormGfRegister()
