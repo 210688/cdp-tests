@@ -35,6 +35,14 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "dictionaries/v1/%s/values"
     )),
 
+    ADD_FILE_FOR_DICTIONARY_ENDPOINT(Map.of(
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "filestorage/api/File/AddFileForDictionary/%s/%s",
+            PRODCDPV2, "filestorage/api/File/AddFileForDictionary/%s/%s"
+    )),
+
     SAVE_OBJECT_MODEL_DICTIONARY(Map.of(
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
