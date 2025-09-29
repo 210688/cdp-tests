@@ -27,7 +27,10 @@ public class ObjectSteps {
         });
     }
 
-    public static Response deleteObjects(List<Integer> objectIds) {
+    /**
+     * Массовое удаление объектов
+     */
+    public static Response bulkDeleteObjects(List<Integer> objectIds) {
         return step("Удаление объектов с ID: " + objectIds, () -> {
             Response response = ObjectApiClient.deleteObjects(objectIds);
             checkStatusCode(response.statusCode(), 200); //TODO вписать номер дефекта он заведен
@@ -35,13 +38,19 @@ public class ObjectSteps {
         });
     }
 
+    /**
+     * Удаление одного объекта
+     */
     public static Response deleteObject(int objectId) {
         return step("Удаление объекта с ID: " + objectId,
-                () -> deleteObjects(Collections.singletonList(objectId))
+                () -> bulkDeleteObjects(Collections.singletonList(objectId))
         );
     }
 
-    public static void checkAllStatusesAreSuccessAfterDeletingObjects(Response response) {
+    /**
+     * Проверка успешности операций удаления
+     */
+    public static void verifyDeletionSuccess(Response response) {
         List<Map<String, Object>> resultList = response.jsonPath().getList("");
 
         for (Map<String, Object> item : resultList) {

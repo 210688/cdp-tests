@@ -14,10 +14,10 @@ import java.lang.reflect.Method;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static steps.ConstructorFormSteps.deleteElementInDictionary;
 
-public class DictionaryCleanupExtension implements ParameterResolver, AfterTestExecutionCallback {
+public class FormCleanupExtension implements ParameterResolver, AfterTestExecutionCallback {
 
-    private static final Logger logger = LoggerFactory.getLogger(DictionaryCleanupExtension.class);
-    private static final Namespace NAMESPACE = ExtensionContext.Namespace.create(DictionaryCleanupExtension.class);
+    private static final Logger logger = LoggerFactory.getLogger(FormCleanupExtension.class);
+    private static final Namespace NAMESPACE = ExtensionContext.Namespace.create(FormCleanupExtension.class);
     private static final String DICTIONARY_ID_KEY = "dictionaryId";
 
     @Override

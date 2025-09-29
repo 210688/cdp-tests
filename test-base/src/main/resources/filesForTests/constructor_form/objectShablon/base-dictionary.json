@@ -77,24 +77,14 @@
         "enableBackValues": false
       },
       {
-        "id": 4,
-        "name": "Родитель",
-        "code": "PARENT_ID",
-        "description": "",
-        "dataType": "Integer",
-        "type": "ParentId",
+        "id": 20,
+        "name": "Файл",
+        "code": "FILE",
+        "dataType": "FileLink",
+        "type": "Custom",
         "isNullable": true,
         "hasMultipleValues": false,
-        "isVisible": true,
-        "isReadOnly": false,
-        "tableName": "",
-        "defaultValue": null,
-        "defaultValueExpression": null,
-        "component": null,
-        "parentAttributeId": null,
-        "locale": null,
-        "isUnique": false,
-        "enableBackValues": false
+        "isUnique": false
       }
     ],
     "indexes": []

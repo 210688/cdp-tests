@@ -9,7 +9,7 @@
         "forceAddVirtualElement": true,
         "groupingMethod": "Default",
         "virtualElements": [],
-        "dictionaryId": 3524,
+        "dictionaryId": "{{dictionaryId}}",
         "filter": {
           "value": null,
           "skipIfValueNull": false,
@@ -51,7 +51,31 @@
       {
         "dictionaryAttributes": [
           {
-            "dictionaryId": 3524,
+            "dictionaryId": "{{dictionaryId}}",
+            "attribute": {
+              "discriminator": "OwnAttributeDefinitionDto",
+              "id": 3
+            },
+            "attributeId": 3,
+            "displayAttributeType": "AttributeName",
+            "displayAttributeName": null,
+            "addFirstElementValue": false,
+            "overwriteNotFirstElementValues": true,
+            "delimiter": ", ",
+            "hideAttributeNameInHeader": false,
+            "headerNameDelimiter": " / ",
+            "duplicateValuesForNextDictionaries": true,
+            "duplicateValuesForNextRows": true,
+            "skippedFilterAttributesByLink": []
+          }
+        ],
+        "hasImage": false,
+        "discriminator": "AttributeHeaderItemDto"
+      },
+      {
+        "dictionaryAttributes": [
+          {
+            "dictionaryId": "{{dictionaryId}}",
             "attribute": {
               "discriminator": "OwnAttributeDefinitionDto",
               "id": 1
@@ -75,36 +99,12 @@
       {
         "dictionaryAttributes": [
           {
-            "dictionaryId": 3524,
+            "dictionaryId": "{{dictionaryId}}",
             "attribute": {
               "discriminator": "OwnAttributeDefinitionDto",
               "id": 2
             },
             "attributeId": 2,
-            "displayAttributeType": "AttributeName",
-            "displayAttributeName": null,
-            "addFirstElementValue": false,
-            "overwriteNotFirstElementValues": true,
-            "delimiter": ", ",
-            "hideAttributeNameInHeader": false,
-            "headerNameDelimiter": " / ",
-            "duplicateValuesForNextDictionaries": true,
-            "duplicateValuesForNextRows": true,
-            "skippedFilterAttributesByLink": []
-          }
-        ],
-        "hasImage": false,
-        "discriminator": "AttributeHeaderItemDto"
-      },
-      {
-        "dictionaryAttributes": [
-          {
-            "dictionaryId": 3524,
-            "attribute": {
-              "discriminator": "OwnAttributeDefinitionDto",
-              "id": 3
-            },
-            "attributeId": 3,
             "displayAttributeType": "AttributeName",
             "displayAttributeName": null,
             "addFirstElementValue": false,
