@@ -107,8 +107,6 @@ public class ShablonObjectSteps {
         });
     }
 
-
-
     public static void saveModelForm(String formId, String code, String objectVersion, int httpStatusCode) {
         step("Сохранить модель тестовой формы", () -> {
             try {

@@ -35,6 +35,7 @@ public class DocumentValueProviderCF {
         preprodCdpV2Values.put("MODEL_REPORT_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectReport.json");
         preprodCdpV2Values.put("MODEL_DICTIONARY_SHABLON_ATTRIBUTE", "filesForTests/constructor_form/objectShablon/modeObjectDictionaryAttribute.json");
         preprodCdpV2Values.put("MODEL_FORM_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectForm.json");
+        preprodCdpV2Values.put("ATTRIBUTE_SHABLON", "filesForTests/constructor_form/objectShablon/attributeShablon.json");
         preprodCdpV2Values.put("IMAGE", "ea055f97-82f2-467d-a51c-0eca09aefa39");
         preprodCdpV2Values.put("USER_INFO_BY_ID", "filesForTests/constructor_form/userInfoById/preprodCdp2/userInfo.json");
         preprodCdpV2Values.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/preprod/addConnectionExternalDictionaryShablon.json");
@@ -51,6 +52,7 @@ public class DocumentValueProviderCF {
         prodCdpV2Values.put("MODEL_DICTIONARY_SHABLON_ATTRIBUTE", "filesForTests/constructor_form/objectShablon/modeObjectDictionaryAttribute.json");
         prodCdpV2Values.put("MODEL_FORM_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectForm.json");
         prodCdpV2Values.put("MODEL_REPORT_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectReport.json");
+        prodCdpV2Values.put("ATTRIBUTE_SHABLON", "filesForTests/constructor_form/objectShablon/attributeShablon.json");
         prodCdpV2Values.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/prod/addConnectionExternalDictionaryShablon.json");
         prodCdpV2Values.put("USER_ROLES", "filesForTests/constructor_form/prod/user_roles_from_user.json");
         prodCdpV2Values.put("VALIDATE_SCHEMA", "filesForTests/constructor_form/prod/validate_schema.json");

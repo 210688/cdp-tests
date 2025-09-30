@@ -8,11 +8,13 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.ObjectDto;
 import models.dictionary.DictionaryModel;
+import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
