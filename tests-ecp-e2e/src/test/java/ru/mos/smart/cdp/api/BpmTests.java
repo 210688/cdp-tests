@@ -47,22 +47,24 @@ public class BpmTests {
     }
 
     @Test
+    @Flaky
     @Comment("На проде нельзя брать задачи в работу")
     @AllureId("23915")
     @Owner("Gordienko")
     @OnPreprodAndStageOnly
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"),
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Взять задачу в работу")
     @Description("Проверить, что задача берётся в работу")
     void takeOnTheTask() {
         assignATaskToAUser(getDocumentValue("BPM_TASK_ID"), SC_OK);
         Response response = takeTheTaskIntoWorkAccordingToTheProcess(getDocumentValue("BPM_TASK_ID_TAKEON"), SC_OK);
         checkResponseNotNull(response);
-//        returningATaskToWork(getDocumentValue("BPM_TASK_TAKEOFF_TASK_ID"), SC_OK);
-//        FilestoreData userMessage = reRequestToReturnATaskToWork(getDocumentValue("BPM_TASK_TAKEOFF_TASK_ID"), SC_INTERNAL_SERVER_ERROR);
-//        checkThatTheTaskIsReturnedToWork(userMessage, "[Возврат задачи в работу: внутренняя ошибка сервера," +
-//                " Ошибка возврата задачи в работу., Задаче не назначен исполнитель.]");
+        returningATaskToWork(getDocumentValue("BPM_TASK_TAKEOFF_TASK_ID"), SC_OK);
+        FilestoreData userMessage = reRequestToReturnATaskToWork(getDocumentValue("BPM_TASK_TAKEOFF_TASK_ID"), SC_INTERNAL_SERVER_ERROR);
+        checkThatTheTaskIsReturnedToWork(userMessage, "[Возврат задачи в работу: внутренняя ошибка сервера," +
+                " Ошибка возврата задачи в работу., Задаче не назначен исполнитель.]");
     }
 
     @Test
