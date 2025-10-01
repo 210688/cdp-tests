@@ -87,7 +87,8 @@ public class ConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения справочника")
+    @Story("FileStorage")
+    @Component("Скачивание файла")
     @AllureId("21854")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -102,7 +103,8 @@ public class ConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения справочника")
+    @Story("FileStorage")
+    @Component("Скачивание файла")
     @AllureId("21847")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -246,10 +248,10 @@ public class ConstructorFormTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("FileStorage")
-    @Component("Загрузка файла")
+    @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавление файла в хранилище 'Local' ")
+    @DisplayName("Загрузка файла в хранилище 'Local' ")
     @Description("Проверить, что файл загружается в хранилище 'Local' ")
     void checkLoadFileInLocalStorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
@@ -265,7 +267,7 @@ public class ConstructorFormTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавление файла в хранилище 'Db' ")
+    @DisplayName("Загрузка файла в хранилище 'Db' ")
     @Description("Проверить, что файл загружается в хранилище 'Db' ")
     void checkLoadFileInDbStorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
@@ -284,7 +286,7 @@ public class ConstructorFormTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавление файла в хранилище 'Nginx' ")
-    @Description("Проверить, что файл загружается в хранилище 'Nginx' ")
+    @Description("Загрузка, что файл загружается в хранилище 'Nginx' ")
     void checkLoadFileInNginxStorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FileUploadResult uploadResponse = loadFileInStorage("Nginx", file, 200);
@@ -299,7 +301,7 @@ public class ConstructorFormTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавление файла в хранилище 'S3' ")
+    @DisplayName("Загрузка файла в хранилище 'S3' ")
     @Description("Проверить, что файл загружается в хранилище 'S3' ")
     void checkLoadFileInS3StorageTest() {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");

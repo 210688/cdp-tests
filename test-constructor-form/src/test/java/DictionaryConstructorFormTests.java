@@ -32,8 +32,8 @@ public class DictionaryConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения формы")
-    @Story("Изменение справочника")
+    @Story("Изменения справочника")
+    @Component("Добавить соединение и сохранение справочника")
     @AllureId("21761")
     @Owner("Soldatov")
     @Layer("api")
@@ -62,7 +62,8 @@ public class DictionaryConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменение формы")
+    @Story("Изменения формы")
+    @Component("Добавление отчета и кнопки")
     @AllureId("21610")
     @Owner("Soldatov")
     @Layer("api")

@@ -1,0 +1,198 @@
+curl --location 'https://smart-predprod.mos.ru/app/cdpmain/dictionaries/api/DictionaryModel/SaveObject?dictionaryId={{dictId}}' \
+--header 'Cookie: берется из предусловия' \
+--header 'Content-Type: application/json' \
+--data '{
+    "cacheSettings": {
+        "expirationMinutes": null
+    },
+    "discriminator": "TableDictionary",
+    "dictionaryStructure": {
+        "id": {{linkedAttributeDict}},
+        "name": "Табличный справочник из автотеста",
+        "code": "testDictionary",
+        "description": null,
+        "type": "TableDictionary",
+        "tableName": "dict_{{linkedAttributeDict}}",
+        "sequenceName": "",
+        "databaseId": 0,
+        "attributes": [
+            {
+                "id": 1,
+                "name": "Идентификатор",
+                "code": "ID",
+                "description": "",
+                "dataType": "Integer",
+                "type": "Id",
+                "isNullable": false,
+                "hasMultipleValues": false,
+                "isVisible": false,
+                "isReadOnly": true,
+                "tableName": "",
+                "identIndex": {
+                    "code": null,
+                    "isUnique": false,
+                    "dbIndexName": null,
+                    "fields": [],
+                    "isNew": true
+                },
+                "referenceIndex": {
+                    "code": null,
+                    "isUnique": false,
+                    "dbIndexName": null,
+                    "fields": [],
+                    "isNew": true
+                },
+                "defaultValue": -1,
+                "defaultValueExpression": null,
+                "component": null,
+                "parentAttributeId": null,
+                "locale": null,
+                "isUnique": true
+            },
+            {
+                "id": 2,
+                "name": "Наименование",
+                "code": "NAME",
+                "description": "",
+                "dataType": "String",
+                "type": "Name",
+                "isNullable": false,
+                "hasMultipleValues": false,
+                "isVisible": true,
+                "isReadOnly": false,
+                "tableName": "",
+                "identIndex": {
+                    "code": null,
+                    "isUnique": false,
+                    "dbIndexName": null,
+                    "fields": [],
+                    "isNew": true
+                },
+                "referenceIndex": {
+                    "code": null,
+                    "isUnique": false,
+                    "dbIndexName": null,
+                    "fields": [],
+                    "isNew": true
+                },
+                "defaultValue": "Новый элемент",
+                "defaultValueExpression": null,
+                "component": null,
+                "parentAttributeId": null,
+                "locale": null,
+                "isUnique": false
+            },
+            {
+                "id": 3,
+                "name": "Порядок",
+                "code": "ORD",
+                "description": "",
+                "dataType": "Integer",
+                "type": "Ord",
+                "isNullable": true,
+                "hasMultipleValues": false,
+                "isVisible": false,
+                "isReadOnly": false,
+                "tableName": "",
+                "identIndex": {
+                    "code": null,
+                    "isUnique": false,
+                    "dbIndexName": null,
+                    "fields": [],
+                    "isNew": true
+                },
+                "referenceIndex": {
+                    "code": null,
+                    "isUnique": false,
+                    "dbIndexName": null,
+                    "fields": [],
+                    "isNew": true
+                },
+                "defaultValue": null,
+                "defaultValueExpression": null,
+                "component": null,
+                "parentAttributeId": null,
+                "locale": null,
+                "isUnique": false
+            },
+            {
+                "id": 4,
+                "name": "Родитель",
+                "code": "PARENT_ID",
+                "description": "",
+                "dataType": "Integer",
+                "type": "ParentId",
+                "isNullable": true,
+                "hasMultipleValues": false,
+                "isVisible": true,
+                "isReadOnly": false,
+                "tableName": "",
+                "identIndex": {
+                    "code": null,
+                    "isUnique": false,
+                    "dbIndexName": null,
+                    "fields": [],
+                    "isNew": true
+                },
+                "referenceIndex": {
+                    "code": null,
+                    "isUnique": false,
+                    "dbIndexName": null,
+                    "fields": [],
+                    "isNew": true
+                },
+                "defaultValue": null,
+                "defaultValueExpression": null,
+                "component": null,
+                "parentAttributeId": null,
+                "locale": null,
+                "isUnique": false
+            },
+            {
+                "id": 20,
+                "name": "Линк",
+                "code": "single",
+                "dataType": "Integer",
+                "type": "Linked",
+                "isNullable": true,
+                "hasMultipleValues": false,
+                "attributeLink": {
+                    "name": "Справочник из автотеста",
+                    "linkedDictionaryId": {{dictId}},
+                    "linkedAttributeId": 1,
+                    "linkedAttributeNameId": 2
+                }
+            }
+        ],
+        "indexes": [
+            {
+                "code": "primary_key",
+                "isUnique": true,
+                "dbIndexName": null,
+                "fields": [
+                    "ID"
+                ],
+                "isNew": true
+            }
+        ]
+    },
+    "id": {{linkedAttributeDict}},
+    "name": "Табличный справочник из автотеста",
+    "code": "testDictionary",
+    "author": "norris_ch",
+    "description": null,
+    "dictionaryType": "TableDictionary",
+    "tableName": "dict_{{linkedAttributeDict}}",
+    "isHistoryEnabled": false,
+    "databaseId": 0,
+    "isAccessRightsEnabled": false,
+    "isNotificationDisabled": false,
+    "viewOptions": {
+        "limit": null,
+        "filteringAttributes": [],
+        "filtersJoin": "And",
+        "disableRefreshWhenParameterChanged": false,
+        "gridComponent": null
+    },
+    "isDataSourceExternal": false
+}'

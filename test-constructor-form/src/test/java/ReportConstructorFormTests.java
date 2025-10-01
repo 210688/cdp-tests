@@ -1,11 +1,12 @@
 import api.steps.constructor_form.FormRegistry;
 import api.steps.constructor_form.ObjectSteps;
 import helpers.constructorForm.ModelHelper;
+import helpers.constructorForm.ModelHelper.FormSetupResult;
 import helpers.constructorForm.ModelHelper.ReportSetupResult;
-import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
+import io.restassured.response.Response;
 import models.constructorForm.ObjectDto;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
@@ -21,8 +22,9 @@ import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectFactory.ObjectType.FORM_REPORT;
-import static steps.AssertionService.checkDictionaryContents;
-import static steps.AssertionService.checkInstanceId;
+import static io.qameta.allure.Allure.step;
+import static java.lang.String.valueOf;
+import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelReport;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
@@ -44,8 +46,11 @@ public class ReportConstructorFormTests {
         int dictionaryId = result.getDictionaryId();
         ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictionaryId);
         int reportId = persistentReport.getReportId();
-        String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(reportId), 200);
+        String code = persistentReport.getReportCode();
+        createModelReport(valueOf(reportId), valueOf(code), dictionaryId, 200);
+        String pivotInstanceGuid = getPivotInstanceIdFormCF(valueOf(reportId), 200);
         checkInstanceId(pivotInstanceGuid);
+
     }
 
     @Test
@@ -62,11 +67,11 @@ public class ReportConstructorFormTests {
         FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
-        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
+        addElementToDictionary(valueOf(dictionaryId), model, 200);
         ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictionaryId);
         int reportId = persistentReport.getReportId();
-        getPivotInstanceIdFormCF(String.valueOf(reportId), 200);
-        DictionaryModel listElementDictionary = getDictionaryElements(String.valueOf(dictionaryId), 200);
+        getPivotInstanceIdFormCF(valueOf(reportId), 200);
+        DictionaryModel listElementDictionary = getDictionaryElements(valueOf(dictionaryId), 200);
         checkDictionaryContents(listElementDictionary, List.of("Тестовый элемент для проверки заполнения 1",
                 "Тестовый элемент для проверки заполнения 2"), 2);
     }
@@ -74,14 +79,73 @@ public class ReportConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения отчета")
-    @Component("Строки")
-    @AllureId("31390")
+    @AllureId("21552")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить строки в справочник добавленный в отчет")
-    @Description("Проверить, что в справочник добавленный к отчету добавляются строки")
-    void cutRowsFromDictionaryInReportForm(FormRegistry formRegistry) {
+    @Story("Изменения отчета")
+    @DisplayName("Вырезать строку из отчета")
+    @Description("Проверить, что вырезается строка с текстом из справочника созданного в отчете")
+    void cutRowsFromDictionaryFromReport(FormRegistry formRegistry) {
+        List<TestElementData> customElements = List.of(
+                new TestElementData(
+                        1,
+                        "Тестовый элемент для проверки вырезания строки из справочника",
+                        1)
+        );
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY, false, customElements, DEFAULT_ATTRIBUTES);
+        setupDictionaryData(result);
+        ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, result.getDictionaryId());
+        int reportId = persistentReport.getReportId();
+        String pivotInstanceGuid = getPivotInstanceIdFormCF(valueOf(reportId), 200);
+        Response response = cutRowsInDictionary(pivotInstanceGuid, new int[]{0}, 200);
+        checkCutRows(response);
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения отчета")
+    @Layer("api")
+    @AllureId("21541")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Удаление строки в отчете")
+    @Description("Проверить, что удаляется строка из отчета и их количество уменьшается на 1 значение")
+    void DeleteRowInReport() {
+        List<TestElementData> customElements = List.of(
+                new TestElementData(1, "Тестовый элемент для проверки удаления 1", 1),
+                new TestElementData(2, "Тестовый элемент для проверки удаления 2", 2),
+                new TestElementData(3, "Тестовый элемент для проверки удаления 3", 3)
+        );
+
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY, false, customElements, DEFAULT_ATTRIBUTES);
+        setupDictionaryData(result);
+
+        String pivotInstanceGuid = getPivotInstanceIdFormCF(valueOf(result.getDictionaryId()), 200);
+        deleteRowsInDictionary(pivotInstanceGuid, new int[]{1}, 200);
+        Response response = savePivotChanges(pivotInstanceGuid, 200);
+        checkResponseIsTrue(response);
+        DictionaryModel initialElements = getDictionaryElements(valueOf(result.getDictionaryId()), 200);
+        checkDictionaryContents(initialElements, List.of("Тестовый элемент для проверки удаления 1",
+                "Тестовый элемент для проверки удаления 3"), 2);
+    }
+
+    private void setupDictionaryData(FormSetupResult result) {
+        int dictionaryId = result.getDictionaryId();
+        DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(valueOf(dictionaryId), model, 200);
+    }
+
+    @Test
+    void DeleteRowInRepot() {
+        List<TestElementData> customElements = List.of(
+                new TestElementData(1, "Тестовый элемент для проверки удаления 1", 1),
+                new TestElementData(2, "Тестовый элемент для проверки удаления 2", 2),
+                new TestElementData(3, "Тестовый элемент для проверки удаления 3", 3)
+        );
+        FormSetupResult result = setupTestDictionaryWithoutCleanupAttributes(DICTIONARY, customElements, DEFAULT_ATTRIBUTES)
     }
 }
+
+

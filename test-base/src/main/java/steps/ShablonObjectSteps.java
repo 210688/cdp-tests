@@ -4,8 +4,13 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import io.restassured.response.Response;
+import models.constructorForm.attributes.Attribute;
+import models.constructorForm.attributes.EntitySchema;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
@@ -48,6 +53,40 @@ public class ShablonObjectSteps {
             }
         });
     }
+
+    public static void createModelDictionaryAttributes(String dictId, String code, int httpStatusCode,
+                                                       Attribute... additionalAttributes) {
+        step(format("Создать модель тестового справочника c dictId=%s и аттрибутами", dictId), () -> {
+            try {
+                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
+                String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON_ATTRIBUTE"));
+
+                String filledJson = template
+                        .replace("{{code}}", code)
+                        .replace("{{dictId}}", dictId);
+
+                if (additionalAttributes != null && additionalAttributes.length > 0) {
+                    filledJson = addAttributes(filledJson, additionalAttributes);
+                }
+
+                new ObjectMapper().readTree(filledJson);
+
+                Response response = givenServiceUserCdpV2()
+                        .body(filledJson)
+                        .post(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+
 
     public static Response createModelDictionaryFromAttribute(String dictId, String code, int httpStatusCode) {
         return step(format("Создать модель тестового справочника c dictId=%s, добавленными атрибутами", dictId),
@@ -181,5 +220,19 @@ public class ShablonObjectSteps {
                 throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
             }
         });
+    }
+
+    private static String addAttributes(String json, Attribute... newAttributes) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        EntitySchema schema = mapper.readValue(json, EntitySchema.class);
+
+        for (Attribute newAttr : newAttributes) {
+            boolean attributeExists = schema.getAttributes().stream()
+                    .anyMatch(attr -> newAttr.getCode().equals(attr.getCode()));
+            if (!attributeExists) {
+                schema.getAttributes().add(newAttr);
+            }
+        }
+        return mapper.writeValueAsString(schema);
     }
 }

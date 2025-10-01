@@ -3,6 +3,7 @@ package helpers.constructorForm;
 import api.steps.constructor_form.FormRegistry;
 import helpers.constructorForm.ObjectFactory.ObjectType;
 import models.constructorForm.ObjectDto;
+import models.constructorForm.attributes.Attribute;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
 
@@ -12,8 +13,7 @@ import java.util.stream.Collectors;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
-import static steps.ShablonObjectSteps.createModelDictionary_new;
-import static steps.ShablonObjectSteps.createModelReport;
+import static steps.ShablonObjectSteps.*;
 
 /**
  * Вспомогательный класс для создания тестовых форм в конструкторе форм с различными настройками
@@ -125,6 +125,17 @@ public class ModelHelper {
         int dictionaryId = dto.getId();
         return setupDictionaryInternal(dictionaryId, dto.getCode(), withFileAttribute,
                 elementsData, attributes);
+    }
+
+    public static FormSetupResult setupTestDictionaryWithoutCleanupAttributes(
+            ObjectType objectType, List<TestElementData> elementsData, List<String> attributes, Attribute... additionalAttributes) {
+
+        validateAttributes(attributes);
+
+        ObjectDto dto = createObject(objectType);
+        int dictionaryId = dto.getId();
+        return setupDictionaryInternal1(dictionaryId, dto.getCode(),
+                elementsData, attributes, additionalAttributes);
     }
 
     /**
@@ -272,6 +283,19 @@ public class ModelHelper {
             List<TestElementData> elementsData, List<String> attributes) {
 
         createModelDictionary_new(String.valueOf(dictionaryId), code, withFileAttribute, 200);
+
+        List<Element> elements = elementsData.stream()
+                .map(TestElementData::toElement)
+                .collect(Collectors.toList());
+
+        DictionaryModel dictionaryElementData = new DictionaryModel(attributes, elements);
+        return new FormSetupResult(dictionaryId, dictionaryElementData);
+    }
+
+    private static FormSetupResult setupDictionaryInternal1(
+            int dictionaryId, String code, List<TestElementData> elementsData, List<String> attributes) {
+
+        createModelDictionaryAttributes(String.valueOf(dictionaryId), code, 200);
 
         List<Element> elements = elementsData.stream()
                 .map(TestElementData::toElement)

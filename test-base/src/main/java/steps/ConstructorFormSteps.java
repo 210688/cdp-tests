@@ -294,15 +294,16 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void savePivotChanges(String pivotInstanceGuid, int httpStatusCode) {
+    public static Response savePivotChanges(String pivotInstanceGuid, int httpStatusCode) {
         String url = SAVE_PIVOT_INSTANCE.getUrlWithValue(pivotInstanceGuid);
-        step("Сохранить изменения объекта после внесения изменений", () -> {
+       return step("Сохранить изменения объекта после внесения изменений", () -> {
             Response response = givenServiceUserCdpV2()
                     .post(url)
                     .then()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
+           return response;
         });
     }
 
@@ -425,6 +426,19 @@ public class ConstructorFormSteps {
     public static Response cutRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
         return step("Вырезать строку из справочника", () -> {
             String url = CUT_ROWS_IN_DICTIONARY_ENDPOINT.getUrlWithValue(pivotInstanceId);
+            Response response = givenServiceUserCdpV2()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response deleteRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
+        return step("Удалить строку из справочника", () -> {
+            String url = DELETE_ROWS_IN_DICTIONARY_ENDPOINT.getUrlWithValue(pivotInstanceId);
             Response response = givenServiceUserCdpV2()
                     .body(requestBody)
                     .post(url)

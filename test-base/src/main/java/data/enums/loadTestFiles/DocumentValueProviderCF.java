@@ -32,6 +32,7 @@ public class DocumentValueProviderCF {
         Map<String, String> preprodCdpV2Values = new HashMap<>();
         preprodCdpV2Values.put("ADD_FORM_BUTTON_DOCUMENT", "filesForTests/constructor_form/form-template.json");
         preprodCdpV2Values.put("MODEL_DICTIONARY_SHABLON", "filesForTests/constructor_form/objectShablon/base-dictionary.json");
+        preprodCdpV2Values.put("MODEL_DICTIONARY_SHABLON_ADD_ATTRIBUTES", "filesForTests/constructor_form/objectShablon/base-dictionary-attributes.json");
         preprodCdpV2Values.put("MODEL_REPORT_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectReport.json");
         preprodCdpV2Values.put("MODEL_DICTIONARY_SHABLON_ATTRIBUTE", "filesForTests/constructor_form/objectShablon/modeObjectDictionaryAttribute.json");
         preprodCdpV2Values.put("MODEL_FORM_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectForm.json");
