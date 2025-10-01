@@ -963,7 +963,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKID", "filesForTests/addresses/request_wkid/request.json");
         prodValues.put("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKID", "filesForTests/addresses/request_wkid/response/response.json");
         prodValues.put("ORGPROFILE_CRUD_PATCH_ID_REQUEST", "filesForTests/orgprofile/crud_patch_id/request/request.json");
-        prodValues.put("ORGPROFILE_CRUD_PATCH_ID", "97f06e4d-3c5e-4121-be06-ae2b08fe8a4c");
+        prodValues.put("ORGPROFILE_CRUD_PATCH_ID", "5603d1a5-70f5-4283-8d6a-2ee25f2a85cb");
         prodValues.put("ORGPROFILE_CRUD_PATCH_ID_RESPONSE", "filesForTests/orgprofile/crud_patch_id/response/prod/response.json");
         prodValues.put("ORGPROFILE_CRUD_PATCH_ID_REQUEST_PARENTCODE", "filesForTests/orgprofile/crud_patch_id/request_parentcode/request.json");
         prodValues.put("ORGPROFILE_CRUD_PATCH_ID_RESPONSE_PARENTCODE", "filesForTests/orgprofile/crud_patch_id/response_parentcode/prod/response.json");
