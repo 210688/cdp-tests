@@ -169,6 +169,15 @@ public class AssertionService {
         });
     }
 
+    public static void checkResponseIsTrue(Response response) {
+        step("Проверить, что ответ содержит true", () -> {
+            boolean responseValue = response.getBody().jsonPath().getBoolean(".");
+            assertThat(responseValue)
+                    .overridingErrorMessage("Ожидалось, что ответ будет true, но получено: %s", responseValue)
+                    .isTrue();
+        });
+    }
+
     public static void checkHasChangesTrue(Response response, String stepName) {
         step(stepName, () -> {
             Object value = response.jsonPath().get("hasChanges");
