@@ -1,5 +1,7 @@
 package steps;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -59,7 +61,7 @@ public class ShablonObjectSteps {
         step(format("Создать модель тестового справочника c dictId=%s и аттрибутами", dictId), () -> {
             try {
                 String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
-                String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON_ATTRIBUTE"));
+                String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON_ADD_ATTRIBUTES"));
 
                 String filledJson = template
                         .replace("{{code}}", code)
@@ -75,6 +77,7 @@ public class ShablonObjectSteps {
                         .body(filledJson)
                         .post(url)
                         .then()
+                        .log().all()
                         .extract()
                         .response();
 
@@ -224,15 +227,41 @@ public class ShablonObjectSteps {
 
     private static String addAttributes(String json, Attribute... newAttributes) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
-        EntitySchema schema = mapper.readValue(json, EntitySchema.class);
+        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+
+        Map<String, Object> jsonMap = mapper.readValue(json, new TypeReference<Map<String, Object>>() {});
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> dictionaryStructure = (Map<String, Object>) jsonMap.get("dictionaryStructure");
+
+        if (dictionaryStructure == null) {
+            throw new IOException("dictionaryStructure not found in JSON");
+        }
+
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> attributes = (List<Map<String, Object>>) dictionaryStructure.get("attributes");
+
+        if (attributes == null) {
+            attributes = new ArrayList<>();
+            dictionaryStructure.put("attributes", attributes);
+        }
 
         for (Attribute newAttr : newAttributes) {
-            boolean attributeExists = schema.getAttributes().stream()
-                    .anyMatch(attr -> newAttr.getCode().equals(attr.getCode()));
+            if (newAttr == null) continue;
+
+            String newAttrCode = newAttr.getCode();
+            if (newAttrCode == null) continue;
+
+            boolean attributeExists = attributes.stream()
+                    .filter(attr -> attr != null && attr.get("code") != null)
+                    .anyMatch(attr -> newAttrCode.equals(attr.get("code")));
+
             if (!attributeExists) {
-                schema.getAttributes().add(newAttr);
+                Map<String, Object> attrMap = mapper.convertValue(newAttr, new TypeReference<Map<String, Object>>() {});
+                attributes.add(attrMap);
             }
         }
-        return mapper.writeValueAsString(schema);
+
+        return mapper.writeValueAsString(jsonMap);
     }
 }

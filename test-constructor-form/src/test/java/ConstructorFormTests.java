@@ -7,7 +7,9 @@ import helpers.junit.annotations.DeleteObjectFromCreate;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
+import models.constructorForm.FormSetupResult;
 import models.constructorForm.ObjectDto;
+import models.constructorForm.TestElementData;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
@@ -163,9 +165,8 @@ public class ConstructorFormTests {
                         1
                 )
         );
-        ModelHelper.FormSetupResult result = setupTestDictionaryWithoutCleanup(
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(
                 DICTIONARY,
-                true,
                 customElements,
                 DEFAULT_ATTRIBUTES
 
