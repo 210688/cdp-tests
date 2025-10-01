@@ -20,6 +20,7 @@ import utils.FileDownloadManager;
 import java.io.IOException;
 import java.util.List;
 
+import static api.steps.cdp.fileStore.FileStoreSteps.checkFile;
 import static api.steps.cdp.mdm.MdmSteps.*;
 import static api.steps.cdp.mdm.UsersCountApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -86,6 +87,7 @@ public class MdmTests {
         permanentlyDeleteAnElementByCode("autotests25", "777", SC_OK);
         FilestoreData userMessage = resendingADeletionFromTheDirectory("777", "autotests25", SC_INTERNAL_SERVER_ERROR);
         checkIfTheElementIsDeletedByCode(userMessage, "[Безвозвратное удаление элемента по коду: внутренняя ошибка сервера]");
+
     }
 
     @Test
@@ -635,13 +637,28 @@ public class MdmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить группы по нескольким пользователям в виде ассоциативного массива")
     @Description("Проверить, что получаем группы по нескольким пользователям в виде ассоциативного массива")
     void getGroupsForMultipleUsersAsAnAssociativeArray() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_USER_GROUPS_RESPONSE"));
         Response response = UsersCountApiSteps.getGroupsForMultipleUsersAsAnAssociativeArray(SC_OK);
         checkJsonEquality("Проверить, что получаем группы по нескольким пользователям в виде ассоциативного массива",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24442")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить данные для плагина solr-code-gen по коду подсистемы")
+    @Description("Проверить, что получаем данные для плагина solr-code-gen по коду подсистемы")
+    void getDataForSolrCodeGenPluginBySubsystemCode() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_RESPONSE"));
+        Response response = UsersCountApiSteps.getDataForSolrCodeGenPluginBySubsystemCode("AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что получаем данные для плагина solr-code-gen по коду подсистемы",
                 expectedResponse, response);
     }
 
@@ -672,7 +689,7 @@ public class MdmTests {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_ELEMENTS_RESPONSE"));
         Response response = UsersCountApiSteps.getAllNsiControllerDirectoryEntries("autotests24", SC_OK);
         checkJsonEquality("Проверить, что получаем все элементы справочника nsi-controller",
-                expectedResponse, response);
+        expectedResponse, response);
     }
 }
 

@@ -11,7 +11,6 @@ import utils.ValuesOfCreatedGfFields;
 import utils.ValuesOfCreatedGuFields;
 import utils.ValuesOfCreatedProcessFields;
 
-import static helpers.DriverSelenoidConfig.configureSelenide;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
 
 @ExtendWith(CustomListener.class)

@@ -846,4 +846,18 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getTemporaryDirectoryDataByItsCodeAndDataSourceFilteredByPublicationStatuses
+            (String catalogCode, String page, String size, String sourceCode, String statuses, int httpStatusCode) {
+        return step("Получить данные временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации", () -> {
+            String url = String.format("%s/%s/%s/%s/%s/%s/", CATALOGS_DATA_BUFF_CATALOG.getUrl(),sourceCode, catalogCode, statuses, page, size);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
