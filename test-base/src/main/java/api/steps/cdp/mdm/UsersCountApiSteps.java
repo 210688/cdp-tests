@@ -109,6 +109,15 @@ public class UsersCountApiSteps {
             return response.as(FilestoreData.class);
         });
     }
+    public static void checkIfTheElementIsDeletedByCode(FilestoreData actualUserMessage, String expectedUserMessage) {
+        step("Проверить, что элемент удалён по коду" + expectedUserMessage, () -> {
+            String actualUserMessagesValue = actualUserMessage.getUserMessages().toString();
+            assertThat(actualUserMessagesValue)
+                    .as("Ожидаемый код каталога - %s, фактический - %s", expectedUserMessage, actualUserMessagesValue)
+                    .isEqualTo(expectedUserMessage);
+
+        });
+    }
 
     public static void checkThatTheElementIsRemovedFromTheDirectory(String expectedResponses, Response response) {
         step("Проверить, что элемент удаляется из справочника", () -> {
@@ -708,15 +717,6 @@ public class UsersCountApiSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
-        });
-    }
-
-    public static void checkIfTheElementIsDeletedByCode(FilestoreData actualUserMessage, String expectedUserMessage) {
-        step("Проверить, что элемент удалён по коду" + expectedUserMessage, () -> {
-            String actualUserMessagesValue = actualUserMessage.getUserMessages().toString();
-            assertThat(actualUserMessagesValue)
-                    .as("Ожидаемый код каталога - %s, фактический - %s", expectedUserMessage, actualUserMessagesValue)
-                    .isEqualTo(expectedUserMessage);
         });
     }
 }

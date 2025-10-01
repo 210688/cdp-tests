@@ -20,6 +20,7 @@ import utils.FileDownloadManager;
 import java.io.IOException;
 import java.util.List;
 
+import static api.steps.cdp.fileStore.FileStoreSteps.checkFile;
 import static api.steps.cdp.mdm.MdmSteps.*;
 import static api.steps.cdp.mdm.UsersCountApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -86,6 +87,7 @@ public class MdmTests {
         permanentlyDeleteAnElementByCode("autotests25", "777", SC_OK);
         FilestoreData userMessage = resendingADeletionFromTheDirectory("777", "autotests25", SC_INTERNAL_SERVER_ERROR);
         checkIfTheElementIsDeletedByCode(userMessage, "[Безвозвратное удаление элемента по коду: внутренняя ошибка сервера]");
+
     }
 
     @Test
