@@ -136,4 +136,16 @@ public class ReportConstructorFormTests {
         DictionaryModel model = result.getDictionaryModel();
         addElementToDictionary(valueOf(dictionaryId), model, 200);
     }
+
+    @Test
+    void DeleteRowInRepot() {
+        List<TestElementData> customElements = List.of(
+                new TestElementData(1, "Тестовый элемент для проверки удаления 1", 1),
+                new TestElementData(2, "Тестовый элемент для проверки удаления 2", 2),
+                new TestElementData(3, "Тестовый элемент для проверки удаления 3", 3)
+        );
+        FormSetupResult result = setupTestDictionaryWithoutCleanupAttributes(DICTIONARY, customElements, DEFAULT_ATTRIBUTES)
+    }
 }
+
+
