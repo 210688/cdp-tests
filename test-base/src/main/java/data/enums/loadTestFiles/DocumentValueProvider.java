@@ -1206,7 +1206,7 @@ public class DocumentValueProvider {
         prodValues.put("ACCESS_CRUD_FETCH_RESPONSE", "filesForTests/access/access_crud_fetch/response/prod/response.json");
         prodValues.put("ACCESS_CRUD_FETCH_REQUEST", "filesForTests/access/access_crud_fetch/request/prod/request.json");
         prodValues.put("ORGPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/orgprofile/orgprofile_log_id/prod/response.json");
-        prodValues.put("ORGPROFILE_LOG_ID", "3a2645c3-87a3-4274-ac9e-45d9cf37347e");
+        prodValues.put("ORGPROFILE_LOG_ID", "90f1d5e7-331e-43eb-aba2-be6ec6fa2b17");
         prodValues.put("USERPROFILE_BY_LOGIN_RESPONSE", "filesForTests/userprofile/userprofile_by_login/prod/response.json");
         prodValues.put("ACCESS_CRUD_FETCH_ID", "3c8fb959-3da2-4aa4-b4dc-61d2db588344");
         prodValues.put("ACCESS_CRUD_FETCH_ID_RESPONSE", "filesForTests/access/access_crud_fetch_id/prod/response.json");
