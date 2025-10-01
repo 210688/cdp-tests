@@ -1258,7 +1258,7 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_NSI_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi/prod/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog/prod/response.json");
         prodValues.put("MDM_API_V2_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v2_dictionary_dto/prod/response.json");
-        prodValues.put("SIGN_PROFILE", "true");
+        prodValues.put("SIGN_PROFILE", "false");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
