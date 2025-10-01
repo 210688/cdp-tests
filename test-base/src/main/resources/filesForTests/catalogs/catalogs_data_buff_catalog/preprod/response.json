@@ -1,0 +1,230 @@
+[
+  {
+    "id": "3c167d5b-3b94-4de2-9ac7-ead1c171cdda",
+    "catalogId": "5cbdac90-15b6-4c7f-8c64-a7cfb5785d75",
+    "outerId": "52fac3ae-ded6-4f20-a805-73e74bae91ee",
+    "dateEdit": "2021-04-08T10:05:07.311",
+    "action": "MODIFIED",
+    "status": true,
+    "attributes": [
+      {
+        "id": "1d98b1db-d49b-4518-ab88-871427d8f860",
+        "code": "-2",
+        "type": "STRING",
+        "value": "52fac3ae-ded6-4f20-a805-73e74bae91ee",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "9b8ab797-7aca-4134-8728-1f68cf18c689",
+        "code": "61221",
+        "type": "INTEGER",
+        "value": "233185841",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "996ecae5-330d-4c71-89c8-583ef5215252",
+        "code": "61222",
+        "type": "STRING",
+        "value": "-",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "c2f334ee-bc4f-476c-a210-40d33a7e4b24",
+        "code": "61223",
+        "type": "STRING",
+        "value": "город Москва, 1-я Подрезковская улица, дом 23",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "d8d8717e-37b9-44b9-ac01-4a06cc67ac41",
+        "code": "61225",
+        "type": "DICT",
+        "value": "0200",
+        "dictValue": "Северный административный округ",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "9585842e-7df1-4601-8bfb-de92e2e134eb",
+        "code": "61226",
+        "type": "DICT",
+        "value": "0212",
+        "dictValue": "Молжаниновский район",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "837d6497-8b2d-4cfc-a1e5-c903e148fec2",
+        "code": "10008",
+        "type": "STRING",
+        "value": "21/00707",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "ca31ebc2-7855-48cb-b58d-d9c6e8ccb5d8",
+        "code": "10009",
+        "type": "DATE",
+        "value": "12.03.2021",
+        "deletedTmp": false,
+        "deleted": false
+      }
+    ]
+  },
+  {
+    "id": "a3292419-cbf7-4f2d-99f4-42c76129c284",
+    "catalogId": "5cbdac90-15b6-4c7f-8c64-a7cfb5785d75",
+    "outerId": "20a5705f-588a-4bde-aca3-11cd8ce58465",
+    "dateEdit": "2021-02-11T11:10:54.622",
+    "action": "ADDED",
+    "status": true,
+    "attributes": [
+      {
+        "id": "4a21d709-4fd6-40b4-b9e1-3aa92ce1e35b",
+        "code": "-2",
+        "type": "STRING",
+        "value": "20a5705f-588a-4bde-aca3-11cd8ce58465",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "6cc8c4a8-e3c8-44e3-ae01-dbc8515a3985",
+        "code": "61221",
+        "type": "INTEGER",
+        "value": "233185840",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "e88db44f-b9c7-41cd-ab7d-7801a72ef2e2",
+        "code": "61222",
+        "type": "STRING",
+        "value": "-",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "1196374d-b085-4482-9a29-d19e192d00cb",
+        "code": "61223",
+        "type": "STRING",
+        "value": "город Москва, 1-я Подрезковская улица, дом 23",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "bdd4cff1-661d-4000-b3a5-1b4efbe7fe38",
+        "code": "61225",
+        "type": "DICT",
+        "value": "0200",
+        "dictValue": "Северный административный округ",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "0878ee0d-2fb9-424c-a3bf-86443ee0b32b",
+        "code": "61226",
+        "type": "DICT",
+        "value": "0212",
+        "dictValue": "Молжаниновский район",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "0324afae-71a4-4ae9-a779-46452c8e2b0a",
+        "code": "10008",
+        "type": "STRING",
+        "value": "21/00371",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "0f07e1bc-3902-4688-af1b-d43d57d79b48",
+        "code": "10009",
+        "type": "DATE",
+        "value": "04.02.2021",
+        "deletedTmp": false,
+        "deleted": false
+      }
+    ]
+  },
+  {
+    "id": "e7c1f2c1-c0da-4519-b3c8-190223c7df94",
+    "catalogId": "5cbdac90-15b6-4c7f-8c64-a7cfb5785d75",
+    "outerId": "85c259b1-36d8-446e-a8a3-284c9fe1cfd2",
+    "dateEdit": "2021-02-03T10:24:27.381",
+    "action": "ADDED",
+    "status": true,
+    "attributes": [
+      {
+        "id": "e74f8cd7-f3bc-4f34-ac63-63089e8e657b",
+        "code": "-2",
+        "type": "STRING",
+        "value": "85c259b1-36d8-446e-a8a3-284c9fe1cfd2",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "cf320707-67d8-45df-886b-dd7d96c9d3da",
+        "code": "61221",
+        "type": "INTEGER",
+        "value": "233185839",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "a7c417d4-598f-47ab-9667-cc960c678825",
+        "code": "61222",
+        "type": "STRING",
+        "value": "-",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "c9a92b2e-83d8-49d1-bd2c-fc81737acd5e",
+        "code": "61223",
+        "type": "STRING",
+        "value": "город Москва, 1-я Аэропортовская улица, дом 5А",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "144db29d-1bb9-431f-a7e7-e2b3c1f54da2",
+        "code": "61225",
+        "type": "DICT",
+        "value": "0200",
+        "dictValue": "Северный административный округ",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "e540c870-2137-4225-a975-746e3b106bb3",
+        "code": "61226",
+        "type": "DICT",
+        "value": "0201",
+        "dictValue": "район Аэропорт",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "dbbc026f-1b8e-47a8-bf3e-3406e954f726",
+        "code": "10008",
+        "type": "STRING",
+        "value": "21/00373",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "fcf12d5b-31fc-408b-a780-699d99fa9849",
+        "code": "10009",
+        "type": "DATE",
+        "value": "02.02.2021",
+        "deletedTmp": false,
+        "deleted": false
+      }
+    ]
+  }
+]

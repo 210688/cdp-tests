@@ -3,6 +3,7 @@ package api.steps.cdp.smev;
 import io.restassured.response.Response;
 import models.cdp.smev.SmevModel;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.SmevEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -94,6 +95,19 @@ public class SmevApiSteps {
         return step("Получить данные типа запроса и описания параметров схемы запроса, входящих в состав ServiceProperties", () -> {
             String url = String.format("%s/%s?includeSchemas=false", SMEV_REQUESTS_TYPES.getUrl(), requestTypeId);
             Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getBrRequestData(String requestId, int httpStatusCode) {
+        return step("Получить данные запроса БР", () -> {
+            String url = String.format("%s/%s", SMEV_REQUESTS.getUrl(), requestId);
+            Response response = givenAuthUser()
                     .get(url)
                     .then()
                     .extract()

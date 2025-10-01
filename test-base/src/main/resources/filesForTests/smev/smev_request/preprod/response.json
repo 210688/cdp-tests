@@ -1,0 +1,39 @@
+{
+  "id": "c7b54436-5f18-4c39-9538-cadca92d0eeb",
+  "requestNumber": "BR-PSO-00000-218",
+  "requestType": "getAreaCadastralData",
+  "requestName": "Кадастровая выписка о земельном участке",
+  "requestSubject": "Земельные участки",
+  "documentTypeCode": "26203",
+  "busMessageId": 2821524,
+  "serviceNumber": "0001-9100003-000056-0005211/19",
+  "guCode": "56",
+  "ochdFolderGuid": "45302b1a-8b20-4b73-8fc5-501df87834d1",
+  "ochdBrFolderGuid": "be088e32-74c3-4fae-a07e-c9eb9ce092f6",
+  "requestDate": "2019-12-05T17:18:54.068",
+  "orgProfile": "OASI",
+  "includeBinaryView": true,
+  "requestParameters": [
+    {
+      "name": "cadastralnumber",
+      "description": "Кадастровый номер",
+      "value": "47:14:1203001:814"
+    },
+    {
+      "name": "exist",
+      "description": "Тип объекта",
+      "value": "0"
+    },
+    {
+      "name": "objectkind",
+      "description": "Тип объекта недвижимости",
+      "value": "002001001000",
+      "valueDescription": "Земельный участок"
+    },
+    {
+      "name": "okato",
+      "description": "ОКАТО",
+      "value": "45000000000"
+    }
+  ]
+}
