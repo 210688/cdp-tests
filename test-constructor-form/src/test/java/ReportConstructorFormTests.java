@@ -156,7 +156,7 @@ public class ReportConstructorFormTests {
                         .name("Файл")
                         .dataType("FileLink")
                         .type("Custom")
-                        .isNullable(true)
+                        .isNullable(false)
                         .build()
         );
         setupDictionaryData(result);
