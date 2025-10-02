@@ -109,7 +109,6 @@ public class UsersCountApiSteps {
             return response.as(FilestoreData.class);
         });
     }
-
     public static void checkThatTheElementIsRemovedFromTheDirectory(String expectedResponses, Response response) {
         step("Проверить, что элемент удаляется из справочника", () -> {
             ObjectMapper mapper = new ObjectMapper();
@@ -733,6 +732,7 @@ public class UsersCountApiSteps {
             });
         }
     }
+
 
 
 
