@@ -760,7 +760,7 @@ public class ReporterTests {
     @AllureId("24881")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("flaky"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Определить части десятичной дроби")
     @Description("Проверить, что приходит ответ с разделёнными частями дроби")
     void determineThePartsOfDecimalFraction() throws IOException {
