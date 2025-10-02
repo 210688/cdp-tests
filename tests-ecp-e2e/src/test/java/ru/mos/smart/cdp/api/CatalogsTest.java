@@ -924,7 +924,23 @@ public class CatalogsTest {
                 (getDocumentValue("CATALOGS_DATA_BUFF_PUBLISH_CODE"), "0", "16", getDocumentValue
                         ("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE"), "TRUE", SC_OK);
         checkJsonEquality("Проверить, что получаем данные временного каталога по его коду и источнику данных," +
-                        " отфильтрованных по статусам публикации", expectedResponse, response);
+                " отфильтрованных по статусам публикации", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24146")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить данные временного каталога по ид документа публикации и статусам публикации")
+    @Description("Проверить, что получаем данные временного каталога по ид документа публикации и статусам публикации")
+    void getTemporaryCatalogDataByPublicationDocumentIdAndPublicationStatus() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID_RESPONSE"));
+        Response response = CatalogSteps.getTemporaryCatalogDataByPublicationDocumentIdAndPublicationStatus(getDocumentValue
+                ("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID"), "TRUE", SC_OK);
+        checkJsonEquality("Проверить, что получаем данные временного каталога по ид документа публикации и" +
+                " статусам публикации", expectedResponse, response);
     }
 }
 

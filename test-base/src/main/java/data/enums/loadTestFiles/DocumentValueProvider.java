@@ -445,6 +445,8 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog/stage/response.json");
         stageValues.put("MDM_API_V2_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v2_dictionary_dto/stage/response.json");
         stageValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP_RESPONSE", "filesForTests/reporter/v1_match_parse/response.json");
+        stageValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID", "361deada-c616-410f-a325-9d2a2842c482");
+        stageValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog_publish_doc_id/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -871,6 +873,8 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog/preprod/response.json");
         preProdValues.put("MDM_API_V2_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v2_dictionary_dto/preprod/response.json");
         preProdValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP_RESPONSE", "filesForTests/reporter/v1_match_parse/response.json");
+        preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID", "c1466682-ae24-4ea4-a99f-c40c19939ad9");
+        preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog_publish_doc_id/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1259,6 +1263,8 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog/prod/response.json");
         prodValues.put("MDM_API_V2_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v2_dictionary_dto/prod/response.json");
         prodValues.put("REPORTER_V1_MATCH_PARSE_RUB_KOP_RESPONSE", "filesForTests/reporter/v1_match_parse/response.json");
+        prodValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID", "9d66d7b6-e868-405f-b835-76bc76488d25");
+        prodValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog_publish_doc_id/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
