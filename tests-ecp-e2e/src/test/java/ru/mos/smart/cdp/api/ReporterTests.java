@@ -764,7 +764,7 @@ public class ReporterTests {
     @DisplayName("Определить части десятичной дроби")
     @Description("Проверить, что приходит ответ с разделёнными частями дроби")
     void determineThePartsOfDecimalFraction() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MATCH_PARSE_RUB_KOP"));
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MATCH_PARSE_RUB_KOP_RESPONSE"));
         Response response = ReporterSteps.adetermineThePartsOfDecimalFraction("3.62", SC_OK);
         checkJsonEquality("Проверить, что приходит ответ с разделёнными частями дроби",
                 expectedResponse, response);
