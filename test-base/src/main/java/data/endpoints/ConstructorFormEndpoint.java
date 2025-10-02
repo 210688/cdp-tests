@@ -297,6 +297,15 @@ public enum ConstructorFormEndpoint {
                     PROD, "app/cdpmain/navigator/#/home",
                     PREPRODCDPV2, "engine/api/PivotInstance/SubscribeRowsData?pivotInstanceGuid=%s",
                     PRODCDPV2, "engine/api/PivotInstance/v?pivotInstanceGuid=%s"
+            )),
+
+    DELETE_ROWS_IN_DICTIONARY_ENDPOINT
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "engine/api/PivotInstance/DeleteAndHideRows?pivotInstanceGuid=%s",
+                    PRODCDPV2, "engine/api/PivotInstance/DeleteAndHideRows?pivotInstanceGuid=%s"
             ));
 
     private final Map<Environment, String> urlsByEnv;
@@ -327,7 +336,7 @@ public enum ConstructorFormEndpoint {
     /**
      * Возвращает URL с подстановкой двух параметров
      */
-    public String getUrlTwoWithValue(String pivotInstanceGuid,  String targetRow) {
+    public String getUrlTwoWithValue(String pivotInstanceGuid, String targetRow) {
         return String.format(getUrl(), pivotInstanceGuid, targetRow);
     }
 }

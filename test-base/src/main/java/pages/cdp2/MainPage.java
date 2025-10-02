@@ -52,7 +52,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить приветственное сообщение после успешной авторизации")
     public MainPage checkVisibleMessageForTestUser() {
-        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь !"), ofSeconds(15));
+        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь"), ofSeconds(15));
         return this;
     }
 

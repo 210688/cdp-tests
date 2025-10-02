@@ -9,7 +9,9 @@ public enum SmevEndpoint {
     SMEV_REQUESTS_CREATE("smev/requests/create"),
     SMEV_BUS_MESSAGE("smev/bus/message"),
     SMEV_REQUESTS_FIND_PAGE("smev/requests/find/page"),
-    SMEV_REQUESTS_TYPES("smev/requestTypes/");
+    SMEV_REQUESTS_TYPES("smev/requestTypes/"),
+    SMEV_REQUESTS("smev/requests/");
+
 
 
     private final String url;
