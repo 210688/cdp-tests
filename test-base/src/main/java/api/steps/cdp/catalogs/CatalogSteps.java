@@ -874,4 +874,17 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getGeometriesByDocument(String catalogEntryId, int httpStatusCode) {
+        return step("Получить геометрии по документу", () -> {
+            String url = String.format("%s/%s/", CATALOGS_GEO_FIND.getUrl(), catalogEntryId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

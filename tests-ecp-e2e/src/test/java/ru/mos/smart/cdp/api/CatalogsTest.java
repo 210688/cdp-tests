@@ -942,6 +942,19 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем данные временного каталога по ид документа публикации и" +
                 " статусам публикации", expectedResponse, response);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2038")
+    @AllureId("24151")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить геометрии по документу")
+    @Description("Проверить, что получаем геометрии по документу")
+    void getGeometriesByDocument() {
+        CatalogSteps.getGeometriesByDocument("!", SC_OK);
+    }
 }
 
 
