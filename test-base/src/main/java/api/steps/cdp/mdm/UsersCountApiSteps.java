@@ -732,8 +732,8 @@ public class UsersCountApiSteps {
             });
         }
 
-    public static Response getAllElementsOfTheAutotests25Directory(String nickDict,int httpStatusCode){
-        return step("Получить все элементы справочника \"autotests25\"", () -> {
+    public static Response getAllElementsOfTheAutotests24Directory(String nickDict,int httpStatusCode){
+        return step("Получить все элементы справочника \"autotests24\"", () -> {
             String url = String.format("%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V1_DICTIONARY_DTO.getUrl(), nickDict);
             Response response = givenServiceUser()
                     .get(url)
