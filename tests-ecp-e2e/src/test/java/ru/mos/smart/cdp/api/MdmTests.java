@@ -690,7 +690,22 @@ public class MdmTests {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_ELEMENTS_RESPONSE"));
         Response response = UsersCountApiSteps.getAllNsiControllerDirectoryEntries("autotests24", SC_OK);
         checkJsonEquality("Проверить, что получаем все элементы справочника nsi-controller",
-        expectedResponse, response);
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23983")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+    @DisplayName("Получить все элементы справочника \"autotests25\"")
+    @Description("Проверить, что получаем все элементы справочника \"autotests25\"")
+    void getAllElementsOfTheAutotests25Directory() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_RESPONSE"));
+        Response response = UsersCountApiSteps.getAllElementsOfTheAutotests25Directory("autotests25", SC_OK);
+        checkJsonEquality("Проверить, что получаем все элементы справочника \"autotests25\"",
+                expectedResponse, response);
     }
 }
 
