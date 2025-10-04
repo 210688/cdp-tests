@@ -668,7 +668,7 @@ public class MdmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить все элементы справочника в версии 2")
     @Description("Проверить, что получаем все элементы справочника в версии 2")
     void getAllDirectoryItemsInVersionTwo() throws IOException {
@@ -683,7 +683,7 @@ public class MdmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить все элементы справочника nsi-controller")
     @Description("Проверить, что получаем все элементы справочника nsi-controller")
     void getAllNsiControllerDirectoryEntries() throws IOException {
@@ -698,7 +698,7 @@ public class MdmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить все элементы справочника \"autotests24\"")
     @Description("Проверить, что получаем все элементы справочника \"autotests24\"")
     void getAllElementsOfTheAutotests24Directory() throws IOException {
@@ -706,6 +706,18 @@ public class MdmTests {
         Response response = UsersCountApiSteps.getAllElementsOfTheAutotests24Directory("autotests24", SC_OK);
         checkJsonEquality("Проверить, что получаем все элементы справочника \"autotests24\"",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24370")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить все правила делегирования")
+    @Description("Проверить, что получаем все правила делегирования")
+    void getAllDelegationRules() {
+        UsersCountApiSteps.getAllDelegationRules(SC_OK);
     }
 }
 
