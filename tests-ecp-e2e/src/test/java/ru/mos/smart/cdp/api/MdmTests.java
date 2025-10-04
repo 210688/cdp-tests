@@ -722,6 +722,21 @@ public class MdmTests {
         checkJsonBlockEquality("Проверить, что получаем все правила делегирования", expectedResponse,
                 response, "id", getDocumentValue("MDM_API_V1_DELEGATE_RULES_ALL_ID"));
     }
+
+    @Test
+    @AllureId("24440")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить коды существующих справочников из списка")
+    @Description("Проверить, что получаем коды существующих справочников из списка")
+    void getCodesOfExistingDirectoriesFromTheList() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE"));
+        Response response = UsersCountApiSteps.getCodesOfExistingDirectoriesFromTheList(SC_OK);
+        checkJsonEquality("Проверить, что получаем коды существующих справочников из списка",
+                expectedResponse, response);
+    }
 }
 
 

@@ -759,6 +759,21 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getCodesOfExistingDirectoriesFromTheList(int httpStatusCode) {
+        return step("Получить коды существующих справочников из списка", () -> {
+            String url = String.format("%s", MDM_API_V1_NSI_DICT_META_EXISTS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
