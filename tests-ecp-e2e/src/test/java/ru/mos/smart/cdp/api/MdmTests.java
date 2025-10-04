@@ -716,8 +716,11 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить все правила делегирования")
     @Description("Проверить, что получаем все правила делегирования")
-    void getAllDelegationRules() {
-        UsersCountApiSteps.getAllDelegationRules(SC_OK);
+    void getAllDelegationRules() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DELEGATE_RULES_ALL_RESPONSE"));
+        Response response = UsersCountApiSteps.getAllDelegationRules(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем все правила делегирования", expectedResponse,
+                response, "id", getDocumentValue("MDM_API_V1_DELEGATE_RULES_ALL_ID"));
     }
 }
 
