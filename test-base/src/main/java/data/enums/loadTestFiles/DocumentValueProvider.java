@@ -448,6 +448,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary/stage/response.json");
         stageValues.put("MDM_API_V1_DELEGATE_RULES_ALL_RESPONSE", "filesForTests/mdm/mdm_api_v1_delegate_rules_all/stage/response.json");
         stageValues.put("MDM_API_V1_DELEGATE_RULES_ALL_ID", "f480a988-819e-4433-bbc3-a6f56a09c7dd");
+        stageValues.put("BPM_INFO_SYSTEM_RESPONSE", "SYS");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -877,6 +878,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary/preprod/response.json");
         preProdValues.put("MDM_API_V1_DELEGATE_RULES_ALL_RESPONSE", "filesForTests/mdm/mdm_api_v1_delegate_rules_all/preprod/response.json");
         preProdValues.put("MDM_API_V1_DELEGATE_RULES_ALL_ID", "f190e600-085f-4da4-8ef0-2ae967e148e7");
+        preProdValues.put("BPM_INFO_SYSTEM_RESPONSE", "SYS");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1268,6 +1270,7 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary/prod/response.json");
         prodValues.put("MDM_API_V1_DELEGATE_RULES_ALL_RESPONSE", "filesForTests/mdm/mdm_api_v1_delegate_rules_all/prod/response.json");
         prodValues.put("MDM_API_V1_DELEGATE_RULES_ALL_ID", "99334cae-8e99-4391-b209-0fb790b77ae1");
+        prodValues.put("BPM_INFO_SYSTEM_RESPONSE", "SYS");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
