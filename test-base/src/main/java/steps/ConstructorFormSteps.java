@@ -7,8 +7,6 @@ import models.constructorForm.*;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
-import models.dictionary.CellFileData;
-import models.dictionary.CellPayload;
 import models.dictionary.DictionaryModel;
 import models.dictionary.FileStructura.PivotInstanceDataDto;
 import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
@@ -22,7 +20,6 @@ import java.util.*;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
-import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -76,7 +73,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(USER_INFO_ENDPOINT.getUrl())
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(UserInfo.class);
@@ -250,22 +246,6 @@ public class ConstructorFormSteps {
         });
     }
 
-/*    public static void addElementToReportForm(String reportId, int httpStatusCode) {
-         step(format("Добавить элемент в отчет %s", reportId), () -> {
-
-            String url = ADD_ROWS.getUrlWithValue(reportId);
-
-            Response response = givenServiceUserCdpV2()
-                    .body(elementsAttribute)
-                    .post(url)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-        });
-    }*/
-
-    ///engine/api/PivotInstance/AddRows?pivotInstanceGuid={{pivotInstance}}&position=BelowRow
 
     public static void deleteElementInDictionary(String dictionaryId, int httpStatusCode) {
         String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
@@ -285,7 +265,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -295,14 +274,14 @@ public class ConstructorFormSteps {
 
     public static Response savePivotChanges(String pivotInstanceGuid, int httpStatusCode) {
         String url = SAVE_PIVOT_INSTANCE.getUrlWithValue(pivotInstanceGuid);
-       return step("Сохранить изменения объекта после внесения изменений", () -> {
+        return step("Сохранить изменения объекта после внесения изменений", () -> {
             Response response = givenServiceUserCdpV2()
                     .post(url)
                     .then()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-           return response;
+            return response;
         });
     }
 
@@ -332,10 +311,8 @@ public class ConstructorFormSteps {
         return step("Отправить запрос на заполнение факта Строка", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
-                    .log().body()
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -529,11 +506,53 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(PivotInstanceDataDto.class);
+        });
+    }
+
+    public static void saveModelFormAddFromDictionaryAndReport(String formId, String dictId, String reportId, String objectVersion, int httpStatusCode) {
+        step("Сохранить изменение модели с добавленным справочником и отчетом ", () -> {
+            try {
+                String url = ADD_SOURCE_TO_FORM.getUrlWithValue(formId);
+                String template = readStringFromFile(getDocumentValueCF("MODEL_FORM_ADD_SOURCE"));
+                String filledJson = template
+                        .replace("{{dictId}}", dictId)
+                        .replace("{{reportId}}", reportId)
+                        .replace("{{objectVersion}}", objectVersion);
+
+                Response response = givenServiceUserCdpV2()
+                        .log().all()
+                        .body(filledJson)
+                        .put(url)
+                        .then()
+                        .log().all()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+
+    public static SourceResponse saveModelFormGetObjectVersionId(String formId, SourceResponse objectVersion, int httpStatusCode) {
+       return step("Сохранить модель для получения 'objectVersion'", () -> {
+            String url = SAVE_OBJECT_MODEL_FORM.getUrlWithValue(formId);
+            Response response = givenServiceUserCdpV2()
+                    .body(objectVersion)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(SourceResponse.class);
         });
     }
 

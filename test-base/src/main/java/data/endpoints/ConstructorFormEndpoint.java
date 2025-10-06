@@ -19,6 +19,16 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "engine/api/PivotInstance/AddRows?pivotInstanceGuid=%s&position=BelowRow\""
     )),
 
+    ADD_SOURCE_TO_FORM(Map.of(
+            STAGE, "app/cdpmain/repository/api/MetaObjects/",
+            PREPROD, "app/cdpmain/repository/api/MetaObjects/",
+            PROD, "app/cdpmain/repository/api/MetaObjects/",
+            PREPRODCDPV2, "cards/api/FormModel/%s",
+            PRODCDPV2, "cards/api/FormModel/%s"
+    )),
+
+
+
     META_OBJECT_ENDPOINT(Map.of(
             STAGE, "app/cdpmain/repository/api/MetaObjects/",
             PREPROD, "app/cdpmain/repository/api/MetaObjects/",

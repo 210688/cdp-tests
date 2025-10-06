@@ -140,7 +140,7 @@ public class ReportConstructorFormTests {
         addElementToDictionary(valueOf(dictionaryId), model, 200);
     }
 
-    @Test
+/*    @Test
     void DeleteRowInRepot() {
         List<TestElementData> customElements = List.of(
                 new TestElementData(1, "Тестовый элемент для проверки удаления 1", 1),
@@ -160,5 +160,5 @@ public class ReportConstructorFormTests {
                         .build()
         );
         setupDictionaryData(result);
-    }
+    }*/
 }

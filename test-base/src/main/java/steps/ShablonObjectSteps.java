@@ -77,7 +77,6 @@ public class ShablonObjectSteps {
                         .body(filledJson)
                         .post(url)
                         .then()
-                        .log().all()
                         .extract()
                         .response();
 
@@ -174,6 +173,8 @@ public class ShablonObjectSteps {
             }
         });
     }
+
+
 
     private static String removeFileAttribute(String json) {
         try {
