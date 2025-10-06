@@ -44,6 +44,7 @@ public enum CatalogsEndpoint {
     CATALOGS_LOG_DOC_ID("catalogs/log/"),
     CATALOGS_DATA_DICT("catalogs/data/dict/"),
     CATALOGS_DATA_BUFF_CATALOG("catalogs/databuff/catalog/"),
+    CATALOGS_CRUD_COUNT("catalogs/crud/count/"),
     CATALOGS_CRUD_FETCH("catalogs/crud/fetch/"),
     CATALOGS_DATA_BUFF_PUBLISH("catalogs/databuff/publishProcesses/"),
     CATALOGS_SCHEMA_JSON_REPRESENTATION("/catalogs/schema/jsonRepresentationByDocType/");

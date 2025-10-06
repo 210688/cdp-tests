@@ -860,4 +860,17 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getTheNumberOfDocumentsOfTheSpecifiedTypePublish(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"PUBLISH\"", () -> {
+            String url = String.format("%s/%s/", CATALOGS_CRUD_COUNT.getUrl(),anyDocumentTypeCode);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
