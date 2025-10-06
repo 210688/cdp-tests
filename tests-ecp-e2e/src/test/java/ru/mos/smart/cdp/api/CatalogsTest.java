@@ -936,7 +936,8 @@ public class CatalogsTest {
     @DisplayName("Получить количество документов заданного типа \"PUBLISH\"")
     @Description("Проверить, что получаем количество документов заданного типа \"PUBLISH\"")
     void getTheNumberOfDocumentsOfTheSpecifiedTypePublish() {
-        CatalogSteps.getTheNumberOfDocumentsOfTheSpecifiedTypePublish("PUBLISH", SC_OK);
+        Response response = CatalogSteps.getTheNumberOfDocumentsOfTheSpecifiedTypePublish("PUBLISH", SC_OK);
+        CatalogSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypePublish(response);
     }
 }
 

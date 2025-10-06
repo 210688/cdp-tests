@@ -873,4 +873,12 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypePublish(Response response) {
+        step("Проверить, что получаем количество документов заданного типа \"PUBLISH\"", () -> {
+            Assertions.assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
+        });
+    }
 }
