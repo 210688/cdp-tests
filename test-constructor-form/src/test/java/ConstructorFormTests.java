@@ -7,7 +7,9 @@ import helpers.junit.annotations.DeleteObjectFromCreate;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
+import models.constructorForm.FormSetupResult;
 import models.constructorForm.ObjectDto;
+import models.constructorForm.TestElementData;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
@@ -155,8 +157,7 @@ public class ConstructorFormTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
     @MethodSource("dataProvider")
-    void testAddDataInIndicatorWithSave(Object data) {
-        List<String> customAttributes = List.of("ID", "NAME", "ORD", "LINE");
+    void testAddDataInIndicatorWithSave(String firstValue, String secondValue) {
         List<TestElementData> customElements = List.of(
                 new TestElementData(
                         1,
@@ -164,11 +165,11 @@ public class ConstructorFormTests {
                         1
                 )
         );
-        ModelHelper.FormSetupResult result = setupTestDictionaryWithoutCleanup(
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(
                 DICTIONARY,
-                true,
                 customElements,
-                customAttributes
+                DEFAULT_ATTRIBUTES
+
         );
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
@@ -176,9 +177,9 @@ public class ConstructorFormTests {
         String instanceId = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
         List<ColumnData> payload = List.of(
                 new ColumnData()
-                        .setColumn(1)
+                        .setColumn(3)
                         .setRowsDataIndices(List.of(0))
-                        .setData(List.of("проверка"))
+                        .setData(List.of(firstValue))
         );
         Response response = addFillFact(payload, instanceId, 200);
         savePivotChanges(instanceId, 200);
