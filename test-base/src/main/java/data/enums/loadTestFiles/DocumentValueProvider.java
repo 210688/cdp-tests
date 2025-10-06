@@ -1260,7 +1260,7 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_NSI_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi/prod/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog/prod/response.json");
         prodValues.put("MDM_API_V2_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v2_dictionary_dto/prod/response.json");
-        prodValues.put("USERPROFILE_CRUD_COUNT_CODE", "28896");
+        prodValues.put("USERPROFILE_CRUD_COUNT_CODE", "28902");
         prodValues.put("ACCESS_CRUD_COUNT_CODE", "5");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
