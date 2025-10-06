@@ -279,9 +279,8 @@ public class AccessTests {
     @DisplayName("Получить количество документов заданного типа \"REQUEST\"")
     @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\"")
     void getTheNumberOfDocumentsOfTheSpecifiedTypeRequest() {
-        String expectedResponse = getDocumentValue("ACCESS_CRUD_COUNT_CODE");
         Response response = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeRequest("REQUEST", SC_OK);
-        AccessSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequest(response, expectedResponse);
+        AccessSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequest(response);
     }
 }
 

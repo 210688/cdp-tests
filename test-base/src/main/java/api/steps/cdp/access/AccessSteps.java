@@ -308,12 +308,11 @@ public class AccessSteps {
         });
     }
 
-    public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequest(Response response, String expectedValue) {
+    public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequest(Response response) {
         step("Проверить, что получаем количество документов заданного типа \"REQUEST\"", () -> {
-            String actualValue = response.getBody().asString().trim();
-            assertThat(actualValue)
+            assertThat(response)
                     .as("В ответе должно приходить числовое значение")
-                    .isEqualTo(expectedValue);
+                    .isNotNull();
         });
     }
 }

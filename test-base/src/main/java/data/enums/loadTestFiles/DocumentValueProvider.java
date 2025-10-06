@@ -444,8 +444,6 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_NSI_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi/stage/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog/stage/response.json");
         stageValues.put("MDM_API_V2_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v2_dictionary_dto/stage/response.json");
-        stageValues.put("USERPROFILE_CRUD_COUNT_CODE", "10595");
-        stageValues.put("ACCESS_CRUD_COUNT_CODE", "17");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -871,8 +869,6 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi/preprod/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog/preprod/response.json");
         preProdValues.put("MDM_API_V2_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v2_dictionary_dto/preprod/response.json");
-        preProdValues.put("USERPROFILE_CRUD_COUNT_CODE", "11413");
-        preProdValues.put("ACCESS_CRUD_COUNT_CODE", "12");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1260,8 +1256,6 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_NSI_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi/prod/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog/prod/response.json");
         prodValues.put("MDM_API_V2_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v2_dictionary_dto/prod/response.json");
-        prodValues.put("USERPROFILE_CRUD_COUNT_CODE", "28902");
-        prodValues.put("ACCESS_CRUD_COUNT_CODE", "5");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

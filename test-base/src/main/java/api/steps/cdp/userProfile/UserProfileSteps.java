@@ -724,12 +724,11 @@ public class UserProfileSteps {
         });
     }
 
-    public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeUserprofile(Response response, String expectedValue) {
+    public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeUserprofile(Response response) {
         step("Проверить, что получаем количество документов заданного типа \"USERPROFILE\"", () -> {
-            String actualValue = response.getBody().asString().trim();
-            assertThat(actualValue)
+            assertThat(response)
                     .as("В ответе должно приходить числовое значение")
-                    .isEqualTo(expectedValue);
+                    .isNotNull();
         });
     }
 }

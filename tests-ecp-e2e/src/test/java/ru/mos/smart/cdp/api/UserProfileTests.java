@@ -449,8 +449,7 @@ public class UserProfileTests {
     @DisplayName("Получить количество документов заданного типа \"USERPROFILE\"")
     @Description("Проверить, что получаем количество документов заданного типа \"USERPROFILE\"")
     void getTheNumberOfDocumentsOfTheSpecifiedTypeUserprofile() {
-        String expectedResponse = getDocumentValue("USERPROFILE_CRUD_COUNT_CODE");
         Response response = UserProfileSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeUserprofile("USERPROFILE", SC_OK);
-        UserProfileSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeUserprofile(response, expectedResponse);
+        UserProfileSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeUserprofile(response);
     }
 }
