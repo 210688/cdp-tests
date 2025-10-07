@@ -277,7 +277,7 @@ public class BpmApiSteps {
         return step("Получить массив БП по массиву идентификаторов", () -> {
             String url = String.format("%s?suppressErrors=true", BPM_DEFINITIONS_INFO.getUrl());
             String requestBody = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_INFO_REQUEST"));
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .body(requestBody)
                     .post(url)
                     .then()
