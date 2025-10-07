@@ -272,4 +272,19 @@ public class BpmApiSteps {
             return response;
         });
     }
+
+    public static Response getAnArrayOfBpsByAnArrayOfIdentifiers(int httpStatusCode) {
+        return step("Получить массив БП по массиву идентификаторов", () -> {
+            String url = String.format("%s?suppressErrors=true", BPM_DEFINITIONS_INFO.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_INFO_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

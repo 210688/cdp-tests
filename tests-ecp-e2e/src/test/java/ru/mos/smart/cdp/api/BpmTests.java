@@ -228,4 +228,20 @@ public class BpmTests {
                 expectedResponse,
                 response);
     }
+
+    @Test
+    @AllureId("24195")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить массив БП по массиву идентификаторов")
+    @Description("Проверить, что получаем массив БП по массиву идентификаторов")
+    void getAnArrayOfBpsByAnArrayOfIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_INFO_RESPONSE"));
+        Response response = BpmApiSteps.getAnArrayOfBpsByAnArrayOfIdentifiers(SC_OK);
+        checkJsonEquality("Проверить, что получаем массив БП по массиву идентификаторов",
+                expectedResponse,
+                response);
+    }
 }
