@@ -1,8 +1,8 @@
 [
   {
-    "id": "sysaccess_SetUsersPermission:2:162657",
+    "id": "sysaccess_SetUsersPermission:1:150008",
     "key": "sysaccess_SetUsersPermission",
-    "version": "2",
+    "version": "1",
     "releaseNum": "9",
     "releaseDateTime": "2019-12-23T16:34:22",
     "name": "Установление прав доступа пользователей",
@@ -10,13 +10,13 @@
     "startFormDefined": true,
     "suspended": false,
     "deployment": {
-      "id": "162654",
+      "id": "150005",
       "name": "sysaccess_SetUsersPermission.bpmn",
-      "deploymentTime": "2020-01-27T16:53:16.961"
+      "deploymentTime": "2020-01-30T21:51:36.797"
     },
     "resourceName": "sysaccess_SetUsersPermission.bpmn",
     "diagramResourceName": "sysaccess_SetUsersPermission.sysaccess_SetUsersPermission.png",
-    "deploymentId": "162654",
+    "deploymentId": "150005",
     "hasStartEvent": true
   }
 ]
