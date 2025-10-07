@@ -221,9 +221,9 @@ public class BpmTests {
             @Tag("platform")})
     @DisplayName("Получить ключи форм пользовательских задач БП по идентификатору")
     @Description("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору")
-    void getKeysO0fBpUserTaskFormsById() throws IOException {
+    void getKeysfBpUserTaskFormsById() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
-        Response response = BpmApiSteps.getKeysO0fBpUserTaskFormsById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        Response response = BpmApiSteps.getKeysfBpUserTaskFormsById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
         checkJsonEquality("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору",
                 expectedResponse,
                 response);
