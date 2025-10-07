@@ -281,6 +281,7 @@ public class BpmApiSteps {
                     .body(requestBody)
                     .post(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
