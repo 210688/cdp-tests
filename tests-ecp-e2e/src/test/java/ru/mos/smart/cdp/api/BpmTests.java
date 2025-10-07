@@ -212,4 +212,20 @@ public class BpmTests {
         Response response = BpmApiSteps.getBpInstanceDiagramById(getDocumentValue("BPM_BP_DEFINITIONS_ID"), SC_OK);
         BpmApiSteps.checkThatWeGetTheBpInstanceDiagramById(response);
     }
+
+    @Test
+    @AllureId("23858")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить ключи форм пользовательских задач БП по идентификатору")
+    @Description("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору")
+    void getKeysO0fBpUserTaskFormsById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
+        Response response = BpmApiSteps.getKeysO0fBpUserTaskFormsById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору",
+                expectedResponse,
+                response);
+    }
 }

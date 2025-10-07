@@ -8,7 +8,6 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.BpmEndpoint.*;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_CRUD_FETCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -257,6 +256,19 @@ public class BpmApiSteps {
             // Проверка, что тело не пустое
             byte[] bodyBytes = response.asByteArray();
             assertTrue(bodyBytes.length > 0, "Тело ответа пустое, диаграмма не получена");
+            return response;
+        });
+    }
+
+    public static Response getKeysO0fBpUserTaskFormsById(String processDefinitionId, int httpStatusCode) {
+        return step("Получить ключи форм пользовательских задач БП по идентификатору", () -> {
+            String url = String.format("%s%s/formKeys", BPM_DEFINITIONS_FORM_KEYS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });
     }
