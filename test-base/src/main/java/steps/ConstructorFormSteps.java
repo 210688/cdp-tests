@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.constructorForm.*;
 import models.constructorForm.indicator.ColumnData;
+import models.constructorForm.objectForm.ServerModelResponse;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.DictionaryModel;
@@ -130,13 +131,38 @@ public class ConstructorFormSteps {
                 String filledJson = template
                         .replace("{{code}}", code)
                         .replace("{{dictId}}", dictId);
-
-                ObjectMapper mapper = new ObjectMapper();
-                JsonNode jsonNode = mapper.readTree(filledJson);
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
                         .post(url)
                         .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+
+    public static void saveModelFormAddFromDictionaryAndReport(String formId, String dictId, String reportId, String objectVersion, int httpStatusCode) {
+        step("Сохранить изменение модели с добавленным справочником и отчетом ", () -> {
+            try {
+                String url = ADD_SOURCE_TO_FORM.getUrlWithValue(formId);
+                String template = readStringFromFile(getDocumentValueCF("MODEL_FORM_ADD_SOURCE"));
+                String filledJson = template
+                        .replace("{{dictId}}", dictId)
+                        .replace("{{reportId}}", reportId)
+                        .replace("{{objectVersion}}", objectVersion);
+
+                Response response = givenServiceUserCdpV2()
+                        .log().all()
+                        .body(filledJson)
+                        .put(url)
+                        .then()
+                        .log().all()
                         .extract()
                         .response();
 
@@ -243,6 +269,18 @@ public class ConstructorFormSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(BackendErrorResponse.class);
+        });
+    }
+
+    public static ServerModelResponse getListObjectForm(String formId, int httpStatusCode) {
+        return step("Получить список добавленных объектов на форму", () -> {
+            String url = GEt_OBJECT_ID_ENDPOINT.getUrlWithValue(formId);
+            Response response = givenServiceUserCdpV2()
+                    .get(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ServerModelResponse.class);
         });
     }
 
@@ -513,34 +551,6 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void saveModelFormAddFromDictionaryAndReport(String formId, String dictId, String reportId, String objectVersion, int httpStatusCode) {
-        step("Сохранить изменение модели с добавленным справочником и отчетом ", () -> {
-            try {
-                String url = ADD_SOURCE_TO_FORM.getUrlWithValue(formId);
-                String template = readStringFromFile(getDocumentValueCF("MODEL_FORM_ADD_SOURCE"));
-                String filledJson = template
-                        .replace("{{dictId}}", dictId)
-                        .replace("{{reportId}}", reportId)
-                        .replace("{{objectVersion}}", objectVersion);
-
-                Response response = givenServiceUserCdpV2()
-                        .log().all()
-                        .body(filledJson)
-                        .put(url)
-                        .then()
-                        .log().all()
-                        .extract()
-                        .response();
-
-                checkStatusCode(response.statusCode(), httpStatusCode);
-                return response;
-
-            } catch (IOException e) {
-                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
-            }
-        });
-    }
-
     public static SourceResponse saveModelFormGetObjectVersionId(String formId, SourceResponse objectVersion, int httpStatusCode) {
        return step("Сохранить модель для получения 'objectVersion'", () -> {
             String url = SAVE_OBJECT_MODEL_FORM.getUrlWithValue(formId);
@@ -600,16 +610,4 @@ public class ConstructorFormSteps {
     public ObjectDto createGraph(ObjectDto graph) {
         return createFormData("Создать граф", graph);
     }
-
-    /*    public static void getObjectVersionFormModel(String formId) {
-        step("Получить версию objectVersion", () -> {
-            Response response = givenServiceUserCdpV2()
-                    .get(GEt_OBJECT_ID_ENDPOINT.getUrlNewValue(formId))
-                    .then()
-                    .extract().response();
-
-            checkStatusCode(response.statusCode(), 200);
-            objectVersion = response.jsonPath().getInt("objectVersion");
-        });
-    }*/
 }

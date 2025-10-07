@@ -4,6 +4,7 @@ import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import models.constructorForm.*;
+import models.constructorForm.objectForm.ServerModelResponse;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
@@ -15,10 +16,10 @@ import java.util.Arrays;
 import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
-import static helpers.constructorForm.ModelHelper.setupTestReportWithoutCleanup;
+import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.*;
 import static steps.AssertionService.checkErrorMessage;
+import static steps.AssertionService.checkObjectsExistWithNames;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionary;
 import static steps.ShablonObjectSteps.saveModelForm;
@@ -103,6 +104,7 @@ public class DictionaryConstructorFormTests {
     void addSource(FormRegistry formRegistry) {
         ObjectDto createdForm = createObject(FORM);
         int formId = createdForm.getId();
+        formRegistry.register(formId);
 
         SourceResponse objectVersionIdDefault = new SourceResponse()
                 .setCardSourceId(null)
@@ -111,11 +113,10 @@ public class DictionaryConstructorFormTests {
 
         SourceResponse savedObjectVersion = saveModelFormGetObjectVersionId(String.valueOf(formId), objectVersionIdDefault, 200);
         int actualVersion = savedObjectVersion.getObjectVersion();
-        System.out.println(actualVersion);
 
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
-        ReportSetupResult persistentReport = setupTestReportWithoutCleanup(FORM_REPORT, dictionaryId);
+        ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictionaryId);
         int reportId = persistentReport.getReportId();
 
         saveModelFormAddFromDictionaryAndReport(
@@ -125,15 +126,12 @@ public class DictionaryConstructorFormTests {
                 String.valueOf(actualVersion),
                 200
         );
+        ServerModelResponse listResponse = getListObjectForm(String.valueOf(formId), 200);
+        checkObjectsExistWithNames(listResponse,
+                "Справочник для добавления на форму",
+                "Отчёт для добавления на форму",
+                2);
     }
 }
 
-/*    public static void saveModelFormAddFromDictionaryAndReport(String formId, String dictId, String reportId, String objectVersion, int httpStatusCode) {
-        step("Сохранить изменение модели с добавленным справочником и отчетом ", () -> {
-            try {
-                String url = ADD_SOURCE_TO_FORM.getUrlWithValue(formId);
-                String template = readStringFromFile(getDocumentValueCF("MODEL_FORM_ADD_SOURCE"));
-                String filledJson = template
-                        .replace("{{dictId}}", dictId)
-                        .replace("{{reportId}}", reportId)
-                        .replace("{{objectVersion}}", objectVersion);*/
+

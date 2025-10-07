@@ -8,6 +8,8 @@ import models.cdp.profileUser.UserAttributes;
 import models.cdp.roles.RoleModelItem;
 import models.cdp.solr.CoresAndTypes;
 import models.constructorForm.*;
+import models.constructorForm.objectForm.EntryDataSource;
+import models.constructorForm.objectForm.ServerModelResponse;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.CellFileData;
@@ -20,9 +22,7 @@ import utils.SoftAssertUtils;
 
 import java.io.File;
 import java.text.MessageFormat;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
@@ -404,6 +404,73 @@ public class AssertionService {
                     .assertThat(actualIsValid)
                     .as("Ожидаемый статус - %s, фактический - %s", expectedIsValid, actualIsValid)
                     .isEqualTo(expectedIsValid);
+            assertAll();
+        });
+    }
+
+    public static void checkObjectsExistWithNames(@Param(mode = HIDDEN) ServerModelResponse listResponse,
+                                                  String expectedDictionaryName,
+                                                  String expectedReportName,
+                                                  int numberOfObject) {
+        step("Проверить наличие объектов добавленных на форму", () -> {
+
+            softAssertions()
+                    .assertThat(listResponse)
+                    .as("Ответ")
+                    .isNotNull();
+            softAssertions()
+                    .assertThat(listResponse.getServerModel())
+                    .as("ServerModel")
+                    .isNotNull();
+            softAssertions()
+                    .assertThat(listResponse.getServerModel().getEntryDataSources())
+                    .as("EntryDataSources")
+                    .isNotNull();
+
+            List<EntryDataSource> dataSources = listResponse.getServerModel().getEntryDataSources();
+
+            softAssertions()
+                    .assertThat(dataSources)
+                    .as("Количество элементов в entryDataSources")
+                    .hasSize(numberOfObject);
+
+
+            Optional<EntryDataSource> dictionary = dataSources.stream()
+                    .filter(Objects::nonNull)
+                    .filter(ds -> ds.getDictionaryId() != null)
+                    .findFirst();
+
+            softAssertions()
+                    .assertThat(dictionary)
+                    .as("Справочник должен быть добавлен на форму")
+                    .isPresent();
+
+            dictionary.ifPresent(dict -> {
+                softAssertions()
+                        .assertThat(dict.getName())
+                        .as("Имя справочника")
+                        .isNotNull()
+                        .isEqualTo(expectedDictionaryName);
+            });
+
+            Optional<EntryDataSource> report = dataSources.stream()
+                    .filter(Objects::nonNull)
+                    .filter(ds -> ds.getPivotId() != null)
+                    .findFirst();
+
+            softAssertions()
+                    .assertThat(report)
+                    .as("Отчет должен быть добавлен на форму")
+                    .isPresent();
+
+            report.ifPresent(rep -> {
+                softAssertions()
+                        .assertThat(rep.getName())
+                        .as("Имя отчета")
+                        .isNotNull()
+                        .isEqualTo(expectedReportName);
+            });
+
             assertAll();
         });
     }
