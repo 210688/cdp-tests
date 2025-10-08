@@ -668,7 +668,7 @@ public class MdmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить все элементы справочника в версии 2")
     @Description("Проверить, что получаем все элементы справочника в версии 2")
     void getAllDirectoryItemsInVersionTwo() throws IOException {
@@ -683,7 +683,7 @@ public class MdmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить все элементы справочника nsi-controller")
     @Description("Проверить, что получаем все элементы справочника nsi-controller")
     void getAllNsiControllerDirectoryEntries() throws IOException {
@@ -698,13 +698,28 @@ public class MdmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить метаданные справочникa по коду")
     @Description("Проверить, что получаем метаданные справочникa по коду")
     void getCodeReferenceMetadata() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE"));
         Response response = UsersCountApiSteps.getCodeReferenceMetadata("Actions", SC_OK);
         checkJsonEquality("Проверить, что получаем метаданные справочникa по коду",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24439")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить метаданные справочников по кодам")
+    @Description("Проверить, что получаем метаданные справочников по кодам")
+    void getMetadataForCodeReferences() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE"));
+        Response response = UsersCountApiSteps.getMetadataForCodeReferences(SC_OK);
+        checkJsonEquality("Проверить, что получаем метаданные справочников по кодам",
                 expectedResponse, response);
     }
 }

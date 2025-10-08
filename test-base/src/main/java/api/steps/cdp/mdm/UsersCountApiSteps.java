@@ -109,6 +109,7 @@ public class UsersCountApiSteps {
             return response.as(FilestoreData.class);
         });
     }
+
     public static void checkThatTheElementIsRemovedFromTheDirectory(String expectedResponses, Response response) {
         step("Проверить, что элемент удаляется из справочника", () -> {
             ObjectMapper mapper = new ObjectMapper();
@@ -696,43 +697,44 @@ public class UsersCountApiSteps {
             return response;
         });
     }
-        public static Response getAllDirectoryItemsInVersionTwo(String nickDict, int httpStatusCode){
-            return step("Получить все элементы справочника в версии 2", () -> {
-                String url = String.format("%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V2_DICTIONARY_DTO.getUrl(), nickDict);
-                Response response = givenServiceUser()
-                        .get(url)
-                        .then()
-                        .extract()
-                        .response();
-                checkStatusCode(response.statusCode(), httpStatusCode);
-                return response;
-            });
-        }
+
+    public static Response getAllDirectoryItemsInVersionTwo(String nickDict, int httpStatusCode) {
+        return step("Получить все элементы справочника в версии 2", () -> {
+            String url = String.format("%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V2_DICTIONARY_DTO.getUrl(), nickDict);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 
 
-        public static Response getAllNsiControllerDirectoryEntries(String nickDict,int httpStatusCode){
-            return step("Получить все элементы справочника nsi-controller", () -> {
-                String url = String.format("%s/%s?deleted=true&expandLinksMode=DEEP", MDM_API_V1_NSI_DICT_ELEMENTS.getUrl(), nickDict);
-                Response response = givenServiceUser()
-                        .get(url)
-                        .then()
-                        .extract()
-                        .response();
-                checkStatusCode(response.statusCode(), httpStatusCode);
-                return response;
-            });
-        }
+    public static Response getAllNsiControllerDirectoryEntries(String nickDict, int httpStatusCode) {
+        return step("Получить все элементы справочника nsi-controller", () -> {
+            String url = String.format("%s/%s?deleted=true&expandLinksMode=DEEP", MDM_API_V1_NSI_DICT_ELEMENTS.getUrl(), nickDict);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 
-        public static void checkIfTheElementIsDeletedByCode(FilestoreData actualUserMessage, String expectedUserMessage){
-            step("Проверить, что элемент удалён по коду" + expectedUserMessage, () -> {
-                String actualUserMessagesValue = actualUserMessage.getUserMessages().toString();
-                assertThat(actualUserMessagesValue)
-                        .as("Ожидаемый код каталога - %s, фактический - %s", expectedUserMessage, actualUserMessagesValue)
-                        .isEqualTo(expectedUserMessage);
-            });
-        }
+    public static void checkIfTheElementIsDeletedByCode(FilestoreData actualUserMessage, String expectedUserMessage) {
+        step("Проверить, что элемент удалён по коду" + expectedUserMessage, () -> {
+            String actualUserMessagesValue = actualUserMessage.getUserMessages().toString();
+            assertThat(actualUserMessagesValue)
+                    .as("Ожидаемый код каталога - %s, фактический - %s", expectedUserMessage, actualUserMessagesValue)
+                    .isEqualTo(expectedUserMessage);
+        });
+    }
 
-    public static Response getCodeReferenceMetadata(String nickDict,int httpStatusCode){
+    public static Response getCodeReferenceMetadata(String nickDict, int httpStatusCode) {
         return step("Получить метаданные справочникa по коду", () -> {
             String url = String.format("%s/%s", MDM_API_V1_NSI_DICT_META_BY_NICK.getUrl(), nickDict);
             Response response = givenServiceUser()
@@ -744,7 +746,22 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getMetadataForCodeReferences(int httpStatusCode) {
+        return step("Получить метаданные справочников по кодам", () -> {
+            String url = String.format("%s", MDM_API_V1_NSI_DICT_META_BY_NICKS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
     }
+}
 
 
 
