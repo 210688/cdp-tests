@@ -158,11 +158,9 @@ public class ConstructorFormSteps {
                         .replace("{{objectVersion}}", objectVersion);
 
                 Response response = givenServiceUserCdpV2()
-                        .log().all()
                         .body(filledJson)
                         .put(url)
                         .then()
-                        .log().all()
                         .extract()
                         .response();
 
