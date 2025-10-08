@@ -731,6 +731,19 @@ public class UsersCountApiSteps {
                         .isEqualTo(expectedUserMessage);
             });
         }
+
+    public static Response getCodeReferenceMetadata(String nickDict,int httpStatusCode){
+        return step("Получить метаданные справочникa по коду", () -> {
+            String url = String.format("%s/%s", MDM_API_V1_NSI_DICT_META_BY_NICK.getUrl(), nickDict);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     }
 
 
