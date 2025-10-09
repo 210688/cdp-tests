@@ -8,6 +8,8 @@ import models.cdp.profileUser.UserAttributes;
 import models.cdp.roles.RoleModelItem;
 import models.cdp.solr.CoresAndTypes;
 import models.constructorForm.*;
+import models.constructorForm.ObjectExternalDicitonary.DictionaryStructure;
+import models.constructorForm.ObjectExternalDicitonary.ExternalDictionaryDTO;
 import models.constructorForm.objectForm.EntryDataSource;
 import models.constructorForm.objectForm.ServerModelResponse;
 import models.constructorForm.permissions.PermissionsDtoItem;
@@ -470,6 +472,96 @@ public class AssertionService {
                         .isNotNull()
                         .isEqualTo(expectedReportName);
             });
+
+            assertAll();
+        });
+    }
+
+    public static void checkMainExternalDictionaryFields(@Param(mode = HIDDEN) ExternalDictionaryDTO externalDictionaryResponse,
+                                                         String expectedName,
+                                                         String expectedCode,
+                                                         String expectedDictionaryType) {
+        step("Проверить структуру справочника", () -> {
+            softAssertions()
+                    .assertThat(externalDictionaryResponse)
+                    .as("Основная структура внешнего справочника")
+                    .isNotNull();
+
+            softAssertions()
+                    .assertThat(externalDictionaryResponse.getId())
+                    .as("ID справочника")
+                    .isPositive();
+
+            softAssertions()
+                    .assertThat(externalDictionaryResponse.getName())
+                    .as("Name справочника")
+                    .isNotNull()
+                    .isEqualTo(expectedName);
+
+            softAssertions()
+                    .assertThat(externalDictionaryResponse.getCode())
+                    .as("Code справочника")
+                    .isNotNull()
+                    .isEqualTo(expectedCode);
+
+            softAssertions()
+                    .assertThat(externalDictionaryResponse.getDictionaryType())
+                    .as("DictionaryType справочника")
+                    .isNotNull()
+                    .isEqualTo(expectedDictionaryType);
+
+            assertAll();
+        });
+    }
+
+
+
+    public static void checkDictionaryStructure(@Param(mode = HIDDEN) ExternalDictionaryDTO externalDictionaryResponse,
+                                                String expectedStructureName,
+                                                String expectedStructureCode,
+                                                String expectedStructureType) {
+
+        step("Проверить структуру справочника", () -> {
+            DictionaryStructure dictionaryStructure = externalDictionaryResponse.getDictionaryStructure();
+            softAssertions()
+                    .assertThat(dictionaryStructure)
+                    .as("DictionaryStructure")
+                    .isNotNull();
+
+            softAssertions()
+                    .assertThat(dictionaryStructure.getId())
+                    .as("ID структуры")
+                    .isPositive();
+
+            softAssertions()
+                    .assertThat(dictionaryStructure.getName())
+                    .as("Name структуры")
+                    .isNotNull()
+                    .isEqualTo(expectedStructureName);
+
+            softAssertions()
+                    .assertThat(dictionaryStructure.getCode())
+                    .as("Code структуры")
+                    .isNotNull()
+                    .isEqualTo(expectedStructureCode);
+
+            softAssertions()
+                    .assertThat(dictionaryStructure.getType())
+                    .as("Type структуры")
+                    .isNotNull()
+                    .isEqualTo(expectedStructureType);
+
+            softAssertions()
+                    .assertThat(dictionaryStructure.getAttributes())
+                    .as("Attributes")
+                    .isNotNull()
+                    .isNotEmpty();
+
+            softAssertions()
+                    .assertThat(dictionaryStructure.getIndexes())
+                    .as("Indexes")
+                    .isNotNull()
+                    .isEmpty();
 
             assertAll();
         });

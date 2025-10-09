@@ -57,6 +57,7 @@ public class DocumentValueProviderCF {
         prodCdpV2Values.put("MODEL_FORM_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectForm.json");
         prodCdpV2Values.put("MODEL_REPORT_SHABLON", "filesForTests/constructor_form/prod/modelObjectReport.json");
         prodCdpV2Values.put("MODEL_FORM_ADD_SOURCE", "filesForTests/constructor_form/prod/addSource.json");
+        prodCdpV2Values.put("MODEL_EXTERNAL_DICTIONARY_SHABLON", "filesForTests/constructor_form/prod/external_dictionary_base_shablon.json");
         prodCdpV2Values.put("ATTRIBUTE_SHABLON", "filesForTests/constructor_form/objectShablon/attributeShablon.json");
         prodCdpV2Values.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/prod/addConnectionExternalDictionaryShablon.json");
         prodCdpV2Values.put("USER_ROLES", "filesForTests/constructor_form/prod/user_roles_from_user.json");

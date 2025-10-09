@@ -7,8 +7,8 @@
   "discriminator": "ExternalDictionary",
   "dictionaryStructure": {
     "id": "{{dictId}}",
-    "name": "внешний справочник",
-    "code": "New_ExternalDictionary_6",
+    "name": "внешний справочник созданный в рамках автотестов",
+    "code": "ExternalDictionaryFromAutotest",
     "description": null,
     "type": "ExternalDictionary",
     "tableName": "User",
@@ -40,8 +40,8 @@
     "indexes": []
   },
   "id": "{{dictId}}",
-  "name": "внешний справочник",
-  "code": "New_ExternalDictionary_6",
+  "name": "внешний справочник созданный в рамках автотестов",
+  "code": "ExternalDictionaryFromAutotest",
   "author": null,
   "description": null,
   "dictionaryType": "ExternalDictionary",

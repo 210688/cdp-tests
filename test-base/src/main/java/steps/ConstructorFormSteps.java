@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.constructorForm.*;
+import models.constructorForm.ObjectExternalDicitonary.ExternalDictionaryDTO;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.objectForm.ServerModelResponse;
 import models.constructorForm.permissions.PermissionsDtoItem;
@@ -267,6 +268,18 @@ public class ConstructorFormSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(BackendErrorResponse.class);
+        });
+    }
+
+    public static ExternalDictionaryDTO getInfoExternalDictionary(int externalDictionaryId, int httpStatusCode) {
+        return step("Получить список добавленных объектов на форму", () -> {
+            String url = DICTIONARY_INFO_ENDPOINT.getUrlWithParams(externalDictionaryId);
+            Response response = givenServiceUserCdpV2()
+                    .get(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ExternalDictionaryDTO.class);
         });
     }
 

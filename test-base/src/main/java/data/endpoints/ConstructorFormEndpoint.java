@@ -85,6 +85,14 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "cards/api/ClientCards/GetObject?id=%s"
     )),
 
+    DICTIONARY_INFO_ENDPOINT(Map.of(
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "dictionaries/api/DictionaryModel/GetObject?dictionaryId=%d",
+            PRODCDPV2, "dictionaries/api/DictionaryModel/GetObject?dictionaryId=%d"
+    )),
+
     GET_INSTANCE_ID_ENDPOINT(Map.of(
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
@@ -334,6 +342,13 @@ public enum ConstructorFormEndpoint {
             throw new IllegalStateException("URL не определён для окружения: " + env);
         }
         return url;
+    }
+
+    /**
+     * Возвращает URL с подстановкой параметров (0, 1, 2 или больше)
+     */
+    public String getUrlWithParams(Object... params) {
+        return String.format(getUrl(), params); //TODO заменить все вызовы на новый метод в рефакторинг
     }
 
     /**

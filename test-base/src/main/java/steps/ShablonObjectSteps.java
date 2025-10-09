@@ -105,6 +105,7 @@ public class ShablonObjectSteps {
                                 .body(filledJson)
                                 .post(url)
                                 .then()
+                                .log().all()
                                 .extract()
                                 .response();
 
