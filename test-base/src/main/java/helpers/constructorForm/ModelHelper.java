@@ -2,17 +2,19 @@ package helpers.constructorForm;
 
 import api.steps.constructor_form.FormRegistry;
 import helpers.constructorForm.ObjectFactory.ObjectType;
+import models.constructorForm.FormSetupResult;
 import models.constructorForm.ObjectDto;
+import models.constructorForm.ReportSetupResult;
+import models.constructorForm.TestElementData;
+import models.constructorForm.attributes.Attribute;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
-import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
-import static steps.ShablonObjectSteps.createModelDictionary_new;
+import static steps.ShablonObjectSteps.createModelDictionaryAttributes;
 import static steps.ShablonObjectSteps.createModelReport;
 
 /**
@@ -24,7 +26,7 @@ public class ModelHelper {
     // =========================================================================
 
     /**
-     * Аттрибуты словаря по умолчанию 1
+     * Аттрибуты словаря по умолчанию
      */
     public static final List<String> DEFAULT_ATTRIBUTES = List.of("ID", "NAME", "ORD");
 
@@ -46,85 +48,47 @@ public class ModelHelper {
             2
     );
 
-    // =========================================================================
-    // ВНУТРЕННИЕ КЛАССЫ ДАННЫХ
-    // =========================================================================
-
-    /**
-     * Результат создания тестовой формы
-     */
-    public static class FormSetupResult {
-        private final int dictionaryId;
-        private final DictionaryModel dictionaryModel;
-
-        public FormSetupResult(int dictionaryId, DictionaryModel dictionaryModel) {
-            this.dictionaryId = dictionaryId;
-            this.dictionaryModel = dictionaryModel;
-        }
-
-        public int getDictionaryId() {
-            return dictionaryId;
-        }
-
-        public DictionaryModel getDictionaryModel() {
-            return dictionaryModel;
-        }
-    }
-
-    /**
-     * Данные тестового элемента словаря
-     */
-    public record TestElementData(int id, String name, int order) {
-
-        /**
-         * Преобразует данные тестового элемента в объект Element
-         */
-        public Element toElement() {
-            return new Element(Arrays.asList(id, name, order));
-        }
-    }
-
     /**
      * СОЗДАЕТ СЛОВАРЬ С ОЧИСТКОЙ - полная версия с выбором типа объекта
      * Используется для сложных тестов с кастомными элементами и атрибутами
      *
-     * @param formRegistry      реестр форм для регистрации
-     * @param withFileAttribute true - добавить файловый атрибут
-     * @param elementsData      кастомные элементы формы
-     * @param attributes        названия атрибутов (ID, NAME, DESCRIPTION и т.д.)
+     * @param formRegistry         реестр форм для регистрации
+     * @param elementsData         кастомные элементы формы
+     * @param attributes           названия атрибутов (ID, NAME, DESCRIPTION и т.д.)
+     * @param additionalAttributes дополнительные кастомные атрибуты
      */
     public static FormSetupResult setupTestDictionaryWithCleanup(
-            FormRegistry formRegistry, ObjectType objectType, boolean withFileAttribute,
-            List<TestElementData> elementsData, List<String> attributes) {
+            FormRegistry formRegistry, ObjectType objectType,
+            List<TestElementData> elementsData, List<String> attributes, Attribute... additionalAttributes) {
 
         validateAttributes(attributes);
 
         ObjectDto dto = createObject(objectType);
         int dictionaryId = dto.getId();
         formRegistry.register(dictionaryId);
-        return setupDictionaryInternal(dictionaryId, dto.getCode(), withFileAttribute,
-                elementsData, attributes);
+        return setupDictionaryInternal(dictionaryId, dto.getCode(),
+                elementsData, attributes, additionalAttributes);
     }
 
     /**
      * СОЗДАЕТ СЛОВАРЬ БЕЗ ОЧИСТКИ - полная версия
      * Используется для дебаг тестов с кастомными настройками
      *
-     * @param objectType        тип объекта словаря
-     * @param withFileAttribute true - добавить файловый атрибут
-     * @param elementsData      кастомные элементы словаря
-     * @paramattributes названия атрибутов (ID, NAME, DESCRIPTION и т.д.)
+     * @param objectType           тип объекта словаря
+     * @param elementsData         кастомные элементы словаря
+     * @param attributes           названия атрибутов (ID, NAME, DESCRIPTION и т.д.)
+     * @param additionalAttributes дополнительные кастомные атрибуты
      */
     public static FormSetupResult setupTestDictionaryWithoutCleanup(
-            ObjectType objectType, boolean withFileAttribute,
-            List<TestElementData> elementsData, List<String> attributes) {
+            ObjectType objectType, List<TestElementData> elementsData,
+            List<String> attributes, Attribute... additionalAttributes) {
 
         validateAttributes(attributes);
 
         ObjectDto dto = createObject(objectType);
         int dictionaryId = dto.getId();
-        return setupDictionaryInternal(dictionaryId, dto.getCode(), withFileAttribute,
-                elementsData, attributes);
+        return setupDictionaryInternal(dictionaryId, dto.getCode(),
+                elementsData, attributes, additionalAttributes);
     }
 
     /**
@@ -163,64 +127,33 @@ public class ModelHelper {
      * СОЗДАЕТ СЛОВАРЬ С ОЧИСТКОЙ - с элементами по умолчанию
      * Атрибуты обязательны - использовать DEFAULT_ATTRIBUTES или кастомные
      *
-     * @param attributes названия атрибутов обязательный параметр
+     * @param attributes           названия атрибутов обязательный параметр
+     * @param additionalAttributes дополнительные кастомные атрибуты
      */
     public static FormSetupResult setupTestDictionaryWithCleanup(
-            FormRegistry formRegistry, ObjectType objectType, boolean withFileAttribute, List<String> attributes) {
+            FormRegistry formRegistry, ObjectType objectType,
+            List<String> attributes, Attribute... additionalAttributes) {
 
         validateAttributes(attributes);
 
-        return setupTestDictionaryWithCleanup(formRegistry, objectType, withFileAttribute,
-                List.of(DEFAULT_ELEMENT_1, DEFAULT_ELEMENT_2), attributes);
+        return setupTestDictionaryWithCleanup(formRegistry, objectType,
+                List.of(DEFAULT_ELEMENT_1, DEFAULT_ELEMENT_2), attributes, additionalAttributes);
     }
 
     /**
      * СОЗДАЕТ СЛОВАРЬ БЕЗ ОЧИСТКИ - с элементами по умолчанию
      * Атрибуты обязательны - использовать DEFAULT_ATTRIBUTES или кастомные
      *
-     * @param attributes названия атрибутов обязательный параметр
+     * @param attributes           названия атрибутов обязательный параметр
+     * @param additionalAttributes дополнительные кастомные атрибуты
      */
     public static FormSetupResult setupTestDictionaryWithoutCleanup(
-            ObjectType objectType, boolean withFileAttribute, List<String> attributes) {
+            ObjectType objectType, List<String> attributes, Attribute... additionalAttributes) {
 
         validateAttributes(attributes);
 
-        return setupTestDictionaryWithoutCleanup(objectType, withFileAttribute,
-                List.of(DEFAULT_ELEMENT_1, DEFAULT_ELEMENT_2), attributes);
-    }
-
-    // =========================================================================
-    // ВЕРСИИ БЕЗ ФАЙЛОВОГО АТРИБУТА АТРИБУТЫ ОБЯЗАТЕЛЬНЫ
-    // =========================================================================
-
-    /**
-     * СОЗДАЕТ СЛОВАРЬ С ОЧИСТКОЙ - без файлового атрибута
-     * Атрибуты обязательны - использовать DEFAULT_ATTRIBUTES или кастомные
-     * Удобно когда файловые операции не тестируются
-     *
-     * @param attributes названия атрибутов обязательный параметр
-     */
-    public static FormSetupResult setupTestDictionaryWithCleanup(
-            FormRegistry formRegistry, ObjectType objectType, List<String> attributes) {
-
-        validateAttributes(attributes);
-
-        return setupTestDictionaryWithCleanup(formRegistry, objectType, false, attributes);
-    }
-
-    /**
-     * СОЗДАЕТ СЛОВАРЬ БЕЗ ОЧИСТКИ - без файлового атрибута
-     * Атрибуты обязательны - использовать DEFAULT_ATTRIBUTES или кастомные
-     * Удобно когда файловые операции не тестируются
-     *
-     * @param attributes названия атрибутов обязательный параметр
-     */
-    public static FormSetupResult setupTestDictionaryWithoutCleanup(
-            ObjectType objectType, List<String> attributes) {
-
-        validateAttributes(attributes);
-
-        return setupTestDictionaryWithoutCleanup(objectType, false, attributes);
+        return setupTestDictionaryWithoutCleanup(objectType,
+                List.of(DEFAULT_ELEMENT_1, DEFAULT_ELEMENT_2), attributes, additionalAttributes);
     }
 
     // =========================================================================
@@ -229,21 +162,67 @@ public class ModelHelper {
 
     /**
      * СОЗДАЕТ СЛОВАРЬ С ОЧИСТКОЙ - минимальная версия
-     * Использует элементы и атрибуты по умолчанию, без файлового атрибута
+     * Использует элементы и атрибуты по умолчанию
      * Идеально для простых базовых тестов
      */
     public static FormSetupResult setupTestDictionaryWithCleanup(FormRegistry formRegistry, ObjectType objectType) {
-        return setupTestDictionaryWithCleanup(formRegistry, objectType, false, DEFAULT_ATTRIBUTES);
+        return setupTestDictionaryWithCleanup(formRegistry, objectType, DEFAULT_ATTRIBUTES);
     }
 
     /**
      * СОЗДАЕТ СЛОВАРЬ БЕЗ ОЧИСТКИ - минимальная версия
-     * Использует элементы и атрибуты по умолчанию, без файлового атрибута
+     * Использует элементы и атрибуты по умолчанию
      * Идеально для простых базовых тестов
      */
     public static FormSetupResult setupTestDictionaryWithoutCleanup(ObjectType objectType) {
-        return setupTestDictionaryWithoutCleanup(objectType, false, DEFAULT_ATTRIBUTES);
+        return setupTestDictionaryWithoutCleanup(objectType, DEFAULT_ATTRIBUTES);
     }
+
+    // =========================================================================
+    // ВЕРСИИ БЕЗ ДОПОЛНИТЕЛЬНЫХ АТРИБУТОВ
+    // =========================================================================
+
+    /**
+     * Создает словарь с очисткой - без дополнительных атрибутов с кастомными данными в словаре
+     */
+    public static FormSetupResult setupTestDictionaryWithCleanup(
+            FormRegistry formRegistry, ObjectType objectType,
+            List<TestElementData> elementsData, List<String> attributes) {
+
+        return setupTestDictionaryWithCleanup(formRegistry,
+                objectType,
+                elementsData,
+                attributes,
+                new Attribute[0]);
+    }
+
+    /**
+     * Создает словарь с очисткой - без дополнительных атрибутов с кастомными данными в словаре
+     */
+    public static FormSetupResult setupTestDictionaryWithoutCleanup(
+            ObjectType objectType, List<TestElementData> elementsData, List<String> attributes) {
+
+        return setupTestDictionaryWithoutCleanup(objectType, elementsData, attributes, new Attribute[0]);
+    }
+
+    /**
+     * Создает словарь с очисткой - с элементами по умолчанию, без дополнительных атрибутов
+     */
+    public static FormSetupResult setupTestDictionaryWithCleanup(
+            FormRegistry formRegistry, ObjectType objectType, List<String> attributes) {
+
+        return setupTestDictionaryWithCleanup(formRegistry, objectType, attributes, new Attribute[0]);
+    }
+
+    /**
+     * Создает словарь без очистки - с элементами по умолчанию, без дополнительных атрибутов
+     */
+    public static FormSetupResult setupTestDictionaryWithoutCleanup(
+            ObjectType objectType, List<String> attributes) {
+
+        return setupTestDictionaryWithoutCleanup(objectType, attributes, new Attribute[0]);
+    }
+
 
     // =========================================================================
     // ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ
@@ -268,38 +247,17 @@ public class ModelHelper {
      * Внутренний метод создания форм
      */
     private static FormSetupResult setupDictionaryInternal(
-            int dictionaryId, String code, boolean withFileAttribute,
-            List<TestElementData> elementsData, List<String> attributes) {
+            int dictionaryId, String code, List<TestElementData> elementsData,
+            List<String> defaultAttributes, Attribute... additionalAttributes) {
 
-        createModelDictionary_new(String.valueOf(dictionaryId), code, withFileAttribute, 200);
+        createModelDictionaryAttributes(String.valueOf(dictionaryId), code,
+                200, additionalAttributes);
 
         List<Element> elements = elementsData.stream()
                 .map(TestElementData::toElement)
                 .collect(Collectors.toList());
 
-        DictionaryModel dictionaryElementData = new DictionaryModel(attributes, elements);
+        DictionaryModel dictionaryElementData = new DictionaryModel(defaultAttributes, elements);
         return new FormSetupResult(dictionaryId, dictionaryElementData);
     }
-
-    /**
-     * Внутренний метод создания отчета
-     */
-    public static class ReportSetupResult {
-        private final int reportId;
-        private final String reportCode;
-
-        public ReportSetupResult(int reportId, String reportCode) {
-            this.reportId = reportId;
-            this.reportCode = reportCode;
-        }
-
-        public int getReportId() {
-            return reportId;
-        }
-
-        public String getReportCode() {
-            return reportCode;
-        }
-    }
 }
-

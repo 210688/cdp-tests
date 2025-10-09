@@ -1,18 +1,18 @@
 import api.steps.constructor_form.FormRegistry;
-import helpers.constructorForm.ModelHelper.FormSetupResult;
-import helpers.constructorForm.ModelHelper.TestElementData;
-import helpers.constructorForm.ObjectFactory;
-import helpers.constructorForm.ObjectFactory.ObjectType;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.constructorForm.FormSetupResult;
 import models.constructorForm.ObjectDto;
+import models.constructorForm.TestElementData;
 import models.dictionary.DictionaryModel;
+import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
@@ -130,7 +130,6 @@ public class CreateDictionaryTests {
         FormSetupResult result = setupTestDictionaryWithCleanup(
                 formRegistry,
                 DICTIONARY,
-                false,
                 customElements,
                 DEFAULT_ATTRIBUTES
         );

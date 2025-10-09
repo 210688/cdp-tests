@@ -1,9 +1,9 @@
 import helpers.constructorForm.ModelHelper;
-import helpers.constructorForm.ModelHelper.FormSetupResult;
 import helpers.junit.annotations.Component;
 import io.qameta.allure.*;
 import models.builders.CellPayloadBuilder;
 import models.constructorForm.FileUploadResult;
+import models.constructorForm.FormSetupResult;
 import models.dictionary.CellPayload;
 import models.dictionary.DictionaryModel;
 import models.dictionary.FileStructura.PivotInstanceDataDto;
@@ -50,7 +50,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_TXT, EXPECTED_FILE_SIZE, "txt");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.txt";
 
-        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, true, DEFAULT_ATTRIBUTES);
+        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, DEFAULT_ATTRIBUTES); //TODO надо создать файл аттрибут
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -95,7 +95,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_XML, EXPECTED_FILE_SIZE, "xml");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.xml";
 
-        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, true, DEFAULT_ATTRIBUTES);
+        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, DEFAULT_ATTRIBUTES);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 

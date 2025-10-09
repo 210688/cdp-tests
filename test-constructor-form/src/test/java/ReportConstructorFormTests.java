@@ -1,13 +1,15 @@
 import api.steps.constructor_form.FormRegistry;
 import api.steps.constructor_form.ObjectSteps;
 import helpers.constructorForm.ModelHelper;
-import helpers.constructorForm.ModelHelper.FormSetupResult;
-import helpers.constructorForm.ModelHelper.ReportSetupResult;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.constructorForm.FormSetupResult;
 import models.constructorForm.ObjectDto;
+import models.constructorForm.ReportSetupResult;
+import models.constructorForm.TestElementData;
+import models.constructorForm.attributes.Attribute;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.dictionary.DictionaryModel;
@@ -16,6 +18,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
@@ -93,7 +96,7 @@ public class ReportConstructorFormTests {
                         "Тестовый элемент для проверки вырезания строки из справочника",
                         1)
         );
-        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY, false, customElements, DEFAULT_ATTRIBUTES);
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY, customElements, DEFAULT_ATTRIBUTES);
         setupDictionaryData(result);
         ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, result.getDictionaryId());
         int reportId = persistentReport.getReportId();
@@ -119,7 +122,7 @@ public class ReportConstructorFormTests {
                 new TestElementData(3, "Тестовый элемент для проверки удаления 3", 3)
         );
 
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY, false, customElements, DEFAULT_ATTRIBUTES);
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY, customElements, DEFAULT_ATTRIBUTES);
         setupDictionaryData(result);
 
         String pivotInstanceGuid = getPivotInstanceIdFormCF(valueOf(result.getDictionaryId()), 200);
@@ -135,5 +138,27 @@ public class ReportConstructorFormTests {
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
         addElementToDictionary(valueOf(dictionaryId), model, 200);
+    }
+
+    @Test
+    void DeleteRowInRepot() {
+        List<TestElementData> customElements = List.of(
+                new TestElementData(1, "Тестовый элемент для проверки удаления 1", 1),
+                new TestElementData(2, "Тестовый элемент для проверки удаления 2", 2),
+                new TestElementData(3, "Тестовый элемент для проверки удаления 3", 3)
+        );
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY,
+                customElements,
+                DEFAULT_ATTRIBUTES,
+                Attribute.builder()
+                        .id(20)
+                        .code("FILE")
+                        .name("Файл")
+                        .dataType("FileLink")
+                        .type("Custom")
+                        .isNullable(false)
+                        .build()
+        );
+        setupDictionaryData(result);
     }
 }
