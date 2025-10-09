@@ -212,7 +212,7 @@ public class ConstructorFormSteps {
     public static List<PermissionsDtoItem> getUserAccessRightToTheObject(String formId, int httpStatusCode) {
         return step("Получить права доступа пользователя по идентификатору объекта.", () -> {
             Response response = givenServiceUserCdpV2()
-                    .get(GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID.getUrlWithValue(formId))
+                    .get(GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID.getUrlWithParams(formId))
                     .then()
                     .extract().response();
 

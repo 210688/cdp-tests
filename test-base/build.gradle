@@ -89,8 +89,8 @@ tasks.withType(Test) {
         //System.setProperty("environment", "stage")
         //System.setProperty("environment", "prod")
         //System.setProperty("environment", "preprod")
-       //System.setProperty("environment", "preprodCdpV2")
-        System.setProperty("environment", "prodCdpV2")
+       System.setProperty("environment", "preprodCdpV2")
+        //System.setProperty("environment", "prodCdpV2")
     }
 
     systemProperties(System.getProperties())
