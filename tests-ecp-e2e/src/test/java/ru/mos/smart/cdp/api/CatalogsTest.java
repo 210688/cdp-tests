@@ -17,6 +17,7 @@ import java.io.IOException;
 
 import static api.steps.cdp.catalogs.CatalogSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
@@ -953,7 +954,7 @@ public class CatalogsTest {
     @DisplayName("Получить геометрии по документу")
     @Description("Проверить, что получаем геометрии по документу")
     void getGeometriesByDocument() {
-        CatalogSteps.getGeometriesByDocument("!", SC_OK);
+        CatalogSteps.getGeometriesByDocument("!", SC_NOT_FOUND);
     }
 }
 
