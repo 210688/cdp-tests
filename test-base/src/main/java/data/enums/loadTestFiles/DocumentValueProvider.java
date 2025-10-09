@@ -448,6 +448,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID", "361deada-c616-410f-a325-9d2a2842c482");
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog_publish_doc_id/stage/response.json");
         stageValues.put("MDM_API_V1_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary/stage/response.json");
+        stageValues.put("SIGN_PROFILE", "false");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -877,6 +878,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID", "c1466682-ae24-4ea4-a99f-c40c19939ad9");
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog_publish_doc_id/preprod/response.json");
         preProdValues.put("MDM_API_V1_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary/preprod/response.json");
+        preProdValues.put("SIGN_PROFILE", "true");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -971,7 +973,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKID", "filesForTests/addresses/request_wkid/request.json");
         prodValues.put("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKID", "filesForTests/addresses/request_wkid/response/response.json");
         prodValues.put("ORGPROFILE_CRUD_PATCH_ID_REQUEST", "filesForTests/orgprofile/crud_patch_id/request/request.json");
-        prodValues.put("ORGPROFILE_CRUD_PATCH_ID", "97f06e4d-3c5e-4121-be06-ae2b08fe8a4c");
+        prodValues.put("ORGPROFILE_CRUD_PATCH_ID", "5603d1a5-70f5-4283-8d6a-2ee25f2a85cb");
         prodValues.put("ORGPROFILE_CRUD_PATCH_ID_RESPONSE", "filesForTests/orgprofile/crud_patch_id/response/prod/response.json");
         prodValues.put("ORGPROFILE_CRUD_PATCH_ID_REQUEST_PARENTCODE", "filesForTests/orgprofile/crud_patch_id/request_parentcode/request.json");
         prodValues.put("ORGPROFILE_CRUD_PATCH_ID_RESPONSE_PARENTCODE", "filesForTests/orgprofile/crud_patch_id/response_parentcode/prod/response.json");
@@ -1212,7 +1214,7 @@ public class DocumentValueProvider {
         prodValues.put("ACCESS_CRUD_FETCH_RESPONSE", "filesForTests/access/access_crud_fetch/response/prod/response.json");
         prodValues.put("ACCESS_CRUD_FETCH_REQUEST", "filesForTests/access/access_crud_fetch/request/prod/request.json");
         prodValues.put("ORGPROFILE_LOG_DOC_ID_RESPONSE", "filesForTests/orgprofile/orgprofile_log_id/prod/response.json");
-        prodValues.put("ORGPROFILE_LOG_ID", "3a2645c3-87a3-4274-ac9e-45d9cf37347e");
+        prodValues.put("ORGPROFILE_LOG_ID", "90f1d5e7-331e-43eb-aba2-be6ec6fa2b17");
         prodValues.put("USERPROFILE_BY_LOGIN_RESPONSE", "filesForTests/userprofile/userprofile_by_login/prod/response.json");
         prodValues.put("ACCESS_CRUD_FETCH_ID", "3c8fb959-3da2-4aa4-b4dc-61d2db588344");
         prodValues.put("ACCESS_CRUD_FETCH_ID_RESPONSE", "filesForTests/access/access_crud_fetch_id/prod/response.json");
@@ -1268,6 +1270,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID", "9d66d7b6-e868-405f-b835-76bc76488d25");
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog_publish_doc_id/prod/response.json");
         prodValues.put("MDM_API_V1_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary/prod/response.json");
+        prodValues.put("SIGN_PROFILE", "false");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

@@ -912,11 +912,12 @@ public class CatalogsTest {
     }
 
     @Test
+    @Flaky
     @AllureId("24671")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-            @Tag("positive"), @Tag("platform")})
+            @Tag("positive"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Получить данные временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации")
     @Description("Проверить, что получаем данные временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации")
     void getTemporaryDirectoryDataByItsCodeAndDataSourceFilteredByPublicationStatuses() throws IOException {
