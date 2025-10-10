@@ -40,7 +40,8 @@ public class DssSignTests {
     void getUserDataFromSignProfile() {
         DssSignProfile profile = getSignUser(SC_OK);
         checkUsernameInDssSignProfile(profile, "serviceuser_autotest");
-        checkDssEnabledInDssSignProfile(profile, true);
+        boolean expectedFlag = Boolean.parseBoolean(getDocumentValue("SIGN_PROFILE"));
+        checkDssEnabledInDssSignProfile(profile, expectedFlag);
     }
 
     @Test

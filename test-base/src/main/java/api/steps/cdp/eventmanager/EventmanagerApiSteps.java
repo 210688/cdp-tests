@@ -128,6 +128,7 @@ public class EventmanagerApiSteps {
                     .body(subscriptionId)
                     .put(EVENTMANAGER_ARCHIVESUBSCRIPTIONS.getUrl() + subscriptionId)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

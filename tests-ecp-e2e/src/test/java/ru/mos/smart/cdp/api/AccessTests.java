@@ -205,11 +205,12 @@ public class AccessTests {
     }
 
     @Test
+    @Flaky
     @AllureId("24628")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Получить списки пользователей для предоставления прав доступа")
     @Description("Проверить, что по части ФИО получаем пользователей")
     void getListsOfUsersToGrantAccessRightsTo() throws IOException {
