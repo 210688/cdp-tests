@@ -46,6 +46,7 @@ public enum CatalogsEndpoint {
     CATALOGS_DATA_BUFF_CATALOG("catalogs/databuff/catalog/"),
     CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID("catalogs/databuff/catalog/"),
     CATALOGS_GEO_FIND("catalogs/geo/find?catalogEntryId=!"),
+    CATALOGS_PUBLISH("catalogs/publish/"),
     CATALOGS_CRUD_FETCH("catalogs/crud/fetch/"),
     CATALOGS_DATA_BUFF_PUBLISH("catalogs/databuff/publishProcesses/"),
     CATALOGS_SCHEMA_JSON_REPRESENTATION("/catalogs/schema/jsonRepresentationByDocType/");

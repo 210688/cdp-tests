@@ -956,6 +956,20 @@ public class CatalogsTest {
     void getGeometriesByDocument() {
         CatalogSteps.getGeometriesByDocument("!", SC_OK);
     }
+
+    @Test
+    @AllureId("24797")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить информацию по процессам публикации")
+    @Description("Проверить, что получаем информацию по процессам публикации")
+    void getInformationOnPublishingProcesses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_PUBLISH_RESPONSE"));
+        Response response = CatalogSteps.getInformationOnPublishingProcesses(getDocumentValue("CATALOGS_PUBLISH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию по процессам публикации", expectedResponse, response);
+    }
 }
 
 

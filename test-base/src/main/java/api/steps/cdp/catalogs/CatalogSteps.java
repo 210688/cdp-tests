@@ -887,4 +887,17 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getInformationOnPublishingProcesses(String id, int httpStatusCode) {
+        return step("Получить информацию по процессам публикации", () -> {
+            String url = String.format("%s/%s/", CATALOGS_PUBLISH.getUrl(), id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
