@@ -6,6 +6,8 @@ import java.io.File;
 import java.nio.file.Files;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.DsssignEndpoint.DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION;
+import static data.endpoints.Endpoints.MSGLOG_EVENT_EVENT_ID;
 import static data.endpoints.Endpoints.MSGLOG_EVENT_FIND_EVENTS;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -24,6 +26,19 @@ public class MsgLogSteps {
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
            return response;
+        });
+    }
+
+    public static Response getOneEvent(String eventId, int httpStatusCode) {
+        return step("Получить одно событие", () -> {
+            String url = String.format("%s/%s/", MSGLOG_EVENT_EVENT_ID.getUrl(), eventId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 }

@@ -454,6 +454,8 @@ public class DocumentValueProvider {
         stageValues.put("SIGN_PROFILE", "false");
         stageValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_ID", "7");
         stageValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_sign/stage/response.json");
+        stageValues.put("MSGLOG_EVENT_EVENT_ID", "9dfebc37-f62d-4262-bc72-f845cbcb458a");
+        stageValues.put("MSGLOG_EVENT_EVENT_RESPONSE", "filesForTests/msglog/msglog_event_event_id/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -889,6 +891,8 @@ public class DocumentValueProvider {
         preProdValues.put("SIGN_PROFILE", "true");
         preProdValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_ID", "7");
         preProdValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_sign/preprod/response.json");
+        preProdValues.put("MSGLOG_EVENT_EVENT_ID", "ca7e39fd-3156-4a94-98cb-d2ce4531463d");
+        preProdValues.put("MSGLOG_EVENT_EVENT_RESPONSE", "filesForTests/msglog/msglog_event_event_id/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1286,6 +1290,8 @@ public class DocumentValueProvider {
         prodValues.put("SIGN_PROFILE", "false");
         prodValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_ID", "2");
         prodValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_sign/prod/response.json");
+        prodValues.put("MSGLOG_EVENT_EVENT_ID", "1f36d3f7-1383-484d-b017-921c1de6fb6b");
+        prodValues.put("MSGLOG_EVENT_EVENT_RESPONSE", "filesForTests/msglog/msglog_event_event_id/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

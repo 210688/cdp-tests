@@ -35,4 +35,18 @@ public class MsgLogTests {
         checkJsonEquality("Получить через поиск сообщения заданного типа \"REQUEST_PGU\" по узлам JSON \"json_data\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("25345")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("msglog"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить одно событие")
+    @Description("Проверить, что получаем одно событие")
+    void getOneEvent() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MSGLOG_EVENT_EVENT_RESPONSE"));
+        Response response = MsgLogSteps.getOneEvent(getDocumentValue("MSGLOG_EVENT_EVENT_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем одно событие",
+                expectedResponse, response);
+    }
 }
