@@ -47,7 +47,6 @@ public class PermissionsAndDeniedTests {
         List<PermissionsDtoItem> responseItems = getUserAccessRightToTheObject(String.valueOf(dictionaryId), 200);
         checkContainsPermission(responseItems, "cdp_autotest", "Read");
         //deleteAllAccessToObject(String.valueOf(dictionaryId), 200);
-
     }
 }
 
