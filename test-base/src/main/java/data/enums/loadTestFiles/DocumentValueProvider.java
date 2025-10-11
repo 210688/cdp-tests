@@ -447,6 +447,7 @@ public class DocumentValueProvider {
         stageValues.put("SIGN_PROFILE", "false");
         stageValues.put("SMEV_REQUESTS_STATUS_ID", "5018c4d6-ccf9-4cc5-bac8-c3d33b070097");
         stageValues.put("SMEV_REQUESTS_STATUS_RESPONSE", "filesForTests/smev/smev_requests_status/stage/response.json");
+        stageValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:2:162657");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -875,6 +876,7 @@ public class DocumentValueProvider {
         preProdValues.put("SIGN_PROFILE", "true");
         preProdValues.put("SMEV_REQUESTS_STATUS_ID", "72b2ce10-9605-4c4d-997e-edd4e7e2ab4f");
         preProdValues.put("SMEV_REQUESTS_STATUS_RESPONSE", "filesForTests/smev/smev_requests_status/preprod/response.json");
+        preProdValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:1:135008");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1265,6 +1267,7 @@ public class DocumentValueProvider {
         prodValues.put("SIGN_PROFILE", "false");
         prodValues.put("SMEV_REQUESTS_STATUS_ID", "4d0a2951-c22d-4393-a4c2-116a4fdb46dd");
         prodValues.put("SMEV_REQUESTS_STATUS_RESPONSE", "filesForTests/smev/smev_requests_status/prod/response.json");
+        prodValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:1:150008");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

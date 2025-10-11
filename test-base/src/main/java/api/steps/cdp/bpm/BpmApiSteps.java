@@ -260,4 +260,17 @@ public class BpmApiSteps {
             return response;
         });
     }
+
+    public static Response getDescriptionOfBpTasksById(String processDefinitionId, int httpStatusCode) {
+        return step("Получить описание задач БП по идентификатору", () -> {
+            String url = String.format("%s%s/allTasksDefinition", BPM_DEFINITIONS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
