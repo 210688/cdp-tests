@@ -225,4 +225,26 @@ public class EtpSteps {
             return response;
         });
     }
+
+    public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
+            String url = String.format("%s%s/", ETP_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkTheNumberOfDocumentsOfTheSpecifiedType(Response response, String expectedValue) {
+        step("Проверить получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должно приходить числовое значение")
+                    .isEqualTo(expectedValue);
+        });
+    }
 }
