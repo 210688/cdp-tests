@@ -214,6 +214,7 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID.getUrlWithParams(formId))
                     .then()
+                    .log().all()
                     .extract().response();
 
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -225,8 +226,22 @@ public class ConstructorFormSteps {
         step("Добавить тестового пользователя с доступом на чтение в тестовый справочник", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
-                    .post(ADD_PERMISSIONS_SUBJECT_ENDPOINT.getUrl())
+                    .post(ADD_PERMISSIONS_SUBJECT.getUrl())
                     .then()
+                    .extract().response();
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response revokeSubjectsPermission(List<PermissionsDtoItem> payload, int httpStatusCode) {
+       return step("Отозвать права доступа на объект", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .body(payload)
+                    .post(REVOKE_SUBJECT_PERMISSIONS.getUrl())
+                    .then()
+                    .log().all()
                     .extract().response();
 
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -237,7 +252,7 @@ public class ConstructorFormSteps {
     public static void deleteAllAccessToObject(String formId, int httpStatusCode) {
         step("Удалить все права доступа объекта репозитория.", () -> {
             Response response = givenServiceUserCdpV2()
-                    .delete(DELETE_ALL_PERMISSIONS_SUBJECT_ENDPOINT.getUrlWithValue(formId))
+                    .delete(DELETE_ALL_PERMISSIONS_SUBJECT.getUrlWithValue(formId))
                     .then()
                     .extract().response();
 

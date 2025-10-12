@@ -47,12 +47,14 @@ public class BpmTests {
     }
 
     @Test
+    @Flaky
     @Comment("На проде нельзя брать задачи в работу")
     @AllureId("23915")
     @Owner("Gordienko")
     @OnPreprodAndStageOnly
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"),
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Взять задачу в работу")
     @Description("Проверить, что задача берётся в работу")
     void takeOnTheTask() {

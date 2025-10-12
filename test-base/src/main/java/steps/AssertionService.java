@@ -171,6 +171,21 @@ public class AssertionService {
         });
     }
 
+    public static void checkPermissionsEmpty(List<PermissionsDtoItem> items) {
+        step("Проверить, что список прав доступа пуст", () -> {
+            assertThat(items)
+                    .overridingErrorMessage("Ожидался пустой список разрешений, но получен список с %d элементами", items.size())
+                    .isEmpty();
+        });
+    }
+
+    public static void checkMessage(Response response, String expectedMessage) {
+        String actualMessage = response.jsonPath().getString("Message");
+        assertThat(actualMessage)
+                .as("Проверка сообщения отсутствия прав доступа у пользователя на объект")
+                .isEqualTo(expectedMessage);
+    }
+
     public static void checkResponseIsTrue(Response response) {
         step("Проверить, что ответ содержит true", () -> {
             boolean responseValue = response.getBody().jsonPath().getBoolean(".");

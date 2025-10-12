@@ -213,7 +213,7 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "repository/api/SubjectsPermissions/GetSubjectPermissionsByMetaObjectId?metaObjectId=%s"
     )),
 
-    ADD_PERMISSIONS_SUBJECT_ENDPOINT(Map.of(
+    ADD_PERMISSIONS_SUBJECT(Map.of(
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
             PROD, "prod/values/%s",
@@ -221,7 +221,15 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "repository/api/SubjectsPermissions/AddSubjectsPermissions"
     )),
 
-    DELETE_ALL_PERMISSIONS_SUBJECT_ENDPOINT(Map.of(
+    REVOKE_SUBJECT_PERMISSIONS(Map.of(
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "repository/api/SubjectsPermissions/RevokeSubjectsPermissions",
+            PRODCDPV2, "repository/api/SubjectsPermissions/RevokeSubjectsPermissions"
+    )),
+
+    DELETE_ALL_PERMISSIONS_SUBJECT(Map.of(
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
             PROD, "prod/values/%s",

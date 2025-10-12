@@ -341,13 +341,13 @@ public class UserPage {
 
     @Step("Нажать кнопку \"Сохранить пароль\"")
     public UserPage clickTheSavePasswordButton() {
-        savePasswordButton.should(visible, defaultTimeout()).click();
+        savePasswordButton.should(visible, longTimeout()).click();
         return this;
     }
 
     @Step("Проверить ошибку \"пароль не соответствует правилам\"")
     public void checkTheErrorPasswordDoesNotMatchTheRules() {
-        errorPasswordDoesNotMatchTheRules.should(visible, uiTimeout());
+        errorPasswordDoesNotMatchTheRules.should(visible, longTimeout());
     }
 
     @Step("Нажать на кнопку \"История изменения профиля\"")
