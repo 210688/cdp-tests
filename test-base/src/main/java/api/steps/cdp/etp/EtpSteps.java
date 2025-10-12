@@ -242,7 +242,7 @@ public class EtpSteps {
     }
 
     public static void checkTheNumberOfDocumentsOfTheSpecifiedType(Response response) {
-        step("Проверить получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
+        step("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
             Assertions.assertThat(response)
                     .as("В ответе должно приходить числовое значение")
                     .isNotNull();
