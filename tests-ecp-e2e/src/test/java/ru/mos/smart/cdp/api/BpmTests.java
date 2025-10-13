@@ -225,6 +225,21 @@ public class BpmTests {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
         Response response = BpmApiSteps.getDescriptionOfTheStartEventAndUserTasksOfTheBpById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
         checkJsonEquality("Проверить, что получаем описание стартового события и пользовательских задач БП по идентификатору",
-                expectedResponse,  response);
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24176")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить описание стартового события БП по идентификатору")
+    @Description("Проверить, что получаем описание стартового события БП по идентификатору")
+    void getTheDescriptionOfTheBpStartEventByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
+        Response response = BpmApiSteps.getTheDescriptionOfTheBpStartEventByIdentifier(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем описание стартового события БП по идентификатору",
+                expectedResponse, response);
     }
 }
