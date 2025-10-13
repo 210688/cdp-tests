@@ -1,0 +1,133 @@
+{
+  "cardSourceId": null,
+  "serverModel": {
+    "id": 0,
+    "name": null,
+    "description": null,
+    "title": null,
+    "uiSources": [],
+    "entryDataSources": [
+      {
+        "dictionaryId": "{{dictId}}",
+        "hierarchyId": null,
+        "defaultValue": [],
+        "defaultValueExpressionId": null,
+        "parameterId": null,
+        "dictionarySourceSelectionMode": "None",
+        "dataSourceAttributesAdditionsSettings": [],
+        "externalFileStorageUrl": null,
+        "filePrefix": null,
+        "discriminator": "DictionaryDataSource",
+        "id": 1,
+        "name": "Справочник для добавления на форму",
+        "isReadOnly": false,
+        "dataEditRuleIds": [],
+        "beforeSaveDataActions": [],
+        "afterSaveDataActions": []
+      },
+      {
+        "pivotId": "{{reportId}}",
+        "parameters": [],
+        "focusOnFirstCell": true,
+        "discriminator": "PivotDataSource",
+        "id": 2,
+        "name": "Отчёт для добавления на форму",
+        "isReadOnly": false,
+        "dataEditRuleIds": [],
+        "beforeSaveDataActions": [],
+        "afterSaveDataActions": []
+      }
+    ],
+    "parameters": [],
+    "binaryConditionsRules": [],
+    "submitValidateRules": [],
+    "expressions": [],
+    "controlsValueCalculateRules": [],
+    "actions": [],
+    "conditionActionIdsOnOpen": [],
+    "actionIdsOnOpen": [],
+    "conditionalActions": [],
+    "selectionSets": [],
+    "reportTemplates": [],
+    "featureFlags": {
+      "enableLog": null,
+      "newDictionaryElementsWithRealId": null
+    }
+  },
+  "data": [],
+  "options": {
+    "breakpoints": [
+      {
+        "id": 1,
+        "value": 480,
+        "name": "Телефон. Портретный",
+        "localizedText": {
+          "items": [
+            {
+              "language": "ru",
+              "value": "Телефон. Портретный"
+            }
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "value": 640,
+        "name": "Телефон. Ландшафтный",
+        "localizedText": {
+          "items": [
+            {
+              "language": "ru",
+              "value": "Телефон. Ландшафтный"
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "value": 960,
+        "name": "Планшет. Портретный",
+        "localizedText": {
+          "items": [
+            {
+              "language": "ru",
+              "value": "Планшет. Портретный"
+            }
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "value": 1024,
+        "name": "Планшет. Ландшафтный",
+        "localizedText": {
+          "items": [
+            {
+              "language": "ru",
+              "value": "Планшет. Ландшафтный"
+            }
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "value": 1200,
+        "name": "Ноутбук",
+        "localizedText": {
+          "items": [
+            {
+              "language": "ru",
+              "value": "Ноутбук"
+            }
+          ]
+        }
+      }
+    ],
+    "isContainer": true,
+    "fullScreen": false,
+    "properties": {
+      "shrink": false
+    }
+  },
+  "objectVersion": "{{objectVersion}}"
+}

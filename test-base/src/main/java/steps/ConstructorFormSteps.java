@@ -4,11 +4,11 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.constructorForm.*;
+import models.constructorForm.ObjectExternalDicitonary.ExternalDictionaryDTO;
 import models.constructorForm.indicator.ColumnData;
+import models.constructorForm.objectForm.ServerModelResponse;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
-import models.dictionary.CellFileData;
-import models.dictionary.CellPayload;
 import models.dictionary.DictionaryModel;
 import models.dictionary.FileStructura.PivotInstanceDataDto;
 import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
@@ -22,7 +22,6 @@ import java.util.*;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
-import static data.enums.ConstructorFormEnvironmentIds.getId;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -76,7 +75,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(USER_INFO_ENDPOINT.getUrl())
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(UserInfo.class);
@@ -134,12 +132,35 @@ public class ConstructorFormSteps {
                 String filledJson = template
                         .replace("{{code}}", code)
                         .replace("{{dictId}}", dictId);
-
-                ObjectMapper mapper = new ObjectMapper();
-                JsonNode jsonNode = mapper.readTree(filledJson);
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
                         .post(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+
+    public static void saveModelFormAddFromDictionaryAndReport(String formId, String dictId, String reportId, String objectVersion, int httpStatusCode) {
+        step("Сохранить изменение модели с добавленным справочником и отчетом ", () -> {
+            try {
+                String url = ADD_SOURCE_TO_FORM.getUrlWithValue(formId);
+                String template = readStringFromFile(getDocumentValueCF("MODEL_FORM_ADD_SOURCE"));
+                String filledJson = template
+                        .replace("{{dictId}}", dictId)
+                        .replace("{{reportId}}", reportId)
+                        .replace("{{objectVersion}}", objectVersion);
+
+                Response response = givenServiceUserCdpV2()
+                        .body(filledJson)
+                        .put(url)
                         .then()
                         .extract()
                         .response();
@@ -191,8 +212,9 @@ public class ConstructorFormSteps {
     public static List<PermissionsDtoItem> getUserAccessRightToTheObject(String formId, int httpStatusCode) {
         return step("Получить права доступа пользователя по идентификатору объекта.", () -> {
             Response response = givenServiceUserCdpV2()
-                    .get(GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID.getUrlWithValue(formId))
+                    .get(GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID.getUrlWithParams(formId))
                     .then()
+                    .log().all()
                     .extract().response();
 
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -204,8 +226,22 @@ public class ConstructorFormSteps {
         step("Добавить тестового пользователя с доступом на чтение в тестовый справочник", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
-                    .post(ADD_PERMISSIONS_SUBJECT_ENDPOINT.getUrl())
+                    .post(ADD_PERMISSIONS_SUBJECT.getUrl())
                     .then()
+                    .extract().response();
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response revokeSubjectsPermission(List<PermissionsDtoItem> payload, int httpStatusCode) {
+       return step("Отозвать права доступа на объект", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .body(payload)
+                    .post(REVOKE_SUBJECT_PERMISSIONS.getUrl())
+                    .then()
+                    .log().all()
                     .extract().response();
 
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -216,7 +252,7 @@ public class ConstructorFormSteps {
     public static void deleteAllAccessToObject(String formId, int httpStatusCode) {
         step("Удалить все права доступа объекта репозитория.", () -> {
             Response response = givenServiceUserCdpV2()
-                    .delete(DELETE_ALL_PERMISSIONS_SUBJECT_ENDPOINT.getUrlWithValue(formId))
+                    .delete(DELETE_ALL_PERMISSIONS_SUBJECT.getUrlWithValue(formId))
                     .then()
                     .extract().response();
 
@@ -250,22 +286,30 @@ public class ConstructorFormSteps {
         });
     }
 
-/*    public static void addElementToReportForm(String reportId, int httpStatusCode) {
-         step(format("Добавить элемент в отчет %s", reportId), () -> {
-
-            String url = ADD_ROWS.getUrlWithValue(reportId);
-
+    public static ExternalDictionaryDTO getInfoExternalDictionary(int externalDictionaryId, int httpStatusCode) {
+        return step("Получить список добавленных объектов на форму", () -> {
+            String url = DICTIONARY_INFO_ENDPOINT.getUrlWithParams(externalDictionaryId);
             Response response = givenServiceUserCdpV2()
-                    .body(elementsAttribute)
-                    .post(url)
+                    .get(url)
                     .then()
-                    .extract()
-                    .response();
+                    .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ExternalDictionaryDTO.class);
         });
-    }*/
+    }
 
-    ///engine/api/PivotInstance/AddRows?pivotInstanceGuid={{pivotInstance}}&position=BelowRow
+    public static ServerModelResponse getListObjectForm(String formId, int httpStatusCode) {
+        return step("Получить список добавленных объектов на форму", () -> {
+            String url = GEt_OBJECT_ID_ENDPOINT.getUrlWithValue(formId);
+            Response response = givenServiceUserCdpV2()
+                    .get(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ServerModelResponse.class);
+        });
+    }
+
 
     public static void deleteElementInDictionary(String dictionaryId, int httpStatusCode) {
         String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
@@ -285,7 +329,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -295,14 +338,14 @@ public class ConstructorFormSteps {
 
     public static Response savePivotChanges(String pivotInstanceGuid, int httpStatusCode) {
         String url = SAVE_PIVOT_INSTANCE.getUrlWithValue(pivotInstanceGuid);
-       return step("Сохранить изменения объекта после внесения изменений", () -> {
+        return step("Сохранить изменения объекта после внесения изменений", () -> {
             Response response = givenServiceUserCdpV2()
                     .post(url)
                     .then()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-           return response;
+            return response;
         });
     }
 
@@ -332,10 +375,8 @@ public class ConstructorFormSteps {
         return step("Отправить запрос на заполнение факта Строка", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
-                    .log().body()
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -529,11 +570,25 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(PivotInstanceDataDto.class);
+        });
+    }
+
+    public static SourceResponse saveModelFormGetObjectVersionId(String formId, SourceResponse objectVersion, int httpStatusCode) {
+       return step("Сохранить модель для получения 'objectVersion'", () -> {
+            String url = SAVE_OBJECT_MODEL_FORM.getUrlWithValue(formId);
+            Response response = givenServiceUserCdpV2()
+                    .body(objectVersion)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(SourceResponse.class);
         });
     }
 
@@ -581,16 +636,4 @@ public class ConstructorFormSteps {
     public ObjectDto createGraph(ObjectDto graph) {
         return createFormData("Создать граф", graph);
     }
-
-    /*    public static void getObjectVersionFormModel(String formId) {
-        step("Получить версию objectVersion", () -> {
-            Response response = givenServiceUserCdpV2()
-                    .get(GEt_OBJECT_ID_ENDPOINT.getUrlNewValue(formId))
-                    .then()
-                    .extract().response();
-
-            checkStatusCode(response.statusCode(), 200);
-            objectVersion = response.jsonPath().getInt("objectVersion");
-        });
-    }*/
 }
