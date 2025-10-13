@@ -39,7 +39,7 @@ public class AccessTests {
     @DisplayName("Получить список пользователей для предоставления прав доступа")
     @Description("Проверить, что в ответе приходит JSON cо списком данных пользователей, содержащих часть фамилии которая была отправлена в запросе")
     void getListUsersToGrantAccess() {
-        UserProfileItem[] userProfiles = getUserGrantAccessRight("Тестовая!", SC_OK);
+        UserProfileItem[] userProfiles = getUserGrantAccessRight("Тестовая", SC_OK);
         checkUserInList(userProfiles,
                 "test_generate",
                 "3232as@krlb.ru",
