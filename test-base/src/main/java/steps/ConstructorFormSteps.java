@@ -8,6 +8,7 @@ import models.constructorForm.ObjectExternalDicitonary.ExternalDictionaryDTO;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.objectForm.ServerModelResponse;
 import models.constructorForm.permissions.PermissionsDtoItem;
+import models.constructorForm.update.ObjectFormResponse;
 import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.DictionaryModel;
 import models.dictionary.FileStructura.PivotInstanceDataDto;
@@ -592,6 +593,24 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static void createUpdate(ObjectFormResponse objectFormResponse, int httpStatusCode) {
+        step("Создать файл обновления", () -> {
+            String url = CREATE_UPDATES.getUrl();
+            Response response = givenServiceUserCdpV2()
+                    .body(objectFormResponse)
+                    .log().all()
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ObjectFormResponse.class);
+        });
+    }
+
+
 
     public ObjectDto createExternalDictionary(ObjectDto externalDictionaryData) {
         return createFormData("Создать внешний справочник", externalDictionaryData);
@@ -637,3 +656,4 @@ public class ConstructorFormSteps {
         return createFormData("Создать граф", graph);
     }
 }
+

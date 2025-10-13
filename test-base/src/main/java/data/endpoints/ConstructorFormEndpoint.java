@@ -325,6 +325,15 @@ public enum ConstructorFormEndpoint {
                     PRODCDPV2, "engine/api/PivotInstance/v?pivotInstanceGuid=%s"
             )),
 
+    CREATE_UPDATES
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "updates/api/Updates/CreateUpdate",
+                    PRODCDPV2, "updates/api/Updates/CreateUpdate"
+            )),
+
     DELETE_ROWS_IN_DICTIONARY_ENDPOINT
             (Map.of(
                     STAGE, "app/cdpmain/navigator/#/home",

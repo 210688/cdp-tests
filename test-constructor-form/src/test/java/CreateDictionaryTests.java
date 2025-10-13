@@ -1,10 +1,12 @@
 import api.steps.constructor_form.FormRegistry;
+import helpers.constructorForm.DataFactory;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FormSetupResult;
 import models.constructorForm.ObjectDto;
 import models.constructorForm.TestElementData;
+import models.constructorForm.update.ObjectFormResponse;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
@@ -162,5 +164,33 @@ public class CreateDictionaryTests {
         Response response = createModelDictionaryFromAttribute(String.valueOf(dictionaryId), code, 200);
         checkAddFileAttributeFromDictionary(response);
         checkAddBooleanAttributeFromDictionary(response);
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Обновление")
+    @AllureId("21615")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Создать файл обновления с данными")
+    @Description("Проверить, что создаются корректные файлы обновления")
+    void checkCreateUpdateFile(FormRegistry formRegistry) {
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        int dictionaryId = result.getDictionaryId();
+        DictionaryModel model = result.getDictionaryModel();
+
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
+        DictionaryModel listElementDictionary = getDictionaryElements(String.valueOf(dictionaryId), 200);
+        checkDictionaryContents(listElementDictionary, List.of(
+                "Тестовый элемент для проверки заполнения 1",
+                "Тестовый элемент для проверки заполнения 2"),
+                2);
+        ObjectFormResponse dto = DataFactory.defaultMainDto(dictionaryId)
+                .name("test")
+                .build();
+        createUpdate(dto, 200);
+
     }
 }
