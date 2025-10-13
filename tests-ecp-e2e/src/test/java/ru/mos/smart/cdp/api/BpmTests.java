@@ -237,7 +237,7 @@ public class BpmTests {
     @DisplayName("Получить описание стартового события БП по идентификатору")
     @Description("Проверить, что получаем описание стартового события БП по идентификатору")
     void getTheDescriptionOfTheBpStartEventByIdentifier() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_START_EVENT_RESPONSE"));
         Response response = BpmApiSteps.getTheDescriptionOfTheBpStartEventByIdentifier(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
         checkJsonEquality("Проверить, что получаем описание стартового события БП по идентификатору",
                 expectedResponse, response);

@@ -447,6 +447,7 @@ public class DocumentValueProvider {
         stageValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:2:162657");
         stageValues.put("SIGN_PROFILE", "false");
         stageValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/stage/response.json");
+        stageValues.put("BPM_DEFINITIONS_START_EVENT_RESPONSE", "filesForTests/bpm/bpm_defenitions_start_event/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -875,6 +876,7 @@ public class DocumentValueProvider {
         preProdValues.put("SIGN_PROFILE", "true");
         preProdValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:1:135008");
         preProdValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/response.json");
+        preProdValues.put("BPM_DEFINITIONS_START_EVENT_RESPONSE", "filesForTests/bpm/bpm_defenitions_start_event/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1265,6 +1267,7 @@ public class DocumentValueProvider {
         prodValues.put("SIGN_PROFILE", "false");
         prodValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:1:150008");
         prodValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/prod/response.json");
+        prodValues.put("BPM_DEFINITIONS_START_EVENT_RESPONSE", "filesForTests/bpm/bpm_defenitions_start_event/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
