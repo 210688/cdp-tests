@@ -251,8 +251,10 @@ public class BpmTests {
             @Tag("platform")})
     @DisplayName("Получить описание пользовательских задач БП по идентификатору")
     @Description("Проверить, что получаем описание пользовательских задач БП по идентификатору")
-    void getDescriptionOfUserBpTasksById() {
-        BpmApiSteps.getDescriptionOfUserBpTasksById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
-
+    void getDescriptionOfUserBpTasksById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_USER_TASKS_RESPONSE"));
+        Response response = BpmApiSteps.getDescriptionOfUserBpTasksById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем описание пользовательских задач БП по идентификатору",
+                expectedResponse, response);
     }
 }
