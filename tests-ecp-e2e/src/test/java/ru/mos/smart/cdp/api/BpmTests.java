@@ -242,4 +242,17 @@ public class BpmTests {
         checkJsonEquality("Проверить, что получаем описание стартового события БП по идентификатору",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24191")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить описание пользовательских задач БП по идентификатору")
+    @Description("Проверить, что получаем описание пользовательских задач БП по идентификатору")
+    void getDescriptionOfUserBpTasksById() {
+        BpmApiSteps.getDescriptionOfUserBpTasksById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+
+    }
 }

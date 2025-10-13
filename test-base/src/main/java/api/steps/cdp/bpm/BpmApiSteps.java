@@ -286,4 +286,17 @@ public class BpmApiSteps {
             return response;
         });
     }
+
+    public static Response getDescriptionOfUserBpTasksById(String processDefinitionId, int httpStatusCode) {
+        return step("Получить описание пользовательских задач БП по идентификатору", () -> {
+            String url = String.format("%s%s/userTasksDefinition", BPM_DEFINITIONS_FORMS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
