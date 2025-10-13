@@ -221,7 +221,10 @@ public class BpmTests {
             @Tag("platform")})
     @DisplayName("Получить описание стартового события и пользовательских задач БП по идентификатору")
     @Description("Проверить, что получаем описание стартового события и пользовательских задач БП по идентификатору")
-    void getDescriptionOfTheStartEventAndUserTasksOfTheBpById() {
-        BpmApiSteps.getDescriptionOfTheStartEventAndUserTasksOfTheBpById(getDocumentValue(""), SC_OK);
+    void getDescriptionOfTheStartEventAndUserTasksOfTheBpById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
+        Response response = BpmApiSteps.getDescriptionOfTheStartEventAndUserTasksOfTheBpById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем описание стартового события и пользовательских задач БП по идентификатору",
+                expectedResponse,  response);
     }
 }
