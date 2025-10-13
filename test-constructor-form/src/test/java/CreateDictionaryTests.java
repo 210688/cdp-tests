@@ -1,4 +1,6 @@
 import api.steps.constructor_form.FormRegistry;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import helpers.constructorForm.DataFactory;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
@@ -13,6 +15,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import utils.FileDownloadManager;
 
 import java.util.Arrays;
 import java.util.List;
@@ -20,6 +23,9 @@ import java.util.List;
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
+import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
@@ -27,6 +33,7 @@ import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdForm
 
 @DeleteObjectFromCreate
 public class CreateDictionaryTests {
+    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
 
     @Test
     @Epic("SMART")
@@ -177,6 +184,7 @@ public class CreateDictionaryTests {
     @DisplayName("Создать файл обновления с данными")
     @Description("Проверить, что создаются корректные файлы обновления")
     void checkCreateUpdateFile(FormRegistry formRegistry) {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "__________.3vu");
         FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
@@ -184,13 +192,16 @@ public class CreateDictionaryTests {
         addElementToDictionary(String.valueOf(dictionaryId), model, 200);
         DictionaryModel listElementDictionary = getDictionaryElements(String.valueOf(dictionaryId), 200);
         checkDictionaryContents(listElementDictionary, List.of(
-                "Тестовый элемент для проверки заполнения 1",
-                "Тестовый элемент для проверки заполнения 2"),
+                        "Тестовый элемент для проверки заполнения 1",
+                        "Тестовый элемент для проверки заполнения 2"),
                 2);
         ObjectFormResponse dto = DataFactory.defaultMainDto(dictionaryId)
                 .name("test")
                 .build();
-        createUpdate(dto, 200);
+        Response response = createUpdate(dto, 200);
+        fileDownloadManager.downloadAndValidateFile(response);
+        clearTempDirectory(TEMP_PATH);
+
 
     }
 }

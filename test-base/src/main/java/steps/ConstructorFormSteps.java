@@ -237,7 +237,7 @@ public class ConstructorFormSteps {
     }
 
     public static Response revokeSubjectsPermission(List<PermissionsDtoItem> payload, int httpStatusCode) {
-       return step("Отозвать права доступа на объект", () -> {
+        return step("Отозвать права доступа на объект", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
                     .post(REVOKE_SUBJECT_PERMISSIONS.getUrl())
@@ -579,7 +579,7 @@ public class ConstructorFormSteps {
     }
 
     public static SourceResponse saveModelFormGetObjectVersionId(String formId, SourceResponse objectVersion, int httpStatusCode) {
-       return step("Сохранить модель для получения 'objectVersion'", () -> {
+        return step("Сохранить модель для получения 'objectVersion'", () -> {
             String url = SAVE_OBJECT_MODEL_FORM.getUrlWithValue(formId);
             Response response = givenServiceUserCdpV2()
                     .body(objectVersion)
@@ -593,8 +593,8 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static void createUpdate(ObjectFormResponse objectFormResponse, int httpStatusCode) {
-        step("Создать файл обновления", () -> {
+    public static Response createUpdate(ObjectFormResponse objectFormResponse, int httpStatusCode) {
+       return step("Создать файл обновления", () -> {
             String url = CREATE_UPDATES.getUrl();
             Response response = givenServiceUserCdpV2()
                     .body(objectFormResponse)
@@ -606,10 +606,9 @@ public class ConstructorFormSteps {
                     .response();
 
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(ObjectFormResponse.class);
+            return response;
         });
     }
-
 
 
     public ObjectDto createExternalDictionary(ObjectDto externalDictionaryData) {

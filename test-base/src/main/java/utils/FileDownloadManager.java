@@ -14,6 +14,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -45,31 +47,134 @@ public class FileDownloadManager {
         this.fileName = fileName;
     }
 
+    // Метод автоматически извлекает имя файла из response
+    public void downloadAndValidateFile(Response response) {
+        String fileName = extractFilenameFromResponse(response); // <- добавил извлечение имени
+        downloadAndValidateFile(response, fileName);
+    }
+
+
+
+
+
+
+
+
+
+
+
     public void downloadAndValidateFile(Response response) {
         validateDownloadResponse(response);
         saveFileToFolder(response, fileName);
         checkFileAfterDownload(downloadPath, fileName);
     }
 
-    private void validateDownloadResponse(Response response) {
-        step("Проверить, что ответ содержит файл для скачивания", () -> {
-            // Проверить статус ответа
+   /* private void validateDownloadResponse(Response response, String expectedFilename) {
+        step("Проверить, что ответ содержит файл для скачивания и имя файла" + expectedFilename, () -> {
+            // Проверка статуса и заголовков
             response.then()
                     .assertThat()
                     .statusCode(200)
                     .header("Content-Disposition", containsString("attachment;"));
 
-            // Проверить тип содержимого (Content-Type)
-            assertThat(ALLOWED_CONTENT_TYPES)
-                    .as("Неверный тип контента")
-                    .contains(response.header("Content-Type"));
+            // Проверка наличия filename
+            String contentDisposition = response.header("Content-Disposition");
+            assertThat(contentDisposition)
+                    .as("Content-Disposition должен содержать filename")
+                    .contains("filename=");
 
-            // Проверить наличие Content-Length
+            // Проверка Content-Type
+            String contentType = response.header("Content-Type");
+            assertThat(ALLOWED_CONTENT_TYPES)
+                    .as("Неверный тип контента. Ожидается один из: %s, получен: %s",
+                            ALLOWED_CONTENT_TYPES, contentType)
+                    .contains(contentType);
+
+            // Проверка размера контента
             String contentLength = response.header("Content-Length");
             if (contentLength != null) {
                 assertThat(contentLength)
-                        .as("Неверный размер контента")
+                        .as("Неверный размер контента: Content-Length пустой или null")
+                        .isNotEmpty()
+                        .matches("\\d+");
+            }
+
+            // Проверка имени файла (если передано)
+            if (expectedFilename != null) {
+                String contentDisposition = response.header("Content-Disposition");
+                String actualFilename = extractFilename(contentDisposition);
+                assertThat(actualFilename)
+                        .as("Ожидалось имя файла: '%s', получено: '%s'",
+                                expectedFilename, actualFilename)
+                        .isEqualTo(expectedFilename);
+            }
+
+        });
+    }*/
+
+    /**
+     * Базовый метод без проверки имени файла
+     */
+    private void validateDownloadResponse(Response response) {
+        validateDownloadResponse(response, null, null);
+    }
+
+    /**
+     * Метод с проверкой точного имени файла
+     */
+    private void validateDownloadResponse(Response response, String expectedFilename) {
+        validateDownloadResponse(response, expectedFilename, null);
+    }
+
+    /**
+     * Метод с проверкой расширения файла
+     */
+    private void validateDownloadResponse(Response response, String expectedFilename, String expectedExtension) {
+        step("Проверить, что ответ содержит файл для скачивания", () -> {
+            // Базовая проверка статуса и заголовков
+            response.then()
+                    .assertThat()
+                    .statusCode(200)
+                    .header("Content-Disposition", containsString("attachment"));
+
+            // Проверка типа контента
+            String contentType = response.header("Content-Type");
+            assertThat(ALLOWED_CONTENT_TYPES)
+                    .as("Неверный тип контента. Ожидается один из: %s, получен: %s",
+                            ALLOWED_CONTENT_TYPES, contentType)
+                    .contains(contentType);
+
+            // Проверка размера контента
+            String contentLength = response.header("Content-Length");
+            if (contentLength != null) {
+                assertThat(contentLength)
+                        .as("Неверный размер контента: Content-Length пустой или null")
+                        .isNotEmpty()
+                        .matches("\\d+");
+            }
+
+            // Проверка имени файла если переданы параметры
+            if (expectedFilename != null || expectedExtension != null) {
+                String contentDisposition = response.header("Content-Disposition");
+                String actualFilename = extractFilename(contentDisposition);
+
+                assertThat(actualFilename)
+                        .as("Имя файла не должно быть пустым")
                         .isNotEmpty();
+
+                if (expectedFilename != null) {
+                    assertThat(actualFilename)
+                            .as("Ожидалось имя файла: '%s', получено: '%s'",
+                                    expectedFilename, actualFilename)
+                            .isEqualTo(expectedFilename);
+                }
+
+                if (expectedExtension != null) {
+                    assertThat(actualFilename)
+                            .as("Файл должен иметь расширение: '%s', получено: '%s'",
+                                    expectedExtension, actualFilename)
+                            .endsWith(expectedExtension);
+                }
             }
         });
     }
@@ -84,7 +189,6 @@ public class FileDownloadManager {
         });
     }
 
-    // Проверить, что файл существует после загрузки.
     public static void checkFileAfterDownload(String directoryPath, String fileName) {
         step("Проверить существование загруженного файла", () -> {
             Path dirPath = Path.of(directoryPath);
@@ -310,4 +414,30 @@ public class FileDownloadManager {
                 .replaceAll("\\s+", " ");
     }
 
+    /**
+     * Метод для извлечения имени файла из Content-Disposition
+     */
+    private String extractFilename(String contentDisposition) {
+        if (contentDisposition == null) {
+            return null;
+        }
+
+        // filename* (UTF-8 версия)
+        if (contentDisposition.contains("filename*=")) {
+            Pattern utf8Pattern = Pattern.compile("filename\\*=[^']+''([^;]+)");
+            Matcher utf8Matcher = utf8Pattern.matcher(contentDisposition);
+            if (utf8Matcher.find()) {
+                return utf8Matcher.group(1);
+            }
+        }
+
+        // Обычный filename
+        Pattern pattern = Pattern.compile("filename=\"?([^\";]+)");
+        Matcher matcher = pattern.matcher(contentDisposition);
+        if (matcher.find()) {
+            return matcher.group(1);
+        }
+
+        return null;
+    }
 }

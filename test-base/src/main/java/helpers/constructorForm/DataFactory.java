@@ -27,20 +27,17 @@ public class DataFactory {
     public static MetaObjectSettingsItem.MetaObjectSettingsItemBuilder defaultMetaSettings(Integer dictId) {
         return MetaObjectSettingsItem.builder()
                 .filter(defaultFilter().build())
-                .includeDictionaryPermissions(true)
+                .includeDictionaryPermissions(false)
                 .includeDictionaryElementsPermissions(false)
                 .discriminator("DictionaryCreateUpdateSettingsDto")
                 .id(dictId)
-                .includePermissions(true);
+                .includePermissions(false);
     }
 
     public static Filter.FilterBuilder defaultFilter() {
-        Map<String, Object> conditionType = new HashMap<>();
-        conditionType.put("$type", "AllElements");
-
         return Filter.builder()
                 .type("ConditionalDictionaryFilter")
-                .conditionType(conditionType)
+                .conditionType("AllElements")
                 .value(null)
                 .attribute(defaultAttribute().build());
     }
