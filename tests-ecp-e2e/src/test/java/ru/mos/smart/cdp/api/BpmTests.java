@@ -212,4 +212,16 @@ public class BpmTests {
         Response response = BpmApiSteps.getBpInstanceDiagramById(getDocumentValue("BPM_BP_DEFINITIONS_ID"), SC_OK);
         BpmApiSteps.checkThatWeGetTheBpInstanceDiagramById(response);
     }
+
+    @Test
+    @AllureId("24175")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить описание стартового события и пользовательских задач БП по идентификатору")
+    @Description("Проверить, что получаем описание стартового события и пользовательских задач БП по идентификатору")
+    void getDescriptionOfTheStartEventAndUserTasksOfTheBpById() {
+        BpmApiSteps.getDescriptionOfTheStartEventAndUserTasksOfTheBpById(getDocumentValue(""), SC_OK);
+    }
 }
