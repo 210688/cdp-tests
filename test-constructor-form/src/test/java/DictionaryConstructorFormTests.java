@@ -1,10 +1,10 @@
 import api.steps.constructor_form.FormRegistry;
-import helpers.constructorForm.ModelHelper;
-import helpers.junit.annotations.*;
+import helpers.junit.annotations.Component;
+import helpers.junit.annotations.DeleteObjectFromCreate;
+import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
-import io.restassured.response.Response;
-import models.constructorForm.BackendErrorResponse;
-import models.constructorForm.ObjectDto;
+import models.constructorForm.*;
+import models.constructorForm.objectForm.ServerModelResponse;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
@@ -16,14 +16,14 @@ import java.util.Arrays;
 import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
-import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
-import static helpers.constructorForm.ObjectFactory.ObjectType.FORM;
-import static steps.AssertionService.*;
+import static helpers.constructorForm.ModelHelper.*;
+import static helpers.constructorForm.ObjectFactory.ObjectType.*;
+import static steps.AssertionService.checkErrorMessage;
+import static steps.AssertionService.checkObjectsExistWithNames;
 import static steps.ConstructorFormSteps.*;
-import static steps.ShablonObjectSteps.*;
+import static steps.ShablonObjectSteps.createModelDictionary;
+import static steps.ShablonObjectSteps.saveModelForm;
 import static utils.RandomUtils.generateRandomString;
-import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 @DeleteObjectFromCreate
 public class DictionaryConstructorFormTests {
@@ -90,4 +90,48 @@ public class DictionaryConstructorFormTests {
         );
         System.out.println(objectVersion);
     }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения формы")
+    @AllureId("21608")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавить источники")
+    @Description("Проверить, что к форме добавлены новые источники данных (отчет и справочник)")
+    void addSource(FormRegistry formRegistry) {
+        ObjectDto createdForm = createObject(FORM);
+        int formId = createdForm.getId();
+        formRegistry.register(formId);
+
+        SourceResponse objectVersionIdDefault = new SourceResponse()
+                .setCardSourceId(null)
+                .setOptions(null)
+                .setObjectVersion(0);
+
+        SourceResponse savedObjectVersion = saveModelFormGetObjectVersionId(String.valueOf(formId), objectVersionIdDefault, 200);
+        int actualVersion = savedObjectVersion.getObjectVersion();
+
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        int dictionaryId = result.getDictionaryId();
+        ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictionaryId);
+        int reportId = persistentReport.getReportId();
+
+        saveModelFormAddFromDictionaryAndReport(
+                String.valueOf(formId),
+                String.valueOf(dictionaryId),
+                String.valueOf(reportId),
+                String.valueOf(actualVersion),
+                200
+        );
+        ServerModelResponse listResponse = getListObjectForm(String.valueOf(formId), 200);
+        checkObjectsExistWithNames(listResponse,
+                "Справочник для добавления на форму",
+                "Отчёт для добавления на форму",
+                2);
+    }
 }
+
+
