@@ -524,12 +524,11 @@ public class MdmTests {
     }
 
     @Test
-    @Flaky
     @AllureId("24389")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить группы пользователя")
     @Description("Проверить, что получаем группы пользователся по логину \"test_regression\"")
     void getUserGroups() throws IOException {
