@@ -1,0 +1,14 @@
+{
+    "id": "f480a988-819e-4433-bbc3-a6f56a09c7dd",
+    "fromUser": "SemennikovVA",
+    "toUser": "ivanov_ii1",
+    "startDate": 1549227600000,
+    "endDate": 1551301200000,
+    "systemPrefix": "MGZ",
+    "delegationTaskBeans": [
+      {
+        "id": "a47a6f48-1b09-4f44-9a31-5d340ccf69d8",
+        "name": ""
+      }
+    ]
+  }

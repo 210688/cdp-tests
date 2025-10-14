@@ -1,0 +1,18 @@
+{
+    "id": "99334cae-8e99-4391-b209-0fb790b77ae1",
+    "fromUser": "ivanov_ii",
+    "toUser": "kochevatkin_vv",
+    "startDate": 1551646800000,
+    "endDate": 1551733200000,
+    "systemPrefix": "sysreg",
+    "delegationTaskBeans": [
+      {
+        "id": "1dd821e5-2704-405f-90d3-861a0d325c98",
+        "name": "60225"
+      },
+      {
+        "id": "66cd612d-7ac1-4430-b93a-4965058a05ea",
+        "name": "60251"
+      }
+    ]
+  }
