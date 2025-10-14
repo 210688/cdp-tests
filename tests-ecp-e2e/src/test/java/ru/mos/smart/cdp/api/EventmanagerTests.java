@@ -140,11 +140,10 @@ public class EventmanagerTests {
     }
 
     @Test
-    @Flaky
     @AllureId("25151")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить документ \"SUBSCRIPTION\" с заданным идентификатором документа")
     @Description("Проверить, что получаем документ \"SUBSCRIPTION\" по заданному идентификатору")
     void getDocumentGivenTypeById() throws IOException {

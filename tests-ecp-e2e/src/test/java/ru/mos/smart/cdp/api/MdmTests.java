@@ -604,12 +604,11 @@ public class MdmTests {
     }
 
     @Test
-    @Flaky
     @AllureId("24000")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить записи лога документа типа \"USER\"")
     @Description("Проверить, что получаем записи лога документа типа \"USER\"")
     void getLogEntriesOfDocumentTypeUser() throws IOException {
