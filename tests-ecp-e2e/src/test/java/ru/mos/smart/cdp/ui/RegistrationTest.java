@@ -333,7 +333,7 @@ public class RegistrationTest extends CdpTestBase {
     @Layer("ui")
     @UserParameter(55)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Ввод латинских символов в поле \"Должность\" на странице регистрации пользователя")
     @Description("Проверить,что при регистрации пользователя поле должность  может содержать латинские буквы")
     void checkRegisterWithFieldJob() {

@@ -64,13 +64,12 @@ public class EventmanagerTests {
     }
 
     @Test
-    @Flaky
     @OnPreprodAndStageOnly
     @AllureId("25154")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Заархивировать подписку")
     @Description("Проверить, что подписка заархивировалась")
     void archiveSubscription() {
