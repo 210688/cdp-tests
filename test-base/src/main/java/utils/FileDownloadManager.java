@@ -6,6 +6,7 @@ import org.apache.pdfbox.text.PDFTextStripper;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
+import org.assertj.core.api.SoftAssertions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -13,6 +14,7 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -20,6 +22,8 @@ import java.util.regex.Pattern;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static utils.SoftAssertUtils.assertAll;
+import static utils.SoftAssertUtils.softAssertions;
 
 public class FileDownloadManager {
 
@@ -42,95 +46,101 @@ public class FileDownloadManager {
     private final String downloadPath;
     private final String fileName;
 
+// ========== КОНСТРУКТОРЫ ==========
+
+    /**
+     * Конструктор с путем загрузки и именем файла
+     */
     public FileDownloadManager(String downloadPath, String fileName) {
         this.downloadPath = downloadPath;
         this.fileName = fileName;
     }
 
-    // Метод автоматически извлекает имя файла из response
-    public void downloadAndValidateFile(Response response) {
-        String fileName = extractFilenameFromResponse(response); // <- добавил извлечение имени
-        downloadAndValidateFile(response, fileName);
+    /**
+     * Конструктор только с путем загрузки (имя файла будет извлекаться из response)
+     */
+    public FileDownloadManager(String downloadPath) {
+        this.downloadPath = downloadPath;
+        this.fileName = null;
     }
-
-
-
-
-
-
-
-
-
-
-
-    public void downloadAndValidateFile(Response response) {
-        validateDownloadResponse(response);
-        saveFileToFolder(response, fileName);
-        checkFileAfterDownload(downloadPath, fileName);
-    }
-
-   /* private void validateDownloadResponse(Response response, String expectedFilename) {
-        step("Проверить, что ответ содержит файл для скачивания и имя файла" + expectedFilename, () -> {
-            // Проверка статуса и заголовков
-            response.then()
-                    .assertThat()
-                    .statusCode(200)
-                    .header("Content-Disposition", containsString("attachment;"));
-
-            // Проверка наличия filename
-            String contentDisposition = response.header("Content-Disposition");
-            assertThat(contentDisposition)
-                    .as("Content-Disposition должен содержать filename")
-                    .contains("filename=");
-
-            // Проверка Content-Type
-            String contentType = response.header("Content-Type");
-            assertThat(ALLOWED_CONTENT_TYPES)
-                    .as("Неверный тип контента. Ожидается один из: %s, получен: %s",
-                            ALLOWED_CONTENT_TYPES, contentType)
-                    .contains(contentType);
-
-            // Проверка размера контента
-            String contentLength = response.header("Content-Length");
-            if (contentLength != null) {
-                assertThat(contentLength)
-                        .as("Неверный размер контента: Content-Length пустой или null")
-                        .isNotEmpty()
-                        .matches("\\d+");
-            }
-
-            // Проверка имени файла (если передано)
-            if (expectedFilename != null) {
-                String contentDisposition = response.header("Content-Disposition");
-                String actualFilename = extractFilename(contentDisposition);
-                assertThat(actualFilename)
-                        .as("Ожидалось имя файла: '%s', получено: '%s'",
-                                expectedFilename, actualFilename)
-                        .isEqualTo(expectedFilename);
-            }
-
-        });
-    }*/
 
     /**
-     * Базовый метод без проверки имени файла
+     * Конструктор по умолчанию
      */
-    private void validateDownloadResponse(Response response) {
+    public FileDownloadManager() {
+        this.downloadPath = "downloads";
+        this.fileName = null;
+    }
+
+    // ========== ОСНОВНЫЕ МЕТОДЫ ДЛЯ ПОЛНОГО ЦИКЛА СКАЧИВАНИЯ ==========
+
+    /**
+     * Цикл: проверка ответа → сохранение файла → проверка файла
+     * Использует имя файла из конструктора или извлекает из response
+     */
+    public void downloadAndValidateFile(Response response) {
+        String actualFileName = this.fileName != null ? this.fileName : extractFilenameFromResponse(response);
+        step("Скачать и проверить файл: " + actualFileName, () -> {
+            validateDownloadResponse(response);
+            saveFileToFolder(response, actualFileName);
+            checkFileAfterDownload(actualFileName);
+            assertAll();
+        });
+    }
+
+    /**
+     * Цикл с указанием имени файла (переопределяет имя из конструктора)
+     */
+    public void downloadAndValidateFile(Response response, String fileName) {
+        step("Скачать и проверить файл: " + fileName, () -> {
+            validateDownloadResponse(response);
+            saveFileToFolder(response, fileName);
+            checkFileAfterDownload(fileName);
+            assertAll();
+        });
+    }
+
+    /**
+     * Ццикл с проверкой ожидаемого имени и расширения
+     */
+    public void downloadAndValidateFile(Response response, String expectedFileName, String expectedExtension) {
+        String actualFileName = this.fileName != null ? this.fileName : extractFilenameFromResponse(response);
+        step("Скачать и проверить файл: " + actualFileName, () -> {
+            validateDownloadResponse(response, expectedFileName, expectedExtension);
+            saveFileToFolder(response, actualFileName);
+            checkFileAfterDownload(actualFileName);
+            assertAll();
+        });
+    }
+
+    /**
+     * Цикл только с проверкой расширения
+     */
+    public void downloadAndValidateFileWithExtension(Response response, String expectedExtension) {
+        downloadAndValidateFile(response, null, expectedExtension);
+    }
+
+    // ========== МЕТОДЫ ПРОВЕРКИ HTTP-ОТВЕТА ==========
+
+    /**
+     * Метод без проверки имени файла
+     */
+    public void validateDownloadResponse(Response response) {
         validateDownloadResponse(response, null, null);
     }
 
     /**
      * Метод с проверкой точного имени файла
      */
-    private void validateDownloadResponse(Response response, String expectedFilename) {
+    public void validateDownloadResponse(Response response, String expectedFilename) {
         validateDownloadResponse(response, expectedFilename, null);
     }
 
     /**
-     * Метод с проверкой расширения файла
+     * Основной метод проверки ответа с файлом
      */
-    private void validateDownloadResponse(Response response, String expectedFilename, String expectedExtension) {
-        step("Проверить, что ответ содержит файл для скачивания", () -> {
+    public void validateDownloadResponse(Response response, String expectedFilename, String expectedExtension) {
+        step("Проверить ответ с файлом для скачивания", () -> {
             // Базовая проверка статуса и заголовков
             response.then()
                     .assertThat()
@@ -139,38 +149,51 @@ public class FileDownloadManager {
 
             // Проверка типа контента
             String contentType = response.header("Content-Type");
-            assertThat(ALLOWED_CONTENT_TYPES)
-                    .as("Неверный тип контента. Ожидается один из: %s, получен: %s",
-                            ALLOWED_CONTENT_TYPES, contentType)
+            softAssertions()
+                    .assertThat(contentType)
+                    .as("Content-Type не должен быть пустым")
+                    .isNotEmpty();
+            softAssertions()
+                    .assertThat(ALLOWED_CONTENT_TYPES)
+                    .as("Неверный тип контента '%s'. Разрешенные типы: %s",
+                            contentType, ALLOWED_CONTENT_TYPES)
                     .contains(contentType);
 
             // Проверка размера контента
             String contentLength = response.header("Content-Length");
             if (contentLength != null) {
-                assertThat(contentLength)
+                softAssertions()
+                        .assertThat(contentLength)
                         .as("Неверный размер контента: Content-Length пустой или null")
                         .isNotEmpty()
                         .matches("\\d+");
+
+                long size = Long.parseLong(contentLength);
+                softAssertions()
+                        .assertThat(size)
+                        .as("Размер файла должен быть больше 0")
+                        .isGreaterThan(0);
             }
 
             // Проверка имени файла если переданы параметры
             if (expectedFilename != null || expectedExtension != null) {
-                String contentDisposition = response.header("Content-Disposition");
-                String actualFilename = extractFilename(contentDisposition);
-
-                assertThat(actualFilename)
+                String actualFilename = this.fileName != null ? this.fileName : extractFilenameFromResponse(response);
+                softAssertions()
+                        .assertThat(actualFilename)
                         .as("Имя файла не должно быть пустым")
                         .isNotEmpty();
 
                 if (expectedFilename != null) {
-                    assertThat(actualFilename)
+                    softAssertions()
+                            .assertThat(actualFilename)
                             .as("Ожидалось имя файла: '%s', получено: '%s'",
                                     expectedFilename, actualFilename)
                             .isEqualTo(expectedFilename);
                 }
 
                 if (expectedExtension != null) {
-                    assertThat(actualFilename)
+                    softAssertions()
+                            .assertThat(actualFilename)
                             .as("Файл должен иметь расширение: '%s', получено: '%s'",
                                     expectedExtension, actualFilename)
                             .endsWith(expectedExtension);
@@ -179,34 +202,216 @@ public class FileDownloadManager {
         });
     }
 
+    // ========== МЕТОДЫ ДЛЯ СОХРАНЕНИЯ ФАЙЛА ==========
 
+    /**
+     * Сохраняет файл из response в указанную папку
+     */
     private void saveFileToFolder(Response response, String fileName) {
-        step("Сохранить файл в папке", () -> {
-            Path directoryPath = Paths.get(downloadPath);
-            createDirectory(directoryPath);
-            File file = new File(directoryPath.toFile(), fileName);
-            writeFile(file, response.getBody().asByteArray());
+        step("Сохранить файл: " + fileName, () -> {
+            // Создаем папку если не существует
+            Path downloadDir = Paths.get(downloadPath);
+            if (!Files.exists(downloadDir)) {
+                Files.createDirectories(downloadDir);
+            }
+
+            // Сохраняем файл
+            File file = new File(downloadDir.toFile(), fileName);
+
+            // методы сохранения в зависимости от типа контента
+            if (response.contentType().contains("text")) {
+                // Для текстовых файлов
+                String content = response.getBody().asString();
+                Files.write(file.toPath(), content.getBytes());
+            } else {
+                // Для бинарных файлов
+                InputStream inputStream = response.getBody().asInputStream();
+                Files.copy(inputStream, file.toPath());
+            }
+            softAssertions()
+                    .assertThat(file)
+                    .as("Файл не был сохранен: " + file.getAbsolutePath())
+                    .exists()
+                    .isFile()
+                    .canRead();
         });
     }
 
-    public static void checkFileAfterDownload(String directoryPath, String fileName) {
-        step("Проверить существование загруженного файла", () -> {
-            Path dirPath = Path.of(directoryPath);
-            Path filePath = dirPath.resolve(fileName);
+    // ========== МЕТОДЫ ДЛЯ ПРОВЕРКИ СКАЧАННОГО ФАЙЛА ==========
 
-            assertThat(Files.exists(dirPath))
-                    .as("Директория не существует: " + directoryPath)
-                    .isTrue();
+    /**
+     * Проверяет файл после скачивания (использует путь из конструктора)
+     */
+    public void checkFileAfterDownload(String fileName) {
+        checkFileAfterDownload(this.downloadPath, fileName);
+    }
 
-            assertThat(Files.isDirectory(dirPath))
-                    .as("Указанный путь не является директорией: " + directoryPath)
-                    .isTrue();
+    /**
+     * Проверяет файл после скачивания с указанием пути
+     */
+    public void checkFileAfterDownload(String folderPath, String fileName) {
+        step("Проверить скачанный файл: " + fileName, () -> {
+            Path filePath = Paths.get(folderPath, fileName);
+            File file = filePath.toFile();
 
-            assertThat(Files.exists(filePath))
-                    .as("Файл не найден: " + fileName + " в директории: " + directoryPath)
-                    .isTrue();
+            // Проверка существования и типа
+            softAssertions()
+                    .assertThat(file)
+                    .as("Файл не найден: " + filePath.toAbsolutePath())
+                    .exists()
+                    .isFile()
+                    .canRead();
+
+            // Проверка размера
+            long fileSize = file.length();
+            softAssertions()
+                    .assertThat(fileSize)
+                    .as("Файл не должен быть пустым")
+                    .isGreaterThan(0);
+
+            // Проверка расширения
+            softAssertions()
+                    .assertThat(fileName)
+                    .as("Имя файла должно содержать расширение")
+                    .contains(".");
+
+            // Дополнительные проверки в зависимости от типа файла
+            checkFileByType(file, fileName);
         });
     }
+
+    /**
+     * Дополнительные проверки в зависимости от типа файла
+     */
+    private void checkFileByType(File file, String fileName) {
+        String lowerCaseName = fileName.toLowerCase();
+
+        if (lowerCaseName.endsWith(".pdf")) {
+            checkPdfFile(file);
+        } else if (lowerCaseName.endsWith(".csv")) {
+            checkCsvFile(file);
+        } else if (lowerCaseName.endsWith(".zip")) {
+            checkZipFile(file);
+        } else if (lowerCaseName.endsWith(".jpg") || lowerCaseName.endsWith(".jpeg")) {
+            checkImageFile(file);
+        } else if (lowerCaseName.endsWith(".png")) {
+            checkImageFile(file);
+        } else if (lowerCaseName.endsWith(".txt")) {
+            checkTextFile(file);
+        }
+    }
+
+    private void checkPdfFile(File file) {
+        try {
+            byte[] header = Files.readAllBytes(file.toPath());
+            if (header.length >= 4) {
+                String headerStr = new String(header, 0, 4);
+                softAssertions()
+                        .assertThat(headerStr)
+                        .as("Файл не является валидным PDF")
+                        .isEqualTo("%PDF");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Ошибка при проверке PDF файла", e);
+        }
+    }
+
+    private void checkCsvFile(File file) {
+        try {
+            List<String> lines = Files.readAllLines(file.toPath());
+            softAssertions()
+                    .assertThat(lines)
+                    .as("CSV файл не должен быть пустым")
+                    .isNotEmpty();
+
+            // Проверяем что есть хотя бы одна строка с данными
+            softAssertions()
+                    .assertThat(lines.get(0))
+                    .as("CSV файл должен содержать данные")
+                    .isNotEmpty();
+        } catch (IOException e) {
+            throw new RuntimeException("Ошибка при проверке CSV файла", e);
+        }
+    }
+
+    private void checkZipFile(File file) {
+        softAssertions()
+                .assertThat(file.length())
+                .as("ZIP файл слишком мал для быть валидным")
+                .isGreaterThan(100);
+    }
+
+    private void checkImageFile(File file) {
+        softAssertions()
+                .assertThat(file.length())
+                .as("Изображение слишком мало")
+                .isGreaterThan(100);
+    }
+
+    private void checkTextFile(File file) {
+        try {
+            String content = Files.readString(file.toPath());
+            softAssertions()
+                    .assertThat(content)
+                    .as("Текстовый файл не должен быть пустым")
+                    .isNotEmpty();
+        } catch (IOException e) {
+            throw new RuntimeException("Ошибка при проверке текстового файла", e);
+        }
+    }
+
+    // ========== SOFT ASSERTIONS МЕТОДЫ ==========
+
+    /**
+     * Выполняет все soft assertions
+     */
+    public void assertAll() {
+        step("Выполнить все проверки", SoftAssertUtils::assertAll);
+    }
+
+    /**
+     * Возвращает экземпляр SoftAssertions для кастомных проверок
+     */
+    public SoftAssertions getSoftAssertions() {
+        return softAssertions();
+    }
+
+    // ========== ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ ДЛЯ ИЗВЛЕЧЕНИЯ ИМЕНИ ФАЙЛА ==========
+
+    /**
+     * Извлекает имя файла из response
+     */
+    public String extractFilenameFromResponse(Response response) {
+        String contentDisposition = response.header("Content-Disposition");
+        return parseContentDisposition(contentDisposition);
+    }
+
+    /**
+     * Метод для извлечения имени файла из Content-Disposition
+     */
+    private String parseContentDisposition(String contentDisposition) {
+        if (contentDisposition == null) {
+            throw new IllegalArgumentException("Content-Disposition header is missing");
+        }
+
+        // Приоритет для filename* (UTF-8 версия) - RFC 5987
+        if (contentDisposition.contains("filename*=")) {
+            Pattern utf8Pattern = Pattern.compile("filename\\*=[^']+''([^;]+)");
+            Matcher utf8Matcher = utf8Pattern.matcher(contentDisposition);
+            if (utf8Matcher.find()) {
+                return utf8Matcher.group(1);
+            }
+        }
+
+        Pattern pattern = Pattern.compile("filename=\"?([^\";]+)");
+        Matcher matcher = pattern.matcher(contentDisposition);
+        if (matcher.find()) {
+            return matcher.group(1);
+        }
+
+        throw new IllegalArgumentException("Не удалось извлечь имя файла из Content-Disposition: " + contentDisposition);
+    }
+
 
     // Проверить содержимое PDF файла, если необходимо
     private void checkPdfContentInPageRange(String fileName, int startPage, int endPage, String expectedContent) {
@@ -412,32 +617,5 @@ public class FileDownloadManager {
     private String normalizeContent(String text) {
         return text.trim()
                 .replaceAll("\\s+", " ");
-    }
-
-    /**
-     * Метод для извлечения имени файла из Content-Disposition
-     */
-    private String extractFilename(String contentDisposition) {
-        if (contentDisposition == null) {
-            return null;
-        }
-
-        // filename* (UTF-8 версия)
-        if (contentDisposition.contains("filename*=")) {
-            Pattern utf8Pattern = Pattern.compile("filename\\*=[^']+''([^;]+)");
-            Matcher utf8Matcher = utf8Pattern.matcher(contentDisposition);
-            if (utf8Matcher.find()) {
-                return utf8Matcher.group(1);
-            }
-        }
-
-        // Обычный filename
-        Pattern pattern = Pattern.compile("filename=\"?([^\";]+)");
-        Matcher matcher = pattern.matcher(contentDisposition);
-        if (matcher.find()) {
-            return matcher.group(1);
-        }
-
-        return null;
     }
 }

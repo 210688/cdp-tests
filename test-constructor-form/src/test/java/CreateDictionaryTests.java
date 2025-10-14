@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
+import utils.SoftAssertUtils;
 
 import java.util.Arrays;
 import java.util.List;
@@ -29,6 +30,7 @@ import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
+import static utils.SoftAssertUtils.softAssertions;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 @DeleteObjectFromCreate
@@ -182,10 +184,10 @@ public class CreateDictionaryTests {
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать файл обновления с данными")
-    @Description("Проверить, что создаются корректные файлы обновления")
+    @Description("Проверить, что создается корректный файл обновления содержащий данные")
     void checkCreateUpdateFile(FormRegistry formRegistry) {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "__________.3vu");
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -196,12 +198,39 @@ public class CreateDictionaryTests {
                         "Тестовый элемент для проверки заполнения 2"),
                 2);
         ObjectFormResponse dto = DataFactory.defaultMainDto(dictionaryId)
-                .name("test")
+                .name("dataUpdate")
                 .build();
         Response response = createUpdate(dto, 200);
-        fileDownloadManager.downloadAndValidateFile(response);
+        fileDownloadManager.downloadAndValidateFile(response, "dataUpdate.3vu", ".3vu");
         clearTempDirectory(TEMP_PATH);
+    }
 
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Обновление")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Создать файл обновления")
+    @Description("Проверить, что создается корректный файл обновления")
+    void checkCreateUpdateNotData(FormRegistry formRegistry) {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        int dictionaryId = result.getDictionaryId();
+        DictionaryModel model = result.getDictionaryModel();
 
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
+        DictionaryModel listElementDictionary = getDictionaryElements(String.valueOf(dictionaryId), 200);
+        checkDictionaryContents(listElementDictionary, List.of(
+                        "Тестовый элемент для проверки заполнения 1",
+                        "Тестовый элемент для проверки заполнения 2"),
+                2);
+        ObjectFormResponse dto = DataFactory.defaultMainDto(dictionaryId)
+                .name("updateNotData")
+                .build();
+        Response response = createUpdate(dto, 200);
+        fileDownloadManager.downloadAndValidateFile(response, "updateNotData.3vu", ".3vu");
+        clearTempDirectory(TEMP_PATH);
     }
 }

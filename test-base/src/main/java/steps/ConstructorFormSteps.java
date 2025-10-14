@@ -598,10 +598,8 @@ public class ConstructorFormSteps {
             String url = CREATE_UPDATES.getUrl();
             Response response = givenServiceUserCdpV2()
                     .body(objectFormResponse)
-                    .log().all()
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
 
