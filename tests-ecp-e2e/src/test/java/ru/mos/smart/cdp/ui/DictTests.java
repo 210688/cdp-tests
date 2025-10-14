@@ -71,13 +71,12 @@ public class DictTests extends CdpTestBase {
 
 
     @Test
-    @Flaky
     @AllureId("20515")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(15)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Поиск системного справочника по \"Коду\"")
     @Description("Проверить поиск системного справочника по коду с отображением результатов")
@@ -95,8 +94,7 @@ public class DictTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(16)
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
-    @Tag("flaky")})
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive")})
     @Component("Справочники")
     @DisplayName("Поиск системного справочника по \"Наименованию\"")
     @Description("Проверить поиск системного справочника по наименованию с отображением результатов")

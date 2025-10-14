@@ -27,12 +27,11 @@ import static utils.FileUtils.readStringFromFile;
 public class EventmanagerTests {
 
     @Test
-    @Flaky
     @AllureId("25152")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Получить xsd-схему по типу документа")
     @Description("Проверить, что получаем xsd-схему по типу документа")
     void getXsdSchemaByDocumentType() throws IOException {

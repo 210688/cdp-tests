@@ -210,7 +210,7 @@ public class CdpMainTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(9)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("auth"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
-            @Tag("ldap"), @Tag("keycloak"), @Tag("flaky")})
+            @Tag("ldap"), @Tag("keycloak")})
     @DisplayName("Открыть реестр в блоке \"Реестры в избранном\"")
     @Description("Проверить, что открываются реестры из блока \"Реестры в избранном\"")
     void openTheRegistryInTheRegistryInFavoritesBlock() {
