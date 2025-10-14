@@ -369,7 +369,7 @@ public class DictTests extends CdpTestBase {
     @UserParameter(26)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Создать справочник без обязательного поля \"Ник\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля \"Ник\"," +
             " при нажатии на кнопку \"Сохранить\" появляется всплывающее сообщение с ошибкой " +
@@ -390,14 +390,13 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("22944")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(27)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Создать справочник без одного обязательного поля \"Наименование\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля \"Наименование\"," +
             "при нажатии на кнопку \"Сохранить\" появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля.\"")
@@ -420,7 +419,7 @@ public class DictTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(28)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Создать справочник без обязательного поля \"Тип данных\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля \"Тип данных\"," +
@@ -471,7 +470,7 @@ public class DictTests extends CdpTestBase {
     @UserParameter(30)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Создать справочник c числовым значением в поле \"Ник\"")
     @Description("Проверить, что при вводе в поле \"Ник\" числового значения и при нажатии на кнопку \"Сохранить\" " +
             "появляется всплывающее сообщение с ошибкой \"Невозможно создать ник атрибута справочника, начинающегося с символа 4.\"")
