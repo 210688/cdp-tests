@@ -182,8 +182,6 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_SCHEMA_BY_DOCTYPE_RESPONSE", "filesForTests/catalogs/schema_by_doctype/response.json");
         stageValues.put("CATALOGS_SCHEMA_SAMPLE_BY_DOCTYPE_RESPONSE", "filesForTests/catalogs/schema_sample_by_doctype/stage/response.json");
         stageValues.put("ORGPROFILE_SCHEMA_BY_XSD_RESPONSE", "filesForTests/orgprofile/shema_by_xsd/response.json");
-        stageValues.put("MDM_API_V1_DELEGATE_RULES_ALL_RESPONSE", "filesForTests/mdm/mdm_delegate_rules/stage/response.json");
-        stageValues.put("MDM_API_V1_DELEGATE_RULES_ALL_ID", "test_rin_rinrif");
         stageValues.put("CHED_LOG_ROW_LOGID_ID", "5e76df07-9e92-441b-bec6-76ac620dbb15");
         stageValues.put("CHED_LOG_ROW_LOGID_ID_RESPONSE", "filesForTests/ched/ched_log_row/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users/stage/response.json");
@@ -448,6 +446,11 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID", "361deada-c616-410f-a325-9d2a2842c482");
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog_publish_doc_id/stage/response.json");
         stageValues.put("MDM_API_V1_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary/stage/response.json");
+        stageValues.put("MDM_API_V1_DELEGATE_RULES_ALL_RESPONSE", "filesForTests/mdm/mdm_api_v1_delegate_rules_all/stage/response.json");
+        stageValues.put("MDM_API_V1_DELEGATE_RULES_ALL_ID", "f480a988-819e-4433-bbc3-a6f56a09c7dd");
+        stageValues.put("BPM_INFO_SYSTEM_RESPONSE", "SYS");
+        stageValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
+        stageValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         stageValues.put("SIGN_PROFILE", "false");
         documentValuesMap.put("STAGE", stageValues);
 
@@ -613,8 +616,6 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_SCHEMA_BY_DOCTYPE_RESPONSE", "filesForTests/catalogs/schema_by_doctype/response.json");
         preProdValues.put("CATALOGS_SCHEMA_SAMPLE_BY_DOCTYPE_RESPONSE", "filesForTests/catalogs/schema_sample_by_doctype/preprod/response.json");
         preProdValues.put("ORGPROFILE_SCHEMA_BY_XSD_RESPONSE", "filesForTests/orgprofile/shema_by_xsd/response.json");
-        preProdValues.put("MDM_API_V1_DELEGATE_RULES_ALL_RESPONSE", "filesForTests/mdm/mdm_delegate_rules/preprod/response.json");
-        preProdValues.put("MDM_API_V1_DELEGATE_RULES_ALL_ID", "reinform_st1");
         preProdValues.put("CHED_LOG_ROW_LOGID_ID", "f3faaaca-527c-456a-896d-75cce83d5043");
         preProdValues.put("ERHNM_CRUD_COUNT_ID", "752");
         preProdValues.put("CHED_LOG_ROW_LOGID_ID_RESPONSE", "filesForTests/ched/ched_log_row/preprod/response.json");
@@ -878,6 +879,11 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID", "c1466682-ae24-4ea4-a99f-c40c19939ad9");
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog_publish_doc_id/preprod/response.json");
         preProdValues.put("MDM_API_V1_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary/preprod/response.json");
+        preProdValues.put("MDM_API_V1_DELEGATE_RULES_ALL_RESPONSE", "filesForTests/mdm/mdm_api_v1_delegate_rules_all/preprod/response.json");
+        preProdValues.put("MDM_API_V1_DELEGATE_RULES_ALL_ID", "f190e600-085f-4da4-8ef0-2ae967e148e7");
+        preProdValues.put("BPM_INFO_SYSTEM_RESPONSE", "SYS");
+        preProdValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
+        preProdValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         preProdValues.put("SIGN_PROFILE", "true");
         documentValuesMap.put("PREPROD", preProdValues);
 
@@ -1006,8 +1012,6 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_SCHEMA_BY_DOCTYPE_RESPONSE", "filesForTests/catalogs/schema_by_doctype/response.json");
         prodValues.put("CATALOGS_SCHEMA_SAMPLE_BY_DOCTYPE_RESPONSE", "filesForTests/catalogs/schema_sample_by_doctype/prod/response.json");
         prodValues.put("ORGPROFILE_SCHEMA_BY_XSD_RESPONSE", "filesForTests/orgprofile/shema_by_xsd/response.json");
-        prodValues.put("MDM_API_V1_DELEGATE_RULES_ALL_RESPONSE", "filesForTests/mdm/mdm_delegate_rules/prod/response.json");
-        prodValues.put("MDM_API_V1_DELEGATE_RULES_ALL_ID", "mishanin_vd");
         prodValues.put("ERHNM_CRUD_COUNT_ID", "54640");
         prodValues.put("CHED_LOG_ROW_LOGID_ID", "ceca08b5-6280-449d-89a9-502ac3c0157c");
         prodValues.put("CHED_LOG_ROW_LOGID_ID_RESPONSE", "filesForTests/ched/ched_log_row/prod/response.json");
@@ -1270,6 +1274,11 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID", "9d66d7b6-e868-405f-b835-76bc76488d25");
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_catalog_publish_doc_id/prod/response.json");
         prodValues.put("MDM_API_V1_DICTIONARY_DTO_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary/prod/response.json");
+        prodValues.put("MDM_API_V1_DELEGATE_RULES_ALL_RESPONSE", "filesForTests/mdm/mdm_api_v1_delegate_rules_all/prod/response.json");
+        prodValues.put("MDM_API_V1_DELEGATE_RULES_ALL_ID", "99334cae-8e99-4391-b209-0fb790b77ae1");
+        prodValues.put("BPM_INFO_SYSTEM_RESPONSE", "SYS");
+        prodValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
+        prodValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         prodValues.put("SIGN_PROFILE", "false");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);

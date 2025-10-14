@@ -260,4 +260,26 @@ public class BpmApiSteps {
             return response;
         });
     }
+
+    public static Response getTheSystemCodeForTheBpmApplication(int httpStatusCode) {
+        return step("Получить код системы для BPM-приложения", () -> {
+            String url = String.format("%s/", BPM_INFO_SYSTEM.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(Response response, String expectedValue) {
+        step("Проверить, что получаем код системы для BPM-приложения", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должен приходить код системы")
+                    .isEqualTo(expectedValue);
+        });
+    }
 }
