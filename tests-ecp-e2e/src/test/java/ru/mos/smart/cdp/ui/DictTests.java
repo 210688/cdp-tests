@@ -195,12 +195,10 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("21314")
     @Owner("Soldatov")
     @Layer("ui")
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"),
-            @Tag("flaky")})
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @UserParameter(19)
     @Component("Справочники")
     @DisplayName("Редактировать данные в справочнике")
