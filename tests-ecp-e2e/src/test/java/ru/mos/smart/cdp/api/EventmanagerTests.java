@@ -100,7 +100,7 @@ public class EventmanagerTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("event-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-    @Tag("platform"), @Tag("flaky")})
+    @Tag("platform")})
     @DisplayName("Получить количество документов с заданным типом \"SUBSCRIPTION\"")
     @Description("Проверить, что получаем количество документов с заданным типом \"SUBSCRIPTION\"")
     void getTheNumberOfDocumentsOfAGivenType() {
@@ -109,12 +109,11 @@ public class EventmanagerTests {
     }
 
     @Test
-    @Flaky
     @AllureId("25148")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Получить описания всех типов документов")
     @Description("Проверить, что получаем описания всех типов документов")
     void getDescriptionsOfAllDocumentTypes() throws IOException {
@@ -124,12 +123,11 @@ public class EventmanagerTests {
     }
 
     @Test
-    @Flaky
     @AllureId("25149")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Получить описания типа документа \"SUBSCRIPTION\"")
     @Description("Проверить, что получаем описания типа документов \"SUBSCRIPTION\"")
     void getDescriptionsOfDocumentTypeSubscription() throws IOException {

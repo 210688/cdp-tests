@@ -104,6 +104,7 @@ public class CdpMainPage {
     }
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
     public CdpMainPage enterLatinLettersInTheFindTaskField(String value) {
+        sleep(10000);
         specialInTheFieldSymbols.setValue(value).pressEnter();
         return this;
     }
