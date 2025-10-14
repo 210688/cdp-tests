@@ -952,8 +952,8 @@ public class CatalogsTest {
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
             @Tag("positive"), @Tag("platform"), @Tag("defect")})
-    @DisplayName("Получить геометрии с geo данными по документу \"catalogEntryId\"")
-    @Description("Проверить, что получаем геометрии с geo данными по документу \"catalogEntryId\"")
+    @DisplayName("Получить геометрическую информацию по документу \"catalogEntryId\"")
+    @Description("Проверить, что получаем геометрическую информацию по документу \"catalogEntryId\"")
     void getGeometriesByDocument() {
         CatalogSteps.getGeometriesByDocument("!", SC_NOT_FOUND);
     }
