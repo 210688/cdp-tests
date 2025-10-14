@@ -889,7 +889,7 @@ public class CatalogSteps {
         });
     }
     public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypePublish(Response response) {
-        step("Проверить, что получаем количество документов заданного типа \"PUBLISH\"", () -> {
+        step("Проверить, что получаем общее количество количество документов заданного типа \"PUBLISH\" на текущий день", () -> {
             Assertions.assertThat(response)
                     .as("В ответе должно приходить числовое значение")
                     .isNotNull();

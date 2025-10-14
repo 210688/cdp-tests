@@ -934,8 +934,8 @@ public class CatalogsTest {
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
             @Tag("positive"), @Tag("platform")})
-    @DisplayName("Получить количество документов заданного типа \"PUBLISH\"")
-    @Description("Проверить, что получаем количество документов заданного типа \"PUBLISH\"")
+    @DisplayName("Получить общее количество количество документов заданного типа \"PUBLISH\"")
+    @Description("Проверить, что получаем общее количество количество документов заданного типа \"PUBLISH\" на текущий день")
     void getTheNumberOfDocumentsOfTheSpecifiedTypePublish() {
         Response response = CatalogSteps.getTheNumberOfDocumentsOfTheSpecifiedTypePublish("PUBLISH", SC_OK);
         CatalogSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypePublish(response);

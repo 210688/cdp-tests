@@ -725,7 +725,7 @@ public class UserProfileSteps {
     }
 
     public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeUserprofile(Response response) {
-        step("Проверить, что получаем количество документов заданного типа \"USERPROFILE\"", () -> {
+        step("Проверить, что получаем общее количество количество документов заданного типа \"USERPROFILE\" на текущий день", () -> {
             assertThat(response)
                     .as("В ответе должно приходить числовое значение")
                     .isNotNull();
