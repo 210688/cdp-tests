@@ -1,5 +1,6 @@
 package pages.cdp;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.Selectors;
 import com.codeborne.selenide.SelenideElement;
@@ -11,12 +12,14 @@ import models.cdp.lcs.ObjectCreator;
 import java.util.Map;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$$;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getEnvironment;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
 
 public class CdpMainPage {
     private final SelenideElement
@@ -95,7 +98,8 @@ public class CdpMainPage {
 
     @Step("Ввести в поле \"Найти задачу\" спец. символы")
     public CdpMainPage enterSpecialInTheFieldSymbols(String value) {
-        specialInTheFieldSymbols.setValue(value).pressEnter();
+        sleep(10000);
+        specialInTheFieldSymbols.setValue(value).pressEnter().shouldHave(visible, longTimeout());
         return this;
     }
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
