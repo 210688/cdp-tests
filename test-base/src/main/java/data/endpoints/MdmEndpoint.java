@@ -34,6 +34,8 @@ public enum MdmEndpoint {
     MDM_API_V1_USERS_PARAMETRS("app/sys/mdm/api/v1/users?attrs("),
     MDM_API_V2_USERS_PARAMETRS("app/sys/mdm/api/v2/users"),
     MDM_API_V1_NSI_DICT_ELEMENTS("app/sys/mdm/api/v1/nsi/dict/elements/"),
+    MDM_API_V1_DICTIONARY_DTO("app/sys/mdm/api/v1/dictionary/dto/"),
+    MDM_API_V1_DELEGATE_RULES_ALL("app/sys/mdm/api/v1/delegate/rules/all/"),
     MDM_API_V1_NSI_META_DICT("app/sys/mdm/api/v1/nsi/meta/dict/"),
     MDM_API_V1_DICTIONARY_DTO_BY_IDS("app/sys/mdm/api/v1/dictionary/dto/"),
     MDM_API_V2_DICTIONARY_DTO_BY_IDS("app/sys/mdm/api/v2/dictionary/dto/"),
@@ -70,6 +72,7 @@ public enum MdmEndpoint {
     MDM_API_V2_DICTIONARY_DTO("app/sys/mdm/api/v2/dictionary/dto/"),
 
     MDM_API_V1_USERS_USER_GROUPS("app/sys/mdm/api/v1/users/userGroups/map"),
+    MDM_API_V1_NSI_DICT_META_EXISTS("app/sys/mdm/api/v1/nsi/dict/meta/exists"),
     MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR("app/sys/mdm/api/v1/businessCalendar/workOrCalendarDateEnd/");
 
     private final String url;

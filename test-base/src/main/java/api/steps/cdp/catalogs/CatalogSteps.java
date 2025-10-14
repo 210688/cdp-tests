@@ -860,4 +860,31 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getTemporaryCatalogDataByPublicationDocumentIdAndPublicationStatus(String publishDocId, String
+            statuses, int httpStatusCode) {
+        return step("Получить данные временного каталога по ид документа публикации и статусам публикации", () -> {
+            String url = String.format("%s/%s/%s/", CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID.getUrl(),publishDocId, statuses);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getGeometriesByDocument(String catalogEntryId, int httpStatusCode) {
+        return step("Получить геометрии по документу", () -> {
+            String url = String.format("%s/%s/", CATALOGS_GEO_FIND.getUrl(), catalogEntryId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
