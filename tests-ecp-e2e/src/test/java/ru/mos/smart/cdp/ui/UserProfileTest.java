@@ -99,7 +99,7 @@ public class UserProfileTest extends CdpTestBase {
     @Layer("ui")
     @UserParameter(59)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("ldap"), @Tag("userprofile"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие только латинских и русских букв\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"пароль не соответствует правилам\"")
     void savePasswordHavingOnlyLatinLetters() {
@@ -122,13 +122,12 @@ public class UserProfileTest extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("21550")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(60)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("ldap"), @Tag("userprofile"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие только латинских букв\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"наличие только латинских букв\"")
     void savePasswordWithLatinLetters() {
@@ -382,12 +381,11 @@ public class UserProfileTest extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("21547")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(69)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("negative"), @Tag("userprofile"), @Tag("platform")})
     @DisplayName("Сохранить пароль не соответствующего условию \"Наличие строчных букв\"")
     @Description("Проверить, что не сохраняется пароль не соответствующего условию \"Наличие прописных букв\"")
     void savePasswordThatDoesNotMeetTheLowercaseLettersCondition() {
