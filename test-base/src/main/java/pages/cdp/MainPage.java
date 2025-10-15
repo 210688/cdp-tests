@@ -151,8 +151,7 @@ public class MainPage {
     @Step("Проверить доступность всплывающего окна с сообщением Пользователь не имеет прав Read на объект репозитория" +
             " с идентификатором 201")
     public void checkMessageErrorMainPage() {
-        $("#toast-container").should(visible, uiTimeout())
-                .shouldHave(text("Пользователь не имеет прав Read на объект репозитория"));
+        $(".toast-message").shouldHave(text("Пользователь не имеет прав Read на объект репозитория с идентификатором 456."));
     }
 
     @Step("Проверить отображение блока  Быстрые ссылки")
