@@ -134,7 +134,7 @@ public class LoginPage {
 
     @Step("Нажать кнопку \"войти\" на странице входа по логину и паролю")
     public static void clickEnter() {
-        sleep(15000);
+        sleep(25000);
         submitButton.shouldBe(visible, longTimeout()).click();
         if (!checkErrorMessageDisplay()) {
             sidebarSystemName.shouldBe(visible, longTimeout());
@@ -144,6 +144,7 @@ public class LoginPage {
 
     @Step("Проверить отображение логотипа 'Правительство Москвы' на главной странице")
     public static void logoMainPageShouldVisible() {
+        sleep(25000);
         sidebarSystemName.should(visible, longTimeout());
 
     }
