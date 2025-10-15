@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.time.Duration;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
@@ -151,7 +152,8 @@ public class MainPage {
     @Step("Проверить доступность всплывающего окна с сообщением Пользователь не имеет прав Read на объект репозитория" +
             " с идентификатором 201")
     public void checkMessageErrorMainPage() {
-        $(".toast-message").shouldHave(text("Пользователь не имеет прав Read на объект репозитория с идентификатором 456."));
+        $(".toast-container").shouldBe(visible, Duration.ofSeconds(60))
+                .shouldHave(text("Пользователь не имеет прав Read на объект репозитория с идентификатором 456."));
     }
 
     @Step("Проверить отображение блока  Быстрые ссылки")
