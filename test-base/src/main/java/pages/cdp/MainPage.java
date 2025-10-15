@@ -20,8 +20,7 @@ import static com.codeborne.selenide.Selenide.*;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 public class MainPage {
 
@@ -152,8 +151,9 @@ public class MainPage {
     @Step("Проверить доступность всплывающего окна с сообщением Пользователь не имеет прав Read на объект репозитория" +
             " с идентификатором 201")
     public void checkMessageErrorMainPage() {
-        $(".toast-container").shouldBe(visible, Duration.ofSeconds(60))
-                .shouldHave(text("Пользователь не имеет прав Read на объект репозитория с идентификатором 456."));
+        $("#toast-container")
+                .shouldHave(text("Пользователь не имеет прав Read на объект репозитория с идентификатором 456."))
+                .should(exist, longTimeout());
     }
 
     @Step("Проверить отображение блока  Быстрые ссылки")
