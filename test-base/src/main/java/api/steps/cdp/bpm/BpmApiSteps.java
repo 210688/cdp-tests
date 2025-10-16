@@ -282,4 +282,17 @@ public class BpmApiSteps {
                     .isEqualTo(expectedValue);
         });
     }
+
+    public static Response getTheTaskDescriptionForTheLatestVersionOfTheBpUsing(String processDefinitionKey, int httpStatusCode) {
+        return step("Получить описание задач последней версии БП по ключу \"sysreg_Libs\"", () -> {
+            String url = String.format("%s/lastversion/allTasksDefinition", BPM_BP_DEFINITIONS_LAST_VERSION.getUrl() + processDefinitionKey);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
