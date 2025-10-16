@@ -760,11 +760,11 @@ public class ReporterTests {
     @AllureId("24881")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("flaky"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Определить части десятичной дроби")
     @Description("Проверить, что приходит ответ с разделёнными частями дроби")
     void determineThePartsOfDecimalFraction() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MATCH_PARSE_RUB_KOP"));
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MATCH_PARSE_RUB_KOP_RESPONSE"));
         Response response = ReporterSteps.adetermineThePartsOfDecimalFraction("3.62", SC_OK);
         checkJsonEquality("Проверить, что приходит ответ с разделёнными частями дроби",
                 expectedResponse, response);

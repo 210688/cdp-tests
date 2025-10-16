@@ -30,7 +30,6 @@ public class ObjectApiClient {
                 .body(objectIds)
                 .delete(DELETE_OBJECTS_ENDPOINT.getUrl())
                 .then()
-                .log().all()
                 .extract()
                 .response();
     }

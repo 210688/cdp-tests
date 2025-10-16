@@ -707,6 +707,20 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем метаданные справочникa по коду",
                 expectedResponse, response);
     }
+    @Test
+    @AllureId("23983")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить все элементы справочника \"autotests24\"")
+    @Description("Проверить, что получаем все элементы справочника \"autotests24\"")
+    void getAllElementsOfTheAutotests24Directory() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_RESPONSE"));
+        Response response = UsersCountApiSteps.getAllElementsOfTheAutotests24Directory("autotests24", SC_OK);
+        checkJsonEquality("Проверить, что получаем все элементы справочника \"autotests24\"",
+                expectedResponse, response);
+    }
 
     @Test
     @AllureId("24439")
@@ -720,6 +734,35 @@ public class MdmTests {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE"));
         Response response = UsersCountApiSteps.getMetadataForCodeReferences(SC_OK);
         checkJsonEquality("Проверить, что получаем метаданные справочников по кодам",
+                expectedResponse, response);
+    }
+    @Test
+    @AllureId("24370")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить все правила делегирования")
+    @Description("Проверить, что получаем все правила делегирования")
+    void getAllDelegationRules() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DELEGATE_RULES_ALL_RESPONSE"));
+        Response response = UsersCountApiSteps.getAllDelegationRules(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем все правила делегирования", expectedResponse,
+                response, "id", getDocumentValue("MDM_API_V1_DELEGATE_RULES_ALL_ID"));
+    }
+
+    @Test
+    @AllureId("24440")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить коды существующих справочников из списка")
+    @Description("Проверить, что получаем коды существующих справочников из списка")
+    void getCodesOfExistingDirectoriesFromTheList() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE"));
+        Response response = UsersCountApiSteps.getCodesOfExistingDirectoriesFromTheList(SC_OK);
+        checkJsonEquality("Проверить, что получаем коды существующих справочников из списка",
                 expectedResponse, response);
     }
 }

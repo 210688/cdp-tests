@@ -734,6 +734,7 @@ public class UsersCountApiSteps {
         });
     }
 
+
     public static Response getCodeReferenceMetadata(String nickDict, int httpStatusCode) {
         return step("Получить метаданные справочникa по коду", () -> {
             String url = String.format("%s/%s", MDM_API_V1_NSI_DICT_META_BY_NICK.getUrl(), nickDict);
@@ -747,10 +748,52 @@ public class UsersCountApiSteps {
         });
     }
 
+    public static Response getAllElementsOfTheAutotests24Directory(String nickDict, int httpStatusCode) {
+        return step("Получить все элементы справочника \"autotests24\"", () -> {
+            String url = String.format("%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V1_DICTIONARY_DTO.getUrl(), nickDict);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+
     public static Response getMetadataForCodeReferences(int httpStatusCode) {
         return step("Получить метаданные справочников по кодам", () -> {
             String url = String.format("%s", MDM_API_V1_NSI_DICT_META_BY_NICKS.getUrl());
-            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST"));
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST"));Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+
+    public static Response getAllDelegationRules(int httpStatusCode){
+        return step("Получить все правила делегирования", () -> {
+            String url = String.format("%s/", MDM_API_V1_DELEGATE_RULES_ALL.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getCodesOfExistingDirectoriesFromTheList(int httpStatusCode) {
+        return step("Получить коды существующих справочников из списка", () -> {
+            String url = String.format("%s", MDM_API_V1_NSI_DICT_META_EXISTS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST"));
             Response response = givenAuthUser()
                     .body(requestBody)
                     .post(url)

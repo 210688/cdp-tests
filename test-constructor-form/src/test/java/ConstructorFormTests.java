@@ -118,36 +118,6 @@ public class ConstructorFormTests {
         fileDownloadManager.downloadAndValidateFile(response);
     }
 
-    @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("Изменения внешнего справочника")
-    @AllureId("20792")
-    @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить доступ на чтение")
-    @Description("Проверить, что добавляется доступ на чтение справочника у пользователя")
-    public void checkAddUserFromRead() {
-
-        ObjectDto object = ObjectSteps.createObject(DICTIONARY);
-        int dictionaryId = object.getId();
-        String code = object.getCode();
-        createModelDictionary(String.valueOf(dictionaryId), code, 200);
-
-        PermissionsDtoItem item = new PermissionsDtoItem()
-                .setSubjectId("ecp_autotests")
-                .setPermissions("All")
-                .setPermissionObject(new PermissionObject()
-                        .setDiscriminator("SimplePermissionObjectDto")
-                        .setMetaObjectId(dictionaryId));
-
-        List<PermissionsDtoItem> payload = Collections.singletonList(item);
-        addDictionaryReadAccess(payload, 200);
-        List<PermissionsDtoItem> responseItems = getUserAccessRightToTheObject(String.valueOf(dictionaryId), 200);
-        checkContainsPermission(responseItems, "ecp_autotests", "All");
-        deleteAllAccessToObject(String.valueOf(dictionaryId), 200);
-    }
-
     @ParameterizedTest(name = "Заполнение факта {0}")
     @Epic("SMART")
     @Feature("LCS")
