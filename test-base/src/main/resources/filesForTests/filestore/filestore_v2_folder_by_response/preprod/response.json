@@ -1,0 +1,12 @@
+{
+  "id": "e87eb6b3-a56f-472c-8130-614799fa579e",
+  "parentId": "ca58327f-b472-48dd-a9a8-e75d57f398e2",
+  "path": "/ИС АВТОТЕСТ (predprod)/ok1/ok",
+  "name": "ok",
+  "attrs": {
+    "folderTypeID": "default",
+    "folderEntityID": "0",
+    "description": "Test",
+    "folderIsHidden": false
+  }
+}

@@ -961,5 +961,19 @@ public class FileStoreSteps {
                     .anyMatch(message -> message.equals(expectedMessage));
         });
     }
+
+    public static Response getFolderByName(FolderName attributesFilestore, String systemCode, int httpStatusCode) {
+        return step("Получить папку по имени", () -> {
+            String url = format("%s?systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_BY.getUrl(), systemCode);
+            Response response = givenServiceUser()
+                    .body(attributesFilestore)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
