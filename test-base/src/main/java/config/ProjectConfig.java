@@ -22,7 +22,7 @@ public interface ProjectConfig extends Config {
     String browserVersion();
 
     @Key("browser.size")
-    @DefaultValue("1920x800")
+    @DefaultValue("1600x800")
     String browserSize();
 
     @Key("threads")
