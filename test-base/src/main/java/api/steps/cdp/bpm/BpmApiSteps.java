@@ -260,6 +260,7 @@ public class BpmApiSteps {
         });
     }
 
+
     public static Response getKeysfBpUserTaskFormsById(String processDefinitionId, int httpStatusCode) {
         return step("Получить ключи форм пользовательских задач БП по идентификатору", () -> {
             String url = String.format("%s%s/formKeys", BPM_DEFINITIONS_FORM_KEYS.getUrl(), processDefinitionId);
@@ -273,6 +274,20 @@ public class BpmApiSteps {
         });
     }
 
+    public static Response getTheSystemCodeForTheBpmApplication(int httpStatusCode) {
+        return step("Получить код системы для BPM-приложения", () -> {
+            String url = String.format("%s/", BPM_INFO_SYSTEM.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+
     public static Response getAnArrayOfBpsByAnArrayOfIdentifiers(int httpStatusCode) {
         return step("Получить массив БП по массиву идентификаторов", () -> {
             String url = String.format("%s?suppressErrors=true", BPM_DEFINITIONS_INFO.getUrl());
@@ -285,6 +300,15 @@ public class BpmApiSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+    public static void verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(Response response, String expectedValue) {
+        step("Проверить, что получаем код системы для BPM-приложения", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должен приходить код системы")
+                    .isEqualTo(expectedValue);
+
         });
     }
 }

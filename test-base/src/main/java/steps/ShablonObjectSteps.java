@@ -7,7 +7,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import io.restassured.response.Response;
 import models.constructorForm.attributes.Attribute;
-import models.constructorForm.attributes.EntitySchema;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -77,7 +76,6 @@ public class ShablonObjectSteps {
                         .body(filledJson)
                         .post(url)
                         .then()
-                        .log().all()
                         .extract()
                         .response();
 
@@ -88,6 +86,36 @@ public class ShablonObjectSteps {
                 throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
             }
         });
+    }
+
+    public static void createExternalDictionary(String externalDictId, int httpStatusCode) {
+        step(format("Создать модель тестового внешнего справочника c dictId=%s", externalDictId),
+                () -> {
+                    try {
+                        String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(externalDictId);
+                        String template = readStringFromFile(getDocumentValueCF("MODEL_EXTERNAL_DICTIONARY_SHABLON"));
+
+                        String filledJson = template
+                                .replace("{{dictId}}", externalDictId);
+
+                        new ObjectMapper().readTree(filledJson);
+
+                        Response response = givenServiceUserCdpV2()
+                                .log().all()
+                                .body(filledJson)
+                                .post(url)
+                                .then()
+                                .log().all()
+                                .extract()
+                                .response();
+
+                        checkStatusCode(response.statusCode(), httpStatusCode);
+                        return response;
+
+                    } catch (IOException e) {
+                        throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+                    }
+                });
     }
 
 
@@ -174,6 +202,8 @@ public class ShablonObjectSteps {
             }
         });
     }
+
+
 
     private static String removeFileAttribute(String json) {
         try {
