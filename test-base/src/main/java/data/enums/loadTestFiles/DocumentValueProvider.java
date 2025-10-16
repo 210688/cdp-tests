@@ -461,6 +461,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/response.json");
         stageValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
         stageValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/response/stage/response.json");
+        stageValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -903,6 +904,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/response.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/response/preprod/response.json");
+        preProdValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1307,6 +1309,7 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/response.json");
         prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
         prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/response/prod/response.json");
+        prodValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
