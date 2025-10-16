@@ -134,17 +134,16 @@ public class LoginPage {
 
     @Step("Нажать кнопку \"войти\" на странице входа по логину и паролю")
     public static void clickEnter() {
-        submitButton.shouldBe(visible).click();
+        submitButton.shouldBe(visible, longTimeout()).click();
         if (!checkErrorMessageDisplay()) {
-            sidebarSystemName.shouldBe(visible);
+            sidebarSystemName.shouldBe(visible, longTimeout());
 
         }
     }
 
     @Step("Проверить отображение логотипа 'Правительство Москвы' на главной странице")
     public static void logoMainPageShouldVisible() {
-        sleep(65000);
-        sidebarSystemName.should(visible);
+        sidebarSystemName.should(visible, longTimeout());
 
     }
 
