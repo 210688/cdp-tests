@@ -456,6 +456,11 @@ public class DocumentValueProvider {
         stageValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_form_keys/response.json");
         stageValues.put("BPM_DEFINITIONS_INFO_REQUEST", "filesForTests/bpm/bpm_defenitions_info/request/stage/request.json");
         stageValues.put("BPM_DEFINITIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_defenitions_info/response/stage/response.json");
+        stageValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS", "cf4704c8-e4d7-4332-a9d9-944ee20e104d");
+        stageValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE", "filesForTests/filestore/filestore_v1_zip_zip_process/stage/response.json");
+        stageValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/response.json");
+        stageValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
+        stageValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/response/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -893,6 +898,11 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_form_keys/response.json");
         preProdValues.put("BPM_DEFINITIONS_INFO_REQUEST", "filesForTests/bpm/bpm_defenitions_info/request/preprod/request.json");
         preProdValues.put("BPM_DEFINITIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_defenitions_info/response/preprod/response.json");
+        preProdValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS", "b0725f94-d2ea-454d-91b3-fcd931859843");
+        preProdValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE", "filesForTests/filestore/filestore_v1_zip_zip_process/preprod/response.json");
+        preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/response.json");
+        preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
+        preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/response/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1292,6 +1302,11 @@ public class DocumentValueProvider {
         prodValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_form_keys/response.json");
         prodValues.put("BPM_DEFINITIONS_INFO_REQUEST", "filesForTests/bpm/bpm_defenitions_info/request/prod/request.json");
         prodValues.put("BPM_DEFINITIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_defenitions_info/response/prod/response.json");
+        prodValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS", "16b0aca2-1cd9-4fe0-81f2-7985f5fc93b1");
+        prodValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE", "filesForTests/filestore/filestore_v1_zip_zip_process/prod/response.json");
+        prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/response.json");
+        prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
+        prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/response/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
