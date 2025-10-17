@@ -225,4 +225,17 @@ public class EtpSteps {
             return response;
         });
     }
+
+    public static Response getFullLogEntryInformationForDocumentVirtualEntity(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа/виртуальной сущности", () -> {
+            String url = String.format("%s%s/", ETP_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
