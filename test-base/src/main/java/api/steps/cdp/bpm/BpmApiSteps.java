@@ -259,7 +259,6 @@ public class BpmApiSteps {
             return response;
         });
     }
-
     public static Response getKeysfBpUserTaskFormsById(String processDefinitionId, int httpStatusCode) {
         return step("Получить ключи форм пользовательских задач БП по идентификатору", () -> {
             String url = String.format("%s%s/formKeys", BPM_DEFINITIONS_FORM_KEYS.getUrl(), processDefinitionId);

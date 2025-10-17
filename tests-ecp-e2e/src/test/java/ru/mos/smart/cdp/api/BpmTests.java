@@ -243,12 +243,13 @@ public class BpmTests {
                 expectedResponse,
                 response);
     }
-    @Test
-    @AllureId("23911")
-    @Owner("Gordienko")
-    @Layer("api")
-    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform")})
+
+        @Test
+        @AllureId("23911")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+                @Tag("platform")})
         @DisplayName("Получить код системы для BPM-приложения")
         @Description("Проверить, что получаем код системы для BPM-приложения")
         void getTheSystemCodeForTheBpmApplication () throws IOException {
