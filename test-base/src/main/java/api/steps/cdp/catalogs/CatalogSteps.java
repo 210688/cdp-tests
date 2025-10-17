@@ -876,7 +876,7 @@ public class CatalogSteps {
     }
 
     public static Response getGeometriesByDocument(String catalogEntryId, int httpStatusCode) {
-        return step("Получить геометрии по документу", () -> {
+        return step("Получить геометрию документа \"catalogEntryId\"", () -> {
             String url = String.format("%s/%s/", CATALOGS_GEO_FIND.getUrl(), catalogEntryId);
             Response response = givenServiceUser()
                     .get(url)
