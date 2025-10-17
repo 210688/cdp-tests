@@ -236,7 +236,7 @@ public class EtpTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
-    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности")
+    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности в ETP")
     @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности")
     void getFullLogEntryInformationForDocumentVirtualEntity() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ETP_LOG_ROW_ID_RESPONSE"));

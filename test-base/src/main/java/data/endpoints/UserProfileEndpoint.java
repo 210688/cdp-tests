@@ -16,6 +16,7 @@ public enum UserProfileEndpoint {
     USERPROFILE_BY_LOGIN("app/sys/userprofile/userprofile/bylogin/"),
     USERPROFILE_USERPROFILE_ID("app/sys/userprofile/userprofile/"),
     USERPROFILE_CRUD_COUNT("app/sys/userprofile/crud/count/"),
+    USERPROFILE_LOG_ROW("app/sys/userprofile/log/row/"),
     GET_GROUPS_FROM_LDAP("mdm/api/v1/openldap/userGroups"),
     USERPROFILE_CRUD_PATCH_ID("app/sys/userprofile/crud/patch/");
 

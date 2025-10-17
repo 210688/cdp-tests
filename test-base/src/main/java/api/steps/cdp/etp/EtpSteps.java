@@ -227,7 +227,7 @@ public class EtpSteps {
     }
 
     public static Response getFullLogEntryInformationForDocumentVirtualEntity(String logId, int httpStatusCode) {
-        return step("Получить полную информацию записи лога документа/виртуальной сущности", () -> {
+        return step("Получить полную информацию записи лога документа/виртуальной сущности в ETP", () -> {
             String url = String.format("%s%s/", ETP_LOG_ROW.getUrl(), logId);
             Response response = givenServiceUser()
                     .get(url)
