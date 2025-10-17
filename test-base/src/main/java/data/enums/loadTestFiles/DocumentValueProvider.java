@@ -462,6 +462,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
         stageValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/response/stage/response.json");
         stageValues.put("ETP_LOG_ROW_ID", "dca006d6-03fa-4128-a341-d3b3b6e4f304");
+        stageValues.put("ETP_LOG_ROW_ID_RESPONSE", "filesForTests/etp/etp_log_row/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -905,6 +906,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/response/preprod/response.json");
         preProdValues.put("ETP_LOG_ROW_ID", "4a8d5835-4171-4ac8-93f4-cb93e869e85c");
+        preProdValues.put("ETP_LOG_ROW_ID_RESPONSE", "filesForTests/etp/etp_log_row/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1310,6 +1312,7 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
         prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/response/prod/response.json");
         prodValues.put("ETP_LOG_ROW_ID", "66c5b140-2f72-4130-87f0-c22595371dd2");
+        prodValues.put("ETP_LOG_ROW_ID_RESPONSE", "filesForTests/etp/etp_log_row/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
