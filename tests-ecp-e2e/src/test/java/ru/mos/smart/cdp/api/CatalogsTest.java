@@ -930,11 +930,24 @@ public class CatalogsTest {
     }
 
     @Test
-    @AllureId("24146")
+    @AllureId("24768")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
             @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить общее количество количество документов заданного типа \"PUBLISH\"")
+    @Description("Проверить, что получаем общее количество количество документов заданного типа \"PUBLISH\" на текущий день")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypePublish() {
+        Response response = CatalogSteps.getTheNumberOfDocumentsOfTheSpecifiedTypePublish("PUBLISH", SC_OK);
+        CatalogSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypePublish(response);
+
+    }
+        @Test
+        @AllureId("24146")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+                @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить данные временного каталога по ид документа публикации и статусам публикации")
     @Description("Проверить, что получаем данные временного каталога по ид документа публикации и статусам публикации")
     void getTemporaryCatalogDataByPublicationDocumentIdAndPublicationStatus() throws IOException {
