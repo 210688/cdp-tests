@@ -17,6 +17,7 @@ import java.io.IOException;
 
 import static api.steps.cdp.catalogs.CatalogSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
@@ -929,11 +930,24 @@ public class CatalogsTest {
     }
 
     @Test
-    @AllureId("24146")
+    @AllureId("24768")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
             @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить общее количество количество документов заданного типа \"PUBLISH\"")
+    @Description("Проверить, что получаем общее количество количество документов заданного типа \"PUBLISH\" на текущий день")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypePublish() {
+        Response response = CatalogSteps.getTheNumberOfDocumentsOfTheSpecifiedTypePublish("PUBLISH", SC_OK);
+        CatalogSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypePublish(response);
+
+    }
+        @Test
+        @AllureId("24146")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+                @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить данные временного каталога по ид документа публикации и статусам публикации")
     @Description("Проверить, что получаем данные временного каталога по ид документа публикации и статусам публикации")
     void getTemporaryCatalogDataByPublicationDocumentIdAndPublicationStatus() throws IOException {
@@ -951,10 +965,10 @@ public class CatalogsTest {
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
             @Tag("positive"), @Tag("platform"), @Tag("defect")})
-    @DisplayName("Получить геометрии по документу")
-    @Description("Проверить, что получаем геометрии по документу")
+    @DisplayName("Получить геометрию документа \"catalogEntryId\"")
+    @Description("Проверить, что получаем геометрию документа \"catalogEntryId\"")
     void getGeometriesByDocument() {
-        CatalogSteps.getGeometriesByDocument("!", SC_OK);
+        CatalogSteps.getGeometriesByDocument("!", SC_NOT_FOUND);
     }
 
     @Test

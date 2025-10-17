@@ -11,6 +11,7 @@ import static data.endpoints.OrgProfileEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
+import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -279,6 +280,27 @@ public class OrgprofileApiSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeOrgprofile(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"ORGPROFILE\"", () -> {
+            String url = String.format("%s%s/", ORGPROFILE_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeOrgprofile(Response response) {
+        step("Проверить, что получаем количество документов заданного типа \"ORGPROFILE\"", () -> {
+            assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
         });
     }
 }

@@ -461,7 +461,7 @@ public class FileStoreTest {
     @Description("Проверить, что определяется код системы \"AUTOTEST\", которой принадлежит папка")
     void determineTheSystemCodeThatTheFolderBelongsTo() {
         String expectedResponse = "AUTOTEST";
-        Response response = FileStoreSteps.determineTheSystemCodeThatTheFolderBelongsTo(getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID"),  SC_OK);
+        Response response = FileStoreSteps.determineTheSystemCodeThatTheFolderBelongsTo(getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID"), SC_OK);
         checkThatTheSystemCodeToWhichTheFolderBelongsIsDetermined(response, expectedResponse);
     }
 
@@ -474,7 +474,7 @@ public class FileStoreTest {
     @Description("Проверить, что определяется код системы \"AUTOTEST\", которой принадлежит файл")
     void determineTheCodeOfTheSystemToWhichTheFileBelongs() {
         String expectedResponse = "AUTOTEST";
-        Response response = FileStoreSteps.determineTheCodeOfTheSystemToWhichTheFileBelongs(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),SC_OK);
+        Response response = FileStoreSteps.determineTheCodeOfTheSystemToWhichTheFileBelongs(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), SC_OK);
         checkThatTheSystemCodeToWhichTheFolderBelongsIsDetermined(response, expectedResponse);
     }
 
@@ -635,6 +635,21 @@ public class FileStoreTest {
         Response response = FileStoreSteps.getAllEpOfFileInOneContainer(getDocumentValue("FILESTORE_V2_SIGN_ALL_ID"), "AUTOTEST", SC_OK);
         fileDownloadManager.downloadAndValidateFile(response);
         clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("24323")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить информацию процессе архивирования")
+    @Description("Проверить, что в получаем информацию процессе архивирования")
+    void getInformationAboutTheArchivingProcess() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE"));
+        Response response = FileStoreSteps.getInformationAboutTheArchivingProcess(getDocumentValue
+                ("FILESTORE_V1_ZIP_ZIP_PROCESS"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что в получаем информацию процессе архивирования",
+                expectedResponse, response);
     }
 }
 

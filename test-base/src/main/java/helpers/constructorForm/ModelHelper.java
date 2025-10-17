@@ -2,10 +2,7 @@ package helpers.constructorForm;
 
 import api.steps.constructor_form.FormRegistry;
 import helpers.constructorForm.ObjectFactory.ObjectType;
-import models.constructorForm.FormSetupResult;
-import models.constructorForm.ObjectDto;
-import models.constructorForm.ReportSetupResult;
-import models.constructorForm.TestElementData;
+import models.constructorForm.*;
 import models.constructorForm.attributes.Attribute;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
@@ -14,16 +11,12 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
-import static steps.ShablonObjectSteps.createModelDictionaryAttributes;
-import static steps.ShablonObjectSteps.createModelReport;
+import static steps.ShablonObjectSteps.*;
 
 /**
  * Вспомогательный класс для создания тестовых форм в конструкторе форм с различными настройками
  */
 public class ModelHelper {
-    // =========================================================================
-    // КОНСТАНТЫ ДЛЯ ТЕСТИРОВАНИЯ
-    // =========================================================================
 
     /**
      * Аттрибуты словаря по умолчанию
@@ -47,6 +40,32 @@ public class ModelHelper {
             "Тестовый элемент для проверки заполнения 2",
             2
     );
+
+    /**
+     * СОЗДАЕТ ВНЕШНИй СЛОВАРЬ С ОЧИСТКОЙ
+     *
+     * @param formRegistry реестр форм для регистрации
+     */
+    public static ExternalDictionarySetupResult setupTestExternalDictionaryWithCleanup(
+            FormRegistry formRegistry, ObjectType objectType) {
+
+        ObjectDto dto = createObject(objectType);
+        int dictionaryId = dto.getId();
+        formRegistry.register(dictionaryId);
+        return setupExternalDictionaryInternal(dictionaryId);
+    }
+
+    /**
+     * СОЗДАЕТ ВНЕШНИй СЛОВАРЬ БЕЗ ОЧИСТКИ - полная версия
+     * Используется для дебаг тестов с кастомными настройками
+     *
+     * @param objectType           тип объекта словаря
+     */
+    public static ExternalDictionarySetupResult setupTestExternalDictionaryWithoutCleanup(ObjectType objectType) {
+        ObjectDto dto = createObject(objectType);
+        int dictionaryId = dto.getId();
+        return setupExternalDictionaryInternal(dictionaryId);
+    }
 
     /**
      * СОЗДАЕТ СЛОВАРЬ С ОЧИСТКОЙ - полная версия с выбором типа объекта
@@ -108,13 +127,10 @@ public class ModelHelper {
      * СОЗДАЕТ ОТЧЕТ БЕЗ ОЧИСТКИ - минимальная версия
      * Использует переданный dictionaryId для привязки отчета к словарю
      */
-    public static ReportSetupResult setupTestReportWithoutCleanup(
-            ObjectType reportType, int dictionaryId) {
-
+    public static ReportSetupResult setupTestReportWithoutCleanup(ObjectType reportType, int dictionaryId) {
         ObjectDto object = createObject(reportType);
         int reportId = object.getId();
         String code = object.getCode();
-
         createModelReport(String.valueOf(reportId), code, dictionaryId, 200);
         return new ReportSetupResult(reportId, code);
     }
@@ -259,5 +275,10 @@ public class ModelHelper {
 
         DictionaryModel dictionaryElementData = new DictionaryModel(defaultAttributes, elements);
         return new FormSetupResult(dictionaryId, dictionaryElementData);
+    }
+
+    private static ExternalDictionarySetupResult setupExternalDictionaryInternal(int externalDictionaryId) {
+        createExternalDictionary(String.valueOf(externalDictionaryId), 200);
+        return new ExternalDictionarySetupResult(externalDictionaryId);
     }
 }

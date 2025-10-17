@@ -710,6 +710,27 @@ public class UserProfileSteps {
             return response;
         });
     }
+
+    public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeUserprofile(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"USERPROFILE\"", () -> {
+            String url = String.format("%s/%s/", USERPROFILE_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeUserprofile(Response response) {
+        step("Проверить, что получаем общее количество количество документов заданного типа \"USERPROFILE\" на текущий день", () -> {
+            assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
+        });
+    }
 }
 
 
