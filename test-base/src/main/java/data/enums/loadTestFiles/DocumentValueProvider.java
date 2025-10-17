@@ -452,6 +452,10 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
         stageValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         stageValues.put("SIGN_PROFILE", "false");
+        stageValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:2:162657");
+        stageValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_form_keys/response.json");
+        stageValues.put("BPM_DEFINITIONS_INFO_REQUEST", "filesForTests/bpm/bpm_defenitions_info/request/stage/request.json");
+        stageValues.put("BPM_DEFINITIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_defenitions_info/response/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -885,6 +889,10 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         preProdValues.put("SIGN_PROFILE", "true");
+        preProdValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:1:135008");
+        preProdValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_form_keys/response.json");
+        preProdValues.put("BPM_DEFINITIONS_INFO_REQUEST", "filesForTests/bpm/bpm_defenitions_info/request/preprod/request.json");
+        preProdValues.put("BPM_DEFINITIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_defenitions_info/response/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1280,6 +1288,10 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
         prodValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         prodValues.put("SIGN_PROFILE", "false");
+        prodValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:1:150008");
+        prodValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_form_keys/response.json");
+        prodValues.put("BPM_DEFINITIONS_INFO_REQUEST", "filesForTests/bpm/bpm_defenitions_info/request/prod/request.json");
+        prodValues.put("BPM_DEFINITIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_defenitions_info/response/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
