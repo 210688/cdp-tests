@@ -44,9 +44,16 @@ public enum CatalogsEndpoint {
     CATALOGS_LOG_DOC_ID("catalogs/log/"),
     CATALOGS_DATA_DICT("catalogs/data/dict/"),
     CATALOGS_DATA_BUFF_CATALOG("catalogs/databuff/catalog/"),
+
+    CATALOGS_CRUD_COUNT("catalogs/crud/count/"),
+
     CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID("catalogs/databuff/catalog/"),
     CATALOGS_GEO_FIND("catalogs/geo/find?catalogEntryId=!"),
+<<<<<<< HEAD
     CATALOGS_DATA_BUFF_CATALOG_COUNT("catalogs/databuff/catalogCount/"),
+=======
+
+>>>>>>> f5da2a3716a7bb7cc0d6adff9319d827cc96b1ab
     CATALOGS_CRUD_FETCH("catalogs/crud/fetch/"),
     CATALOGS_DATA_BUFF_PUBLISH("catalogs/databuff/publishProcesses/"),
     CATALOGS_SCHEMA_JSON_REPRESENTATION("/catalogs/schema/jsonRepresentationByDocType/");

@@ -214,7 +214,7 @@ public class AccessTests {
     @DisplayName("Получить списки пользователей для предоставления прав доступа")
     @Description("Проверить, что по части ФИО получаем пользователей")
     void getListsOfUsersToGrantAccessRightsTo() throws IOException {
-         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE"));
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSE"));
         Response response = AccessSteps.getListsOfUsersToGrantAccessRightsTo("авто", SC_OK);
         checkJsonEquality("Проверить, что по части ФИО получаем пользователей",
                 expectedResponse, response);
@@ -269,6 +269,19 @@ public class AccessTests {
                 getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24598")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить общее количество количество документов заданного типа \"REQUEST\"")
+    @Description("Проверить, что получаем общее количество количество документов заданного типа \"REQUEST\" на текущий день")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeRequest() {
+        Response response = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeRequest("REQUEST", SC_OK);
+        AccessSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequest(response);
     }
 }
 
