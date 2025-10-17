@@ -439,4 +439,17 @@ public class UserProfileTests {
         checkJsonEquality("Проверить, что получаем документ USERPROFILE",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24547")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить общее количество документов заданного типа \"USERPROFILE\"")
+    @Description("Проверить, что получаем общее количество количество документов заданного типа \"USERPROFILE\" на текущий день")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeUserprofile() {
+        Response response = UserProfileSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeUserprofile("USERPROFILE", SC_OK);
+        UserProfileSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeUserprofile(response);
+    }
 }
