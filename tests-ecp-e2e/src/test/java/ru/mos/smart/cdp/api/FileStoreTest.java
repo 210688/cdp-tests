@@ -653,6 +653,22 @@ public class FileStoreTest {
         checkJsonEquality("Проверить, что получаем папку по имени",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24323")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить информацию процессе архивирования")
+    @Description("Проверить, что в получаем информацию процессе архивирования")
+    void getInformationAboutTheArchivingProcess() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE"));
+        Response response = FileStoreSteps.getInformationAboutTheArchivingProcess(getDocumentValue
+                ("FILESTORE_V1_ZIP_ZIP_PROCESS"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что в получаем информацию процессе архивирования",
+                expectedResponse, response);
+    }
 }
+
 
 
