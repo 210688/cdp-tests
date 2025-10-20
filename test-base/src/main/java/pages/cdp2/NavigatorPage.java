@@ -18,6 +18,7 @@ import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrlNavigatorCdp2;
 import static data.enums.ModellerPageCdp2.*;
 import static data.enums.NavigatorPageCdp2.*;
+import static data.enums.NavigatorPageCdp2.NEW_USER_LOGIN;
 import static java.time.Duration.ofSeconds;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -644,6 +645,15 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             loadingIndicatorInRootFolder.shouldNotBe(visible, ofSeconds(10));
             checkAndDeleteCreatedTestDictAndFolder();
         }
+        return this;
+    }
+
+    @Step("Проверка роли нового пользователя")
+    public NavigatorPage checkNewTestUserRole() {
+        rolesAndUsersRegisterButton.click();
+        allRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_LOGIN));
+        tableOfUsers.shouldHave(text(valuesOfProcess.getOperatingOrganizationRoleOwnerLogin()));
         return this;
     }
 
