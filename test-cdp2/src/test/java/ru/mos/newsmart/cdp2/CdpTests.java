@@ -7,6 +7,8 @@ import org.junit.jupiter.api.*;
 import utils.testBase.Cdp2TestBase;
 
 import static data.enums.NavigatorPageCdp2.*;
+import static data.enums.NavigatorPageCdp2.DICTIONARY_REGISTRATION_USER_STATES;
+import static data.enums.NavigatorPageCdp2.DICT_REG_USER_STATES;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -491,5 +493,26 @@ public class CdpTests extends Cdp2TestBase {
                 .checkNameOfCreatedReport()
                 .closeCurrentDictTabInNavigator()
                 .checkAndDeleteCreatedTestDictAndFolder();
+    }
+    @Test
+    @AllureId("27346")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Заполнить заявку о регистрации нового пользователя")
+    @Description("Проверить появление задачи на регистрацию нового пользователя, заполнение заявки на регистрацию")
+    void checkingTheFunctionalityOfTheRegistrySection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_REGISTRATION_USER_STATES))
+                .openDictInSearchResult(String.valueOf(DICT_REG_USER_STATES))
+                .checkNewTestUserRole();
     }
 }
