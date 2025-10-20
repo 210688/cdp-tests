@@ -244,18 +244,29 @@ public class BpmTests {
                 response);
     }
 
-        @Test
-        @AllureId("23911")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-                @Tag("platform")})
-        @DisplayName("Получить код системы для BPM-приложения")
-        @Description("Проверить, что получаем код системы для BPM-приложения")
-        void getTheSystemCodeForTheBpmApplication () throws IOException {
-            String expectedResponse = "SYS";
-            Response response = BpmApiSteps.getTheSystemCodeForTheBpmApplication(SC_OK);
-            BpmApiSteps.verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(response, expectedResponse);
-
-        }
+    @Test
+    @AllureId("23911")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить код системы для BPM-приложения")
+    @Description("Проверить, что получаем код системы для BPM-приложения")
+    void getTheSystemCodeForTheBpmApplication() throws IOException {
+        String expectedResponse = "SYS";
+        Response response = BpmApiSteps.getTheSystemCodeForTheBpmApplication(SC_OK);
+        BpmApiSteps.verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(response, expectedResponse);
     }
+
+    @Test
+    @AllureId("24192")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить последнюю версию БП по ключу и идентификатору загрузки")
+    @Description("Проверить, что получаем последнюю версию БП по ключу и идентификатору загрузки")
+    void getTheLatestVersionOfBpByKeyAndDownloadId() {
+
+    }
+}
