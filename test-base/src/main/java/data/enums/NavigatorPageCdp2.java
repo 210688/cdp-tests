@@ -25,6 +25,7 @@ public enum NavigatorPageCdp2 {
     DICTIONARY_CONSTRUCTOR("Конструктор справочника"),
     REPORT_CONSTRUCTOR("Строки"),
     NAME_OF_DICT("Справочник для авто теста"),
+    NEW_USER_LOGIN("Сорокпять"),
     DRAGGED_ATTRIBUTE_IDENTIFIER("Справочник для авто теста.Идентификатор"),
     ATTRIBUTE_IDENTIFIER("Идентификатор"),
     DRAGGED_ATTRIBUTE_NAME("Справочник для авто теста.Наименование"),

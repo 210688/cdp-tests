@@ -30,6 +30,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             enterToNavigatorSearch = $(".home__main__item__icon.home__icon__navigator"),
             searchField = $("input[placeholder='Найти объекты']"),
             rolesAndUsersRegisterButton = $("button.sidebar__roles"),
+            allRoles = $("label[title='roleManagement.allUsers']"),
             createDropDownButton = $("button.ui-add__trigger"),
             createFolderButton = $("button.ui-add__dropdown__item div.md-objecttype-folder"),
             createDictionaryButton = $("button.ui-add__dropdown__item div.md-objecttype-dictionary"),
@@ -265,6 +266,15 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         rolesAndUsersRegisterButton.click();
         operatingOrganisationRole.shouldBe(visible).click();
         searchInUsersListField.setValue(valuesOfProcess.getOperatingOrganizationRoleOwnerLogin());
+        tableOfUsers.shouldHave(text(valuesOfProcess.getOperatingOrganizationRoleOwnerLogin()));
+        return this;
+    }
+
+    @Step("Проверка роли нового пользователя")
+    public NavigatorPage checkNewTestUserRole() {
+        rolesAndUsersRegisterButton.click();
+        allRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_LOGIN));
         tableOfUsers.shouldHave(text(valuesOfProcess.getOperatingOrganizationRoleOwnerLogin()));
         return this;
     }
@@ -647,16 +657,6 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         }
         return this;
     }
-
-    @Step("Проверка роли нового пользователя")
-    public NavigatorPage checkNewTestUserRole() {
-        rolesAndUsersRegisterButton.click();
-        allRoles.shouldBe(visible);
-        searchInUsersListField.setValue(String.valueOf(NEW_USER_LOGIN));
-        tableOfUsers.shouldHave(text(valuesOfProcess.getOperatingOrganizationRoleOwnerLogin()));
-        return this;
-    }
-
 
     @Step("Возврат на страницу навигации")
     public NavigatorPage backOnNavigatorSearchPage() {
