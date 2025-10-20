@@ -22,6 +22,7 @@ public class TimeoutProviderForDifferentEnvironments {
 
     /**
      * Таймаут по умолчанию — используется для обычных ожиданий.
+     *
      * @return 60 сек для PROD, 30 сек для остальных.
      */
     public static Duration defaultTimeout() {
@@ -44,5 +45,9 @@ public class TimeoutProviderForDifferentEnvironments {
      */
     public static Duration longTimeout() {
         return Duration.ofSeconds((IS_PROD || IS_PROD_CDP2) ? 120 : 60);
+    }
+
+    public static Duration  longestTimeout() {
+        return Duration.ofSeconds((IS_PROD || IS_PROD_CDP2) ? 200 : 60);
     }
 }
