@@ -467,4 +467,17 @@ public class UserProfileTests {
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности в USERPROFILE",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24550")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"USERPROFILE\"")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"USERPROFILE\"")
+    void getPageByPageDocumentsOfTheSpecifiedTypeUserprofile() {
+        UserProfileSteps.getPageByPageDocumentsOfTheSpecifiedTypeUserprofile("USERPROFILE",
+                "1", "16", SC_OK);
+    }
 }

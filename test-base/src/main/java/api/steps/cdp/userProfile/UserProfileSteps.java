@@ -743,7 +743,19 @@ public class UserProfileSteps {
             return response;
         });
     }
-
+    public static Response getPageByPageDocumentsOfTheSpecifiedTypeUserprofile(String anyDocumentTypeCode, String pageNum,
+                                                                               String pageSize, int httpStatusCode) {
+        return step("Получить постраничные документы заданного типа \"USERPROFILE\"", () -> {
+            String url = String.format("%s/%s/", USERPROFILE_CRUD_FETCH.getUrl(), anyDocumentTypeCode + "/pageNum/" + pageNum + "/pageSize/" + pageSize);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
