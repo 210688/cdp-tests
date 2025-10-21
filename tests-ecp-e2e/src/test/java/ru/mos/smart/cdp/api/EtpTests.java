@@ -249,7 +249,7 @@ public class EtpTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
-    @DisplayName(" Получить постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"")
+    @DisplayName("Получить постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"")
     @Description("Проверить, что получаем постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"")
     void getPageByPageDocumentsOfTheSpecifiedType() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ETP_CRUD_FETCH_PAGESIZE_RESPONSE"));
