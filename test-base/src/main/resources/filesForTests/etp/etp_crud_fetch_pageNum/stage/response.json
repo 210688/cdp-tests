@@ -1,0 +1,274 @@
+[
+  {
+    "id": "0000170b-44c6-4d69-b562-4ad5a2e25f3a",
+    "statusForPguState": {
+      "documentID": "0000170b-44c6-4d69-b562-4ad5a2e25f3a",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><StatusForPGUV6_1 xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns=\"http://pgu.reinform/status/v6.1\"><docHeader><SERVICE>102201</SERVICE><DOC_ID>df22bb65-b6a2-4f34-993f-1a55c4209f7f</DOC_ID><PSO_DATE>2025-03-14T09:34:18.819305Z</PSO_DATE><ssoId>94e9db2b-13fe-4cd5-82f5-7b14c3045442</ssoId><SYSTEM>OASIMKA_GPZU_OIV</SYSTEM></docHeader><CoordinateStatusMessage xmlns=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\"><CoordinateStatusDataMessage><ResponseDate>2025-03-14T09:34:18.819305Z</ResponseDate><PlanDate xsi:nil=\"true\" /><Status><StatusCode>7704</StatusCode><StatusTitle>Запрос сведений по МВ направлен</StatusTitle><StatusDate>2025-03-14T09:34:18.819305Z</StatusDate></Status><Responsible><LastName>оператор Портала</LastName><FirstName>оператор Портала</FirstName><MiddleName>оператор Портала</MiddleName><JobTitle>оператор Портала</JobTitle><Phone>+7 (495) 539-55-55</Phone><Email>cpgu@mos.ru</Email></Responsible><Note>Запрос сведений направлен в Росреестр\n\n(направляется по каждому запросу)</Note><ServiceNumber>0001-9300120-55066975-00000204/24</ServiceNumber><Reason><Code>3</Code></Reason><Department><Name>Комитет по архитектуре и градостроительству города Москвы</Name><Code xsi:nil=\"true\" /><Inn>7710145589</Inn><Ogrn>1027739900836</Ogrn><RegDate>2000-07-19T00:00:00Z</RegDate><SystemCode>OASIMKA</SystemCode></Department></CoordinateStatusDataMessage></CoordinateStatusMessage></StatusForPGUV6_1>",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "49dd0bae-9aed-4f48-9653-163d9a433f25",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0000e164-c562-480b-aec7-d1776a2f380a",
+    "statusForPguState": {
+      "documentID": "0000e164-c562-480b-aec7-d1776a2f380a",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>081401</SERVICE>\n        <DOC_ID>6b3fdc27-9ef2-4532-b1cc-f2dc1f9473a0</DOC_ID>\n        <PSO_DATE>2025-03-22T06:47:52.36</PSO_DATE>\n        <SYSTEM>OASIRX</SYSTEM>\n    </docHeader>\n    <ns2:CoordinateStatusMessage>\n        <ns2:CoordinateStatusDataMessage>\n            <ResponseDate xmlns=\"\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\">2025-03-22T06:47:52.36</ResponseDate>\n            <PlanDate xmlns=\"\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\">2022-11-20T16:02:14.264</PlanDate>\n            <ns2:Status>\n                <ns2:StatusCode>7705</ns2:StatusCode>\n                <ns2:StatusTitle>Сведения на запрос по МВ получены</ns2:StatusTitle>\n                <ns2:StatusDate>2025-03-22T06:47:52.362</ns2:StatusDate>\n            </ns2:Status>\n            <ns2:Responsible>\n                <ns2:LastName>Автоматически</ns2:LastName>\n                <ns2:FirstName>Автоматически</ns2:FirstName>\n                <ns2:MiddleName>Автоматически</ns2:MiddleName>\n                <ns2:JobTitle>Автоматически</ns2:JobTitle>\n            </ns2:Responsible>\n            <ns2:Note>Сведения, запрошенные посредством межведомственного взаимодействия, получены.</ns2:Note>\n            <ns2:ServiceNumber>00000000000000000000011</ns2:ServiceNumber>\n            <ns2:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n        </ns2:CoordinateStatusDataMessage>\n    </ns2:CoordinateStatusMessage>\n</StatusForPGUV6_1>\n",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "ba1f8a3f-2d71-40e6-833f-5321c245dd83",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "00019e08-8b75-491b-9f81-ffc87f7b2b85",
+    "statusForPguState": {
+      "documentID": "00019e08-8b75-491b-9f81-ffc87f7b2b85",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns6=\"http://mos.ru/gu/service/108001/\" xmlns:ns5=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:ns4=\"http://mos.ru/service/document/108001/\" xmlns:ns3=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>108001</SERVICE>\n        <DOC_ID>7b4235d1-5744-485a-be34-edcefeae1819</DOC_ID>\n        <PSO_DATE>2024-12-26T19:03:22.759</PSO_DATE>\n        <ssoId>52ac923d-fe56-42b7-bb0c-adb547f56852</ssoId>\n        <SYSTEM>DPIOOS</SYSTEM>\n    </docHeader>\n    <ns3:CoordinateStatusMessage>\n        <ns3:CoordinateStatusDataMessage>\n            <ns3:ResponseDate>2024-12-26T19:03:22.759</ns3:ResponseDate>\n            <ns3:PlanDate>2025-01-13T00:00:00</ns3:PlanDate>\n            <ns3:Status>\n                <ns3:StatusCode>1040</ns3:StatusCode>\n                <ns3:StatusTitle>Заявление доставлено в ведомство</ns3:StatusTitle>\n                <ns3:StatusDate>2024-12-26T19:03:22.759</ns3:StatusDate>\n            </ns3:Status>\n            <ns3:Responsible>\n                <ns3:LastName>Автоматически</ns3:LastName>\n                <ns3:FirstName>Автоматически</ns3:FirstName>\n                <ns3:MiddleName>Автоматически</ns3:MiddleName>\n                <ns3:JobTitle>Автоматически</ns3:JobTitle>\n            </ns3:Responsible>\n            <ns3:ServiceNumber>0001-9300120-108001-00001122/24</ns3:ServiceNumber>\n            <ns3:Department>\n                <ns3:Name>Департамент природопользования и охраны окружающей среды города Москвы</ns3:Name>\n                <ns3:Code xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n                <ns3:Inn>7704221753</ns3:Inn>\n                <ns3:Ogrn>1037704036974</ns3:Ogrn>\n                <ns3:RegDate>2003-08-07T00:00:00</ns3:RegDate>\n                <ns3:SystemCode>DPIOOS</ns3:SystemCode>\n            </ns3:Department>\n        </ns3:CoordinateStatusDataMessage>\n    </ns3:CoordinateStatusMessage>\n</StatusForPGUV6_1>",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "c4e017b8-4a3d-4878-91f9-30dae26ad277",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0001bfac-c9da-41dd-835b-1d29615dd9d7",
+    "statusForPguState": {
+      "documentID": "0001bfac-c9da-41dd-835b-1d29615dd9d7",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:ns4=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:ns3=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>063001</SERVICE>\n        <DOC_ID>7f65763b-7b3d-4e36-b3b3-5afc97b8f21b</DOC_ID>\n        <PSO_DATE>2025-07-11T04:42:55.997</PSO_DATE>\n        <SYSTEM>OASIRX</SYSTEM>\n    </docHeader>\n    <ns3:CoordinateStatusMessage>\n        <ns3:CoordinateStatusDataMessage>\n            <ResponseDate xmlns=\"\" xmlns:ns5=\"http://pgu.reinform/status/v6.1\">2025-07-11T04:42:55.997</ResponseDate>\n            <PlanDate xmlns=\"\" xmlns:ns5=\"http://pgu.reinform/status/v6.1\">2022-08-27T10:36:03.108</PlanDate>\n            <ns3:Status>\n                <ns3:StatusCode>7705</ns3:StatusCode>\n                <ns3:StatusTitle>Сведения на запрос по МВ получены</ns3:StatusTitle>\n                <ns3:StatusDate>2025-07-11T04:42:55.997</ns3:StatusDate>\n            </ns3:Status>\n            <ns3:Responsible>\n                <ns3:LastName>Автоматически</ns3:LastName>\n                <ns3:FirstName>Автоматически</ns3:FirstName>\n                <ns3:MiddleName>Автоматически</ns3:MiddleName>\n                <ns3:JobTitle>Автоматически</ns3:JobTitle>\n            </ns3:Responsible>\n            <ns3:Note>Сведения, запрошенные посредством межведомственного взаимодействия, получены.</ns3:Note>\n            <ns3:ServiceNumber>000000000000000000000</ns3:ServiceNumber>\n            <ns3:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n        </ns3:CoordinateStatusDataMessage>\n    </ns3:CoordinateStatusMessage>\n</StatusForPGUV6_1>\n",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "ba3439d7-8200-4ea7-8ae1-81f6b4298b5f",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0001e60a-4b09-4a2e-b89b-a82912c33764",
+    "statusForPguState": {
+      "documentID": "0001e60a-4b09-4a2e-b89b-a82912c33764",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:ns4=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:ns3=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>063001</SERVICE>\n        <DOC_ID>b061e0f6-a89b-4813-91b6-1fe30e15ba4e</DOC_ID>\n        <PSO_DATE>2025-10-09T23:00:02.303</PSO_DATE>\n        <ssoId>dae8ad30-aa0e-4d79-a06f-b61f64f61757</ssoId>\n        <SYSTEM>OASIRX</SYSTEM>\n    </docHeader>\n    <ns3:CoordinateStatusMessage>\n        <ns3:CoordinateStatusDataMessage>\n            <ResponseDate xmlns=\"\" xmlns:ns5=\"http://pgu.reinform/status/v6.1\">2025-10-09T23:00:02.303</ResponseDate>\n            <PlanDate xmlns=\"\" xmlns:ns5=\"http://pgu.reinform/status/v6.1\">2025-11-17T17:23:01.195</PlanDate>\n            <ns3:Status>\n                <ns3:StatusCode>10190</ns3:StatusCode>\n                <ns3:StatusTitle>Отзыв заявления недоступен</ns3:StatusTitle>\n                <ns3:StatusDate>2025-10-09T23:00:02.303</ns3:StatusDate>\n            </ns3:Status>\n            <ns3:Responsible>\n                <ns3:LastName>Автоматически</ns3:LastName>\n                <ns3:FirstName>Автоматически</ns3:FirstName>\n                <ns3:MiddleName>Автоматически</ns3:MiddleName>\n                <ns3:JobTitle>Автоматически</ns3:JobTitle>\n            </ns3:Responsible>\n            <ns3:ServiceNumber>0001-9000120-063001-00003011/25</ns3:ServiceNumber>\n            <ns3:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n        </ns3:CoordinateStatusDataMessage>\n    </ns3:CoordinateStatusMessage>\n</StatusForPGUV6_1>\n",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "d49a869e-2a1b-4d67-95f7-40a76d364aee",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "000200fb-b451-4735-9410-f543c9460fa0",
+    "statusForPguState": {
+      "documentID": "000200fb-b451-4735-9410-f543c9460fa0",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>063001</SERVICE>\n        <DOC_ID>c0c7600f-c966-4b70-9777-f1f8107b4f68</DOC_ID>\n        <PSO_DATE>2025-04-25T08:54:14.787</PSO_DATE>\n        <SYSTEM>OASIRX</SYSTEM>\n    </docHeader>\n    <ns2:CoordinateStatusMessage>\n        <ns2:CoordinateStatusDataMessage>\n            <ResponseDate xmlns=\"\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\">2025-04-25T08:54:14.787</ResponseDate>\n            <PlanDate xmlns=\"\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\">2022-06-05T15:04:44.832</PlanDate>\n            <ns2:Status>\n                <ns2:StatusCode>7705</ns2:StatusCode>\n                <ns2:StatusTitle>Сведения на запрос по МВ получены</ns2:StatusTitle>\n                <ns2:StatusDate>2025-04-25T08:54:14.788</ns2:StatusDate>\n            </ns2:Status>\n            <ns2:Responsible>\n                <ns2:LastName>Автоматически</ns2:LastName>\n                <ns2:FirstName>Автоматически</ns2:FirstName>\n                <ns2:MiddleName>Автоматически</ns2:MiddleName>\n                <ns2:JobTitle>Автоматически</ns2:JobTitle>\n            </ns2:Responsible>\n            <ns2:Note>Сведения, запрошенные посредством межведомственного взаимодействия, получены.</ns2:Note>\n            <ns2:ServiceNumber>000000000000000000000</ns2:ServiceNumber>\n            <ns2:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n        </ns2:CoordinateStatusDataMessage>\n    </ns2:CoordinateStatusMessage>\n</StatusForPGUV6_1>\n",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "dbdc5148-aef2-4afe-9357-361f2e1cefe6",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "000229eb-d79e-400d-a691-74e99facaca4",
+    "statusForPguState": {
+      "documentID": "000229eb-d79e-400d-a691-74e99facaca4",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:ns4=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:ns3=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>063001</SERVICE>\n        <DOC_ID>c0f85ed5-0abc-4beb-96a1-2acc538b6fff</DOC_ID>\n        <PSO_DATE>2025-09-25T18:43:33.605</PSO_DATE>\n        <SYSTEM>OASIRX</SYSTEM>\n    </docHeader>\n    <ns3:CoordinateStatusMessage>\n        <ns3:CoordinateStatusDataMessage>\n            <ResponseDate xmlns=\"\" xmlns:ns5=\"http://pgu.reinform/status/v6.1\">2025-09-25T18:43:33.605</ResponseDate>\n            <PlanDate xmlns=\"\" xmlns:ns5=\"http://pgu.reinform/status/v6.1\">2022-08-28T09:31:37.525</PlanDate>\n            <ns3:Status>\n                <ns3:StatusCode>7705</ns3:StatusCode>\n                <ns3:StatusTitle>Сведения на запрос по МВ получены</ns3:StatusTitle>\n                <ns3:StatusDate>2025-09-25T18:43:33.605</ns3:StatusDate>\n            </ns3:Status>\n            <ns3:Responsible>\n                <ns3:LastName>Автоматически</ns3:LastName>\n                <ns3:FirstName>Автоматически</ns3:FirstName>\n                <ns3:MiddleName>Автоматически</ns3:MiddleName>\n                <ns3:JobTitle>Автоматически</ns3:JobTitle>\n            </ns3:Responsible>\n            <ns3:Note>Сведения, запрошенные посредством межведомственного взаимодействия, получены.</ns3:Note>\n            <ns3:ServiceNumber>000000000000000000000</ns3:ServiceNumber>\n            <ns3:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n        </ns3:CoordinateStatusDataMessage>\n    </ns3:CoordinateStatusMessage>\n</StatusForPGUV6_1>\n",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "6854943d-877e-436a-9f84-c34579cb1ccd",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0002b10d-2c75-4fa6-8263-1b4eb8ebaa04",
+    "statusForPguState": {
+      "documentID": "0002b10d-2c75-4fa6-8263-1b4eb8ebaa04",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:ns4=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:ns3=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>063001</SERVICE>\n        <DOC_ID>c0f85ed5-0abc-4beb-96a1-2acc538b6fff</DOC_ID>\n        <PSO_DATE>2025-10-01T13:31:52.579</PSO_DATE>\n        <SYSTEM>OASIRX</SYSTEM>\n    </docHeader>\n    <ns3:CoordinateStatusMessage>\n        <ns3:CoordinateStatusDataMessage>\n            <ResponseDate xmlns=\"\" xmlns:ns5=\"http://pgu.reinform/status/v6.1\">2025-10-01T13:31:52.579</ResponseDate>\n            <PlanDate xmlns=\"\" xmlns:ns5=\"http://pgu.reinform/status/v6.1\">2022-08-28T09:31:37.525</PlanDate>\n            <ns3:Status>\n                <ns3:StatusCode>7705</ns3:StatusCode>\n                <ns3:StatusTitle>Сведения на запрос по МВ получены</ns3:StatusTitle>\n                <ns3:StatusDate>2025-10-01T13:31:52.579</ns3:StatusDate>\n            </ns3:Status>\n            <ns3:Responsible>\n                <ns3:LastName>Автоматически</ns3:LastName>\n                <ns3:FirstName>Автоматически</ns3:FirstName>\n                <ns3:MiddleName>Автоматически</ns3:MiddleName>\n                <ns3:JobTitle>Автоматически</ns3:JobTitle>\n            </ns3:Responsible>\n            <ns3:Note>Сведения, запрошенные посредством межведомственного взаимодействия, получены.</ns3:Note>\n            <ns3:ServiceNumber>000000000000000000000</ns3:ServiceNumber>\n            <ns3:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n        </ns3:CoordinateStatusDataMessage>\n    </ns3:CoordinateStatusMessage>\n</StatusForPGUV6_1>\n",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "c56a2b78-861f-426d-bfa9-c5623cc6dca5",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0002e631-d517-40d1-9c9b-1b50147f77d2",
+    "statusForPguState": {
+      "documentID": "0002e631-d517-40d1-9c9b-1b50147f77d2",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:ns4=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:ns3=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>063001</SERVICE>\n        <DOC_ID>9ca46898-db6c-4520-aa61-93e1afa9c8c9</DOC_ID>\n        <PSO_DATE>2025-08-17T17:17:21.779</PSO_DATE>\n        <SYSTEM>OASIRX</SYSTEM>\n    </docHeader>\n    <ns3:CoordinateStatusMessage>\n        <ns3:CoordinateStatusDataMessage>\n            <ResponseDate xmlns=\"\" xmlns:ns5=\"http://pgu.reinform/status/v6.1\">2025-08-17T17:17:21.78</ResponseDate>\n            <PlanDate xmlns=\"\" xmlns:ns5=\"http://pgu.reinform/status/v6.1\">2022-10-23T12:43:28.605</PlanDate>\n            <ns3:Status>\n                <ns3:StatusCode>7705</ns3:StatusCode>\n                <ns3:StatusTitle>Сведения на запрос по МВ получены</ns3:StatusTitle>\n                <ns3:StatusDate>2025-08-17T17:17:21.78</ns3:StatusDate>\n            </ns3:Status>\n            <ns3:Responsible>\n                <ns3:LastName>Автоматически</ns3:LastName>\n                <ns3:FirstName>Автоматически</ns3:FirstName>\n                <ns3:MiddleName>Автоматически</ns3:MiddleName>\n                <ns3:JobTitle>Автоматически</ns3:JobTitle>\n            </ns3:Responsible>\n            <ns3:Note>Сведения, запрошенные посредством межведомственного взаимодействия, получены.</ns3:Note>\n            <ns3:ServiceNumber>000000000000000000000</ns3:ServiceNumber>\n            <ns3:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n        </ns3:CoordinateStatusDataMessage>\n    </ns3:CoordinateStatusMessage>\n</StatusForPGUV6_1>\n",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "157f62bb-4d64-4c9d-bcd3-592521185fb1",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0004077c-ebcc-4e68-8b22-4f72daa6eb85",
+    "statusForPguState": {
+      "documentID": "0004077c-ebcc-4e68-8b22-4f72daa6eb85",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><StatusForPGUV6_1 xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns=\"http://pgu.reinform/status/v6.1\"><docHeader><SERVICE>102201</SERVICE><DOC_ID>c09195a5-8bd4-4432-a459-9db13e5d8b01</DOC_ID><PSO_DATE>2025-05-21T09:00:12.347673</PSO_DATE><ssoId>8fca7178-c711-4385-a8a0-664256496700</ssoId><SYSTEM>OASIMKA_GPZU_OIV</SYSTEM></docHeader><CoordinateStatusMessage xmlns=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\"><CoordinateStatusDataMessage><ResponseDate>2025-05-21T09:00:12.347673</ResponseDate><PlanDate xsi:nil=\"true\" /><Status><StatusCode>7705</StatusCode><StatusTitle>Сведения на запрос по МВ получены</StatusTitle><StatusDate>2025-05-21T09:00:12.347673</StatusDate></Status><Responsible><LastName>оператор Портала</LastName><FirstName>оператор Портала</FirstName><MiddleName>оператор Портала</MiddleName><JobTitle>оператор Портала</JobTitle><Phone>+7 (495) 539-55-55</Phone><Email>cpgu@mos.ru</Email></Responsible><Note>Сведения на запрос в ФНС получены\n\n(Выписка из Единого государственного реестра юридических лиц)</Note><ServiceNumber>0001-9300120-102201-633908/24</ServiceNumber><Reason><Code>1</Code></Reason><Department><Name>Комитет по архитектуре и градостроительству города Москвы</Name><Code xsi:nil=\"true\" /><Inn>7710145589</Inn><Ogrn>1027739900836</Ogrn><RegDate>2000-07-19T00:00:00</RegDate><SystemCode>OASIMKA</SystemCode></Department></CoordinateStatusDataMessage></CoordinateStatusMessage></StatusForPGUV6_1>",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "1aa967a9-76fb-41fa-a654-0594d2ecb3c8",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0004215b-4021-431f-ac05-1c568b065a90",
+    "statusForPguState": {
+      "documentID": "0004215b-4021-431f-ac05-1c568b065a90",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><StatusForPGUV6_1 xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns=\"http://pgu.reinform/status/v6.1\"><docHeader><SERVICE>102201</SERVICE><DOC_ID>3172d16f-727a-456b-8705-81df48dbed80</DOC_ID><PSO_DATE>2025-05-20T12:45:47.678306</PSO_DATE><ssoId>ba631990-865b-4bc6-8b10-642bb38a2138</ssoId><SYSTEM>OASIMKA_GPZU_OIV</SYSTEM></docHeader><CoordinateStatusMessage xmlns=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\"><CoordinateStatusDataMessage><ResponseDate>2025-05-20T12:45:47.678306</ResponseDate><PlanDate xsi:nil=\"true\" /><Status><StatusCode>1040</StatusCode><StatusTitle>Заявление доставлено</StatusTitle><StatusDate>2025-05-20T12:45:47.678306</StatusDate></Status><Responsible><LastName>оператор Портала</LastName><FirstName>оператор Портала</FirstName><MiddleName>оператор Портала</MiddleName><JobTitle>оператор Портала</JobTitle><Phone>+7 (495) 539-55-55</Phone><Email>cpgu@mos.ru</Email></Responsible><ServiceNumber>0001-9300120-102201-636503/24</ServiceNumber><Department><Name>Комитет по архитектуре и градостроительству города Москвы</Name><Code xsi:nil=\"true\" /><Inn>7710145589</Inn><Ogrn>1027739900836</Ogrn><RegDate>2000-07-19T00:00:00</RegDate><SystemCode>OASIMKA</SystemCode></Department></CoordinateStatusDataMessage></CoordinateStatusMessage></StatusForPGUV6_1>",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "506cca75-0324-4ca1-92ed-1679dc44a422",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0004af5c-68f0-4ef3-a60e-07f8cc164ce2",
+    "statusForPguState": {
+      "documentID": "0004af5c-68f0-4ef3-a60e-07f8cc164ce2",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<ns3:StatusForPGUV6_1 xmlns:ns3=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <ns3:docHeader>\n        <ns3:SERVICE>test</ns3:SERVICE>\n        <ns3:DOC_ID>00000000-0000-0000-0000-000000000324</ns3:DOC_ID>\n        <ns3:PSO_DATE>2024-07-17T00:14:04.338</ns3:PSO_DATE>\n        <ns3:ssoId>00000000-0000-0000-0000-000000000000</ns3:ssoId>\n        <ns3:SYSTEM>TS</ns3:SYSTEM>\n    </ns3:docHeader>\n    <ns2:CoordinateStatusMessage>\n        <ns2:CoordinateStatusDataMessage>\n            <ns2:ResponseDate>2024-07-25T00:14:04.338</ns2:ResponseDate>\n            <ns2:PlanDate>2024-08-02T00:00:00</ns2:PlanDate>\n            <ns2:Status>\n                <ns2:StatusCode>1050</ns2:StatusCode>\n                <ns2:StatusDate>2024-07-25T00:14:04.408</ns2:StatusDate>\n            </ns2:Status>\n            <ns2:Responsible>\n                <ns2:LastName>Тестовый</ns2:LastName>\n                <ns2:FirstName>Пользователь</ns2:FirstName>\n                <ns2:MiddleName>Тестович</ns2:MiddleName>\n                <ns2:JobTitle>Тестировщик</ns2:JobTitle>\n            </ns2:Responsible>\n            <ns2:ServiceNumber>148bb672-e753-42ab-9667-cc489600669e</ns2:ServiceNumber>\n            <ns2:Department xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:nil=\"true\"/>\n        </ns2:CoordinateStatusDataMessage>\n    </ns2:CoordinateStatusMessage>\n</ns3:StatusForPGUV6_1>",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "aaae8d8a-4f11-440a-ac6e-8196f3310679",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0004b287-99b9-4e72-9cb6-439812d0d01a",
+    "statusForPguState": {
+      "documentID": "0004b287-99b9-4e72-9cb6-439812d0d01a",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>063001</SERVICE>\n        <DOC_ID>c0c7600f-c966-4b70-9777-f1f8107b4f68</DOC_ID>\n        <PSO_DATE>2025-06-25T21:56:43.197</PSO_DATE>\n        <SYSTEM>OASIRX</SYSTEM>\n    </docHeader>\n    <ns2:CoordinateStatusMessage>\n        <ns2:CoordinateStatusDataMessage>\n            <ResponseDate xmlns=\"\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\">2025-06-25T21:56:43.197</ResponseDate>\n            <PlanDate xmlns=\"\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\">2022-06-05T15:04:44.832</PlanDate>\n            <ns2:Status>\n                <ns2:StatusCode>7705</ns2:StatusCode>\n                <ns2:StatusTitle>Сведения на запрос по МВ получены</ns2:StatusTitle>\n                <ns2:StatusDate>2025-06-25T21:56:43.197</ns2:StatusDate>\n            </ns2:Status>\n            <ns2:Responsible>\n                <ns2:LastName>Автоматически</ns2:LastName>\n                <ns2:FirstName>Автоматически</ns2:FirstName>\n                <ns2:MiddleName>Автоматически</ns2:MiddleName>\n                <ns2:JobTitle>Автоматически</ns2:JobTitle>\n            </ns2:Responsible>\n            <ns2:Note>Сведения, запрошенные посредством межведомственного взаимодействия, получены.</ns2:Note>\n            <ns2:ServiceNumber>000000000000000000000</ns2:ServiceNumber>\n            <ns2:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n        </ns2:CoordinateStatusDataMessage>\n    </ns2:CoordinateStatusMessage>\n</StatusForPGUV6_1>\n",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "2a57345b-ce72-4c7a-b995-452ab47a7df8",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0004d005-9a19-4bfc-af3c-559e5651976d",
+    "statusForPguState": {
+      "documentID": "0004d005-9a19-4bfc-af3c-559e5651976d",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:ns4=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:ns3=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>063001</SERVICE>\n        <DOC_ID>e32494eb-c65d-4280-9d1c-813859ac0cf8</DOC_ID>\n        <PSO_DATE>2025-10-20T18:36:02.479</PSO_DATE>\n        <SYSTEM>OASIRX</SYSTEM>\n    </docHeader>\n    <ns3:CoordinateStatusMessage>\n        <ns3:CoordinateStatusDataMessage>\n            <ResponseDate xmlns=\"\" xmlns:ns5=\"http://pgu.reinform/status/v6.1\">2025-10-20T18:36:02.479</ResponseDate>\n            <PlanDate xmlns=\"\" xmlns:ns5=\"http://pgu.reinform/status/v6.1\">2022-07-21T14:17:23.122</PlanDate>\n            <ns3:Status>\n                <ns3:StatusCode>7705</ns3:StatusCode>\n                <ns3:StatusTitle>Сведения на запрос по МВ получены</ns3:StatusTitle>\n                <ns3:StatusDate>2025-10-20T18:36:02.479</ns3:StatusDate>\n            </ns3:Status>\n            <ns3:Responsible>\n                <ns3:LastName>Автоматически</ns3:LastName>\n                <ns3:FirstName>Автоматически</ns3:FirstName>\n                <ns3:MiddleName>Автоматически</ns3:MiddleName>\n                <ns3:JobTitle>Автоматически</ns3:JobTitle>\n            </ns3:Responsible>\n            <ns3:Note>Сведения, запрошенные посредством межведомственного взаимодействия, получены.</ns3:Note>\n            <ns3:ServiceNumber>000000000000000000000</ns3:ServiceNumber>\n            <ns3:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n        </ns3:CoordinateStatusDataMessage>\n    </ns3:CoordinateStatusMessage>\n</StatusForPGUV6_1>\n",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "48978e1a-889e-404b-a644-c946a45d045a",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0005a817-4753-447a-bd27-a3a9c54f19b0",
+    "statusForPguState": {
+      "documentID": "0005a817-4753-447a-bd27-a3a9c54f19b0",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>081401</SERVICE>\n        <DOC_ID>1cd863bc-e86f-4875-8dca-4bb8d3d1c6d7</DOC_ID>\n        <PSO_DATE>2025-06-13T14:45:40.601</PSO_DATE>\n        <SYSTEM>OASIRX</SYSTEM>\n    </docHeader>\n    <ns2:CoordinateStatusMessage>\n        <ns2:CoordinateStatusDataMessage>\n            <ResponseDate xmlns=\"\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\">2025-06-13T14:45:40.601</ResponseDate>\n            <PlanDate xmlns=\"\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\">2022-04-29T14:47:39.039</PlanDate>\n            <ns2:Status>\n                <ns2:StatusCode>7705</ns2:StatusCode>\n                <ns2:StatusTitle>Сведения на запрос по МВ получены</ns2:StatusTitle>\n                <ns2:StatusDate>2025-06-13T14:45:40.602</ns2:StatusDate>\n            </ns2:Status>\n            <ns2:Responsible>\n                <ns2:LastName>Автоматически</ns2:LastName>\n                <ns2:FirstName>Автоматически</ns2:FirstName>\n                <ns2:MiddleName>Автоматически</ns2:MiddleName>\n                <ns2:JobTitle>Автоматически</ns2:JobTitle>\n            </ns2:Responsible>\n            <ns2:Note>Сведения, запрошенные посредством межведомственного взаимодействия, получены.</ns2:Note>\n            <ns2:ServiceNumber>000000000000000000000</ns2:ServiceNumber>\n            <ns2:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n        </ns2:CoordinateStatusDataMessage>\n    </ns2:CoordinateStatusMessage>\n</StatusForPGUV6_1>\n",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "7a7d7ef7-ab31-4368-9101-12b06e14bbf0",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  },
+  {
+    "id": "0005b3f9-c396-4f65-924a-043071f5f603",
+    "statusForPguState": {
+      "documentID": "0005b3f9-c396-4f65-924a-043071f5f603",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><StatusForPGUV6_1 xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns=\"http://pgu.reinform/status/v6.1\"><docHeader><SERVICE>102201</SERVICE><DOC_ID>ecdbf590-5775-4314-9bd9-97fb9b3b19d8</DOC_ID><PSO_DATE>2025-03-11T13:58:59.642523Z</PSO_DATE><ssoId>6456cce4-794f-4929-8161-ebd1a02c1369</ssoId><SYSTEM>OASIMKA_GPZU_OIV</SYSTEM></docHeader><CoordinateStatusMessage xmlns=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\"><CoordinateStatusDataMessage><ResponseDate>2025-03-11T13:58:59.642523Z</ResponseDate><PlanDate xsi:nil=\"true\" /><Status><StatusCode>7705</StatusCode><StatusTitle>Сведения на запрос по МВ получены</StatusTitle><StatusDate>2025-03-11T13:58:59.642523Z</StatusDate></Status><Responsible><LastName>оператор Портала</LastName><FirstName>оператор Портала</FirstName><MiddleName>оператор Портала</MiddleName><JobTitle>оператор Портала</JobTitle><Phone>+7 (495) 539-55-55</Phone><Email>cpgu@mos.ru</Email></Responsible><Note>Сведения на запрос в Росреестр получены\n\n(направляется по каждому запросу)</Note><ServiceNumber>0001-9300120-102201-00000155/25</ServiceNumber><Reason><Code>3</Code></Reason><Department><Name>Комитет по архитектуре и градостроительству города Москвы</Name><Code xsi:nil=\"true\" /><Inn>7710145589</Inn><Ogrn>1027739900836</Ogrn><RegDate>2000-07-19T00:00:00Z</RegDate><SystemCode>OASIMKA</SystemCode></Department></CoordinateStatusDataMessage></CoordinateStatusMessage></StatusForPGUV6_1>",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "113b9814-4a06-4f40-ae51-49189b327b65",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  }
+]
