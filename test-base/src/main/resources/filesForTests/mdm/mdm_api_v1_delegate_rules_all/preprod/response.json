@@ -1,0 +1,14 @@
+{
+    "id": "f190e600-085f-4da4-8ef0-2ae967e148e7",
+    "fromUser": "kholmanskikh_ov",
+    "toUser": "koroleva_eg",
+    "startDate": 1551906000000,
+    "endDate": 1557954000000,
+    "systemPrefix": null,
+    "delegationTaskBeans": [
+      {
+        "id": "30cf5738-cae5-4106-8db7-571640c45d29",
+        "name": ""
+      }
+    ]
+  }
