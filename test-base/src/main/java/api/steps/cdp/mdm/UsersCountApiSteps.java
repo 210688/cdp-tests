@@ -804,6 +804,19 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getFullDocumentLogEntryInformation(String logId, int httpStatusCode){
+        return step("Получить полную информацию записи лога документа (включая состояние документа до и после внесения изменений)", () -> {
+            String url = String.format("%s/%s/", MDM_API_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

@@ -470,6 +470,8 @@ public class DocumentValueProvider {
         stageValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/stage/response.json");
         stageValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "0005d361-1ade-4c73-a701-bfe79800619c");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE", "filesForTests/filestore/filestore_v2_folder_content/stage/response.json");
+        stageValues.put("MDM_API_LOG_ROW_ID", "d4fb4623-317c-4247-aac1-8796e6faca84");
+        stageValues.put("MDM_API_LOG_ROW_ID_RESPONSE", "filesForTests/mdm/mdm_api_log_row/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -921,6 +923,8 @@ public class DocumentValueProvider {
         preProdValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/preprod/response.json");
         preProdValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "00085290-f681-4229-92ea-862c6445f3ca");
         preProdValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE", "filesForTests/filestore/filestore_v2_folder_content/preprod/response.json");
+        preProdValues.put("MDM_API_LOG_ROW_ID", "100dfc26-5b68-4016-ae1e-4669547c1694");
+        preProdValues.put("MDM_API_LOG_ROW_ID_RESPONSE", "filesForTests/mdm/mdm_api_log_row/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1334,6 +1338,8 @@ public class DocumentValueProvider {
         prodValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/prod/response.json");
         prodValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "0001902c-563c-468b-b694-e34e7c988fd8");
         prodValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE", "filesForTests/filestore/filestore_v2_folder_content/prod/response.json");
+        prodValues.put("MDM_API_LOG_ROW_ID", "3d9b5474-5dd7-4702-86b3-58a388dd3f77");
+        prodValues.put("MDM_API_LOG_ROW_ID_RESPONSE", "filesForTests/mdm/mdm_api_log_row/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
