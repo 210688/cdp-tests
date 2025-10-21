@@ -238,4 +238,18 @@ public class EtpSteps {
             return response;
         });
     }
+
+    public static Response getPageByPageDocumentsOfTheSpecifiedType(String anyDocumentTypeCode, String pageNum,
+                                                                    String pageSize, int httpStatusCode) {
+        return step("Получить постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"", () -> {
+            String url = String.format("%s%s/%s/%s/", ETP_CRUD_FETCH.getUrl(), anyDocumentTypeCode, pageNum, pageSize);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

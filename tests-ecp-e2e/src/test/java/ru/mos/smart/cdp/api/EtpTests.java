@@ -244,4 +244,16 @@ public class EtpTests {
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24253")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName(" Получить постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"")
+    @Description("Проверить, что получаем постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"")
+    void getPageByPageDocumentsOfTheSpecifiedType() {
+        EtpSteps.getPageByPageDocumentsOfTheSpecifiedType("STATUS-FOR-PGU-STATE", "1", "16", SC_OK);
+
+    }
 }
