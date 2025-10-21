@@ -466,6 +466,7 @@ public class DocumentValueProvider {
         stageValues.put("USERPROFILE_LOG_ROW_RESPONSE", "filesForTests/userprofile/userprofile_log_row/stage/response.json");
         stageValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_ID", "162654");
         stageValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO", "sysaccess_SetUsersPermission");
+        stageValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_info/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -913,6 +914,7 @@ public class DocumentValueProvider {
         preProdValues.put("USERPROFILE_LOG_ROW_RESPONSE", "filesForTests/userprofile/userprofile_log_row/preprod/response.json");
         preProdValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_ID", "107501");
         preProdValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO", "sysreg_Libs");
+        preProdValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_info/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1322,6 +1324,7 @@ public class DocumentValueProvider {
         prodValues.put("USERPROFILE_LOG_ROW_RESPONSE", "filesForTests/userprofile/userprofile_log_row/prod/response.json");
         prodValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_ID", "150005");
         prodValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO", "sysaccess_SetUsersPermission");
+        prodValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_info/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

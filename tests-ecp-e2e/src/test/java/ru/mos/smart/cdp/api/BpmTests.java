@@ -240,8 +240,7 @@ public class BpmTests {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_INFO_RESPONSE"));
         Response response = BpmApiSteps.getAnArrayOfBpsByAnArrayOfIdentifiers(SC_OK);
         checkJsonEquality("Проверить, что получаем массив БП по массиву идентификаторов",
-                expectedResponse,
-                response);
+                expectedResponse, response);
     }
 
     @Test
@@ -266,8 +265,11 @@ public class BpmTests {
             @Tag("platform")})
     @DisplayName("Получить последнюю версию БП по ключу и идентификатору загрузки")
     @Description("Проверить, что получаем последнюю версию БП по ключу и идентификатору загрузки")
-    void getTheLatestVersionOfBpByKeyAndDownloadId() {
-        BpmApiSteps.getTheLatestVersionOfBpByKeyAndDownloadId(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_ID"),
+    void getTheLatestVersionOfBpByKeyAndDownloadId() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE"));
+        Response response = BpmApiSteps.getTheLatestVersionOfBpByKeyAndDownloadId(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_ID"),
                 getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO"), SC_OK);
+        checkJsonEquality("Проверить, что получаем последнюю версию БП по ключу и идентификатору загрузки",
+                expectedResponse, response);
     }
 }
