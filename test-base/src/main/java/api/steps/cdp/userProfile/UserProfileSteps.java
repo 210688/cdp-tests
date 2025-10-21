@@ -756,6 +756,19 @@ public class UserProfileSteps {
             return response;
         });
     }
+
+    public static Response getSignsOfNotificationSending(List<String> loginList, int httpStatusCode) {
+        return step("Получить признаки рассылки уведомлений", () -> {
+            String url = String.format("%sloginList=%s", USERPROFILE_USERPROFILE_SEND_MAIL.getUrl(), String.join(",", loginList));
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

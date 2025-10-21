@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.Arrays;
 
 import static api.steps.cdp.userProfile.UserProfileSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -485,5 +486,20 @@ public class UserProfileTests {
                 response,
                 "id",
                 getDocumentValue("USERPROFILE_CRUD_FETCH_ID_SIZE"));
+    }
+
+    @Test
+    @AllureId("24567")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить признаки рассылки уведомлений")
+    @Description("Проверить, что получаем признаки рассылки уведомлений")
+    void getSignsOfNotificationSending() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_USERPROFILE_SEND_MAIL_RESPONSE"));
+        Response response = UserProfileSteps.getSignsOfNotificationSending(Arrays.asList("prava_test_user", "serviceuser_autotest"), SC_OK);
+        checkJsonEquality("Проверить, что получаем признаки рассылки уведомлений",
+                expectedResponse, response);
     }
 }
