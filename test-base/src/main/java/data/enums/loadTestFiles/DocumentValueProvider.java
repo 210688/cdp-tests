@@ -469,6 +469,7 @@ public class DocumentValueProvider {
         stageValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_info/stage/response.json");
         stageValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/stage/response.json");
         stageValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "0005d361-1ade-4c73-a701-bfe79800619c");
+        stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE", "filesForTests/filestore/filestore_v2_folder_content/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -919,6 +920,7 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_info/preprod/response.json");
         preProdValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/preprod/response.json");
         preProdValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "00085290-f681-4229-92ea-862c6445f3ca");
+        preProdValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE", "filesForTests/filestore/filestore_v2_folder_content/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1331,6 +1333,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_info/prod/response.json");
         prodValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/prod/response.json");
         prodValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "0001902c-563c-468b-b694-e34e7c988fd8");
+        prodValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE", "filesForTests/filestore/filestore_v2_folder_content/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
