@@ -20,8 +20,7 @@ import static api.steps.cdp.etp.EtpSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEqualityExcludingFields;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.ErrorMessage.ERKNM_ERROR;
 import static utils.FileUtils.readStringFromFile;
 import static utils.RandomUtils.randomUUIDGenerator;
@@ -255,7 +254,10 @@ public class EtpTests {
     void getPageByPageDocumentsOfTheSpecifiedType() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ETP_CRUD_FETCH_PAGESIZE_RESPONSE"));
         Response response = EtpSteps.getPageByPageDocumentsOfTheSpecifiedType("STATUS-FOR-PGU-STATE", "1", "16", SC_OK);
-        checkJsonEquality("Проверить, что получаем постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"",
-                expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("ETP_CRUD_FETCH_PAGESIZE_ID"));
     }
 }

@@ -468,6 +468,7 @@ public class DocumentValueProvider {
         stageValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO", "sysaccess_SetUsersPermission");
         stageValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_info/stage/response.json");
         stageValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/stage/response.json");
+        stageValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "0000170b-44c6-4d69-b562-4ad5a2e25f3a");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -917,6 +918,7 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO", "sysreg_Libs");
         preProdValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_info/preprod/response.json");
         preProdValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/preprod/response.json");
+        preProdValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "00085290-f681-4229-92ea-862c6445f3ca");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1328,6 +1330,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO", "sysaccess_SetUsersPermission");
         prodValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_info/prod/response.json");
         prodValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/prod/response.json");
+        prodValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "0001902c-563c-468b-b694-e34e7c988fd8");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
