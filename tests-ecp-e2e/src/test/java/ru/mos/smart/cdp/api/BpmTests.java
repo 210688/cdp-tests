@@ -267,6 +267,7 @@ public class BpmTests {
     @DisplayName("Получить последнюю версию БП по ключу и идентификатору загрузки")
     @Description("Проверить, что получаем последнюю версию БП по ключу и идентификатору загрузки")
     void getTheLatestVersionOfBpByKeyAndDownloadId() {
-
+        BpmApiSteps.getTheLatestVersionOfBpByKeyAndDownloadId(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_ID"),
+                getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO"), SC_OK);
     }
 }

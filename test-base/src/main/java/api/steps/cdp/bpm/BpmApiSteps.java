@@ -308,4 +308,17 @@ public class BpmApiSteps {
                     .isEqualTo(expectedValue);
         });
     }
+
+    public static Response getTheLatestVersionOfBpByKeyAndDownloadId(String deploymentId, String processDefinitionKey, int httpStatusCode) {
+        return step("Получить последнюю версию БП по ключу и идентификатору загрузки", () -> {
+            String url = String.format("%s/info", BPM_BP_DEFINITIONS_DEPLOYMENT_INFO.getUrl() + processDefinitionKey + "/byDeployment/" + deploymentId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
