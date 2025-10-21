@@ -476,8 +476,14 @@ public class UserProfileTests {
             @Tag("platform")})
     @DisplayName("Получить постраничные документы заданного типа \"USERPROFILE\"")
     @Description("Проверить, что получаем постраничные документы заданного типа \"USERPROFILE\"")
-    void getPageByPageDocumentsOfTheSpecifiedTypeUserprofile() {
-        UserProfileSteps.getPageByPageDocumentsOfTheSpecifiedTypeUserprofile("USERPROFILE",
+    void getPageByPageDocumentsOfTheSpecifiedTypeUserprofile() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_FETCH_ID_SIZE_RESPONSE"));
+        Response response = UserProfileSteps.getPageByPageDocumentsOfTheSpecifiedTypeUserprofile("USERPROFILE",
                 "1", "16", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем постраничные документы заданного типа \"USERPROFILE\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("USERPROFILE_CRUD_FETCH_ID_SIZE"));
     }
 }
