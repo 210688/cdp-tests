@@ -1,12 +1,12 @@
 {
-    "id": "0000170b-44c6-4d69-b562-4ad5a2e25f3a",
+    "id": "00019e08-8b75-491b-9f81-ffc87f7b2b85",
     "statusForPguState": {
-      "documentID": "0000170b-44c6-4d69-b562-4ad5a2e25f3a",
+      "documentID": "00019e08-8b75-491b-9f81-ffc87f7b2b85",
       "statusForPguStateData": {
         "status": "Success",
-        "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><StatusForPGUV6_1 xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns=\"http://pgu.reinform/status/v6.1\"><docHeader><SERVICE>102201</SERVICE><DOC_ID>df22bb65-b6a2-4f34-993f-1a55c4209f7f</DOC_ID><PSO_DATE>2025-03-14T09:34:18.819305Z</PSO_DATE><ssoId>94e9db2b-13fe-4cd5-82f5-7b14c3045442</ssoId><SYSTEM>OASIMKA_GPZU_OIV</SYSTEM></docHeader><CoordinateStatusMessage xmlns=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\"><CoordinateStatusDataMessage><ResponseDate>2025-03-14T09:34:18.819305Z</ResponseDate><PlanDate xsi:nil=\"true\" /><Status><StatusCode>7704</StatusCode><StatusTitle>Запрос сведений по МВ направлен</StatusTitle><StatusDate>2025-03-14T09:34:18.819305Z</StatusDate></Status><Responsible><LastName>оператор Портала</LastName><FirstName>оператор Портала</FirstName><MiddleName>оператор Портала</MiddleName><JobTitle>оператор Портала</JobTitle><Phone>+7 (495) 539-55-55</Phone><Email>cpgu@mos.ru</Email></Responsible><Note>Запрос сведений направлен в Росреестр\n\n(направляется по каждому запросу)</Note><ServiceNumber>0001-9300120-55066975-00000204/24</ServiceNumber><Reason><Code>3</Code></Reason><Department><Name>Комитет по архитектуре и градостроительству города Москвы</Name><Code xsi:nil=\"true\" /><Inn>7710145589</Inn><Ogrn>1027739900836</Ogrn><RegDate>2000-07-19T00:00:00Z</RegDate><SystemCode>OASIMKA</SystemCode></Department></CoordinateStatusDataMessage></CoordinateStatusMessage></StatusForPGUV6_1>",
+        "xml": "<StatusForPGUV6_1 xmlns=\"http://pgu.reinform/status/v6.1\" xmlns:ns6=\"http://mos.ru/gu/service/108001/\" xmlns:ns5=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:ns4=\"http://mos.ru/service/document/108001/\" xmlns:ns3=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\">\n    <docHeader>\n        <SERVICE>108001</SERVICE>\n        <DOC_ID>7b4235d1-5744-485a-be34-edcefeae1819</DOC_ID>\n        <PSO_DATE>2024-12-26T19:03:22.759</PSO_DATE>\n        <ssoId>52ac923d-fe56-42b7-bb0c-adb547f56852</ssoId>\n        <SYSTEM>DPIOOS</SYSTEM>\n    </docHeader>\n    <ns3:CoordinateStatusMessage>\n        <ns3:CoordinateStatusDataMessage>\n            <ns3:ResponseDate>2024-12-26T19:03:22.759</ns3:ResponseDate>\n            <ns3:PlanDate>2025-01-13T00:00:00</ns3:PlanDate>\n            <ns3:Status>\n                <ns3:StatusCode>1040</ns3:StatusCode>\n                <ns3:StatusTitle>Заявление доставлено в ведомство</ns3:StatusTitle>\n                <ns3:StatusDate>2024-12-26T19:03:22.759</ns3:StatusDate>\n            </ns3:Status>\n            <ns3:Responsible>\n                <ns3:LastName>Автоматически</ns3:LastName>\n                <ns3:FirstName>Автоматически</ns3:FirstName>\n                <ns3:MiddleName>Автоматически</ns3:MiddleName>\n                <ns3:JobTitle>Автоматически</ns3:JobTitle>\n            </ns3:Responsible>\n            <ns3:ServiceNumber>0001-9300120-108001-00001122/24</ns3:ServiceNumber>\n            <ns3:Department>\n                <ns3:Name>Департамент природопользования и охраны окружающей среды города Москвы</ns3:Name>\n                <ns3:Code xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/>\n                <ns3:Inn>7704221753</ns3:Inn>\n                <ns3:Ogrn>1037704036974</ns3:Ogrn>\n                <ns3:RegDate>2003-08-07T00:00:00</ns3:RegDate>\n                <ns3:SystemCode>DPIOOS</ns3:SystemCode>\n            </ns3:Department>\n        </ns3:CoordinateStatusDataMessage>\n    </ns3:CoordinateStatusMessage>\n</StatusForPGUV6_1>",
         "documentType": "STATUS-FOR-PGU-V61",
-        "documentId": "49dd0bae-9aed-4f48-9653-163d9a433f25",
+        "documentId": "c4e017b8-4a3d-4878-91f9-30dae26ad277",
         "maxAttempts": 5,
         "delay": 60000,
         "multiplier": 4,
@@ -14,4 +14,4 @@
         "shouldMakeAttempt": true
       }
     }
-  
+  }

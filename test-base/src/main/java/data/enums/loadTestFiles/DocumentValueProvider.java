@@ -468,7 +468,7 @@ public class DocumentValueProvider {
         stageValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO", "sysaccess_SetUsersPermission");
         stageValues.put("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_info/stage/response.json");
         stageValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/stage/response.json");
-        stageValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "0000170b-44c6-4d69-b562-4ad5a2e25f3a");
+        stageValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "00019e08-8b75-491b-9f81-ffc87f7b2b85");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
