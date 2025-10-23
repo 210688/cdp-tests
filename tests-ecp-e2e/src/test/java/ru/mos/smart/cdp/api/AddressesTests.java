@@ -366,6 +366,7 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем документ building",expectedResponse, response);
 
     }
+    @Test
     @AllureId("25011")
     @Owner("Gordienko")
     @Layer("api")
