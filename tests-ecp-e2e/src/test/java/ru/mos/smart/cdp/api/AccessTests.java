@@ -293,7 +293,7 @@ public class AccessTests {
     @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в access")
     @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в access")
     void getFullLogEntryInformationForDocumentVirtualEntityInAccess() {
-        AccessSteps.getFullLogEntryInformationForDocumentVirtualEntityInAccess(getDocumentValue("ACCESS_LOG_ID_DOC"), SC_OK);
+        AccessSteps.getFullLogEntryInformationForDocumentVirtualEntityInAccess(getDocumentValue("ACCESS_LOG_ID"), SC_OK);
     }
 }
 
