@@ -342,8 +342,11 @@ public class OrgprofileTests {
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности в orgprofile")
     @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности в orgprofile")
-    void getFullDetailsOfDocumentVirtualEntityLogEntryInOrgprofile() {
-        OrgprofileApiSteps.getFullDetailsOfDocumentVirtualEntityLogEntryInOrgprofile(getDocumentValue("ORGPROFILE_LOG_ID"), SC_OK);
+    void getFullDetailsOfDocumentVirtualEntityLogEntryInOrgprofile() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_LOG_ID_RESPONSE"));
+        Response response = OrgprofileApiSteps.getFullDetailsOfDocumentVirtualEntityLogEntryInOrgprofile(getDocumentValue("ORGPROFILE_LOG_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности в orgprofile",
+                expectedResponse, response);
     }
 }
 
