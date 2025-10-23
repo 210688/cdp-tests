@@ -315,6 +315,19 @@ public class AccessSteps {
                     .isNotNull();
         });
     }
+
+    public static Response getFullLogEntryInformationForDocumentVirtualEntityInAccess(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа виртуальной сущности в access", () -> {
+            String url = String.format("%s%s/", ACCESS_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

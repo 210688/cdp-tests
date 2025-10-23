@@ -283,6 +283,18 @@ public class AccessTests {
         Response response = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeRequest("REQUEST", SC_OK);
         AccessSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequest(response);
     }
+
+    @Test
+    @AllureId("24596")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в access")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в access")
+    void getFullLogEntryInformationForDocumentVirtualEntityInAccess() {
+        AccessSteps.getFullLogEntryInformationForDocumentVirtualEntityInAccess(getDocumentValue("ACCESS_LOG_ID_DOC"), SC_OK);
+    }
 }
 
 
