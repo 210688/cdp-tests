@@ -292,8 +292,11 @@ public class AccessTests {
             @Tag("platform")})
     @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в access")
     @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в access")
-    void getFullLogEntryInformationForDocumentVirtualEntityInAccess() {
-        AccessSteps.getFullLogEntryInformationForDocumentVirtualEntityInAccess(getDocumentValue("ACCESS_LOG_ID"), SC_OK);
+    void getFullLogEntryInformationForDocumentVirtualEntityInAccess() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_LOG_ROW_RESPONSE"));
+        Response response = AccessSteps.getFullLogEntryInformationForDocumentVirtualEntityInAccess(getDocumentValue("ACCESS_LOG_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в access",
+                expectedResponse, response);
     }
 }
 

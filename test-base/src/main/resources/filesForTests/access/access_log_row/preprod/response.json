@@ -1,0 +1,141 @@
+{
+  "id": "da5dbba3-3c01-4768-adda-92635e47101f",
+  "idDoc": "5ff9cf3b-824b-4572-ac32-bc410579225d",
+  "docType": "REQUEST",
+  "userName": "reinform_st",
+  "jsonOld": {
+    "id": "5ff9cf3b-824b-4572-ac32-bc410579225d",
+    "request": {
+      "access": [
+        {
+          "roles": [
+            {
+              "code": "oasi_pkr_oo",
+              "name": "Служба ОО (ОАСИ.ПКР)"
+            }
+          ],
+          "users": [
+            {
+              "fio": "Яковлев Николай Егорович",
+              "mail": "owood@may-barnett.biz",
+              "login": "iakovlev_ne",
+              "organization": "Основная организация для демонстрации"
+            },
+            {
+              "fio": "Яковлева Наталья Егоровна",
+              "mail": "owood@may-barnett.net",
+              "login": "iakovleva_ne",
+              "organization": "Основная организация для демонстрации"
+            }
+          ]
+        },
+        {
+          "roles": [
+            {
+              "code": "oasi_pkr_glavapuHead",
+              "name": "ГлавАПУ. Руководитель ГБУ (ОАСИ. ПКР)"
+            }
+          ],
+          "users": [
+            {
+              "fio": "Петрова Лилия Андреевна",
+              "mail": "upptmka@test.mail.ru",
+              "login": "petrova_la",
+              "organization": "Москомархитектура"
+            }
+          ]
+        }
+      ],
+      "author": {
+        "fio": "Реинформ Сваггер Тестирование",
+        "mail": "szaytseva@reinform-int.ru",
+        "login": "reinform_st",
+        "organization": "Кронверк Лаб"
+      },
+      "status": {
+        "code": "inwork",
+        "name": "В работе"
+      },
+      "extNumber": "SD18189045",
+      "documentId": "5ff9cf3b-824b-4572-ac32-bc410579225d",
+      "documentDate": "2021-11-08",
+      "documentNumber": "8"
+    },
+    "folderId": "191ddea5-c2a4-4c4e-b017-848cb0d15899"
+  },
+  "md5Old": "8d3ab6d928e500582ad960dc61f55ca4",
+  "jsonNew": {
+    "id": "5ff9cf3b-824b-4572-ac32-bc410579225d",
+    "request": {
+      "files": [
+        "b1f5def9-ce6f-44d8-a330-536b1632c05a"
+      ],
+      "access": [
+        {
+          "roles": [
+            {
+              "code": "oasi_pkr_oo",
+              "name": "Служба ОО (ОАСИ.ПКР)"
+            }
+          ],
+          "users": [
+            {
+              "fio": "Яковлев Николай Егорович",
+              "mail": "owood@may-barnett.biz",
+              "login": "iakovlev_ne",
+              "organization": "Основная организация для демонстрации"
+            },
+            {
+              "fio": "Яковлева Наталья Егоровна",
+              "mail": "owood@may-barnett.net",
+              "login": "iakovleva_ne",
+              "organization": "Основная организация для демонстрации"
+            }
+          ]
+        },
+        {
+          "roles": [
+            {
+              "code": "oasi_pkr_glavapuHead",
+              "name": "ГлавАПУ. Руководитель ГБУ (ОАСИ. ПКР)"
+            }
+          ],
+          "users": [
+            {
+              "fio": "Петрова Лилия Андреевна",
+              "mail": "upptmka@test.mail.ru",
+              "login": "petrova_la",
+              "organization": "Москомархитектура"
+            }
+          ]
+        }
+      ],
+      "author": {
+        "fio": "Реинформ Сваггер Тестирование",
+        "mail": "szaytseva@reinform-int.ru",
+        "login": "reinform_st",
+        "organization": "Кронверк Лаб"
+      },
+      "status": {
+        "code": "inwork",
+        "name": "В работе"
+      },
+      "extNumber": "SD18189045",
+      "documentId": "5ff9cf3b-824b-4572-ac32-bc410579225d",
+      "documentDate": "2021-11-08",
+      "documentNumber": "8"
+    },
+    "folderId": "191ddea5-c2a4-4c4e-b017-848cb0d15899"
+  },
+  "md5New": "3b86f0ebdbdf8c193e8f215733d65f55",
+  "jsonPatch": [
+    {
+      "op": "add",
+      "path": "/request/files",
+      "value": [
+        "b1f5def9-ce6f-44d8-a330-536b1632c05a"
+      ]
+    }
+  ],
+  "dateEdit": "2021-11-08T10:08:26.462"
+}
