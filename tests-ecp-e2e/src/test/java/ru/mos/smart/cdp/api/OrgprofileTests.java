@@ -334,6 +334,17 @@ public class OrgprofileTests {
         Response response = OrgprofileApiSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeOrgprofile("ORGPROFILE", SC_OK);
         OrgprofileApiSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeOrgprofile(response);
     }
+
+    @Test
+    @AllureId("24833")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности в orgprofile")
+    @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности в orgprofile")
+    void getFullDetailsOfDocumentVirtualEntityLogEntryInOrgprofile() {
+        OrgprofileApiSteps.getFullDetailsOfDocumentVirtualEntityLogEntryInOrgprofile(getDocumentValue("ORGPROFILE_LOG_ID"), SC_OK);
+    }
 }
 
 
