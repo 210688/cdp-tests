@@ -313,7 +313,7 @@ public class AccessTests {
         checkJsonBlockEquality("Проверить, что получаем постраничные документы заданного типа \"REQUEST\"",
                 expectedResponse,
                 response,
-                "id",
+                "folderId",
                 getDocumentValue("ACCESS_FOLDER_ID"));
     }
 }
