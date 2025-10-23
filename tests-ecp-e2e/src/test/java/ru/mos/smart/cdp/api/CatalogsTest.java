@@ -942,12 +942,13 @@ public class CatalogsTest {
         CatalogSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypePublish(response);
 
     }
-        @Test
-        @AllureId("24146")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-                @Tag("positive"), @Tag("platform")})
+
+    @Test
+    @AllureId("24146")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить данные временного каталога по ид документа публикации и статусам публикации")
     @Description("Проверить, что получаем данные временного каталога по ид документа публикации и статусам публикации")
     void getTemporaryCatalogDataByPublicationDocumentIdAndPublicationStatus() throws IOException {
@@ -980,7 +981,7 @@ public class CatalogsTest {
     @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в catalogs")
     @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в catalogs")
     void getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs() {
-
+        CatalogSteps.getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs(getDocumentValue("CATALOGS_LOG_ROW_ID"), SC_OK);
     }
 }
 

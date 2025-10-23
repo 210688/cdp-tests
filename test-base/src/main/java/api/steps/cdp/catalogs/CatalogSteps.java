@@ -907,4 +907,17 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа виртуальной сущности в catalogs", () -> {
+            String url = String.format("%s/%s/", CATALOGS_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

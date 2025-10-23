@@ -478,6 +478,7 @@ public class DocumentValueProvider {
         stageValues.put("ACCESS_LOG_ROW_RESPONSE", "filesForTests/access/access_log_row/stage/response.json");
         stageValues.put("ACCESS_CRUD_FETCH_PAGE_NUM_RESPONSE", "filesForTests/access/access_crud_fetch_page_num/stage/response.json");
         stageValues.put("ACCESS_FOLDER_ID", "7b6e4a14-4381-468e-9a02-02bdc67553c6");
+        stageValues.put("CATALOGS_LOG_ROW_ID", "84d6ca6d-6cc5-4817-ad0d-708508888107");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -937,6 +938,7 @@ public class DocumentValueProvider {
         preProdValues.put("ACCESS_LOG_ROW_RESPONSE", "filesForTests/access/access_log_row/preprod/response.json");
         preProdValues.put("ACCESS_CRUD_FETCH_PAGE_NUM_RESPONSE", "filesForTests/access/access_crud_fetch_page_num/preprod/response.json");
         preProdValues.put("ACCESS_FOLDER_ID", "213d14ec-25cb-4bb9-a95c-3bfd57b7ff13");
+        preProdValues.put("CATALOGS_LOG_ROW_ID", "fa99444c-da45-44fe-87f4-681454f16f68");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1358,6 +1360,7 @@ public class DocumentValueProvider {
         prodValues.put("ACCESS_LOG_ROW_RESPONSE", "filesForTests/access/access_log_row/prod/response.json");
         prodValues.put("ACCESS_CRUD_FETCH_PAGE_NUM_RESPONSE", "filesForTests/access/access_crud_fetch_page_num/prod/response.json");
         prodValues.put("ACCESS_FOLDER_ID", "32c97460-f442-475c-9663-55a972ad7d35");
+        prodValues.put("CATALOGS_LOG_ROW_ID", "755eb74c-1fd9-4b00-b828-27edb6dcf8ca");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
