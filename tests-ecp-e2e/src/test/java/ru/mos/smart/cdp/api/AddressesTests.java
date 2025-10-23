@@ -378,5 +378,16 @@ public class AddressesTests {
         Response response = AddressesSteps.getLandDocument(getDocumentValue("ADDRESSES_LAND_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ LAND", expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24990")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в addresses")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в addresses")
+    void getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses() {
+
+    }
 }
 
