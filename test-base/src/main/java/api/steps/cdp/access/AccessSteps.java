@@ -328,6 +328,20 @@ public class AccessSteps {
             return response;
         });
     }
+
+    public static Response getPageByPageDocumentsOfTheSpecifiedTypeRequest(String anyDocumentTypeCode, String pageNum,
+                                                                           String pageSize, int httpStatusCode) {
+        return step("Получить постраничные документы заданного типа \"REQUEST\"", () -> {
+            String url = String.format("%s%s/%s/%s/%s/%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum", pageNum, "/pageSize", pageSize);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

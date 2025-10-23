@@ -1,0 +1,54 @@
+{
+    "folderId": "213d14ec-25cb-4bb9-a95c-3bfd57b7ff13",
+    "id": "0101c047-2029-4cc0-9b85-0e466eb620bb",
+    "request": {
+      "documentId": "0101c047-2029-4cc0-9b85-0e466eb620bb",
+      "documentNumber": "5",
+      "documentDate": "2021-10-28",
+      "status": {
+        "code": "done",
+        "name": "В работе"
+      },
+      "author": {
+        "login": "reinform_st",
+        "fio": "Реинформ Сваггер Тестирование",
+        "organization": "Кронверк Лаб",
+        "mail": "szaytseva@reinform-int.ru"
+      },
+      "extNumber": "12",
+      "access": [
+        {
+          "users": [
+            {
+              "login": "gromov_sm",
+              "fio": "Громов Сергей Михайлович",
+              "organization": "Департамент информационных технологий города Москвы",
+              "mail": "adawson@murphy.info"
+            }
+          ],
+          "roles": [
+            {
+              "code": "oasi_pkr_glavapuBrigadir",
+              "name": "ГлавАПУ. Руководитель Бригады (ОАСИ. ПКР)"
+            }
+          ]
+        },
+        {
+          "users": [
+            {
+              "login": "gromova_sm",
+              "fio": "Громова Светлана Михайловна",
+              "organization": "Департамент информационных технологий города Москвы",
+              "mail": "bdawson@murphy.info"
+            }
+          ],
+          "roles": [
+            {
+              "code": "oasi_pkr_oo",
+              "name": "Служба ОО (ОАСИ.ПКР)"
+            }
+          ]
+        }
+      ]
+    }
+  }
