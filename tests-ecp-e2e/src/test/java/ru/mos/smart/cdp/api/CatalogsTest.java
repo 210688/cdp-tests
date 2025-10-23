@@ -970,6 +970,18 @@ public class CatalogsTest {
     void getGeometriesByDocument() {
         CatalogSteps.getGeometriesByDocument("!", SC_NOT_FOUND);
     }
+
+    @Test
+    @AllureId("24767")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в catalogs")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в catalogs")
+    void getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs() {
+
+    }
 }
 
 
