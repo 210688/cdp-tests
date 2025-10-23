@@ -980,8 +980,11 @@ public class CatalogsTest {
             @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в catalogs")
     @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в catalogs")
-    void getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs() {
-        CatalogSteps.getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs(getDocumentValue("CATALOGS_LOG_ROW_ID"), SC_OK);
+    void getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_LOG_ROW_ID_RESPONSE"));
+        Response response = CatalogSteps.getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs(getDocumentValue("CATALOGS_LOG_ROW_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в catalogs",
+                expectedResponse, response);
     }
 }
 
