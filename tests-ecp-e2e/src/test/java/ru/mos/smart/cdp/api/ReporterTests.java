@@ -155,7 +155,7 @@ public class ReporterTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("platform"),
-    @Tag("flaky")})
+            @Tag("flaky")})
     @DisplayName("Превью результата конвертации Html")
     @Description("Проверить, что создаётся файл на превью результата конвертации html")
     void previewResultConverterFromHtml() {
@@ -832,7 +832,6 @@ public class ReporterTests {
     void fullNameTest() {
         MorpherDataUtils request = new MorpherDataUtils()
                 .setPhrase("Иванов Иван Васильевич");
-
         MorpherRequest response = fullName(request, SC_OK);
         checkMorpherResponse(
                 "Проверить, что приходит ФИО краткое \"Иванов И.В.\"",
@@ -852,7 +851,6 @@ public class ReporterTests {
         MorpherDataUtils request = new MorpherDataUtils()
                 .setNumber(254)
                 .setToCase("и");
-
         MorpherRequest responseDto = converterSpellNumber(request, SC_OK);
         checkMorpherResponse(
                 "Проверить, что в ответе поле 'phrase' равно 'двести пятьдесят четыре",
@@ -871,9 +869,22 @@ public class ReporterTests {
     void checkFioFromIof() {
         MorpherDataUtils request = new MorpherDataUtils()
                 .setPhrase("Василий Августович Иванов");
-
         MorpherRequest responseFio = converterFioFromIof(request, SC_OK);
         checkMorpherResponse("Проверить, что в ответе 'Фамилия И.О'", responseFio, "Иванов В.А.");
+    }
+
+    @Test
+    @AllureId("24913")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Получить список доступных шрифтов")
+    @Description("Проверить, что получаем список доступных шрифтов")
+    void getListOfAvailableFonts() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_PDF_REGISTERED_RESPONSE"));
+        Response response = ReporterSteps.getListOfAvailableFonts(SC_OK);
+        checkJsonEquality("Проверить, что получаем список доступных шрифтов",
+                expectedResponse, response);
     }
 }
 

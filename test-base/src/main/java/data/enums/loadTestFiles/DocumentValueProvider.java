@@ -485,6 +485,7 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_LOG_ROW_ID_RESPONSE", "filesForTests/addresses/addresses_log_row/stage/response.json");
         stageValues.put("MANAGEMENT_LOG_ROW_ID", "9650b597-b9c9-4fb9-81af-0205b80c8bd5");
         stageValues.put("MANAGEMENT_LOG_ROW_RESPONSE", "filesForTests/management/management_log_row/stage/response.json");
+        stageValues.put("REPORTER_V1_PDF_REGISTERED_RESPONSE", "filesForTests/reporter/reporter_v1_pdf/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -951,6 +952,7 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_LOG_ROW_ID_RESPONSE", "filesForTests/addresses/addresses_log_row/preprod/response.json");
         preProdValues.put("MANAGEMENT_LOG_ROW_ID", "ed782298-1712-4e4e-8923-9958f0323689");
         preProdValues.put("MANAGEMENT_LOG_ROW_RESPONSE", "filesForTests/management/management_log_row/preprod/response.json");
+        preProdValues.put("REPORTER_V1_PDF_REGISTERED_RESPONSE", "filesForTests/reporter/reporter_v1_pdf/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1379,6 +1381,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_LOG_ROW_ID_RESPONSE", "filesForTests/addresses/addresses_log_row/prod/response.json");
         prodValues.put("MANAGEMENT_LOG_ROW_ID", "71ea7b4f-38e2-402c-a893-896f13dd4b08");
         prodValues.put("MANAGEMENT_LOG_ROW_RESPONSE", "filesForTests/management/management_log_row/prod/response.json");
+        prodValues.put("REPORTER_V1_PDF_REGISTERED_RESPONSE", "filesForTests/reporter/reporter_v1_pdf/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
