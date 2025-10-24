@@ -329,7 +329,7 @@ public class AddressesSteps {
         });
     }
 
-    public static Response getDescriptionOfDocumentTypeAddresses (int expectedHttpStatusCode) {
+    public static Response getDescriptionOfDocumentTypeAddresses(int expectedHttpStatusCode) {
         return step("Получить описание типа документа \"BUILDING\" по приложению \"ADDRESSES\"", () -> {
             Response response = givenServiceUser()
                     .get(ADDRESSES_DOCUMENT_TYPES_BUILDING.getUrl())
@@ -470,16 +470,28 @@ public class AddressesSteps {
 
 
     public static Response getLandDocument(String id, int httpStatusCode) {
-                return step("Получить документ LAND", () -> {
-                    String url = String.format("%s/%s/", ADDRESSES_LAND_ID.getUrl(), id);
-                    Response response = givenServiceUser()
-                            .get(url)
-                            .then()
-                            .extract()
-                            .response();
-                    checkStatusCode(response.statusCode(), httpStatusCode);
-                    return response;
-                });
-            }
+        return step("Получить документ LAND", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 
-        }
+    public static Response getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses(String logId , int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа виртуальной сущности в addresses", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+}

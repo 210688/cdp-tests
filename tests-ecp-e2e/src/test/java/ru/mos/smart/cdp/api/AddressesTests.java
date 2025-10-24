@@ -363,9 +363,10 @@ public class AddressesTests {
     void getTheBuildingDocument() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_RESPONSE"));
         Response response = AddressesSteps.getTheBuildingDocument("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
-        checkJsonEquality("Проверить, что получаем документ building",expectedResponse, response);
+        checkJsonEquality("Проверить, что получаем документ building", expectedResponse, response);
 
     }
+
     @Test
     @AllureId("25011")
     @Owner("Gordienko")
@@ -387,7 +388,7 @@ public class AddressesTests {
     @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в addresses")
     @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в addresses")
     void getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses() {
-
+        AddressesSteps.getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses(getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_OK);
     }
 }
 
