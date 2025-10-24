@@ -98,5 +98,16 @@ public class ManagementTests {
         checkJsonEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного" +
                 " типа \"USER-REG-REQUEST\"", expectedResponse, response);
     }
+
+    @Test
+    @AllureId("25366")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в management")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в management")
+    void getFullDetailsOfVirtualEntityDocumentLogEntryInManagement() {
+        ManagementApiSteps.getFullDetailsOfVirtualEntityDocumentLogEntryInManagement(getDocumentValue("MANAGEMENT_LOG_ROW_ID"), SC_OK);
+    }
 }
 
