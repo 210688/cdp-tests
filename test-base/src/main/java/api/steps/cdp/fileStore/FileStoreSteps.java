@@ -987,5 +987,21 @@ public class FileStoreSteps {
         });
     }
 
+    public static Response getTheContentsOfFolderFilesAndFolders(String depth, String folderId, String systemCode, int httpStatusCode) {
+        return step("Получить содержимое папки (файлы и папки, рекурсивно на заданную глубину дерева подпапок)", () -> {
+            String url = format("%s/%s/?depth=%s&onlyVisible=true&systemCode=%s",
+                    FILESTORE_V2_FOLDER_FOLDER_CONTENT.getUrl(),
+                    folderId,
+                    depth,
+                    systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

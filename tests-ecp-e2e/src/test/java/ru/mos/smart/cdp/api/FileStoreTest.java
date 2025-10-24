@@ -665,6 +665,18 @@ public class FileStoreTest {
         checkJsonEquality("Проверить, что в получаем содержимое папки (файлы и папки на верхнем уровне)",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24309")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить содержимое папки (файлы и папки, рекурсивно на заданную глубину дерева подпапок)")
+    @Description("Проверить, что в получаем содержимое папки (файлы и папки, рекурсивно на заданную глубину дерева подпапок)")
+    void getTheContentsOfFolderFilesAndFolders() {
+        FileStoreSteps.getTheContentsOfFolderFilesAndFolders("16",
+                (getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID")), "", SC_OK);
+    }
 }
 
 
