@@ -676,7 +676,7 @@ public class FileStoreTest {
     void getTheContentsOfFolderFilesAndFolders() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE"));
         Response response = FileStoreSteps.getTheContentsOfFolderFilesAndFolders("16",
-                (getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID")), "", SC_OK);
+                (getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID")), "AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что в получаем содержимое папки (файлы и папки, рекурсивно на заданную глубину дерева подпапок)",
                 expectedResponse, response);
 
