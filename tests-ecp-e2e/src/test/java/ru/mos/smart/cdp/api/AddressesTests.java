@@ -387,8 +387,10 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в addresses")
     @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в addresses")
-    void getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses() {
-        AddressesSteps.getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses(getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_OK);
+    void getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_LOG_ROW_ID_RESPONSE"));
+        Response response = AddressesSteps.getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses(getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в addresses", expectedResponse, response);
     }
 }
 
