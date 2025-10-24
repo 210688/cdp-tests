@@ -1,0 +1,43 @@
+{
+  "id": "71ea7b4f-38e2-402c-a893-896f13dd4b08",
+  "idDoc": "003e92c1-311a-4ce0-bc49-540af83b4142",
+  "docType": "USER-REG-REQUEST",
+  "userName": "serviceuser",
+  "jsonNew": {
+    "id": "003e92c1-311a-4ce0-bc49-540af83b4142",
+    "DOCUMENT": {
+      "status": {
+        "code": "new",
+        "name": "Заявка подана",
+        "color": "primary"
+      },
+      "regDate": "2024-08-13T13:40:16.946",
+      "regUsers": [
+        {
+          "post": "Руководитель проектов",
+          "email": "n.derbentsev@4crona.ru",
+          "phone": "9775735576",
+          "snils": "18776414423",
+          "lastName": "Дербенцев",
+          "firstName": "Никита",
+          "middleName": "Андреевич"
+        }
+      ],
+      "regMethod": "sudir-internal",
+      "regNumber": 22009,
+      "documentId": "003e92c1-311a-4ce0-bc49-540af83b4142",
+      "regCreator": {
+        "fio": "Дербенцев Никита Андреевич"
+      },
+      "systemCode": "COMMON",
+      "regOrganization": {
+        "inn": "9710090573",
+        "name": "4КРОНА",
+        "ogrn": "1217700308792",
+        "type": "ul"
+      }
+    }
+  },
+  "md5New": "c3589f4c8b42f5c7322f0f7ac91f322d",
+  "dateEdit": "2024-08-13T13:40:17.009"
+}
