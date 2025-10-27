@@ -986,6 +986,18 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в catalogs",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24804")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить список кодов источников")
+    @Description("Проверить, что получаем список кодов источников")
+    void getListOfSourceCodes() {
+        CatalogSteps.getListOfSourceCodes(SC_OK);
+    }
 }
 
 

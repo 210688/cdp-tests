@@ -920,4 +920,17 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getListOfSourceCodes(int httpStatusCode) {
+        return step("Получить список кодов источников", () -> {
+            String url = String.format("%s/", CATALOGS_SOURCE_CODES.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
