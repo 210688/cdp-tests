@@ -116,4 +116,17 @@ public class SmevApiSteps {
             return response;
         });
     }
+
+    public static Response getListOfSupportedOivProfiles(int httpStatusCode) {
+        return step("Получить список поддерживаемых профилей ОИВ", () -> {
+            String url = String.format("%s/", SMEV_REQUESTS_ORG_PROFILES.getUrl());
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

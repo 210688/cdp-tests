@@ -124,4 +124,15 @@ public class SmevTests {
         checkJsonEquality("Проверить, что получаем данные данные запроса БР",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24487")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Получить список поддерживаемых профилей ОИВ")
+    @Description("Проверить, что получаем список поддерживаемых профилей ОИВ")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void getListOfSupportedOivProfiles() {
+        SmevApiSteps.getListOfSupportedOivProfiles(SC_OK);
+    }
 }
