@@ -995,8 +995,11 @@ public class CatalogsTest {
             @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить список кодов источников")
     @Description("Проверить, что получаем список кодов источников")
-    void getListOfSourceCodes() {
-        CatalogSteps.getListOfSourceCodes(SC_OK);
+    void getListOfSourceCodes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SOURCE_CODES_RESPONSE"));
+        Response response = CatalogSteps.getListOfSourceCodes(SC_OK);
+        checkJsonEquality("Проверить, что получаем список кодов источников",
+                expectedResponse, response);
     }
 }
 
