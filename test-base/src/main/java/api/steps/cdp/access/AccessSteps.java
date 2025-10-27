@@ -309,7 +309,7 @@ public class AccessSteps {
     }
 
     public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequest(Response response) {
-        step("Проверить, что получаем количество документов заданного типа \"REQUEST\"", () -> {
+        step("Проверить, что получаем общее количество количество документов заданного типа \"REQUEST\" на текущий день", () -> {
             assertThat(response)
                     .as("В ответе должно приходить числовое значение")
                     .isNotNull();

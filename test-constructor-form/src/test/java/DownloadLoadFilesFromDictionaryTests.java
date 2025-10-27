@@ -50,7 +50,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_TXT, EXPECTED_FILE_SIZE, "txt");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.txt";
 
-        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, DEFAULT_ATTRIBUTES); //TODO надо создать файл аттрибут
+        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY); //TODO надо создать файл аттрибут
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 

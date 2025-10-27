@@ -19,6 +19,7 @@ public enum OrgProfileEndpoint {
     ORGPROFILE_LOG_DOC_ID_ALL_TYPES("app/sys/orgprofile/log/"),
     ORGPROFILE_CRUD_FETCH("app/sys/orgprofile/crud/fetch/"),
     ORGPROFILE_CRUD_FETCH_ID("/app/sys/orgprofile/crud/fetch/"),
+    ORGPROFILE_CRUD_COUNT("/app/sys/orgprofile/crud/count/"),
     ORGPROFILE_SCHEMA_BY_XSD("app/sys/orgprofile/schema/byXsd/"),
     ORGPROFILE_CRUD_PATCH_ID("app/sys/orgprofile/crud/patch/");
 

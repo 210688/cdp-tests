@@ -19,6 +19,16 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "engine/api/PivotInstance/AddRows?pivotInstanceGuid=%s&position=BelowRow\""
     )),
 
+    ADD_SOURCE_TO_FORM(Map.of(
+            STAGE, "app/cdpmain/repository/api/MetaObjects/",
+            PREPROD, "app/cdpmain/repository/api/MetaObjects/",
+            PROD, "app/cdpmain/repository/api/MetaObjects/",
+            PREPRODCDPV2, "cards/api/FormModel/%s",
+            PRODCDPV2, "cards/api/FormModel/%s"
+    )),
+
+
+
     META_OBJECT_ENDPOINT(Map.of(
             STAGE, "app/cdpmain/repository/api/MetaObjects/",
             PREPROD, "app/cdpmain/repository/api/MetaObjects/",
@@ -73,6 +83,14 @@ public enum ConstructorFormEndpoint {
             PROD, "prod/values/%s",
             PREPRODCDPV2, "cards/api/ClientCards/GetObject?id=%s",
             PRODCDPV2, "cards/api/ClientCards/GetObject?id=%s"
+    )),
+
+    DICTIONARY_INFO_ENDPOINT(Map.of(
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "dictionaries/api/DictionaryModel/GetObject?dictionaryId=%d",
+            PRODCDPV2, "dictionaries/api/DictionaryModel/GetObject?dictionaryId=%d"
     )),
 
     GET_INSTANCE_ID_ENDPOINT(Map.of(
@@ -195,7 +213,7 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "repository/api/SubjectsPermissions/GetSubjectPermissionsByMetaObjectId?metaObjectId=%s"
     )),
 
-    ADD_PERMISSIONS_SUBJECT_ENDPOINT(Map.of(
+    ADD_PERMISSIONS_SUBJECT(Map.of(
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
             PROD, "prod/values/%s",
@@ -203,7 +221,15 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "repository/api/SubjectsPermissions/AddSubjectsPermissions"
     )),
 
-    DELETE_ALL_PERMISSIONS_SUBJECT_ENDPOINT(Map.of(
+    REVOKE_SUBJECT_PERMISSIONS(Map.of(
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "repository/api/SubjectsPermissions/RevokeSubjectsPermissions",
+            PRODCDPV2, "repository/api/SubjectsPermissions/RevokeSubjectsPermissions"
+    )),
+
+    DELETE_ALL_PERMISSIONS_SUBJECT(Map.of(
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
             PROD, "prod/values/%s",
@@ -324,6 +350,13 @@ public enum ConstructorFormEndpoint {
             throw new IllegalStateException("URL не определён для окружения: " + env);
         }
         return url;
+    }
+
+    /**
+     * Возвращает URL с подстановкой параметров (0, 1, 2 или больше)
+     */
+    public String getUrlWithParams(Object... params) {
+        return String.format(getUrl(), params); //TODO заменить все вызовы на новый метод в рефакторинг
     }
 
     /**

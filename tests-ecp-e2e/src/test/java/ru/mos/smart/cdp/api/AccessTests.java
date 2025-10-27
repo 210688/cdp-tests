@@ -277,8 +277,8 @@ public class AccessTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
-    @DisplayName("Получить количество документов заданного типа \"REQUEST\"")
-    @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\"")
+    @DisplayName("Получить общее количество количество документов заданного типа \"REQUEST\"")
+    @Description("Проверить, что получаем общее количество количество документов заданного типа \"REQUEST\" на текущий день")
     void getTheNumberOfDocumentsOfTheSpecifiedTypeRequest() {
         Response response = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeRequest("REQUEST", SC_OK);
         AccessSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequest(response);

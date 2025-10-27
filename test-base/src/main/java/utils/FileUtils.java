@@ -105,8 +105,4 @@ public class FileUtils {
             }
         }
     }
-
-    public static String readFileToString(String filePath) throws IOException {
-        return Files.readString(Paths.get(filePath));
-    }
 }
