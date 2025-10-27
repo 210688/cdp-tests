@@ -488,6 +488,7 @@ public class DocumentValueProvider {
         stageValues.put("REPORTER_V1_PDF_REGISTERED_RESPONSE", "filesForTests/reporter/reporter_v1_pdf/response.json");
         stageValues.put("CATALOGS_SOURCE_CODES_RESPONSE", "filesForTests/catalogs/catalogs_source_codes/stage/response.json");
         stageValues.put("SEARCH_V1_SOLR_ADMIN_ERRORS_RESPONSE", "filesForTests/search/search_v1_solr_admin_errors/stage/response.json");
+        stageValues.put("SMEV_REQUESTS_ORG_PROFILES_RESPONSE", "filesForTests/smev/smev_request_org_profiles/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -957,6 +958,7 @@ public class DocumentValueProvider {
         preProdValues.put("REPORTER_V1_PDF_REGISTERED_RESPONSE", "filesForTests/reporter/reporter_v1_pdf/response.json");
         preProdValues.put("CATALOGS_SOURCE_CODES_RESPONSE", "filesForTests/catalogs/catalogs_source_codes/preprod/response.json");
         preProdValues.put("SEARCH_V1_SOLR_ADMIN_ERRORS_RESPONSE", "filesForTests/search/search_v1_solr_admin_errors/preprod/response.json");
+        preProdValues.put("SMEV_REQUESTS_ORG_PROFILES_RESPONSE", "filesForTests/smev/smev_request_org_profiles/pre  prod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1388,6 +1390,7 @@ public class DocumentValueProvider {
         prodValues.put("REPORTER_V1_PDF_REGISTERED_RESPONSE", "filesForTests/reporter/reporter_v1_pdf/response.json");
         prodValues.put("CATALOGS_SOURCE_CODES_RESPONSE", "filesForTests/catalogs/catalogs_source_codes/prod/response.json");
         prodValues.put("SEARCH_V1_SOLR_ADMIN_ERRORS_RESPONSE", "filesForTests/search/search_v1_solr_admin_errors/prod/response.json");
+        prodValues.put("SMEV_REQUESTS_ORG_PROFILES_RESPONSE", "filesForTests/smev/smev_request_org_profiles/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
