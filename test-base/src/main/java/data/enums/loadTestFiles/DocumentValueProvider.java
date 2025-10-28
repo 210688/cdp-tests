@@ -454,6 +454,7 @@ public class DocumentValueProvider {
         stageValues.put("SIGN_PROFILE", "false");
         stageValues.put("SMEV_REQUESTS_TYPES_LIST_RESPONSE", "filesForTests/smev/smev_request_types_list/stage/response.json");
         stageValues.put("SMEV_REQUESTS_TYPES_LIST_ID", "getDSZNPrefCatData_10051");
+        stageValues.put("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE", "app/sys/bpm/bpdefinitions/prefixes/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
