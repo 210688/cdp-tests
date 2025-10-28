@@ -151,11 +151,11 @@ public class DssSignTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Получить операцию подписания у пользователя")
-    @Description("Проверить, что получаем операцию подписания у пользователя")
+    @DisplayName("Получить конкретную операцию подписания по id у пользователя")
+    @Description("Проверить, что получаем конкретную операцию подписания по id у пользователя")
     void getSigningOperationFromUser() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE"));
         Response response = DssSignApiSteps.getSigningOperationFromUser(getDocumentValue("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_ID"), SC_OK);
-        checkJsonEquality("Проверить, что получаем операцию подписания у пользователя", expectedResponse, response);
+        checkJsonEquality("Проверить, что получаем конкретную операцию подписания по id у пользователя", expectedResponse, response);
     }
 }

@@ -338,7 +338,7 @@ public class DssSignApiSteps {
     }
 
     public static Response getSigningOperationFromUser(String id, int httpStatusCode) {
-        return step("Получить операцию подписания у пользователя", () -> {
+        return step("Получить конкретную операцию подписания по id у пользователя", () -> {
             String url = String.format("%s/%s/", DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION.getUrl(), id);
             Response response = givenServiceUser()
                     .get(url)
