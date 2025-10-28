@@ -132,7 +132,13 @@ public class SmevTests {
     @DisplayName("Получить список поддерживаемых типов запросов XML")
     @Description("Проверить, что получаем список поддерживаемых типов запросов XML")
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
-    void getListOfSupportedXmlQueryTypes() {
-        SmevApiSteps.getListOfSupportedXmlQueryTypes(SC_OK);
+    void getListOfSupportedXmlQueryTypes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_TYPES_LIST_RESPONSE"));
+        Response response = SmevApiSteps.getListOfSupportedXmlQueryTypes(SC_OK);
+        checkJsonBlockEqualityArray("Проверить, что получаем список поддерживаемых типов запросов XML",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("SMEV_REQUESTS_TYPES_LIST_ID"));
     }
 }

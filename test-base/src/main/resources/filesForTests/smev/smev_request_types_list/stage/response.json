@@ -1,0 +1,130 @@
+{
+    "id": "getDSZNPrefCatData_10051",
+    "name": "Удостоверение инвалида о праве на льготы",
+    "documentTypeCode": "10051",
+    "parameterTypeCode": "1005101",
+    "validityPeriod": 10,
+    "forRosreestr": false,
+    "okatoRequired": false,
+    "forRosreestr2018": false,
+    "forRosreestr2025": false,
+    "subject": "Физ.лица",
+    "requestParameters": [
+      {
+        "name": "birthdate",
+        "type": "DATETIME",
+        "description": "Дата рождения",
+        "required": false
+      },
+      {
+        "name": "doctype",
+        "type": "STRING_DICTIONARY",
+        "description": "Тип документа",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "Паспорт гражданина РФ"
+          },
+          {
+            "value": "2",
+            "description": "Военный билет"
+          },
+          {
+            "value": "3",
+            "description": "Удостоверение личности офицера"
+          },
+          {
+            "value": "4",
+            "description": "Справка об освобождении из мест лишения свободы"
+          },
+          {
+            "value": "5",
+            "description": "Иностранный паспорт"
+          },
+          {
+            "value": "6",
+            "description": "Вид на жительство в РФ"
+          },
+          {
+            "value": "7",
+            "description": "Удостоверение беженцев РФ"
+          },
+          {
+            "value": "8",
+            "description": "Свидетельство о регистрации ходатайства иммигранта о признании его беженцем"
+          },
+          {
+            "value": "9",
+            "description": "Временное удостоверение личности гражданина РФ (по форме 2П)"
+          },
+          {
+            "value": "10",
+            "description": "Свидетельство о рождении"
+          },
+          {
+            "value": "11",
+            "description": "Свидетельство о рождении иностранного образца"
+          }
+        ]
+      },
+      {
+        "name": "firstname",
+        "type": "STRING",
+        "description": "Имя",
+        "required": false
+      },
+      {
+        "name": "group",
+        "type": "STRING_DICTIONARY",
+        "description": "Группа параметров",
+        "required": false,
+        "dictionary": [
+          {
+            "value": "1",
+            "description": "СНИЛС"
+          },
+          {
+            "value": "2",
+            "description": "Персональные данные"
+          }
+        ]
+      },
+      {
+        "name": "lastname",
+        "type": "STRING",
+        "description": "Фамилия",
+        "required": false
+      },
+      {
+        "name": "lgotakat",
+        "type": "STRING",
+        "description": "Код льготной категории",
+        "required": false
+      },
+      {
+        "name": "middlename",
+        "type": "STRING",
+        "description": "Отчество",
+        "required": false
+      },
+      {
+        "name": "passport",
+        "type": "STRING",
+        "description": "Номер",
+        "required": false
+      },
+      {
+        "name": "passport_serie",
+        "type": "STRING",
+        "description": "Серия",
+        "required": false
+      },
+      {
+        "name": "snils",
+        "type": "STRING",
+        "description": "СНИЛС",
+        "required": false
+      }
+    ]
+  }
