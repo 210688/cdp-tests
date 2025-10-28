@@ -454,7 +454,7 @@ public class DocumentValueProvider {
         stageValues.put("SIGN_PROFILE", "false");
         stageValues.put("SMEV_REQUESTS_TYPES_LIST_RESPONSE", "filesForTests/smev/smev_request_types_list/stage/response.json");
         stageValues.put("SMEV_REQUESTS_TYPES_LIST_ID", "getDSZNPrefCatData_10051");
-        stageValues.put("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE", "app/sys/bpm/bpdefinitions/prefixes/response.json");
+        stageValues.put("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_prefixes/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -890,6 +890,7 @@ public class DocumentValueProvider {
         preProdValues.put("SIGN_PROFILE", "true");
         preProdValues.put("SMEV_REQUESTS_TYPES_LIST_RESPONSE", "filesForTests/smev/smev_request_types_list/preprod/response.json");
         preProdValues.put("SMEV_REQUESTS_TYPES_LIST_ID", "");
+        preProdValues.put("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_prefixes/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1287,6 +1288,7 @@ public class DocumentValueProvider {
         prodValues.put("SIGN_PROFILE", "false");
         prodValues.put("SMEV_REQUESTS_TYPES_LIST_RESPONSE", "filesForTests/smev/smev_request_types_list/prod/response.json");
         prodValues.put("SMEV_REQUESTS_TYPES_LIST_ID", "getDSZNPrefCatData_10051");
+        prodValues.put("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_prefixes/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

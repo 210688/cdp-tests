@@ -233,7 +233,10 @@ public class BpmTests {
             @Tag("platform")})
     @DisplayName("Получить список разрешенных префиксов БП")
     @Description("Проверить, что получаем список разрешенных префиксов БП")
-    void getListOfAllowedBpPrefixes() {
-        BpmApiSteps.getListOfAllowedBpPrefixes(SC_OK);
+    void getListOfAllowedBpPrefixes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE"));
+        Response response = BpmApiSteps.getListOfAllowedBpPrefixes(SC_OK);
+        checkJsonEquality("Проверить, что получаем список разрешенных префиксов БП",
+                expectedResponse, response);
     }
 }
