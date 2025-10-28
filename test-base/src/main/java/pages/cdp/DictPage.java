@@ -85,7 +85,6 @@ public class DictPage {
 
     @Step("Проверить загрузку страницы справочников")
     public DictPage checkDictsPageLoad() {
-        // sleep(15000);
         $(".table-responsive").shouldBe(visible, uiTimeout());
         return this;
     }
