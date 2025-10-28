@@ -14,8 +14,7 @@ import static api.steps.cdp.smev.SmevApiSteps.*;
 import static data.enums.ResponseFromServer.JSON_PARSE_ERROR;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
-import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEqualityArray;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -135,7 +134,7 @@ public class SmevTests {
     void getListOfSupportedXmlQueryTypes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_TYPES_LIST_RESPONSE"));
         Response response = SmevApiSteps.getListOfSupportedXmlQueryTypes(SC_OK);
-        checkJsonBlockEqualityArray("Проверить, что получаем список поддерживаемых типов запросов XML",
+        checkJsonBlockEquality("Проверить, что получаем список поддерживаемых типов запросов XML",
                 expectedResponse,
                 response,
                 "id",
