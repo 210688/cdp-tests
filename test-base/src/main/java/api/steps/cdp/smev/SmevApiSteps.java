@@ -116,4 +116,17 @@ public class SmevApiSteps {
             return response;
         });
     }
+
+    public static Response getListOfSupportedXmlQueryTypes(int httpStatusCode) {
+        return step("Получить список поддерживаемых типов запросов XML", () -> {
+            String url = String.format("%s/list?includeSchemas=true", SMEV_REQUESTS_TYPES_LIST.getUrl());
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

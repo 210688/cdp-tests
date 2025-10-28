@@ -124,4 +124,15 @@ public class SmevTests {
         checkJsonEquality("Проверить, что получаем данные данные запроса БР",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24489")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Получить список поддерживаемых типов запросов XML")
+    @Description("Проверить, что получаем список поддерживаемых типов запросов XML")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void getListOfSupportedXmlQueryTypes() {
+        SmevApiSteps.getListOfSupportedXmlQueryTypes(SC_OK);
+    }
 }
