@@ -909,7 +909,7 @@ public class CatalogSteps {
     }
 
     public static Response getInformationOnPublishingProcesses(String id, int httpStatusCode) {
-        return step("Получить информацию по процессам публикации", () -> {
+        return step("Получить информацию реестра по процессам публикации данных каталога", () -> {
             String url = String.format("%s/%s/", CATALOGS_PUBLISH.getUrl(), id);
             Response response = givenServiceUser()
                     .get(url)
