@@ -30,7 +30,7 @@ public class MsgLogSteps {
     }
 
     public static Response getOneEvent(String eventId, int httpStatusCode) {
-        return step("Получить одно событие", () -> {
+        return step("Получить одно событие набора сообщений", () -> {
             String url = String.format("%s/%s/", MSGLOG_EVENT_EVENT_ID.getUrl(), eventId);
             Response response = givenServiceUser()
                     .get(url)

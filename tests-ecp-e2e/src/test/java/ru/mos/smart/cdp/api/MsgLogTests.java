@@ -41,12 +41,12 @@ public class MsgLogTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("msglog"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Получить одно событие")
-    @Description("Проверить, что получаем одно событие")
+    @DisplayName("Получить одно событие набора сообщений")
+    @Description("Проверить, что получаем одно событие набора сообщенийе")
     void getOneEvent() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MSGLOG_EVENT_EVENT_RESPONSE"));
         Response response = MsgLogSteps.getOneEvent(getDocumentValue("MSGLOG_EVENT_EVENT_ID"), SC_OK);
-        checkJsonEquality("Проверить, что получаем одно событие",
+        checkJsonEquality("Проверить, что получаем одно событие набора сообщенийе",
                 expectedResponse, response);
     }
 }
