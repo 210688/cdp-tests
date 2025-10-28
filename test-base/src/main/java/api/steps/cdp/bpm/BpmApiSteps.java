@@ -282,4 +282,18 @@ public class BpmApiSteps {
                     .isEqualTo(expectedValue);
         });
     }
+
+    public static Response getListOfAllowedBpPrefixes(int httpStatusCode) {
+        return step("Получить список разрешенных префиксов БП", () -> {
+            String url = String.format("%s/", BPM_BP_DEFINITIONS_PREFIXES.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
 }

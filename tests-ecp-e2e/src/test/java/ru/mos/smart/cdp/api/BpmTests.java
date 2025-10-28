@@ -224,4 +224,16 @@ public class BpmTests {
         Response response = BpmApiSteps.getTheSystemCodeForTheBpmApplication(SC_OK);
         BpmApiSteps.verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(response, expectedResponse);
     }
+
+    @Test
+    @AllureId("23871")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить список разрешенных префиксов БП")
+    @Description("Проверить, что получаем список разрешенных префиксов БП")
+    void getListOfAllowedBpPrefixes() {
+        BpmApiSteps.getListOfAllowedBpPrefixes(SC_OK);
+    }
 }
