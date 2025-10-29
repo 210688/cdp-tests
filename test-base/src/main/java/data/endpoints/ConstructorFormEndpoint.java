@@ -205,6 +205,14 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "engine/api/Pivot/SaveObject?pivotId=%s"
     )),
 
+    ADD_FILTERS_ENDPOINT(Map.of(
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "engine/api/Pivot/GetCustomPivotInstance",
+            PRODCDPV2, "engine/api/Pivot/GetCustomPivotInstance"
+    )),
+
     GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID(Map.of(
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
