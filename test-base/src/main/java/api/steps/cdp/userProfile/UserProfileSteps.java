@@ -758,7 +758,7 @@ public class UserProfileSteps {
     }
 
     public static Response getSignsOfNotificationSending(List<String> loginList, int httpStatusCode) {
-        return step("Получить признаки рассылки уведомлений", () -> {
+        return step("Получить признаки рассылки уведомлений на пользователей", () -> {
             String url = String.format("%sloginList=%s", USERPROFILE_USERPROFILE_SEND_MAIL.getUrl(), String.join(",", loginList));
             Response response = givenServiceUser()
                     .get(url)
