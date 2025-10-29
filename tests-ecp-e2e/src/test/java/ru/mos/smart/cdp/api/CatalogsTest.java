@@ -978,12 +978,12 @@ public class CatalogsTest {
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
             @Tag("positive"), @Tag("platform")})
-    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в catalogs")
-    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в catalogs")
+    @DisplayName("Получить полную информацию записи лога документа в catalogs")
+    @Description("Проверить, что получаем полную информацию записи лога докумена в catalogs")
     void getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_LOG_ROW_ID_RESPONSE"));
         Response response = CatalogSteps.getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs(getDocumentValue("CATALOGS_LOG_ROW_ID"), SC_OK);
-        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в catalogs",
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в catalogs",
                 expectedResponse, response);
     }
 }
