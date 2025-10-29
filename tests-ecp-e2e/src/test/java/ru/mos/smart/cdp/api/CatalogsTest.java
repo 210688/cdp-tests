@@ -978,7 +978,8 @@ public class CatalogsTest {
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
             @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить количество записей временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации")
-    @Description("Проверить, что получаем количество записей временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации")
+    @Description("Проверить, что получаем количество записей временного каталога по его коду \"106443\" и источнику данных \"EHD\"," +
+            " отфильтрованных по статусам публикации")
     void getTheNumberOfRecordsInTemporaryDirectoryByItsCodeAndDataSourceFilteredByPublicationStatuses() {
         Response response = CatalogSteps.getTheNumberOfRecordsInTemporaryDirectoryByItsCodeAndDataSource
                 (getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_CODE"),
