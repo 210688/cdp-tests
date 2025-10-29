@@ -993,12 +993,12 @@ public class CatalogsTest {
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
             @Tag("positive"), @Tag("platform")})
-    @DisplayName("Получить список кодов источников")
-    @Description("Проверить, что получаем список кодов источников")
+    @DisplayName("Получить список кодов источников данных каталога")
+    @Description("Проверить, что получаем список кодов источников данных каталога")
     void getListOfSourceCodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SOURCE_CODES_RESPONSE"));
         Response response = CatalogSteps.getListOfSourceCodes(SC_OK);
-        checkJsonEquality("Проверить, что получаем список кодов источников",
+        checkJsonEquality("Проверить, что получаем список кодов источников данных каталога",
                 expectedResponse, response);
     }
 }

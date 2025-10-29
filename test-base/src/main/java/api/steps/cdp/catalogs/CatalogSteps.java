@@ -922,7 +922,7 @@ public class CatalogSteps {
     }
 
     public static Response getListOfSourceCodes(int httpStatusCode) {
-        return step("Получить список кодов источников", () -> {
+        return step("Получить список кодов источников данных каталога", () -> {
             String url = String.format("%s/", CATALOGS_SOURCE_CODES.getUrl());
             Response response = givenServiceUser()
                     .get(url)
