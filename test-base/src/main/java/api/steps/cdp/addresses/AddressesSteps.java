@@ -483,7 +483,7 @@ public class AddressesSteps {
     }
 
     public static Response getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses(String logId , int httpStatusCode) {
-        return step("Получить полную информацию записи лога документа виртуальной сущности в addresses", () -> {
+        return step("Получить полную информацию записи лога документа в addresses", () -> {
             String url = String.format("%s/%s/", ADDRESSES_LOG_ROW.getUrl(), logId);
             Response response = givenServiceUser()
                     .get(url)
