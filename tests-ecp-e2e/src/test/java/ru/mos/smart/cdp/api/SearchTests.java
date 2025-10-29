@@ -166,11 +166,11 @@ public class SearchTests {
     @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp"),
             @Tag("platform")})
     @DisplayName("Получить список ошибок конфигурации")
-    @Description("Проверить, что получаем список ошибок конфигурации")
+    @Description("Проверить, что получаем список ошибок конфигурации для административной страницы")
     void getListOfConfigurationErrors() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SEARCH_V1_SOLR_ADMIN_ERRORS_RESPONSE"));
         Response response = SolrSteps.getListOfConfigurationErrors(SC_OK);
-        checkJsonEquality("Проверить, что получаем список ошибок конфигурации",
+        checkJsonEquality("Проверить, что получаем список ошибок конфигурации для административной страницы",
                 expectedResponse, response);
     }
 }
