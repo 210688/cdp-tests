@@ -671,14 +671,14 @@ public class FileStoreTest {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Получить содержимое папки (файлы и папки, рекурсивно на заданную глубину дерева подпапок)")
-    @Description("Проверить, что в получаем содержимое папки (файлы и папки, рекурсивно на заданную глубину дерева подпапок)")
+    @DisplayName("Получить содержимое папки \"AUTOTEST\"(файлы и папки, рекурсивно на заданную глубину дерева подпапок)")
+    @Description("Проверить, что в получаем содержимое папки \"AUTOTEST\"(файлы и папки, рекурсивно на заданную глубину дерева подпапок)")
     void getTheContentsOfFolderFilesAndFolders() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE"));
         Response response = FileStoreSteps.getTheContentsOfFolderFilesAndFolders("16",
                 (getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID")), "AUTOTEST", SC_OK);
-        checkJsonEquality("Проверить, что в получаем содержимое папки (файлы и папки, рекурсивно на заданную глубину дерева подпапок)",
-                expectedResponse, response);
+        checkJsonEquality("Проверить, что в получаем содержимое папки \"AUTOTEST\"(файлы и папки," +
+                        " рекурсивно на заданную глубину дерева подпапок)", expectedResponse, response);
 
     }
 }
