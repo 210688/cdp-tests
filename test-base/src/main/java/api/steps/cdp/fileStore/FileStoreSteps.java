@@ -975,7 +975,7 @@ public class FileStoreSteps {
         });
     }
     public static Response getTheContentsOfFolder(String folderId, String systemCode, int httpStatusCode) {
-        return step("Получить содержимое папки (файлы и папки на верхнем уровне)", () -> {
+        return step("Получить содержимое папки \"AUTOTEST\"(файлы и папки на верхнем уровне)", () -> {
             String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_CONTENT.getUrl(), folderId, systemCode);
             Response response = givenServiceUser()
                     .get(url)
