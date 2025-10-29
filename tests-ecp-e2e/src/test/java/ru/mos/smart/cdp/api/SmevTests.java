@@ -130,12 +130,12 @@ public class SmevTests {
     @Owner("Gordienko")
     @Layer("api")
     @DisplayName("Получить список поддерживаемых профилей ОИВ")
-    @Description("Проверить, что получаем список поддерживаемых профилей ОИВ")
+    @Description("Проверить, что получаем список поддерживаемых профилей ОИВ данных запросов на выдачу документов из Базового Регистра")
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     void getListOfSupportedOivProfiles() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_ORG_PROFILES_RESPONSE"));
         Response response = SmevApiSteps.getListOfSupportedOivProfiles(SC_OK);
-        checkJsonEquality("Проверить, что получаем список поддерживаемых профилей ОИВ",
-                expectedResponse, response);
+        checkJsonEquality("Проверить, что получаем список поддерживаемых профилей ОИВ данных запросов на" +
+                        " выдачу документов из Базового Регистра", expectedResponse, response);
     }
 }
