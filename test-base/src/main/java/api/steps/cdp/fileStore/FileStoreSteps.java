@@ -976,7 +976,7 @@ public class FileStoreSteps {
     }
 
     public static Response getFolderDescription(String folderId, String systemCode, int httpStatusCode) {
-        return step("Получить описание папки", () -> {
+        return step("Получить описание папки \"AUTOTEST\"", () -> {
             String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_INFO.getUrl(), folderId, systemCode);
             Response response = givenServiceUser()
                     .get(url)
