@@ -264,12 +264,12 @@ public class BpmTests {
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
             @Tag("platform")})
     @DisplayName("Получить последнюю версию БП по ключу и идентификатору загрузки")
-    @Description("Проверить, что получаем последнюю версию БП по ключу и идентификатору загрузки")
+    @Description("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"")
     void getTheLatestVersionOfBpByKeyAndDownloadId() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE"));
         Response response = BpmApiSteps.getTheLatestVersionOfBpByKeyAndDownloadId(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_ID"),
                 getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO"), SC_OK);
-        checkJsonEquality("Проверить, что получаем последнюю версию БП по ключу и идентификатору загрузки",
+        checkJsonEquality("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"",
                 expectedResponse, response);
     }
 }
