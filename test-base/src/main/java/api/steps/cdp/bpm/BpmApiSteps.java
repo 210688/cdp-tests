@@ -8,7 +8,6 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.BpmEndpoint.*;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_CRUD_FETCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -260,6 +259,18 @@ public class BpmApiSteps {
             return response;
         });
     }
+    public static Response getKeysfBpUserTaskFormsById(String processDefinitionId, int httpStatusCode) {
+        return step("Получить ключи форм пользовательских задач БП по идентификатору", () -> {
+            String url = String.format("%s%s/formKeys", BPM_DEFINITIONS_FORM_KEYS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 
     public static Response getTheSystemCodeForTheBpmApplication(int httpStatusCode) {
         return step("Получить код системы для BPM-приложения", () -> {
@@ -274,6 +285,21 @@ public class BpmApiSteps {
         });
     }
 
+
+    public static Response getAnArrayOfBpsByAnArrayOfIdentifiers(int httpStatusCode) {
+        return step("Получить массив БП по массиву идентификаторов", () -> {
+            String url = String.format("%s?suppressErrors=true", BPM_DEFINITIONS_INFO.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_INFO_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static void verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(Response response, String expectedValue) {
         step("Проверить, что получаем код системы для BPM-приложения", () -> {
             String actualValue = response.getBody().asString().trim();
