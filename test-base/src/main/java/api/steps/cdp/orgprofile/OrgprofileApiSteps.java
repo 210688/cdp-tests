@@ -305,7 +305,7 @@ public class OrgprofileApiSteps {
     }
 
     public static Response getFullDetailsOfDocumentVirtualEntityLogEntryInOrgprofile(String logId, int httpStatusCode) {
-        return step("Получить полную информацию записи лога документа виртуальной сущности в orgprofile", () -> {
+        return step("Получить полную информацию записи лога документа в orgprofile", () -> {
             String url = String.format("%s%s/", ORGPROFILE_LOG_ROW.getUrl(), logId);
             Response response = givenServiceUser()
                     .get(url)
