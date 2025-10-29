@@ -104,12 +104,12 @@ public class ManagementTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
-    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в management")
-    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в management")
+    @DisplayName("Получить полную информацию записи лога документа в management")
+    @Description("Проверить, что получаем полную информацию записи лога документа в management")
     void getFullDetailsOfVirtualEntityDocumentLogEntryInManagement() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MANAGEMENT_LOG_ROW_RESPONSE"));
         Response response = ManagementApiSteps.getFullDetailsOfVirtualEntityDocumentLogEntryInManagement(getDocumentValue("MANAGEMENT_LOG_ROW_ID"), SC_OK);
-        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в management",
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в management",
                 expectedResponse, response);
     }
 }
