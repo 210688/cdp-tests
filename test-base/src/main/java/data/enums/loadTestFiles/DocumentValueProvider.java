@@ -456,6 +456,7 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_TYPES_LIST_ID", "getDSZNPrefCatData_10051");
         stageValues.put("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_prefixes/response.json");
         stageValues.put("MDM_API_V1_NSI_DICT_REQUEST", "filesForTests/mdm/mdm_api_nsi_dict/request/stage/request.json");
+        stageValues.put("MDM_API_V1_NSI_DICT_RESPONSE", "filesForTests/mdm/mdm_api_nsi_dict/response/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -893,6 +894,7 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_TYPES_LIST_ID", "");
         preProdValues.put("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_prefixes/response.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_REQUEST", "filesForTests/mdm/mdm_api_nsi_dict/request/preprod/request.json");
+        preProdValues.put("MDM_API_V1_NSI_DICT_RESPONSE", "filesForTests/mdm/mdm_api_nsi_dict/response/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1292,6 +1294,7 @@ public class DocumentValueProvider {
         prodValues.put("SMEV_REQUESTS_TYPES_LIST_ID", "getDSZNPrefCatData_10051");
         prodValues.put("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_prefixes/response.json");
         prodValues.put("MDM_API_V1_NSI_DICT_REQUEST", "filesForTests/mdm/mdm_api_nsi_dict/request/prod/request.json");
+        prodValues.put("MDM_API_V1_NSI_DICT_RESPONSE", "filesForTests/mdm/mdm_api_nsi_dict/response/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

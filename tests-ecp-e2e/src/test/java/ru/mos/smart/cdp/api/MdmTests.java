@@ -744,8 +744,11 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить справочник с элементами справочника по идентификаторам")
     @Description("Проверить, что получаем справочник с элементами справочника по идентификаторам")
-    void getDirectoryWithDirectoryElementsByIdentifiers() {
-        UsersCountApiSteps.getDirectoryWithDirectoryElementsByIdentifiers("autotests25", SC_OK);
+    void getDirectoryWithDirectoryElementsByIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_RESPONSE"));
+        Response response = UsersCountApiSteps.getDirectoryWithDirectoryElementsByIdentifiers("autotests25", SC_OK);
+        checkJsonEquality("Проверить, что получаем справочник с элементами справочника по идентификаторам",
+                expectedResponse, response);
     }
 }
 
