@@ -963,7 +963,7 @@ public class FileStoreSteps {
     }
 
     public static Response getFolderByName(FolderName attributesFilestore, String systemCode, int httpStatusCode) {
-        return step("Получить папку по имени", () -> {
+        return step("Получить папку по имени \"AUTOTEST\"", () -> {
             String url = format("%s?systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_BY.getUrl(), systemCode);
             Response response = givenServiceUser()
                     .body(attributesFilestore)
