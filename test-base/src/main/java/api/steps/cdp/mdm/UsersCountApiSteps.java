@@ -774,6 +774,21 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getDirectoryWithDirectoryElementsByIdentifiers(String nickDict, int httpStatusCode) {
+        return step("Получить справочник с элементами справочника по идентификаторам", () -> {
+            String url = String.format("%sbyIds?deleted=true&expandLinksMode=DEEP", MDM_API_V1_NSI_DICT.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

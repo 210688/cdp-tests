@@ -735,6 +735,18 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем коды существующих справочников из списка",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24419")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить справочник с элементами справочника по идентификаторам")
+    @Description("Проверить, что получаем справочник с элементами справочника по идентификаторам")
+    void getDirectoryWithDirectoryElementsByIdentifiers() {
+        UsersCountApiSteps.getDirectoryWithDirectoryElementsByIdentifiers("autotests25", SC_OK);
+    }
 }
 
 

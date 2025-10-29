@@ -1,0 +1,39 @@
+{
+  "nsiNickDict": "autotests25",
+  "expandLinksMode": "DEEP",
+  "exportFlag": false,
+  "blobFlag": false,
+  "dictFilter": {
+    "nickDict": "autotests25",
+    "ids": [
+      "99334cae-8e99-4391-b209-0fb790b77ae1"
+    ],
+    "includeDeleted": true,
+    "attrsSubset": null
+  },
+  "dict": {
+    "nick": "autotests25",
+    "name": "Тестовыйй",
+    "hierarchyDict": 0,
+    "deleted": 1,
+    "sysName": "AUTOTEST",
+    "note": null,
+    "context": "SYSTEM",
+    "transfer": 0,
+    "metaAttributes": [
+      {
+        "nick": "Code",
+        "name": "Код раздела",
+        "typeAttr": "string",
+        "nickDictLink": null,
+        "arrayAttr": 0,
+        "required": 0,
+        "deleted": 0,
+        "note": null,
+        "orders": 0,
+        "unique": 0
+      }
+    ],
+    "elements": []
+  }
+}
