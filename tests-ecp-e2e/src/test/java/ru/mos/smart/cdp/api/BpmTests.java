@@ -298,9 +298,22 @@ public class BpmTests {
                 response);
     }
 
-
     @Test
     @AllureId("23911")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить описание задач последней версии БП по ключу \"sysreg_Libs\"")
+    @Description("Проверить, что получаем описание задач последней версии БП по ключу \"sysreg_Libs\"")
+    void getTheTaskDescriptionForTheLatestVersionOfTheBpUsing() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_LAST_VERSION_RESPONSE"));
+        Response response = BpmApiSteps.getTheTaskDescriptionForTheLatestVersionOfTheBpUsing("sysreg_Libs", SC_OK);
+        checkJsonEquality("Проверить, что получаем описание задач последней версии БП по ключу \"sysreg_Libs\"",
+                expectedResponse, response);
+    }
+    @Test
+    @AllureId("24193")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
@@ -313,6 +326,7 @@ public class BpmTests {
         BpmApiSteps.verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(response, expectedResponse);
     }
 }
+
 
 
 
