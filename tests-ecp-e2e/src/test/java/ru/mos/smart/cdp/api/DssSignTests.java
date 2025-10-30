@@ -110,7 +110,6 @@ public class DssSignTests {
     }
 
     @Test
-    @Flaky
     @AllureId("25035")
     @Owner("Gordienko")
     @Layer("api")

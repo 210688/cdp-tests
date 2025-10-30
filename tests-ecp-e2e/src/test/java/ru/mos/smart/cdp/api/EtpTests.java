@@ -231,6 +231,7 @@ public class EtpTests {
     }
 
     @Test
+<<<<<<< HEAD
     @AllureId("24248")
     @Owner("Gordienko")
     @Layer("api")
@@ -259,5 +260,16 @@ public class EtpTests {
                 response,
                 "id",
                 getDocumentValue("ETP_CRUD_FETCH_PAGESIZE_ID"));
+=======
+    @AllureId("24111")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61() {
+        Response response = EtpSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61("STATUS-FOR-PGU-V61", SC_OK);
+        EtpSteps.checkTheNumberOfDocumentsOfTheSpecifiedType(response);
+>>>>>>> 72f3893fd89b6df7be6f6004761430d0f2bf6c0a
     }
 }
