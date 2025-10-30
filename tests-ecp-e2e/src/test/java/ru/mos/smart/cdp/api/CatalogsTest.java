@@ -986,6 +986,19 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в catalogs",
                 expectedResponse, response);
     }
+    @Test
+    @AllureId("24797")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить информацию реестра по процессам публикации данных каталога")
+    @Description("Проверить, что получаем информацию реестра по процессам публикации данных каталога")
+    void getInformationOnPublishingProcesses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_PUBLISH_RESPONSE"));
+        Response response = CatalogSteps.getInformationOnPublishingProcesses(getDocumentValue("CATALOGS_PUBLISH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию реестра по процессам публикации данных каталога", expectedResponse, response);
+    }
 }
 
 

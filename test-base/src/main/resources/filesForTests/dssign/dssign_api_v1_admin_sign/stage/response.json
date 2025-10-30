@@ -1,0 +1,18 @@
+{
+  "id": 7,
+  "status": "ERROR",
+  "username": "chernykh_s",
+  "requestType": "FILE_STORAGE",
+  "signType": "CMS",
+  "contentType": "DOCUMENT",
+  "attachmentType": "DETACHED",
+  "documentInfo": "Имя файла: docSourceReference.docx; Код подтверждения: 0537FD; Время: 03.03.2020 13:33:04",
+  "transactionTokenId": "2f750978-c94c-43af-ab3d-59e370d34eb5",
+  "refId": "2f750978-c94c-43af-ab3d-59e370d34eb5",
+  "error": {
+    "type": "CHALLENGE_SIGNATURE",
+    "message": "Unexpected args.getAuthInfo() class=null"
+  },
+  "createdAt": "2020-03-03T10:33:04.537+00:00",
+  "updatedAt": "2020-03-03T10:38:04.863+00:00"
+}
