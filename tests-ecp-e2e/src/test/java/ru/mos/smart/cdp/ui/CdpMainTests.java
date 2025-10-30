@@ -35,7 +35,7 @@ public class CdpMainTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(4)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("cdp"), @Tag("negative"), @Tag("cdpmain"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Найти несуществующую задачу через спец. символы")
     @Description("Проверить, что при вводе спец. символов в поиске не находит несуществующую задачу")
     public void searchPerformanceOnTheTasksPageForSpecialPurposesSymbols() {
@@ -210,7 +210,7 @@ public class CdpMainTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(9)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("auth"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
-            @Tag("ldap"), @Tag("keycloak"), @Tag("flaky")})
+            @Tag("ldap"), @Tag("keycloak")})
     @DisplayName("Открыть реестр в блоке \"Реестры в избранном\"")
     @Description("Проверить, что открываются реестры из блока \"Реестры в избранном\"")
     void openTheRegistryInTheRegistryInFavoritesBlock() {

@@ -45,7 +45,7 @@ public class RegistrationTest extends CdpTestBase {
     @Description("Проверить, что пользователь успешно зарегистрирован в системе с обязательными полями " +
             "(Учетное имя, ФИО, СНИЛС, Должность, Электронная почта, Телефон, Организация)")
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     void RegisterUserWithRequiredFields() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
@@ -90,7 +90,6 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @OnPreprodAndStageOnly
     @AllureId("21172")
@@ -101,7 +100,7 @@ public class RegistrationTest extends CdpTestBase {
     @Description("Проверить, что при нажатии кнопки сохранить при не заполнении всех полях на странице регистрации пользователя " +
             "появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля\"")
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-    @Tag("platform"), @Tag("flaky")})
+    @Tag("platform")})
     void RegisterUserProfileWithEmptyFields() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
@@ -125,7 +124,7 @@ public class RegistrationTest extends CdpTestBase {
     @DisplayName("Регистрация пользователя со всеми полями")
     @Description("Проверить, что пользователь успешно зарегистрирован в системе со всеми полями")
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     void RegisterUserWithAllFields() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
@@ -253,7 +252,7 @@ public class RegistrationTest extends CdpTestBase {
     @Layer("ui")
     @UserParameter(52)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Электронная почта\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Электронная почта\" " +
             "на странице регистрации пользователя появляется всплывающее сообщение с ошибкой \"Некорректная электронная почта\"")
@@ -273,7 +272,6 @@ public class RegistrationTest extends CdpTestBase {
 
 
     @Test
-    @Flaky
     @OnPreprodAndStageOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22060")
@@ -281,7 +279,7 @@ public class RegistrationTest extends CdpTestBase {
     @Layer("ui")
     @UserParameter(53)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-    @Tag("platform"), @Tag("flaky")})
+    @Tag("platform")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Телефон\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Телефон\" " +
             "на странице регистрации пользователя появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля\"")
@@ -333,7 +331,7 @@ public class RegistrationTest extends CdpTestBase {
     @Layer("ui")
     @UserParameter(55)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Ввод латинских символов в поле \"Должность\" на странице регистрации пользователя")
     @Description("Проверить,что при регистрации пользователя поле должность  может содержать латинские буквы")
     void checkRegisterWithFieldJob() {
