@@ -125,7 +125,6 @@ public class SmevTests {
     }
 
     @Test
-<<<<<<< HEAD
     @AllureId("24489")
     @Owner("Gordienko")
     @Layer("api")
@@ -140,7 +139,9 @@ public class SmevTests {
                 response,
                 "id",
                 getDocumentValue("SMEV_REQUESTS_TYPES_LIST_ID"));
-=======
+    }
+
+    @Test
     @AllureId("24480")
     @Owner("Gordienko")
     @Layer("api")
@@ -153,6 +154,5 @@ public class SmevTests {
                 ("SMEV_REQUESTS_STATUS_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем историю статусов запроса на выдачу документов из Базового Регистра",
                 expectedResponse, response);
->>>>>>> 72f3893fd89b6df7be6f6004761430d0f2bf6c0a
     }
 }
