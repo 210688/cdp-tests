@@ -452,6 +452,12 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
         stageValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         stageValues.put("SIGN_PROFILE", "false");
+        stageValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_ID", "7");
+        stageValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_sign/stage/response.json");
+        stageValues.put("MSGLOG_EVENT_EVENT_ID", "9dfebc37-f62d-4262-bc72-f845cbcb458a");
+        stageValues.put("MSGLOG_EVENT_EVENT_RESPONSE", "filesForTests/msglog/msglog_event_event_id/stage/response.json");
+        stageValues.put("CATALOGS_PUBLISH_ID", "9a3b55fa-aabc-4b14-8d67-1d58c4526a0a");
+        stageValues.put("CATALOGS_PUBLISH_RESPONSE", "filesForTests/catalogs/catalogs_publish/stage/response.json");
         stageValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:2:162657");
         stageValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_form_keys/response.json");
         stageValues.put("BPM_DEFINITIONS_INFO_REQUEST", "filesForTests/bpm/bpm_defenitions_info/request/stage/request.json");
@@ -894,6 +900,12 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         preProdValues.put("SIGN_PROFILE", "true");
+        preProdValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_ID", "7");
+        preProdValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_sign/preprod/response.json");
+        preProdValues.put("MSGLOG_EVENT_EVENT_ID", "ca7e39fd-3156-4a94-98cb-d2ce4531463d");
+        preProdValues.put("MSGLOG_EVENT_EVENT_RESPONSE", "filesForTests/msglog/msglog_event_event_id/preprod/response.json");
+        preProdValues.put("CATALOGS_PUBLISH_ID", "c1466682-ae24-4ea4-a99f-c40c19939ad9");
+        preProdValues.put("CATALOGS_PUBLISH_RESPONSE", "filesForTests/catalogs/catalogs_publish/preprod/response.json");
         preProdValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:1:135008");
         preProdValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_form_keys/response.json");
         preProdValues.put("BPM_DEFINITIONS_INFO_REQUEST", "filesForTests/bpm/bpm_defenitions_info/request/preprod/request.json");
@@ -1298,6 +1310,12 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
         prodValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         prodValues.put("SIGN_PROFILE", "false");
+        prodValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_ID", "2");
+        prodValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_sign/prod/response.json");
+        prodValues.put("MSGLOG_EVENT_EVENT_ID", "1f36d3f7-1383-484d-b017-921c1de6fb6b");
+        prodValues.put("MSGLOG_EVENT_EVENT_RESPONSE", "filesForTests/msglog/msglog_event_event_id/prod/response.json");
+        prodValues.put("CATALOGS_PUBLISH_ID", "684170f6-f226-4858-b803-3b066fb96cee");
+        prodValues.put("CATALOGS_PUBLISH_RESPONSE", "filesForTests/catalogs/catalogs_publish/prod/response.json");
         prodValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:1:150008");
         prodValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_form_keys/response.json");
         prodValues.put("BPM_DEFINITIONS_INFO_REQUEST", "filesForTests/bpm/bpm_defenitions_info/request/prod/request.json");

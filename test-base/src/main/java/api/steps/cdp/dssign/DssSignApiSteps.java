@@ -15,6 +15,7 @@ import java.io.File;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.CatalogsEndpoint.CATALOGS_GEO_FIND;
 import static data.endpoints.DsssignEndpoint.*;
 import static data.enums.ResponseFromServer.DOCUMENT_INFO;
 import static data.enums.ResponseFromServer.OPERATION_NOT_FOUND;
@@ -333,6 +334,19 @@ public class DssSignApiSteps {
                     .as("Список сообщений")
                     .withFailMessage("Ожидалось наличие сообщения: '%s', но его нет в %s", expectedMessage, userMessages)
                     .contains(expectedMessage);
+        });
+    }
+
+    public static Response getSigningOperationFromUser(String id, int httpStatusCode) {
+        return step("Получить конкретную операцию подписания по id у пользователя", () -> {
+            String url = String.format("%s/%s/", DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION.getUrl(), id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 }
