@@ -19,6 +19,7 @@ public enum BpmEndpoint {
     BPM_JAVA_DELEGATE_LISTENERS("app/sys/bpm/javaDelegate/listeners"),
     BPM_BP_DEFINITIONS("app/sys/bpm/bpdefinitions/processInstance/"),
     BPM_DEFINITIONS_FORMS("app/sys/bpm/bpdefinitions/"),
+    BPM_DEFINITIONS("app/sys/bpm/bpdefinitions/"),
     BPM_DEFINITIONS_INFO("app/sys/bpm/bpdefinitions/info"),
     BPM_DEFINITIONS_FORM_KEYS("app/sys/bpm/bpdefinitions/"),
     BPM_INFO_SYSTEM("app/sys/bpm/info/system/"),

@@ -456,6 +456,8 @@ public class DocumentValueProvider {
         stageValues.put("BPM_INFO_SYSTEM_RESPONSE", "SYS");
         stageValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
         stageValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
+        stageValues.put("SMEV_REQUESTS_STATUS_ID", "5018c4d6-ccf9-4cc5-bac8-c3d33b070097");
+        stageValues.put("SMEV_REQUESTS_STATUS_RESPONSE", "filesForTests/smev/smev_requests_status/stage/response.json");
         stageValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_ID", "7");
         stageValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_sign/stage/response.json");
         stageValues.put("MSGLOG_EVENT_EVENT_ID", "9dfebc37-f62d-4262-bc72-f845cbcb458a");
@@ -902,6 +904,8 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         preProdValues.put("SIGN_PROFILE", "true");
+        preProdValues.put("SMEV_REQUESTS_STATUS_ID", "72b2ce10-9605-4c4d-997e-edd4e7e2ab4f");
+        preProdValues.put("SMEV_REQUESTS_STATUS_RESPONSE", "filesForTests/smev/smev_requests_status/preprod/response.json");
         preProdValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_ID", "7");
         preProdValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_sign/preprod/response.json");
         preProdValues.put("MSGLOG_EVENT_EVENT_ID", "ca7e39fd-3156-4a94-98cb-d2ce4531463d");
@@ -1315,6 +1319,8 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
         prodValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         prodValues.put("SIGN_PROFILE", "false");
+        prodValues.put("SMEV_REQUESTS_STATUS_ID", "4d0a2951-c22d-4393-a4c2-116a4fdb46dd");
+        prodValues.put("SMEV_REQUESTS_STATUS_RESPONSE", "filesForTests/smev/smev_requests_status/prod/response.json");
         prodValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_ID", "2");
         prodValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_sign/prod/response.json");
         prodValues.put("MSGLOG_EVENT_EVENT_ID", "1f36d3f7-1383-484d-b017-921c1de6fb6b");

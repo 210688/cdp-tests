@@ -124,4 +124,19 @@ public class SmevTests {
         checkJsonEquality("Проверить, что получаем данные данные запроса БР",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24480")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Получить историю статусов запроса на выдачу документов из Базового Регистра")
+    @Description("Проверить, что получаем историю статусов запроса на выдачу документов из Базового Регистра")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void obtainHistoryOfDocumentIssuanceRequestStatusesFromTheBasicRegister() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_STATUS_RESPONSE"));
+        Response response = SmevApiSteps.obtainHistoryOfDocumentIssuanceRequestStatusesFromTheBasicRegister(getDocumentValue
+                ("SMEV_REQUESTS_STATUS_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем историю статусов запроса на выдачу документов из Базового Регистра",
+                expectedResponse, response);
+    }
 }

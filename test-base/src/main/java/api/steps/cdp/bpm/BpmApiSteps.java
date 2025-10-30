@@ -261,9 +261,22 @@ public class BpmApiSteps {
     }
 
 
+
     public static Response getDescriptionOfTheStartEventAndUserTasksOfTheBpById(String processDefinitionId, int httpStatusCode) {
         return step("Получить описание стартового события и пользовательских задач БП по идентификатору", () -> {
             String url = String.format("%s%s/formsDefinition", BPM_DEFINITIONS_FORMS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getDescriptionOfBpTasksById(String processDefinitionId, int httpStatusCode) {
+        return step("Получить описание задач БП по идентификатору", () -> {
+            String url = String.format("%s%s/allTasksDefinition", BPM_DEFINITIONS.getUrl(), processDefinitionId);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
