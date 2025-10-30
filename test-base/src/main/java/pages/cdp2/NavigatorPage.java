@@ -18,7 +18,6 @@ import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrlNavigatorCdp2;
 import static data.enums.ModellerPageCdp2.*;
 import static data.enums.NavigatorPageCdp2.*;
-import static data.enums.NavigatorPageCdp2.NEW_USER_LOGIN;
 import static java.time.Duration.ofSeconds;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -30,7 +29,10 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             enterToNavigatorSearch = $(".home__main__item__icon.home__icon__navigator"),
             searchField = $("input[placeholder='Найти объекты']"),
             rolesAndUsersRegisterButton = $("button.sidebar__roles"),
-            allRoles = $("label[title='roleManagement.allUsers']"),
+            titleAllRoles = $("label[title='roleManagement.allUsers']"),
+            titleNewUserRoles = $("label[title='NEW_USER']"),
+            emailOfNewUserInUsersList = $("div[title='sudir-test45@it.mos.ru']"),
+            newUserRoles = $(byText("NEW_USER")),
             createDropDownButton = $("button.ui-add__trigger"),
             createFolderButton = $("button.ui-add__dropdown__item div.md-objecttype-folder"),
             createDictionaryButton = $("button.ui-add__dropdown__item div.md-objecttype-dictionary"),
@@ -63,6 +65,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             refreshOfRootFolderButton = $("button.trvi-refresh"),
             headerHoverOf1Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("1")),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
+            headerHoverOf3Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("3")),
             headerHoverOf4Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("4")),
             headerHoverOf5Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("5")),
             headerHoverOf7Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("7")),
@@ -72,6 +75,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             sortByProcButton = headerHoverOf2Column.$("span.ag-icon-menu"),
             sortByIdentifierButton = headerHoverOf1Column.$("span.ag-icon-menu"),
             sortByIdBusinessProcessButton = headerHoverOf5Column.$("span.ag-icon-menu"),
+            sortByUserLoginButton = headerHoverOf3Column.$("span.ag-icon-menu"),
             sortByTaskDescriptionButton = headerHoverOf5Column.$("span.ag-icon-menu"),
             sortByNameOfBusinessProcessButton = headerHoverOf4Column.$("span.ag-icon-menu"),
             searchFieldInColumn = $("input[placeholder='Найти']"),
@@ -161,6 +165,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             informationAboutTasksOfProcessBlock = $("h4.expander__title"),
             nameOfFirstCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №1']"),
             nameOfSecondCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №2']"),
+            newUserLoginInTableOfDict = $("div[title='sudir-test45']"),
+            modalWindowOfSelectedUser = $("div.modal-content"),
             cellOfDescriptionOfCreatedTasksInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_4']"),
             cellOfNameOfCreatedBPInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
             cellOfProcOfCreatedProcessInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_1']"),
@@ -212,6 +218,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             identifierFilterInputFieldOfReport = $("div.panel-parameters input.ng-pristine"),
             emptySpace = $("div.formula__input"),
             filterButtonInAddedDict = $("div.buttons button.buttons__right"),
+            deleteButtonInRolesAndUsers = $("div.edit__top__left span.trvi-bin"),
+            deleteButtonInSelectedUserModalWindow = $x("//button[text()='Удалить']"),
             enabledFilterButtonInAddedDict = $("div.buttons button.buttons__right"),
             addFilterButtonInAddedDict = $("bsc-ui-elements-panel#elements div.ui-toolbar span.trvi-add"),
             filterPanelInAddedDict = $("div.filter-panel"),
@@ -220,6 +228,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             procFieldInAddedElement = $("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
             filtrationModalWindow = $("bsc-ui-column-context-menu.columnContextMenu"),
             loadingIndicator = $("div.edit__main div.loading-indicator"),
+            newUserLoginInDict = $x("//div[text()='sudir-test45']"),
             loadingIndicatorInLinesTab = $("div.dictElementsContainer div.loading-indicator"),
             loadingIndicatorInRootFolder = $("div.navigator__main__content div.loading-indicator"),
             cancelButton = $x("//button[contains(text(), 'Отмена')]"),
@@ -273,9 +282,16 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Проверка роли нового пользователя")
     public NavigatorPage checkNewTestUserRole() {
         rolesAndUsersRegisterButton.click();
-        allRoles.shouldBe(visible);
-        searchInUsersListField.setValue(String.valueOf(NEW_USER_LOGIN));
-        tableOfUsers.shouldHave(text(valuesOfProcess.getOperatingOrganizationRoleOwnerLogin()));
+        titleAllRoles.shouldBe(visible);
+        newUserRoles.click();
+        titleNewUserRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
+        newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
+        modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
+        deleteButtonInSelectedUserModalWindow.click();
+        //deleteButtonInRolesAndUsers.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        buttonConfirmDeleteElement.click();
         return this;
     }
 
@@ -721,6 +737,19 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                     .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_GOVERNMENT_FUNCTION))
                     .openDictInSearchResult(String.valueOf(DICT_GF))
                     .checkAndDeleteDictGfInForCreatedGf();
+        }
+        return this;
+    }
+
+    @Step("Проверка справочника \"Dict_reg_users_states\" на наличие учетной записи нового пользователя и его удаление")
+    public NavigatorPage checkAndDeleteDictRegUsersStatesForExistedNewUser() {
+        if (navigatorCdp2Steps.checkNewUserLoginInDictionary(SC_OK)) {
+            openNavigatorSearch()
+                    .searchInNavigatorTree(String.valueOf(DICTIONARY_REGISTRATION_USER_STATES))
+                    .openDictInSearchResult(String.valueOf(DICT_REG_USER_STATES))
+                    .searchAndDeleteAccountRecordFromDictRegUsersStates()
+                    .checkAndDeleteDictRegUsersStatesForExistedNewUser()
+                    .closeCurrentDictTabInNavigator();
         }
         return this;
     }
@@ -1218,6 +1247,23 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             nameOfCreatedProcessInDict.first().should(exist, ofSeconds(5));
             deleteCreatedProcessRecordsInTableOfDictProcessInstances();
         }
+        return this;
+    }
+
+    @Step("Поиск и удаление учетной записи из справочника 'Dict_reg_users_states'")
+    public NavigatorPage searchAndDeleteAccountRecordFromDictRegUsersStates() {
+        headerHoverOf3Column.shouldBe(visible).hover().click();
+        sortByUserLoginButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNewUserLogin());
+        newUserLoginInDict.shouldBe(visible);
+        applyFoundButtonInSearchMenu.click();
+        newUserLoginInTableOfDict.should(exist, ofSeconds(5)).click();
+        buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        buttonConfirmDeleteElement.click();
+        buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
         return this;
     }
 

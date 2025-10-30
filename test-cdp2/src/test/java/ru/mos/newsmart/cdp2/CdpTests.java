@@ -18,6 +18,7 @@ import static org.apache.http.HttpStatus.SC_OK;
 public class CdpTests extends Cdp2TestBase {
 
     LoadTestUser user = new LoadTestUser(3);
+    LoadTestUser newUser = new LoadTestUser(6);
 
     @Test
     @Epic("ОАСИ")
@@ -495,6 +496,11 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAndDeleteCreatedTestDictAndFolder();
     }
     @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
     @AllureId("27346")
     @Owner("Kozlov")
     @Layer("UI")
@@ -504,15 +510,30 @@ public class CdpTests extends Cdp2TestBase {
     void checkingTheFunctionalityOfTheRegistrySection() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .openNavigatorSearch()
-                .searchInNavigatorTree(String.valueOf(DICTIONARY_REGISTRATION_USER_STATES))
-                .openDictInSearchResult(String.valueOf(DICT_REG_USER_STATES))
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser()
                 .checkNewTestUserRole();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                //.checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateForNewTestUser()
+                .checkNotificationAfterRefreshButton();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistRegistrationTaskInTasksRegister()
+                //.openRegistrationTask()
+                .checkAlertMessage()
+                .checkNotExistRegistrationTaskInNewTasksTab()
+                .openCompletedTasksTab()
+                .checkExistRegistrationTaskInCompletedTasksTab();
     }
 }

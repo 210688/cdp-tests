@@ -20,12 +20,14 @@ import static com.codeborne.selenide.Selenide.$$;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
+import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
 
 public class MainPage extends Cdp2TestBaseForPages {
 
-
     private static final SelenideElement
             welcomeMessage = $(".bs-text-ex"),
+            informationPlate = $("h4.bs-text-ex__h4"),
+            updateButton = $("button.btn-type-basic"),
             currentDateOnMainPage = $(".align-items-end"),
             systemLinkBlock = $("trv-collection-manager.align-items-center"),
             mainPageCard = $("div.card-page-view__card"),
@@ -53,6 +55,48 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Проверить приветственное сообщение после успешной авторизации")
     public MainPage checkVisibleMessageForTestUser() {
         welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь"), ofSeconds(15));
+        return this;
+    }
+    @Step("Проверить приветственное сообщение после успешной авторизации для нового пользователя")
+    public MainPage checkVisibleMessageForNewTestUser() {
+        welcomeMessage.shouldHave(text("Добро пожаловать!"), ofSeconds(15));
+        return this;
+    }
+
+    @Step("Проверить наличие информационной плашки с сообщением 'Формирование заявки на регистрацию займет не более 1 минуты'")
+    public MainPage checkPresenceOfInformationPlateForNewTestUser() {
+        informationPlate.shouldHave(text("Формирование заявки на регистрацию займет не более 1 минуты"), ofSeconds(15));
+        return this;
+    }
+
+    @Step("Проверка появления уведомления о необходимости заполнения задачи на регистрацию по истечении минуты и нажатия на кнопку 'Обновить'")
+    public MainPage checkNotificationAfterRefreshButton(){
+        int restartCount = 0;
+        final int MAX_RESTARTS = 3;
+
+        while (true) {
+            boolean isTextPresent = informationPlate
+                    .has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
+
+            if (isTextPresent) {
+                // Текст есть — ждем минуту
+                informationPlate.shouldHave(text("Формирование заявки на регистрацию займет не более 1 минуты"),
+                        java.time.Duration.ofMinutes(1));
+                // Нажимаем "Обновить"
+                updateButton.click();
+
+                // После обновления проверяем снова (следующая итерация цикла)
+            } else {
+                // Текста нет — успешное завершение
+                break;
+            }
+
+            // Если мы дошли сюда — текст был, и мы уже сделали попытки перезапуска
+            restartCount++;
+            if (restartCount > MAX_RESTARTS) {
+                throw new RuntimeException("Превышено количество перезапусков ожидания уведомления");
+            }
+        }
         return this;
     }
 

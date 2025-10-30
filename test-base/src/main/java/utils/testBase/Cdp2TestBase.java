@@ -23,6 +23,7 @@ public class Cdp2TestBase {
     public FormGuRegisterPage formGuRegisterPage = new FormGuRegisterPage();
     public FormGfRegisterPage formGfRegisterPage = new FormGfRegisterPage();
     public FormActionsPage formActionsPage = new FormActionsPage();
+    public FormTasksPage formTasksPage = new FormTasksPage();
     public NavigatorCdp2Steps navigatorCdp2Steps = new NavigatorCdp2Steps();
     public NavigatorPage navigatorPage = new NavigatorPage();
     public ModellerPage modellerPage = new ModellerPage();

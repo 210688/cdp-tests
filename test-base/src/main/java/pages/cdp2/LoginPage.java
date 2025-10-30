@@ -4,8 +4,8 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrl;
 import static config.ConfigHelper.getWebUrlCdpV2;
 import static io.qameta.allure.Allure.step;
@@ -14,6 +14,8 @@ public class LoginPage {
     private static final SelenideElement
             gosSudir = $(".kc-form-button"),
             header = $(".system-name"),
+            techSupportButton = $("a[href='mailto:smart_support@mos.ru']"),
+            registrationProcedureButton = $("a[href='https://newsmart-dev.mos.ru/static/Reg_gos.pdf"),
             submitButton = $("#bind"),
             pageTitle = $(".page-title"),
             loginInput = $("#login"),
@@ -31,6 +33,12 @@ public class LoginPage {
         return this;
     }
 
+    @Step("Закрытие браузера")
+    public LoginPage closeBrowser() {
+        closeWebDriver();
+        return this;
+    }
+
     @Step("Проверить доступность страницы авторизации 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkAuthorizationPageSudir() {
         pageTitle.shouldHave(text("Вход в Единую Цифровую Платформу")); //после правки страницы со стороны дита строку заменить на pageTitle.shouldHave(text("Вход в Единую Цифровую Платформу 2.0"));
@@ -44,6 +52,25 @@ public class LoginPage {
     @Step("Нажать на кнопку 'Войти как госслужащий' на странице авторизации Единой Цифровой платформы 2.0 ")
     public static void loginSudir() {
         gosSudir.click();
+    }
+
+    @Step("Проверка наличия ссылки 'Техподдержка' на странице авторизации")
+    public LoginPage checkTechSupportButton() {
+        techSupportButton.shouldHave(text("Техподдержка")).shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверка наличия ссылки 'Порядок регистрации' на странице авторизации")
+    public LoginPage checkRegistrationProcedureButton() {
+        registrationProcedureButton.shouldHave(text("Порядок регистрации")).shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверка наличия наличия базовых кнопок и ссылок на странице авторизации")
+    public LoginPage checkBasicButtonsAndLinksOnLoginPage() {
+        checkTechSupportButton()
+                .checkRegistrationProcedureButton();
+        return this;
     }
 
     @Step("Ввести логин")
