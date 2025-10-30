@@ -10,11 +10,8 @@ public enum SmevEndpoint {
     SMEV_BUS_MESSAGE("smev/bus/message"),
     SMEV_REQUESTS_FIND_PAGE("smev/requests/find/page"),
     SMEV_REQUESTS_TYPES("smev/requestTypes/"),
-<<<<<<< HEAD
     SMEV_REQUESTS_TYPES_LIST("smev/requestTypes/"),
-=======
     SMEV_REQUESTS_STATUS("smev/requests/"),
->>>>>>> 72f3893fd89b6df7be6f6004761430d0f2bf6c0a
     SMEV_REQUESTS("smev/requests/");
 
 
