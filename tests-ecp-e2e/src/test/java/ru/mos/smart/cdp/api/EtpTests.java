@@ -148,7 +148,7 @@ public class EtpTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive"),
-    @Tag("flaky")})
+            @Tag("flaky")})
     @DisplayName("Поиск документов заданного типа \"STATUS-FOR-PGU-V61\"")
     @Description("Проверить, что получаем документ заданного типа \"STATUS-FOR-PGU-V61\"")
     void searchForDocumentsOfTheGivenTypeStatusForPguV61ByJsonNodes() throws IOException {
@@ -229,5 +229,17 @@ public class EtpTests {
                 getDocumentValue("ETP_CRUD_FETCH_ID"), SC_OK);
         checkJsonEquality("Проверить получаем документы заданного \"STATUS-FOR-PGU-STATE\" типа по идентификатору",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24111")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61() {
+        Response response = EtpSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61("STATUS-FOR-PGU-V61", SC_OK);
+        EtpSteps.checkTheNumberOfDocumentsOfTheSpecifiedType(response);
     }
 }
