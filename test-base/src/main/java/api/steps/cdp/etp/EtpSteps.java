@@ -228,15 +228,21 @@ public class EtpSteps {
         });
     }
 
-<<<<<<< HEAD
     public static Response getFullLogEntryInformationForDocumentVirtualEntity(String logId, int httpStatusCode) {
         return step("Получить полную информацию записи лога документа/виртуальной сущности в ETP", () -> {
             String url = String.format("%s%s/", ETP_LOG_ROW.getUrl(), logId);
-=======
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
             String url = String.format("%s%s/", ETP_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
->>>>>>> 72f3893fd89b6df7be6f6004761430d0f2bf6c0a
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -247,7 +253,6 @@ public class EtpSteps {
         });
     }
 
-<<<<<<< HEAD
     public static Response getPageByPageDocumentsOfTheSpecifiedType(String anyDocumentTypeCode, String pageNum,
                                                                     String pageSize, int httpStatusCode) {
         return step("Получить постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"", () -> {
@@ -259,13 +264,13 @@ public class EtpSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
-=======
+        });
+    }
     public static void checkTheNumberOfDocumentsOfTheSpecifiedType(Response response) {
         step("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
             Assertions.assertThat(response)
                     .as("В ответе должно приходить числовое значение")
                     .isNotNull();
->>>>>>> 72f3893fd89b6df7be6f6004761430d0f2bf6c0a
         });
     }
 }
