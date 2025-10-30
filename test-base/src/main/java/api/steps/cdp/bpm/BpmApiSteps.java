@@ -260,6 +260,20 @@ public class BpmApiSteps {
         });
     }
 
+
+
+    public static Response getDescriptionOfTheStartEventAndUserTasksOfTheBpById(String processDefinitionId, int httpStatusCode) {
+        return step("Получить описание стартового события и пользовательских задач БП по идентификатору", () -> {
+            String url = String.format("%s%s/formsDefinition", BPM_DEFINITIONS_FORMS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response getDescriptionOfBpTasksById(String processDefinitionId, int httpStatusCode) {
         return step("Получить описание задач БП по идентификатору", () -> {
             String url = String.format("%s%s/allTasksDefinition", BPM_DEFINITIONS.getUrl(), processDefinitionId);
@@ -285,6 +299,19 @@ public class BpmApiSteps {
         });
     }
 
+
+    public static Response getTheDescriptionOfTheBpStartEventByIdentifier(String processDefinitionId, int httpStatusCode) {
+        return step("Получить описание стартового события БП по идентификатору", () -> {
+            String url = String.format("%s%s/startEventDefinition", BPM_DEFINITIONS_FORMS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response getTheSystemCodeForTheBpmApplication(int httpStatusCode) {
         return step("Получить код системы для BPM-приложения", () -> {
             String url = String.format("%s/", BPM_INFO_SYSTEM.getUrl());
@@ -298,6 +325,19 @@ public class BpmApiSteps {
         });
     }
 
+
+    public static Response getDescriptionOfUserBpTasksById(String processDefinitionId, int httpStatusCode) {
+        return step("Получить описание пользовательских задач БП по идентификатору", () -> {
+            String url = String.format("%s%s/userTasksDefinition", BPM_DEFINITIONS_FORMS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 
     public static Response getAnArrayOfBpsByAnArrayOfIdentifiers(int httpStatusCode) {
         return step("Получить массив БП по массиву идентификаторов", () -> {
@@ -313,6 +353,7 @@ public class BpmApiSteps {
             return response;
         });
     }
+
     public static void verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(Response response, String expectedValue) {
         step("Проверить, что получаем код системы для BPM-приложения", () -> {
             String actualValue = response.getBody().asString().trim();
