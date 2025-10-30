@@ -821,7 +821,7 @@ public class UsersCountApiSteps {
     }
     public static Response getDirectoryWithDirectoryElementById(String id, String nickDict , int httpStatusCode){
         return step("Получить справочник с элементом справочника по идентификатору", () -> {
-            String url = String.format("%s/", MDM_API_V1_NSI_DICT.getUrl() + id + nickDict);
+            String url = String.format("%s/", MDM_API_V1_NSI_DICT_BY_ID.getUrl() + id + nickDict);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
