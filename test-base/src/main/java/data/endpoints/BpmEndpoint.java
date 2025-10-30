@@ -22,6 +22,7 @@ public enum BpmEndpoint {
     BPM_DEFINITIONS_FORM_KEYS("app/sys/bpm/bpdefinitions/"),
     BPM_INFO_SYSTEM("app/sys/bpm/info/system/"),
     BPM_BP_DEFINITIONS_PREFIXES("app/sys/bpm/bpdefinitions/prefixes"),
+    BPM_BP_STATS_PROCSESS_DEFINITION("app/sys/bpm/bpstats/processDefinition/"),
     BPM_MANAGER_BPMYTASKS("app/sys/bpm-manager/bpmytasks/recompile/apgr");
 
     private final String url;

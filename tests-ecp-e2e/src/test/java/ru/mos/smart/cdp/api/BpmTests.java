@@ -243,20 +243,20 @@ public class BpmTests {
                 response);
     }
 
-        @Test
-        @AllureId("23911")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-                @Tag("platform")})
-        @DisplayName("Получить код системы для BPM-приложения")
-        @Description("Проверить, что получаем код системы для BPM-приложения")
-        void getTheSystemCodeForTheBpmApplication () throws IOException {
-            String expectedResponse = "SYS";
-            Response response = BpmApiSteps.getTheSystemCodeForTheBpmApplication(SC_OK);
-            BpmApiSteps.verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(response, expectedResponse);
+    @Test
+    @AllureId("23911")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить код системы для BPM-приложения")
+    @Description("Проверить, что получаем код системы для BPM-приложения")
+    void getTheSystemCodeForTheBpmApplication() throws IOException {
+        String expectedResponse = "SYS";
+        Response response = BpmApiSteps.getTheSystemCodeForTheBpmApplication(SC_OK);
+        BpmApiSteps.verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(response, expectedResponse);
 
-        }
+    }
 
     @Test
     @AllureId("23871")
@@ -270,6 +270,21 @@ public class BpmTests {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE"));
         Response response = BpmApiSteps.getListOfAllowedBpPrefixes(SC_OK);
         checkJsonEquality("Проверить, что получаем список разрешенных префиксов БП",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23881")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить статистику по БП")
+    @Description("Проверить, что получаем статистику по БП")
+    void getStatisticsOnBp() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_STATS_PROCSESS_DEFINITION_RESPONSE"));
+        Response response = BpmApiSteps.getStatisticsOnBp(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем статистику по БП",
                 expectedResponse, response);
     }
 }
