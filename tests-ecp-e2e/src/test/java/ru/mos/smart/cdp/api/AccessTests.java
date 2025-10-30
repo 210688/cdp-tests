@@ -205,12 +205,11 @@ public class AccessTests {
     }
 
     @Test
-    @Flaky
     @AllureId("24628")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Получить списки пользователей для предоставления прав доступа")
     @Description("Проверить, что по части ФИО получаем пользователей")
     void getListsOfUsersToGrantAccessRightsTo() throws IOException {
@@ -255,12 +254,11 @@ public class AccessTests {
     }
 
     @Test
-    @Flaky
     @AllureId("24614")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору")
     @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору")
     void getDocumentOfTheSpecifiedTypeRequestByIdentifier() throws IOException {

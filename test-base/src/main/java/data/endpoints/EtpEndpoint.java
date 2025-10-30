@@ -13,6 +13,7 @@ public enum EtpEndpoint {
     ETP_LOG_DOC_ID("app/sys/etp/log/"),
     ETP_CRUD_FETCH("app/sys/etp/crud/fetch/"),
     ETP_LOG_ROW("app/sys/etp/log/row/"),
+    ETP_CRUD_COUNT("app/sys/etp/crud/count/"),
     ETP_ENDPOINT( "app/sys/etp");
 
     private final String url;
