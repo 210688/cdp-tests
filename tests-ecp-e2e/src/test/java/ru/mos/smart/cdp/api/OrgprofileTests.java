@@ -115,7 +115,7 @@ public class OrgprofileTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
-    @Tag("flaky")})
+            @Tag("flaky")})
     @DisplayName("Получить данные профиля организации по имени схемы \"orgprofile\"")
     @Description("Проверить, что получаем данные профиля организации по имени схемы \"orgprofile\"")
     void getOrGenerateJsonExampleBySchemaName() throws IOException {
@@ -321,6 +321,18 @@ public class OrgprofileTests {
                 getDocumentValue("ORGPROFILE_CRUD_FETCH_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ заданного типа \"ORGPROFILE\"по идентификатору",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24848")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа \"ORGPROFILE\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"ORGPROFILE\"")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeOrgprofile() {
+        Response response = OrgprofileApiSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeOrgprofile("ORGPROFILE", SC_OK);
+        OrgprofileApiSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeOrgprofile(response);
     }
 }
 

@@ -1,0 +1,19 @@
+{
+  "id": 2,
+  "status": "ERROR",
+  "username": "kholmanskikh_ov",
+  "requestType": "DOCUMENT",
+  "signType": "CMS",
+  "contentType": "DOCUMENT",
+  "attachmentType": "DETACHED",
+  "documentInfo": "Имя файла: desktop.ini",
+  "documentContentBase64": "data:application/octet-stream;base64,//4NAAoAWwAuAFMAaABlAGwAbABDAGwAYQBzAHMASQBuAGYAbwBdAA0ACgBMAG8AYwBhAGwAaQB6AGUAZABSAGUAcwBvAHUAcgBjAGUATgBhAG0AZQA9AEAAJQBTAHkAcwB0AGUAbQBSAG8AbwB0ACUAXABzAHkAcwB0AGUAbQAzADIAXABzAGgAZQBsAGwAMwAyAC4AZABsAGwALAAtADIAMQA3ADYAOQANAAoASQBjAG8AbgBSAGUAcwBvAHUAcgBjAGUAPQAlAFMAeQBzAHQAZQBtAFIAbwBvAHQAJQBcAHMAeQBzAHQAZQBtADMAMgBcAGkAbQBhAGcAZQByAGUAcwAuAGQAbABsACwALQAxADgAMwANAAoA",
+  "transactionTokenId": "3c053c21-457e-4747-b015-890660931988",
+  "refId": "3c053c21-457e-4747-b015-890660931988",
+  "error": {
+    "type": "CHALLENGE_SIGNATURE",
+    "message": "Cannot get signed document"
+  },
+  "createdAt": "2021-03-01T16:06:39.163+00:00",
+  "updatedAt": "2021-03-01T16:07:00.036+00:00"
+}

@@ -212,16 +212,49 @@ public class BpmTests {
     }
 
     @Test
-    @AllureId("23911")
+    @AllureId("23858")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
             @Tag("platform")})
-    @DisplayName("Получить код системы для BPM-приложения")
-    @Description("Проверить, что получаем код системы для BPM-приложения")
-    void getTheSystemCodeForTheBpmApplication() throws IOException {
-        String expectedResponse = "SYS";
-        Response response = BpmApiSteps.getTheSystemCodeForTheBpmApplication(SC_OK);
-        BpmApiSteps.verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(response, expectedResponse);
+    @DisplayName("Получить ключи форм пользовательских задач БП по идентификатору")
+    @Description("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору")
+    void getKeysfBpUserTaskFormsById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
+        Response response = BpmApiSteps.getKeysfBpUserTaskFormsById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору",
+                expectedResponse,
+                response);
     }
-}
+
+    @Test
+    @AllureId("24195")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить массив БП по массиву идентификаторов")
+    @Description("Проверить, что получаем массив БП по массиву идентификаторов")
+    void getAnArrayOfBpsByAnArrayOfIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_INFO_RESPONSE"));
+        Response response = BpmApiSteps.getAnArrayOfBpsByAnArrayOfIdentifiers(SC_OK);
+        checkJsonEquality("Проверить, что получаем массив БП по массиву идентификаторов",
+                expectedResponse,
+                response);
+    }
+
+        @Test
+        @AllureId("23911")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+                @Tag("platform")})
+        @DisplayName("Получить код системы для BPM-приложения")
+        @Description("Проверить, что получаем код системы для BPM-приложения")
+        void getTheSystemCodeForTheBpmApplication () throws IOException {
+            String expectedResponse = "SYS";
+            Response response = BpmApiSteps.getTheSystemCodeForTheBpmApplication(SC_OK);
+            BpmApiSteps.verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(response, expectedResponse);
+
+        }
+    }
