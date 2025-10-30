@@ -298,21 +298,12 @@ public class BpmTests {
                 response);
     }
 
-
-<<<<<<< HEAD
-        }
-
-    @Test
-    @AllureId("24193")
-=======
     @Test
     @AllureId("23911")
->>>>>>> cfad3c3d0301a421a9fca257225e1a193b2a63fa
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
             @Tag("platform")})
-<<<<<<< HEAD
     @DisplayName("Получить описание задач последней версии БП по ключу \"sysreg_Libs\"")
     @Description("Проверить, что получаем описание задач последней версии БП по ключу \"sysreg_Libs\"")
     void getTheTaskDescriptionForTheLatestVersionOfTheBpUsing() throws IOException {
@@ -321,8 +312,12 @@ public class BpmTests {
         checkJsonEquality("Проверить, что получаем описание задач последней версии БП по ключу \"sysreg_Libs\"",
                 expectedResponse, response);
     }
-}
-=======
+    @Test
+    @AllureId("24193")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
     @DisplayName("Получить код системы для BPM-приложения")
     @Description("Проверить, что получаем код системы для BPM-приложения")
     void getTheSystemCodeForTheBpmApplication() throws IOException {
@@ -334,4 +329,4 @@ public class BpmTests {
 
 
 
->>>>>>> cfad3c3d0301a421a9fca257225e1a193b2a63fa
+
