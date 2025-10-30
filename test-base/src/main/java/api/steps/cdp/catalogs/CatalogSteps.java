@@ -850,7 +850,7 @@ public class CatalogSteps {
     public static Response getTemporaryDirectoryDataByItsCodeAndDataSourceFilteredByPublicationStatuses
             (String catalogCode, String page, String size, String sourceCode, String statuses, int httpStatusCode) {
         return step("Получить данные временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации", () -> {
-            String url = String.format("%s/%s/%s/%s/%s/%s/", CATALOGS_DATA_BUFF_CATALOG.getUrl(),sourceCode, catalogCode, statuses, page, size);
+            String url = String.format("%s/%s/%s/%s/%s/%s/", CATALOGS_DATA_BUFF_CATALOG.getUrl(), sourceCode, catalogCode, statuses, page, size);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -863,7 +863,7 @@ public class CatalogSteps {
 
     public static Response getTheNumberOfDocumentsOfTheSpecifiedTypePublish(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить количество документов заданного типа \"PUBLISH\"", () -> {
-            String url = String.format("%s/%s/", CATALOGS_CRUD_COUNT.getUrl(),anyDocumentTypeCode);
+            String url = String.format("%s/%s/", CATALOGS_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
             Response response = givenAuthUser()
                     .get(url)
                     .then()
@@ -908,9 +908,15 @@ public class CatalogSteps {
         });
     }
 
+<<<<<<< HEAD
     public static Response getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs(String logId, int httpStatusCode) {
         return step("Получить полную информацию записи лога документа виртуальной сущности в catalogs", () -> {
             String url = String.format("%s/%s/", CATALOGS_LOG_ROW.getUrl(), logId);
+=======
+    public static Response getInformationOnPublishingProcesses(String id, int httpStatusCode) {
+        return step("Получить информацию реестра по процессам публикации данных каталога", () -> {
+            String url = String.format("%s/%s/", CATALOGS_PUBLISH.getUrl(), id);
+>>>>>>> 72f3893fd89b6df7be6f6004761430d0f2bf6c0a
             Response response = givenServiceUser()
                     .get(url)
                     .then()

@@ -107,8 +107,7 @@ public class DictTests {
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
-    @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform"),
-            @Tag("flaky")})
+    @Tags({@Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform")})
     @DisplayName("Пакетный импорт справочников")
     @Description("Проверить, что справочник при пакетном импорте появляется в списках справочников")
     void checkImportDictionariesFromArchive() {

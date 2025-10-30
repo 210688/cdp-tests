@@ -973,11 +973,16 @@ public class CatalogsTest {
     }
 
     @Test
+<<<<<<< HEAD
     @AllureId("24767")
+=======
+    @AllureId("24797")
+>>>>>>> 72f3893fd89b6df7be6f6004761430d0f2bf6c0a
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
             @Tag("positive"), @Tag("platform")})
+<<<<<<< HEAD
     @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в catalogs")
     @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в catalogs")
     void getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs() throws IOException {
@@ -985,6 +990,14 @@ public class CatalogsTest {
         Response response = CatalogSteps.getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs(getDocumentValue("CATALOGS_LOG_ROW_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в catalogs",
                 expectedResponse, response);
+=======
+    @DisplayName("Получить информацию реестра по процессам публикации данных каталога")
+    @Description("Проверить, что получаем информацию реестра по процессам публикации данных каталога")
+    void getInformationOnPublishingProcesses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_PUBLISH_RESPONSE"));
+        Response response = CatalogSteps.getInformationOnPublishingProcesses(getDocumentValue("CATALOGS_PUBLISH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию реестра по процессам публикации данных каталога", expectedResponse, response);
+>>>>>>> 72f3893fd89b6df7be6f6004761430d0f2bf6c0a
     }
 }
 
