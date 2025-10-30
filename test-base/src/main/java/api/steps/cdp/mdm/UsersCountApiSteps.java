@@ -819,6 +819,18 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+    public static Response getDirectoryWithDirectoryElementById(String id, String nickDict , int httpStatusCode){
+        return step("Получить справочник с элементом справочника по идентификатору", () -> {
+            String url = String.format("%s/", MDM_API_V1_NSI_DICT.getUrl() + id + nickDict);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
