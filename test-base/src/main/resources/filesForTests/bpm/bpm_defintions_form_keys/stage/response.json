@@ -1,0 +1,129 @@
+{
+  "id": "sysaccess_SetUsersPermission:2:162657",
+  "userTaskDefinitions": [
+    {
+      "type": "UserTaskDefinition",
+      "id": "coordinateUserPermissions",
+      "name": "Согласовать права доступа",
+      "documentation": null,
+      "skipExpression": null,
+      "multiInstance": null,
+      "taskListeners": [
+        {
+          "eventName": "create",
+          "className": "org.activiti.engine.impl.bpmn.listener.ScriptTaskListener"
+        }
+      ],
+      "formKey": "coordinateUserPermissions",
+      "assignee": null,
+      "candidateUsers": null,
+      "candidateGroups": "${ResponsibleVar}",
+      "dueDate": "P3D",
+      "boundaryTimerEventDuration": null,
+      "formProperties": [
+        {
+          "id": "IsApproved",
+          "name": "Согласовано",
+          "type": "boolean",
+          "variable": "IsApproved",
+          "values": [],
+          "defaultValue": null,
+          "required": true
+        }
+      ]
+    },
+    {
+      "type": "UserTaskDefinition",
+      "id": "setUserPermissions",
+      "name": "Установить права доступа",
+      "documentation": null,
+      "skipExpression": null,
+      "multiInstance": null,
+      "taskListeners": [
+        {
+          "eventName": "create",
+          "className": "org.activiti.engine.impl.bpmn.listener.ScriptTaskListener"
+        }
+      ],
+      "formKey": "setUserPermissions",
+      "assignee": null,
+      "candidateUsers": null,
+      "candidateGroups": "USER_TECHSUPPORT",
+      "dueDate": "P3D",
+      "boundaryTimerEventDuration": null,
+      "formProperties": []
+    }
+  ],
+  "scriptTaskDefinitions": [
+    {
+      "type": "ScriptTaskDefinition",
+      "id": "SetStatusdone_ID",
+      "name": "Статус Исполнено",
+      "documentation": null,
+      "skipExpression": null,
+      "multiInstance": null,
+      "taskListeners": [],
+      "scriptLanguage": "groovy",
+      "script": "def status = 'done'\nevaluate(ru.reinform.activiti.utils.ScriptUtils.calc(execution,'Err,Status,Mdm',\"setStatus(execution,'${status}');\"))\n"
+    },
+    {
+      "type": "ScriptTaskDefinition",
+      "id": "setStatusreject",
+      "name": "Статус Отказано",
+      "documentation": null,
+      "skipExpression": null,
+      "multiInstance": null,
+      "taskListeners": [],
+      "scriptLanguage": "groovy",
+      "script": "def status = 'reject'\nevaluate(ru.reinform.activiti.utils.ScriptUtils.calc(execution,'Err,Status,Mdm',\"setStatus(execution,'${status}');\"))\n"
+    },
+    {
+      "type": "ScriptTaskDefinition",
+      "id": "ScrptSendRefuseUserRulesNotification",
+      "name": "Отправить уведомление об отказе в предоставлении прав доступа",
+      "documentation": null,
+      "skipExpression": null,
+      "multiInstance": null,
+      "taskListeners": [],
+      "scriptLanguage": "groovy",
+      "script": "evaluate(ru.reinform.activiti.utils.ScriptUtils.calc(execution,'Err,Access',\"sendNotAccessMail(execution);\"))\n"
+    },
+    {
+      "type": "ScriptTaskDefinition",
+      "id": "scrSetUserPermissAccordingToRequest",
+      "name": "Установить права доступа автоматически в соответствии с заявкой",
+      "documentation": null,
+      "skipExpression": null,
+      "multiInstance": null,
+      "taskListeners": [],
+      "scriptLanguage": "groovy",
+      "script": "evaluate(ru.reinform.activiti.utils.ScriptUtils.calc(execution,'Err,Access',\"setAccess(execution);\"))\n"
+    },
+    {
+      "type": "ScriptTaskDefinition",
+      "id": "scrptSendSetUserRulesNotification",
+      "name": "Отправить уведомление о предоставлении прав доступа",
+      "documentation": null,
+      "skipExpression": null,
+      "multiInstance": null,
+      "taskListeners": [],
+      "scriptLanguage": "groovy",
+      "script": "evaluate(ru.reinform.activiti.utils.ScriptUtils.calc(execution,'Err,Access',\"sendAccessMail(execution);\"))\n"
+    },
+    {
+      "type": "ScriptTaskDefinition",
+      "id": "scrptsendNewAccessMail",
+      "name": "Отправить уведомление о приеме заявления на предоставление прав доступа",
+      "documentation": null,
+      "skipExpression": null,
+      "multiInstance": null,
+      "taskListeners": [],
+      "scriptLanguage": "groovy",
+      "script": "evaluate(ru.reinform.activiti.utils.ScriptUtils.calc(execution,'Err,Access',\"sendNewAccessMail(execution);\"))\n"
+    }
+  ],
+  "serviceTaskDefinitions": [],
+  "manualTaskDefinitions": [],
+  "receiveTaskDefinitions": [],
+  "businessRuleTaskDefinitions": []
+}

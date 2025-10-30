@@ -213,6 +213,22 @@ public class BpmTests {
     }
 
     @Test
+    @AllureId("23850")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить описание задач БП по идентификатору")
+    @Description("Проверить, что получаем описание задач БП по идентификатору")
+    void getDescriptionOfBpTasksById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
+        Response response = BpmApiSteps.getDescriptionOfBpTasksById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем описание задач БП по идентификатору",
+                expectedResponse,
+                response);
+    }
+
+    @Test
     @AllureId("23858")
     @Owner("Gordienko")
     @Layer("api")
@@ -256,6 +272,6 @@ public class BpmTests {
             String expectedResponse = "SYS";
             Response response = BpmApiSteps.getTheSystemCodeForTheBpmApplication(SC_OK);
             BpmApiSteps.verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(response, expectedResponse);
-
         }
     }
+
