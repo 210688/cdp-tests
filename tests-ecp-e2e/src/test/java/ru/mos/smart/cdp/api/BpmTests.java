@@ -212,8 +212,34 @@ public class BpmTests {
     }
 
     @Test
-    @AllureId("23858")
+    @AllureId("23850")
     @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить описание стартового события и пользовательских задач БП по идентификатору")
+    @Description("Проверить, что получаем описание стартового события и пользовательских задач БП по идентификатору")
+    void getDescriptionOfTheStartEventAndUserTasksOfTheBpById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
+        Response response = BpmApiSteps.getDescriptionOfTheStartEventAndUserTasksOfTheBpById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем описание стартового события и пользовательских задач БП по идентификатору",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24176")
+    @DisplayName("Получить описание задач БП по идентификатору")
+    @Description("Проверить, что получаем описание задач БП по идентификатору")
+    void getDescriptionOfBpTasksById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
+        Response response = BpmApiSteps.getDescriptionOfBpTasksById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем описание задач БП по идентификатору",
+                expectedResponse,
+                response);
+    }
+
+    @Test
+    @AllureId("23858")    @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
             @Tag("platform")})
@@ -229,6 +255,35 @@ public class BpmTests {
 
     @Test
     @AllureId("24195")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить описание стартового события БП по идентификатору")
+    @Description("Проверить, что получаем описание стартового события БП по идентификатору")
+    void getTheDescriptionOfTheBpStartEventByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_START_EVENT_RESPONSE"));
+        Response response = BpmApiSteps.getTheDescriptionOfTheBpStartEventByIdentifier(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем описание стартового события БП по идентификатору",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24191")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить описание пользовательских задач БП по идентификатору")
+    @Description("Проверить, что получаем описание пользовательских задач БП по идентификатору")
+    void getDescriptionOfUserBpTasksById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_USER_TASKS_RESPONSE"));
+        Response response = BpmApiSteps.getDescriptionOfUserBpTasksById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем описание пользовательских задач БП по идентификатору",
+                expectedResponse, response);
+    }
+    @Test
+    @AllureId("23858")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
@@ -260,6 +315,16 @@ public class BpmTests {
 
     @Test
     @AllureId("23871")
+    @DisplayName("Получить описание задач последней версии БП по ключу \"sysreg_Libs\"")
+    @Description("Проверить, что получаем описание задач последней версии БП по ключу \"sysreg_Libs\"")
+    void getTheTaskDescriptionForTheLatestVersionOfTheBpUsing() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_LAST_VERSION_RESPONSE"));
+        Response response = BpmApiSteps.getTheTaskDescriptionForTheLatestVersionOfTheBpUsing("sysreg_Libs", SC_OK);
+        checkJsonEquality("Проверить, что получаем описание задач последней версии БП по ключу \"sysreg_Libs\"",
+                expectedResponse, response);
+    }
+    @Test
+    @AllureId("24193")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
@@ -288,4 +353,5 @@ public class BpmTests {
                 expectedResponse, response);
     }
 }
+
 
