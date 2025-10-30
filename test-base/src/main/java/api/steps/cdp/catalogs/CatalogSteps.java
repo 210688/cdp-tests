@@ -908,15 +908,22 @@ public class CatalogSteps {
         });
     }
 
-<<<<<<< HEAD
+
     public static Response getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs(String logId, int httpStatusCode) {
         return step("Получить полную информацию записи лога документа виртуальной сущности в catalogs", () -> {
             String url = String.format("%s/%s/", CATALOGS_LOG_ROW.getUrl(), logId);
-=======
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response getInformationOnPublishingProcesses(String id, int httpStatusCode) {
         return step("Получить информацию реестра по процессам публикации данных каталога", () -> {
             String url = String.format("%s/%s/", CATALOGS_PUBLISH.getUrl(), id);
->>>>>>> 72f3893fd89b6df7be6f6004761430d0f2bf6c0a
             Response response = givenServiceUser()
                     .get(url)
                     .then()
