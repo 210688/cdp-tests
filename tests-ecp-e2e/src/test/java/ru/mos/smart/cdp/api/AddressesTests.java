@@ -365,10 +365,7 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем документ building", expectedResponse, response);
 
     }
-<<<<<<< HEAD
 
-=======
->>>>>>> 3e72604a639aaac8cb645eb9cdb7b100d35b62b3
     @Test
     @AllureId("25011")
     @Owner("Gordienko")
@@ -381,7 +378,6 @@ public class AddressesTests {
         Response response = AddressesSteps.getLandDocument(getDocumentValue("ADDRESSES_LAND_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ LAND", expectedResponse, response);
     }
-<<<<<<< HEAD
 
     @Test
     @AllureId("24990")
@@ -395,7 +391,7 @@ public class AddressesTests {
         Response response = AddressesSteps.getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses(getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в addresses",
                 expectedResponse, response);
-=======
+    }
     @Test
     @AllureId("24991")
     @Owner("Gordienko")
@@ -405,8 +401,6 @@ public class AddressesTests {
     @Description("Проверить, что получаем количество документов заданного типа \"BUILDING\"")
     void getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding() {
         Response response = AddressesSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding("BUILDING", SC_OK);
-        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(response);
->>>>>>> 3e72604a639aaac8cb645eb9cdb7b100d35b62b3
-    }
+        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(response);    }
 }
 
