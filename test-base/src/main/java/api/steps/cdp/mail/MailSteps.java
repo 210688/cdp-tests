@@ -183,5 +183,26 @@ public class MailSteps {
             return response;
         });
     }
+
+    public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeMail(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"MAIL\"", () -> {
+            String url = String.format("%s/%s/", MAIL_CRUD_FIND_COUNT.getUrl(), anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeMail(Response response) {
+        step("Проверить, что получаем количество документов заданного типа \"MAIL\"", () -> {
+            assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
+        });
+    }
 }
 

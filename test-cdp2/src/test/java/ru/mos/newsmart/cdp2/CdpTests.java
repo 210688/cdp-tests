@@ -1,8 +1,6 @@
 package ru.mos.newsmart.cdp2;
 
-import helpers.junit.annotations.Comment;
-import helpers.junit.annotations.Defect;
-import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
 import org.junit.jupiter.api.*;
@@ -11,20 +9,21 @@ import utils.testBase.Cdp2TestBase;
 import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
-import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
 
 
-@Epic("ОАСИ")
-@Feature("CDP2")
-@Story("AUTOTEST")
 
 public class CdpTests extends Cdp2TestBase {
 
     LoadTestUser user = new LoadTestUser(3);
 
     @Test
-    @AllureId("29390")
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Авторизация")
+    @AllureId("31642")
     @Owner("Soldatov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -39,6 +38,11 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Главная страница")
     @AllureId("29385")
     @Owner("Soldatov")
     @Layer("UI")
@@ -54,6 +58,11 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
     @AllureId("29386")
     @Owner("Soldatov")
     @Layer("UI")
@@ -76,6 +85,11 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Госуслуги и госфункции")
     @AllureId("28845")
     @Owner("Kozlov")
     @Layer("UI")
@@ -130,6 +144,11 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Госуслуги и госфункции")
     @AllureId("28834")
     @Owner("Kozlov")
     @Layer("UI")
@@ -184,6 +203,11 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Главная страница")
     @Defect({"https://itpm.mos.ru/browse/CDP-1932"})
     @AllureId("28225")
     @Owner("Kozlov")
@@ -208,6 +232,11 @@ public class CdpTests extends Cdp2TestBase {
                 .compareActualCounterOfFavouriteActionsBlock();
     }
     @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
     @AllureId("28747")
     @Disabled
     @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
@@ -215,7 +244,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName(" Проверка функциональности раздела Возможности")
+    @DisplayName("Проверка функциональности раздела Возможности")
     @Description("Проверка отображения элементов интерфейса, работоспособности раздела, создание, запуск и редактирование возможности")
     void checkTheFunctionalityOfActionSection() {
         loginPage
@@ -360,6 +389,11 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка общей работоспособности платформы (Системный навигатор)")
+    @Modules("UI")
     @AllureId("28983")
     @Owner("Kozlov")
     @Layer("UI")
@@ -396,6 +430,11 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка общей работоспособности платформы (Системный навигатор)")
+    @Modules("UI")
     @AllureId("28980")
     @Owner("Kozlov")
     @Layer("UI")

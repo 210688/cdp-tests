@@ -796,6 +796,21 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем справочник с элементом справочника по идентификатору",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24445")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить полную информацию записи лога документа \"USER\"")
+    @Description("Проверить, что получаем полную информацию записи лога документа \"USER\"")
+    void getFullDocumentLogEntryInformation() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_LOG_ROW_ID_RESPONSE"));
+        Response response = UsersCountApiSteps.getFullDocumentLogEntryInformation(getDocumentValue("MDM_API_LOG_ROW_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа \"USER\"",
+                expectedResponse, response);
+    }
 }
 
 

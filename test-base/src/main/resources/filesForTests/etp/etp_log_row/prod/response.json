@@ -1,0 +1,26 @@
+{
+  "id": "66c5b140-2f72-4130-87f0-c22595371dd2",
+  "idDoc": "0001b3b3-9c43-42c8-a856-9b2a2d30dc2e",
+  "docType": "STATUS-FOR-PGU-STATE",
+  "userName": "serviceuser_rinrif",
+  "jsonNew": {
+    "id": "0001b3b3-9c43-42c8-a856-9b2a2d30dc2e",
+    "statusForPguState": {
+      "documentID": "0001b3b3-9c43-42c8-a856-9b2a2d30dc2e",
+      "statusForPguStateData": {
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><ns5:StatusForPGUV6_1 xmlns:ns5=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:ns4=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:ns3=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\"><ns5:docHeader><ns5:SERVICE>108201</ns5:SERVICE><ns5:DOC_ID>91812428-dabe-428d-805e-a073bfd46c79</ns5:DOC_ID><ns5:PSO_DATE>2024-01-29T16:40:25.312</ns5:PSO_DATE><ns5:ssoId>8af35355-dabc-4962-aa07-286b420baa8a</ns5:ssoId><ns5:SYSTEM>RINRIF_RV_RS</ns5:SYSTEM></ns5:docHeader><ns3:CoordinateStatusMessage><ns3:CoordinateStatusDataMessage><ns3:ResponseDate>2024-01-29T16:40:25.312</ns3:ResponseDate><ns3:PlanDate>2024-02-02T00:00:00</ns3:PlanDate><ns3:Status><ns3:StatusCode>1075</ns3:StatusCode><ns3:StatusTitle>Услуга оказана. Решение положительное</ns3:StatusTitle><ns3:StatusDate>2024-01-29T16:40:25.343</ns3:StatusDate></ns3:Status><ns3:Responsible><ns3:LastName>Автоматически</ns3:LastName><ns3:FirstName>Автоматически</ns3:FirstName><ns3:MiddleName>Автоматически</ns3:MiddleName><ns3:JobTitle>Автоматически</ns3:JobTitle></ns3:Responsible><ns3:Documents><ns3:ServiceDocument><ns3:DocKind><ns3:Code>77143</ns3:Code></ns3:DocKind><ns3:DocNumber>77-237000-019876-2021</ns3:DocNumber><ns3:DocDate>2024-01-29T00:00:00</ns3:DocDate><ns3:DocNotes/><ns3:DocFiles><ns3:CoordinateFileReference><ns3:Id>d9818c3d-46bb-4c3c-9724-fa8be26f7089</ns3:Id><ns3:FileName>019876_001.pdf</ns3:FileName><ns3:FileHash>RkVBQkU4MzMxRkE5OTMwNjU5OTY5ODJDQTNEMTg4MEEwN0EzNDFBMDZGRDY4NjkwQzA0MDM2QUMzN0UxRDlBNg==</ns3:FileHash></ns3:CoordinateFileReference></ns3:DocFiles></ns3:ServiceDocument></ns3:Documents><ns3:Note>По Вашему заявлению внесено исправление в Разрешение на строительство № 77-237000-019876-2021.&lt;br&gt;\nНапоминаем, что вашему проекту строительства и включенным в него объектам капитального строительства присвоены следующие уникальные идентификационные номера:&lt;br&gt;\nПроект строительства /: .&lt;br&gt;\nОбъект(ы) капитального строительства&lt;br&gt;\n&lt;br&gt;\nВы можете использовать их при получении услуг в сфере строительства для предзаполнения заявлений.</ns3:Note><ns3:ServiceNumber>0001-9000120-108201-00001904/24</ns3:ServiceNumber><ns3:Reason><ns3:Code>3</ns3:Code></ns3:Reason></ns3:CoordinateStatusDataMessage><ns3:Files><ns3:CoordinateFile><ns3:Id>d9818c3d-46bb-4c3c-9724-fa8be26f7089</ns3:Id><ns3:FileIdInStore>d9818c3d-46bb-4c3c-9724-fa8be26f7089</ns3:FileIdInStore><ns3:FileName>019876_001.pdf</ns3:FileName></ns3:CoordinateFile></ns3:Files></ns3:CoordinateStatusMessage></ns5:StatusForPGUV6_1>",
+        "delay": 60000,
+        "status": "Prepared",
+        "documentId": "3a8b5af2-c922-47eb-ae67-da33215f880a",
+        "multiplier": 4,
+        "maxAttempts": 5,
+        "documentType": "STATUS-FOR-PGU-V61",
+        "shouldMakeAttempt": true,
+        "currentAttemptNumber": 1
+      }
+    }
+  },
+  "md5New": "01a3b9aa9980bc7683203ac8a7d29a90",
+  "dateEdit": "2024-01-29T16:40:26.028",
+  "notes": "createStateForStatus"
+}
