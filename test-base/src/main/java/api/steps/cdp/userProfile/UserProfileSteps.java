@@ -731,6 +731,19 @@ public class UserProfileSteps {
                     .isNotNull();
         });
     }
+    public static Response getFullDetailsOfDocumentVirtualEntityLogEntryInUserprofile(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа в USERPROFILE", () -> {
+            String url = String.format("%s/%s/", USERPROFILE_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
 }
 
 
