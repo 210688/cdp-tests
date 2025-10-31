@@ -116,4 +116,17 @@ public class SmevApiSteps {
             return response;
         });
     }
+
+    public static Response obtainHistoryOfDocumentIssuanceRequestStatusesFromTheBasicRegister(String requestId, int httpStatusCode) {
+        return step("Получить историю статусов запроса на выдачу документов из Базового Регистра", () -> {
+            String url = String.format("%s/%s/", SMEV_REQUESTS_STATUS.getUrl(), requestId + "/status");
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
