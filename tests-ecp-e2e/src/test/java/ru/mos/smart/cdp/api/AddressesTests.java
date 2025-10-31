@@ -362,9 +362,10 @@ public class AddressesTests {
     void getTheBuildingDocument() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_RESPONSE"));
         Response response = AddressesSteps.getTheBuildingDocument("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
-        checkJsonEquality("Проверить, что получаем документ building",expectedResponse, response);
+        checkJsonEquality("Проверить, что получаем документ building", expectedResponse, response);
 
     }
+    @Test
     @AllureId("25011")
     @Owner("Gordienko")
     @Layer("api")
@@ -375,6 +376,17 @@ public class AddressesTests {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_LAND_ID_RESPONSE"));
         Response response = AddressesSteps.getLandDocument(getDocumentValue("ADDRESSES_LAND_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ LAND", expectedResponse, response);
+    }
+    @Test
+    @AllureId("24991")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа \"BUILDING\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"BUILDING\"")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding() {
+        Response response = AddressesSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding("BUILDING", SC_OK);
+        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(response);
     }
 }
 
