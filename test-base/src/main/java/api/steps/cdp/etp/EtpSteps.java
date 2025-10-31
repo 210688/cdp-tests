@@ -239,6 +239,20 @@ public class EtpSteps {
             return response;
         });
     }
+
+    public static Response getPageByPageDocumentsOfTheSpecifiedType(String anyDocumentTypeCode, String pageNum,
+                                                                    String pageSize, int httpStatusCode) {
+        return step("Получить постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"", () -> {
+            String url = String.format("%s%s/", ETP_CRUD_FETCH.getUrl(), anyDocumentTypeCode + "/pageNum/" + pageNum + "/pageSize/" + pageSize);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
             String url = String.format("%s%s/", ETP_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
@@ -251,7 +265,6 @@ public class EtpSteps {
             return response;
         });
     }
-
 
     public static void checkTheNumberOfDocumentsOfTheSpecifiedType(Response response) {
         step("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {

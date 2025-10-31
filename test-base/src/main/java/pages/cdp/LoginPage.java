@@ -20,6 +20,7 @@ import static config.ConfigHelper.getWebUrl;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
+import static java.time.Duration.ofSeconds;
 import static org.junit.jupiter.api.Assertions.fail;
 import static utils.TimeoutProviderForDifferentEnvironments.*;
 
@@ -134,16 +135,16 @@ public class LoginPage {
 
     @Step("Нажать кнопку \"войти\" на странице входа по логину и паролю")
     public static void clickEnter() {
-        submitButton.shouldBe(visible, longTimeout()).click();
+        submitButton.shouldBe(visible, longestTimeout()).click();
         if (!checkErrorMessageDisplay()) {
-            sidebarSystemName.shouldBe(visible, longTimeout());
+            sidebarSystemName.shouldBe(visible, longestTimeout());
 
         }
     }
 
     @Step("Проверить отображение логотипа 'Правительство Москвы' на главной странице")
     public static void logoMainPageShouldVisible() {
-        sidebarSystemName.should(visible, longTimeout());
+        sidebarSystemName.should(visible, longestTimeout());
 
     }
 

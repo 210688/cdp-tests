@@ -1,0 +1,17 @@
+{
+    "id": "0005d361-1ade-4c73-a701-bfe79800619c",
+    "statusForPguState": {
+      "documentID": "0005d361-1ade-4c73-a701-bfe79800619c",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><ns3:StatusForPGUV6_1 xmlns:ns2=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\" xmlns:ns3=\"http://pgu.reinform/status/v6.1\"><ns3:docHeader><ns3:SERVICE>100501</ns3:SERVICE><ns3:PSO_DATE>2025-06-10T11:42:03.549</ns3:PSO_DATE><ns3:SYSTEM>OASI_AGR_100501</ns3:SYSTEM></ns3:docHeader><ns2:CoordinateStatusMessage><ns2:CoordinateStatusDataMessage><ns2:ResponseDate>2025-06-10T11:42:03.634</ns2:ResponseDate><ns2:Status><ns2:StatusCode>103099</ns2:StatusCode><ns2:StatusTitle>Технический сбой</ns2:StatusTitle><ns2:StatusDate>2025-06-10T11:42:03.634</ns2:StatusDate></ns2:Status><ns2:Responsible><ns2:LastName>Автоматически</ns2:LastName><ns2:FirstName>Автоматически</ns2:FirstName><ns2:MiddleName>Автоматически</ns2:MiddleName><ns2:JobTitle>Автоматически</ns2:JobTitle></ns2:Responsible><ns2:Note>К сожалению, произошел технический сбой и заявление не может быть доставлено в ведомство. Просим вас отправить заявление повторно.</ns2:Note><ns2:ServiceNumber>0001-9300120-100501-00000232/25</ns2:ServiceNumber><ns2:Department xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/></ns2:CoordinateStatusDataMessage></ns2:CoordinateStatusMessage></ns3:StatusForPGUV6_1>",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "b0b35283-7b12-4e70-b67a-55fe34367d0f",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  }
