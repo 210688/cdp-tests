@@ -281,6 +281,39 @@ public class AccessTests {
         Response response = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeRequest("REQUEST", SC_OK);
         AccessSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequest(response);
     }
+
+    @Test
+    @AllureId("24596")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в access")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в access")
+    void getFullLogEntryInformationForDocumentVirtualEntityInAccess() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_LOG_ROW_RESPONSE"));
+        Response response = AccessSteps.getFullLogEntryInformationForDocumentVirtualEntityInAccess(getDocumentValue("ACCESS_LOG_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в access",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24615")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\"")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\"")
+    void getPageByPageDocumentsOfTheSpecifiedTypeRequest() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_FETCH_PAGE_NUM_RESPONSE"));
+        Response response = AccessSteps.getPageByPageDocumentsOfTheSpecifiedTypeRequest("REQUEST", "0", "16", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем постраничные документы заданного типа \"REQUEST\"",
+                expectedResponse,
+                response,
+                "folderId",
+                getDocumentValue("ACCESS_FOLDER_ID"));
+    }
 }
 
 

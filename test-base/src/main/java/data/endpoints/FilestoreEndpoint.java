@@ -10,8 +10,11 @@ public enum FilestoreEndpoint {
 
     FILESTORE_V2_ZIP_ZIP_FILES("filestore/v2/zip/zipFiles/"),
     FILESTORE_V2_FOLDER_CREATE_FOLDER("filestore/v2/folder/createFolder"),
+    FILESTORE_V2_FOLDER_FOLDER_BY("filestore/v2/folder/folderByName"),
     FILESTORE_V2_FOLDER_RENAME_FOLDER("filestore/v2/folder/renameFolder/"),
     FILESTORE_V1_ZIP_ZIP_PROCESS("filestore/v1/zip/zip/process/"),
+    FILESTORE_V2_FOLDER_FOLDER_CONTENT("filestore/v2/folder/folderContent/"),
+    FILESTORE_V2_FOLDER_FOLDER_INFO("filestore/v2/folder/folderInfo/"),
     FILESTORE_V2_FOLDER_MOVE_FOLDER("filestore/v2/folder/moveFolder/"),
     FILESTORE_V2_FOLDER_REMOVE("filestore/v2/folder/removeFolder/"),
     FILESTORE_V2_FILES_PARENT_FOLDER("filestore/v2/files/parentFolder/"),

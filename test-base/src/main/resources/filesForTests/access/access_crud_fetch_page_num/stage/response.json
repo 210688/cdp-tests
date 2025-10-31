@@ -1,0 +1,63 @@
+{
+    "folderId": "7b6e4a14-4381-468e-9a02-02bdc67553c6",
+    "id": "2f33c8b9-90c5-483d-950d-edf8f7c7694d",
+    "request": {
+      "documentId": "2f33c8b9-90c5-483d-950d-edf8f7c7694d",
+      "documentNumber": "9",
+      "documentDate": "2021-10-27",
+      "status": {
+        "code": "done",
+        "name": "Завершена"
+      },
+      "author": {
+        "login": "ivanov_ii",
+        "fio": "Иванов Иван Иванович",
+        "organization": "Кронверк Лаб",
+        "mail": "sl.zaytseva@gmail.com"
+      },
+      "extNumber": "12",
+      "files": [
+        "e8d3e6e3-6516-4536-bdfe-113fd9b39e73"
+      ],
+      "access": [
+        {
+          "users": [
+            {
+              "login": "zaytseva_sl",
+              "fio": "Зайцева Светлана Леонтьевна",
+              "organization": "ООО \"РЕИНФОРМ ИНТ.\"",
+              "mail": "sl.zaytseva@gmail.com"
+            }
+          ],
+          "roles": [
+            {
+              "code": "mr_edit",
+              "name": "Редактирование проекта Мой район"
+            }
+          ],
+          "check": true
+        },
+        {
+          "users": [
+            {
+              "login": "dorofeev_iuiu",
+              "fio": "Дорофеев Юрий Юрьевич",
+              "organization": "КАЗЕННОЕ ПРЕДПРИЯТИЕ ГОРОДА МОСКВЫ БОЛЬШАЯ СПОРТИВНАЯ АРЕНА ЛУЖНИКИ",
+              "mail": "szaytseva35@reinform.ru"
+            }
+          ],
+          "roles": [
+            {
+              "code": "oasi_agr_arch_expert",
+              "name": "Ответственный за назначение эксперта Управления АрхСовета"
+            },
+            {
+              "code": "oasi_agr_arch_request",
+              "name": "Ответственный за подготовку запроса в ДКН"
+            }
+          ],
+          "check": false
+        }
+      ]
+    }
+  }

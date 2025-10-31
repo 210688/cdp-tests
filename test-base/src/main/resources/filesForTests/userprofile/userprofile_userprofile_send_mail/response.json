@@ -1,0 +1,12 @@
+{
+  "usermail": [
+    {
+      "login": "prava_test_user",
+      "nomail": false
+    },
+    {
+      "login": "serviceuser_autotest",
+      "nomail": false
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "194b807c-26e0-4c7b-a6e1-0962bf6e7ff1",
+  "idDoc": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+  "docType": "BUILDING",
+  "userName": "serviceuser",
+  "jsonOld": {
+    "id": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "building": {
+      "use": "бойлерная,тепловой пункт",
+      "unom": "2117212",
+      "floor": 2,
+      "wearRate": 27,
+      "areaObject": 429,
+      "documentId": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+      "livingRoom": 0,
+      "wallMaterial": "кирпичные",
+      "livingApartment": 0,
+      "constructionYear": 1959
+    }
+  },
+  "md5Old": "c70ce2b4a093f0e5efa39799cae31ec8",
+  "jsonNew": {
+    "id": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+    "building": {
+      "use": "бойлерная,тепловой пункт",
+      "unom": "2117212",
+      "floor": 2,
+      "wearRate": 27,
+      "isDeleted": false,
+      "areaObject": 428,
+      "documentId": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+      "livingRoom": 0,
+      "documentDate": "2020-09-08",
+      "wallMaterial": "кирпичные",
+      "livingApartment": 0,
+      "constructionYear": 1959
+    }
+  },
+  "md5New": "4827bc59af95295dffa38b29078586bc",
+  "jsonPatch": [
+    {
+      "op": "add",
+      "path": "/building/documentDate",
+      "value": "2020-09-08"
+    },
+    {
+      "op": "add",
+      "path": "/building/isDeleted",
+      "value": false
+    },
+    {
+      "op": "replace",
+      "path": "/building/areaObject",
+      "value": 428
+    }
+  ],
+  "dateEdit": "2020-09-08T22:06:44.984",
+  "notes": "BuildingDocumentUpdater proccess"
+}

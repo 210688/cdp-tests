@@ -731,6 +731,44 @@ public class UserProfileSteps {
                     .isNotNull();
         });
     }
+    public static Response getFullDetailsOfDocumentVirtualEntityLogEntryInUserprofile(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа в USERPROFILE", () -> {
+            String url = String.format("%s/%s/", USERPROFILE_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getPageByPageDocumentsOfTheSpecifiedTypeUserprofile(String anyDocumentTypeCode, String pageNum,
+                                                                               String pageSize, int httpStatusCode) {
+        return step("Получить постраничные документы заданного типа \"USERPROFILE\"", () -> {
+            String url = String.format("%s/%s/", USERPROFILE_CRUD_FETCH.getUrl(), anyDocumentTypeCode + "/pageNum/" + pageNum + "/pageSize/" + pageSize);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getSignsOfNotificationSending(List<String> loginList, int httpStatusCode) {
+        return step("Получить признаки рассылки уведомлений на пользователей", () -> {
+            String url = String.format("%sloginList=%s", USERPROFILE_USERPROFILE_SEND_MAIL.getUrl(), String.join(",", loginList));
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
