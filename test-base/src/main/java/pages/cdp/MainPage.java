@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.time.Duration;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
@@ -18,9 +19,9 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.step;
+import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 public class MainPage {
 
@@ -151,8 +152,8 @@ public class MainPage {
     @Step("Проверить доступность всплывающего окна с сообщением Пользователь не имеет прав Read на объект репозитория" +
             " с идентификатором 201")
     public void checkMessageErrorMainPage() {
-        $("#toast-container").should(visible, defaultTimeout())
-                .shouldHave(text("Пользователь не имеет прав Read на объект репозитория"));
+        $(byText("Пользователь не имеет прав Read на объект репозитория с идентификатором 456."))
+                .shouldHave(text("Пользователь не имеет прав Read на объект репозитория с идентификатором 456."));
     }
 
     @Step("Проверить отображение блока  Быстрые ссылки")

@@ -263,12 +263,11 @@ public class AddressesTests {
     }
 
     @Test
-    @Flaky
     @AllureId("24967")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Получить документы по номерам БТИ")
     @Description("Проверить, что получаем документы по номерам БТИ")
     void obtainDocumentsByBtiNumbers() throws IOException {
@@ -385,12 +384,23 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
-    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности в addresses")
-    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в addresses")
+    @DisplayName("Получить полную информацию записи лога документа в addresses")
+    @Description("Проверить, что получаем полную информацию записи лога документа в addresses")
     void getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_LOG_ROW_ID_RESPONSE"));
         Response response = AddressesSteps.getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses(getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_OK);
-        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа виртуальной сущности в addresses", expectedResponse, response);
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в addresses",
+                expectedResponse, response);
     }
+    @Test
+    @AllureId("24991")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа \"BUILDING\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"BUILDING\"")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding() {
+        Response response = AddressesSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding("BUILDING", SC_OK);
+        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(response);    }
 }
 

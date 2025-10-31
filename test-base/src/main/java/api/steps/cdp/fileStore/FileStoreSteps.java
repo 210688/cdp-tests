@@ -962,6 +962,19 @@ public class FileStoreSteps {
         });
     }
 
+    public static Response getFolderByName(FolderName attributesFilestore, String systemCode, int httpStatusCode) {
+        return step("Получить папку по имени \"AUTOTEST\"", () -> {
+            String url = format("%s?systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_BY.getUrl(), systemCode);
+            Response response = givenServiceUser()
+                    .body(attributesFilestore)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response getInformationAboutTheArchivingProcess(String name, String systemCode, int httpStatusCode) {
         return step("Получить информацию процессе архивирования", () -> {
             String url = format("%s/%s?systemCode=%s", FILESTORE_V1_ZIP_ZIP_PROCESS.getUrl(), name, systemCode);
@@ -974,8 +987,9 @@ public class FileStoreSteps {
             return response;
         });
     }
+
     public static Response getTheContentsOfFolder(String folderId, String systemCode, int httpStatusCode) {
-        return step("Получить содержимое папки (файлы и папки на верхнем уровне)", () -> {
+        return step("Получить содержимое папки \"AUTOTEST\"(файлы и папки на верхнем уровне)", () -> {
             String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_CONTENT.getUrl(), folderId, systemCode);
             Response response = givenServiceUser()
                     .get(url)
@@ -986,11 +1000,17 @@ public class FileStoreSteps {
             return response;
         });
     }
+<<<<<<< HEAD
 
     public static Response getTheContentsOfFolderFilesAndFolders(String depth, String folderId, String systemCode, int httpStatusCode) {
         return step("Получить содержимое папки (файлы и папки, рекурсивно на заданную глубину дерева подпапок)", () -> {
             String url = format("%s/%s/?depth=%s&onlyVisible=true&systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_CONTENT.getUrl(),
                     folderId, depth, systemCode);
+=======
+    public static Response getFolderDescription(String folderId, String systemCode, int httpStatusCode) {
+        return step("Получить описание папки \"AUTOTEST\"", () -> {
+            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_INFO.getUrl(), folderId, systemCode);
+>>>>>>> 09b24f7c8db8086caa5c7b02e78f7c1549c7a093
             Response response = givenServiceUser()
                     .get(url)
                     .then()

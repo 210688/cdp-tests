@@ -86,7 +86,7 @@ public class FileStoreTest {
     @AllureId("20280")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("flaky")})
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Создать новый файл в папке")
     @Description("Проверить, что при отправке запроса в ответ приходят аттрибуты файла, 'id', 'имя' и 'размер'")
     void createFileInFolder() {
@@ -638,6 +638,23 @@ public class FileStoreTest {
     }
 
     @Test
+    @AllureId("24308")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить папку по имени \"AUTOTEST\"")
+    @Description("Проверить, что получаем папку по имени \"AUTOTEST\"")
+    void getFolderByName() throws IOException {
+        FolderName folderName = new FolderName()
+                .setFolderName("ok")
+                .setParentFolderId(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_BY_ID"));
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_BY_RESPONSE"));
+        Response response = FileStoreSteps.getFolderByName(folderName, "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что получаем папку по имени \"AUTOTEST\"",
+                expectedResponse, response);
+    }
+
+    @Test
     @AllureId("24323")
     @Owner("Gordienko")
     @Layer("api")
@@ -657,15 +674,16 @@ public class FileStoreTest {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Получить содержимое папки (файлы и папки на верхнем уровне)")
-    @Description("Проверить, что в получаем содержимое папки (файлы и папки на верхнем уровне)")
+    @DisplayName("Получить содержимое папки \"AUTOTEST\" (файлы и папки на верхнем уровне)")
+    @Description("Проверить, что в получаем содержимое папки \"AUTOTEST\"(файлы и папки на верхнем уровне)")
     void getTheContentsOfFolder() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE"));
         Response response = FileStoreSteps.getTheContentsOfFolder(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), "AUTOTEST", SC_OK);
-        checkJsonEquality("Проверить, что в получаем содержимое папки (файлы и папки на верхнем уровне)",
+        checkJsonEquality("Проверить, что в получаем содержимое папки \"AUTOTEST\"(файлы и папки на верхнем уровне)",
                 expectedResponse, response);
     }
 
+<<<<<<< HEAD
     @Test
     @AllureId("24309")
     @Owner("Gordienko")
@@ -682,5 +700,23 @@ public class FileStoreTest {
 
     }
 }
+=======
+        @Test
+        @AllureId("24312")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+        @DisplayName("Получить описание папки \"AUTOTEST\"")
+        @Description("Проверить, что в получаем описание папки \"AUTOTEST\"")
+        void getFolderDescription () throws IOException {
+            String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE"));
+            Response response = FileStoreSteps.getFolderDescription(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"),
+                    "AUTOTEST", SC_OK);
+            checkJsonEquality("Проверить, что в получаем описание папки \"AUTOTEST\"",
+            expectedResponse, response);
+        }
+    }
+
+>>>>>>> 09b24f7c8db8086caa5c7b02e78f7c1549c7a093
 
 

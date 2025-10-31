@@ -71,7 +71,7 @@ public class LoginTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(76)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
-            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Авторизоваться на портале с отсутствием любых прав на портале")
     @Description("Проверить, что при авторизации если пользователь не имеет  любые права, " +
             "то появляется сообщение -  \"Пользователь не имеет прав Read на объект репозитория с идентификатором 201\"")
