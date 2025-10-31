@@ -772,13 +772,12 @@ public class MdmTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("mdm")})
-    @DisplayName("Получить полную информацию записи лога документа (включая состояние документа до и после внесения изменений)")
-    @Description("Проверить, что получаем полную информацию записи лога документа (включая состояние документа до и после внесения изменений)")
+    @DisplayName("Получить полную информацию записи лога документа \"USER\"")
+    @Description("Проверить, что получаем полную информацию записи лога документа \"USER\"")
     void getFullDocumentLogEntryInformation() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_LOG_ROW_ID_RESPONSE"));
         Response response = UsersCountApiSteps.getFullDocumentLogEntryInformation(getDocumentValue("MDM_API_LOG_ROW_ID"), SC_OK);
-        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа" +
-                        " (включая состояние документа до и после внесения изменений)",
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа \"USER\"",
                 expectedResponse, response);
     }
 }

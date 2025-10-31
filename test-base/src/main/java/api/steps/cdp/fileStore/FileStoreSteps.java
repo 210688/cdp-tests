@@ -987,8 +987,9 @@ public class FileStoreSteps {
             return response;
         });
     }
+
     public static Response getTheContentsOfFolder(String folderId, String systemCode, int httpStatusCode) {
-        return step("Получить содержимое папки (файлы и папки на верхнем уровне)", () -> {
+        return step("Получить содержимое папки \"AUTOTEST\"(файлы и папки на верхнем уровне)", () -> {
             String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_CONTENT.getUrl(), folderId, systemCode);
             Response response = givenServiceUser()
                     .get(url)
@@ -999,6 +1000,17 @@ public class FileStoreSteps {
             return response;
         });
     }
-
+    public static Response getFolderDescription(String folderId, String systemCode, int httpStatusCode) {
+        return step("Получить описание папки \"AUTOTEST\"", () -> {
+            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_INFO.getUrl(), folderId, systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
