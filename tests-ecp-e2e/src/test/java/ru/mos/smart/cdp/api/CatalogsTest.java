@@ -62,7 +62,6 @@ public class CatalogsTest {
         verifyThatTheRunningAutomaticProcessOfPublishingCatalogDataInOdpsIsDisplayed(expectedResponse, response);
     }
 
-    //application.url=http://smart.stage-dc-cloud2.passport.local
     @Test
     @Comment("На проде нельзя запускать бизнес-процесс")
     @AllureId("24793")
