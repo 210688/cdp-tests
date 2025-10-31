@@ -235,12 +235,12 @@ public class EtpTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
-    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности в ETP")
-    @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности")
+    @DisplayName("Получить полную информацию записи лога документа в ETP")
+    @Description("Проверить, что получаем полную информацию записи лога документа в ETP")
     void getFullLogEntryInformationForDocumentVirtualEntity() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ETP_LOG_ROW_ID_RESPONSE"));
         Response response = EtpSteps.getFullLogEntryInformationForDocumentVirtualEntity(getDocumentValue("ETP_LOG_ROW_ID"), SC_OK);
-        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности",
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в ETP",
                 expectedResponse, response);
     }
 
@@ -259,6 +259,7 @@ public class EtpTests {
                 response,
                 "id",
                 getDocumentValue("ETP_CRUD_FETCH_PAGESIZE_ID"));
+<<<<<<< HEAD
     }
         @Test
         @AllureId("24111")
@@ -272,3 +273,22 @@ public class EtpTests {
             EtpSteps.checkTheNumberOfDocumentsOfTheSpecifiedType(response);
         }
     }
+=======
+
+    }
+
+    @Test
+    @AllureId("24111")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61() {
+        Response response = EtpSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61("STATUS-FOR-PGU-V61", SC_OK);
+        EtpSteps.checkTheNumberOfDocumentsOfTheSpecifiedType(response);
+    }
+}
+
+
+>>>>>>> 09b24f7c8db8086caa5c7b02e78f7c1549c7a093

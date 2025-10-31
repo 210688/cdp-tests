@@ -806,7 +806,7 @@ public class UsersCountApiSteps {
     }
 
     public static Response getFullDocumentLogEntryInformation(String logId, int httpStatusCode){
-        return step("Получить полную информацию записи лога документа (включая состояние документа до и после внесения изменений)", () -> {
+        return step("Получить полную информацию записи лога документа \"USER\"", () -> {
             String url = String.format("%s/%s/", MDM_API_LOG_ROW.getUrl(), logId);
             Response response = givenServiceUser()
                     .get(url)

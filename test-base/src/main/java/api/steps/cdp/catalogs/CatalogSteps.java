@@ -910,7 +910,7 @@ public class CatalogSteps {
 
 
     public static Response getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs(String logId, int httpStatusCode) {
-        return step("Получить полную информацию записи лога документа виртуальной сущности в catalogs", () -> {
+        return step("Получить полную информацию записи лога документа в catalogs", () -> {
             String url = String.format("%s/%s/", CATALOGS_LOG_ROW.getUrl(), logId);
             Response response = givenServiceUser()
                     .get(url)
@@ -931,6 +931,28 @@ public class CatalogSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static Response getTheNumberOfRecordsInTemporaryDirectoryByItsCodeAndDataSource
+            (String catalogCode, String sourceCode, String statuses, int httpStatusCode) {
+        return step("Получить количество записей временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации", () -> {
+            String url = String.format("%s/%s/%s/%s/", CATALOGS_DATA_BUFF_CATALOG_COUNT.getUrl(), sourceCode, catalogCode, statuses);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeGetTheNumberOfRecordsOfTheTemporaryDirectoryByItsCodeAndDataSource(Response response) {
+        step("Проверить, что получаем количество записей временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации", () -> {
+            Assertions.assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
         });
     }
 }

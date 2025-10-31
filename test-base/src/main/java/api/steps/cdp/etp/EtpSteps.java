@@ -228,9 +228,8 @@ public class EtpSteps {
         });
     }
 
-
     public static Response getFullLogEntryInformationForDocumentVirtualEntity(String logId, int httpStatusCode) {
-        return step("Получить полную информацию записи лога документа/виртуальной сущности в ETP", () -> {
+        return step("Получить полную информацию записи лога документа в ETP", () -> {
             String url = String.format("%s%s/", ETP_LOG_ROW.getUrl(), logId);
             Response response = givenServiceUser()
                     .get(url)
@@ -241,6 +240,7 @@ public class EtpSteps {
             return response;
         });
     }
+
     public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
             String url = String.format("%s%s/", ETP_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
@@ -253,7 +253,6 @@ public class EtpSteps {
             return response;
         });
     }
-
 
     public static Response getPageByPageDocumentsOfTheSpecifiedType(String anyDocumentTypeCode, String pageNum,
                                                                     String pageSize, int httpStatusCode) {
@@ -268,6 +267,8 @@ public class EtpSteps {
             return response;
         });
     }
+
+
     public static void checkTheNumberOfDocumentsOfTheSpecifiedType(Response response) {
         step("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
             Assertions.assertThat(response)

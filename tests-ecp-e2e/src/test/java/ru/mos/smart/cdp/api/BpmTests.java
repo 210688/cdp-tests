@@ -239,7 +239,8 @@ public class BpmTests {
     }
 
     @Test
-    @AllureId("23858")    @Owner("Gordienko")
+    @AllureId("23858")
+    @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
             @Tag("platform")})
@@ -282,6 +283,7 @@ public class BpmTests {
         checkJsonEquality("Проверить, что получаем описание пользовательских задач БП по идентификатору",
                 expectedResponse, response);
     }
+
     @Test
     @AllureId("23858")
     @Owner("Gordienko")
@@ -313,6 +315,13 @@ public class BpmTests {
 
     @Test
     @AllureId("24192")
+<<<<<<< HEAD
+=======
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+>>>>>>> 09b24f7c8db8086caa5c7b02e78f7c1549c7a093
     @DisplayName("Получить описание задач последней версии БП по ключу \"sysreg_Libs\"")
     @Description("Проверить, что получаем описание задач последней версии БП по ключу \"sysreg_Libs\"")
     void getTheTaskDescriptionForTheLatestVersionOfTheBpUsing() throws IOException {
@@ -329,18 +338,21 @@ public class BpmTests {
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
             @Tag("platform")})
     @DisplayName("Получить последнюю версию БП по ключу и идентификатору загрузки")
-    @Description("Проверить, что получаем последнюю версию БП по ключу и идентификатору загрузки")
+    @Description("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"")
     void getTheLatestVersionOfBpByKeyAndDownloadId() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE"));
         Response response = BpmApiSteps.getTheLatestVersionOfBpByKeyAndDownloadId(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_ID"),
                 getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO"), SC_OK);
-        checkJsonEquality("Проверить, что получаем последнюю версию БП по ключу и идентификатору загрузки",
+        checkJsonEquality("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"",
                 expectedResponse, response);
     }
 }
 
+<<<<<<< HEAD
 
 
 
 
 
+=======
+>>>>>>> 09b24f7c8db8086caa5c7b02e78f7c1549c7a093
