@@ -483,6 +483,18 @@ public class AddressesSteps {
         });
     }
 
+    public static Response getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses(String logId , int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа в addresses", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить количество документов заданного типа \"BUILDING\"", () -> {
             String url = String.format("%s/%s/", ADDRESSES_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
@@ -495,7 +507,6 @@ public class AddressesSteps {
             return response;
         });
     }
-
     public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(Response response) {
         step("Проверить, что получаем количество документов заданного типа \"BUILDING\"", () -> {
             Assertions.assertThat(response)

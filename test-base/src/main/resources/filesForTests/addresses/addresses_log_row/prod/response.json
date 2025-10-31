@@ -1,0 +1,20 @@
+{
+  "id": "e596fbc4-feb7-46e3-9013-e878dc45feca",
+  "idDoc": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+  "docType": "BUILDING",
+  "userName": "ivanov_ii",
+  "jsonNew": {
+    "building": {
+      "use": "бойлерная,тепловой пункт",
+      "unom": "2117212",
+      "floor": "2",
+      "wearRate": "27",
+      "areaObject": "429",
+      "documentId": "765bef38-49af-4d19-8dc8-4af2ffb69d9e",
+      "wallMaterial": "кирпичные",
+      "constructionYear": "1959"
+    }
+  },
+  "md5New": "5b1c640e24d448ff18283b17a051f558",
+  "dateEdit": "2019-03-15T01:49:24.23"
+}

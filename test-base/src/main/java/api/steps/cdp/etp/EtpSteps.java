@@ -227,9 +227,23 @@ public class EtpSteps {
             return response;
         });
     }
+
     public static Response getFullLogEntryInformationForDocumentVirtualEntity(String logId, int httpStatusCode) {
         return step("Получить полную информацию записи лога документа в ETP", () -> {
             String url = String.format("%s%s/", ETP_LOG_ROW.getUrl(), logId);
+
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
+            String url = String.format("%s%s/", ETP_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -244,18 +258,6 @@ public class EtpSteps {
                                                                     String pageSize, int httpStatusCode) {
         return step("Получить постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"", () -> {
             String url = String.format("%s%s/", ETP_CRUD_FETCH.getUrl(), anyDocumentTypeCode + "/pageNum/" + pageNum + "/pageSize/" + pageSize);
-            Response response = givenServiceUser()
-                    .get(url)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
-    public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61(String anyDocumentTypeCode, int httpStatusCode) {
-        return step("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
-            String url = String.format("%s%s/", ETP_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
             Response response = givenServiceUser()
                     .get(url)
                     .then()

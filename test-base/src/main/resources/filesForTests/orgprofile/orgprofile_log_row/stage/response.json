@@ -1,0 +1,32 @@
+{
+  "id": "200ae5f7-6c21-4330-b68f-254ea18ab702",
+  "idDoc": "de672b01-a8b4-4386-82be-d81342f59244",
+  "docType": "ORGPROFILE",
+  "userName": "serviceuser_autotest",
+  "jsonOld": {
+    "id": "de672b01-a8b4-4386-82be-d81342f59244",
+    "orgprofile": {
+      "code": "PREFEKTURA_SEVERO-VOSTOCHNOGO_ADMINISTRATIVNOGO_OKRUGA_GORODA_MOSKVY",
+      "documentId": "de672b01-a8b4-4386-82be-d81342f59244",
+      "parentCode": "123"
+    }
+  },
+  "md5Old": "95877bfd928f95b989a496301e56f8c8",
+  "jsonNew": {
+    "id": "de672b01-a8b4-4386-82be-d81342f59244",
+    "orgprofile": {
+      "code": "PREFEKTURA_SEVERO-VOSTOCHNOGO_ADMINISTRATIVNOGO_OKRUGA_GORODA_MOSKVY",
+      "documentId": "de672b01-a8b4-4386-82be-d81342f59244",
+      "parentCode": "AO_AEREKO!"
+    }
+  },
+  "md5New": "50f96d8c8b40b9db90d1ec7f3fa31f3f",
+  "jsonPatch": [
+    {
+      "op": "replace",
+      "path": "/orgprofile/parentCode",
+      "value": "AO_AEREKO!"
+    }
+  ],
+  "dateEdit": "2025-01-23T15:15:13.17"
+}

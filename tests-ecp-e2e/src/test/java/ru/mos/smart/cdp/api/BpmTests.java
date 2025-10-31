@@ -239,7 +239,8 @@ public class BpmTests {
     }
 
     @Test
-    @AllureId("23858")    @Owner("Gordienko")
+    @AllureId("23858")
+    @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
             @Tag("platform")})
@@ -282,6 +283,7 @@ public class BpmTests {
         checkJsonEquality("Проверить, что получаем описание пользовательских задач БП по идентификатору",
                 expectedResponse, response);
     }
+
     @Test
     @AllureId("23858")
     @Owner("Gordienko")
@@ -313,6 +315,10 @@ public class BpmTests {
 
     @Test
     @AllureId("24192")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
     @DisplayName("Получить описание задач последней версии БП по ключу \"sysreg_Libs\"")
     @Description("Проверить, что получаем описание задач последней версии БП по ключу \"sysreg_Libs\"")
     void getTheTaskDescriptionForTheLatestVersionOfTheBpUsing() throws IOException {
@@ -338,3 +344,4 @@ public class BpmTests {
                 expectedResponse, response);
     }
 }
+

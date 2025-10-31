@@ -1,0 +1,16 @@
+{
+  "id": "90f1d5e7-331e-43eb-aba2-be6ec6fa2b17",
+  "idDoc": "5603d1a5-70f5-4283-8d6a-2ee25f2a85cb",
+  "docType": "ORGPROFILE",
+  "userName": "gavrilyuk_ad",
+  "jsonNew": {
+    "id": "5603d1a5-70f5-4283-8d6a-2ee25f2a85cb",
+    "orgprofile": {
+      "code": "KOMITET_GOSUDARSTVENNOGO_STROITEL'NOGO_NADZORA_GORODA_MOSKVY",
+      "documentId": "5603d1a5-70f5-4283-8d6a-2ee25f2a85cb",
+      "parentCode": "KOMITET_GOSUDARSTVENNYKH_USLUG_GORODA_MOSKVY"
+    }
+  },
+  "md5New": "4d1cf71841c44c0c1188cf39ce3373f3",
+  "dateEdit": "2025-10-01T13:13:39.371"
+}
