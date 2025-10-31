@@ -970,6 +970,35 @@ public class CatalogsTest {
     void getGeometriesByDocument() {
         CatalogSteps.getGeometriesByDocument("!", SC_NOT_FOUND);
     }
+
+    @Test
+    @AllureId("24672")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить количество записей временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации")
+    @Description("Проверить, что получаем количество записей временного каталога по его коду \"106443\" и источнику данных \"EHD\"," +
+            " отфильтрованных по статусам публикации")
+    void getTheNumberOfRecordsInTemporaryDirectoryByItsCodeAndDataSourceFilteredByPublicationStatuses() {
+        Response response = CatalogSteps.getTheNumberOfRecordsInTemporaryDirectoryByItsCodeAndDataSource
+                (getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_CODE"),
+                        getDocumentValue("CATALOGS_DATA_BUFF_SOURCE_CODE"), "TRUE", SC_OK);
+        CatalogSteps.verifyThatWeGetTheNumberOfRecordsOfTheTemporaryDirectoryByItsCodeAndDataSource(response);
+    }
+        @Test
+        @AllureId("24797")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+                @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить информацию реестра по процессам публикации данных каталога")
+    @Description("Проверить, что получаем информацию реестра по процессам публикации данных каталога")
+    void getInformationOnPublishingProcesses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_PUBLISH_RESPONSE"));
+        Response response = CatalogSteps.getInformationOnPublishingProcesses(getDocumentValue("CATALOGS_PUBLISH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем информацию реестра по процессам публикации данных каталога", expectedResponse, response);
+    }
 }
 
 
