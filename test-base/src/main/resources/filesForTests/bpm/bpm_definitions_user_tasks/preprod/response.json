@@ -1,0 +1,54 @@
+[
+  {
+    "type": "UserTaskDefinition",
+    "id": "coordinateUserPermissions",
+    "name": "Согласовать права доступа",
+    "documentation": null,
+    "skipExpression": null,
+    "multiInstance": null,
+    "taskListeners": [
+      {
+        "eventName": "create",
+        "className": "org.activiti.engine.impl.bpmn.listener.ScriptTaskListener"
+      }
+    ],
+    "formKey": "coordinateUserPermissions",
+    "assignee": null,
+    "candidateUsers": null,
+    "candidateGroups": "${ResponsibleVar}",
+    "dueDate": "P3D",
+    "boundaryTimerEventDuration": null,
+    "formProperties": [
+      {
+        "id": "IsApproved",
+        "name": "Согласовано",
+        "type": "boolean",
+        "variable": "IsApproved",
+        "values": [],
+        "defaultValue": null,
+        "required": true
+      }
+    ]
+  },
+  {
+    "type": "UserTaskDefinition",
+    "id": "setUserPermissions",
+    "name": "Установить права доступа",
+    "documentation": null,
+    "skipExpression": null,
+    "multiInstance": null,
+    "taskListeners": [
+      {
+        "eventName": "create",
+        "className": "org.activiti.engine.impl.bpmn.listener.ScriptTaskListener"
+      }
+    ],
+    "formKey": "setUserPermissions",
+    "assignee": null,
+    "candidateUsers": null,
+    "candidateGroups": "USER_TECHSUPPORT",
+    "dueDate": "P3D",
+    "boundaryTimerEventDuration": null,
+    "formProperties": []
+  }
+]

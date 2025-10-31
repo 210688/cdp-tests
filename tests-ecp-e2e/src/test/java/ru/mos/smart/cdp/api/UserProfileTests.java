@@ -459,12 +459,12 @@ public class UserProfileTests {
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
             @Tag("platform")})
-    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности в USERPROFILE")
-    @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности в USERPROFILE")
+    @DisplayName("Получить полную информацию записи лога документа в USERPROFILE")
+    @Description("Проверить, что получаем полную информацию записи лога документа в USERPROFILE")
     void getFullDetailsOfDocumentVirtualEntityLogEntryInUserprofile() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_LOG_ROW_RESPONSE"));
         Response response = UserProfileSteps.getFullDetailsOfDocumentVirtualEntityLogEntryInUserprofile(getDocumentValue("USERPROFILE_LOG_DOC_ID"), SC_OK);
-        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности в USERPROFILE",
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в USERPROFILE",
                 expectedResponse, response);
     }
 }

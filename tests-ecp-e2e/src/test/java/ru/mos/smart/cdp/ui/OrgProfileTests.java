@@ -27,7 +27,7 @@ public class OrgProfileTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(35)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Ввод спец. символов в фильтр \"Название\"")
     @Description("Проверить, что при вводе спец. символов в фильтр \"Название\" отображается пустая страница возможностей ")
     void searchForOpportunitiesByNameThroughSpecialSymbols() {
@@ -49,7 +49,7 @@ public class OrgProfileTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(36)
     @Tags({@Tag("negative"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ui"), @Tag("cdp"), @Tag("orgprofile"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Ввод латинских букв в фильтр \"Название\" ")
     @Description("Проверить, что при вводе латинских букв в фильтр \"Название\" отображается пустая страница возможностей")
     void executeByNameToSearchForOpportunitiesUsingTheLatinAlphabet() {
