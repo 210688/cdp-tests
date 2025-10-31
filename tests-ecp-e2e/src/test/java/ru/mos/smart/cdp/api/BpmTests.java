@@ -315,13 +315,10 @@ public class BpmTests {
 
     @Test
     @AllureId("24192")
-<<<<<<< HEAD
-=======
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
             @Tag("platform")})
->>>>>>> 09b24f7c8db8086caa5c7b02e78f7c1549c7a093
     @DisplayName("Получить описание задач последней версии БП по ключу \"sysreg_Libs\"")
     @Description("Проверить, что получаем описание задач последней версии БП по ключу \"sysreg_Libs\"")
     void getTheTaskDescriptionForTheLatestVersionOfTheBpUsing() throws IOException {
@@ -348,11 +345,9 @@ public class BpmTests {
     }
 }
 
-<<<<<<< HEAD
 
 
 
 
 
-=======
->>>>>>> 09b24f7c8db8086caa5c7b02e78f7c1549c7a093
+

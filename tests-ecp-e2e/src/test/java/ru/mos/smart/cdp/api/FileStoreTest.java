@@ -682,8 +682,6 @@ public class FileStoreTest {
         checkJsonEquality("Проверить, что в получаем содержимое папки \"AUTOTEST\"(файлы и папки на верхнем уровне)",
                 expectedResponse, response);
     }
-
-<<<<<<< HEAD
     @Test
     @AllureId("24309")
     @Owner("Gordienko")
@@ -699,8 +697,6 @@ public class FileStoreTest {
                         " рекурсивно на заданную глубину дерева подпапок)", expectedResponse, response);
 
     }
-}
-=======
         @Test
         @AllureId("24312")
         @Owner("Gordienko")
@@ -716,7 +712,7 @@ public class FileStoreTest {
             expectedResponse, response);
         }
     }
->>>>>>> 09b24f7c8db8086caa5c7b02e78f7c1549c7a093
+
 
 
 
