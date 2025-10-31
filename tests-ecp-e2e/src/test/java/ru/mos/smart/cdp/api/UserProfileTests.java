@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.Arrays;
 
 import static api.steps.cdp.userProfile.UserProfileSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -465,6 +466,40 @@ public class UserProfileTests {
         String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_LOG_ROW_RESPONSE"));
         Response response = UserProfileSteps.getFullDetailsOfDocumentVirtualEntityLogEntryInUserprofile(getDocumentValue("USERPROFILE_LOG_DOC_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в USERPROFILE",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24550")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"USERPROFILE\"")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"USERPROFILE\"")
+    void getPageByPageDocumentsOfTheSpecifiedTypeUserprofile() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_CRUD_FETCH_ID_SIZE_RESPONSE"));
+        Response response = UserProfileSteps.getPageByPageDocumentsOfTheSpecifiedTypeUserprofile("USERPROFILE",
+                "1", "16", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем постраничные документы заданного типа \"USERPROFILE\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("USERPROFILE_CRUD_FETCH_ID_SIZE"));
+    }
+
+    @Test
+    @AllureId("24567")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("cdp"), @Tag("userprofile"),
+            @Tag("platform")})
+    @DisplayName("Получить признаки рассылки уведомлений на пользователей")
+    @Description("Проверить, что получаем признаки рассылки уведомлений на пользователей \"prava_test_user\", \"serviceuser_autotest\"")
+    void getSignsOfNotificationSending() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USERPROFILE_USERPROFILE_SEND_MAIL_RESPONSE"));
+        Response response = UserProfileSteps.getSignsOfNotificationSending(Arrays.asList("prava_test_user", "serviceuser_autotest"), SC_OK);
+        checkJsonEquality("Проверить, что получаем признаки рассылки уведомлений на пользователей \"prava_test_user\", \"serviceuser_autotest\"",
                 expectedResponse, response);
     }
 }

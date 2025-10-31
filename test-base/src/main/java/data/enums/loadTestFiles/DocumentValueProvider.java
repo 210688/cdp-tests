@@ -483,10 +483,14 @@ public class DocumentValueProvider {
         stageValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/stage/response.json");
         stageValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "0005d361-1ade-4c73-a701-bfe79800619c");
         stageValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE", "filesForTests/filestore/filestore_v2_folder_content/stage/response.json");
+        stageValues.put("MDM_API_LOG_ROW_ID", "d4fb4623-317c-4247-aac1-8796e6faca84");
+        stageValues.put("MDM_API_LOG_ROW_ID_RESPONSE", "filesForTests/mdm/mdm_api_log_row/stage/response.json");
+        stageValues.put("USERPROFILE_CRUD_FETCH_ID_SIZE_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch_size/stage/response.json");
+        stageValues.put("USERPROFILE_CRUD_FETCH_ID_SIZE", "00642322-1679-4ad6-9dd3-6c2f4e934fb1");
+        stageValues.put("USERPROFILE_USERPROFILE_SEND_MAIL_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_send_mail/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/stage/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         stageValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
-
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -951,6 +955,11 @@ public class DocumentValueProvider {
         preProdValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/preprod/response.json");
         preProdValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "00085290-f681-4229-92ea-862c6445f3ca");
         preProdValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE", "filesForTests/filestore/filestore_v2_folder_content/preprod/response.json");
+        preProdValues.put("MDM_API_LOG_ROW_ID", "100dfc26-5b68-4016-ae1e-4669547c1694");
+        preProdValues.put("MDM_API_LOG_ROW_ID_RESPONSE", "filesForTests/mdm/mdm_api_log_row/preprod/response.json");
+        preProdValues.put("USERPROFILE_CRUD_FETCH_ID_SIZE", "009e933a-2f5a-40d1-8a52-981b529a3f6d");
+        preProdValues.put("USERPROFILE_CRUD_FETCH_ID_SIZE_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch_size/preprod/response.json");
+        preProdValues.put("USERPROFILE_USERPROFILE_SEND_MAIL_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_send_mail/response.json");
         preProdValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/preprod/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         preProdValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
@@ -1380,9 +1389,15 @@ public class DocumentValueProvider {
         prodValues.put("ETP_CRUD_FETCH_PAGESIZE_RESPONSE", "filesForTests/etp/etp_crud_fetch_pageNum/prod/response.json");
         prodValues.put("ETP_CRUD_FETCH_PAGESIZE_ID", "0001902c-563c-468b-b694-e34e7c988fd8");
         prodValues.put("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE", "filesForTests/filestore/filestore_v2_folder_content/prod/response.json");
+        prodValues.put("MDM_API_LOG_ROW_ID", "3d9b5474-5dd7-4702-86b3-58a388dd3f77");
+        prodValues.put("MDM_API_LOG_ROW_ID_RESPONSE", "filesForTests/mdm/mdm_api_log_row/prod/response.json");
+        prodValues.put("USERPROFILE_CRUD_FETCH_ID_SIZE_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch_size/prod/response.json");
+        prodValues.put("USERPROFILE_CRUD_FETCH_ID_SIZE", "00239ca5-0e2f-449c-9d7e-ee0cd2b43316");
+        prodValues.put("USERPROFILE_USERPROFILE_SEND_MAIL_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_send_mail/response.json");
         prodValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/prod/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "106443");
         prodValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "EHD");
+
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
