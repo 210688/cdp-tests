@@ -488,6 +488,14 @@ public class DocumentValueProvider {
         stageValues.put("USERPROFILE_CRUD_FETCH_ID_SIZE_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch_size/stage/response.json");
         stageValues.put("USERPROFILE_CRUD_FETCH_ID_SIZE", "00642322-1679-4ad6-9dd3-6c2f4e934fb1");
         stageValues.put("USERPROFILE_USERPROFILE_SEND_MAIL_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_send_mail/response.json");
+        stageValues.put("ACCESS_LOG_ROW_RESPONSE", "filesForTests/access/access_log_row/stage/response.json");
+        stageValues.put("ACCESS_CRUD_FETCH_PAGE_NUM_RESPONSE", "filesForTests/access/access_crud_fetch_page_num/stage/response.json");
+        stageValues.put("ACCESS_FOLDER_ID", "7b6e4a14-4381-468e-9a02-02bdc67553c6");
+        stageValues.put("CATALOGS_LOG_ROW_ID", "84d6ca6d-6cc5-4817-ad0d-708508888107");
+        stageValues.put("CATALOGS_LOG_ROW_ID_RESPONSE", "filesForTests/catalogs/catalogs_log_row/stage/response.json");
+        stageValues.put("ORGPROFILE_LOG_ID_RESPONSE", "filesForTests/orgprofile/orgprofile_log_row/stage/response.json");
+        stageValues.put("ADDRESSES_LOG_ROW_ID", "f9de6a0c-388e-4ba6-ba88-c6d1a60238dc");
+        stageValues.put("ADDRESSES_LOG_ROW_ID_RESPONSE", "filesForTests/addresses/addresses_log_row/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/stage/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         stageValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
@@ -960,6 +968,14 @@ public class DocumentValueProvider {
         preProdValues.put("USERPROFILE_CRUD_FETCH_ID_SIZE", "009e933a-2f5a-40d1-8a52-981b529a3f6d");
         preProdValues.put("USERPROFILE_CRUD_FETCH_ID_SIZE_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch_size/preprod/response.json");
         preProdValues.put("USERPROFILE_USERPROFILE_SEND_MAIL_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_send_mail/response.json");
+        preProdValues.put("ACCESS_LOG_ROW_RESPONSE", "filesForTests/access/access_log_row/preprod/response.json");
+        preProdValues.put("ACCESS_CRUD_FETCH_PAGE_NUM_RESPONSE", "filesForTests/access/access_crud_fetch_page_num/preprod/response.json");
+        preProdValues.put("ACCESS_FOLDER_ID", "213d14ec-25cb-4bb9-a95c-3bfd57b7ff13");
+        preProdValues.put("CATALOGS_LOG_ROW_ID", "fa99444c-da45-44fe-87f4-681454f16f68");
+        preProdValues.put("CATALOGS_LOG_ROW_ID_RESPONSE", "filesForTests/catalogs/catalogs_log_row/preprod/response.json");
+        preProdValues.put("ORGPROFILE_LOG_ID_RESPONSE", "filesForTests/orgprofile/orgprofile_log_row/preprod/response.json");
+        preProdValues.put("ADDRESSES_LOG_ROW_ID", "194b807c-26e0-4c7b-a6e1-0962bf6e7ff1");
+        preProdValues.put("ADDRESSES_LOG_ROW_ID_RESPONSE", "filesForTests/addresses/addresses_log_row/preprod/response.json");
         preProdValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/preprod/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         preProdValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
@@ -1394,10 +1410,17 @@ public class DocumentValueProvider {
         prodValues.put("USERPROFILE_CRUD_FETCH_ID_SIZE_RESPONSE", "filesForTests/userprofile/userprofile_crud_fetch_size/prod/response.json");
         prodValues.put("USERPROFILE_CRUD_FETCH_ID_SIZE", "00239ca5-0e2f-449c-9d7e-ee0cd2b43316");
         prodValues.put("USERPROFILE_USERPROFILE_SEND_MAIL_RESPONSE", "filesForTests/userprofile/userprofile_userprofile_send_mail/response.json");
+        prodValues.put("ACCESS_LOG_ROW_RESPONSE", "filesForTests/access/access_log_row/prod/response.json");
+        prodValues.put("ACCESS_CRUD_FETCH_PAGE_NUM_RESPONSE", "filesForTests/access/access_crud_fetch_page_num/prod/response.json");
+        prodValues.put("ACCESS_FOLDER_ID", "32c97460-f442-475c-9663-55a972ad7d35");
+        prodValues.put("CATALOGS_LOG_ROW_ID", "755eb74c-1fd9-4b00-b828-27edb6dcf8ca");
+        prodValues.put("CATALOGS_LOG_ROW_ID_RESPONSE", "filesForTests/catalogs/catalogs_log_row/prod/response.json");
+        prodValues.put("ORGPROFILE_LOG_ID_RESPONSE", "filesForTests/orgprofile/orgprofile_log_row/prod/response.json");
+        prodValues.put("ADDRESSES_LOG_ROW_ID", "e596fbc4-feb7-46e3-9013-e878dc45feca");
+        prodValues.put("ADDRESSES_LOG_ROW_ID_RESPONSE", "filesForTests/addresses/addresses_log_row/prod/response.json");
         prodValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/prod/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "106443");
         prodValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "EHD");
-
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

@@ -8,6 +8,7 @@ public enum AccessEndpoint {
     ACCESS_DOCUMENT_TYPES_REQUEST("/app/sys/access/documentTypes/REQUEST"),
     ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST("app/sys/access/request/availableForTSUserList/"),
     ACCESS_LOG_DOC_ID("app/sys/access/log/"),
+    ACCESS_LOG_ROW("app/sys/access/log/row/"),
     ACCESS_CRUD_FETCH("app/sys/access/crud/fetch/"),
     ACCESS_CRUD_FETCH_ID("app/sys/access/crud/fetch/"),
     ACCESS_CRUD_COUNT("app/sys/access/crud/count/"),

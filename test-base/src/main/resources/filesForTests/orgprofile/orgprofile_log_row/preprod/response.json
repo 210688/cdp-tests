@@ -1,0 +1,31 @@
+{
+  "id": "3fa970ed-9f4c-405a-ab22-ec1fb405ec5e",
+  "idDoc": "9b014c14-dee7-405f-b68a-77c69070000f",
+  "docType": "ORGPROFILE",
+  "userName": "gordienko_os",
+  "jsonOld": {
+    "id": "9b014c14-dee7-405f-b68a-77c69070000f",
+    "orgprofile": {
+      "code": "AO_TVEST",
+      "documentId": "9b014c14-dee7-405f-b68a-77c69070000f"
+    }
+  },
+  "md5Old": "d8923b722aba4b3bc250405119647501",
+  "jsonNew": {
+    "id": "9b014c14-dee7-405f-b68a-77c69070000f",
+    "orgprofile": {
+      "code": "AO_TVEST",
+      "documentId": "9b014c14-dee7-405f-b68a-77c69070000f",
+      "parentCode": "AO_AEREKO"
+    }
+  },
+  "md5New": "b2d5dc68b6fc59d595bf19f56ca465c2",
+  "jsonPatch": [
+    {
+      "op": "add",
+      "path": "/orgprofile/parentCode",
+      "value": "AO_AEREKO"
+    }
+  ],
+  "dateEdit": "2025-01-23T13:00:04.909"
+}

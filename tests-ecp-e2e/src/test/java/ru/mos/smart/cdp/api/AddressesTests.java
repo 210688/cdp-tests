@@ -365,6 +365,7 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем документ building", expectedResponse, response);
 
     }
+
     @Test
     @AllureId("25011")
     @Owner("Gordienko")
@@ -377,6 +378,20 @@ public class AddressesTests {
         Response response = AddressesSteps.getLandDocument(getDocumentValue("ADDRESSES_LAND_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ LAND", expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24990")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа в addresses")
+    @Description("Проверить, что получаем полную информацию записи лога документа в addresses")
+    void getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_LOG_ROW_ID_RESPONSE"));
+        Response response = AddressesSteps.getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses(getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в addresses",
+                expectedResponse, response);
+    }
     @Test
     @AllureId("24991")
     @Owner("Gordienko")
@@ -386,7 +401,6 @@ public class AddressesTests {
     @Description("Проверить, что получаем количество документов заданного типа \"BUILDING\"")
     void getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding() {
         Response response = AddressesSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding("BUILDING", SC_OK);
-        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(response);
-    }
+        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(response);    }
 }
 
