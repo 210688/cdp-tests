@@ -366,7 +366,7 @@ public class BpmApiSteps {
 
     public static Response getTheLatestVersionOfBpByKeyAndDownloadId(String deploymentId, String processDefinitionKey, int httpStatusCode) {
         return step("Получить последнюю версию БП по ключу и идентификатору загрузки", () -> {
-            String url = String.format("%s/info", BPM_BP_DEFINITIONS_DEPLOYMENT_INFO.getUrl() + processDefinitionKey + "/byDeployment/" + deploymentId);
+            String url = String.format("%s/info", BPM_BP_DEFINITIONS_LAST_VERSION.getUrl() + processDefinitionKey + "/byDeployment/" + deploymentId);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -379,6 +379,19 @@ public class BpmApiSteps {
     public static Response getTheTaskDescriptionForTheLatestVersionOfTheBpUsing(String processDefinitionKey, int httpStatusCode) {
         return step("Получить описание задач последней версии БП по ключу \"sysreg_Libs\"", () -> {
             String url = String.format("%s/lastversion/allTasksDefinition", BPM_BP_DEFINITIONS_LAST_VERSION.getUrl() + processDefinitionKey);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getStatisticsOnTheBpVersion(String processDefinitionId, int httpStatusCode) {
+        return step("Получить статистику по версии БП", () -> {
+            String url = String.format("%s/%s/version", BPM_BP_STATS_VERSION.getUrl(), processDefinitionId);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
