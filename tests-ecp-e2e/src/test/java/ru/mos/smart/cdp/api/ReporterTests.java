@@ -878,12 +878,12 @@ public class ReporterTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
-    @DisplayName("Получить список доступных шрифтов сервера")
-    @Description("Проверить, что получаем список доступных шрифтов сервера")
+    @DisplayName("Получить список семейств доступных шрифтов сервера")
+    @Description("Проверить, что получаем список семейств доступных шрифтов сервера")
     void getListOfAvailableFonts() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_PDF_REGISTERED_RESPONSE"));
         Response response = ReporterSteps.getListOfAvailableFonts(SC_OK);
-        checkJsonEquality("Проверить, что получаем список доступных шрифтов сервера",
+        checkJsonEquality("Проверить, что получаем список семейств доступных шрифтов сервера",
                 expectedResponse, response);
     }
 }

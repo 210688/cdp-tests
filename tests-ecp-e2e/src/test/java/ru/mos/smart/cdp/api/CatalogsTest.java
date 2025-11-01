@@ -985,8 +985,8 @@ public class CatalogsTest {
         Response response = CatalogSteps.getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs(getDocumentValue("CATALOGS_LOG_ROW_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в catalogs",
                 expectedResponse, response);
-    }
 
+    }
 
     @Test
     @AllureId("24804")

@@ -418,7 +418,7 @@ public class ReporterSteps {
     }
 
     public static Response getListOfAvailableFonts(int httpStatusCode) {
-        return step("Получить список доступных шрифтов сервера", () -> {
+        return step("Получить список семейств доступных шрифтов сервера", () -> {
             String url = String.format("%s/", REPORTER_V1_PDF_REGISTERED.getUrl());
             Response response = givenServiceUser()
                     .get(url)

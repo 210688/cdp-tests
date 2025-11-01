@@ -922,6 +922,7 @@ public class CatalogSteps {
         });
     }
 
+
     public static Response getListOfSourceCodes(int httpStatusCode) {
         return step("Получить список кодов источников данных каталога", () -> {
             String url = String.format("%s/", CATALOGS_SOURCE_CODES.getUrl());
@@ -934,6 +935,7 @@ public class CatalogSteps {
             return response;
         });
     }
+
     public static Response getInformationOnPublishingProcesses(String id, int httpStatusCode) {
         return step("Получить информацию реестра по процессам публикации данных каталога", () -> {
             String url = String.format("%s/%s/", CATALOGS_PUBLISH.getUrl(), id);
@@ -952,7 +954,6 @@ public class CatalogSteps {
             (String catalogCode, String sourceCode, String statuses, int httpStatusCode) {
         return step("Получить количество записей временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации", () -> {
             String url = String.format("%s/%s/%s/%s/", CATALOGS_DATA_BUFF_CATALOG_COUNT.getUrl(), sourceCode, catalogCode, statuses);
-
             Response response = givenServiceUser()
                     .get(url)
                     .then()

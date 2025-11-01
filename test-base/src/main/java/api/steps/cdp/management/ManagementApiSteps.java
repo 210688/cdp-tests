@@ -81,7 +81,7 @@ public class ManagementApiSteps {
     }
 
     public static Response getFullDetailsOfVirtualEntityDocumentLogEntryInManagement(String logId, int httpStatusCode) {
-        return step("Получить полную информацию записи лога документа виртуальной сущности в management", () -> {
+        return step("Получить полную информацию записи лога документа в management", () -> {
             String url = String.format("%s/%s/", MANAGEMENT_LOG_ROW.getUrl(), logId);
             Response response = givenServiceUser()
                     .get(url)
