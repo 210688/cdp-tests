@@ -401,4 +401,19 @@ public class BpmApiSteps {
             return response;
         });
     }
+
+    public static Response getStatisticsForSeveralPowerSupplies(int httpStatusCode) {
+        return step("Получить статистику по нескольким БП", () -> {
+            String url = String.format("%s/", BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

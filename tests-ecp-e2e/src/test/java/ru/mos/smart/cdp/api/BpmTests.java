@@ -358,5 +358,17 @@ public class BpmTests {
         checkJsonEquality("Проверить, что получаем статистику по версии БП",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("23883")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить статистику по нескольким БП")
+    @Description("Проверить, что получаем статистику по нескольким БП")
+    void getStatisticsForSeveralPowerSupplies() {
+        BpmApiSteps.getStatisticsForSeveralPowerSupplies(SC_OK);
+    }
 }
 
