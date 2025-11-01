@@ -501,6 +501,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
         stageValues.put("BPM_BP_STATS_VERSION_RESPONSE", "filesForTests/bpm/bpm_bp_stats_definitions_version/stage/response.json");
         stageValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST", "filesForTests/bpm/bpm_bp_defenitions_query/request/stage/request.json");
+        stageValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -983,6 +984,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
         preProdValues.put("BPM_BP_STATS_VERSION_RESPONSE", "filesForTests/bpm/bpm_bp_stats_definitions_version/preprod/response.json");
         preProdValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST", "filesForTests/bpm/bpm_bp_defenitions_query/request/preprod/request.json");
+        preProdValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1427,6 +1429,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "EHD");
         prodValues.put("BPM_BP_STATS_VERSION_RESPONSE", "filesForTests/bpm/bpm_bp_stats_definitions_version/prod/response.json");
         prodValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST", "filesForTests/bpm/bpm_bp_defenitions_query/request/prod/request.json");
+        prodValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

@@ -367,8 +367,11 @@ public class BpmTests {
             @Tag("platform")})
     @DisplayName("Получить статистику по нескольким БП")
     @Description("Проверить, что получаем статистику по нескольким БП")
-    void getStatisticsForSeveralPowerSupplies() {
-        BpmApiSteps.getStatisticsForSeveralPowerSupplies(SC_OK);
+    void getStatisticsForSeveralPowerSupplies() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE"));
+        Response response = BpmApiSteps.getStatisticsForSeveralPowerSupplies(SC_OK);
+        checkJsonEquality("Проверить, что получаем статистику по нескольким БП",
+                expectedResponse, response);
     }
 }
 
