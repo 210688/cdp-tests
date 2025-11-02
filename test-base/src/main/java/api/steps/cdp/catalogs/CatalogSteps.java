@@ -968,4 +968,19 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getTypedDataOfCatalogByItsCodeAndDataSource(String catalogCode, String page, String size,
+                                                                       String sourceCode, int httpStatusCode) {
+        return step("Получить типизированные данные каталога по его коду и источнику данных", () -> {
+            String url = String.format("%s/%s/%s/%s/?hideDeleted=true&resolveRefs=true%s/",
+                    CATALOGS_DATA_CATALOG_DATA.getUrl(), catalogCode, page, size, sourceCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

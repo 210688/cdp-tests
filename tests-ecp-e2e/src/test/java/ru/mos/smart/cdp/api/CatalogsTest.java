@@ -1036,6 +1036,19 @@ public class CatalogsTest {
                 "sourceId",
                 getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_ID"));
     }
+
+    @Test
+    @AllureId("24676")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить типизированные данные каталога по его коду и источнику данных")
+    @Description("Проверить, что получаем типизированные данные каталога по его коду \"1001\" и источнику данных \"EHD\"")
+    void getTypedDataOfCatalogByItsCodeAndDataSource() {
+        CatalogSteps.getTypedDataOfCatalogByItsCodeAndDataSource(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_CATALOG_CODE"),
+                "1", "16",  getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_SOURCE_CODE"), SC_OK);
+    }
 }
 
 
