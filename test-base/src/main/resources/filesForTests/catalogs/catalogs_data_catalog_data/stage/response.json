@@ -1,0 +1,19 @@
+{
+    "id": "e420d9bd-468b-4c4e-a0e0-798f47774f38",
+    "catalogId": "e44c48b3-8611-42a8-ac55-b595f3198219",
+    "sourceCode": "UGD_EHD",
+    "catalogCode": 111257,
+    "globalId": "1093025227",
+    "dateEdit": "2021-03-03T07:00:48.984",
+    "attributes": [
+      {
+        "id": "0c54a4fc-95f3-47ab-bb6c-a1fb9503a8b3",
+        "code": "1200504",
+        "type": "DICT",
+        "value": "171259417",
+        "dictValue": "Объект органов государственной власти иных субъектов Российской Федерации",
+        "tehName": "MainFunctional",
+        "catalogEntryId": "e420d9bd-468b-4c4e-a0e0-798f47774f38",
+        "deleted": false,
+        "deletedTmp": false
+      }

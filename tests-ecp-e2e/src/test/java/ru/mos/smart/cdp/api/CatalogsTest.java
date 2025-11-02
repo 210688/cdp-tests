@@ -1045,9 +1045,17 @@ public class CatalogsTest {
             @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить типизированные данные каталога по его коду и источнику данных")
     @Description("Проверить, что получаем типизированные данные каталога по его коду \"1001\" и источнику данных \"EHD\"")
-    void getTypedDataOfCatalogByItsCodeAndDataSource() {
-        CatalogSteps.getTypedDataOfCatalogByItsCodeAndDataSource(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_CATALOG_CODE"),
+    void getTypedDataOfCatalogByItsCodeAndDataSource() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_DATA_RESPONSE"));
+        Response response = CatalogSteps.getTypedDataOfCatalogByItsCodeAndDataSource(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_CATALOG_CODE"),
                 "1", "16",  getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_SOURCE_CODE"), SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем типизированные данные каталога по его коду" +
+                        " \"1001\" и источнику данных \"EHD\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_DATA_CATALOG_DATA_ID"));
+
     }
 }
 
