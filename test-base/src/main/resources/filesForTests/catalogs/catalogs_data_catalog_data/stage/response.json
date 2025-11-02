@@ -1,10 +1,11 @@
 {
-        "id": "62fdd3f3-f366-4a09-8d45-57166cbc653b",
-        "code": "-4",
-        "type": "STRING",
-        "value": "1",
-        "tehName": "signature",
-        "catalogEntryId": "e420d9bd-468b-4c4e-a0e0-798f47774f38",
-        "deleted": false,
-        "deletedTmp": false
-      }
+                "id": "0c54a4fc-95f3-47ab-bb6c-a1fb9503a8b3",
+                "code": "1200504",
+                "type": "DICT",
+                "value": "171259417",
+                "dictValue": "Объект органов государственной власти иных субъектов Российской Федерации",
+                "tehName": "MainFunctional",
+                "catalogEntryId": "e420d9bd-468b-4c4e-a0e0-798f47774f38",
+                "deleted": false,
+                "deletedTmp": false
+            }

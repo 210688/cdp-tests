@@ -1053,7 +1053,7 @@ public class CatalogsTest {
                         " \"1001\" и источнику данных \"EHD\"",
                 expectedResponse,
                 response,
-                "catalogEntryId",
+                "id",
                 getDocumentValue("CATALOGS_DATA_CATALOG_DATA_ID"));
 
     }
