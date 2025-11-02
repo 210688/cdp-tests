@@ -1446,7 +1446,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_DATA_CATALOG_COUNTS_ID", "67732e93-6ab3-43e8-88f2-871dfee96b28");
         prodValues.put("CATALOGS_DATA_CATALOG_COUNTS_CATALOG_CODE", "1001");
         prodValues.put("CATALOGS_DATA_CATALOG_COUNTS_SOURCE_CODE", "EHD");
-        prodValues.put("CATALOGS_DATA_CATALOG_DATA_ID", "036dd6bc-9aca-407e-8e0d-95bcc6a86062");
+        prodValues.put("CATALOGS_DATA_CATALOG_DATA_ID", "44ccdcd5-fa74-442b-a0af-50fbf63fd399");
         prodValues.put("CATALOGS_DATA_CATALOG_DATA_RESPONSE", "filesForTests/catalogs/catalogs_data_catalog_data/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
