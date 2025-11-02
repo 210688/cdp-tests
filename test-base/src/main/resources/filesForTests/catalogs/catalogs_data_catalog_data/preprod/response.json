@@ -1,18 +1,10 @@
 {
-    "id": "0d24fa02-a233-4ca4-9002-3cc06df90788",
-    "catalogId": "939af847-af1c-4b1d-92ce-c6f868c5b683",
-    "sourceCode": "EHD",
-    "catalogCode": 102205,
-    "globalId": "1103080663",
-    "dateEdit": "2022-06-14T14:10:43.502",
-    "attributes": [
-      {
-        "id": "631c1b68-df30-47ad-911e-c9c5922e1821",
-        "code": "-1",
-        "type": "INTEGER",
-        "value": 1103080663,
-        "tehName": "global_id",
-        "catalogEntryId": "0d24fa02-a233-4ca4-9002-3cc06df90788",
-        "deleted": false,
-        "deletedTmp": false
-      }
+                "id": "eb6e48c1-dcb1-41ee-a373-c453a3f41afe",
+                "code": "-17",
+                "type": "GEO",
+                "value": "{\"x\":37.454007, \"y\":55.840725}",
+                "tehName": "geodata",
+                "catalogEntryId": "20f8cdf6-4003-43d4-ac2c-523e63372bf4",
+                "deleted": false,
+                "deletedTmp": false
+            }

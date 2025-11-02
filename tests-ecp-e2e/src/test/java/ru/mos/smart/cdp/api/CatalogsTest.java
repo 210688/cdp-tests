@@ -1049,7 +1049,7 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_DATA_RESPONSE"));
         Response response = CatalogSteps.getTypedDataOfCatalogByItsCodeAndDataSource(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_CATALOG_CODE"),
                 "1", "16",  getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_SOURCE_CODE"), SC_OK);
-        checkJsonBlockEquality("Проверить, что получаем типизированные данные каталога по его коду" +
+        checkJsonBlockEqualityFilterKey("Проверить, что получаем типизированные данные каталога по его коду" +
                         " \"1001\" и источнику данных \"EHD\"",
                 expectedResponse,
                 response,

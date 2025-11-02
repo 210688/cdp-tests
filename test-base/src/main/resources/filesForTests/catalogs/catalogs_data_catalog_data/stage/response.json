@@ -1,11 +1,11 @@
 {
-                "id": "0c54a4fc-95f3-47ab-bb6c-a1fb9503a8b3",
-                "code": "1200504",
+                "id": "220f11db-4a65-49d9-88ad-8b55b8f3838d",
+                "code": "1200505",
                 "type": "DICT",
                 "value": "171259417",
                 "dictValue": "Объект органов государственной власти иных субъектов Российской Федерации",
-                "tehName": "MainFunctional",
+                "tehName": "FunctionalForNG",
                 "catalogEntryId": "e420d9bd-468b-4c4e-a0e0-798f47774f38",
-                "deleted": false,
-                "deletedTmp": false
+                "deletedTmp": false,
+                "deleted": false
             }

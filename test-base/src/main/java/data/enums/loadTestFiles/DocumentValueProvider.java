@@ -506,7 +506,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DATA_CATALOG_COUNTS_ID", "0113a62d-477e-4b19-a9bc-9905a9627de8");
         stageValues.put("CATALOGS_DATA_CATALOG_COUNTS_CATALOG_CODE", "111257");
         stageValues.put("CATALOGS_DATA_CATALOG_COUNTS_SOURCE_CODE", "UGD_EHD");
-        stageValues.put("CATALOGS_DATA_CATALOG_DATA_ID", "0c54a4fc-95f3-47ab-bb6c-a1fb9503a8b3");
+        stageValues.put("CATALOGS_DATA_CATALOG_DATA_ID", "220f11db-4a65-49d9-88ad-8b55b8f3838d");
         stageValues.put("CATALOGS_DATA_CATALOG_DATA_RESPONSE", "filesForTests/catalogs/catalogs_data_catalog_data/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
@@ -994,8 +994,8 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_CATALOG_COUNTS_RESPONSE", "filesForTests/catalogs/catalogs_data_catalogs_counts/preprod/response.json");
         preProdValues.put("CATALOGS_DATA_CATALOG_COUNTS_ID", "1dd0b635-b48c-4834-846f-eafe6fefa289");
         preProdValues.put("CATALOGS_DATA_CATALOG_COUNTS_CATALOG_CODE", "102205");
-        preProdValues.put("CATALOGS_DATA_CATALOG_COCATALOGS_DATA_CATALOG_COUNTS_SOURCE_CODE", "EHD");
-        preProdValues.put("CATALOGS_DATA_CATALOG_DATA_ID", "0d24fa02-a233-4ca4-9002-3cc06df90788");
+        preProdValues.put("CATALOGS_DATA_CATALOG_COUNTS_SOURCE_CODE", "EHD");
+        preProdValues.put("CATALOGS_DATA_CATALOG_DATA_ID", "eb6e48c1-dcb1-41ee-a373-c453a3f41afe");
         preProdValues.put("CATALOGS_DATA_CATALOG_DATA_RESPONSE", "filesForTests/catalogs/catalogs_data_catalog_data/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
