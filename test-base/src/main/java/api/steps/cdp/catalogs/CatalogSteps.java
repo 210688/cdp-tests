@@ -955,4 +955,17 @@ public class CatalogSteps {
                     .isNotNull();
         });
     }
+
+    public static Response getTheCurrentNumberOfDirectoryEntries(int httpStatusCode) {
+        return step("Получить текущее количество записей каталогов", () -> {
+            String url = String.format("%s/", CATALOGS_DATA_CATALOG_COUNTS.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

@@ -51,6 +51,7 @@ public enum CatalogsEndpoint {
     CATALOGS_PUBLISH("catalogs/publish/"),
     CATALOGS_CRUD_FETCH("catalogs/crud/fetch/"),
     CATALOGS_DATA_BUFF_CATALOG_COUNT("catalogs/databuff/catalogCount/"),
+    CATALOGS_DATA_CATALOG_COUNTS("catalogs/data/catalog/counts/"),
     CATALOGS_DATA_BUFF_PUBLISH("catalogs/databuff/publishProcesses/"),
     CATALOGS_SCHEMA_JSON_REPRESENTATION("/catalogs/schema/jsonRepresentationByDocType/");
 
