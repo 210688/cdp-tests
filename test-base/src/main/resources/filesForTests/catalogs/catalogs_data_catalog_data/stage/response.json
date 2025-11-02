@@ -1,10 +1,9 @@
 {
-        "id": "220f11db-4a65-49d9-88ad-8b55b8f3838d",
-        "code": "1200505",
-        "type": "DICT",
-        "value": "171259417",
-        "dictValue": "Объект органов государственной власти иных субъектов Российской Федерации",
-        "tehName": "FunctionalForNG",
+        "id": "62fdd3f3-f366-4a09-8d45-57166cbc653b",
+        "code": "-4",
+        "type": "STRING",
+        "value": "1",
+        "tehName": "signature",
         "catalogEntryId": "e420d9bd-468b-4c4e-a0e0-798f47774f38",
         "deleted": false,
         "deletedTmp": false

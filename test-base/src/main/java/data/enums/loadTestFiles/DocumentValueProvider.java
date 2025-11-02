@@ -506,7 +506,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DATA_CATALOG_COUNTS_ID", "0113a62d-477e-4b19-a9bc-9905a9627de8");
         stageValues.put("CATALOGS_DATA_CATALOG_COUNTS_CATALOG_CODE", "111257");
         stageValues.put("CATALOGS_DATA_CATALOG_COUNTS_SOURCE_CODE", "UGD_EHD");
-        stageValues.put("CATALOGS_DATA_CATALOG_DATA_ID", "220f11db-4a65-49d9-88ad-8b55b8f3838d");
+        stageValues.put("CATALOGS_DATA_CATALOG_DATA_ID", "e420d9bd-468b-4c4e-a0e0-798f47774f38");
         stageValues.put("CATALOGS_DATA_CATALOG_DATA_RESPONSE", "filesForTests/catalogs/catalogs_data_catalog_data/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
