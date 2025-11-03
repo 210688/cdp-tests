@@ -1065,8 +1065,11 @@ public class CatalogsTest {
             @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить типизированные данные каталога по ид глобальных идентификаторов записей")
     @Description("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов записей")
-    void getTypedDirectoryDataByGlobalEntryIdentifiers() {
-        CatalogSteps.getTypedDirectoryDataByGlobalEntryIdentifiers(SC_OK);
+    void getTypedDirectoryDataByGlobalEntryIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_DATA_FIND_BY_RESPONSE"));
+        Response response = CatalogSteps.getTypedDirectoryDataByGlobalEntryIdentifiers(SC_OK);
+        checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов записей",
+                expectedResponse, response);
     }
 }
 
