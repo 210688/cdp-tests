@@ -983,4 +983,19 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getTypedDirectoryDataByGlobalEntryIdentifiers(int httpStatusCode) {
+        return step("Получить типизированные данные каталога по ид глобальных идентификаторов записей", () -> {
+            String url = String.format("%s/", CATALOGS_DATA_CATALOG_DATA_FIND_BY.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_DATA_FIND_BY_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
