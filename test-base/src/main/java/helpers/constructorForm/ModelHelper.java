@@ -42,6 +42,21 @@ public class ModelHelper {
     );
 
     /**
+     * СОЗДАЕТ СЛОВАРЬ БЕЗ ОЧИСТКИ - только с дополнительными атрибутами
+     * Без default attributes
+     */
+    public static FormSetupResult setupTestDictionaryWithoutCleanup(
+            ObjectType objectType,
+            Attribute... additionalAttributes) {
+
+        return setupTestDictionaryWithoutCleanup(
+                objectType,
+                List.of(),  // пустой список default attributes
+                additionalAttributes
+        );
+    }
+
+    /**
      * СОЗДАЕТ ВНЕШНИй СЛОВАРЬ С ОЧИСТКОЙ
      *
      * @param formRegistry реестр форм для регистрации

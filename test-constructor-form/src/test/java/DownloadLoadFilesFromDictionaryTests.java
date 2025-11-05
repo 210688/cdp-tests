@@ -4,6 +4,7 @@ import io.qameta.allure.*;
 import models.builders.CellPayloadBuilder;
 import models.constructorForm.FileUploadResult;
 import models.constructorForm.FormSetupResult;
+import models.constructorForm.attributes.Attribute;
 import models.dictionary.CellPayload;
 import models.dictionary.DictionaryModel;
 import models.dictionary.FileStructura.PivotInstanceDataDto;
@@ -12,11 +13,13 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import utils.constructorFormUtils.AttributeUtils;
 
 import java.io.File;
 import java.util.List;
 
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
+import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
@@ -26,6 +29,7 @@ import static steps.FileStorageValidator.loadFileInDictionaryCell;
 import static steps.FileStorageValidator.validateUploadResponse;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
+import static utils.constructorFormUtils.AttributeUtils.FILE;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 public class DownloadLoadFilesFromDictionaryTests {
@@ -34,7 +38,6 @@ public class DownloadLoadFilesFromDictionaryTests {
     private final String NEW_FILE_RANDOM_TXT = generateUniqueFileNameForAutotest();
     private final String NEW_FILE_RANDOM_XML = generateUniqueFileNameForAutotest();
     private static final int EXPECTED_FILE_SIZE = 12408;
-    private static final String FILE_NAME = "download_test_file.docx";
 
     @Test
     @AllureId("21555")
@@ -50,7 +53,8 @@ public class DownloadLoadFilesFromDictionaryTests {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_TXT, EXPECTED_FILE_SIZE, "txt");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.txt";
 
-        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY); //TODO надо создать файл аттрибут
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY,
+                FILE);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -95,7 +99,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_XML, EXPECTED_FILE_SIZE, "xml");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.xml";
 
-        FormSetupResult result = ModelHelper.setupTestDictionaryWithoutCleanup(DICTIONARY, DEFAULT_ATTRIBUTES);
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY, DEFAULT_ATTRIBUTES);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 

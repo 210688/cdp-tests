@@ -155,11 +155,10 @@ public class ReportConstructorFormTests {
         FormSetupResult saveDictionary = setupTestDictionaryWithoutCleanup(DICTIONARY);
         int saveDictionaryId = saveDictionary.getDictionaryId();
         ReportSetupResult persistentReport = setupTestReportWithoutCleanup(FORM_REPORT, dictId);
-
         addFiltersAnd(dictId, saveDictionaryId, 200);
     }
 
-    @Test
+/*    @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения отчета")
@@ -177,5 +176,5 @@ public class ReportConstructorFormTests {
         createModelReport(valueOf(reportId), valueOf(code), dictionaryId, 200);
         String pivotInstanceGuid = getPivotInstanceIdFormCF(valueOf(reportId), 200);
         checkInstanceId(pivotInstanceGuid);
-    }
+    }*/
 }

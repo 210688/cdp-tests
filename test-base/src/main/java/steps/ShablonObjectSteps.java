@@ -74,6 +74,7 @@ public class ShablonObjectSteps {
 
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
+                        .log().body()
                         .post(url)
                         .then()
                         .extract()

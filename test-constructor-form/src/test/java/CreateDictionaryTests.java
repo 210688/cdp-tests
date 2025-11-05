@@ -1,6 +1,4 @@
 import api.steps.constructor_form.FormRegistry;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import helpers.constructorForm.DataFactory;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
@@ -10,19 +8,17 @@ import models.constructorForm.ObjectDto;
 import models.constructorForm.TestElementData;
 import models.constructorForm.update.ObjectFormResponse;
 import models.dictionary.DictionaryModel;
-import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
-import utils.SoftAssertUtils;
 
-import java.util.Arrays;
 import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
-import static helpers.constructorForm.ModelHelper.*;
+import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
+import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
@@ -30,7 +26,6 @@ import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
-import static utils.SoftAssertUtils.softAssertions;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 @DeleteObjectFromCreate
