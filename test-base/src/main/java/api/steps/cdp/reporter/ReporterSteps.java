@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.ManagementEndpoint.MANAGEMENT_LOG_ROW;
 import static data.endpoints.ReporterEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -413,6 +414,19 @@ public class ReporterSteps {
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(MorpherRequest.class);
+        });
+    }
+
+    public static Response getListOfAvailableFonts(int httpStatusCode) {
+        return step("Получить список семейств доступных шрифтов сервера", () -> {
+            String url = String.format("%s/", REPORTER_V1_PDF_REGISTERED.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 }
