@@ -17,7 +17,6 @@ import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 public class FeedbackTests extends CdpTestBase {
 
     @Test
-    @Comment("Надо разобраться куда отправляется письмо и как-то чистить их? Конструктор Форм локаторы отсутствуют")
     @AllureId("17114")
     @Owner("Gordienko")
     @Component("FEEDBACK")
