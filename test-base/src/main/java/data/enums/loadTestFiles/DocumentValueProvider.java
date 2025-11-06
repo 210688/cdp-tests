@@ -987,7 +987,7 @@ public class DocumentValueProvider {
         preProdValues.put("REPORTER_V1_PDF_REGISTERED_RESPONSE", "filesForTests/reporter/reporter_v1_pdf/response.json");
         preProdValues.put("CATALOGS_SOURCE_CODES_RESPONSE", "filesForTests/catalogs/catalogs_source_codes/preprod/response.json");
         preProdValues.put("SEARCH_V1_SOLR_ADMIN_ERRORS_RESPONSE", "filesForTests/search/search_v1_solr_admin_errors/preprod/response.json");
-        preProdValues.put("SMEV_REQUESTS_ORG_PROFILES_RESPONSE", "filesForTests/smev/smev_request_org_profiles/pre  prod/response.json");
+        preProdValues.put("SMEV_REQUESTS_ORG_PROFILES_RESPONSE", "filesForTests/smev/smev_request_org_profiles/preprod/response.json");
         preProdValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/preprod/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         preProdValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
