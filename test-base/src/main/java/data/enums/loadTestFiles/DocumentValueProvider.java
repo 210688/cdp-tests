@@ -938,7 +938,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         preProdValues.put("SIGN_PROFILE", "true");
         preProdValues.put("SMEV_REQUESTS_TYPES_LIST_RESPONSE", "filesForTests/smev/smev_request_types_list/preprod/response.json");
-        preProdValues.put("SMEV_REQUESTS_TYPES_LIST_ID", "getDSZNPrefCatData_10051");
+        preProdValues.put("SMEV_REQUESTS_TYPES_LIST_ID", "getLeaseContractForArea_10148");
         preProdValues.put("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_prefixes/response.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_REQUEST", "filesForTests/mdm/mdm_api_nsi_dict/request/preprod/request.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_RESPONSE", "filesForTests/mdm/mdm_api_nsi_dict/response/preprod/response.json");
