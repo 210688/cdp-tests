@@ -843,6 +843,19 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getUserPhotos(String logins, int httpStatusCode){
+        return step("Получить фотографии пользователей (в base64)", () -> {
+            String url = String.format("%s/%s/", MDM_API_V1_USERS_USER_PHOTOS.getUrl(), logins);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
