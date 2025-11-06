@@ -412,9 +412,12 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
     @DisplayName("Постраничное получение документов заданного типа \"BUILDING\"")
     @Description("Проверить, что получаем документы заданного типа \"BUILDING\"")
-    void pageByPageRetrievalOfDocumentsOfTheSpecifiedTypeBuilding() {
-        AddressesSteps.pageByPageRetrievalOfDocumentsOfTheSpecifiedTypeBuilding("BUILDING", "1",
+    void pageByPageRetrievalOfDocumentsOfTheSpecifiedTypeBuilding() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_RESPONSE"));
+        Response response = AddressesSteps.pageByPageRetrievalOfDocumentsOfTheSpecifiedTypeBuilding("BUILDING", "1",
                 "16", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем документы заданного типа \"BUILDING\"",
+                expectedResponse, response, "id", getDocumentValue("ADDRESSES_CRUD_ID_RESPONSE"));
     }
 }
 

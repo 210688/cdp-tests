@@ -511,6 +511,8 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         stageValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
         stageValues.put("MDM_API_V1_USERS_USER_PHOTOS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_photos/response.json");
+        stageValues.put("ADDRESSES_CRUD_RESPONSE", "filesForTests/addresses/addresses_crud_id/stage/response.json");
+        stageValues.put("ADDRESSES_CRUD_ID_RESPONSE", "0002b9c0-47fc-4245-b3e3-ed68153e159f");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1003,6 +1005,8 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         preProdValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
         preProdValues.put("MDM_API_V1_USERS_USER_PHOTOS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_photos/response.json");
+        preProdValues.put("ADDRESSES_CRUD_RESPONSE", "filesForTests/addresses/addresses_crud_id/preprod/response.json");
+        preProdValues.put("ADDRESSES_CRUD_ID_RESPONSE", "00025bde-60ba-4983-b2da-a7799802431e");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1457,6 +1461,8 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "106443");
         prodValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "EHD");
         prodValues.put("MDM_API_V1_USERS_USER_PHOTOS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_photos/response.json");
+        prodValues.put("ADDRESSES_CRUD_RESPONSE", "filesForTests/addresses/addresses_crud_id/prod/response.json");
+        prodValues.put("ADDRESSES_CRUD_ID_RESPONSE", "0002b9c0-47fc-4245-b3e3-ed68153e159f");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
