@@ -1,0 +1,17 @@
+{
+    "id": "00085290-f681-4229-92ea-862c6445f3ca",
+    "statusForPguState": {
+      "documentID": "00085290-f681-4229-92ea-862c6445f3ca",
+      "statusForPguStateData": {
+        "status": "Success",
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><ns5:StatusForPGUV6_1 xmlns:ns5=\"http://pgu.reinform/status/v6.1\" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:ns4=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:ns3=\"http://asguf.mos.ru/rkis_gu/coordinate/v6_1/\"><ns5:docHeader><ns5:SERVICE>107301</ns5:SERVICE><ns5:DOC_ID>ec664ab8-2596-4b95-a1db-2de8ec4b67e6</ns5:DOC_ID><ns5:PSO_DATE>2024-01-18T09:41:03.647</ns5:PSO_DATE><ns5:ssoId>cd06a11f-76b8-450a-b327-dc808cdb79ae</ns5:ssoId><ns5:SYSTEM>KGSN_SNOS</ns5:SYSTEM></ns5:docHeader><ns3:CoordinateStatusMessage><ns3:CoordinateStatusDataMessage><ns3:ResponseDate>2024-01-18T09:41:03.647</ns3:ResponseDate><ns3:Status><ns3:StatusCode>1040</ns3:StatusCode><ns3:StatusTitle>Заявление доставлено в ведомство</ns3:StatusTitle><ns3:StatusDate>2024-01-18T09:41:03.717</ns3:StatusDate></ns3:Status><ns3:Responsible><ns3:LastName>Автоматически</ns3:LastName><ns3:FirstName>Автоматически</ns3:FirstName><ns3:MiddleName>Автоматически</ns3:MiddleName><ns3:JobTitle>Автоматически</ns3:JobTitle></ns3:Responsible><ns3:ServiceNumber>0001-9100120-107301-00000055/24</ns3:ServiceNumber></ns3:CoordinateStatusDataMessage></ns3:CoordinateStatusMessage></ns5:StatusForPGUV6_1>",
+        "documentType": "STATUS-FOR-PGU-V61",
+        "documentId": "f16e03da-e42a-4b73-89e1-7a631b062fa9",
+        "maxAttempts": 5,
+        "delay": 60000,
+        "multiplier": 4,
+        "currentAttemptNumber": 1,
+        "shouldMakeAttempt": true
+      }
+    }
+  }

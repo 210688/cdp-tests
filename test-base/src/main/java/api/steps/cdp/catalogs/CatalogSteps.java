@@ -850,7 +850,7 @@ public class CatalogSteps {
     public static Response getTemporaryDirectoryDataByItsCodeAndDataSourceFilteredByPublicationStatuses
             (String catalogCode, String page, String size, String sourceCode, String statuses, int httpStatusCode) {
         return step("Получить данные временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации", () -> {
-            String url = String.format("%s/%s/%s/%s/%s/%s/", CATALOGS_DATA_BUFF_CATALOG.getUrl(),sourceCode, catalogCode, statuses, page, size);
+            String url = String.format("%s/%s/%s/%s/%s/%s/", CATALOGS_DATA_BUFF_CATALOG.getUrl(), sourceCode, catalogCode, statuses, page, size);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -860,6 +860,20 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getTheNumberOfDocumentsOfTheSpecifiedTypePublish(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"PUBLISH\"", () -> {
+            String url = String.format("%s/%s/", CATALOGS_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
 
     public static Response getTemporaryCatalogDataByPublicationDocumentIdAndPublicationStatus(String publishDocId, String
             statuses, int httpStatusCode) {
@@ -874,9 +888,15 @@ public class CatalogSteps {
             return response;
         });
     }
-
+    public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypePublish(Response response) {
+        step("Проверить, что получаем общее количество количество документов заданного типа \"PUBLISH\" на текущий день", () -> {
+            Assertions.assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
+        });
+    }
     public static Response getGeometriesByDocument(String catalogEntryId, int httpStatusCode) {
-        return step("Получить геометрии по документу", () -> {
+        return step("Получить геометрию документа \"catalogEntryId\"", () -> {
             String url = String.format("%s/%s/", CATALOGS_GEO_FIND.getUrl(), catalogEntryId);
             Response response = givenServiceUser()
                     .get(url)
@@ -885,6 +905,54 @@ public class CatalogSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+
+    public static Response getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа в catalogs", () -> {
+            String url = String.format("%s/%s/", CATALOGS_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getInformationOnPublishingProcesses(String id, int httpStatusCode) {
+        return step("Получить информацию реестра по процессам публикации данных каталога", () -> {
+            String url = String.format("%s/%s/", CATALOGS_PUBLISH.getUrl(), id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getTheNumberOfRecordsInTemporaryDirectoryByItsCodeAndDataSource
+            (String catalogCode, String sourceCode, String statuses, int httpStatusCode) {
+        return step("Получить количество записей временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации", () -> {
+            String url = String.format("%s/%s/%s/%s/", CATALOGS_DATA_BUFF_CATALOG_COUNT.getUrl(), sourceCode, catalogCode, statuses);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeGetTheNumberOfRecordsOfTheTemporaryDirectoryByItsCodeAndDataSource(Response response) {
+        step("Проверить, что получаем количество записей временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации", () -> {
+            Assertions.assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
         });
     }
 }

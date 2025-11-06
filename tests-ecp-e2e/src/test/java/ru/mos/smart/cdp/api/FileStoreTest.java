@@ -86,7 +86,7 @@ public class FileStoreTest {
     @AllureId("20280")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("flaky")})
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Создать новый файл в папке")
     @Description("Проверить, что при отправке запроса в ответ приходят аттрибуты файла, 'id', 'имя' и 'размер'")
     void createFileInFolder() {
@@ -461,7 +461,7 @@ public class FileStoreTest {
     @Description("Проверить, что определяется код системы \"AUTOTEST\", которой принадлежит папка")
     void determineTheSystemCodeThatTheFolderBelongsTo() {
         String expectedResponse = "AUTOTEST";
-        Response response = FileStoreSteps.determineTheSystemCodeThatTheFolderBelongsTo(getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID"),  SC_OK);
+        Response response = FileStoreSteps.determineTheSystemCodeThatTheFolderBelongsTo(getDocumentValue("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID"), SC_OK);
         checkThatTheSystemCodeToWhichTheFolderBelongsIsDetermined(response, expectedResponse);
     }
 
@@ -474,7 +474,7 @@ public class FileStoreTest {
     @Description("Проверить, что определяется код системы \"AUTOTEST\", которой принадлежит файл")
     void determineTheCodeOfTheSystemToWhichTheFileBelongs() {
         String expectedResponse = "AUTOTEST";
-        Response response = FileStoreSteps.determineTheCodeOfTheSystemToWhichTheFileBelongs(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),SC_OK);
+        Response response = FileStoreSteps.determineTheCodeOfTheSystemToWhichTheFileBelongs(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), SC_OK);
         checkThatTheSystemCodeToWhichTheFolderBelongsIsDetermined(response, expectedResponse);
     }
 
@@ -636,6 +636,83 @@ public class FileStoreTest {
         fileDownloadManager.downloadAndValidateFile(response);
         clearTempDirectory(TEMP_PATH);
     }
-}
+
+    @Test
+    @AllureId("24308")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить папку по имени \"AUTOTEST\"")
+    @Description("Проверить, что получаем папку по имени \"AUTOTEST\"")
+    void getFolderByName() throws IOException {
+        FolderName folderName = new FolderName()
+                .setFolderName("ok")
+                .setParentFolderId(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_BY_ID"));
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_BY_RESPONSE"));
+        Response response = FileStoreSteps.getFolderByName(folderName, "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что получаем папку по имени \"AUTOTEST\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24323")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить информацию процессе архивирования")
+    @Description("Проверить, что в получаем информацию процессе архивирования")
+    void getInformationAboutTheArchivingProcess() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE"));
+        Response response = FileStoreSteps.getInformationAboutTheArchivingProcess(getDocumentValue
+                ("FILESTORE_V1_ZIP_ZIP_PROCESS"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что в получаем информацию процессе архивирования",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24310")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить содержимое папки \"AUTOTEST\" (файлы и папки на верхнем уровне)")
+    @Description("Проверить, что в получаем содержимое папки \"AUTOTEST\"(файлы и папки на верхнем уровне)")
+    void getTheContentsOfFolder() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE"));
+        Response response = FileStoreSteps.getTheContentsOfFolder(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что в получаем содержимое папки \"AUTOTEST\"(файлы и папки на верхнем уровне)",
+                expectedResponse, response);
+    }
+    @Test
+    @AllureId("24309")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить содержимое папки \"AUTOTEST\"(файлы и папки, рекурсивно на заданную глубину дерева подпапок)")
+    @Description("Проверить, что в получаем содержимое папки \"AUTOTEST\"(файлы и папки, рекурсивно на заданную глубину дерева подпапок)")
+    void getTheContentsOfFolderFilesAndFolders() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID_RESPONSE"));
+        Response response = FileStoreSteps.getTheContentsOfFolderFilesAndFolders("16",
+                (getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID")), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что в получаем содержимое папки \"AUTOTEST\"(файлы и папки," +
+                        " рекурсивно на заданную глубину дерева подпапок)", expectedResponse, response);
+
+    }
+        @Test
+        @AllureId("24312")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+        @DisplayName("Получить описание папки \"AUTOTEST\"")
+        @Description("Проверить, что в получаем описание папки \"AUTOTEST\"")
+        void getFolderDescription () throws IOException {
+            String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE"));
+            Response response = FileStoreSteps.getFolderDescription(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"),
+                    "AUTOTEST", SC_OK);
+            checkJsonEquality("Проверить, что в получаем описание папки \"AUTOTEST\"",
+            expectedResponse, response);
+        }
+    }
+
+
 
 

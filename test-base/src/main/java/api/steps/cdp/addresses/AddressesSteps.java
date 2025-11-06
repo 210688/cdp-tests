@@ -8,6 +8,7 @@ import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.doc.CreateAddressDocument;
 import models.cdp.unom.UnomDoc;
+import org.assertj.core.api.Assertions;
 import org.assertj.core.api.AssertionsForClassTypes;
 
 import java.util.List;
@@ -329,7 +330,7 @@ public class AddressesSteps {
         });
     }
 
-    public static Response getDescriptionOfDocumentTypeAddresses (int expectedHttpStatusCode) {
+    public static Response getDescriptionOfDocumentTypeAddresses(int expectedHttpStatusCode) {
         return step("Получить описание типа документа \"BUILDING\" по приложению \"ADDRESSES\"", () -> {
             Response response = givenServiceUser()
                     .get(ADDRESSES_DOCUMENT_TYPES_BUILDING.getUrl())
@@ -470,16 +471,47 @@ public class AddressesSteps {
 
 
     public static Response getLandDocument(String id, int httpStatusCode) {
-                return step("Получить документ LAND", () -> {
-                    String url = String.format("%s/%s/", ADDRESSES_LAND_ID.getUrl(), id);
-                    Response response = givenServiceUser()
-                            .get(url)
-                            .then()
-                            .extract()
-                            .response();
-                    checkStatusCode(response.statusCode(), httpStatusCode);
-                    return response;
-                });
-            }
+        return step("Получить документ LAND", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 
-        }
+    public static Response getFullDetailsOfTheVirtualEntityDocumentLogEntryInAddresses(String logId , int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа в addresses", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"BUILDING\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(Response response) {
+        step("Проверить, что получаем количество документов заданного типа \"BUILDING\"", () -> {
+            Assertions.assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
+        });
+    }
+}

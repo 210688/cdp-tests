@@ -1,0 +1,41 @@
+{
+  "startEventFormKey": "startsysaccess_SetUsersPermission_frm",
+  "startEventProperties": [
+    {
+      "id": "EntityIdVar",
+      "name": "Идентификатор заявки",
+      "type": "string",
+      "variable": "EntityIdVar",
+      "values": [],
+      "defaultValue": null,
+      "required": true
+    },
+    {
+      "id": "EntityDescriptionVar",
+      "name": "Описание заявки",
+      "type": "string",
+      "variable": "EntityDescriptionVar",
+      "values": [],
+      "defaultValue": null,
+      "required": false
+    },
+    {
+      "id": "ResponsibleVar",
+      "name": "Оператор прикладной системы",
+      "type": "string",
+      "variable": "ResponsibleVar",
+      "values": [],
+      "defaultValue": null,
+      "required": true
+    },
+    {
+      "id": "Automatic",
+      "name": "Автоматически установить права доступа",
+      "type": "boolean",
+      "variable": "Automatic",
+      "values": [],
+      "defaultValue": null,
+      "required": true
+    }
+  ]
+}

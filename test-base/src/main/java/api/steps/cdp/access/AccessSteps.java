@@ -294,6 +294,54 @@ public class AccessSteps {
             return response;
         });
     }
+
+    public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeRequest(String anyDocumentTypeCode,int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"REQUEST\"", () -> {
+            String url = String.format("%s%s/", ACCESS_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequest(Response response) {
+        step("Проверить, что получаем общее количество количество документов заданного типа \"REQUEST\" на текущий день", () -> {
+            assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
+        });
+    }
+
+    public static Response getFullLogEntryInformationForDocumentVirtualEntityInAccess(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа виртуальной сущности в access", () -> {
+            String url = String.format("%s%s/", ACCESS_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getPageByPageDocumentsOfTheSpecifiedTypeRequest(String anyDocumentTypeCode, String pageNum,
+                                                                           String pageSize, int httpStatusCode) {
+        return step("Получить постраничные документы заданного типа \"REQUEST\"", () -> {
+            String url = String.format("%s%s/%s/%s/%s/%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum", pageNum, "/pageSize", pageSize);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

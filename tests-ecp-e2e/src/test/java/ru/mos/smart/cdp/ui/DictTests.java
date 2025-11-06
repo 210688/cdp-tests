@@ -71,13 +71,12 @@ public class DictTests extends CdpTestBase {
 
 
     @Test
-    @Flaky
     @AllureId("20515")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(15)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Поиск системного справочника по \"Коду\"")
     @Description("Проверить поиск системного справочника по коду с отображением результатов")
@@ -95,8 +94,7 @@ public class DictTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(16)
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
-    @Tag("flaky")})
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive")})
     @Component("Справочники")
     @DisplayName("Поиск системного справочника по \"Наименованию\"")
     @Description("Проверить поиск системного справочника по наименованию с отображением результатов")
@@ -197,12 +195,10 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("21314")
     @Owner("Soldatov")
     @Layer("ui")
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"),
-            @Tag("flaky")})
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @UserParameter(19)
     @Component("Справочники")
     @DisplayName("Редактировать данные в справочнике")
@@ -295,13 +291,12 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("21856")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(23)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Cоздать справочник с пустыми обязательными полями")
     @Description("Проверить, что при создании справочника с пустыми обязательными полями и нажатии кнопки Сохранить " +
@@ -374,7 +369,7 @@ public class DictTests extends CdpTestBase {
     @UserParameter(26)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Создать справочник без обязательного поля \"Ник\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля \"Ник\"," +
             " при нажатии на кнопку \"Сохранить\" появляется всплывающее сообщение с ошибкой " +
@@ -395,14 +390,13 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("22944")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(27)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Создать справочник без одного обязательного поля \"Наименование\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля \"Наименование\"," +
             "при нажатии на кнопку \"Сохранить\" появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля.\"")
@@ -425,7 +419,7 @@ public class DictTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(28)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Создать справочник без обязательного поля \"Тип данных\"")
     @Description("Проверить, что при сохранении нового справочника без обязательного поля \"Тип данных\"," +
@@ -476,7 +470,7 @@ public class DictTests extends CdpTestBase {
     @UserParameter(30)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Создать справочник c числовым значением в поле \"Ник\"")
     @Description("Проверить, что при вводе в поле \"Ник\" числового значения и при нажатии на кнопку \"Сохранить\" " +
             "появляется всплывающее сообщение с ошибкой \"Невозможно создать ник атрибута справочника, начинающегося с символа 4.\"")

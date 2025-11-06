@@ -1,0 +1,88 @@
+{
+  "id": "8fa1cc08-6593-4adf-b36b-d549989cc072",
+  "idDoc": "99ad0734-1682-4772-9bfb-06feb8ec3281",
+  "docType": "REQUEST",
+  "userName": "auth_test",
+  "jsonOld": {
+    "id": "99ad0734-1682-4772-9bfb-06feb8ec3281",
+    "request": {
+      "access": [
+        {
+          "check": true,
+          "roles": [
+            {
+              "code": "UGD_GZK_USER_ONS",
+              "name": "Просмотр РГ по долгострою"
+            }
+          ],
+          "users": [
+            {
+              "fio": "Добриян Алена",
+              "mail": "edobriyan@reinform.ru",
+              "login": "dobriyan_ei",
+              "organization": "Кронверк Лаб"
+            }
+          ]
+        }
+      ],
+      "author": {
+        "fio": "Иванов Иван Иванович",
+        "mail": "fyrsovaau@comfortsoft.ru",
+        "login": "ivanov_ii",
+        "organization": "Кронверк Лаб"
+      },
+      "status": {
+        "code": "done",
+        "name": "Завершена"
+      },
+      "extNumber": "2",
+      "documentId": "99ad0734-1682-4772-9bfb-06feb8ec3281",
+      "documentDate": "2022-02-07",
+      "documentNumber": "13"
+    },
+    "folderId": "c7891490-b25c-442d-9f81-99986cb9fb48"
+  },
+  "md5Old": "4e57c6730fe48601dafa8c4096ab62e4",
+  "jsonNew": {
+    "id": "99ad0734-1682-4772-9bfb-06feb8ec3281",
+    "request": {
+      "access": [
+        {
+          "check": true,
+          "roles": [
+            {
+              "code": "UGD_GZK_USER_ONS",
+              "name": "Просмотр РГ по долгострою"
+            }
+          ],
+          "users": [
+            {
+              "fio": "Добриян Алена",
+              "mail": "edobriyan@reinform.ru",
+              "login": "dobriyan_ei",
+              "organization": "Кронверк Лаб"
+            }
+          ]
+        }
+      ],
+      "author": {
+        "fio": "Иванов Иван Иванович",
+        "mail": "fyrsovaau@comfortsoft.ru",
+        "login": "ivanov_ii",
+        "organization": "Кронверк Лаб"
+      },
+      "status": {
+        "code": "done",
+        "name": "Завершена"
+      },
+      "extNumber": "2",
+      "documentId": "99ad0734-1682-4772-9bfb-06feb8ec3281",
+      "documentDate": "2022-02-07",
+      "documentNumber": "13"
+    },
+    "folderId": "c7891490-b25c-442d-9f81-99986cb9fb48"
+  },
+  "md5New": "4e57c6730fe48601dafa8c4096ab62e4",
+  "jsonPatch": [],
+  "dateEdit": "2025-01-16T11:00:22.527"
+}

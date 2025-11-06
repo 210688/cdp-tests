@@ -8,7 +8,6 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.BpmEndpoint.*;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_CRUD_FETCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -261,11 +260,92 @@ public class BpmApiSteps {
         });
     }
 
+
+
+    public static Response getDescriptionOfTheStartEventAndUserTasksOfTheBpById(String processDefinitionId, int httpStatusCode) {
+        return step("Получить описание стартового события и пользовательских задач БП по идентификатору", () -> {
+            String url = String.format("%s%s/formsDefinition", BPM_DEFINITIONS_FORMS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getDescriptionOfBpTasksById(String processDefinitionId, int httpStatusCode) {
+        return step("Получить описание задач БП по идентификатору", () -> {
+            String url = String.format("%s%s/allTasksDefinition", BPM_DEFINITIONS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getKeysfBpUserTaskFormsById(String processDefinitionId, int httpStatusCode) {
+        return step("Получить ключи форм пользовательских задач БП по идентификатору", () -> {
+            String url = String.format("%s%s/formKeys", BPM_DEFINITIONS_FORM_KEYS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+
+    public static Response getTheDescriptionOfTheBpStartEventByIdentifier(String processDefinitionId, int httpStatusCode) {
+        return step("Получить описание стартового события БП по идентификатору", () -> {
+            String url = String.format("%s%s/startEventDefinition", BPM_DEFINITIONS_FORMS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response getTheSystemCodeForTheBpmApplication(int httpStatusCode) {
         return step("Получить код системы для BPM-приложения", () -> {
             String url = String.format("%s/", BPM_INFO_SYSTEM.getUrl());
             Response response = givenServiceUser()
                     .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+
+    public static Response getDescriptionOfUserBpTasksById(String processDefinitionId, int httpStatusCode) {
+        return step("Получить описание пользовательских задач БП по идентификатору", () -> {
+            String url = String.format("%s%s/userTasksDefinition", BPM_DEFINITIONS_FORMS.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getAnArrayOfBpsByAnArrayOfIdentifiers(int httpStatusCode) {
+        return step("Получить массив БП по массиву идентификаторов", () -> {
+            String url = String.format("%s?suppressErrors=true", BPM_DEFINITIONS_INFO.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_INFO_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
                     .then()
                     .extract()
                     .response();
@@ -280,6 +360,32 @@ public class BpmApiSteps {
             assertThat(actualValue)
                     .as("В ответе должен приходить код системы")
                     .isEqualTo(expectedValue);
+        });
+    }
+
+
+    public static Response getTheLatestVersionOfBpByKeyAndDownloadId(String deploymentId, String processDefinitionKey, int httpStatusCode) {
+        return step("Получить последнюю версию БП по ключу и идентификатору загрузки", () -> {
+            String url = String.format("%s/info", BPM_BP_DEFINITIONS_DEPLOYMENT_INFO.getUrl() + processDefinitionKey + "/byDeployment/" + deploymentId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getTheTaskDescriptionForTheLatestVersionOfTheBpUsing(String processDefinitionKey, int httpStatusCode) {
+        return step("Получить описание задач последней версии БП по ключу \"sysreg_Libs\"", () -> {
+            String url = String.format("%s/lastversion/allTasksDefinition", BPM_BP_DEFINITIONS_LAST_VERSION.getUrl() + processDefinitionKey);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 }
