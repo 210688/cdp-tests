@@ -278,8 +278,10 @@ public class ConstructorFormSteps {
             String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
             Response response = givenServiceUserCdpV2()
                     .body(elementsAttribute)
+                    .log().body()
                     .post(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

@@ -1,5 +1,7 @@
+import api.steps.constructor_form.FormRegistry;
 import helpers.constructorForm.ModelHelper;
 import helpers.junit.annotations.Component;
+import helpers.junit.annotations.DeleteObjectFromCreate;
 import io.qameta.allure.*;
 import models.builders.CellPayloadBuilder;
 import models.constructorForm.FileUploadResult;
@@ -18,8 +20,7 @@ import utils.constructorFormUtils.AttributeUtils;
 import java.io.File;
 import java.util.List;
 
-import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
+import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
@@ -32,6 +33,7 @@ import static utils.RandomUtils.generateUniqueFileNameForAutotest;
 import static utils.constructorFormUtils.AttributeUtils.FILE;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
+@DeleteObjectFromCreate
 public class DownloadLoadFilesFromDictionaryTests {
 
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
@@ -49,11 +51,13 @@ public class DownloadLoadFilesFromDictionaryTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Загрузить файл с расширением .txt в справочник")
     @Description("Проверить, что можно загрузить текстовый файл")
-    void createAndAddFileToCellDictionary() {
+    void createAndAddFileToCellDictionary(FormRegistry formRegistry) {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_TXT, EXPECTED_FILE_SIZE, "txt");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.txt";
 
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY,
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry,
+                DICTIONARY,
+                DEFAULT_ATTRIBUTES,
                 FILE);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
@@ -82,7 +86,6 @@ public class DownloadLoadFilesFromDictionaryTests {
         PivotInstanceDataDto response = writeFileToCell(pivotInstanceGuid, payload, 200);
         savePivotChanges(pivotInstanceGuid, 200);
         validateFileUploadResponse(response, expectedPattern);
-
     }
 
     @Test
@@ -95,11 +98,14 @@ public class DownloadLoadFilesFromDictionaryTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Загрузить файл с расширением .xml в справочник")
     @Description("Проверить, что можно загрузить файл c расширение xml в ячейку справочника")
-    void createAndAddFileToCellDictionaryForFormatXml() {
+    void createAndAddFileToCellDictionaryForFormatXml(FormRegistry formRegistry) {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_XML, EXPECTED_FILE_SIZE, "xml");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.xml";
 
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY, DEFAULT_ATTRIBUTES);
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry,
+                DICTIONARY,
+                DEFAULT_ATTRIBUTES,
+                FILE);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
