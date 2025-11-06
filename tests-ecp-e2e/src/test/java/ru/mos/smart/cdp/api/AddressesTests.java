@@ -392,6 +392,7 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в addresses",
                 expectedResponse, response);
     }
+
     @Test
     @AllureId("24991")
     @Owner("Gordienko")
@@ -401,6 +402,19 @@ public class AddressesTests {
     @Description("Проверить, что получаем количество документов заданного типа \"BUILDING\"")
     void getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding() {
         Response response = AddressesSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding("BUILDING", SC_OK);
-        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(response);    }
+        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(response);
+    }
+
+    @Test
+    @AllureId("24994")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Постраничное получение документов заданного типа \"BUILDING\"")
+    @Description("Проверить, что получаем документы заданного типа \"BUILDING\"")
+    void pageByPageRetrievalOfDocumentsOfTheSpecifiedTypeBuilding() {
+        AddressesSteps.pageByPageRetrievalOfDocumentsOfTheSpecifiedTypeBuilding("BUILDING", "1",
+                "16", SC_OK);
+    }
 }
 
