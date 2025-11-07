@@ -805,6 +805,21 @@ public class UsersCountApiSteps {
         });
     }
 
+    public static Response getDirectoryWithDirectoryElementsByIdentifiers(String nickDict, int httpStatusCode) {
+        return step("Получить справочник \"autotests25\" с элементами справочника по идентификаторам", () -> {
+            String url = String.format("%s%s/byIds?deleted=true&expandLinksMode=DEEP", MDM_API_V1_NSI_DICT.getUrl(), nickDict);
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
     public static Response getFullDocumentLogEntryInformation(String logId, int httpStatusCode){
         return step("Получить полную информацию записи лога документа \"USER\"", () -> {
             String url = String.format("%s/%s/", MDM_API_LOG_ROW.getUrl(), logId);

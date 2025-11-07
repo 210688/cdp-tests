@@ -300,6 +300,20 @@ public class BpmTests {
     }
 
     @Test
+    @AllureId("23871")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить список разрешенных префиксов БП")
+    @Description("Проверить, что получаем список разрешенных префиксов БП")
+    void getListOfAllowedBpPrefixes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE"));
+        Response response = BpmApiSteps.getListOfAllowedBpPrefixes(SC_OK);
+        checkJsonEquality("Проверить, что получаем список разрешенных префиксов БП",
+                expectedResponse, response);
+    }
+    @Test
     @AllureId("23911")
     @Owner("Gordienko")
     @Layer("api")

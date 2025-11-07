@@ -456,6 +456,11 @@ public class DocumentValueProvider {
         stageValues.put("BPM_INFO_SYSTEM_RESPONSE", "SYS");
         stageValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
         stageValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
+        stageValues.put("SMEV_REQUESTS_TYPES_LIST_RESPONSE", "filesForTests/smev/smev_request_types_list/stage/response.json");
+        stageValues.put("SMEV_REQUESTS_TYPES_LIST_ID", "getDSZNPrefCatData_10051");
+        stageValues.put("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_prefixes/response.json");
+        stageValues.put("MDM_API_V1_NSI_DICT_REQUEST", "filesForTests/mdm/mdm_api_nsi_dict/request/stage/request.json");
+        stageValues.put("MDM_API_V1_NSI_DICT_RESPONSE", "filesForTests/mdm/mdm_api_nsi_dict/response/stage/response.json");
         stageValues.put("BPM_BP_DEFINITIONS_LAST_VERSION_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_last_version/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_BY_ID", "bc83f805-4f89-40cc-bdad-2e4ebfd30393");
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_BY_RESPONSE", "filesForTests/filestore/filestore_v2_folder_by_response/stage/response.json");
@@ -938,6 +943,11 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         preProdValues.put("SIGN_PROFILE", "true");
+        preProdValues.put("SMEV_REQUESTS_TYPES_LIST_RESPONSE", "filesForTests/smev/smev_request_types_list/preprod/response.json");
+        preProdValues.put("SMEV_REQUESTS_TYPES_LIST_ID", "getLeaseContractForArea_10148");
+        preProdValues.put("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_prefixes/response.json");
+        preProdValues.put("MDM_API_V1_NSI_DICT_REQUEST", "filesForTests/mdm/mdm_api_nsi_dict/request/preprod/request.json");
+        preProdValues.put("MDM_API_V1_NSI_DICT_RESPONSE", "filesForTests/mdm/mdm_api_nsi_dict/response/preprod/response.json");
         preProdValues.put("BPM_BP_DEFINITIONS_LAST_VERSION_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_last_version/preprod/response.json");
         preProdValues.put("FILESTORE_V2_FOLDER_FOLDER_BY_ID", "ca58327f-b472-48dd-a9a8-e75d57f398e2");
         preProdValues.put("FILESTORE_V2_FOLDER_FOLDER_BY_RESPONSE", "filesForTests/filestore/filestore_v2_folder_by_response/preprod/response.json");
@@ -1386,6 +1396,11 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_REQUEST", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/request/request.json");
         prodValues.put("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta_exists/response/response.json");
         prodValues.put("SIGN_PROFILE", "false");
+        prodValues.put("SMEV_REQUESTS_TYPES_LIST_RESPONSE", "filesForTests/smev/smev_request_types_list/prod/response.json");
+        prodValues.put("SMEV_REQUESTS_TYPES_LIST_ID", "getDSZNPrefCatData_10051");
+        prodValues.put("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_prefixes/response.json");
+        prodValues.put("MDM_API_V1_NSI_DICT_REQUEST", "filesForTests/mdm/mdm_api_nsi_dict/request/prod/request.json");
+        prodValues.put("MDM_API_V1_NSI_DICT_RESPONSE", "filesForTests/mdm/mdm_api_nsi_dict/response/prod/response.json");
         prodValues.put("BPM_BP_DEFINITIONS_LAST_VERSION_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_last_version/prod/response.json");
         prodValues.put("FILESTORE_V2_FOLDER_FOLDER_BY_ID", "61152c23-e9c5-40e3-b016-f8f1051a68f2");
         prodValues.put("FILESTORE_V2_FOLDER_FOLDER_BY_RESPONSE", "filesForTests/filestore/filestore_v2_folder_by_response/prod/response.json");

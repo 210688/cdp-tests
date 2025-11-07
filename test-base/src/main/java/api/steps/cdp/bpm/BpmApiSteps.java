@@ -364,6 +364,19 @@ public class BpmApiSteps {
     }
 
 
+    public static Response getListOfAllowedBpPrefixes(int httpStatusCode) {
+        return step("Получить список разрешенных префиксов БП", () -> {
+            String url = String.format("%s/", BPM_BP_DEFINITIONS_PREFIXES.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
     public static Response getTheLatestVersionOfBpByKeyAndDownloadId(String deploymentId, String processDefinitionKey, int httpStatusCode) {
         return step("Получить последнюю версию БП по ключу и идентификатору загрузки", () -> {
             String url = String.format("%s/info", BPM_BP_DEFINITIONS_DEPLOYMENT_INFO.getUrl() + processDefinitionKey + "/byDeployment/" + deploymentId);
