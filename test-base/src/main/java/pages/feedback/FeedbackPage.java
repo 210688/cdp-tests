@@ -108,7 +108,6 @@ public class FeedbackPage {
     @Step("Нажать на элемент лонин пользователя \"cdp-test34\"")
     public FeedbackPage selectAllAndClickDeleteUserRecordsTest_Regression() {
         // Находим все элементы с текстом "cdp-test34" (предположительно, строки таблицы)
-        //sleep(15000);
         ElementsCollection userElements = $$(byText("cdp-test34")).shouldHave(sizeGreaterThan(0));;
         if (userElements.size() > 0) {
             // Кликаем на первый элемент без модификаторов, чтобы начать выделение
