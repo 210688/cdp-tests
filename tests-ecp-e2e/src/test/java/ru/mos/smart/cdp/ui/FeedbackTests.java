@@ -43,7 +43,7 @@ public class FeedbackTests extends CdpTestBase {
                 .enterTheDictAppealsDirectoryInTheFindObjectsField()
                 .clickOnTheDirectoryAppeals()
                 .checkThatTheAppealsDirectoryHasOpened()
-                .clickOnTheUsersLoginElementTest_Regression()
+                .selectAllAndClickDeleteUserRecordsTest_Regression()
                 .clickOnTheDeleteElementButton()
                 .checkThatTheDeleteElementsPopupHasOpened()
                 .clickOnTheYesDeleteButton()

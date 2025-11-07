@@ -100,12 +100,13 @@ public class FeedbackPage {
 
     @Step("Проверить, что открылся справочник \"Обращения\"")
     public FeedbackPage checkThatTheAppealsDirectoryHasOpened() {
-        $(byText("Обращения")).doubleClick();
+        $("[title='Обращения']").shouldBe(visible);
         return this;
     }
 
     @Step("Нажать на элемент лонин пользователя \"cdp-test34\"")
-    public FeedbackPage clickOnTheUsersLoginElementTest_Regression() {
+    public FeedbackPage selectAllAndClickDeleteUserRecordsTest_Regression() {
+        // Находим все элементы с текстом "cdp-test34" (предположительно, строки таблицы)
         ElementsCollection userElements = $$(byText("cdp-test34"));
 
         if (userElements.size() > 0) {
@@ -116,15 +117,9 @@ public class FeedbackPage {
             for (int i = 1; i < userElements.size(); i++) {
                 actions().keyDown(Keys.CONTROL).click(userElements.get(i)).keyUp(Keys.CONTROL).perform();
             }
-
             // Ожидаем, пока кнопка удаления станет активной (enabled), и кликаем на неё
             $("[title='Удалить элемент']").shouldBe(enabled).click();
-
-            // Опционально: добавьте ожидание исчезновения всех элементов после удаления,
-            // если страница не обновляется мгновенно
-         //   $(byText("cdp-test34")).shouldNot(exist);
         }
-
         return this;
     }
 
