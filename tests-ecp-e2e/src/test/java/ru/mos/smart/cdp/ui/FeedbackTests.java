@@ -44,7 +44,6 @@ public class FeedbackTests extends CdpTestBase {
                 .clickOnTheDirectoryAppeals()
                 .checkThatTheAppealsDirectoryHasOpened()
                 .clickOnTheUsersLoginElementTest_Regression()
-                .deleteAllRecordsWithLogin("cdp-test34")
                 .clickOnTheDeleteElementButton()
                 .checkThatTheDeleteElementsPopupHasOpened()
                 .clickOnTheYesDeleteButton()

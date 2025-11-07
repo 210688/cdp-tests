@@ -143,39 +143,6 @@ public class FeedbackPage {
         $(byText("cdp-test34")).shouldNot(exist);
         return this;
     }
-
-    @Step("Проверить, что удалились все учётки \"cdp-test34\"")
-    public FeedbackPage deleteAllRecordsWithLogin(String login) {
-        while (true) {
-            // Находим все записи с данным логином
-            ElementsCollection records = $$(byText("cdp-test34"));
-            if (records.isEmpty()) {
-                break; // Все удалены
-            }
-            try {
-                // Кликаем по первой записи, чтобы выбрать
-                records.get(0).scrollTo().click();
-                deleteSelectedRecord();
-
-                // Ждем исчезновения этой записи
-                $(("byText(\"cdp-test34\"), '" + login + "')]"))
-                        .shouldBe(Condition.hidden, Duration.ofSeconds(5));
-            } catch (Exception e) {
-                e.printStackTrace();
-                // В случае ошибки прерываем цикл
-                break;
-            }
-            Selenide.sleep(500);
-        }
-        return this;
-    }
-
-    // Пример метода для удаления выбранной записи
-    public void deleteSelectedRecord() {
-        // Предположим, у вас есть кнопка или диалог подтверждения удаления
-        $(byText("cdp-test34")).click();
-        // Можно добавить ожидание подтверждения или закрытия диалога
-    }
 }
 
 
