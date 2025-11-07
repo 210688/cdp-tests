@@ -147,29 +147,33 @@ public class FeedbackPage {
     @Step("Проверить, что удалились все учётки \"cdp-test34\"")
     public FeedbackPage deleteAllRecordsWithLogin(String login) {
         while (true) {
-            ElementsCollection records = $$(By.xpath("//div[contains(@comp-id, '" + login + "')]"));
+            // Находим все записи с данным логином
+            ElementsCollection records = $$(byText("cdp-test34"));
             if (records.isEmpty()) {
-                break;
-        }
-        try {
-            records.get(0).scrollTo().click();
-            deleteSelectedRecord();
+                break; // Все удалены
+            }
+            try {
+                // Кликаем по первой записи, чтобы выбрать
+                records.get(0).scrollTo().click();
+                deleteSelectedRecord();
 
-            // Ожидаем исчезновения элемента - таймаут 5 секунд
-            $(By.xpath("//div[contains(@comp-id/text(), '" + login + "')]"))
-                    .shouldBe(Condition.hidden, Duration.ofSeconds(5));
-        } catch (Exception e) {
-            e.printStackTrace();
-            break; // В случае ошибки выходим из цикла
+                // Ждем исчезновения этой записи
+                $(("byText(\"cdp-test34\"), '" + login + "')]"))
+                        .shouldBe(Condition.hidden, Duration.ofSeconds(5));
+            } catch (Exception e) {
+                e.printStackTrace();
+                // В случае ошибки прерываем цикл
+                break;
+            }
+            Selenide.sleep(500);
         }
-        Selenide.sleep(500);
+        return this;
     }
-    return this;
-}
+
     // Пример метода для удаления выбранной записи
     public void deleteSelectedRecord() {
         // Предположим, у вас есть кнопка или диалог подтверждения удаления
-        $(By.xpath("//button[contains(text(), 'Удалить')]")).click();
+        $(byText("cdp-test34")).click();
         // Можно добавить ожидание подтверждения или закрытия диалога
     }
 }
