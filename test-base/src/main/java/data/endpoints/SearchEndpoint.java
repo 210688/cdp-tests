@@ -9,7 +9,7 @@ public enum SearchEndpoint {
     QUERY_SEARCH_IN_SOLR("app/sys/search/v1/solr/query"),
     SEARCH_CORES_TYPE_ENDPOINT("app/sys/search/v1/solr/admin/coresAndTypes"),
     SEARCH_V1_SOLR_BY_IDS("app/sys/search/v1/solr/byIds"),
-
+    SEARCH_V1_SOLR_ADMIN_ERRORS("app/sys/search/v1/solr/admin/errors"),
     SEARCH_V1_REPORT("app/sys/search/v1/report/searchSettings/"),
     SEARCH_V1_SOLR_COMMON("app/sys/search/v1/solr/common");
 

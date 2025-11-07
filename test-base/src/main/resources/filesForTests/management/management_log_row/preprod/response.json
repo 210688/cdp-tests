@@ -1,0 +1,42 @@
+{
+  "id": "ed782298-1712-4e4e-8923-9958f0323689",
+  "idDoc": "032f9d45-a115-445a-bea4-61ea09de6f90",
+  "docType": "USER-REG-REQUEST",
+  "userName": "anonymousUser",
+  "jsonNew": {
+    "id": "032f9d45-a115-445a-bea4-61ea09de6f90",
+    "DOCUMENT": {
+      "status": {
+        "code": "new",
+        "name": "Заявка подана",
+        "color": "primary"
+      },
+      "regDate": "2021-02-04T12:32:49.592",
+      "regUsers": [
+        {
+          "post": "Руководитель ООО \"Рога и копыт",
+          "email": "as@cm.com",
+          "phone": "3323323233",
+          "snils": "24761456890",
+          "lastName": "Иванов",
+          "firstName": "Иван",
+          "middleName": "Иваныч"
+        }
+      ],
+      "regNumber": 1315,
+      "documentId": "032f9d45-a115-445a-bea4-61ea09de6f90",
+      "regCreator": {
+        "fio": "Иванов Иван Иваныч"
+      },
+      "systemCode": "COMMON",
+      "regOrganization": {
+        "inn": "7728351818",
+        "name": "ООО КРОНВЕРК ЛАБ",
+        "ogrn": "5167746242021",
+        "ldapCode": "OKL"
+      }
+    }
+  },
+  "md5New": "7121a566cda41a1c430dbec4eb41b6d3",
+  "dateEdit": "2021-02-04T12:33:03.756"
+}

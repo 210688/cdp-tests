@@ -117,10 +117,24 @@ public class SmevApiSteps {
         });
     }
 
+
     public static Response getListOfSupportedXmlQueryTypes(int httpStatusCode) {
         return step("Получить список поддерживаемых типов запросов XML", () -> {
             String url = String.format("%s/list?includeSchemas=true", SMEV_REQUESTS_TYPES_LIST.getUrl());
             Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getListOfSupportedOivProfiles(int httpStatusCode) {
+        return step("Получить список поддерживаемых профилей ОИВ", () -> {
+            String url = String.format("%s/", SMEV_REQUESTS_ORG_PROFILES.getUrl());
+            Response response = givenServiceUser()
+
                     .get(url)
                     .then()
                     .extract()
