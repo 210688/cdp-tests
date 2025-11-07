@@ -376,6 +376,7 @@ public class BpmApiSteps {
             return response;
         });
     }
+<<<<<<< HEAD
 
     public static Response getStatisticsOnBp(String processDefinitionKey, int httpStatusCode) {
         return step("Получить статистику по БП", () -> {
@@ -389,6 +390,8 @@ public class BpmApiSteps {
             return response;
         });
     }
+=======
+>>>>>>> bea87f455f182346a188ef15c8feb72c9898d228
 
     public static Response getTheLatestVersionOfBpByKeyAndDownloadId(String deploymentId, String processDefinitionKey, int httpStatusCode) {
         return step("Получить последнюю версию БП по ключу и идентификатору загрузки", () -> {
