@@ -507,6 +507,9 @@ public class DocumentValueProvider {
         stageValues.put("MANAGEMENT_LOG_ROW_ID", "9650b597-b9c9-4fb9-81af-0205b80c8bd5");
         stageValues.put("MANAGEMENT_LOG_ROW_RESPONSE", "filesForTests/management/management_log_row/stage/response.json");
         stageValues.put("REPORTER_V1_PDF_REGISTERED_RESPONSE", "filesForTests/reporter/reporter_v1_pdf/response.json");
+        stageValues.put("CATALOGS_SOURCE_CODES_RESPONSE", "filesForTests/catalogs/catalogs_source_codes/stage/response.json");
+        stageValues.put("SEARCH_V1_SOLR_ADMIN_ERRORS_RESPONSE", "filesForTests/search/search_v1_solr_admin_errors/stage/response.json");
+        stageValues.put("SMEV_REQUESTS_ORG_PROFILES_RESPONSE", "filesForTests/smev/smev_request_org_profiles/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/stage/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         stageValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
@@ -998,6 +1001,9 @@ public class DocumentValueProvider {
         preProdValues.put("MANAGEMENT_LOG_ROW_ID", "ed782298-1712-4e4e-8923-9958f0323689");
         preProdValues.put("MANAGEMENT_LOG_ROW_RESPONSE", "filesForTests/management/management_log_row/preprod/response.json");
         preProdValues.put("REPORTER_V1_PDF_REGISTERED_RESPONSE", "filesForTests/reporter/reporter_v1_pdf/response.json");
+        preProdValues.put("CATALOGS_SOURCE_CODES_RESPONSE", "filesForTests/catalogs/catalogs_source_codes/preprod/response.json");
+        preProdValues.put("SEARCH_V1_SOLR_ADMIN_ERRORS_RESPONSE", "filesForTests/search/search_v1_solr_admin_errors/preprod/response.json");
+        preProdValues.put("SMEV_REQUESTS_ORG_PROFILES_RESPONSE", "filesForTests/smev/smev_request_org_profiles/preprod/response.json");
         preProdValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/preprod/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         preProdValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
@@ -1451,6 +1457,9 @@ public class DocumentValueProvider {
         prodValues.put("MANAGEMENT_LOG_ROW_ID", "71ea7b4f-38e2-402c-a893-896f13dd4b08");
         prodValues.put("MANAGEMENT_LOG_ROW_RESPONSE", "filesForTests/management/management_log_row/prod/response.json");
         prodValues.put("REPORTER_V1_PDF_REGISTERED_RESPONSE", "filesForTests/reporter/reporter_v1_pdf/response.json");
+        prodValues.put("CATALOGS_SOURCE_CODES_RESPONSE", "filesForTests/catalogs/catalogs_source_codes/prod/response.json");
+        prodValues.put("SEARCH_V1_SOLR_ADMIN_ERRORS_RESPONSE", "filesForTests/search/search_v1_solr_admin_errors/prod/response.json");
+        prodValues.put("SMEV_REQUESTS_ORG_PROFILES_RESPONSE", "filesForTests/smev/smev_request_org_profiles/prod/response.json");
         prodValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/prod/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "106443");
         prodValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "EHD");

@@ -11,8 +11,10 @@ public enum SmevEndpoint {
     SMEV_REQUESTS_FIND_PAGE("smev/requests/find/page"),
     SMEV_REQUESTS_TYPES("smev/requestTypes/"),
     SMEV_REQUESTS_TYPES_LIST("smev/requestTypes/"),
+    SMEV_REQUESTS_ORG_PROFILES("smev/requests/orgProfiles/"),
     SMEV_REQUESTS_STATUS("smev/requests/"),
     SMEV_REQUESTS("smev/requests/");
+
 
 
 

@@ -1,0 +1,10 @@
+[
+  "MR_MEETING_DECEXEC: содержит поле с зарезервированным названием. Зарезервированные названия полей: id,sys_accessTypes,sys_documentId,sys_type",
+  "MR_MEETING_DECEXEC: ядро, привязанное к типу документа, не существует в Solr",
+  "SYS_USERPROFILE_USERPROFILE: DocumentTypes: атрибут solrCore не задан для элемента SYS_USERPROFILE_USERPROFILE",
+  "SYS_USERPROFILE_USERPROFILE: DocumentTypes: атрибут fields не задан для элемента SYS_USERPROFILE_USERPROFILE",
+  "RINRIF_NADZOR_ORDERCHECK: DocumentTypes: атрибут solrCore не задан для элемента RINRIF_NADZOR_ORDERCHECK",
+  "AUTOTEST_AUTOTEST: DocumentTypes: атрибут solrCore не задан для элемента AUTOTEST_AUTOTEST",
+  "AUTOTEST_AUTOTEST: DocumentTypes: атрибут fields не задан для элемента AUTOTEST_AUTOTEST",
+  "Игнорируемые типы: RINRIF_DSLOGIC_NOTIFICATIONLIST"
+]

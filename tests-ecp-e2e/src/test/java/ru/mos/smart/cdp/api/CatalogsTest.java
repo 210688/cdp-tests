@@ -989,7 +989,22 @@ public class CatalogsTest {
     }
 
     @Test
-    @AllureId("24797")
+    @AllureId("24804")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить список кодов источников данных каталога")
+    @Description("Проверить, что получаем список кодов источников данных каталога")
+            void getListOfSourceCodes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SOURCE_CODES_RESPONSE"));
+        Response response = CatalogSteps.getListOfSourceCodes(SC_OK);
+        checkJsonEquality("Проверить, что получаем список кодов источников данных каталога",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24672")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
@@ -1004,9 +1019,8 @@ public class CatalogsTest {
         CatalogSteps.verifyThatWeGetTheNumberOfRecordsOfTheTemporaryDirectoryByItsCodeAndDataSource(response);
     }
 
-
     @Test
-    @AllureId("24767")
+    @AllureId("24797")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
