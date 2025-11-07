@@ -44,7 +44,6 @@ public class FeedbackTests extends CdpTestBase {
                 .clickOnTheDirectoryAppeals()
                 .checkThatTheAppealsDirectoryHasOpened()
                 .selectAllAndClickDeleteUserRecordsTest_Regression()
-                .clickOnTheDeleteElementButton()
                 .checkThatTheDeleteElementsPopupHasOpened()
                 .clickOnTheYesDeleteButton()
                 .clickOnTheUpdateButton()

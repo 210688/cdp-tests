@@ -13,6 +13,7 @@ import org.openqa.selenium.WebElement;
 import java.time.Duration;
 import java.util.List;
 
+import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selectors.byTitle;
@@ -107,22 +108,19 @@ public class FeedbackPage {
     @Step("Нажать на элемент лонин пользователя \"cdp-test34\"")
     public FeedbackPage selectAllAndClickDeleteUserRecordsTest_Regression() {
         // Находим все элементы с текстом "cdp-test34" (предположительно, строки таблицы)
-        ElementsCollection userElements = $$(byText("cdp-test34"));
-
+        //sleep(15000);
+        ElementsCollection userElements = $$(byText("cdp-test34")).shouldHave(sizeGreaterThan(0));;
         if (userElements.size() > 0) {
             // Кликаем на первый элемент без модификаторов, чтобы начать выделение
             userElements.first().click();
-
             // Для остальных элементов кликаем с зажатым Ctrl, чтобы добавить их к выделению (множественный выбор)
             for (int i = 1; i < userElements.size(); i++) {
-                actions().keyDown(Keys.CONTROL).click(userElements.get(i)).keyUp(Keys.CONTROL).perform();
-            }
+                actions().keyDown(Keys.CONTROL).click(userElements.get(i)).keyUp(Keys.CONTROL).perform();            }
             // Ожидаем, пока кнопка удаления станет активной (enabled), и кликаем на неё
             $("[title='Удалить элемент']").shouldBe(enabled).click();
         }
-        return this;
-    }
-
+            return this;
+        }
 
     @Step("Нажать на кнопку \"Удалить элемент\"")
     public FeedbackPage clickOnTheDeleteElementButton() {
