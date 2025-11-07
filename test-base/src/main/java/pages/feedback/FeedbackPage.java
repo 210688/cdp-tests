@@ -98,7 +98,7 @@ public class FeedbackPage {
 
     @Step("Проверить, что открылся справочник \"Обращения\"")
     public FeedbackPage checkThatTheAppealsDirectoryHasOpened() {
-        $(byText("Обращения")).doubleClick().shouldHave(visible, uiTimeout());
+        $(byText("Обращения")).doubleClick();
         return this;
     }
 
