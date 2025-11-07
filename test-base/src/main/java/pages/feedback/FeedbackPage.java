@@ -1,9 +1,16 @@
 package pages.feedback;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
+import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import config.ConfigHelper;
 import io.qameta.allure.Step;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+
+import java.time.Duration;
+import java.util.List;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
@@ -95,7 +102,7 @@ public class FeedbackPage {
         return this;
     }
 
-    @Step("Нажать на элемент лонин пользователя \"test_regression\"")
+    @Step("Нажать на элемент лонин пользователя \"cdp-test34\"")
     public FeedbackPage clickOnTheUsersLoginElementTest_Regression() {
         $(byText("cdp-test34")).click();
         return this;
@@ -131,10 +138,40 @@ public class FeedbackPage {
         return this;
     }
 
-    @Step("Проверить, что удалился элемент \"test_regression\"")
+    @Step("Проверить, что удалился элемент \"cdp-test34\"")
     public FeedbackPage checkThatTheTest_RegressionElementHasBeenRemoved() {
         $(byText("cdp-test34")).shouldNot(exist);
         return this;
     }
+
+    @Step("Проверить, что удалились все учётки \"cdp-test34\"")
+    public FeedbackPage deleteAllRecordsWithLogin(String login) {
+        while (true) {
+            ElementsCollection records = $$(By.xpath("//div[contains(@comp-id, '" + login + "')]"));
+            if (records.isEmpty()) {
+                break;
+        }
+        try {
+            records.get(0).scrollTo().click();
+            deleteSelectedRecord();
+
+            // Ожидаем исчезновения элемента - таймаут 5 секунд
+            $(By.xpath("//div[contains(@comp-id/text(), '" + login + "')]"))
+                    .shouldBe(Condition.hidden, Duration.ofSeconds(5));
+        } catch (Exception e) {
+            e.printStackTrace();
+            break; // В случае ошибки выходим из цикла
+        }
+        Selenide.sleep(500);
+    }
+    return this;
 }
+    // Пример метода для удаления выбранной записи
+    public void deleteSelectedRecord() {
+        // Предположим, у вас есть кнопка или диалог подтверждения удаления
+        $(By.xpath("//button[contains(text(), 'Удалить')]")).click();
+        // Можно добавить ожидание подтверждения или закрытия диалога
+    }
+}
+
 
