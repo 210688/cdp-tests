@@ -105,7 +105,7 @@ public class LoginPage {
 
     @Step("Проверить сообщение об ошибке: {error}.")
     public void checkMessageWrongPasswordOrName(String error) {
-        wrongLoginOrPasswordSudir.shouldHave(text(error), defaultTimeout());
+        wrongLoginOrPasswordSudir.shouldHave(text(error), uiTimeout());
     }
 
     @Step("Проверить сообщение об ошибке: {error}")
