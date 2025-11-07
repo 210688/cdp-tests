@@ -53,7 +53,7 @@ public class BpmTests {
     @OnPreprodAndStageOnly
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Взять задачу в работу")
     @Description("Проверить, что задача берётся в работу")
     void takeOnTheTask() {
