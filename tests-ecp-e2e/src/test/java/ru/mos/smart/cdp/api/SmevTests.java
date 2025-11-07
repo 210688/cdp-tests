@@ -14,8 +14,7 @@ import static api.steps.cdp.smev.SmevApiSteps.*;
 import static data.enums.ResponseFromServer.JSON_PARSE_ERROR;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
-import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEqualityArray;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -123,6 +122,38 @@ public class SmevTests {
         Response response = SmevApiSteps.getBrRequestData(getDocumentValue("SMEV_REQUESTS_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем данные данные запроса БР",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24489")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Получить список поддерживаемых типов запросов XML")
+    @Description("Проверить, что получаем список поддерживаемых типов запросов XML")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void getListOfSupportedXmlQueryTypes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_TYPES_LIST_RESPONSE"));
+        Response response = SmevApiSteps.getListOfSupportedXmlQueryTypes(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем список поддерживаемых типов запросов XML",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("SMEV_REQUESTS_TYPES_LIST_ID"));
+    }
+
+    @Test
+    @AllureId("24487")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Получить список поддерживаемых профилей ОИВ")
+    @Description("Проверить, что получаем список поддерживаемых профилей ОИВ данных запросов на выдачу документов из Базового Регистра")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void getListOfSupportedOivProfiles() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_ORG_PROFILES_RESPONSE"));
+        Response response = SmevApiSteps.getListOfSupportedOivProfiles(SC_OK);
+        checkJsonEquality("Проверить, что получаем список поддерживаемых профилей ОИВ данных запросов на" +
+                " выдачу документов из Базового Регистра", expectedResponse, response);
+
     }
 
     @Test

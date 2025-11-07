@@ -8,6 +8,7 @@ public enum ManagementEndpoint {
     MANAGEMENT_CRUD_PATCH_ID("app/sys/management/crud/patch/"),
     MANAGEMENT_CRUD_UPDATE("app/sys/management/crud/update"),
     MANAGEMENT_LOG("app/sys/management/log/"),
+    MANAGEMENT_LOG_ROW("app/sys/management/log/row/"),
     MANAGEMENT_API_ACCESS_SEND_NOT("app/sys/management/api/access/sendNotAccessMail/");
 
     private final String url;
