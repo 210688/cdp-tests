@@ -43,9 +43,9 @@ public class ActionsPage {
 
     @Step("Запустить бизнес-процесс {businessProcess}")
     public void openToBusinessProcess(OpportunityList businessProcess) {
-        buttonFilter.should(visible, defaultTimeout()).click();
-        businessProcessInputField.should(visible, defaultTimeout());
-        $(byText(businessProcess.value())).click();
+        buttonFilter.should(visible, uiTimeout()).click();
+        businessProcessInputField.should(visible, uiTimeout());
+        $(byText(businessProcess.value())).should(visible, uiTimeout()).click();
     }
 
     @Step("Проверить список возможностей доступных пользователю")
