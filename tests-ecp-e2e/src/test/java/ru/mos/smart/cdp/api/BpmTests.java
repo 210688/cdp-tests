@@ -47,7 +47,7 @@ public class BpmTests {
     }
 
     @Test
-    @Comment("На проде нельзя брать задачи в работу, наа пп начал падать тест с ошибкой связанной с бд, вопрос задан коллегам")
+    @Comment("На проде нельзя брать задачи в работу")
     @AllureId("23915")
     @Owner("Gordienko")
     @OnPreprodAndStageOnly
