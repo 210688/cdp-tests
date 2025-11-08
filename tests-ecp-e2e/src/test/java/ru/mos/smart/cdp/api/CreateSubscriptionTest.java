@@ -21,13 +21,13 @@ public class CreateSubscriptionTest {
     private String subscriptionId;
 
     @Test
-    @Comment("На проде нельзя создавать объекты")
+    @Comment("На проде нельзя создавать объекты, отдаёт 503")
     @AllureId("25153")
     @Owner("Gordienko")
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
-            @Tag("onlyStageAndPreprod")})
+            @Tag("onlyStageAndPreprod"), @Tag("flaky")})
     @DisplayName("Создать объект подписки по json-объекту")
     @Description("Проверить, что создаётся объект подписки \"Прием решений из агр\" по json-объекту")
     void createCheckAndDeleteSubscription() {

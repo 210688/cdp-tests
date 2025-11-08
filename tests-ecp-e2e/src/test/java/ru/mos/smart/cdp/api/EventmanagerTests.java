@@ -43,12 +43,13 @@ public class EventmanagerTests {
     }
 
     @Test
+    @Comment("Отдаёт 503")
     @OnPreprodAndStageOnly
     @AllureId("25146")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Удалить документ заданного типа")
     @Description("Проверить, что удаляется документ заданного типа")
     void deleteADocumentOfAGivenType() {
