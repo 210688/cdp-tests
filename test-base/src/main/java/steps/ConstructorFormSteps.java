@@ -214,7 +214,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID.getUrlWithParams(formId))
                     .then()
-                    .log().all()
                     .extract().response();
 
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -241,7 +240,6 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(REVOKE_SUBJECT_PERMISSIONS.getUrl())
                     .then()
-                    .log().all()
                     .extract().response();
 
             checkStatusCode(response.statusCode(), httpStatusCode);
