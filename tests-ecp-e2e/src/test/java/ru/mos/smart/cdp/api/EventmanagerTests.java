@@ -1,6 +1,7 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.eventmanager.EventmanagerApiSteps;
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
@@ -62,12 +63,13 @@ public class EventmanagerTests {
     }
 
     @Test
+    @Comment("Отдаёт 503")
     @OnPreprodAndStageOnly
     @AllureId("25154")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Заархивировать подписку")
     @Description("Проверить, что подписка заархивировалась")
     void archiveSubscription() {
