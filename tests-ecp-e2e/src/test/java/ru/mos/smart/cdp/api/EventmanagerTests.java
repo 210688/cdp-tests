@@ -99,11 +99,12 @@ public class EventmanagerTests {
     }
 
     @Test
+    @Comment("Отдаёт 503")
     @AllureId("25150")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("event-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-    @Tag("platform")})
+    @Tag("platform"), @Tag("flaky")})
     @DisplayName("Получить количество документов с заданным типом \"SUBSCRIPTION\"")
     @Description("Проверить, что получаем количество документов с заданным типом \"SUBSCRIPTION\"")
     void getTheNumberOfDocumentsOfAGivenType() {
