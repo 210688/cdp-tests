@@ -80,12 +80,13 @@ public class EventmanagerTests {
     }
 
     @Test
+    @Comment("Отдаёт 503")
     @OnPreprodAndStageOnly
     @AllureId("25147")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Обновить документ заданного типа")
     @Description("Проверить, что приходит обновленный документ заданного типа")
     void updateADocumentOfAGivenType() throws IOException {

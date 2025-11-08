@@ -166,7 +166,7 @@ public class MdmTests {
     void searchUsersByGroupDepartmentAndPosition() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_RESPONSE"));
         Response response = UsersCountApiSteps.searchUsersByGroupDepartmentAndPosition("KRLB",
-                "тестовая учетная запись  мэп для автотестов", SC_OK);
+                "автотесты", SC_OK);
         checkJsonEquality("Проверить, что происходит поиск пользователей по группе, департаменту и должности",
                 expectedResponse, response);
     }
