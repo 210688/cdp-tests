@@ -206,6 +206,7 @@ public class UsersCountApiSteps {
                     .body(requestBody)
                     .post(MDM_API_V1_USERS_PARAMETRS.getUrl())
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
