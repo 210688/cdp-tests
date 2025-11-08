@@ -128,11 +128,12 @@ public class EventmanagerTests {
     }
 
     @Test
+    @Comment("Отдаёт 503")
     @AllureId("25149")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Получить описания типа документа \"SUBSCRIPTION\"")
     @Description("Проверить, что получаем описания типа документов \"SUBSCRIPTION\"")
     void getDescriptionsOfDocumentTypeSubscription() throws IOException {
