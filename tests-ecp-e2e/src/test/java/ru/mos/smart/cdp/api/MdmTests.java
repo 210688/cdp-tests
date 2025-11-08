@@ -161,13 +161,13 @@ public class MdmTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("mdm")})
-    @DisplayName("Поиск пользователей по группе, департаменту и должности")
-    @Description("Проверить, что происходит поиск пользователей по группе, департаменту и должности")
+    @DisplayName("Поиск пользователей по департаменту и должности")
+    @Description("Проверить, что происходит поиск пользователей по департаменту и должности")
     void searchUsersByGroupDepartmentAndPosition() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_RESPONSE"));
         Response response = UsersCountApiSteps.searchUsersByGroupDepartmentAndPosition("KRLB",
                 "автотесты", SC_OK);
-        checkJsonEquality("Проверить, что происходит поиск пользователей по группе, департаменту и должности",
+        checkJsonEquality("Проверить, что происходит поиск пользователей по департаменту и должности",
                 expectedResponse, response);
     }
 

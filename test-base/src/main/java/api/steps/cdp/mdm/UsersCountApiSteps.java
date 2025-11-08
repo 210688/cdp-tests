@@ -161,7 +161,7 @@ public class UsersCountApiSteps {
     }
 
     public static Response searchUsersByGroupDepartmentAndPosition(String department, String post, int httpStatusCode) {
-        return step("Поиск пользователей по группе, департаменту и должности", () -> {
+        return step("Поиск пользователей по департаменту и должности", () -> {
             Response response = givenAuthUser()
                     .get(MDM_API_V1_USERS.getUrl() + "?department=" + department + "&post=" + post)
                     .then()
