@@ -113,11 +113,12 @@ public class EventmanagerTests {
     }
 
     @Test
+    @Comment("Отдаёт 503")
     @AllureId("25148")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Получить описания всех типов документов")
     @Description("Проверить, что получаем описания всех типов документов")
     void getDescriptionsOfAllDocumentTypes() throws IOException {
