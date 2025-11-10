@@ -41,7 +41,7 @@ public class ModelHelper {
             2
     );
 
-/**
+    /**
      * СОЗДАЕТ ВНЕШНИй СЛОВАРЬ С ОЧИСТКОЙ
      *
      * @param formRegistry реестр форм для регистрации
@@ -59,7 +59,7 @@ public class ModelHelper {
      * СОЗДАЕТ ВНЕШНИй СЛОВАРЬ БЕЗ ОЧИСТКИ - полная версия
      * Используется для дебаг тестов с кастомными настройками
      *
-     * @param objectType           тип объекта словаря
+     * @param objectType тип объекта словаря
      */
     public static ExternalDictionarySetupResult setupTestExternalDictionaryWithoutCleanup(ObjectType objectType) {
         ObjectDto dto = createObject(objectType);

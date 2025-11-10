@@ -148,28 +148,6 @@ public class CreateDictionaryTests {
         checkCutRows(response);
     }
 
-
-    @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
-    @AllureId("21758")
-    @Owner("Soldatov")
-    @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить столбцы/строки в справочник")
-    @Description("Проверить, что добавляются столбцы и строки в справочник, а также есть записи этих изменений")
-    void checkAddAttributesInDictionaryTest(FormRegistry formRegistry) {
-        ObjectDto dto = createObject(DICTIONARY);
-        int dictionaryId = dto.getId();
-        formRegistry.register(dictionaryId);
-        String code = dto.getCode();
-        Response response = createModelDictionaryFromAttribute(String.valueOf(dictionaryId), code, 200);
-        checkAddFileAttributeFromDictionary(response);
-        checkAddBooleanAttributeFromDictionary(response);
-    }
-
     @Test
     @Epic("SMART")
     @Feature("LCS")

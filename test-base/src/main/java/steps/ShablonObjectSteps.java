@@ -77,6 +77,7 @@ public class ShablonObjectSteps {
                         .log().body()
                         .post(url)
                         .then()
+                        .log().all()
                         .extract()
                         .response();
 
@@ -266,7 +267,7 @@ public class ShablonObjectSteps {
         Map<String, Object> dictionaryStructure = (Map<String, Object>) jsonMap.get("dictionaryStructure");
 
         if (dictionaryStructure == null) {
-            throw new IOException("dictionaryStructure not found in JSON");
+            throw new IOException("dictionaryStructure не существует в JSON");
         }
 
         @SuppressWarnings("unchecked")

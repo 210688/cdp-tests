@@ -133,6 +133,5 @@ public class DownloadLoadFilesFromDictionaryTests {
         PivotInstanceDataDto response = writeFileToCell(pivotInstanceGuid, payload, 200);
         savePivotChanges(pivotInstanceGuid, 200);
         validateFileUploadResponse(response, expectedPattern);
-
     }
 }

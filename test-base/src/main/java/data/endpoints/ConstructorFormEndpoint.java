@@ -85,7 +85,7 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "cards/api/ClientCards/GetObject?id=%s"
     )),
 
-    DICTIONARY_INFO_ENDPOINT(Map.of(
+    GET_DICTIONARY_STRUCTURE(Map.of(
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
             PROD, "prod/values/%s",

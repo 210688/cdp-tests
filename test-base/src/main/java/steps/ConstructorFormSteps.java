@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.constructorForm.*;
-import models.constructorForm.ObjectExternalDicitonary.ExternalDictionaryDTO;
+import models.constructorForm.getObjectDicitonary.DictionaryItem;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.objectForm.ServerModelResponse;
 import models.constructorForm.permissions.PermissionsDtoItem;
@@ -289,15 +289,27 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static ExternalDictionaryDTO getInfoExternalDictionary(int externalDictionaryId, int httpStatusCode) {
-        return step("Получить список добавленных объектов на форму", () -> {
-            String url = DICTIONARY_INFO_ENDPOINT.getUrlWithParams(externalDictionaryId);
+    public static DictionaryItem getStructureDictionary(int dictionaryId, int httpStatusCode) {
+        return step("Получить структуру справочника", () -> {
+            String url = GET_DICTIONARY_STRUCTURE.getUrlWithParams(dictionaryId);
             Response response = givenServiceUserCdpV2()
                     .get(url)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(ExternalDictionaryDTO.class);
+            return response.as(DictionaryItem.class);
+        });
+    }
+
+    public static Response getStructurDictionary(int dictionaryId, int httpStatusCode) {
+        return step("Получить структуру справочника", () -> {
+            String url = GET_DICTIONARY_STRUCTURE.getUrlWithParams(dictionaryId);
+            Response response = givenServiceUserCdpV2()
+                    .get(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 

@@ -1,4 +1,4 @@
-package models.constructorForm.ObjectExternalDicitonary;
+package models.constructorForm.getObjectDicitonary;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -7,7 +7,7 @@ import lombok.Data;
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ExternalDictionaryDTO {
+public class DictionaryItem {
     private boolean applyFiltersInPlace;
     private CacheSettings cacheSettings;
     private Object userAttributePermissionsSettings;
