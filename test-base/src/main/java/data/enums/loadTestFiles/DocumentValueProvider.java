@@ -124,7 +124,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_NSI_DICT_INCREMENT_RESPONSE", "filesForTests/mdm/mdm_increment/response/stage/response.json");
         stageValues.put("MDM_API_V1_BUSINESSCALENDAR_RESPONSE", "PT0S");
         stageValues.put("DSSSIGN_API_V1_USER_RESPONSE", "filesForTests/dssign/admin_v1/response/stage/response.json");
-        stageValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/response.json");
+        stageValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/stage/response.json");
         stageValues.put("USERPROFILE_ID_REQUEST", "filesForTests/userprofile/userprofile_id/stage/request.json");
         stageValues.put("USERPROFILE_ID", "19788b39-4494-4ce1-bb53-faa6b29d5e31");
         stageValues.put("USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_id/response/stage/response.json");
@@ -608,7 +608,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_DICT_INCREMENT_RESPONSE", "filesForTests/mdm/mdm_increment/response/preprod/response.json");
         preProdValues.put("MDM_API_V1_BUSINESSCALENDAR_RESPONSE", "PT0S");
         preProdValues.put("DSSSIGN_API_V1_USER_RESPONSE", "filesForTests/dssign/admin_v1/response/preprod/response.json");
-        preProdValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/response.json");
+        preProdValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/preprod/response.json");
         preProdValues.put("USERPROFILE_ID_REQUEST", "filesForTests/userprofile/userprofile_id/preprod/request.json");
         preProdValues.put("USERPROFILE_ID", "81dd7676-48cc-4ffd-9ec1-4663be6cedb7");
         preProdValues.put("USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_id/response/preprod/response.json");
@@ -1053,7 +1053,7 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_NSI_DICT_INCREMENT_RESPONSE", "filesForTests/mdm/mdm_increment/response/prod/response.json");
         prodValues.put("MDM_API_V1_BUSINESSCALENDAR_RESPONSE", "PT0S");
         prodValues.put("DSSSIGN_API_V1_USER_RESPONSE", "filesForTests/dssign/admin_v1/response/prod/response.json");
-        prodValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/response.json");
+        prodValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/prod/response.json");
         prodValues.put("USERPROFILE_ID_REQUEST", "filesForTests/userprofile/userprofile_id/prod/request.json");
         prodValues.put("USERPROFILE_ID", "01869f71-ee40-4236-bf61-8f49c3390c6b");
         prodValues.put("USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_id/response/prod/response.json");
