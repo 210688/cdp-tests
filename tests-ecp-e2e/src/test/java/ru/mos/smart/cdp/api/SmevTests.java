@@ -139,6 +139,7 @@ public class SmevTests {
                 response,
                 "id",
                 getDocumentValue("SMEV_REQUESTS_TYPES_LIST_ID"));
+
     }
 
     @Test
@@ -153,6 +154,7 @@ public class SmevTests {
         Response response = SmevApiSteps.getListOfSupportedOivProfiles(SC_OK);
         checkJsonEquality("Проверить, что получаем список поддерживаемых профилей ОИВ данных запросов на" +
                 " выдачу документов из Базового Регистра", expectedResponse, response);
+
 
     }
 

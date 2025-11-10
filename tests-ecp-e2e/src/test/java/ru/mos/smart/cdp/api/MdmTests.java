@@ -781,6 +781,23 @@ public class MdmTests {
                 expectedResponse, response);
     }
     @Test
+    @AllureId("24416")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить справочник с элементом справочника по идентификатору")
+    @Description("Проверить, что получаем справочник с элементом справочника по идентификатору")
+    void getDirectoryWithDirectoryElementById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_BY_ID_RESPONSE"));
+        Response response = UsersCountApiSteps.getDirectoryWithDirectoryElementById(getDocumentValue("MDM_API_V1_NSI_DICT_ID"),
+                "autotests25", SC_OK);
+        checkJsonEquality("Проверить, что получаем справочник с элементом справочника по идентификатору",
+                expectedResponse, response);
+    }
+
+
+    @Test
     @AllureId("24445")
     @Owner("Gordienko")
     @Layer("api")

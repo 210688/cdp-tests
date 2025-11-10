@@ -116,8 +116,6 @@ public class SmevApiSteps {
             return response;
         });
     }
-
-
     public static Response getListOfSupportedXmlQueryTypes(int httpStatusCode) {
         return step("Получить список поддерживаемых типов запросов XML", () -> {
             String url = String.format("%s/list?includeSchemas=true", SMEV_REQUESTS_TYPES_LIST.getUrl());
@@ -146,7 +144,6 @@ public class SmevApiSteps {
     public static Response obtainHistoryOfDocumentIssuanceRequestStatusesFromTheBasicRegister(String requestId, int httpStatusCode) {
         return step("Получить историю статусов запроса на выдачу документов из Базового Регистра", () -> {
             String url = String.format("%s/%s/", SMEV_REQUESTS_STATUS.getUrl(), requestId + "/status");
-
             Response response = givenAuthUser()
                     .get(url)
                     .then()
