@@ -780,6 +780,19 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа \"USER\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24377")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить элемент справочника по идентификатору")
+    @Description("Проверить, что получаем элемент справочника по идентификатору")
+    void getDirectoryElementById() {
+        UsersCountApiSteps.getDirectoryElementById(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS"),
+                "autotests24", SC_OK);
+    }
 }
 
 
