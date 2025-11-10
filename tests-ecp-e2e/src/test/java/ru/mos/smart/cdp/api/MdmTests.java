@@ -789,9 +789,12 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить элемент справочника по идентификатору")
     @Description("Проверить, что получаем элемент справочника по идентификатору")
-    void getDirectoryElementById() {
-        UsersCountApiSteps.getDirectoryElementById(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS"),
+    void getDirectoryElementById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_ID_RESPONSE"));
+        Response response = UsersCountApiSteps.getDirectoryElementById(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS"),
                 "autotests24", SC_OK);
+        checkJsonEquality("Проверить, что получаем элемент справочника по идентификатору",
+                expectedResponse, response);
     }
 }
 
