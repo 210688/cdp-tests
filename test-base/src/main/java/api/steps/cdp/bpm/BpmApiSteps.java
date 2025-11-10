@@ -388,4 +388,17 @@ public class BpmApiSteps {
             return response;
         });
     }
+
+    public static Response getListOfExternalPowerSupplyCallsFromThePowerSupplyByIdentifier(String processDefinitionId, int httpStatusCode) {
+        return step("Получить список вызовов внешних БП из БП по идентификатору", () -> {
+            String url = String.format("%s/%s/externalBPCalls", BPM_BP_DEFINITIONS_EXTERNAL.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

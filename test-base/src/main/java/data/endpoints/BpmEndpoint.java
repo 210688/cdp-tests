@@ -24,6 +24,7 @@ public enum BpmEndpoint {
     BPM_DEFINITIONS_FORM_KEYS("app/sys/bpm/bpdefinitions/"),
     BPM_INFO_SYSTEM("app/sys/bpm/info/system/"),
     BPM_BP_DEFINITIONS_DEPLOYMENT_INFO("app/sys/bpm/bpdefinitions/"),
+    BPM_BP_DEFINITIONS_EXTERNAL("app/sys/bpm/bpdefinitions/"),
     BPM_BP_DEFINITIONS_LAST_VERSION("app/sys/bpm/bpdefinitions/"),
     BPM_MANAGER_BPMYTASKS("app/sys/bpm-manager/bpmytasks/recompile/apgr");
 

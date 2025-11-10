@@ -343,6 +343,22 @@ public class BpmTests {
         checkJsonEquality("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24174")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить список вызовов внешних БП из БП по идентификатору")
+    @Description("Проверить, что получаем список вызовов внешних БП из БП по идентификатору")
+    void getListOfExternalPowerSupplyCallsFromThePowerSupplyByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
+        Response response = BpmApiSteps.getListOfExternalPowerSupplyCallsFromThePowerSupplyByIdentifier(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем список вызовов внешних БП из БП по идентификатору",
+                expectedResponse,
+                response);
+    }
 }
 
 
