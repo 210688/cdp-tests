@@ -2,6 +2,7 @@ package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.bpm.BpmApiSteps;
 import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
@@ -345,11 +346,12 @@ public class BpmTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2092")
     @AllureId("24174")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить список вызовов внешних БП из БП по идентификатору")
     @Description("Проверить, что получаем список вызовов внешних БП из БП по идентификатору")
     void getListOfExternalPowerSupplyCallsFromThePowerSupplyByIdentifier() throws IOException {
