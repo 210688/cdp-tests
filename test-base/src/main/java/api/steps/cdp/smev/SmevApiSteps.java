@@ -116,7 +116,31 @@ public class SmevApiSteps {
             return response;
         });
     }
+    public static Response getListOfSupportedXmlQueryTypes(int httpStatusCode) {
+        return step("Получить список поддерживаемых типов запросов XML", () -> {
+            String url = String.format("%s/list?includeSchemas=true", SMEV_REQUESTS_TYPES_LIST.getUrl());
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getListOfSupportedOivProfiles(int httpStatusCode) {
+        return step("Получить список поддерживаемых профилей ОИВ", () -> {
+            String url = String.format("%s/", SMEV_REQUESTS_ORG_PROFILES.getUrl());
+            Response response = givenServiceUser()
 
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response obtainHistoryOfDocumentIssuanceRequestStatusesFromTheBasicRegister(String requestId, int httpStatusCode) {
         return step("Получить историю статусов запроса на выдачу документов из Базового Регистра", () -> {
             String url = String.format("%s/%s/", SMEV_REQUESTS_STATUS.getUrl(), requestId + "/status");

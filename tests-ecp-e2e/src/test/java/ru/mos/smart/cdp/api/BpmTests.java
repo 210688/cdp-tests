@@ -311,6 +311,7 @@ public class BpmTests {
         String expectedResponse = "SYS";
         Response response = BpmApiSteps.getTheSystemCodeForTheBpmApplication(SC_OK);
         BpmApiSteps.verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(response, expectedResponse);
+
     }
 
     @Test
@@ -334,19 +335,75 @@ public class BpmTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
             @Tag("platform")})
+    @DisplayName("Получить список разрешенных префиксов БП")
+    @Description("Проверить, что получаем список разрешенных префиксов БП")
+    void getListOfAllowedBpPrefixes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE"));
+        Response response = BpmApiSteps.getListOfAllowedBpPrefixes(SC_OK);
+        checkJsonEquality("Проверить, что получаем список разрешенных префиксов БП",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23881")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить статистику по БП")
+    @Description("Проверить, что получаем статистику по БП")
+    void getStatisticsOnBp() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_STATS_PROCSESS_DEFINITION_RESPONSE"));
+        Response response = BpmApiSteps.getStatisticsOnBp(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем статистику по БП",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23871")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
     @DisplayName("Получить последнюю версию БП по ключу и идентификатору загрузки")
     @Description("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"")
     void getTheLatestVersionOfBpByKeyAndDownloadId() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE"));
         Response response = BpmApiSteps.getTheLatestVersionOfBpByKeyAndDownloadId(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_ID"),
                 getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO"), SC_OK);
-        checkJsonEquality("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"",
+        checkJsonEquality("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"",                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23878")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить статистику по версии БП")
+    @Description("Проверить, что получаем статистику по версии БП")
+    void getStatisticsOnTheBpVersion() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_STATS_VERSION_RESPONSE"));
+        Response response = BpmApiSteps.getStatisticsOnTheBpVersion(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем статистику по версии БП",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23883")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить статистику по нескольким БП")
+    @Description("Проверить, что получаем статистику по нескольким БП")
+    void getStatisticsForSeveralPowerSupplies() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE"));
+        Response response = BpmApiSteps.getStatisticsForSeveralPowerSupplies(SC_OK);
+        checkJsonEquality("Проверить, что получаем статистику по нескольким БП",
                 expectedResponse, response);
     }
 }
-
-
-
 
 
 

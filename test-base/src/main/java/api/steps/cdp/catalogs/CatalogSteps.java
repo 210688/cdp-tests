@@ -908,10 +908,10 @@ public class CatalogSteps {
         });
     }
 
-
     public static Response getFullDetailsOfVirtualEntityDocumentLogEntryInCatalogs(String logId, int httpStatusCode) {
         return step("Получить полную информацию записи лога документа в catalogs", () -> {
             String url = String.format("%s/%s/", CATALOGS_LOG_ROW.getUrl(), logId);
+
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -921,6 +921,21 @@ public class CatalogSteps {
             return response;
         });
     }
+
+
+    public static Response getListOfSourceCodes(int httpStatusCode) {
+        return step("Получить список кодов источников данных каталога", () -> {
+            String url = String.format("%s/", CATALOGS_SOURCE_CODES.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
     public static Response getInformationOnPublishingProcesses(String id, int httpStatusCode) {
         return step("Получить информацию реестра по процессам публикации данных каталога", () -> {
             String url = String.format("%s/%s/", CATALOGS_PUBLISH.getUrl(), id);
@@ -933,6 +948,7 @@ public class CatalogSteps {
             return response;
         });
     }
+
 
     public static Response getTheNumberOfRecordsInTemporaryDirectoryByItsCodeAndDataSource
             (String catalogCode, String sourceCode, String statuses, int httpStatusCode) {

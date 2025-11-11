@@ -48,6 +48,7 @@ public enum CatalogsEndpoint {
     CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID("catalogs/databuff/catalog/"),
     CATALOGS_GEO_FIND("catalogs/geo/find?catalogEntryId=!"),
     CATALOGS_LOG_ROW("catalogs/log/row/"),
+    CATALOGS_SOURCE_CODES("catalogs/source/codes/"),
     CATALOGS_PUBLISH("catalogs/publish/"),
     CATALOGS_CRUD_FETCH("catalogs/crud/fetch/"),
     CATALOGS_DATA_CATALOG_DATA_FIND_BY("catalogs/data/catalogData/findByGlobalIds/"),
