@@ -33,7 +33,7 @@ import static utils.SoftAssertUtils.assertAll;
 @Story("SEARCH")
 public class SearchTests {
 
-    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
+    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "searchSettings_2025-05-06T12:00:45.709.xlsx";
 
     @Test
@@ -157,5 +157,20 @@ public class SearchTests {
         fileDownloadManager.downloadAndValidateFile(response);
         fileDownloadManager.checkXlsxFileContent(sanitizedFileName, "Код поля Имя поля в SOLR Тип поля Множественность Индексировать");
         clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("24452")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить список ошибок конфигурации")
+    @Description("Проверить, что получаем список ошибок конфигурации для административной страницы")
+    void getListOfConfigurationErrors() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SEARCH_V1_SOLR_ADMIN_ERRORS_RESPONSE"));
+        Response response = SolrSteps.getListOfConfigurationErrors(SC_OK);
+        checkJsonEquality("Проверить, что получаем список ошибок конфигурации для административной страницы",
+                expectedResponse, response);
     }
 }

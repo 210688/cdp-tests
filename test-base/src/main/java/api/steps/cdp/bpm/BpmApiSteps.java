@@ -377,6 +377,7 @@ public class BpmApiSteps {
         });
     }
 
+
     public static Response getStatisticsOnBp(String processDefinitionKey, int httpStatusCode) {
         return step("Получить статистику по БП", () -> {
             String url = String.format("%s/%s/", BPM_BP_STATS_PROCSESS_DEFINITION.getUrl(), processDefinitionKey);
@@ -390,9 +391,10 @@ public class BpmApiSteps {
         });
     }
 
+
     public static Response getTheLatestVersionOfBpByKeyAndDownloadId(String deploymentId, String processDefinitionKey, int httpStatusCode) {
         return step("Получить последнюю версию БП по ключу и идентификатору загрузки", () -> {
-            String url = String.format("%s/info", BPM_BP_DEFINITIONS_DEPLOYMENT_INFO.getUrl() + processDefinitionKey + "/byDeployment/" + deploymentId);
+            String url = String.format("%s/info", BPM_BP_DEFINITIONS_LAST_VERSION.getUrl() + processDefinitionKey + "/byDeployment/" + deploymentId);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -407,6 +409,34 @@ public class BpmApiSteps {
             String url = String.format("%s/lastversion/allTasksDefinition", BPM_BP_DEFINITIONS_LAST_VERSION.getUrl() + processDefinitionKey);
             Response response = givenServiceUser()
                     .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getStatisticsOnTheBpVersion(String processDefinitionId, int httpStatusCode) {
+        return step("Получить статистику по версии БП", () -> {
+            String url = String.format("%s/%s/version", BPM_BP_STATS_VERSION.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getStatisticsForSeveralPowerSupplies(int httpStatusCode) {
+        return step("Получить статистику по нескольким БП", () -> {
+            String url = String.format("%s/", BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
                     .then()
                     .extract()
                     .response();

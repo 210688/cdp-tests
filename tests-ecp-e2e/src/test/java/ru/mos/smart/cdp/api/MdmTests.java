@@ -780,7 +780,6 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем справочник \"autotests25\" с элементами справочника по идентификаторам",
                 expectedResponse, response);
     }
-
     @Test
     @AllureId("24416")
     @Owner("Gordienko")
@@ -796,6 +795,7 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем справочник с элементом справочника по идентификатору",
                 expectedResponse, response);
     }
+
 
     @Test
     @AllureId("24445")

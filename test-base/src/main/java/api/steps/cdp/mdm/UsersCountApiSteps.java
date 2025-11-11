@@ -819,6 +819,7 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
     public static Response getDirectoryWithDirectoryElementById(String id, String nickDict , int httpStatusCode){
         return step("Получить справочник с элементом справочника по идентификатору", () -> {
             String url = String.format("%s/", MDM_API_V1_NSI_DICT_BY_ID.getUrl() + id + nickDict);
@@ -831,6 +832,7 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
     public static Response getFullDocumentLogEntryInformation(String logId, int httpStatusCode){
         return step("Получить полную информацию записи лога документа \"USER\"", () -> {
             String url = String.format("%s/%s/", MDM_API_LOG_ROW.getUrl(), logId);
