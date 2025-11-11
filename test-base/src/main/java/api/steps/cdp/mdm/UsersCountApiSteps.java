@@ -830,6 +830,19 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getDirectoryItemByVersionIdV2(String id, String nickDict,  int httpStatusCode){
+        return step("Получить элемент справочника по идентификатору версии v2", () -> {
+            String url = String.format("%s/%s/%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V2_DICTIONARY_DTO.getUrl(), nickDict, "byId", id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
