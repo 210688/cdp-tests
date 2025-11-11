@@ -215,4 +215,17 @@ public class SolrSteps {
             return response;
         });
     }
+
+    public static Response getListOfWarningsAboutMinorConfigurationErrors(int httpStatusCode) {
+        return step("Получить список предупреждений о незначительных ошибках конфигурации", () -> {
+            String url = String.format("%s/", SEARCH_V1_SOLR_ADMIN_WARNINGS.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

@@ -173,4 +173,16 @@ public class SearchTests {
         checkJsonEquality("Проверить, что получаем список ошибок конфигурации для административной страницы",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24458")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить список предупреждений о незначительных ошибках конфигурации")
+    @Description("Проверить, что получаем список предупреждений о незначительных ошибках конфигурации")
+    void getListOfWarningsAboutMinorConfigurationErrors() {
+        SolrSteps.getListOfWarningsAboutMinorConfigurationErrors(SC_OK);
+    }
 }
