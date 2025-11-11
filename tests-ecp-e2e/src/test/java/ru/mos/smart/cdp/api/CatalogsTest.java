@@ -995,7 +995,7 @@ public class CatalogsTest {
             @Tag("positive"), @Tag("platform")})
     @DisplayName("Получить список кодов источников данных каталога")
     @Description("Проверить, что получаем список кодов источников данных каталога")
-            void getListOfSourceCodes() throws IOException {
+    void getListOfSourceCodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SOURCE_CODES_RESPONSE"));
         Response response = CatalogSteps.getListOfSourceCodes(SC_OK);
         checkJsonEquality("Проверить, что получаем список кодов источников данных каталога",
@@ -1030,6 +1030,19 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_PUBLISH_RESPONSE"));
         Response response = CatalogSteps.getInformationOnPublishingProcesses(getDocumentValue("CATALOGS_PUBLISH_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем информацию реестра по процессам публикации данных каталога", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24794")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить информацию о статусе публикации в ОДОПМ")
+    @Description("Проверить, что получаем информацию о статусе публикации в ОДОПМ")
+    void getInformationAboutThePublicationStatusInOdpms() {
+        CatalogSteps.getInformationAboutThePublicationStatusInOdpms(getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_CODE"),
+                getDocumentValue("CATALOGS_DATA_BUFF_SOURCE_CODE"), "1", SC_OK);
     }
 }
 

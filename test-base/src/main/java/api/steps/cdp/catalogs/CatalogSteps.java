@@ -971,4 +971,18 @@ public class CatalogSteps {
                     .isNotNull();
         });
     }
+
+    public static Response getInformationAboutThePublicationStatusInOdpms(String catalogCode, String sourceCode,
+                                                                          String systemObjectId, int httpStatusCode) {
+        return step("Получить информацию о статусе публикации в ОДОПМ", () -> {
+            String url = String.format("%s/%s/%s/%s/", CATALOGS_ODOPM_STATUS.getUrl(), sourceCode, catalogCode, systemObjectId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
