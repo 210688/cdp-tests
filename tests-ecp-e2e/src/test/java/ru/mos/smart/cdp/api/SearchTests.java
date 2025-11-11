@@ -1,6 +1,7 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.solr.SolrSteps;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -175,11 +176,12 @@ public class SearchTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2093")
     @AllureId("24458")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить список предупреждений о незначительных ошибках конфигурации")
     @Description("Проверить, что получаем список предупреждений о незначительных ошибках конфигурации")
     void getListOfWarningsAboutMinorConfigurationErrors() throws IOException {
