@@ -182,7 +182,10 @@ public class SearchTests {
             @Tag("platform")})
     @DisplayName("Получить список предупреждений о незначительных ошибках конфигурации")
     @Description("Проверить, что получаем список предупреждений о незначительных ошибках конфигурации")
-    void getListOfWarningsAboutMinorConfigurationErrors() {
-        SolrSteps.getListOfWarningsAboutMinorConfigurationErrors(SC_OK);
+    void getListOfWarningsAboutMinorConfigurationErrors() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SEARCH_V1_SOLR_ADMIN_ERRORS_RESPONSE"));
+        Response response = SolrSteps.getListOfWarningsAboutMinorConfigurationErrors(SC_OK);
+        checkJsonEquality("Проверить, что получаем список предупреждений о незначительных ошибках конфигурации",
+                expectedResponse, response);
     }
 }
