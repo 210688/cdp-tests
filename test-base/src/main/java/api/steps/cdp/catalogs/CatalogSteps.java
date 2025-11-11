@@ -976,7 +976,7 @@ public class CatalogSteps {
                                                                           String systemObjectId, int httpStatusCode) {
         return step("Получить информацию о статусе публикации в ОДОПМ", () -> {
             String url = String.format("%s/%s/%s/%s/", CATALOGS_ODOPM_STATUS.getUrl(), sourceCode, catalogCode, systemObjectId);
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(url)
                     .then()
                     .extract()

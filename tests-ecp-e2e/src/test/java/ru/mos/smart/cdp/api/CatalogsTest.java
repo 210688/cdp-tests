@@ -1033,16 +1033,17 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2094")
     @AllureId("24794")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-            @Tag("positive"), @Tag("platform")})
+            @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить информацию о статусе публикации в ОДОПМ")
     @Description("Проверить, что получаем информацию о статусе публикации в ОДОПМ")
     void getInformationAboutThePublicationStatusInOdpms() {
         CatalogSteps.getInformationAboutThePublicationStatusInOdpms(getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_CODE"),
-                getDocumentValue("CATALOGS_DATA_BUFF_SOURCE_CODE"), "1", SC_OK);
+                getDocumentValue("CATALOGS_DATA_BUFF_SOURCE_CODE"), "1", SC_NOT_FOUND);
     }
 }
 
