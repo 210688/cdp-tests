@@ -722,7 +722,10 @@ public class FileStoreTest {
     @DisplayName("Получить файл")
     @Description("Проверить, что в получаем файл")
     void getFile() {
-        FileStoreSteps.getFile(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        Response response = FileStoreSteps.getFile(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        clearTempDirectory(TEMP_PATH);
     }
 }
 
