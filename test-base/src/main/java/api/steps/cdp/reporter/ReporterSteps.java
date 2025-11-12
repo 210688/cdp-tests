@@ -432,7 +432,7 @@ public class ReporterSteps {
 
     public static Response getPageCountOfPdfFileFromStorage(String systemCode, String versionSeriesGuid, int httpStatusCode) {
         return step("Получить числа страниц pdf-файла из хранилища", () -> {
-            String url = String.format("%s/%s/%s?systemCode=", REPORTER_V1_PDF_GET_NUMBER.getUrl(), systemCode, versionSeriesGuid);
+            String url = String.format("%s/%s?systemCode=%s", REPORTER_V1_PDF_GET_NUMBER.getUrl(), versionSeriesGuid, systemCode);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
