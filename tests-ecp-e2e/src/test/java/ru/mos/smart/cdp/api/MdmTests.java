@@ -860,6 +860,18 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем элемент справочника по идентификатору nsi-controller",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24393")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить фотографию пользователя")
+    @Description("Проверить, что получаем фотографию пользователя")
+    void getUserPhoto() {
+        UsersCountApiSteps.getUserPhoto("1", SC_OK);
+    }
 }
 
 

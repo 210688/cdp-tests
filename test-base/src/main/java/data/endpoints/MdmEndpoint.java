@@ -37,6 +37,7 @@ public enum MdmEndpoint {
     MDM_API_V1_NSI_DICT_META_BY_NICK("app/sys/mdm/api/v1/nsi/dict/meta/byNick/"),
     MDM_API_V1_NSI_DICT_META_BY_NICKS("app/sys/mdm/api/v1/nsi/dict/meta/byNicks/"),
     MDM_API_V1_DICTIONARY_DTO("app/sys/mdm/api/v1/dictionary/dto/"),
+    MDM_API_V1_USERS_USER_PHOTO("app/sys/mdm/api/v1/users/userPhoto/"),
     MDM_API_V1_DELEGATE_RULES_ALL("app/sys/mdm/api/v1/delegate/rules/all/"),
     MDM_API_V1_NSI_DICT_BY_ID("app/sys/mdm/api/v1/nsi/dict/autotests25/byId/"),
     MDM_API_LOG_ROW("app/sys/mdm/log/row/"),
