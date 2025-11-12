@@ -862,11 +862,12 @@ public class MdmTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2108")
     @AllureId("24393")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm")})
+            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
     @DisplayName("Получить фотографию пользователя")
     @Description("Проверить, что получаем фотографию пользователя")
     void getUserPhoto() {
