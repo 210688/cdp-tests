@@ -442,4 +442,13 @@ public class ReporterSteps {
             return response;
         });
     }
+
+    public static void verifyThatWeAreGettingThePageCountOfThePdfFileFromTheRepository(Response response, String expectedValue) {
+        step("Проверить, что получаем числа страниц pdf-файла из хранилища", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должно приходить числовое значение")
+                    .isEqualTo(expectedValue);
+        });
+    }
 }

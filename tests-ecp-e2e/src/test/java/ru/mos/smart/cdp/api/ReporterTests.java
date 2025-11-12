@@ -895,7 +895,9 @@ public class ReporterTests {
     @DisplayName("Получить числа страниц pdf-файла из хранилища")
     @Description("Проверить, что получаем числа страниц pdf-файла из хранилища")
     void getPageCountOfPdfFileFromStorage() {
-        ReporterSteps.getPageCountOfPdfFileFromStorage("AUTOTEST", getIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW"), SC_OK);
+        String expectedResponse = "1";
+        Response response = ReporterSteps.getPageCountOfPdfFileFromStorage("AUTOTEST", getIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW"), SC_OK);
+        verifyThatWeAreGettingThePageCountOfThePdfFileFromTheRepository(response, expectedResponse);
     }
 }
 
