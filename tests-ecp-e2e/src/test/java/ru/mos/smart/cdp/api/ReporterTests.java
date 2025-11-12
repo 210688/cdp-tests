@@ -886,5 +886,17 @@ public class ReporterTests {
         checkJsonEquality("Проверить, что получаем список семейств доступных шрифтов сервера",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24909")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Получить числа страниц pdf-файла из хранилища")
+    @Description("Проверить, что получаем числа страниц pdf-файла из хранилища")
+    void getPageCountOfPdfFileFromStorage() {
+        ReporterSteps.getPageCountOfPdfFileFromStorage("AUTOTEST",
+                getDocumentValue("FILE_ID_FOR_ADD_PDF_PREVIEW"), SC_OK);
+    }
 }
 

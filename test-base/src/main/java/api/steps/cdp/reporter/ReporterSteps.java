@@ -429,4 +429,17 @@ public class ReporterSteps {
             return response;
         });
     }
+
+    public static Response getPageCountOfPdfFileFromStorage(String systemCode, String versionSeriesGuid, int httpStatusCode) {
+        return step("Получить числа страниц pdf-файла из хранилища", () -> {
+            String url = String.format("%s/%s/%s?systemCode=", REPORTER_V1_PDF_GET_NUMBER.getUrl(), systemCode, versionSeriesGuid);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
