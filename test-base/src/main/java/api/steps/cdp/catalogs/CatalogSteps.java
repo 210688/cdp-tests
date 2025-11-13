@@ -989,7 +989,7 @@ public class CatalogSteps {
     public static Response getTypedDirectoryDataByGlobalObjectIdentifier(String catalogCode, String globalIds,
                                                                           String sourceCode, int httpStatusCode) {
         return step("Получить типизированные данные каталога по ид глобальных идентификаторов объектов", () -> {
-            String url = String.format("%s/%s/%s?globalIds=", CATALOGS_DATA_CATALOG_DATA.getUrl(), sourceCode, catalogCode);
+            String url = String.format("%s/%s/%s?globalIds=%s", CATALOGS_DATA_CATALOG_DATA.getUrl(), sourceCode, catalogCode, globalIds);
             Response response = givenAuthUser()
                     .get(url)
                     .then()
