@@ -138,4 +138,15 @@ public class MailTests {
         Response response = MailSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeMail("MAIL", SC_OK);
         MailSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeMail(response);
     }
+
+    @Test
+    @AllureId("25061")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("mail"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Постраничное получение документов заданного типа \"MAIL\"")
+    @Description("Проверить, что приходят постранично документы заданного типа \"MAIL\"")
+    void pageByPageRetrievalOfDocumentsOfTheSpecifiedMailType() {
+        MailSteps.pageByPageRetrievalOfDocumentsOfTheSpecifiedMailType("MAIL", "1", "16", SC_OK);
+    }
 }

@@ -204,5 +204,19 @@ public class MailSteps {
                     .isNotNull();
         });
     }
+
+    public static Response pageByPageRetrievalOfDocumentsOfTheSpecifiedMailType(String anyDocumentTypeCode, String pageNum,
+                                                                                String pageSize, int httpStatusCode) {
+        return step("Постраничное получение документов заданного типа \"MAIL\"", () -> {
+            String url = String.format("%s/%s/%s/%s/", MAIL_CRUD_FIND_ID.getUrl(), anyDocumentTypeCode, pageNum, pageSize);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
