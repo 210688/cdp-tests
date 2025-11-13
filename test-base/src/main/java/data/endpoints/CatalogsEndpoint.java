@@ -53,6 +53,7 @@ public enum CatalogsEndpoint {
     CATALOGS_CRUD_FETCH("catalogs/crud/fetch/"),
     CATALOGS_DATA_BUFF_CATALOG_COUNT("catalogs/databuff/catalogCount/"),
     CATALOGS_ODOPM_STATUS("catalogs/odopm/status/"),
+    CATALOGS_DATA_CATALOG_DATA("catalogs/data/catalogData/findByGlobalObjectIds/"),
     CATALOGS_DATA_BUFF_PUBLISH("catalogs/databuff/publishProcesses/"),
     CATALOGS_SCHEMA_JSON_REPRESENTATION("/catalogs/schema/jsonRepresentationByDocType/");
 

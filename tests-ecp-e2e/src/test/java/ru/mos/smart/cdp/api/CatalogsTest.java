@@ -1045,6 +1045,19 @@ public class CatalogsTest {
         CatalogSteps.getInformationAboutThePublicationStatusInOdpms(getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_CODE"),
                 getDocumentValue("CATALOGS_DATA_BUFF_SOURCE_CODE"), "1", SC_NOT_FOUND);
     }
+
+    @Test
+    @Defect("")
+    @AllureId("24691")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить типизированные данные каталога по ид глобальных идентификаторов объектов")
+    @Description("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов объектов")
+    void getTypedDirectoryDataByGlobalObjectIdentifier() {
+        CatalogSteps.getTypedDirectoryDataByGlobalObjectIdentifier("102205", "1103080663", "EHD", SC_OK);
+    }
 }
 
 
