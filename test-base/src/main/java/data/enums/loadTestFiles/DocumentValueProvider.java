@@ -518,6 +518,8 @@ public class DocumentValueProvider {
         stageValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST", "filesForTests/bpm/bpm_bp_defenitions_query/request/stage/request.json");
         stageValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/stage/response.json");
         stageValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "1fbf54ca-31db-4218-9a56-d77ebc7c6685");
+        stageValues.put("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE", "filesForTests/mail/mail_crud_fetch_page_num/stage/response.json");
+        stageValues.put("MAIL_CRUD_FIND_PAGE_NUM_ID", "00031c37-96ba-4760-a415-8663997a64cc");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1017,6 +1019,8 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST", "filesForTests/bpm/bpm_bp_defenitions_query/request/preprod/request.json");
         preProdValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/preprod/response.json");
         preProdValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "5056c95c-b1fb-400e-8fb7-7e98ee2bb5e0");
+        preProdValues.put("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE", "filesForTests/mail/mail_crud_fetch_page_num/preprod/response.json");
+        preProdValues.put("MAIL_CRUD_FIND_PAGE_NUM_ID", "0001445d-9e33-4a46-8243-3a7a878c44ab");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1478,6 +1482,8 @@ public class DocumentValueProvider {
         prodValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST", "filesForTests/bpm/bpm_bp_defenitions_query/request/prod/request.json");
         prodValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/prod/response.json");
         prodValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "a8312862-1957-401f-839e-69acdccee9d3");
+        prodValues.put("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE", "filesForTests/mail/mail_crud_fetch_page_num/prod/response.json");
+        prodValues.put("MAIL_CRUD_FIND_PAGE_NUM_ID", "00004506-a4c9-4bae-820a-ba86eb9bd4fa");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
