@@ -1047,7 +1047,7 @@ public class CatalogsTest {
     }
 
     @Test
-    @Defect("")
+    @Defect("https://itpm.mos.ru/browse/CDP-2112")
     @AllureId("24691")
     @Owner("Gordienko")
     @Layer("api")
