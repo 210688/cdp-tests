@@ -1030,7 +1030,7 @@ public class DocumentValueProvider {
         preProdValues.put("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID", "01b81603-36b0-472f-a7df-ffb0e2171ea9");
         preProdValues.put("SMEV_REQUESTS_FIND_REQUEST", "filesForTests/smev/smev_request_find/request.json");
         preProdValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/preprod/response.json");
-        preProdValues.put("SMEV_REQUESTS_FIND_ID", "0a82bbe2-bb84-4f14-958e-39cb3c5f3884");
+        preProdValues.put("SMEV_REQUESTS_FIND_ID", "ca94333c-876d-4bce-86a1-3c762af53a0d");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
