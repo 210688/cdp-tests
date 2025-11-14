@@ -32,8 +32,6 @@ public class SmevTests {
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("cdp")})
     void checkStatusRnip() {
         SmevApiSteps.checkListSmevDocuments(SC_OK);
-
-
     }
 
     @Test
@@ -171,5 +169,16 @@ public class SmevTests {
                 ("SMEV_REQUESTS_STATUS_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем историю статусов запроса на выдачу документов из Базового Регистра",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24485")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Постраничный поиск запросов БР с фильтром")
+    @Description("Проверить, что получаем постраничный поиск запросов БР с фильтром")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void pageByPageSearchOfBrQueriesWithFilter() {
+        SmevApiSteps.pageByPageSearchOfBrQueriesWithFilter("0", "10", "requestDate,desc", SC_OK);
     }
 }

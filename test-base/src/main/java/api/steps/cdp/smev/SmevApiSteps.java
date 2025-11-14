@@ -132,7 +132,6 @@ public class SmevApiSteps {
         return step("Получить список поддерживаемых профилей ОИВ", () -> {
             String url = String.format("%s/", SMEV_REQUESTS_ORG_PROFILES.getUrl());
             Response response = givenServiceUser()
-
                     .get(url)
                     .then()
                     .extract()
@@ -146,6 +145,21 @@ public class SmevApiSteps {
             String url = String.format("%s/%s/", SMEV_REQUESTS_STATUS.getUrl(), requestId + "/status");
             Response response = givenAuthUser()
                     .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response pageByPageSearchOfBrQueriesWithFilter(String page, String size, String sort, int httpStatusCode) {
+        return step("Постраничный поиск запросов БР с фильтром", () -> {
+            String url = String.format("%s/page?page=%s&size=%s&sort=%s", SMEV_REQUESTS_FIND.getUrl(), page, size, sort);
+            String requestBody = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
                     .then()
                     .extract()
                     .response();

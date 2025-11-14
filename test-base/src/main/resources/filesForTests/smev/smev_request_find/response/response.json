@@ -1,0 +1,23 @@
+{
+      "id": "b7482344-a04d-4751-aa92-017a4a9074a2",
+      "requestNumber": "BR-BUS-00000-58099",
+      "requestType": "getEGRIPPublicData_13018",
+      "requestName": "Открытые сведения из ЕГРИП по запросам органов государственной власти и организаций, зарегистрированных в СМЭВ",
+      "requestSubject": "Организации",
+      "documentTypeCode": "13018",
+      "busMessageId": 14437583,
+      "serviceNumber": "0001-9300120-020900-00003234/25",
+      "taskNumber": "0001-9300120-020900-00003234/25/2",
+      "guCode": "039001",
+      "ochdFolderGuid": "a222e508-b2bd-4072-ad5a-5059394384eb",
+      "ochdBrFolderGuid": "b388f81e-6acf-4e6a-8630-878342354979",
+      "orgProfile": "OASI",
+      "includeBinaryView": true,
+      "requestParameters": [
+        {
+          "name": "ogrnip",
+          "description": "ОГРН индивидуального предпринимателя",
+          "value": "316999977981811"
+        }
+      ]
+    }
