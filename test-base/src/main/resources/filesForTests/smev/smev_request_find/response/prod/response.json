@@ -1,0 +1,23 @@
+{
+      "id": "db3142e6-2492-459b-a314-70806f6405b9",
+      "requestNumber": "BR-BUS-00000-136218",
+      "requestType": "getEGRULData_2017",
+      "requestName": "Выписка из ЕГРЮЛ по запросам органов государственной власти (СМЭВ 3)",
+      "requestSubject": "Организации",
+      "documentTypeCode": "89004",
+      "busMessageId": 4732825,
+      "serviceNumber": "0001-9000003-000056-0019035/20",
+      "taskNumber": "0001-9000003-000056-0019035/20/1",
+      "guCode": "56",
+      "ochdFolderGuid": "99fa5172-8501-4bb5-9a82-1c9994de2831",
+      "ochdBrFolderGuid": "31abf8df-23b7-4623-8f51-48c03e078dbe",
+      "orgProfile": "OASI",
+      "includeBinaryView": true,
+      "requestParameters": [
+        {
+          "name": "ogrn",
+          "description": "ОГРН",
+          "value": "1187746928753"
+        }
+      ]
+    }
