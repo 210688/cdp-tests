@@ -523,6 +523,8 @@ public class DocumentValueProvider {
         stageValues.put("ORGPROFILE_CRUD_FETCH_ID_PAGE_NUM_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_page_nam/stage/response.json");
         stageValues.put("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID", "0232df10-4bc3-48c2-91c1-c7e324918664");
         stageValues.put("SMEV_REQUESTS_FIND_REQUEST", "filesForTests/smev/smev_request_find/request.json");
+        stageValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/response.json");
+        stageValues.put("SMEV_REQUESTS_FIND_ID", "b7482344-a04d-4751-aa92-017a4a9074a2");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1027,6 +1029,8 @@ public class DocumentValueProvider {
         preProdValues.put("ORGPROFILE_CRUD_FETCH_ID_PAGE_NUM_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_page_nam/preprod/response.json");
         preProdValues.put("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID", "01b81603-36b0-472f-a7df-ffb0e2171ea9");
         preProdValues.put("SMEV_REQUESTS_FIND_REQUEST", "filesForTests/smev/smev_request_find/request.json");
+        preProdValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/response.json");
+        preProdValues.put("SMEV_REQUESTS_FIND_ID", "b7482344-a04d-4751-aa92-017a4a9074a2");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1493,6 +1497,8 @@ public class DocumentValueProvider {
         prodValues.put("ORGPROFILE_CRUD_FETCH_ID_PAGE_NUM_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_page_nam/prod/response.json");
         prodValues.put("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID", "0081cf3f-d1eb-4bba-9193-96c9fe3afa28");
         prodValues.put("SMEV_REQUESTS_FIND_REQUEST", "filesForTests/smev/smev_request_find/request.json");
+        prodValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/response.json");
+        prodValues.put("SMEV_REQUESTS_FIND_ID", "b7482344-a04d-4751-aa92-017a4a9074a2");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
