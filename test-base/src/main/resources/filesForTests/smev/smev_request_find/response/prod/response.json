@@ -1,23 +1,28 @@
 {
-      "id": "db3142e6-2492-459b-a314-70806f6405b9",
-      "requestNumber": "BR-BUS-00000-136218",
-      "requestType": "getEGRULData_2017",
-      "requestName": "Выписка из ЕГРЮЛ по запросам органов государственной власти (СМЭВ 3)",
-      "requestSubject": "Организации",
-      "documentTypeCode": "89004",
-      "busMessageId": 4732825,
-      "serviceNumber": "0001-9000003-000056-0019035/20",
-      "taskNumber": "0001-9000003-000056-0019035/20/1",
-      "guCode": "56",
-      "ochdFolderGuid": "99fa5172-8501-4bb5-9a82-1c9994de2831",
-      "ochdBrFolderGuid": "31abf8df-23b7-4623-8f51-48c03e078dbe",
-      "orgProfile": "OASI",
-      "includeBinaryView": true,
-      "requestParameters": [
-        {
-          "name": "ogrn",
-          "description": "ОГРН",
-          "value": "1187746928753"
+            "id": "ccc72319-af4c-4e41-915f-35fd413cd5cd",
+            "requestNumber": "BR-BUS-00000-187244",
+            "requestType": "getEGRZExtractPublic_11565",
+            "requestName": "Выписка из единого государственного Реестра заключений экспертизы проектной документации объектов капитального строительства (общедоступные сведения)",
+            "requestSubject": "Объекты",
+            "documentTypeCode": "11565",
+            "busMessageId": 6276750,
+            "serviceNumber": "2591-9000154-067801-000017/21",
+            "taskNumber": "2591-9000154-067801-000017/21/1",
+            "guCode": "067801",
+            "ochdFolderGuid": "ad4d4b22-fb0b-4c7c-942f-88671441b748",
+            "ochdBrFolderGuid": "2390de3b-66e1-4b75-85b7-61e380fab5dc",
+            "orgProfile": "UGD_V6",
+            "includeBinaryView": true,
+            "requestParameters": [
+                {
+                    "name": "number",
+                    "description": "Номер заключения экспертизы",
+                    "value": "77-2-1-3-001720-2018"
+                },
+                {
+                    "name": "date",
+                    "description": "Дата заключения экспертизы",
+                    "value": "2018-08-27T00:00:00"
+                }
+            ]
         }
-      ]
-    }

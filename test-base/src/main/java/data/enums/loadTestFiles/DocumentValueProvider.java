@@ -1498,7 +1498,7 @@ public class DocumentValueProvider {
         prodValues.put("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID", "0081cf3f-d1eb-4bba-9193-96c9fe3afa28");
         prodValues.put("SMEV_REQUESTS_FIND_REQUEST", "filesForTests/smev/smev_request_find/request.json");
         prodValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/prod/response.json");
-        prodValues.put("SMEV_REQUESTS_FIND_ID", "db3142e6-2492-459b-a314-70806f6405b9");
+        prodValues.put("SMEV_REQUESTS_FIND_ID", "ccc72319-af4c-4e41-915f-35fd413cd5cd");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
