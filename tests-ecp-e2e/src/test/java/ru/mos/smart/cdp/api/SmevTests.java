@@ -181,10 +181,23 @@ public class SmevTests {
     void pageByPageSearchOfBrQueriesWithFilter() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_RESPONSE"));
         Response response = SmevApiSteps.pageByPageSearchOfBrQueriesWithFilter("0", "10", "requestDate,desc", SC_OK);
-        checkJsonBlockEqualityArray("Проверить, что приходят постранично документы заданного типа \"ORGPROFILE\"",
+        checkJsonBlockEqualityArray("Проверить, что получаем постраничный поиск запросов БР с фильтром",
                 expectedResponse,
                 response,
                 "id",
                 getDocumentValue("SMEV_REQUESTS_FIND_ID"));
+    }
+
+    @Test
+    @AllureId("24488")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Проверить наличие типа запроса в справочнике")
+    @Description("Проверить, что получаем тип запроса в справочнике \"getTuMoek_10090\"")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void checkIfTheQueryTypeIsInTheDirectory() {
+        String expectedResponse = "true";
+        Response response = SmevApiSteps.checkIfTheQueryTypeIsInTheDirectory("getTuMoek_10090", SC_OK);
+        SmevApiSteps.verifyThatWeAreReceivingTheQueryTypeInTheReferenceBook(response, expectedResponse);
     }
 }
