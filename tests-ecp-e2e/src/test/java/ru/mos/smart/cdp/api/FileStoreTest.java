@@ -750,7 +750,7 @@ public class FileStoreTest {
     @Description("Проверить, что существует файл")
     void checkFileExistence() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE"));
-        Response response = FileStoreSteps.checkIfTheFileExists(getDocumentValue("FILESTORE_V2_FILES_FILE_EXISTS"), "AUTOTEST", SC_OK);
+        Response response = FileStoreSteps.checkIfTheFileExists(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что существует файл", expectedResponse, response);
     }
 }
