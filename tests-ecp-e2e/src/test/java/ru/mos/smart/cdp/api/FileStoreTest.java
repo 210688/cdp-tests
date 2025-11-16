@@ -740,6 +740,19 @@ public class FileStoreTest {
         Response response = FileStoreSteps.checkIfFolderExists(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), "AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что существующая папка есть", expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24277")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Проверить существование файла")
+    @Description("Проверить, что существует файл")
+    void checkFileExistence() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE"));
+        Response response = FileStoreSteps.checkIfTheFileExists(getDocumentValue("FILESTORE_V2_FILES_FILE_EXISTS"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что существует файл", expectedResponse, response);
+    }
 }
 
 
