@@ -727,6 +727,17 @@ public class FileStoreTest {
         fileDownloadManager.downloadAndValidateFile(response);
         clearTempDirectory(TEMP_PATH);
     }
+
+    @Test
+    @AllureId("24311")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Проверить существование папки")
+    @Description("Проверить, что существующая папка есть")
+    void checkIfFolderExists() {
+        FileStoreSteps.checkIfFolderExists(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), "AUTOTEST", SC_OK);
+    }
 }
 
 
