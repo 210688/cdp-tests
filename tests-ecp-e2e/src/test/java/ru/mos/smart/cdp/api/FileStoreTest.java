@@ -735,8 +735,10 @@ public class FileStoreTest {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Проверить существование папки")
     @Description("Проверить, что существующая папка есть")
-    void checkIfFolderExists() {
-        FileStoreSteps.checkIfFolderExists(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), "AUTOTEST", SC_OK);
+    void checkIfFolderExists() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE"));
+        Response response = FileStoreSteps.checkIfFolderExists(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что существующая папка есть", expectedResponse, response);
     }
 }
 
