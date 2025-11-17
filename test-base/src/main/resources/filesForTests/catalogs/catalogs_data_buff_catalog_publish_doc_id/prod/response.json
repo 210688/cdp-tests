@@ -1,9 +1,9 @@
- {
-                     "id": "84ce8eda-12b0-441b-acdb-7b7cb7def317",
-                      "code": "1235516",
-                      "type": "DICT",
-                     "value": "3",
-                      "dictValue": "городской бюджет",
-                     "deleted": false,
-                     "deletedTmp": false
-               }
+{
+        "id": "8203538a-dd2b-4b4f-a22d-73b659e2c049",
+        "code": "1235511",
+        "type": "DICT",
+        "value": "0200",
+        "dictValue": "Северный административный округ",
+        "deleted": false,
+        "deletedTmp": false
+      }
