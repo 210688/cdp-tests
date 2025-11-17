@@ -97,7 +97,7 @@ public class CdpMainPage {
 
     @Step("Ввести в поле \"Найти задачу\" спец. символы")
     public CdpMainPage enterSpecialInTheFieldSymbols(String value) {
-        sleep(40000);
+        sleep(45000);
         specialInTheFieldSymbols.setValue(value).pressEnter();
         return this;
     }
