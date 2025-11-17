@@ -30,7 +30,6 @@ public class LoginPage {
     @Step("Открыть страницу авторизации Войти как госслужащий")
     public LoginPage openAutorizationPageWithGosSudirCdp2() {
         open(getWebUrlCdpV2());
-        sleep(0);
         return this;
     }
 
