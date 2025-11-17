@@ -1034,6 +1034,7 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/preprod/response.json");
         preProdValues.put("SMEV_REQUESTS_FIND_ID", "ca94333c-876d-4bce-86a1-3c762af53a0d");
         preProdValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
+        preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "9b8ab797-7aca-4134-8728-1f68cf18c689");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
