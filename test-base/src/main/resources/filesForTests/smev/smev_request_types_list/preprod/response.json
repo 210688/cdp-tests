@@ -1,0 +1,62 @@
+{
+        "id": "getLeaseContractForArea_10148",
+        "name": "Договор аренды земельного участка, заключаемый с правообладателями зданий, строений, сооружений, расположенных на участке",
+        "documentTypeCode": "10148",
+        "parameterTypeCode": "1014801",
+        "validityPeriod": 10,
+        "forRosreestr": false,
+        "okatoRequired": false,
+        "forRosreestr2018": false,
+        "forRosreestr2025": false,
+        "subject": "Земельные участки",
+        "requestParameters": [
+            {
+                "name": "address_oneline",
+                "type": "STRING",
+                "description": "Текстовое описание адреса",
+                "required": false
+            },
+            {
+                "name": "docdate",
+                "type": "DATETIME",
+                "description": "Дата документа",
+                "required": false
+            },
+            {
+                "name": "docnumber",
+                "type": "STRING",
+                "description": "Номер документа",
+                "required": false
+            },
+            {
+                "name": "kadnumber",
+                "type": "STRING",
+                "description": "Кадастровый номер",
+                "required": false
+            },
+            {
+                "name": "korpus",
+                "type": "STRING",
+                "description": "Корпус",
+                "required": false
+            },
+            {
+                "name": "mosstreet",
+                "type": "STRING",
+                "description": "Улица",
+                "required": false
+            },
+            {
+                "name": "stroen",
+                "type": "STRING",
+                "description": "Строение",
+                "required": false
+            },
+            {
+                "name": "vladennum",
+                "type": "STRING",
+                "description": "Владение",
+                "required": false
+            }
+        ]
+    }

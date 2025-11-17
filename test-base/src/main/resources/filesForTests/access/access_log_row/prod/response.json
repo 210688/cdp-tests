@@ -1,0 +1,100 @@
+{
+  "id": "3250276f-c491-45c1-8884-8c55abfa3246",
+  "idDoc": "e47f3c50-9b66-487d-8929-eb27473f135c",
+  "docType": "REQUEST",
+  "userName": "gavrilyuk_ad",
+  "jsonOld": {
+    "id": "e47f3c50-9b66-487d-8929-eb27473f135c",
+    "request": {
+      "files": [
+        "dc761d8a-8a87-4c1b-96f7-96d5dfb7a3f5"
+      ],
+      "access": [
+        {
+          "check": false,
+          "roles": [
+            {
+              "code": "oasi_pkr_oo",
+              "name": "Служба ОО (ОАСИ.ПКР)"
+            }
+          ],
+          "users": [
+            {
+              "fio": "Тест Тестов Тестовия",
+              "mail": "test@murphy.info",
+              "login": "test_1",
+              "organization": "Департамент информационных технологий города Москвы"
+            }
+          ]
+        }
+      ],
+      "author": {
+        "fio": "Реинформ Тестирование Первый",
+        "mail": "reinform_st1@reinform.ru",
+        "login": "reinform_st1",
+        "organization": "Реинформ"
+      },
+      "status": {
+        "code": "done",
+        "name": "Завершена"
+      },
+      "extNumber": "2810/22",
+      "documentId": "e47f3c50-9b66-487d-8929-eb27473f135c",
+      "documentDate": "2021-10-28",
+      "documentNumber": "5"
+    },
+    "folderId": "24621d34-cdf3-4077-9dcc-50a4a4573e7d"
+  },
+  "md5Old": "110881815d9ab8d8d7b064947b9b49f3",
+  "jsonNew": {
+    "id": "e47f3c50-9b66-487d-8929-eb27473f135c",
+    "request": {
+      "files": [
+        "dc761d8a-8a87-4c1b-96f7-96d5dfb7a3f5"
+      ],
+      "access": [
+        {
+          "check": true,
+          "roles": [
+            {
+              "code": "oasi_pkr_oo",
+              "name": "Служба ОО (ОАСИ.ПКР)"
+            }
+          ],
+          "users": [
+            {
+              "fio": "Тест Тестов Тестовия",
+              "mail": "test@murphy.info",
+              "login": "test_1",
+              "organization": "Департамент информационных технологий города Москвы"
+            }
+          ]
+        }
+      ],
+      "author": {
+        "fio": "Реинформ Тестирование Первый",
+        "mail": "reinform_st1@reinform.ru",
+        "login": "reinform_st1",
+        "organization": "Реинформ"
+      },
+      "status": {
+        "code": "done",
+        "name": "Завершена"
+      },
+      "extNumber": "2810/22",
+      "documentId": "e47f3c50-9b66-487d-8929-eb27473f135c",
+      "documentDate": "2021-10-28",
+      "documentNumber": "5"
+    },
+    "folderId": "24621d34-cdf3-4077-9dcc-50a4a4573e7d"
+  },
+  "md5New": "b0f8d68aa19c7e727e82f2509b2fcc5b",
+  "jsonPatch": [
+    {
+      "op": "replace",
+      "path": "/request/access/0/check",
+      "value": true
+    }
+  ],
+  "dateEdit": "2025-03-01T14:05:19.87"
+}

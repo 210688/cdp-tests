@@ -1,0 +1,108 @@
+{
+  "id": "4a8d5835-4171-4ac8-93f4-cb93e869e85c",
+  "idDoc": "6ccea83a-30d5-4afa-bb4d-3e5419ae1c9e",
+  "docType": "STATUS-FOR-PGU-V61",
+  "userName": "SYSTEM",
+  "jsonOld": {
+    "id": "6ccea83a-30d5-4afa-bb4d-3e5419ae1c9e",
+    "statusForPguV6_1Doc": {
+      "id": "6ccea83a-30d5-4afa-bb4d-3e5419ae1c9e",
+      "StatusForPGUV6_1": {
+        "docHeader": {
+          "ssoId": "d86c6e89-bc32-4f26-90b4-c597c9b88661",
+          "DOC_ID": "dbf66969-a1f1-4ece-92c5-3bb8a3a01c01",
+          "SYSTEM": "OASI",
+          "SERVICE": "039001",
+          "PSO_DATE": "2020-08-27T16:51:07.238"
+        },
+        "CoordinateStatusMessage": {
+          "CoordinateStatusDataMessage": {
+            "Note": "Заявление доставлено в Москомархитектуру и находится на рассмотрении",
+            "Status": {
+              "StatusCode": 1040,
+              "StatusDate": "2020-08-27T16:51:07.238",
+              "StatusTitle": "Заявление и документы доставлены в ведомство."
+            },
+            "PlanDate": {
+              "nil": false,
+              "name": "{http://asguf.mos.ru/rkis_gu/coordinate/v6_1/}PlanDate",
+              "scope": "ru.reinform.cdp.etp.status.v61.types.CoordinateStatusData",
+              "value": "2020-09-18T00:00:00",
+              "globalScope": false,
+              "declaredType": "java.time.LocalDateTime",
+              "typeSubstituted": false
+            },
+            "Department": null,
+            "Responsible": {
+              "JobTitle": "Автоматически",
+              "LastName": "Автоматически",
+              "FirstName": "Автоматически",
+              "MiddleName": "Автоматически"
+            },
+            "ResponseDate": {
+              "nil": false,
+              "name": "{http://asguf.mos.ru/rkis_gu/coordinate/v6_1/}ResponseDate",
+              "scope": "ru.reinform.cdp.etp.status.v61.types.CoordinateStatusData",
+              "value": "2020-08-27T16:51:07.238",
+              "globalScope": false,
+              "declaredType": "java.time.LocalDateTime",
+              "typeSubstituted": false
+            },
+            "ServiceNumber": "0001-9100003-039001-0003739/20"
+          }
+        }
+      }
+    }
+  },
+  "md5Old": "ceb0eba4c6afcd94dc4ddc711e400121",
+  "jsonNew": {
+    "id": "6ccea83a-30d5-4afa-bb4d-3e5419ae1c9e",
+    "statusForPguV6_1Doc": {
+      "id": "6ccea83a-30d5-4afa-bb4d-3e5419ae1c9e",
+      "StatusForPGUV6_1": {
+        "docHeader": {
+          "ssoId": "d86c6e89-bc32-4f26-90b4-c597c9b88661",
+          "DOC_ID": "dbf66969-a1f1-4ece-92c5-3bb8a3a01c01",
+          "SYSTEM": "OASI",
+          "SERVICE": "039001",
+          "PSO_DATE": "2020-08-27T16:51:07.238"
+        },
+        "CoordinateStatusMessage": {
+          "CoordinateStatusDataMessage": {
+            "Note": "Заявление доставлено в Москомархитектуру и находится на рассмотрении",
+            "Status": {
+              "StatusCode": 1040,
+              "StatusDate": "2020-08-27T16:51:07.238",
+              "StatusTitle": "Заявление и документы доставлены в ведомство."
+            },
+            "PlanDate": "2020-09-18T00:00:00",
+            "Department": null,
+            "Responsible": {
+              "JobTitle": "Автоматически",
+              "LastName": "Автоматически",
+              "FirstName": "Автоматически",
+              "MiddleName": "Автоматически"
+            },
+            "ResponseDate": "2020-08-27T16:51:07.238",
+            "ServiceNumber": "0001-9100003-039001-0003739/20"
+          }
+        }
+      }
+    }
+  },
+  "md5New": "eaeffa8b1e99fcc9f71906f51736d31f",
+  "jsonPatch": [
+    {
+      "op": "replace",
+      "path": "/statusForPguV6_1Doc/StatusForPGUV6_1/CoordinateStatusMessage/CoordinateStatusDataMessage/PlanDate",
+      "value": "2020-09-18T00:00:00"
+    },
+    {
+      "op": "replace",
+      "path": "/statusForPguV6_1Doc/StatusForPGUV6_1/CoordinateStatusMessage/CoordinateStatusDataMessage/ResponseDate",
+      "value": "2020-08-27T16:51:07.238"
+    }
+  ],
+  "dateEdit": "2021-04-21T16:01:25.877",
+  "notes": "Migrating to new structure data"
+}

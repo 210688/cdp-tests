@@ -22,6 +22,8 @@ public enum AddressesEndpoint {
     ADDRESSES_LOG("app/sys/addresses/log/"),
     ADDRESSES_CRUD_FETCH_ID("app/sys/addresses/crud/fetch/"),
     ADDRESSES_LAND_ID("app/sys/addresses/land/"),
+    ADDRESSES_LOG_ROW("app/sys/addresses/log/row/"),
+    ADDRESSES_CRUD_COUNT("app/sys/addresses/crud/count/"),
     ADDRESSES_BUILDING_FETCH_BY_UNOM("app/sys/addresses/building/fetchByUnom/"),
     ADDRESSES_IMPORTER_ADDRESS("app/sys/addresses/importer/address/fromCsvResource/");
 

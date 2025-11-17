@@ -160,7 +160,7 @@ public class MdmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Поиск пользователей по группе, департаменту и должности")
     @Description("Проверить, что происходит поиск пользователей по группе, департаменту и должности")
     void searchUsersByGroupDepartmentAndPosition() throws IOException {
@@ -524,12 +524,11 @@ public class MdmTests {
     }
 
     @Test
-    @Flaky
     @AllureId("24389")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить группы пользователя")
     @Description("Проверить, что получаем группы пользователся по логину \"test_regression\"")
     void getUserGroups() throws IOException {
@@ -605,12 +604,11 @@ public class MdmTests {
     }
 
     @Test
-    @Flaky
     @AllureId("24000")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить записи лога документа типа \"USER\"")
     @Description("Проверить, что получаем записи лога документа типа \"USER\"")
     void getLogEntriesOfDocumentTypeUser() throws IOException {
@@ -707,6 +705,7 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем метаданные справочникa по коду",
                 expectedResponse, response);
     }
+
     @Test
     @AllureId("23983")
     @Owner("Gordienko")
@@ -736,6 +735,7 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем метаданные справочников по кодам",
                 expectedResponse, response);
     }
+
     @Test
     @AllureId("24370")
     @Owner("Gordienko")
@@ -763,6 +763,52 @@ public class MdmTests {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_EXISTS_RESPONSE"));
         Response response = UsersCountApiSteps.getCodesOfExistingDirectoriesFromTheList(SC_OK);
         checkJsonEquality("Проверить, что получаем коды существующих справочников из списка",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24419")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить справочник \"autotests25\" с элементами справочника по идентификаторам")
+    @Description("Проверить, что получаем справочник \"autotests25\" с элементами справочника по идентификаторам")
+    void getDirectoryWithDirectoryElementsByIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_RESPONSE"));
+        Response response = UsersCountApiSteps.getDirectoryWithDirectoryElementsByIdentifiers("autotests25", SC_OK);
+        checkJsonEquality("Проверить, что получаем справочник \"autotests25\" с элементами справочника по идентификаторам",
+                expectedResponse, response);
+    }
+    @Test
+    @AllureId("24416")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить справочник с элементом справочника по идентификатору")
+    @Description("Проверить, что получаем справочник с элементом справочника по идентификатору")
+    void getDirectoryWithDirectoryElementById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_BY_ID_RESPONSE"));
+        Response response = UsersCountApiSteps.getDirectoryWithDirectoryElementById(getDocumentValue("MDM_API_V1_NSI_DICT_ID"),
+                "autotests25", SC_OK);
+        checkJsonEquality("Проверить, что получаем справочник с элементом справочника по идентификатору",
+                expectedResponse, response);
+    }
+
+
+    @Test
+    @AllureId("24445")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить полную информацию записи лога документа \"USER\"")
+    @Description("Проверить, что получаем полную информацию записи лога документа \"USER\"")
+    void getFullDocumentLogEntryInformation() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_LOG_ROW_ID_RESPONSE"));
+        Response response = UsersCountApiSteps.getFullDocumentLogEntryInformation(getDocumentValue("MDM_API_LOG_ROW_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа \"USER\"",
                 expectedResponse, response);
     }
 }

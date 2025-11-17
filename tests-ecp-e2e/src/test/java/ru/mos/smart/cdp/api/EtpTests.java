@@ -20,8 +20,7 @@ import static api.steps.cdp.etp.EtpSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEqualityExcludingFields;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.ErrorMessage.ERKNM_ERROR;
 import static utils.FileUtils.readStringFromFile;
 import static utils.RandomUtils.randomUUIDGenerator;
@@ -148,7 +147,7 @@ public class EtpTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive"),
-    @Tag("flaky")})
+            @Tag("flaky")})
     @DisplayName("Поиск документов заданного типа \"STATUS-FOR-PGU-V61\"")
     @Description("Проверить, что получаем документ заданного типа \"STATUS-FOR-PGU-V61\"")
     void searchForDocumentsOfTheGivenTypeStatusForPguV61ByJsonNodes() throws IOException {
@@ -222,7 +221,7 @@ public class EtpTests {
     @Layer("api")
     @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
     @DisplayName("Получить документы заданного \"STATUS-FOR-PGU-STATE\" типа по идентификатору")
-    @Description("Проверить получаем документы заданного \"STATUS-FOR-PGU-STATE\" типа по идентификатору")
+    @Description("Проверить, что получаем документы заданного \"STATUS-FOR-PGU-STATE\" типа по идентификатору")
     void getDocumentsOfTheSpecifiedTypeByIdentifier() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ETP_CRUD_FETCH_ID_RESPONSE"));
         Response response = EtpSteps.getDocumentsOfTheSpecifiedTypeByIdentifier("STATUS-FOR-PGU-STATE",
@@ -230,4 +229,51 @@ public class EtpTests {
         checkJsonEquality("Проверить получаем документы заданного \"STATUS-FOR-PGU-STATE\" типа по идентификатору",
                 expectedResponse, response);
     }
-}
+
+    @Test
+    @AllureId("24248")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить полную информацию записи лога документа в ETP")
+    @Description("Проверить, что получаем полную информацию записи лога документа в ETP")
+    void getFullLogEntryInformationForDocumentVirtualEntity() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ETP_LOG_ROW_ID_RESPONSE"));
+        Response response = EtpSteps.getFullLogEntryInformationForDocumentVirtualEntity(getDocumentValue("ETP_LOG_ROW_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в ETP",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24253")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"")
+    @Description("Проверить, что получаем постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"")
+    void getPageByPageDocumentsOfTheSpecifiedType() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ETP_CRUD_FETCH_PAGESIZE_RESPONSE"));
+        Response response = EtpSteps.getPageByPageDocumentsOfTheSpecifiedType("STATUS-FOR-PGU-STATE", "1", "16", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем постраничное документы заданного типа \"STATUS-FOR-PGU-STATE\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("ETP_CRUD_FETCH_PAGESIZE_ID"));
+
+    }
+        @Test
+        @AllureId("24111")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+        @DisplayName("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
+        @Description("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
+        void getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61 () {
+            Response response = EtpSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61("STATUS-FOR-PGU-V61", SC_OK);
+            EtpSteps.checkTheNumberOfDocumentsOfTheSpecifiedType(response);
+        }
+    }
+
+
+
+

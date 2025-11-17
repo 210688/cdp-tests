@@ -1,0 +1,16 @@
+{
+  "id": "9a3b55fa-aabc-4b14-8d67-1d58c4526a0a",
+  "publish": {
+    "documentID": "9a3b55fa-aabc-4b14-8d67-1d58c4526a0a",
+    "catalogSupplier": "UGD_EHD",
+    "catalogRecipient": "odopm",
+    "catalogCode": 116945,
+    "catalogName": "Разрешения на ввод в эксплуатацию",
+    "userGroup": "KRLB",
+    "entryIds": [
+      "9bcf5c96-d630-4a40-b1c5-5e0026dbf5b6"
+    ],
+    "publishProcessId": "1481906e-0b31-4211-a3dc-c9c9138f4cf2",
+    "completed": true
+  }
+}

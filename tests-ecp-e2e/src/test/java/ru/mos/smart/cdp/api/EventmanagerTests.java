@@ -27,12 +27,11 @@ import static utils.FileUtils.readStringFromFile;
 public class EventmanagerTests {
 
     @Test
-    @Flaky
     @AllureId("25152")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Получить xsd-схему по типу документа")
     @Description("Проверить, что получаем xsd-схему по типу документа")
     void getXsdSchemaByDocumentType() throws IOException {
@@ -42,13 +41,12 @@ public class EventmanagerTests {
     }
 
     @Test
-    @Flaky
     @OnPreprodAndStageOnly
     @AllureId("25146")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Удалить документ заданного типа")
     @Description("Проверить, что удаляется документ заданного типа")
     void deleteADocumentOfAGivenType() {
@@ -64,13 +62,12 @@ public class EventmanagerTests {
     }
 
     @Test
-    @Flaky
     @OnPreprodAndStageOnly
     @AllureId("25154")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Заархивировать подписку")
     @Description("Проверить, что подписка заархивировалась")
     void archiveSubscription() {
@@ -81,13 +78,12 @@ public class EventmanagerTests {
     }
 
     @Test
-    @Flaky
     @OnPreprodAndStageOnly
     @AllureId("25147")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Обновить документ заданного типа")
     @Description("Проверить, что приходит обновленный документ заданного типа")
     void updateADocumentOfAGivenType() throws IOException {
@@ -103,7 +99,7 @@ public class EventmanagerTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("event-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-    @Tag("platform"), @Tag("flaky")})
+    @Tag("platform")})
     @DisplayName("Получить количество документов с заданным типом \"SUBSCRIPTION\"")
     @Description("Проверить, что получаем количество документов с заданным типом \"SUBSCRIPTION\"")
     void getTheNumberOfDocumentsOfAGivenType() {
@@ -112,12 +108,11 @@ public class EventmanagerTests {
     }
 
     @Test
-    @Flaky
     @AllureId("25148")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Получить описания всех типов документов")
     @Description("Проверить, что получаем описания всех типов документов")
     void getDescriptionsOfAllDocumentTypes() throws IOException {
@@ -127,12 +122,11 @@ public class EventmanagerTests {
     }
 
     @Test
-    @Flaky
     @AllureId("25149")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @DisplayName("Получить описания типа документа \"SUBSCRIPTION\"")
     @Description("Проверить, что получаем описания типа документов \"SUBSCRIPTION\"")
     void getDescriptionsOfDocumentTypeSubscription() throws IOException {
@@ -143,11 +137,10 @@ public class EventmanagerTests {
     }
 
     @Test
-    @Flaky
     @AllureId("25151")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("flaky")})
+    @Tags({@Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить документ \"SUBSCRIPTION\" с заданным идентификатором документа")
     @Description("Проверить, что получаем документ \"SUBSCRIPTION\" по заданному идентификатору")
     void getDocumentGivenTypeById() throws IOException {

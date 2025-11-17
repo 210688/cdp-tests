@@ -110,12 +110,11 @@ public class DssSignTests {
     }
 
     @Test
-    @Flaky
     @AllureId("25035")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"),
-    @Tag("flaky")})
+            @Tag("flaky")})
     @DisplayName("Мой профиль для подписи")
     @Description("Проверить, что приходит мой профиль для подписи")
     void mySignatureProfile() throws IOException {
@@ -144,5 +143,18 @@ public class DssSignTests {
         DssSignApiSteps.deleteUser(username, SC_OK);
         UserAttributesResponse userAttributesResponse1 = getUserByIds(username, 404);
         checkUserNotFound(userAttributesResponse1, "Пользователь не найден.");
+    }
+
+    @Test
+    @AllureId("25034")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить конкретную операцию подписания по id у пользователя")
+    @Description("Проверить, что получаем конкретную операцию подписания по id у пользователя")
+    void getSigningOperationFromUser() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE"));
+        Response response = DssSignApiSteps.getSigningOperationFromUser(getDocumentValue("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем конкретную операцию подписания по id у пользователя", expectedResponse, response);
     }
 }

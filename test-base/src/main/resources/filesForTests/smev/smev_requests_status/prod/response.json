@@ -1,0 +1,8 @@
+[
+  {
+    "responseDate": "2023-06-07T09:27:52.87952",
+    "statusCode": 1004,
+    "statusDescription": "Получен ответ из ФОИВ/ОИВ по запросу документа",
+    "responseDescription": "<Base_registr><Request><Document Data_regis=\"2014-02-05T00:00:00+03:00\" Registr_N=\"М-11-044412\" Type_document=\"Договор аренды земельного участка\"/>\n                  </Request><Response><Document><Dogovor Data_build=\"\" Data_end=\"\" Data_regis=\"2014-02-05T00:00:00+03:00\" Registr_N=\"М-11-044412\" Type_document=\"Договор аренды земельного участка\"><Parcels/><SubParcels/><Owners/>\n                      </Dogovor>\n                    </Document>\n                  </Response>\n                </Base_registr>"
+  }
+]
