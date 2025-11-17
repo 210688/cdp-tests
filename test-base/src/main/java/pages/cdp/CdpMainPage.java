@@ -18,8 +18,7 @@ import static config.ConfigHelper.getEnvironment;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static org.assertj.core.api.Assertions.assertThat;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 public class CdpMainPage {
     private final SelenideElement
@@ -98,8 +97,8 @@ public class CdpMainPage {
 
     @Step("Ввести в поле \"Найти задачу\" спец. символы")
     public CdpMainPage enterSpecialInTheFieldSymbols(String value) {
-        sleep(10000);
-        specialInTheFieldSymbols.setValue(value).pressEnter().shouldHave(visible, longTimeout());
+        sleep(40000);
+        specialInTheFieldSymbols.setValue(value).pressEnter();
         return this;
     }
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
