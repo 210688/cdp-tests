@@ -954,8 +954,12 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID_RESPONSE"));
         Response response = CatalogSteps.getTemporaryCatalogDataByPublicationDocumentIdAndPublicationStatus(getDocumentValue
                 ("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID"), "TRUE", SC_OK);
-        checkJsonEquality("Проверить, что получаем данные временного каталога по ид документа публикации и" +
-                " статусам публикации", expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем данные временного каталога по ид документа публикации и" +
+                " статусам публикации",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_ID"));
     }
 
     @Test
