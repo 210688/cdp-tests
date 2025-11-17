@@ -526,7 +526,7 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/stage/response.json");
         stageValues.put("SMEV_REQUESTS_FIND_ID", "b7482344-a04d-4751-aa92-017a4a9074a2");
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
-        stageValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "b812fecf-96ea-4760-9f13-203438e69bb0");
+        stageValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "4bf638ea-c0d6-40b8-ba08-e49728460aa9");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();

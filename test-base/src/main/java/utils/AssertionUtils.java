@@ -112,6 +112,39 @@ public class AssertionUtils {
             });
         }
 
+        public static <T> void checkJsonBlockEqualityAttributes(
+                String stepDescription, T expectedBlock, T actualArray, String filterKey, String filterValue) {
+            step(stepDescription, () -> {
+                JsonNode expectedJsonBlock = convertToJsonNode(expectedBlock);
+                JsonNode actualJsonArray = convertToJsonNode(actualArray);
+
+                // Проверяем, что actualJsonArray - это массив и не пустой
+                if (!actualJsonArray.isArray() || actualJsonArray.size() == 0) {
+                    throw new IllegalArgumentException("Входной actualArray должен быть непустым массивом");
+                }
+
+                // Извлекаем первый объект из массива
+                JsonNode firstObject = actualJsonArray.get(0);
+                if (!firstObject.isObject()) {
+                    throw new IllegalArgumentException("Первый элемент массива actualArray должен быть объектом");
+                }
+
+                // Извлекаем массив "attributes" из первого объекта
+                JsonNode actualAttributesArray = firstObject.get("attributes");
+                if (actualAttributesArray == null || !actualAttributesArray.isArray()) {
+                    throw new IllegalArgumentException("В первом объекте массива отсутствует массив 'attributes'");
+                }
+
+                // Ищем объект по ключу в массиве attributes
+                JsonNode filteredBlock = findJsonObjectByKey(actualAttributesArray, filterKey, filterValue);
+
+                // Сравниваем найденный объект с ожидаемым
+                assertThat(filteredBlock.toString())
+                        .isEqualToIgnoringWhitespace(expectedJsonBlock.toString());
+            });
+        }
+
+
 
         private static <T> JsonNode convertToJsonNode(T object) throws JsonProcessingException {
             if (object instanceof String) {
