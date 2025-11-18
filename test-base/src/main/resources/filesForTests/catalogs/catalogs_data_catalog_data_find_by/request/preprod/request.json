@@ -1,0 +1,15 @@
+{
+  "sourceCode": "EHD",
+  "catalogCode": 102205,
+  "globalIds": [
+    "1103080663"
+  ],
+  "hideDeleted": true,
+  "attrs": [
+    "string"
+  ],
+  "resolveRefs": true,
+  "refCatalogs": [
+    0
+  ]
+}
