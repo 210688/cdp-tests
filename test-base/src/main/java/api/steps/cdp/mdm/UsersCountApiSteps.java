@@ -846,6 +846,31 @@ public class UsersCountApiSteps {
         });
     }
 
+    public static Response getDirectoryElementById(String id, String nickDict,  int httpStatusCode){
+        return step("Получить элемент справочника по идентификатору", () -> {
+            String url = String.format("%s/%s/%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V1_DICTIONARY_DTO.getUrl(), nickDict, "byId", id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDirectoryItemByVersionIdV2(String id, String nickDict,  int httpStatusCode){
+        return step("Получить элемент справочника по идентификатору версии v2", () -> {
+            String url = String.format("%s/%s/%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V2_DICTIONARY_DTO.getUrl(), nickDict, "byId", id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response getUserPhotos(String logins, int httpStatusCode){
         return step("Получить фотографии пользователей (в base64)", () -> {
             String url = String.format("%s", MDM_API_V1_USERS_USER_PHOTOS.getUrl() + logins);

@@ -813,6 +813,37 @@ public class MdmTests {
     }
 
     @Test
+    @AllureId("24377")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить элемент справочника по идентификатору")
+    @Description("Проверить, что получаем элемент справочника по идентификатору")
+    void getDirectoryElementById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_ID_RESPONSE"));
+        Response response = UsersCountApiSteps.getDirectoryElementById(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS"),
+                "autotests24", SC_OK);
+        checkJsonEquality("Проверить, что получаем элемент справочника по идентификатору",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24381")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить элемент справочника по идентификатору версии v2")
+    @Description("Проверить, что получаем элемент справочника по идентификатору версии v2")
+    void getDirectoryItemByVersionIdV2() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_ID_RESPONSE"));
+        Response response = UsersCountApiSteps.getDirectoryItemByVersionIdV2(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS"),
+                "autotests24", SC_OK);
+        checkJsonEquality("Проверить, что получаем элемент справочника по идентификатору версии v2",
+                expectedResponse, response);
+    }
+    @Test
     @AllureId("24394")
     @Owner("Gordienko")
     @Layer("api")

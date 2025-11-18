@@ -124,7 +124,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_NSI_DICT_INCREMENT_RESPONSE", "filesForTests/mdm/mdm_increment/response/stage/response.json");
         stageValues.put("MDM_API_V1_BUSINESSCALENDAR_RESPONSE", "PT0S");
         stageValues.put("DSSSIGN_API_V1_USER_RESPONSE", "filesForTests/dssign/admin_v1/response/stage/response.json");
-        stageValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/response.json");
+        stageValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/stage/response.json");
         stageValues.put("USERPROFILE_ID_REQUEST", "filesForTests/userprofile/userprofile_id/stage/request.json");
         stageValues.put("USERPROFILE_ID", "19788b39-4494-4ce1-bb53-faa6b29d5e31");
         stageValues.put("USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_id/response/stage/response.json");
@@ -513,6 +513,7 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/stage/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         stageValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
+        stageValues.put("MDM_API_V1_DICTIONARY_DTO_BY_ID_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary_by_id/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_PHOTOS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_photos/response.json");
         stageValues.put("ADDRESSES_CRUD_RESPONSE", "filesForTests/addresses/addresses_crud_id/stage/response.json");
         stageValues.put("ADDRESSES_CRUD_ID_RESPONSE", "0002b9c0-47fc-4245-b3e3-ed68153e159f");
@@ -633,7 +634,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_DICT_INCREMENT_RESPONSE", "filesForTests/mdm/mdm_increment/response/preprod/response.json");
         preProdValues.put("MDM_API_V1_BUSINESSCALENDAR_RESPONSE", "PT0S");
         preProdValues.put("DSSSIGN_API_V1_USER_RESPONSE", "filesForTests/dssign/admin_v1/response/preprod/response.json");
-        preProdValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/response.json");
+        preProdValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/preprod/response.json");
         preProdValues.put("USERPROFILE_ID_REQUEST", "filesForTests/userprofile/userprofile_id/preprod/request.json");
         preProdValues.put("USERPROFILE_ID", "81dd7676-48cc-4ffd-9ec1-4663be6cedb7");
         preProdValues.put("USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_id/response/preprod/response.json");
@@ -1021,6 +1022,7 @@ public class DocumentValueProvider {
         preProdValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/preprod/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         preProdValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
+        preProdValues.put("MDM_API_V1_DICTIONARY_DTO_BY_ID_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary_by_id/preprod/response.json");
         preProdValues.put("MDM_API_V1_USERS_USER_PHOTOS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_photos/response.json");
         preProdValues.put("ADDRESSES_CRUD_RESPONSE", "filesForTests/addresses/addresses_crud_id/preprod/response.json");
         preProdValues.put("ADDRESSES_CRUD_ID_RESPONSE", "00025bde-60ba-4983-b2da-a7799802431e");
@@ -1103,7 +1105,7 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_NSI_DICT_INCREMENT_RESPONSE", "filesForTests/mdm/mdm_increment/response/prod/response.json");
         prodValues.put("MDM_API_V1_BUSINESSCALENDAR_RESPONSE", "PT0S");
         prodValues.put("DSSSIGN_API_V1_USER_RESPONSE", "filesForTests/dssign/admin_v1/response/prod/response.json");
-        prodValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/response.json");
+        prodValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/prod/response.json");
         prodValues.put("USERPROFILE_ID_REQUEST", "filesForTests/userprofile/userprofile_id/prod/request.json");
         prodValues.put("USERPROFILE_ID", "01869f71-ee40-4236-bf61-8f49c3390c6b");
         prodValues.put("USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_id/response/prod/response.json");
@@ -1491,9 +1493,12 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_info/prod/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "106443");
         prodValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "EHD");
+        prodValues.put("MDM_API_V1_DICTIONARY_DTO_BY_ID_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary_by_id/prod/response.json");
+
         prodValues.put("MDM_API_V1_USERS_USER_PHOTOS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_photos/response.json");
         prodValues.put("ADDRESSES_CRUD_RESPONSE", "filesForTests/addresses/addresses_crud_id/prod/response.json");
         prodValues.put("ADDRESSES_CRUD_ID_RESPONSE", "0002b9c0-47fc-4245-b3e3-ed68153e159f");
+
         prodValues.put("CATALOGS_DATA_CATALOG_COUNTS_RESPONSE", "filesForTests/catalogs/catalogs_data_catalogs_counts/prod/response.json");
         prodValues.put("CATALOGS_DATA_CATALOG_COUNTS_ID", "67732e93-6ab3-43e8-88f2-871dfee96b28");
         prodValues.put("CATALOGS_DATA_CATALOG_COUNTS_CATALOG_CODE", "1001");

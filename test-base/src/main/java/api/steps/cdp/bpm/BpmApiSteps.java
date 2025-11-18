@@ -417,6 +417,19 @@ public class BpmApiSteps {
         });
     }
 
+
+    public static Response getListOfExternalPowerSupplyCallsFromThePowerSupplyByIdentifier(String processDefinitionId, int httpStatusCode) {
+        return step("Получить список вызовов внешних БП из БП по идентификатору", () -> {
+            String url = String.format("%s/%s/externalBPCalls", BPM_BP_DEFINITIONS_EXTERNAL.getUrl(), processDefinitionId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response getStatisticsOnTheBpVersion(String processDefinitionId, int httpStatusCode) {
         return step("Получить статистику по версии БП", () -> {
             String url = String.format("%s/%s/version", BPM_BP_STATS_VERSION.getUrl(), processDefinitionId);
@@ -429,7 +442,6 @@ public class BpmApiSteps {
             return response;
         });
     }
-
     public static Response getStatisticsForSeveralPowerSupplies(int httpStatusCode) {
         return step("Получить статистику по нескольким БП", () -> {
             String url = String.format("%s/", BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY.getUrl());
