@@ -1045,6 +1045,23 @@ public class CatalogsTest {
         CatalogSteps.getInformationAboutThePublicationStatusInOdpms(getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_CODE"),
                 getDocumentValue("CATALOGS_DATA_BUFF_SOURCE_CODE"), "1", SC_NOT_FOUND);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2112")
+    @AllureId("24691")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить типизированные данные каталога по ид глобальных идентификаторов объектов")
+    @Description("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов объектов")
+    void getTypedDirectoryDataByGlobalObjectIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_PUBLISH_RESPONSE"));
+        Response response = CatalogSteps.getTypedDirectoryDataByGlobalObjectIdentifier("102205", "1103080663", "EHD", SC_OK);
+        checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных" +
+                " идентификаторов объектов", expectedResponse, response);
+    }
+
         @Test
         @AllureId("24147")
         @Owner("Gordienko")
@@ -1098,6 +1115,7 @@ public class CatalogsTest {
                     expectedResponse, response);
         }
     }
+
 
 
 

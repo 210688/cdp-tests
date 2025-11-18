@@ -713,6 +713,20 @@ public class FileStoreTest {
         checkJsonEquality("Проверить, что в получаем описание папки \"AUTOTEST\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24068")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить файл")
+    @Description("Проверить, что в получаем файл")
+    void getFile() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        Response response = FileStoreSteps.getFile(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        clearTempDirectory(TEMP_PATH);
+    }
 }
 
 
