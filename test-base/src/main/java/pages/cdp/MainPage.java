@@ -85,18 +85,18 @@ public class MainPage {
     @Step("Добавить реестры в блок избранные реестры")
     public MainPage addQuickLinksRegisters() {
         filter.click();
-        sleep(20000);
+        sleep(30000);
         $(".cellDiv.cell-text-ellipsis.cell-check").should(visible, defaultTimeout()).click();
-        sleep(5000);
+        sleep(10000);
         return this;
     }
 
     @Step("Удалить реестры из блока избранные реестры на главной странице")
     public MainPage deleteQuickLinksRegister() {
         filter.should(visible, defaultTimeout()).click();
-        sleep(20000);
+        sleep(30000);
         $(".cellDiv.cell-text-ellipsis.cell-check").should(visible, defaultTimeout()).click();
-        sleep(20000);
+        sleep(30000);
         return this;
     }
 

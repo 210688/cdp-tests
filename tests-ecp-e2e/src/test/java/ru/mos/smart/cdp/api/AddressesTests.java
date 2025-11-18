@@ -294,6 +294,7 @@ public class AddressesTests {
     }
 
     @Test
+    @Comment("Нужен рестарт сервиса, долго отрабатывает запрос")
     @AllureId("24979")
     @Owner("Gordienko")
     @Layer("api")
@@ -309,6 +310,7 @@ public class AddressesTests {
     }
 
     @Test
+    @Comment("Нужен рестарт сервиса, долго отрабатывает запрос")
     @AllureId("24988")
     @Owner("Gordienko")
     @Layer("api")
