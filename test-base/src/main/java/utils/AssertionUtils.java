@@ -112,6 +112,35 @@ public class AssertionUtils {
             });
         }
 
+        public static <T> void checkJsonBlockEqualityFilterKey(
+                String stepDescription, T expectedBlock, T actualArray, String filterKey, String filterValue) {
+            step(stepDescription, () -> {
+                JsonNode expectedJsonBlock = convertToJsonNode(expectedBlock);
+                JsonNode actualJsonArray = convertToJsonNode(actualArray);
+
+                JsonNode filteredBlock;
+                if (expectedJsonBlock.has("catalogEntryId")) {
+
+                    String catalogEntryId = expectedJsonBlock.get("catalogEntryId").asText();
+                    JsonNode catalogEntry = findJsonObjectByKey(actualJsonArray, "id", catalogEntryId);
+                    if (catalogEntry == null || !catalogEntry.has("attributes")) {
+                        throw new IllegalArgumentException("Catalog entry not found or has no attributes for catalogEntryId: " + catalogEntryId);
+                    }
+                    JsonNode attributes = catalogEntry.get("attributes");
+                    String attributeId = expectedJsonBlock.get("id").asText();
+                    filteredBlock = findJsonObjectByKey(attributes, "id", attributeId);
+                    if (filteredBlock == null) {
+                        throw new IllegalArgumentException("Attribute not found for id: " + attributeId + " in catalogEntryId: " + catalogEntryId);
+                    }
+                } else {
+                    filteredBlock = findJsonObjectByKey(actualJsonArray, filterKey, filterValue);
+                }
+
+                assertThat(filteredBlock.toString())
+                        .isEqualToIgnoringWhitespace(expectedJsonBlock.toString());
+            });
+        }
+
 
         private static <T> JsonNode convertToJsonNode(T object) throws JsonProcessingException {
             if (object instanceof String) {
