@@ -872,7 +872,6 @@ public class UsersCountApiSteps {
         });
     }
 
-
     public static Response getDirectoryEntryByIdNsiController(String id, String nickDict,  int httpStatusCode){
         return step("Получить элемент справочника по идентификатору nsi-controller", () -> {
             String url = String.format("%s/%s/%s/%s?deleted=true&expandLinksMode=DEEP", MDM_API_V1_NSI_DICT_ELEMENTS.getUrl(), nickDict, "byId", id);
