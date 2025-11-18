@@ -780,6 +780,7 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем справочник \"autotests25\" с элементами справочника по идентификаторам",
                 expectedResponse, response);
     }
+
     @Test
     @AllureId("24416")
     @Owner("Gordienko")
@@ -843,12 +844,28 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем элемент справочника по идентификатору версии v2",
                 expectedResponse, response);
     }
+
     @Test
-    @AllureId("24394")
+    @AllureId("24424")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить элемент справочника по идентификатору nsi-controller")
+    @Description("Проверить, что получаем элемент справочника по идентификатору nsi-controller")
+    void getDirectoryEntryByIdNsiController() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_ID_RESPONSE"));
+        Response response = UsersCountApiSteps.getDirectoryElementById(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS"),
+                "autotests24", SC_OK);
+        checkJsonEquality("Проверить, что получаем элемент справочника по идентификатору nsi-controller",
+                expectedResponse, response);
+    }
+        @Test
+        @AllureId("24394")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+                @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить фотографии пользователей (в base64)")
     @Description("Проверить, что получаем фотографии пользователей (в base64)")
     void getUserPhotos() throws IOException {

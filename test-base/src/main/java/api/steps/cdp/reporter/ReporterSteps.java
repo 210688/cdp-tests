@@ -429,4 +429,26 @@ public class ReporterSteps {
             return response;
         });
     }
+
+    public static Response getPageCountOfPdfFileFromStorage(String systemCode, String versionSeriesGuid, int httpStatusCode) {
+        return step("Получить числа страниц pdf-файла из хранилища", () -> {
+            String url = String.format("%s/%s?systemCode=%s", REPORTER_V1_PDF_GET_NUMBER.getUrl(), versionSeriesGuid, systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeAreGettingThePageCountOfThePdfFileFromTheRepository(Response response, String expectedValue) {
+        step("Проверить, что получаем числа страниц pdf-файла из хранилища", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должно приходить числовое значение")
+                    .isEqualTo(expectedValue);
+        });
+    }
 }

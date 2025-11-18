@@ -972,6 +972,20 @@ public class CatalogSteps {
         });
     }
 
+
+    public static Response getInformationAboutThePublicationStatusInOdpms(String catalogCode, String sourceCode,
+                                                                          String systemObjectId, int httpStatusCode) {
+        return step("Получить информацию о статусе публикации в ОДОПМ", () -> {
+            String url = String.format("%s/%s/%s/%s/", CATALOGS_ODOPM_STATUS.getUrl(), sourceCode, catalogCode, systemObjectId);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response getTheCurrentNumberOfDirectoryEntries(int httpStatusCode) {
         return step("Получить текущее количество записей каталогов", () -> {
             String url = String.format("%s/", CATALOGS_DATA_CATALOG_COUNTS.getUrl());
