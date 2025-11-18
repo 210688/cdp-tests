@@ -979,7 +979,7 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_DEFINITIONS_USER_TASKS_RESPONSE", "filesForTests/bpm/bpm_definitions_user_tasks/preprod/response.json");
         preProdValues.put("BPM_DEFINITIONS_INFO_REQUEST", "filesForTests/bpm/bpm_defenitions_info/request/preprod/request.json");
         preProdValues.put("BPM_DEFINITIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_defenitions_info/response/preprod/response.json");
-        preProdValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS", "b0725f94-d2ea-454d-91b3-fcd931859843");
+        preProdValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS", "4fcf33d6-665d-4ee0-9838-3d665fcbc765");
         preProdValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE", "filesForTests/filestore/filestore_v1_zip_zip_process/preprod/response.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/response.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");

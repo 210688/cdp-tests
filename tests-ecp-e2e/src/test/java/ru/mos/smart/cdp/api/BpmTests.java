@@ -212,7 +212,7 @@ public class BpmTests {
     }
 
     @Test
-    @AllureId("23850")
+    @AllureId("24175")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
@@ -227,7 +227,7 @@ public class BpmTests {
     }
 
     @Test
-    @AllureId("24176")
+    @AllureId("23850")
     @DisplayName("Получить описание задач БП по идентификатору")
     @Description("Проверить, что получаем описание задач БП по идентификатору")
     void getDescriptionOfBpTasksById() throws IOException {
@@ -255,7 +255,7 @@ public class BpmTests {
     }
 
     @Test
-    @AllureId("24195")
+    @AllureId("24176")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
@@ -285,7 +285,7 @@ public class BpmTests {
     }
 
     @Test
-    @AllureId("23858")
+    @AllureId("24195")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),

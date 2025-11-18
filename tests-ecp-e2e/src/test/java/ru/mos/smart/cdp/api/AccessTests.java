@@ -42,7 +42,7 @@ public class AccessTests {
         UserProfileItem[] userProfiles = getUserGrantAccessRight("Тестовая", SC_OK);
         checkUserInList(userProfiles,
                 "test_generate",
-                "3232as@krlb.ru",
+                "897AS@krlb.ru",
                 "Кронверк Лаб",
                 "Тестовая для автотестов генерации пароля");
         assertAll();
