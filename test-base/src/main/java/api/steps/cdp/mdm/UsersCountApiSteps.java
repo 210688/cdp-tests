@@ -27,7 +27,7 @@ public class UsersCountApiSteps {
 
     public static List<UsersCountItem> getUserCreateDate(int httpStatusCode) {
         return (step("Получить количество созданий пользователей за указанный период", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(MDM_USER_COUNT_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
@@ -872,6 +872,7 @@ public class UsersCountApiSteps {
         });
     }
 
+
     public static Response getDirectoryEntryByIdNsiController(String id, String nickDict,  int httpStatusCode){
         return step("Получить элемент справочника по идентификатору nsi-controller", () -> {
             String url = String.format("%s/%s/%s/%s?deleted=true&expandLinksMode=DEEP", MDM_API_V1_NSI_DICT_ELEMENTS.getUrl(), nickDict, "byId", id);
@@ -884,7 +885,18 @@ public class UsersCountApiSteps {
             return response;
         });
     }
-
+    public static Response getUserPhotos(String logins, int httpStatusCode){
+        return step("Получить фотографии пользователей (в base64)", () -> {
+            String url = String.format("%s", MDM_API_V1_USERS_USER_PHOTOS.getUrl() + logins);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response getUserPhoto(String login,  int httpStatusCode){
         return step("Получить фотографию пользователя", () -> {
             String url = String.format("%s%s/", MDM_API_V1_USERS_USER_PHOTO.getUrl(), login);

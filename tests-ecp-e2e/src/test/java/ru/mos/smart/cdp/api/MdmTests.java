@@ -844,7 +844,6 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем элемент справочника по идентификатору версии v2",
                 expectedResponse, response);
     }
-
     @Test
     @AllureId("24424")
     @Owner("Gordienko")
@@ -873,6 +872,21 @@ public class MdmTests {
     void getUserPhoto() {
         UsersCountApiSteps.getUserPhoto("1", SC_NOT_FOUND);
     }
+    @Test
+    @AllureId("24394")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+    @DisplayName("Получить фотографии пользователей (в base64)")
+    @Description("Проверить, что получаем фотографии пользователей (в base64)")
+    void getUserPhotos() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_USER_PHOTOS_RESPONSE"));
+        Response response = UsersCountApiSteps.getUserPhotos("cdp-test1", SC_OK);
+        checkJsonEquality("Проверить, что получаем фотографии пользователей (в base64)",
+                expectedResponse, response);
+    }
 }
+
 
 
