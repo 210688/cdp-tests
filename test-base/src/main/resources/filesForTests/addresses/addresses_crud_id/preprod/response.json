@@ -1,0 +1,16 @@
+{
+    "id": "00025bde-60ba-4983-b2da-a7799802431e",
+    "building": {
+      "documentId": "00025bde-60ba-4983-b2da-a7799802431e",
+      "documentDate": "2021-06-16",
+      "unom": "5282700",
+      "use": "нежилое",
+      "floor": 1,
+      "constructionYear": 0,
+      "wearRate": 0,
+      "areaObject": 0,
+      "livingApartment": 0,
+      "livingRoom": 0,
+      "isDeleted": false
+    }
+  }
