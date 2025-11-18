@@ -27,7 +27,7 @@ public class UsersCountApiSteps {
 
     public static List<UsersCountItem> getUserCreateDate(int httpStatusCode) {
         return (step("Получить количество созданий пользователей за указанный период", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(MDM_USER_COUNT_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
@@ -836,6 +836,19 @@ public class UsersCountApiSteps {
     public static Response getFullDocumentLogEntryInformation(String logId, int httpStatusCode){
         return step("Получить полную информацию записи лога документа \"USER\"", () -> {
             String url = String.format("%s/%s/", MDM_API_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getUserPhotos(String logins, int httpStatusCode){
+        return step("Получить фотографии пользователей (в base64)", () -> {
+            String url = String.format("%s", MDM_API_V1_USERS_USER_PHOTOS.getUrl() + logins);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
