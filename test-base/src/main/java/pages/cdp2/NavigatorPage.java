@@ -571,7 +571,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Выделить ячейку добавленного элемента и нажать кнопку 'Удалить'")
     public NavigatorPage selectCellOfAddedElementAndClickOnDeleteButton() {
-        stackOfAddedElements.first().click();
+        stackOfAddedElements.first().shouldBe(visible).click();
         buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
         buttonConfirmDeleteElement.click();
         return this;
