@@ -1040,5 +1040,18 @@ public class FileStoreSteps {
             return response;
         });
     }
+
+    public static Response getFilesEp(String fileId, String signId, String systemCode, int httpStatusCode) {
+        return step("Получить ЭП файла", () -> {
+            String url = format("%s/%s/%s?systemCode=%s", FILESTORE_V2_SIGN.getUrl(), fileId, signId, systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
