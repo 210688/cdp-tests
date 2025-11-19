@@ -1060,61 +1060,63 @@ public class CatalogsTest {
         Response response = CatalogSteps.getTypedDirectoryDataByGlobalObjectIdentifier("102205", "1103080663", "EHD", SC_OK);
         checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных" +
                 " идентификаторов объектов", expectedResponse, response);
+
     }
 
-        @Test
-        @AllureId("24147")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-                @Tag("positive"), @Tag("platform")})
-        @DisplayName("Получить текущее количество записей каталогов")
-        @Description("Проверить, что получаем текущее количество записей каталогов с данными реестров информации")
-        void getTheCurrentNumberOfDirectoryEntries () throws IOException {
-            String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_RESPONSE"));
-            Response response = CatalogSteps.getTheCurrentNumberOfDirectoryEntries(SC_OK);
-            checkJsonBlockEquality("Проверить, что получаем текущее количество записей каталогов с данными реестров информации",
-                    expectedResponse,
-                    response,
-                    "sourceId",
-                    getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_ID"));
-        }
-
-        @Test
-        @AllureId("24676")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-                @Tag("positive"), @Tag("platform")})
-        @DisplayName("Получить типизированные данные каталога по его коду и источнику данных")
-        @Description("Проверить, что получаем типизированные данные каталога по его коду \"1001\" и источнику данных \"EHD\"")
-        void getTypedDataOfCatalogByItsCodeAndDataSource () throws IOException {
-            String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_DATA_RESPONSE"));
-            Response response = CatalogSteps.getTypedDataOfCatalogByItsCodeAndDataSource(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_CATALOG_CODE"),
-                    "1", "16", getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_SOURCE_CODE"), SC_OK);
-            checkJsonBlockEqualityFilterKey("Проверить, что получаем типизированные данные каталога по его коду" +
-                            " \"1001\" и источнику данных \"EHD\"",
-                    expectedResponse,
-                    response,
-                    "id",
-                    getDocumentValue("CATALOGS_DATA_CATALOG_DATA_ID"));
-        }
-
-        @Test
-        @AllureId("24677")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-                @Tag("positive"), @Tag("platform")})
-        @DisplayName("Получить типизированные данные каталога по ид глобальных идентификаторов записей")
-        @Description("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов записей")
-        void getTypedDirectoryDataByGlobalEntryIdentifiers () throws IOException {
-            String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_DATA_FIND_BY_RESPONSE"));
-            Response response = CatalogSteps.getTypedDirectoryDataByGlobalEntryIdentifiers(SC_OK);
-            checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов записей",
-                    expectedResponse, response);
-        }
+    @Test
+    @AllureId("24147")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить текущее количество записей каталогов")
+    @Description("Проверить, что получаем текущее количество записей каталогов с данными реестров информации")
+    void getTheCurrentNumberOfDirectoryEntries() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_RESPONSE"));
+        Response response = CatalogSteps.getTheCurrentNumberOfDirectoryEntries(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем текущее количество записей каталогов с данными реестров информации",
+                expectedResponse,
+                response,
+                "sourceId",
+                getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_ID"));
     }
+
+    @Test
+    @AllureId("24676")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить типизированные данные каталога по его коду и источнику данных")
+    @Description("Проверить, что получаем типизированные данные каталога по его коду \"1001\" и источнику данных \"EHD\"")
+    void getTypedDataOfCatalogByItsCodeAndDataSource() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_DATA_RESPONSE"));
+        Response response = CatalogSteps.getTypedDataOfCatalogByItsCodeAndDataSource(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_CATALOG_CODE"),
+                "1", "16", getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_SOURCE_CODE"), SC_OK);
+        checkJsonBlockEqualityFilterKey("Проверить, что получаем типизированные данные каталога по его коду" +
+                        " \"1001\" и источнику данных \"EHD\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_DATA_CATALOG_DATA_ID"));
+    }
+
+
+    @Test
+    @AllureId("24677")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить типизированные данные каталога по ид глобальных идентификаторов записей")
+    @Description("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов записей")
+    void getTypedDirectoryDataByGlobalEntryIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_DATA_FIND_BY_RESPONSE"));
+        Response response = CatalogSteps.getTypedDirectoryDataByGlobalEntryIdentifiers(SC_OK);
+        checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов записей",
+                expectedResponse, response);
+    }
+}
 
 
 

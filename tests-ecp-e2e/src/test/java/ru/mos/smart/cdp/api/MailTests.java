@@ -17,6 +17,7 @@ import static api.steps.cdp.mail.MailSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
+import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
@@ -137,5 +138,22 @@ public class MailTests {
     void getTheNumberOfDocumentsOfTheSpecifiedTypeMail() {
         Response response = MailSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeMail("MAIL", SC_OK);
         MailSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeMail(response);
+    }
+
+    @Test
+    @AllureId("25061")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("mail"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Постраничное получение документов заданного типа \"MAIL\"")
+    @Description("Проверить, что приходят постранично документы заданного типа \"MAIL\"")
+    void pageByPageRetrievalOfDocumentsOfTheSpecifiedMailType() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE"));
+        Response response = MailSteps.pageByPageRetrievalOfDocumentsOfTheSpecifiedMailType("MAIL", "1", "16", SC_OK);
+        checkJsonBlockEquality("Проверить, что приходят постранично документы заданного типа \"MAIL\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("MAIL_CRUD_FIND_PAGE_NUM_ID"));
     }
 }

@@ -348,6 +348,24 @@ public class OrgprofileTests {
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в orgprofile",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24851")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Постраничное получение документов заданного типа \"ORGPROFILE\"")
+    @Description("Проверить, что приходят постранично документы заданного типа \"ORGPROFILE\"")
+    void pageByPageRetrievalOfDocumentsOfTheSpecifiedOrgprofileType() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_FETCH_ID_PAGE_NUM_RESPONSE"));
+        Response response = OrgprofileApiSteps.pageByPageRetrievalOfDocumentsOfTheSpecifiedOrgprofileType("ORGPROFILE",
+                "1", "16", SC_OK);
+        checkJsonBlockEquality("Проверить, что приходят постранично документы заданного типа \"ORGPROFILE\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID"));
+    }
 }
 
 
