@@ -314,6 +314,18 @@ public class AccessTests {
                 "folderId",
                 getDocumentValue("ACCESS_FOLDER_ID"));
     }
+
+    @Test
+    @AllureId("24627")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Предоставить права доступа по заявке")
+    @Description("Проверить, что получаем права доступа по заявке")
+    void grantAccessRightsUponRequest() {
+        AccessSteps.grantAccessRightsUponRequest(getDocumentValue("ACCESS_LOG_ID_DOC"), SC_OK);
+    }
 }
 
 
