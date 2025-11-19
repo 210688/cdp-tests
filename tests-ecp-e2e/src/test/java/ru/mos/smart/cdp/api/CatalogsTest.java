@@ -1060,24 +1060,8 @@ public class CatalogsTest {
         Response response = CatalogSteps.getTypedDirectoryDataByGlobalObjectIdentifier("102205", "1103080663", "EHD", SC_OK);
         checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных" +
                 " идентификаторов объектов", expectedResponse, response);
+
     }
-        @Test
-        @AllureId("24147")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-                @Tag("positive"), @Tag("platform")})
-        @DisplayName("Получить текущее количество записей каталогов")
-        @Description("Проверить, что получаем текущее количество записей каталогов с данными реестров информации")
-        void getTheCurrentNumberOfDirectoryEntries () throws IOException {
-            String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_RESPONSE"));
-            Response response = CatalogSteps.getTheCurrentNumberOfDirectoryEntries(SC_OK);
-            checkJsonBlockEquality("Проверить, что получаем текущее количество записей каталогов с данными реестров информации",
-                    expectedResponse,
-                    response,
-                    "sourceId",
-                    getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_ID"));
-        }
 
         @Test
         @AllureId("24676")
@@ -1100,6 +1084,25 @@ public class CatalogsTest {
         }
 
         @Test
+        @AllureId("24147")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+                @Tag("positive"), @Tag("platform")})
+        @DisplayName("Получить текущее количество записей каталогов")
+        @Description("Проверить, что получаем текущее количество записей каталогов с данными реестров информации")
+        void getTheCurrentNumberOfDirectoryEntries () throws IOException {
+            String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_RESPONSE"));
+            Response response = CatalogSteps.getTheCurrentNumberOfDirectoryEntries(SC_OK);
+            checkJsonBlockEquality("Проверить, что получаем текущее количество записей каталогов с данными реестров информации",
+                    expectedResponse,
+                    response,
+                    "sourceId",
+                    getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_ID"));
+        }
+
+
+        @Test
         @AllureId("24677")
         @Owner("Gordienko")
         @Layer("api")
@@ -1114,6 +1117,8 @@ public class CatalogsTest {
                     expectedResponse, response);
         }
     }
+
+
 
 
 
