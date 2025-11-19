@@ -1041,7 +1041,7 @@ public class CatalogsTest {
             @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить информацию о статусе публикации в ОДОПМ")
     @Description("Проверить, что получаем информацию о статусе публикации в ОДОПМ")
-            void getInformationAboutThePublicationStatusInOdpms() {
+    void getInformationAboutThePublicationStatusInOdpms() {
         CatalogSteps.getInformationAboutThePublicationStatusInOdpms(getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_CODE"),
                 getDocumentValue("CATALOGS_DATA_BUFF_SOURCE_CODE"), "1", SC_NOT_FOUND);
     }
@@ -1060,6 +1060,7 @@ public class CatalogsTest {
         Response response = CatalogSteps.getTypedDirectoryDataByGlobalObjectIdentifier("102205", "1103080663", "EHD", SC_OK);
         checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных" +
                 " идентификаторов объектов", expectedResponse, response);
+
     }
 
     @Test
@@ -1100,6 +1101,7 @@ public class CatalogsTest {
                 getDocumentValue("CATALOGS_DATA_CATALOG_DATA_ID"));
     }
 
+
     @Test
     @AllureId("24677")
     @Owner("Gordienko")
@@ -1115,6 +1117,7 @@ public class CatalogsTest {
                 expectedResponse, response);
     }
 }
+
 
 
 
