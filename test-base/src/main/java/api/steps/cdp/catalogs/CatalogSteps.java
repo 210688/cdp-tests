@@ -746,7 +746,7 @@ public class CatalogSteps {
         });
     }
 
-    public static Response getPublishingProcessAndPublishingResultDataById(String publishProcessId , int httpStatusCode) {
+    public static Response getPublishingProcessAndPublishingResultDataById(String publishProcessId, int httpStatusCode) {
         return step("Получить данные процесса публикации и результата публикации по ид", () -> {
             String url = String.format("%s/%s/", CATALOGS_DATA_BUFF.getUrl(), publishProcessId);
             Response response = givenServiceUser()
@@ -878,7 +878,7 @@ public class CatalogSteps {
     public static Response getTemporaryCatalogDataByPublicationDocumentIdAndPublicationStatus(String publishDocId, String
             statuses, int httpStatusCode) {
         return step("Получить данные временного каталога по ид документа публикации и статусам публикации", () -> {
-            String url = String.format("%s/%s/%s/", CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID.getUrl(),publishDocId, statuses);
+            String url = String.format("%s/%s/%s/", CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID.getUrl(), publishDocId, statuses);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -888,6 +888,7 @@ public class CatalogSteps {
             return response;
         });
     }
+
     public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypePublish(Response response) {
         step("Проверить, что получаем общее количество количество документов заданного типа \"PUBLISH\" на текущий день", () -> {
             Assertions.assertThat(response)
@@ -895,6 +896,7 @@ public class CatalogSteps {
                     .isNotNull();
         });
     }
+
     public static Response getGeometriesByDocument(String catalogEntryId, int httpStatusCode) {
         return step("Получить геометрию документа \"catalogEntryId\"", () -> {
             String url = String.format("%s/%s/", CATALOGS_GEO_FIND.getUrl(), catalogEntryId);
@@ -972,6 +974,7 @@ public class CatalogSteps {
         });
     }
 
+
     public static Response getInformationAboutThePublicationStatusInOdpms(String catalogCode, String sourceCode,
                                                                           String systemObjectId, int httpStatusCode) {
         return step("Получить информацию о статусе публикации в ОДОПМ", () -> {
@@ -986,11 +989,10 @@ public class CatalogSteps {
         });
     }
 
-    public static Response getTypedDirectoryDataByGlobalObjectIdentifier(String catalogCode, String globalIds,
-                                                                          String sourceCode, int httpStatusCode) {
-        return step("Получить типизированные данные каталога по ид глобальных идентификаторов объектов", () -> {
-            String url = String.format("%s/%s/%s?globalIds=%s", CATALOGS_DATA_CATALOG_DATA.getUrl(), sourceCode, catalogCode, globalIds);
-            Response response = givenAuthUser()
+    public static Response getTheCurrentNumberOfDirectoryEntries(int httpStatusCode) {
+        return step("Получить текущее количество записей каталогов", () -> {
+            String url = String.format("%s/", CATALOGS_DATA_CATALOG_COUNTS.getUrl());
+            Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .extract()
@@ -999,4 +1001,49 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response getTypedDirectoryDataByGlobalObjectIdentifier(String catalogCode, String globalIds,
+                                                                         String sourceCode, int httpStatusCode) {
+        return step("Получить типизированные данные каталога по ид глобальных идентификаторов объектов", () -> {
+            String url = String.format("%s/%s/%s?globalIds=%s", CATALOGS_DATA_CATALOG_DATA.getUrl(), sourceCode, catalogCode, globalIds);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getTypedDataOfCatalogByItsCodeAndDataSource(String catalogCode, String page, String
+            size, String sourceCode, int httpStatusCode) {
+        return step("Получить типизированные данные каталога по его коду и источнику данных", () -> {
+            String url = String.format("%s/%s/%s/%s/%s?hideDeleted=true&resolveRefs=true",
+                    CATALOGS_DATA_CATALOG_DATA.getUrl(), sourceCode, catalogCode, page, size);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getTypedDirectoryDataByGlobalEntryIdentifiers(int httpStatusCode) {
+        return step("Получить типизированные данные каталога по ид глобальных идентификаторов записей", () -> {
+            String url = String.format("%s/", CATALOGS_DATA_CATALOG_DATA_FIND_BY.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_DATA_FIND_BY_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
+
