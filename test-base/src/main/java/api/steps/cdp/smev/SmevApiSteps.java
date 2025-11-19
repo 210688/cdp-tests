@@ -167,4 +167,26 @@ public class SmevApiSteps {
             return response;
         });
     }
+
+    public static Response checkIfTheQueryTypeIsInTheDirectory(String requestTypeId, int httpStatusCode) {
+        return step("Проверить наличие типа запроса в справочнике", () -> {
+            String url = String.format("%s/%s/exists", SMEV_REQUEST_TYPES.getUrl(), requestTypeId);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeAreReceivingTheQueryTypeInTheReferenceBook(Response response, String expectedValue) {
+        step("Проверить, что получаем тип запроса в справочнике \"getTuMoek_10090\"", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должен приходить булевый параметр")
+                    .isEqualTo(expectedValue);
+        });
+    }
 }
