@@ -179,13 +179,13 @@ public class SmevTests {
     @Description("Проверить, что получаем постраничный поиск запросов БР с фильтром")
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     void pageByPageSearchOfBrQueriesWithFilter() throws IOException {
-     //   String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_RESPONSE"));
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_RESPONSE"));
         Response response = SmevApiSteps.pageByPageSearchOfBrQueriesWithFilter("0", "10", "requestDate,desc", SC_OK);
-//        checkJsonBlockEqualityArray("Проверить, что получаем постраничный поиск запросов БР с фильтром",
-//                expectedResponse,
-//                response,
-//                "id",
-//                getDocumentValue("SMEV_REQUESTS_FIND_ID"));
+        checkJsonBlockEqualityArray("Проверить, что получаем постраничный поиск запросов БР с фильтром",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("SMEV_REQUESTS_FIND_ID"));
     }
 
     @Test
