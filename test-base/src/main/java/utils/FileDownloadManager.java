@@ -34,6 +34,7 @@ public class FileDownloadManager {
             "image/png",
             "text/plain",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document;charset=UTF-8",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "application/pdf;charset=UTF-8",
             "application/octet-stream;charset=UTF-8",

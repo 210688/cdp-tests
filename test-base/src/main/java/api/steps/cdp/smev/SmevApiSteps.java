@@ -116,7 +116,30 @@ public class SmevApiSteps {
             return response;
         });
     }
-
+    public static Response getListOfSupportedXmlQueryTypes(int httpStatusCode) {
+        return step("Получить список поддерживаемых типов запросов XML", () -> {
+            String url = String.format("%s/list?includeSchemas=true", SMEV_REQUESTS_TYPES_LIST.getUrl());
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getListOfSupportedOivProfiles(int httpStatusCode) {
+        return step("Получить список поддерживаемых профилей ОИВ", () -> {
+            String url = String.format("%s/", SMEV_REQUESTS_ORG_PROFILES.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response obtainHistoryOfDocumentIssuanceRequestStatusesFromTheBasicRegister(String requestId, int httpStatusCode) {
         return step("Получить историю статусов запроса на выдачу документов из Базового Регистра", () -> {
             String url = String.format("%s/%s/", SMEV_REQUESTS_STATUS.getUrl(), requestId + "/status");
@@ -127,6 +150,43 @@ public class SmevApiSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static Response pageByPageSearchOfBrQueriesWithFilter(String page, String size, String sort, int httpStatusCode) {
+        return step("Постраничный поиск запросов БР с фильтром", () -> {
+            String url = String.format("%s/page?page=%s&size=%s&sort=%s", SMEV_REQUESTS_FIND.getUrl(), page, size, sort);
+            String requestBody = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response checkIfTheQueryTypeIsInTheDirectory(String requestTypeId, int httpStatusCode) {
+        return step("Проверить наличие типа запроса в справочнике", () -> {
+            String url = String.format("%s/%s/exists", SMEV_REQUEST_TYPES.getUrl(), requestTypeId);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeAreReceivingTheQueryTypeInTheReferenceBook(Response response, String expectedValue) {
+        step("Проверить, что получаем тип запроса в справочнике \"getTuMoek_10090\"", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должен приходить булевый параметр")
+                    .isEqualTo(expectedValue);
         });
     }
 }

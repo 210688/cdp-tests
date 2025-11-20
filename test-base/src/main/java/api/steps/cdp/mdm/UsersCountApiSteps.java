@@ -27,7 +27,7 @@ public class UsersCountApiSteps {
 
     public static List<UsersCountItem> getUserCreateDate(int httpStatusCode) {
         return (step("Получить количество созданий пользователей за указанный период", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(MDM_USER_COUNT_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
@@ -161,8 +161,8 @@ public class UsersCountApiSteps {
     }
 
     public static Response searchUsersByGroupDepartmentAndPosition(String department, String post, int httpStatusCode) {
-        return step("Поиск пользователей по группе, департаменту и должности", () -> {
-            Response response = givenServiceUser()
+        return step("Поиск пользователей по департаменту и должности", () -> {
+            Response response = givenAuthUser()
                     .get(MDM_API_V1_USERS.getUrl() + "?department=" + department + "&post=" + post)
                     .then()
                     .extract()
@@ -805,10 +805,102 @@ public class UsersCountApiSteps {
         });
     }
 
+    public static Response getDirectoryWithDirectoryElementsByIdentifiers(String nickDict, int httpStatusCode) {
+        return step("Получить справочник \"autotests25\" с элементами справочника по идентификаторам", () -> {
+            String url = String.format("%s%s/byIds?deleted=true&expandLinksMode=DEEP", MDM_API_V1_NSI_DICT.getUrl(), nickDict);
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDirectoryWithDirectoryElementById(String id, String nickDict , int httpStatusCode){
+        return step("Получить справочник с элементом справочника по идентификатору", () -> {
+            String url = String.format("%s/", MDM_API_V1_NSI_DICT_BY_ID.getUrl() + id + nickDict);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
     public static Response getFullDocumentLogEntryInformation(String logId, int httpStatusCode){
         return step("Получить полную информацию записи лога документа \"USER\"", () -> {
             String url = String.format("%s/%s/", MDM_API_LOG_ROW.getUrl(), logId);
             Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDirectoryElementById(String id, String nickDict,  int httpStatusCode){
+        return step("Получить элемент справочника по идентификатору", () -> {
+            String url = String.format("%s/%s/%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V1_DICTIONARY_DTO.getUrl(), nickDict, "byId", id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDirectoryItemByVersionIdV2(String id, String nickDict,  int httpStatusCode){
+        return step("Получить элемент справочника по идентификатору версии v2", () -> {
+            String url = String.format("%s/%s/%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V2_DICTIONARY_DTO.getUrl(), nickDict, "byId", id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDirectoryEntryByIdNsiController(String id, String nickDict,  int httpStatusCode){
+        return step("Получить элемент справочника по идентификатору nsi-controller", () -> {
+            String url = String.format("%s/%s/%s/%s?deleted=true&expandLinksMode=DEEP", MDM_API_V1_NSI_DICT_ELEMENTS.getUrl(), nickDict, "byId", id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getUserPhotos(String logins, int httpStatusCode){
+        return step("Получить фотографии пользователей (в base64)", () -> {
+            String url = String.format("%s", MDM_API_V1_USERS_USER_PHOTOS.getUrl() + logins);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response getUserPhoto(String login,  int httpStatusCode){
+        return step("Получить фотографию пользователя", () -> {
+            String url = String.format("%s%s/", MDM_API_V1_USERS_USER_PHOTO.getUrl(), login);
+            Response response = givenServiceUser()
+                    .accept("image/webp")
                     .get(url)
                     .then()
                     .extract()

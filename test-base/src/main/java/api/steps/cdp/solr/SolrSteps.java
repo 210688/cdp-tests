@@ -13,6 +13,7 @@ import java.io.File;
 import java.nio.file.Files;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.CatalogsEndpoint.CATALOGS_SOURCE_CODES;
 import static data.endpoints.SearchEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -200,5 +201,31 @@ public class SolrSteps {
             return sanitized;
         });
         return fileName.replaceAll("[<>:\"/\\\\|?*]", "_").replace(":", "-");
+    }
+
+    public static Response getListOfConfigurationErrors(int httpStatusCode) {
+        return step("Получить список ошибок конфигурации", () -> {
+            String url = String.format("%s/", SEARCH_V1_SOLR_ADMIN_ERRORS.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getListOfWarningsAboutMinorConfigurationErrors(int httpStatusCode) {
+        return step("Получить список предупреждений о незначительных ошибках конфигурации", () -> {
+            String url = String.format("%s/", SEARCH_V1_SOLR_ADMIN_WARNINGS.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
     }
 }

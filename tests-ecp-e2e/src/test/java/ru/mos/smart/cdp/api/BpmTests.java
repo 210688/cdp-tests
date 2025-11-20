@@ -2,6 +2,7 @@ package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.bpm.BpmApiSteps;
 import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
@@ -212,7 +213,7 @@ public class BpmTests {
     }
 
     @Test
-    @AllureId("23850")
+    @AllureId("24175")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
@@ -227,7 +228,7 @@ public class BpmTests {
     }
 
     @Test
-    @AllureId("24176")
+    @AllureId("23850")
     @DisplayName("Получить описание задач БП по идентификатору")
     @Description("Проверить, что получаем описание задач БП по идентификатору")
     void getDescriptionOfBpTasksById() throws IOException {
@@ -255,7 +256,7 @@ public class BpmTests {
     }
 
     @Test
-    @AllureId("24195")
+    @AllureId("24176")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
@@ -285,7 +286,7 @@ public class BpmTests {
     }
 
     @Test
-    @AllureId("23858")
+    @AllureId("24195")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
@@ -311,6 +312,7 @@ public class BpmTests {
         String expectedResponse = "SYS";
         Response response = BpmApiSteps.getTheSystemCodeForTheBpmApplication(SC_OK);
         BpmApiSteps.verifyThatWeAreReceivingTheSystemCodeForTheBpmApplication(response, expectedResponse);
+
     }
 
     @Test
@@ -334,19 +336,92 @@ public class BpmTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
             @Tag("platform")})
+    @DisplayName("Получить список разрешенных префиксов БП")
+    @Description("Проверить, что получаем список разрешенных префиксов БП")
+    void getListOfAllowedBpPrefixes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_PREFIXES_RESPONSE"));
+        Response response = BpmApiSteps.getListOfAllowedBpPrefixes(SC_OK);
+        checkJsonEquality("Проверить, что получаем список разрешенных префиксов БП",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23881")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить статистику по БП")
+    @Description("Проверить, что получаем статистику по БП")
+    void getStatisticsOnBp() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_STATS_PROCSESS_DEFINITION_RESPONSE"));
+        Response response = BpmApiSteps.getStatisticsOnBp(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем статистику по БП",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23871")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
     @DisplayName("Получить последнюю версию БП по ключу и идентификатору загрузки")
     @Description("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"")
     void getTheLatestVersionOfBpByKeyAndDownloadId() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE"));
         Response response = BpmApiSteps.getTheLatestVersionOfBpByKeyAndDownloadId(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_ID"),
                 getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO"), SC_OK);
-        checkJsonEquality("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"",
+        checkJsonEquality("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"",                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23878")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить статистику по версии БП")
+    @Description("Проверить, что получаем статистику по версии БП")
+    void getStatisticsOnTheBpVersion() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_STATS_VERSION_RESPONSE"));
+        Response response = BpmApiSteps.getStatisticsOnTheBpVersion(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем статистику по версии БП",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("23883")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить статистику по нескольким БП")
+    @Description("Проверить, что получаем статистику по нескольким БП")
+    void getStatisticsForSeveralPowerSupplies() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE"));
+        Response response = BpmApiSteps.getStatisticsForSeveralPowerSupplies(SC_OK);
+        checkJsonEquality("Проверить, что получаем статистику по нескольким БП",
+                expectedResponse, response);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2092")
+    @AllureId("24174")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить список вызовов внешних БП из БП по идентификатору")
+    @Description("Проверить, что получаем список вызовов внешних БП из БП по идентификатору")
+    void getListOfExternalPowerSupplyCallsFromThePowerSupplyByIdentifier() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
+        Response response = BpmApiSteps.getListOfExternalPowerSupplyCallsFromThePowerSupplyByIdentifier(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        checkJsonEquality("Проверить, что получаем список вызовов внешних БП из БП по идентификатору",
+                expectedResponse,
+                response);
+    }
 }
-
-
-
 
 
 

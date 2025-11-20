@@ -113,8 +113,7 @@ public class DssSignTests {
     @AllureId("25035")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"),
-            @Tag("flaky")})
+    @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Мой профиль для подписи")
     @Description("Проверить, что приходит мой профиль для подписи")
     void mySignatureProfile() throws IOException {

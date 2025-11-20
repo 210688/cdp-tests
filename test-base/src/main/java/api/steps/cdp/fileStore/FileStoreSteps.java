@@ -1014,9 +1014,49 @@ public class FileStoreSteps {
             return response;
         });
     }
+
     public static Response getFolderDescription(String folderId, String systemCode, int httpStatusCode) {
         return step("Получить описание папки \"AUTOTEST\"", () -> {
             String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_INFO.getUrl(), folderId, systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getFile(String fileId, String systemCode, int httpStatusCode) {
+        return step("Получить файл", () -> {
+            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FILES.getUrl(), fileId, systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response checkIfFolderExists(String folderId, String systemCode, int httpStatusCode) {
+        return step("Проверить существование папки", () -> {
+            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_EXISTS.getUrl(), folderId, systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response checkIfTheFileExists(String fileId, String systemCode, int httpStatusCode) {
+        return step("Проверить, что существует файл", () -> {
+            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FILES_FILE_EXISTS.getUrl(), fileId, systemCode);
             Response response = givenServiceUser()
                     .get(url)
                     .then()

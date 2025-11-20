@@ -14,8 +14,7 @@ import static api.steps.cdp.smev.SmevApiSteps.*;
 import static data.enums.ResponseFromServer.JSON_PARSE_ERROR;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
-import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEqualityArray;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -33,8 +32,6 @@ public class SmevTests {
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("cdp")})
     void checkStatusRnip() {
         SmevApiSteps.checkListSmevDocuments(SC_OK);
-
-
     }
 
     @Test
@@ -126,6 +123,40 @@ public class SmevTests {
     }
 
     @Test
+    @AllureId("24489")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Получить список поддерживаемых типов запросов XML")
+    @Description("Проверить, что получаем список поддерживаемых типов запросов XML")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void getListOfSupportedXmlQueryTypes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_TYPES_LIST_RESPONSE"));
+        Response response = SmevApiSteps.getListOfSupportedXmlQueryTypes(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем список поддерживаемых типов запросов XML",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("SMEV_REQUESTS_TYPES_LIST_ID"));
+
+    }
+
+    @Test
+    @AllureId("24487")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Получить список поддерживаемых профилей ОИВ")
+    @Description("Проверить, что получаем список поддерживаемых профилей ОИВ данных запросов на выдачу документов из Базового Регистра")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void getListOfSupportedOivProfiles() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_ORG_PROFILES_RESPONSE"));
+        Response response = SmevApiSteps.getListOfSupportedOivProfiles(SC_OK);
+        checkJsonEquality("Проверить, что получаем список поддерживаемых профилей ОИВ данных запросов на" +
+                " выдачу документов из Базового Регистра", expectedResponse, response);
+
+
+    }
+
+    @Test
     @AllureId("24480")
     @Owner("Gordienko")
     @Layer("api")
@@ -138,5 +169,35 @@ public class SmevTests {
                 ("SMEV_REQUESTS_STATUS_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем историю статусов запроса на выдачу документов из Базового Регистра",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24485")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Постраничный поиск запросов БР с фильтром")
+    @Description("Проверить, что получаем постраничный поиск запросов БР с фильтром")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void pageByPageSearchOfBrQueriesWithFilter() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_RESPONSE"));
+        Response response = SmevApiSteps.pageByPageSearchOfBrQueriesWithFilter("0", "10", "requestDate,desc", SC_OK);
+        checkJsonBlockEqualityArray("Проверить, что получаем постраничный поиск запросов БР с фильтром",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("SMEV_REQUESTS_FIND_ID"));
+    }
+
+    @Test
+    @AllureId("24488")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Проверить наличие типа запроса в справочнике")
+    @Description("Проверить, что получаем тип запроса в справочнике \"getTuMoek_10090\"")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void checkIfTheQueryTypeIsInTheDirectory() {
+        String expectedResponse = "true";
+        Response response = SmevApiSteps.checkIfTheQueryTypeIsInTheDirectory("getTuMoek_10090", SC_OK);
+        SmevApiSteps.verifyThatWeAreReceivingTheQueryTypeInTheReferenceBook(response, expectedResponse);
     }
 }

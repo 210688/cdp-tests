@@ -682,6 +682,7 @@ public class FileStoreTest {
         checkJsonEquality("Проверить, что в получаем содержимое папки \"AUTOTEST\"(файлы и папки на верхнем уровне)",
                 expectedResponse, response);
     }
+
     @Test
     @AllureId("24309")
     @Owner("Gordienko")
@@ -694,24 +695,66 @@ public class FileStoreTest {
         Response response = FileStoreSteps.getTheContentsOfFolderFilesAndFolders("16",
                 (getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID")), "AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что в получаем содержимое папки \"AUTOTEST\"(файлы и папки," +
-                        " рекурсивно на заданную глубину дерева подпапок)", expectedResponse, response);
+                " рекурсивно на заданную глубину дерева подпапок)", expectedResponse, response);
 
     }
-        @Test
-        @AllureId("24312")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-        @DisplayName("Получить описание папки \"AUTOTEST\"")
-        @Description("Проверить, что в получаем описание папки \"AUTOTEST\"")
-        void getFolderDescription () throws IOException {
-            String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE"));
-            Response response = FileStoreSteps.getFolderDescription(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"),
-                    "AUTOTEST", SC_OK);
-            checkJsonEquality("Проверить, что в получаем описание папки \"AUTOTEST\"",
-            expectedResponse, response);
-        }
+
+    @Test
+    @AllureId("24312")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить описание папки \"AUTOTEST\"")
+    @Description("Проверить, что в получаем описание папки \"AUTOTEST\"")
+    void getFolderDescription() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_INFO_RESPONSE"));
+        Response response = FileStoreSteps.getFolderDescription(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"),
+                "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что в получаем описание папки \"AUTOTEST\"",
+                expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24068")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить файл")
+    @Description("Проверить, что в получаем файл")
+    void getFile() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        Response response = FileStoreSteps.getFile(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("24311")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Проверить существование папки")
+    @Description("Проверить, что существующая папка есть")
+    void checkIfFolderExists() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE"));
+        Response response = FileStoreSteps.checkIfFolderExists(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что существующая папка есть", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24277")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Проверить существование файла")
+    @Description("Проверить, что существует файл")
+    void checkFileExistence() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE"));
+        Response response = FileStoreSteps.checkIfTheFileExists(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что существует файл", expectedResponse, response);
+    }
+}
+
 
 
 

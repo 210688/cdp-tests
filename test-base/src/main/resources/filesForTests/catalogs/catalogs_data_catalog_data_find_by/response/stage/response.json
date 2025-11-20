@@ -1,0 +1,32 @@
+[
+  {
+    "id": "e420d9bd-468b-4c4e-a0e0-798f47774f38",
+    "catalogId": "e44c48b3-8611-42a8-ac55-b595f3198219",
+    "sourceCode": "UGD_EHD",
+    "catalogCode": 111257,
+    "globalId": "1093025227",
+    "dateEdit": "2021-03-03T07:00:48.984",
+    "attributes": [
+      {
+        "id": "6984c201-3d5e-4f2f-9879-b8611ade5c6a",
+        "code": "-1",
+        "type": "INTEGER",
+        "value": 1093025227,
+        "tehName": "global_id",
+        "catalogEntryId": "e420d9bd-468b-4c4e-a0e0-798f47774f38",
+        "deletedTmp": false,
+        "deleted": false
+      },
+      {
+        "id": "a0ebbdf5-c4ec-4ccf-9cb1-ecf9970d40d9",
+        "code": "-2",
+        "type": "STRING",
+        "value": "008fc1ef-3",
+        "tehName": "system_object_id",
+        "catalogEntryId": "e420d9bd-468b-4c4e-a0e0-798f47774f38",
+        "deletedTmp": false,
+        "deleted": false
+      }
+    ]
+  }
+]
