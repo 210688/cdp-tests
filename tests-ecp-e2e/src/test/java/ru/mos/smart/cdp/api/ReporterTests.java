@@ -908,7 +908,10 @@ public class ReporterTests {
     @DisplayName("Превью результата конвертации текста")
     @Description("Проверить, что получаем превью результата конвертации текста")
     void previewOfTheTextConversionResult() {
-        ReporterSteps.previewOfTheTextConversionResult(SC_OK);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        Response response = ReporterSteps.previewOfTheTextConversionResult(SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        clearTempDirectory(TEMP_PATH);
     }
 }
 
