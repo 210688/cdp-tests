@@ -316,4 +316,18 @@ public class OrgprofileApiSteps {
             return response;
         });
     }
+
+    public static Response pageByPageRetrievalOfDocumentsOfTheSpecifiedOrgprofileType(String anyDocumentTypeCode, String pageNum,
+                                                                                      String pageSize, int httpStatusCode) {
+        return step("Постраничное получение документов заданного типа \"ORGPROFILE\"", () -> {
+            String url = String.format("%s/%s/%s/%s/%s/%s/", ORGPROFILE_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, "/pageNum", pageNum, "/pageSize", pageSize);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

@@ -531,6 +531,14 @@ public class DocumentValueProvider {
         stageValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "1fbf54ca-31db-4218-9a56-d77ebc7c6685");
         stageValues.put("FILESTORE_V2_SIGN_ID", "32222a17-b2d8-490f-acec-b26eb8f37f84");
         stageValues.put("FILESTORE_V2_SIGN_VERIFY_RESPONSE", "filesForTests/filestore/filestore_v2_sign_verify/stage/response.json");
+        stageValues.put("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE", "filesForTests/mail/mail_crud_fetch_page_num/stage/response.json");
+        stageValues.put("MAIL_CRUD_FIND_PAGE_NUM_ID", "00031c37-96ba-4760-a415-8663997a64cc");
+        stageValues.put("ORGPROFILE_CRUD_FETCH_ID_PAGE_NUM_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_page_nam/stage/response.json");
+        stageValues.put("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID", "0232df10-4bc3-48c2-91c1-c7e324918664");
+        stageValues.put("SMEV_REQUESTS_FIND_REQUEST", "filesForTests/smev/smev_request_find/request.json");
+        stageValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/stage/response.json");
+        stageValues.put("SMEV_REQUESTS_FIND_ID", "b7482344-a04d-4751-aa92-017a4a9074a2");
+        stageValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1043,6 +1051,14 @@ public class DocumentValueProvider {
         preProdValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "5056c95c-b1fb-400e-8fb7-7e98ee2bb5e0");
         preProdValues.put("FILESTORE_V2_SIGN_ID", "c698aba5-5093-4a85-87f2-f4f28a42d372");
         preProdValues.put("FILESTORE_V2_SIGN_VERIFY_RESPONSE", "filesForTests/filestore/filestore_v2_sign_verify/preprod/response.json");
+        preProdValues.put("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE", "filesForTests/mail/mail_crud_fetch_page_num/preprod/response.json");
+        preProdValues.put("MAIL_CRUD_FIND_PAGE_NUM_ID", "0001445d-9e33-4a46-8243-3a7a878c44ab");
+        preProdValues.put("ORGPROFILE_CRUD_FETCH_ID_PAGE_NUM_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_page_nam/preprod/response.json");
+        preProdValues.put("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID", "01b81603-36b0-472f-a7df-ffb0e2171ea9");
+        preProdValues.put("SMEV_REQUESTS_FIND_REQUEST", "filesForTests/smev/smev_request_find/request.json");
+        preProdValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/preprod/response.json");
+        preProdValues.put("SMEV_REQUESTS_FIND_ID", "ca94333c-876d-4bce-86a1-3c762af53a0d");
+        preProdValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1517,6 +1533,14 @@ public class DocumentValueProvider {
         prodValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "a8312862-1957-401f-839e-69acdccee9d3");
         prodValues.put("FILESTORE_V2_SIGN_ID", "872c6831-3980-43c1-b67a-6ce9744974cb");
         prodValues.put("FILESTORE_V2_SIGN_VERIFY_RESPONSE", "filesForTests/filestore/filestore_v2_sign_verify/prod/response.json");
+        prodValues.put("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE", "filesForTests/mail/mail_crud_fetch_page_num/prod/response.json");
+        prodValues.put("MAIL_CRUD_FIND_PAGE_NUM_ID", "00004506-a4c9-4bae-820a-ba86eb9bd4fa");
+        prodValues.put("ORGPROFILE_CRUD_FETCH_ID_PAGE_NUM_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_page_nam/prod/response.json");
+        prodValues.put("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID", "0081cf3f-d1eb-4bba-9193-96c9fe3afa28");
+        prodValues.put("SMEV_REQUESTS_FIND_REQUEST", "filesForTests/smev/smev_request_find/request.json");
+        prodValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/prod/response.json");
+        prodValues.put("SMEV_REQUESTS_FIND_ID", "ccc72319-af4c-4e41-915f-35fd413cd5cd");
+        prodValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

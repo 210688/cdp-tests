@@ -29,6 +29,7 @@ import static io.qameta.allure.Allure.step;
 import static java.lang.String.valueOf;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
+import static steps.ReportSteps.addFiltersAnd;
 import static steps.ShablonObjectSteps.createModelReport;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
@@ -53,7 +54,6 @@ public class ReportConstructorFormTests {
         createModelReport(valueOf(reportId), valueOf(code), dictionaryId, 200);
         String pivotInstanceGuid = getPivotInstanceIdFormCF(valueOf(reportId), 200);
         checkInstanceId(pivotInstanceGuid);
-
     }
 
     @Test
@@ -139,4 +139,42 @@ public class ReportConstructorFormTests {
         DictionaryModel model = result.getDictionaryModel();
         addElementToDictionary(valueOf(dictionaryId), model, 200);
     }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения отчета")
+    @AllureId("20715")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление фильтров И")
+    @Description("Проверить, что в справочник добавляется фильтр 'И' ")
+    public void checkAddFiltersAnd() {
+        FormSetupResult dictionary = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        int dictId = dictionary.getDictionaryId();
+        FormSetupResult saveDictionary = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        int saveDictionaryId = saveDictionary.getDictionaryId();
+        ReportSetupResult persistentReport = setupTestReportWithoutCleanup(FORM_REPORT, dictId);
+        addFiltersAnd(dictId, saveDictionaryId, 200);
+    }
+
+/*    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения отчета")
+    @AllureId("31389")
+
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Форма отчета со справочником")
+    @Description("Проверить, что создается тестовая форма отчета с добавленным справочником")
+    public void lkj(FormRegistry formRegistry) {
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        int dictionaryId = result.getDictionaryId();
+        ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictionaryId);
+        int reportId = persistentReport.getReportId();
+        String code = persistentReport.getReportCode();
+        createModelReport(valueOf(reportId), valueOf(code), dictionaryId, 200);
+        String pivotInstanceGuid = getPivotInstanceIdFormCF(valueOf(reportId), 200);
+        checkInstanceId(pivotInstanceGuid);
+    }*/
 }

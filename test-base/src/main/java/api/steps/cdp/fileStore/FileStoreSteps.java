@@ -1041,6 +1041,7 @@ public class FileStoreSteps {
         });
     }
 
+
     public static Response getFilesEp(String fileId, String signId, String systemCode, int httpStatusCode) {
         return step("Получить ЭП файла", () -> {
             String url = format("%s/%s/%s?systemCode=%s", FILESTORE_V2_SIGN.getUrl(), fileId, signId, systemCode);
@@ -1053,10 +1054,35 @@ public class FileStoreSteps {
             return response;
         });
     }
+    public static Response checkIfFolderExists(String folderId, String systemCode, int httpStatusCode) {
+        return step("Проверить существование папки", () -> {
+            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FOLDER_FOLDER_EXISTS.getUrl(), folderId, systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
 
     public static Response checkOneFilesEp(String fileId, String signId, String systemCode, int httpStatusCode) {
         return step("Проверить одну ЭП файла", () -> {
             String url = format("%s/%s/%s?systemCode=%s", FILESTORE_V2_SIGN_VERIFY.getUrl(), fileId, signId, systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response checkIfTheFileExists(String fileId, String systemCode, int httpStatusCode) {
+        return step("Проверить, что существует файл", () -> {
+            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FILES_FILE_EXISTS.getUrl(), fileId, systemCode);
             Response response = givenServiceUser()
                     .get(url)
                     .then()

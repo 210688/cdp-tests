@@ -735,7 +735,7 @@ public class FileStoreTest {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Получить ЭП файла")
     @Description("Проверить, что в получаем ЭП файла")
-    void getFilesEp() {
+            void getFilesEp() {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
         Response response = FileStoreSteps.getFilesEp(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
                 getDocumentValue("FILESTORE_V2_SIGN_ID"), "AUTOTEST", SC_OK);
@@ -756,6 +756,32 @@ public class FileStoreTest {
                 getDocumentValue("FILESTORE_V2_SIGN_ID"), "AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что в получаем только одну ЭП файла",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24311")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Проверить существование папки")
+    @Description("Проверить, что существующая папка есть")
+    void checkIfFolderExists() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE"));
+        Response response = FileStoreSteps.checkIfFolderExists(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что существующая папка есть", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24277")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Проверить существование файла")
+    @Description("Проверить, что существует файл")
+    void checkFileExistence() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE"));
+        Response response = FileStoreSteps.checkIfTheFileExists(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что существует файл", expectedResponse, response);
     }
 }
 

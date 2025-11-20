@@ -32,8 +32,6 @@ public class SmevTests {
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("cdp")})
     void checkStatusRnip() {
         SmevApiSteps.checkListSmevDocuments(SC_OK);
-
-
     }
 
     @Test
@@ -171,5 +169,35 @@ public class SmevTests {
                 ("SMEV_REQUESTS_STATUS_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем историю статусов запроса на выдачу документов из Базового Регистра",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24485")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Постраничный поиск запросов БР с фильтром")
+    @Description("Проверить, что получаем постраничный поиск запросов БР с фильтром")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void pageByPageSearchOfBrQueriesWithFilter() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_RESPONSE"));
+        Response response = SmevApiSteps.pageByPageSearchOfBrQueriesWithFilter("0", "10", "requestDate,desc", SC_OK);
+        checkJsonBlockEqualityArray("Проверить, что получаем постраничный поиск запросов БР с фильтром",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("SMEV_REQUESTS_FIND_ID"));
+    }
+
+    @Test
+    @AllureId("24488")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Проверить наличие типа запроса в справочнике")
+    @Description("Проверить, что получаем тип запроса в справочнике \"getTuMoek_10090\"")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void checkIfTheQueryTypeIsInTheDirectory() {
+        String expectedResponse = "true";
+        Response response = SmevApiSteps.checkIfTheQueryTypeIsInTheDirectory("getTuMoek_10090", SC_OK);
+        SmevApiSteps.verifyThatWeAreReceivingTheQueryTypeInTheReferenceBook(response, expectedResponse);
     }
 }

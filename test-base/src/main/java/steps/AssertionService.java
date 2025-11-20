@@ -4,23 +4,17 @@ import io.qameta.allure.Param;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
-import models.cdp.profileUser.UserAttributes;
 import models.cdp.roles.RoleModelItem;
-import models.cdp.solr.CoresAndTypes;
 import models.constructorForm.*;
-import models.constructorForm.ObjectExternalDicitonary.DictionaryStructure;
-import models.constructorForm.ObjectExternalDicitonary.ExternalDictionaryDTO;
+import models.constructorForm.getObjectDicitonary.DictionaryStructure;
+import models.constructorForm.getObjectDicitonary.DictionaryItem;
 import models.constructorForm.objectForm.EntryDataSource;
 import models.constructorForm.objectForm.ServerModelResponse;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
-import models.dictionary.CellFileData;
-import models.dictionary.CellPayload;
 import models.dictionary.DictionaryModel;
 import models.user.LoadTestUser;
-import org.assertj.core.api.SoftAssertions;
 import utils.SchemaUtils;
-import utils.SoftAssertUtils;
 
 import java.io.File;
 import java.text.MessageFormat;
@@ -31,7 +25,6 @@ import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.notNullValue;
-import static utils.SoftAssertUtils.*;
 import static utils.SoftAssertUtils.assertAll;
 import static utils.SoftAssertUtils.softAssertions;
 
@@ -247,42 +240,42 @@ public class AssertionService {
         });
     }
 
-    public static void checkAddFileAttributeFromDictionary(Response response) {
+    public static void checkAddFileAttributeFromDictionary(Response response, int id, String name, String code) {
         String json = response.getBody().asString();
         JsonPath jsonPath = new JsonPath(json);
 
         step("Проверить, что атрибут 'FILE' добавлен в тестовый справочник", () -> {
             softAssertions()
                     .assertThat(jsonPath.getInt("dictionaryStructure.attributes[3].id"))
-                    .as("id атрибута").isEqualTo(20);
+                    .as("id третьего атрибута").isEqualTo(id);
 
             softAssertions()
                     .assertThat(jsonPath.getString("dictionaryStructure.attributes[3].name"))
-                    .as("name четвертого атрибута").isEqualTo("Файл");
+                    .as("name третьего атрибута").isEqualTo(name);
 
             softAssertions()
                     .assertThat(jsonPath.getString("dictionaryStructure.attributes[3].code"))
-                    .as("code четвертого атрибута").isEqualTo("FILE");
+                    .as("code третьего атрибута").isEqualTo(code);
         });
         assertAll();
     }
 
-    public static void checkAddBooleanAttributeFromDictionary(Response response) {
+    public static void checkAddBooleanAttributeFromDictionary(Response response, int id, String name, String code) {
         String json = response.getBody().asString();
         JsonPath jsonPath = new JsonPath(json);
 
         step("Проверить, что атрибут 'BOOLEAN' добавлен в тестовый справочник", () -> {
             softAssertions()
                     .assertThat(jsonPath.getInt("dictionaryStructure.attributes[4].id"))
-                    .as("id атрибута").isEqualTo(21);
+                    .as("id четвертого атрибута").isEqualTo(id);
 
             softAssertions()
                     .assertThat(jsonPath.getString("dictionaryStructure.attributes[4].name"))
-                    .as("name четвертого атрибута").isEqualTo("Булев тип");
+                    .as("name четвертого атрибута").isEqualTo(name);
 
             softAssertions()
                     .assertThat(jsonPath.getString("dictionaryStructure.attributes[4].code"))
-                    .as("code четвертого атрибута").isEqualTo("BOOLEAN");
+                    .as("code четвертого атрибута").isEqualTo(code);
         });
         assertAll();
     }
@@ -492,7 +485,7 @@ public class AssertionService {
         });
     }
 
-    public static void checkMainExternalDictionaryFields(@Param(mode = HIDDEN) ExternalDictionaryDTO externalDictionaryResponse,
+    public static void checkMainExternalDictionaryFields(@Param(mode = HIDDEN) DictionaryItem externalDictionaryResponse,
                                                          String expectedName,
                                                          String expectedCode,
                                                          String expectedDictionaryType) {
@@ -529,9 +522,7 @@ public class AssertionService {
         });
     }
 
-
-
-    public static void checkDictionaryStructure(@Param(mode = HIDDEN) ExternalDictionaryDTO externalDictionaryResponse,
+    public static void checkDictionaryStructure(@Param(mode = HIDDEN) DictionaryItem externalDictionaryResponse,
                                                 String expectedStructureName,
                                                 String expectedStructureCode,
                                                 String expectedStructureType) {

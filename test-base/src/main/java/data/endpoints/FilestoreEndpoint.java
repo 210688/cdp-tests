@@ -17,6 +17,8 @@ public enum FilestoreEndpoint {
     FILESTORE_V2_FILES("filestore/v2/files/"),
     FILESTORE_V2_SIGN("filestore/v2/sign/"),
     FILESTORE_V2_SIGN_VERIFY("filestore/v2/sign/verify/"),
+    FILESTORE_V2_FOLDER_FOLDER_EXISTS("filestore/v2/folder/folderExists/"),
+    FILESTORE_V2_FILES_FILE_EXISTS("filestore/v2/files/fileExists/"),
     FILESTORE_V2_FOLDER_MOVE_FOLDER("filestore/v2/folder/moveFolder/"),
     FILESTORE_V2_FOLDER_REMOVE("filestore/v2/folder/removeFolder/"),
     FILESTORE_V2_FILES_PARENT_FOLDER("filestore/v2/files/parentFolder/"),

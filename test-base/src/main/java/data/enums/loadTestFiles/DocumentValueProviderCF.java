@@ -48,6 +48,7 @@ public class DocumentValueProviderCF {
         preprodCdpV2Values.put("VALIDATE_SCHEMA_COMPOSITE_FILTER", "filesForTests/constructor_form/preprod/validate_schema_composite filters.json");
         preprodCdpV2Values.put("VALIDATE_SCHEMA_CHANGE_REPORT", "filesForTests/constructor_form/preprod/report_change_schema.json");
         preprodCdpV2Values.put("NUMBERING", "filesForTests/constructor_form/numbering/returnOrHidingNumber.json");
+        preprodCdpV2Values.put("ADD_FILTERS_AND", "filesForTests/constructor_form/report/preprod/addFiltersAnd.json");
         documentValuesMap.put("PREPRODCDPV2", preprodCdpV2Values);
 
         Map<String, String> prodCdpV2Values = new HashMap<>();
@@ -66,6 +67,7 @@ public class DocumentValueProviderCF {
         prodCdpV2Values.put("VALIDATE_SCHEMA_COMPOSITE_FILTER", "filesForTests/constructor_form/prod/validate_schema_composite filters.json");
         prodCdpV2Values.put("VALIDATE_SCHEMA_CHANGE_REPORT", "filesForTests/constructor_form/prod/report_change_schema.json");
         prodCdpV2Values.put("NUMBERING", "filesForTests/constructor_form/numbering/returnOrHidingNumber.json");
+        preprodCdpV2Values.put("ADD_FILTERS_AND", "filesForTests/constructor_form/report/prod/addFiltersAnd.json");
         documentValuesMap.put("PRODCDPV2", prodCdpV2Values);
 
 
