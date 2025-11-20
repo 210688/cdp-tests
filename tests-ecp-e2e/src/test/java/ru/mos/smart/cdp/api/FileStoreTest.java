@@ -750,9 +750,12 @@ public class FileStoreTest {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Проверить одну ЭП файла")
     @Description("Проверить, что в получаем только одну ЭП файла")
-    void checkOneFilesEp() {
-        FileStoreSteps.checkOneFilesEp(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
+    void checkOneFilesEp() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_SIGN_VERIFY_RESPONSE"));
+        Response response = FileStoreSteps.checkOneFilesEp(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
                 getDocumentValue("FILESTORE_V2_SIGN_ID"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что в получаем только одну ЭП файла",
+                expectedResponse, response);
     }
 }
 

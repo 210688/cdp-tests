@@ -1,0 +1,11 @@
+{
+  "fileVerifyInfos": [
+    {
+      "signId": "872c6831-3980-43c1-b67a-6ce9744974cb",
+      "success": false,
+      "errorMessage": "IOException reading content."
+    }
+  ],
+  "success": false,
+  "errorMessage": "IOException reading content."
+}
