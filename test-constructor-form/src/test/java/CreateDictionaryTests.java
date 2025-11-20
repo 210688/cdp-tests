@@ -13,19 +13,22 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
+import utils.constructorFormUtils.AttributeUtils;
 
+import java.util.Collections;
 import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
-import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
+import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static io.qameta.allure.Allure.step;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
+import static utils.constructorFormUtils.AttributeUtils.*;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 @DeleteObjectFromCreate
@@ -205,5 +208,32 @@ public class CreateDictionaryTests {
         Response response = createUpdate(dto, 200);
         fileDownloadManager.downloadAndValidateFile(response, "updateNotData.3vu", ".3vu");
         clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @AllureId("21538")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавить связанные ячейки в связанный единичный справочник")
+    @Description("Проверить, что создается связанный единичный справочник при попытке связать ячейки в 2 справочниках")
+    void checkAddLinkedCellsToLinkedDictionary() {
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        int dictionaryId = result.getDictionaryId();
+        DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
+        DictionaryModel listElementDictionary = getDictionaryElements(String.valueOf(dictionaryId), 200);
+        checkDictionaryContents(listElementDictionary, List.of(
+                        "Тестовый элемент для проверки заполнения 1",
+                        "Тестовый элемент для проверки заполнения 2"),
+                2);
+        FormSetupResult resultt = setupTestDictionaryWithoutCleanup(
+                DICTIONARY,
+                DEFAULT_ATTRIBUTES,
+                LINK(dictionaryId)
+                );
     }
 }

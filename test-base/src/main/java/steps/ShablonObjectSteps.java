@@ -23,39 +23,7 @@ import static utils.FileUtils.readStringFromFile;
 
 public class ShablonObjectSteps {
 
-    public static void createModelDictionary_new(String dictId, String code, boolean withFileAttribute, int httpStatusCode) {
-        step(format("Создать модель тестового справочника c dictId=%s", dictId), () -> {
-            try {
-                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
-                String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON"));
-
-                String filledJson = template
-                        .replace("{{code}}", code)
-                        .replace("{{dictId}}", dictId);
-
-                if (!withFileAttribute) {
-                    filledJson = removeFileAttribute(filledJson);
-                }
-
-                new ObjectMapper().readTree(filledJson);
-
-                Response response = givenServiceUserCdpV2()
-                        .body(filledJson)
-                        .post(url)
-                        .then()
-                        .extract()
-                        .response();
-
-                checkStatusCode(response.statusCode(), httpStatusCode);
-                return response;
-
-            } catch (IOException e) {
-                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
-            }
-        });
-    }
-
-    public static void createModelDictionaryAttributes(String dictId, String code, int httpStatusCode,
+    public static void createModelDictionaryAttributes(String dictId, String code, String name, int httpStatusCode,
                                                        Attribute... additionalAttributes) {
         step(format("Создать модель тестового справочника c dictId=%s и аттрибутами", dictId), () -> {
             try {
@@ -64,7 +32,8 @@ public class ShablonObjectSteps {
 
                 String filledJson = template
                         .replace("{{code}}", code)
-                        .replace("{{dictId}}", dictId);
+                        .replace("{{dictId}}", dictId)
+                        .replace("{{name}}", name);
 
                 if (additionalAttributes != null && additionalAttributes.length > 0) {
                     filledJson = addAttributes(filledJson, additionalAttributes);

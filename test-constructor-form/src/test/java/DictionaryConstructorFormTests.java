@@ -159,7 +159,7 @@ public class DictionaryConstructorFormTests {
 
     }
 
-    @Test
+/*    @Test
     @AllureId("31834")
     void tert() {
 
@@ -179,9 +179,8 @@ public class DictionaryConstructorFormTests {
 
     @Test
     @AllureId("31837")
-    void tert() {
+    void tert() {*/
 
-    }
 }
 
 
