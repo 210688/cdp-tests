@@ -8,7 +8,7 @@
   "discriminator": "TableDictionary",
   "dictionaryStructure": {
     "id": "{{dictId}}",
-    "name": "Новый справочник",
+    "name": "{{name}}",
     "code": "{{code}}",
     "description": null,
     "type": "TableDictionary",
@@ -80,7 +80,7 @@
     "indexes": []
   },
   "id": "{{dictId}}",
-  "name": "Новый справочник",
+  "name": "{{name}}",
   "code": "{{code}}",
   "author": "cdp_autotest",
   "description": null,

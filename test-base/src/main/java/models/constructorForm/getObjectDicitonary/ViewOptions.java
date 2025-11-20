@@ -1,4 +1,4 @@
-package models.constructorForm.ObjectExternalDicitonary;
+package models.constructorForm.getObjectDicitonary;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
