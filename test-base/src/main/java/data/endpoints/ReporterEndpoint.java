@@ -24,7 +24,6 @@ public enum ReporterEndpoint {
     REPORTER_V1_MORPHER_ABBR_FIO ("app/sys/reporter/v1/morpher/abbrFIO"),
     REPORTER_V1_PDF_REGISTERED ("app/sys/reporter/v1/pdf/registeredFontFamilies"),
     REPORTER_V1_PDF_GET_NUMBER ("app/sys/reporter/v1/pdf/getNumberOfPdfPages/"),
-    REPORTER_V1_CONVERTER_FROM_TEXT ("app/sys/reporter/v1/converter/fromText/preview/"),
     V1_MORPHER_ABBR_IOF_ROM_FIO("app/sys/reporter/v1/morpher/abbrIOFFromFIO"),
     MORPHER_FIO_FROM_IOF("app/sys/reporter/v1/morpher/abbrFIOFromIOF"),
     REPORTER_V1_MATCH_PARSE_RUB_KOP("app/sys/reporter/v1/math/parseRubKop/"),

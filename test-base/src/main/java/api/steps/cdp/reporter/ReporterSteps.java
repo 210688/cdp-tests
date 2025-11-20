@@ -451,18 +451,4 @@ public class ReporterSteps {
                     .isEqualTo(expectedValue);
         });
     }
-
-    public static Response previewOfTheTextConversionResult(int httpStatusCode) {
-        return step("Превью результата конвертации текста", () -> {
-            String filePath = readStringFromFile(getDocumentValue("REPORTER_V1_CONVERTER_FROM_TEXT_REQUEST"));
-            String url = String.format("%s/", REPORTER_V1_CONVERTER_FROM_TEXT.getUrl());
-            Response response = givenServiceUser()
-                    .body(filePath)
-                    .post(url)
-                    .then()
-                    .extract().response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
 }

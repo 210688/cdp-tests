@@ -899,19 +899,5 @@ public class ReporterTests {
         Response response = ReporterSteps.getPageCountOfPdfFileFromStorage("AUTOTEST", getDocumentValue("FILE_ID_FOR_ADD_PDF_PREVIEWS"), SC_OK);
         verifyThatWeAreGettingThePageCountOfThePdfFileFromTheRepository(response, expectedResponse);
     }
-
-    @Test
-    @AllureId("24879")
-    @Owner("Gordienko")
-    @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
-    @DisplayName("Превью результата конвертации текста")
-    @Description("Проверить, что получаем превью результата конвертации текста")
-    void previewOfTheTextConversionResult() {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
-        Response response = ReporterSteps.previewOfTheTextConversionResult(SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        clearTempDirectory(TEMP_PATH);
-    }
 }
 
