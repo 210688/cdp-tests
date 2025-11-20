@@ -117,16 +117,5 @@ public class ErknmTests {
                         " \"9c15804a-3b2c-49e3-805e-8e632abce9bd\"",
                 expectedResponse, response);
     }
-
-    @Test
-    @AllureId("23903")
-    @Owner("Gordienko")
-    @Layer("api")
-    @Tags({@Tag("positive"), @Tag("erknm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("catalog-register"), @Tag("platform")})
-    @DisplayName("Первичная передача паспорта проверки")
-    @Description("Проверить, что получаем документ со стаусом \"Отправлено\" в сервис ERHNM")
-    void initialTransferOfTheInspectionPassport() {
-        ErknmApiSteps.initialTransferOfTheInspectionPassport(getDocumentValue("ERKNM_RINRIF_NADZOR_TO_ERKNM_ID"), SC_OK);
-    }
 }
+

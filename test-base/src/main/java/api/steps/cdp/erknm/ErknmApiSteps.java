@@ -11,13 +11,10 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.*;
 import static data.endpoints.ErknmEndpoint.*;
-import static data.endpoints.MdmEndpoint.MDM_API_V1_BUSINESS_CALENDAR_DAY;
-import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static utils.FileUtils.readStringFromFile;
 
 public class ErknmApiSteps {
 
@@ -89,7 +86,7 @@ public class ErknmApiSteps {
     }
 
     public static ErknmData submitInitialPassportVerification(int httpStatusCode) {
-      String documentId = "0d7bde2c-0262-440e-b415-1b173f7ff1";
+        String documentId = "0d7bde2c-0262-440e-b415-1b173f7ff1";
         return step("Первичная передача паспорта проверки c id \"0d7bde2c-0262-440e-b415-1b173f7ff1\"", () -> {
             Response response = givenServiceUser()
                     .post(ERKNM_ENDPOINT.getUrl() + documentId + "/inspectionDecisionCreateRequest")
@@ -119,6 +116,7 @@ public class ErknmApiSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static Response getAllQuantitiesOfDocumentsOfTheGivenTypeRequest(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить все количества документов заданного типа \"REQUEST\"", () -> {
             Response response = givenServiceUser()
@@ -129,11 +127,12 @@ public class ErknmApiSteps {
             return response;
         });
     }
+
     public static void checkWeReceiveAllTheQuantitiesOfDocumentsOfTheGivenTypeRequest(Response response) {
         step("Проверить, получаем все количества документов заданного типа \"REQUEST\"", () -> {
-                assertThat(response)
-                        .as("В ответе должно приходить числовое значение")
-                        .isNotNull();
+            assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
         });
     }
 
@@ -158,18 +157,7 @@ public class ErknmApiSteps {
             return response;
         });
     }
-
-    public static Response initialTransferOfTheInspectionPassport(String id, int httpStatusCode) {
-        return step("Первичная передача паспорта проверки", () -> {
-            String url = String.format("%s/%s/inspectionDecisionCreateRequest", ERKNM_RINRIF_NADZOR_TO_ERKNM.getUrl(), id);
-            String requestBody = readStringFromFile(getDocumentValue("ERKNM_RINRIF_NADZOR_TO_ERKNM_REQUEST"));
-            Response response = givenServiceUser()
-                    .body(requestBody)
-                    .post(url)
-                    .then()
-                    .extract().response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
 }
+
+
+

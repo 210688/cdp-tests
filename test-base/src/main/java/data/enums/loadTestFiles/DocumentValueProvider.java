@@ -539,6 +539,7 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
         stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_REQUEST", "filesForTests/erknm/erknm_rinrif_nadzor/request.json");
         stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_ID", "7ad976d9-41f6-430c-8678-4c11723a1e3e");
+        stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1059,6 +1060,7 @@ public class DocumentValueProvider {
         preProdValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
         preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_REQUEST", "filesForTests/erknm/erknm_rinrif_nadzor/request.json");
         preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_ID", "51eb59a9-779c-4cab-b8c2-6b79995efa5a");
+        preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
