@@ -11,10 +11,13 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.*;
 import static data.endpoints.ErknmEndpoint.*;
+import static data.endpoints.MdmEndpoint.MDM_API_V1_BUSINESS_CALENDAR_DAY;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.FileUtils.readStringFromFile;
 
 public class ErknmApiSteps {
 
@@ -149,6 +152,20 @@ public class ErknmApiSteps {
         return step("Получить документ заданного типа \"REQUEST\" по идентификатору", () -> {
             Response response = givenServiceUser()
                     .get(ERKNM_CRUD_FETCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response initialTransferOfTheInspectionPassport(String id, int httpStatusCode) {
+        return step("Первичная передача паспорта проверки", () -> {
+            String url = String.format("%s/%s/inspectionDecisionCreateRequest", ERKNM_RINRIF_NADZOR_TO_ERKNM.getUrl(), id);
+            String requestBody = readStringFromFile(getDocumentValue("ERKNM_RINRIF_NADZOR_TO_ERKNM_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
