@@ -530,6 +530,7 @@ public class DocumentValueProvider {
         stageValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/stage/response.json");
         stageValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "1fbf54ca-31db-4218-9a56-d77ebc7c6685");
         stageValues.put("FILESTORE_V2_SIGN_ID", "32222a17-b2d8-490f-acec-b26eb8f37f84");
+        stageValues.put("REPORTER_V1_CONVERTER_FROM_TEXT_REQUEST", "filesForTests/reporter/reporter_v1_converter/request.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1041,6 +1042,7 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/preprod/response.json");
         preProdValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "5056c95c-b1fb-400e-8fb7-7e98ee2bb5e0");
         preProdValues.put("FILESTORE_V2_SIGN_ID", "c698aba5-5093-4a85-87f2-f4f28a42d372");
+        preProdValues.put("REPORTER_V1_CONVERTER_FROM_TEXT_REQUEST", "filesForTests/reporter/reporter_v1_converter/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1514,6 +1516,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/prod/response.json");
         prodValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "a8312862-1957-401f-839e-69acdccee9d3");
         prodValues.put("FILESTORE_V2_SIGN_ID", "872c6831-3980-43c1-b67a-6ce9744974cb");
+        prodValues.put("REPORTER_V1_CONVERTER_FROM_TEXT_REQUEST", "filesForTests/reporter/reporter_v1_converter/request.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
