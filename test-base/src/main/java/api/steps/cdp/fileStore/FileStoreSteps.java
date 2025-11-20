@@ -1053,5 +1053,18 @@ public class FileStoreSteps {
             return response;
         });
     }
+
+    public static Response checkOneFilesEp(String fileId, String signId, String systemCode, int httpStatusCode) {
+        return step("Проверить одну ЭП файла", () -> {
+            String url = format("%s/%s/%s?systemCode=%s", FILESTORE_V2_SIGN_VERIFY.getUrl(), fileId, signId, systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
