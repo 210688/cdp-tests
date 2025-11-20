@@ -889,6 +889,20 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем фотографии пользователей (в base64)",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("23834")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Проверка по дате рабочего или выходного дня")
+    @Description("Проверить, что получаем рабочий день в ответе от сервера")
+    void checkByDateOfWorkingDayOrWeekend() {
+        String expectedResponse = "true";
+        Response response = UsersCountApiSteps.checkByDateOfWorkingDayOrWeekend("2025-11-20", SC_OK);
+        UsersCountApiSteps.checkThatWeReceiveWorkingDayInTheServersResponse(response, expectedResponse);
+    }
 }
 
 

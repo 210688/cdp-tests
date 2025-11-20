@@ -909,6 +909,28 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response checkByDateOfWorkingDayOrWeekend(String localDate, int httpStatusCode){
+        return step("Проверка по дате рабочего или выходного дня", () -> {
+            String url = String.format("%s/%s/", MDM_API_V1_BUSINESS_CALENDAR_DAY.getUrl(), localDate);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatWeReceiveWorkingDayInTheServersResponse(Response response, String expectedValue) {
+        step("Проверить, что получаем рабочий день в ответе от сервера", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должно приходит булевое значение")
+                    .isEqualTo(expectedValue);
+        });
+    }
 }
 
 
