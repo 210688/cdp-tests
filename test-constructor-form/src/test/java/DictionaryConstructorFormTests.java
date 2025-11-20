@@ -158,6 +158,7 @@ public class DictionaryConstructorFormTests {
         checkAddBooleanAttributeFromDictionary(response, 21, "Логический флаг", "BOOLEAN");
 
     }
+}
 
 /*    @Test
     @AllureId("31834")
@@ -174,13 +175,6 @@ public class DictionaryConstructorFormTests {
     @Test
     @AllureId("31836")
     void tert() {
-
-    }
-
-    @Test
-    @AllureId("31837")
-    void tert() {*/
-
-}
+}*/
 
 
