@@ -230,10 +230,53 @@ public class CreateDictionaryTests {
                         "Тестовый элемент для проверки заполнения 1",
                         "Тестовый элемент для проверки заполнения 2"),
                 2);
-        FormSetupResult resultt = setupTestDictionaryWithoutCleanup(
+        FormSetupResult linkDictId = setupTestDictionaryWithoutCleanup(
                 DICTIONARY,
                 DEFAULT_ATTRIBUTES,
                 LINK(dictionaryId)
-                );
+        );
+        DictionaryModel modelLink = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(linkDictId), modelLink, 200);
+        DictionaryModel listElementDictionaryLink = getDictionaryElements(String.valueOf(linkDictId), 200);
+        checkDictionaryContents(listElementDictionaryLink, List.of(
+                        "Тестовый элемент для проверки заполнения 1",
+                        "Тестовый элемент для проверки заполнения 2"),
+                2);
+
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @AllureId("21768")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавить связанные ячейки в связанный единичный справочник")
+    @Description("Проверить, что создается связанный единичный справочник при попытке связать ячейки в 2 справочниках")
+    void checkAddLinkedCellsToLinkedMoreDictionary() {
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        int dictionaryId = result.getDictionaryId();
+        DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
+        DictionaryModel listElementDictionary = getDictionaryElements(String.valueOf(dictionaryId), 200);
+        checkDictionaryContents(listElementDictionary, List.of(
+                        "Тестовый элемент для проверки заполнения 1",
+                        "Тестовый элемент для проверки заполнения 2"),
+                2);
+        FormSetupResult linkDictId = setupTestDictionaryWithoutCleanup(
+                DICTIONARY,
+                DEFAULT_ATTRIBUTES,
+                LINK(dictionaryId)
+        );
+        DictionaryModel modelLink = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(linkDictId), modelLink, 200);
+        DictionaryModel listElementDictionaryLink = getDictionaryElements(String.valueOf(linkDictId), 200);
+        checkDictionaryContents(listElementDictionaryLink, List.of(
+                        "Тестовый элемент для проверки заполнения 1",
+                        "Тестовый элемент для проверки заполнения 2"),
+                2);
+
     }
 }
