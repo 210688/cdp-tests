@@ -661,6 +661,7 @@ public class FileStoreTest {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Получить информацию o процессе архивирования")
     @Description("Проверить, что в получаем информацию о процессе архивирования")
+
     void getInformationAboutTheArchivingProcess() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE"));
         Response response = FileStoreSteps.getInformationAboutTheArchivingProcess(getDocumentValue

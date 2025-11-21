@@ -185,6 +185,7 @@ public class CreateDictionaryTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Обновление")
+    @AllureId("32350")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
