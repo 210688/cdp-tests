@@ -913,8 +913,10 @@ public class MdmTests {
     @DisplayName("Сдвиг даты-времени на заданное в часах и минутах рабочее время")
     @Description("Проверить, что получаем дату  только рабочего дня в ответе от сервера")
     void shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes() {
-        UsersCountApiSteps.shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes("PT1H30M",
+        String expectedResponse = "2025-11-25T16:00:00";
+        Response response = UsersCountApiSteps.shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes("PT1H30M",
                 "2025-11-25T14:30:00", SC_OK);
+        UsersCountApiSteps.checkThatWeReceiveOnlyTheDateOfTheWorkingDayInTheResponseFromTheServer(response, expectedResponse);
     }
 }
 

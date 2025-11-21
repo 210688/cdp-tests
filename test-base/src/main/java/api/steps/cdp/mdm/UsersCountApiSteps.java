@@ -945,6 +945,15 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static void checkThatWeReceiveOnlyTheDateOfTheWorkingDayInTheResponseFromTheServer(Response response, String expectedValue) {
+        step("Проверить, что получаем дату  только рабочего дня в ответе от сервера", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должна приходить дата в формате ISO")
+                    .isEqualTo(expectedValue);
+        });
+    }
 }
 
 
