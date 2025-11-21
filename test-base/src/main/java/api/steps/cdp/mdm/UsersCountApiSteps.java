@@ -931,6 +931,20 @@ public class UsersCountApiSteps {
                     .isEqualTo(expectedValue);
         });
     }
+
+    public static Response shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes(String duration, String localDateTime,
+                                                                                            int httpStatusCode){
+        return step("Сдвиг даты-времени на заданное в часах и минутах рабочее время", () -> {
+            String url = String.format("%s/%s/%s/", MDM_API_V1_BUSINESS_CALENDAR_ADD_WORK_HOURS.getUrl(), localDateTime, duration);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

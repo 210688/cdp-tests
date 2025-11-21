@@ -912,7 +912,10 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Сдвиг даты-времени на заданное в часах и минутах рабочее время")
     @Description("Проверить, что получаем дату  только рабочего дня в ответе от сервера")
-    void
+    void shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes() {
+        UsersCountApiSteps.shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes("PT1H30M",
+                "2025-11-25T14:30:00", SC_OK);
+    }
 }
 
 
