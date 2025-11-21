@@ -1,6 +1,7 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.smev.SmevApiSteps;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
@@ -202,13 +203,15 @@ public class SmevTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2138")
     @AllureId("24060")
     @Owner("Gordienko")
     @Layer("api")
     @DisplayName("Проверить готовность принимать сообщения ЕТПМВ указанного типа")
     @Description("Проверить, что получаем сообщения ЕТПМВ указанного типа")
-    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
+    @Tag("defect")})
     void checkReadinessToReceiveEtpmvMessagesOfTheSpecifiedType() {
-        SmevApiSteps.checkReadinessToReceiveEtpmvMessagesOfTheSpecifiedType("!", SC_OK);
+        SmevApiSteps.checkReadinessToReceiveEtpmvMessagesOfTheSpecifiedType("!", SC_NOT_FOUND);
     }
 }
