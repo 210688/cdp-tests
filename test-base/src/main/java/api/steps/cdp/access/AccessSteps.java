@@ -342,6 +342,32 @@ public class AccessSteps {
             return response;
         });
     }
+
+    public static Response grantAccessRightsUponRequest(String requestId, int httpStatusCode) {
+        return step("Предоставить права доступа по заявке", () -> {
+            String url = String.format("%s%s/", ACCESS_REQUEST_ASSIGN_AUTHORITY.getUrl(), requestId);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response verifyThatWeAreReceivingAccessRightsForTheRequest(String requestId, int httpStatusCode) {
+        return step("Проверить, что получаем права доступа по заявке", () -> {
+            String url = String.format("%s%s/", ACCESS_REQUEST_ASSIGN_AUTHORITY.getUrl(), requestId);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
