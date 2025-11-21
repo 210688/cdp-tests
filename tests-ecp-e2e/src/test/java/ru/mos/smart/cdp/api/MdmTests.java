@@ -903,6 +903,16 @@ public class MdmTests {
         Response response = UsersCountApiSteps.checkByDateOfWorkingDayOrWeekend("2025-11-20", SC_OK);
         UsersCountApiSteps.checkThatWeReceiveWorkingDayInTheServersResponse(response, expectedResponse);
     }
+
+    @Test
+    @AllureId("24341")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Сдвиг даты-времени на заданное в часах и минутах рабочее время")
+    @Description("Проверить, что получаем дату  только рабочего дня в ответе от сервера")
+    void
 }
 
 
