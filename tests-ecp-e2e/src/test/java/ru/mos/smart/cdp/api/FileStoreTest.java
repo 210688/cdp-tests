@@ -659,13 +659,13 @@ public class FileStoreTest {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Получить информацию процессе архивирования")
-    @Description("Проверить, что в получаем информацию процессе архивирования")
+    @DisplayName("Получить информацию процесса архивирования")
+    @Description("Проверить, что в получаем информацию процесса архивирования")
     void getInformationAboutTheArchivingProcess() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE"));
         Response response = FileStoreSteps.getInformationAboutTheArchivingProcess(getDocumentValue
                 ("FILESTORE_V1_ZIP_ZIP_PROCESS"), "AUTOTEST", SC_OK);
-        checkJsonEquality("Проверить, что в получаем информацию процессе архивирования",
+        checkJsonEquality("Проверить, что в получаем информацию процесса архивирования",
                 expectedResponse, response);
     }
 
