@@ -8,6 +8,7 @@ import models.cdp.dicts.DictionaryData;
 import org.junit.jupiter.api.*;
 import utils.testBase.CdpTestBase;
 
+import java.time.Instant;
 import java.util.Random;
 
 import static com.codeborne.selenide.Configuration.fileDownload;
@@ -121,7 +122,7 @@ public class DictTests extends CdpTestBase {
     @Description("Проверить cоздание и сохранение введенных данных в системном справочнике")
     void checkCreateSystemDictionary() {
         Random random = new Random();
-        String randomDictionary = "dict_autotest_" + random.nextInt(2000);
+        String randomDictionary = "dict_autotest_" + Instant.now().toEpochMilli() + "_" + random.nextInt(100000);
         DictionaryData dictionaryData = new DictionaryData()
                 .setNickDictionary(randomDictionary)
                 .setNameDictionary("Для создания справочника через автотест")
