@@ -13,6 +13,7 @@ import java.time.Duration;
 import java.util.Map;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
+import static com.codeborne.selenide.Condition.enabled;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getEnvironment;
@@ -104,8 +105,7 @@ public class CdpMainPage {
     }
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
     public CdpMainPage enterLatinLettersInTheFindTaskField(String value) {
-        specialInTheFieldSymbols.shouldBe(Condition.visible, Duration.ofSeconds(30))
-                .shouldBe(Condition.enabled, Duration.ofSeconds(30))
+        specialInTheFieldSymbols.shouldBe(visible, defaultTimeout())
                 .setValue(value)
                 .pressEnter();
         return this;
