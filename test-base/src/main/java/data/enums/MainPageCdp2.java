@@ -11,6 +11,7 @@ public enum MainPageCdp2 {
     NEWS("Новости"),
     MORE_NEWS("Больше новостей"),
     TASKS("Задачи"),
+    DESCRIPTION_OF_USER_REGISTRATION_TASK("В рамках задачи необходимо внести данные для прохождения регистрации и получения доступов к объектам системы"),
     REGISTER_OF_RUNNING_ACTIONS("Реестр запущенных возможностей"),
     ACTIONS("Возможности"),
     PUBLICATE_NEWS("Опубликовать новость"),

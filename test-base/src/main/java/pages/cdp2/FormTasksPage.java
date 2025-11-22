@@ -4,18 +4,18 @@ import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import utils.ValuesOfCreatedProcessFields;
+import utils.ValuesOfTasksFields;
+import utils.testBase.Cdp2TestBaseForPages;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static pages.cdp2.NavigatorPage.*;
 
-public class FormTasksPage {
-    public ValuesOfCreatedProcessFields valuesOfProcess = new ValuesOfCreatedProcessFields();
+public class FormTasksPage extends Cdp2TestBaseForPages {
     private static final SelenideElement
             sidebarButtonGovermentServiceAndFunctions = $(byText("Госуслуги и функции")),
             sidebarButtonToTasks = $x("//span[text()='Задачи']"),
@@ -23,12 +23,32 @@ public class FormTasksPage {
             filterFieldInputByDescription = $("input[placeholder='Введите описание']"),
             anyTaskInRegister = $("div.hyperlinkCell"),
             paginationButtons = $("bsc-ui-pager.grid-pager"),
-            newUserRegistrationTask = $("div[title=' Регистрация пользователя']"),
+            newUserRegistrationTask = $("div[title='Регистрация пользователя']"),
+            modalWindowOfUserRegistrationTask = $("div.modal-selector-dynamic-form"),
+            startTheTaskButton = $("div.modal-selector-dynamic-form button.btn-type-main"),
+            surnameField = $("input[placeholder='Введите фамилию']"),
+            nameField = $("input[placeholder='Введите имя']"),
+            patronymicField = $("input[placeholder='Введите отчество']"),
+            emailField = $x("//p[contains(text(), ' Электронная почта  ')]/ancestor::div[contains(@class, 'justify-content-start')]" +
+                    "//input[@placeholder='Введите значение']"),
+            jobPositionField = $x("//p[contains(text(), ' Должность  ')]/ancestor::div[contains(@class, 'justify-content-start')]" +
+                    "//input[@placeholder='Введите значение']"),
+            phoneNumberField = $x("//p[contains(text(), ' Телефон  ')]/ancestor::div[contains(@class, 'justify-content-start')]" +
+                    "//input[@placeholder='Введите значение']"),
+            innField = $x("//p[contains(text(), ' ИНН   ')]/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
+            ogrnField = $x("//span[contains(text(), 'ОГРН ')]/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
             alertMessage = $("div[role='alert']"),
+            organizationFullNameField = $("a.selector-parameters-item__value"),
+            searchOrganizationFullNameList = $("input.selector-parameters__search"),
+            //chooseOrganizationFullName = $("div[title='Правительство Москвы']"),
+            chooseOrganizationFullName = $("div[title='ООО \"Кронверк Лаб\"']"),
+            sendButton = $x("//span[text()='Отправить']"),
+            taskFormField = $("formly-field.form-container"),
             currentActiveTasksTab = $("button.trv-tabset__link_active"),
             completedTasksTab = $(byText(" Завершенные задачи ")),
             filterButton = $("button.btn-type-text"),
             titleOfTasksSection = $("h3.bs-text-ex__h3");
+
 
 
 
@@ -85,14 +105,62 @@ public class FormTasksPage {
 
     @Step("Открыть задачу 'Регистрация пользователя'")
     public FormTasksPage openRegistrationTask() {
-        //newUserRegistrationTask.shouldBe(visible).click();
+        newUserRegistrationTask.shouldBe(visible).click();
         return this;
     }
 
-    @Step("Проверка появления уведомления 'Статус вашей заявки изменился на \"На рассмотрении\"'")
-    public FormTasksPage checkAlertMessage() {
-        alertMessage.shouldHave(text("Статус вашей заявки изменился на "))
-                .shouldHave(text(" \"На рассмотрении\" "));
+    @Step("Проверка наличия модального окна о взятии задачи 'Регистрация пользователя' в работу")
+    public FormTasksPage checkExistingModalWindowUserRegistrationTask() {
+        modalWindowOfUserRegistrationTask.should(exist);
+        modalWindowOfUserRegistrationTask.shouldHave(text(valuesOfTasksFields.getNameOfUserRegistrationTask()),ofSeconds(5));
+        modalWindowOfUserRegistrationTask.shouldHave(text(valuesOfTasksFields.getDescriptionOfUserRegistrationTask()));
+        return this;
+    }
+
+    @Step("Взятие задачи в работу")
+    public FormTasksPage takeTaskToWork() {
+        startTheTaskButton.shouldHave(text("Начать")).click();
+        modalWindowOfUserRegistrationTask.shouldNot(visible);//exist?
+        return this;
+    }
+
+    @Step("Проверка автоматического заполнения полей в задаче 'Регистрация пользователя'")
+    public FormTasksPage checkAutofillFieldsInUserRegistrationTask() {
+        surnameField.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()));
+        nameField.shouldHave(text(valuesOfTasksFields.getNameOfNewUser()));
+        patronymicField.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()));
+        emailField.shouldHave(text(valuesOfTasksFields.getEmailOfNewUser()));
+        //jobPositionField.shouldHave(text(valuesOfTasksFields.getJobPositionOfNewUser()));
+        //phoneNumberField.shouldHave(text(valuesOfTasksFields.getPhoneNumberOfNewUser()));
+        return this;
+    }
+
+    @Step("Заполнение обязательных полей в задаче 'Регистрация пользователя'")
+    public FormTasksPage fillRequiredFieldsInUserRegistrationTask() {
+        jobPositionField.setValue(valuesOfTasksFields.getJobPositionOfNewUser());
+        phoneNumberField.setValue(valuesOfTasksFields.getPhoneNumberOfNewUser());
+        chooseOrganizationFromList();
+        return this;
+    }
+
+    @Step("Выбор организации из списка")
+    public FormTasksPage chooseOrganizationFromList() {
+        organizationFullNameField.click();
+        searchOrganizationFullNameList.setValue(valuesOfTasksFields.getOrganizationName()).pressEnter();
+        chooseOrganizationFullName.shouldBe(visible).click();
+        organizationFullNameField.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()));
+        taskFormField.shouldHave(text(valuesOfTasksFields.getOrganizationINN()))
+                .shouldHave(text(valuesOfTasksFields.getOrganizationOGRN()));
+        innField.setValue("33333333").pressEnter();
+        ogrnField.setValue("33333333").pressEnter();
+        taskFormField.shouldHave(text(valuesOfTasksFields.getOrganizationINN()))
+                .shouldHave(text(valuesOfTasksFields.getOrganizationOGRN()));
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Отправить'")
+    public FormTasksPage clickSendButton() {
+        sendButton.click();
         return this;
     }
 

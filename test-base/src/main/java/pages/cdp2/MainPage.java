@@ -26,6 +26,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     private static final SelenideElement
             welcomeMessage = $(".bs-text-ex"),
+            welcomeUserMessage = $("formly-field.surname"),
             informationPlate = $("h4.bs-text-ex__h4"),
             updateButton = $("button.btn-type-basic"),
             currentDateOnMainPage = $(".align-items-end"),
@@ -36,6 +37,7 @@ public class MainPage extends Cdp2TestBaseForPages {
             moreNewsButton = $(byText("Больше новостей")),
             editAppButton = $("button[title='Редактировать приложение']"),
             backToMainPageButton = $("a.logo"),
+            alertMessage = $("div[role='alert']"),
             allNewsTitle = $("h3.bs-text-ex__h3");
     private static final ElementsCollection
             mainPageBlocks = $$("h3.bs-text-ex__h3");
@@ -57,9 +59,16 @@ public class MainPage extends Cdp2TestBaseForPages {
         welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь"), ofSeconds(15));
         return this;
     }
+
     @Step("Проверить приветственное сообщение после успешной авторизации для нового пользователя")
     public MainPage checkVisibleMessageForNewTestUser() {
         welcomeMessage.shouldHave(text("Добро пожаловать!"), ofSeconds(15));
+        return this;
+    }
+
+    @Step("Проверить приветственное сообщение по истечению минуты")
+    public MainPage checkVisibleMessageAfterOneMinute() {
+        welcomeUserMessage.shouldHave(text("Добро пожаловать, Сорокпять"), ofSeconds(15));
         return this;
     }
 
@@ -87,7 +96,8 @@ public class MainPage extends Cdp2TestBaseForPages {
 
                 // После обновления проверяем снова (следующая итерация цикла)
             } else {
-                // Текста нет — успешное завершение
+                // Текста нет и появилось приветственное сообщение — успешное завершение
+                checkVisibleMessageAfterOneMinute();
                 break;
             }
 
@@ -113,6 +123,13 @@ public class MainPage extends Cdp2TestBaseForPages {
         List<String> actualTexts = elements.texts();
         List<String> expectedTexts = List.of("Главная", "Госуслуги и функции", "Информация и аналитика");
         assertThat(actualTexts).containsExactlyInAnyOrderElementsOf(expectedTexts);
+    }
+
+    @Step("Проверка появления уведомления 'Статус вашей заявки изменился на \"На рассмотрении\"'")
+    public MainPage checkAlertMessage() {
+        alertMessage.shouldHave(text("Статус вашей заявки изменился на "))
+                .shouldHave(text(" \"На рассмотрении\" "));
+        return this;
     }
 
     @Step("Проверить отображение на главной странице актуальной даты")

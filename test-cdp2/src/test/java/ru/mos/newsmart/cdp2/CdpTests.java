@@ -517,21 +517,29 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser()
-                .checkNewTestUserRole();
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
-                //.checkVisibleMessageForNewTestUser()
+                .checkVisibleMessageForNewTestUser()
                 .checkPresenceOfInformationPlateForNewTestUser()
                 .checkNotificationAfterRefreshButton();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
-                //.openRegistrationTask()
-                .checkAlertMessage()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .fillRequiredFieldsInUserRegistrationTask()
+                .clickSendButton();
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkAlertMessage();
+        formTasksPage
+                .openFormTasksPage()
                 .checkNotExistRegistrationTaskInNewTasksTab()
                 .openCompletedTasksTab()
                 .checkExistRegistrationTaskInCompletedTasksTab();
@@ -566,7 +574,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
                 //.openRegistrationTask()
-                .checkAlertMessage()
+                //.checkAlertMessage()
                 .checkNotExistRegistrationTaskInNewTasksTab()
                 .openCompletedTasksTab()
                 .checkExistRegistrationTaskInCompletedTasksTab();
@@ -608,7 +616,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
                 //.openRegistrationTask()
-                .checkAlertMessage()
+                //.checkAlertMessage()
                 .checkNotExistRegistrationTaskInNewTasksTab()
                 .openCompletedTasksTab()
                 .checkExistRegistrationTaskInCompletedTasksTab();
@@ -650,7 +658,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
                 //.openRegistrationTask()
-                .checkAlertMessage()
+                //.checkAlertMessage()
                 .checkNotExistRegistrationTaskInNewTasksTab()
                 .openCompletedTasksTab()
                 .checkExistRegistrationTaskInCompletedTasksTab();

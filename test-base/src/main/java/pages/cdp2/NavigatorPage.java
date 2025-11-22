@@ -294,6 +294,21 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         buttonConfirmDeleteElement.click();
         return this;
     }
+    @Step("Удаление роли тестового пользователя")
+    public NavigatorPage deleteTestUserRole() {
+        rolesAndUsersRegisterButton.click();
+        titleAllRoles.shouldBe(visible);
+        newUserRoles.click();
+        titleNewUserRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
+        newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
+        modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
+        deleteButtonInSelectedUserModalWindow.click();
+        //deleteButtonInRolesAndUsers.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        buttonConfirmDeleteElement.click();
+        return this;
+    }
 
     @Step("Создать папку для тестирования в корневой директории")
     public NavigatorPage createTestFolderInRootDirectory() {
@@ -749,7 +764,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                     .openDictInSearchResult(String.valueOf(DICT_REG_USER_STATES))
                     .searchAndDeleteAccountRecordFromDictRegUsersStates()
                     .checkAndDeleteDictRegUsersStatesForExistedNewUser()
-                    .closeCurrentDictTabInNavigator();
+                    .closeCurrentDictTabInNavigator()
+                    .deleteTestUserRole();
         }
         return this;
     }
