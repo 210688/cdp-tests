@@ -240,7 +240,7 @@ public class LoginTests extends CdpTestBase {
     @DisplayName("Авторизация на портале как госслужащий")
     @Description("Проверить, что авторизация как гос. служащий проходит успешно!")
     void authorizationOnThePortalAsACivilServant() {
-        LoadTestUser user = new LoadTestUser(29);
+        LoadTestUser user = new LoadTestUser(75);
         loginPage.openAutorizationPageWithGosSudir();
         loginPage.mainAuthInSudirGos(user.getLogin(), user.getPassword());
         loginSmsVerificationPage.verifyBySms(user.getPhone());
