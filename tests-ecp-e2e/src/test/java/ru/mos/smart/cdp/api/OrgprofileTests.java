@@ -110,12 +110,10 @@ public class OrgprofileTests {
     }
 
     @Test
-    @Flaky
     @AllureId("24867")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
-            @Tag("flaky")})
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     @DisplayName("Получить данные профиля организации по имени схемы \"orgprofile\"")
     @Description("Проверить, что получаем данные профиля организации по имени схемы \"orgprofile\"")
     void getOrGenerateJsonExampleBySchemaName() throws IOException {

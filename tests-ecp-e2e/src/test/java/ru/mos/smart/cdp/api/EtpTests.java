@@ -142,7 +142,6 @@ public class EtpTests {
     }
 
     @Test
-    @Flaky
     @AllureId("24261")
     @Owner("Gordienko")
     @Layer("api")
