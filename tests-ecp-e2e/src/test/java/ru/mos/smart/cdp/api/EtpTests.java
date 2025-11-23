@@ -146,8 +146,7 @@ public class EtpTests {
     @AllureId("24261")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive"),
-            @Tag("flaky")})
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
     @DisplayName("Поиск документов заданного типа \"STATUS-FOR-PGU-V61\"")
     @Description("Проверить, что получаем документ заданного типа \"STATUS-FOR-PGU-V61\"")
     void searchForDocumentsOfTheGivenTypeStatusForPguV61ByJsonNodes() throws IOException {
