@@ -134,7 +134,6 @@ public class SidebarPage {
                 .find(text(subMenuName.value()))
                 .shouldBe(visible, defaultTimeout())
                 .click();
-
         PageChecker pageChecker = new PageChecker();
         pageChecker.checkPageLoaded(pageIndex);
 

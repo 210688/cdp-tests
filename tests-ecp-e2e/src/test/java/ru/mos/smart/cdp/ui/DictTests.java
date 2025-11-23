@@ -117,7 +117,7 @@ public class DictTests extends CdpTestBase {
     @UserParameter(17)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"),
-            @Tag("onlyStageAndPreprod"), @Tag("platform"), @Tag("flaky")})
+            @Tag("onlyStageAndPreprod"), @Tag("platform")})
     @DisplayName("Создать и удалить системный справочник")
     @Description("Проверить cоздание и сохранение введенных данных в системном справочнике")
     void checkCreateSystemDictionary() {

@@ -86,7 +86,7 @@ public class DictPage {
 
     @Step("Проверить загрузку страницы справочников")
     public DictPage checkDictsPageLoad() {
-        $(".table-responsive").shouldBe(Condition.visible, Duration.ofSeconds(30));
+        $(".table-responsive").shouldBe(visible, defaultTimeout());
         return this;
     }
 
@@ -289,7 +289,7 @@ public class DictPage {
 
     @Step("Проверить создание справочника:")
     public DictPage checkSaveDictionary(String dictionary, String nameDictionary, String systemName, String status, String type) {
-        searchDictCode.val(dictionary).shouldBe(Condition.visible, Duration.ofSeconds(30));
+        searchDictCode.val(dictionary).shouldBe(visible, defaultTimeout());
         listDictsInTable.shouldHave(texts(dictionary, nameDictionary, systemName, status, type, " ", " "));
         return this;
     }

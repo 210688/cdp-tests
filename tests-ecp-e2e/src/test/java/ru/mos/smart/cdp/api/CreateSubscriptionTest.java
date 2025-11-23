@@ -27,7 +27,7 @@ public class CreateSubscriptionTest {
     @Layer("api")
     @OnPreprodAndStageOnly
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
-            @Tag("onlyStageAndPreprod"), @Tag("flaky")})
+            @Tag("onlyStageAndPreprod")})
     @DisplayName("Создать объект подписки по json-объекту")
     @Description("Проверить, что создаётся объект подписки \"Прием решений из агр\" по json-объекту")
     void createCheckAndDeleteSubscription() {

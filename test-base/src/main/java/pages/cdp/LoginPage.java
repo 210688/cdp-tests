@@ -144,7 +144,7 @@ public class LoginPage {
 
     @Step("Проверить отображение логотипа 'Правительство Москвы' на главной странице")
     public static void logoMainPageShouldVisible() {
-        sidebarSystemName.should(visible, longestTimeout());
+        sidebarSystemName.should(visible, defaultTimeout());
 
     }
 
