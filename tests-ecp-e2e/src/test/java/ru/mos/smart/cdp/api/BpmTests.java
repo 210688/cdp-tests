@@ -127,8 +127,7 @@ public class BpmTests {
     @AllureId("23872")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"),
-            @Tag("flaky")})
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Обновить список разрешенных префиксов БП из МДМ")
     @Description("Проверить, что обновляется список разрешенных префиксов БП из МДМ")
     void updateListOfAllowedBpPrefixesFromMdm() throws IOException {
