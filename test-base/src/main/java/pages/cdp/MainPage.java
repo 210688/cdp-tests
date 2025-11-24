@@ -108,9 +108,9 @@ public class MainPage {
 
     @Step("Проверить отображение реестра в блоке Избранные реестры на главной странице")
     public void checkRegistersMainPage() {
-        $("#sidebar_system-name").click();
+        $("#sidebar_system-name").should(visible, uiTimeout()).click();
         //$(".cell-text-ellipsis.hyperlinkCell").should(visible);
-        $("div[title='Адресный реестр']").should(visible, uiTimeout());
+        $("div[title='Адресный реестр']").should(visible, longTimeout());
     }
 
     @Step("Проверить отображение блока Новости")
