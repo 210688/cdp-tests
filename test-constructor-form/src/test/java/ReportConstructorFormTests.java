@@ -158,6 +158,12 @@ public class ReportConstructorFormTests {
         addFiltersAnd(dictId, saveDictionaryId, 200);
     }
 
+
+
+
+
+
+
 /*    @Test
     @Epic("SMART")
     @Feature("LCS")

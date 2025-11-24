@@ -49,6 +49,7 @@ public class DocumentValueProviderCF {
         preprodCdpV2Values.put("VALIDATE_SCHEMA_CHANGE_REPORT", "filesForTests/constructor_form/preprod/report_change_schema.json");
         preprodCdpV2Values.put("NUMBERING", "filesForTests/constructor_form/numbering/returnOrHidingNumber.json");
         preprodCdpV2Values.put("ADD_FILTERS_AND", "filesForTests/constructor_form/report/preprod/addFiltersAnd.json");
+        preprodCdpV2Values.put("ADD_FILTERS_AND", "filesForTests/constructor_form/report/preprod/addFiltersAnd.json");
         documentValuesMap.put("PREPRODCDPV2", preprodCdpV2Values);
 
         Map<String, String> prodCdpV2Values = new HashMap<>();

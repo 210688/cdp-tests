@@ -82,6 +82,29 @@ public class ShablonObjectSteps {
                 });
     }
 
+    public static void createObjectIndicator(String indicatorId, int httpStatusCode) {
+        step(format("Создать модель показателя c indicatorId=%s", indicatorId),
+                () -> {
+                    try {
+                        String url = META_OBJECT_ENDPOINT.getUrlWithValue(indicatorId);
+                        String template = readStringFromFile(getDocumentValueCF("MODEL_EXTERNAL_DICTIONARY_SHABLON"));
+                        String filledJson = template
+                                .replace("{{dictId}}", indicatorId);
+                        new ObjectMapper().readTree(filledJson);
+                        Response response = givenServiceUserCdpV2()
+                                .body(filledJson)
+                                .post(url)
+                                .then()
+                                .extract()
+                                .response();
+                        checkStatusCode(response.statusCode(), httpStatusCode);
+                        return response;
+                    } catch (IOException e) {
+                        throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+                    }
+                });
+    }
+
 
     public static Response createModelDictionaryFromAttribute(String dictId, String code, int httpStatusCode) {
         return step(format("Создать модель тестового справочника c dictId=%s, добавленными атрибутами", dictId),

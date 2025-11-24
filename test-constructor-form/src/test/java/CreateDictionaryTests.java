@@ -3,11 +3,16 @@ import helpers.constructorForm.DataFactory;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.builders.CellPayloadBuilder;
+import models.constructorForm.FileUploadResult;
 import models.constructorForm.FormSetupResult;
 import models.constructorForm.ObjectDto;
 import models.constructorForm.TestElementData;
 import models.constructorForm.update.ObjectFormResponse;
+import models.dictionary.CellPayload;
 import models.dictionary.DictionaryModel;
+import models.dictionary.FileStructura.PivotInstanceDataDto;
+import models.dictionary.FileUploadDto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -15,6 +20,7 @@ import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
 import utils.constructorFormUtils.AttributeUtils;
 
+import java.io.File;
 import java.util.Collections;
 import java.util.List;
 
@@ -27,7 +33,11 @@ import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
+import static steps.DynamicFileValidator.validateFileUploadResponse;
+import static steps.FileStorageValidator.loadFileInDictionaryCell;
+import static steps.FileStorageValidator.validateUploadResponse;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
+import static utils.RandomUtils.createNewRandomFile;
 import static utils.constructorFormUtils.AttributeUtils.*;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
@@ -257,6 +267,57 @@ public class CreateDictionaryTests {
     @DisplayName("Добавить связанные ячейки в связанный единичный справочник")
     @Description("Проверить, что создается связанный единичный справочник при попытке связать ячейки в 2 справочниках")
     void checkAddLinkedCellsToLinkedMoreDictionary() {
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        int dictionaryId = result.getDictionaryId();
+        DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
+        DictionaryModel listElementDictionary = getDictionaryElements(String.valueOf(dictionaryId), 200);
+        checkDictionaryContents(listElementDictionary, List.of(
+                        "Тестовый элемент для проверки заполнения 1",
+                        "Тестовый элемент для проверки заполнения 2"),
+                2);
+        FormSetupResult linkDictId = setupTestDictionaryWithoutCleanup(
+                DICTIONARY,
+                DEFAULT_ATTRIBUTES,
+                LINK(dictionaryId)
+        );
+        DictionaryModel modelLink = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(linkDictId), modelLink, 200);
+        DictionaryModel listElementDictionaryLink = getDictionaryElements(String.valueOf(linkDictId), 200);
+        checkDictionaryContents(listElementDictionaryLink, List.of(
+                        "Тестовый элемент для проверки заполнения 1",
+                        "Тестовый элемент для проверки заполнения 2"),
+                2);
+
+    }
+
+    @Test
+    @AllureId("21855")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("Загрузка файла в справочник")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Загрузить файл с расширением .xml в справочник")
+    @Description("Проверить, что можно загрузить файл c расширение xml в ячейку справочника")
+    void createAndAddFileToCellDictionaryForFormatXml(FormRegistry formRegistry) {
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        int dictionaryId = result.getDictionaryId();
+
+        FormSetupResult result = setupTestDictionaryWithCleanup(
+                formRegistry,
+                DICTIONARY,
+                DEFAULT_ATTRIBUTES,
+                LINK(dictionaryId));
+        int dictionaryId = result.getDictionaryId();
+
+        //DictionaryModel model = result.getDictionaryModel();
+        String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
+
+    }
+
+    void checkAddLinkedCellsToLinkedDictionary() {
         FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
