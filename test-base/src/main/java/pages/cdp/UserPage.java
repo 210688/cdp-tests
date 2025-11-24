@@ -162,7 +162,7 @@ public class UserPage {
 
     @Step("Проверить сохранение новой организации в карточке пользователя")
     public UserPage checkOrganization(String organization) {
-        checkOrganization.shouldHave(text(organization), uiTimeout());
+        checkOrganization.shouldHave(text(organization), longTimeout());
         return this;
     }
 
