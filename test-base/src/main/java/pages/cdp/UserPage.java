@@ -401,7 +401,7 @@ public class UserPage {
     @Step("Проверить случайный пароль при авторизации")
     public void checkRandomPasswordDuringLogin(String newPassword) {
         open(getWebSecureUrl());
-        $("#modalLogin").shouldBe(visible, uiTimeout()).click();
+        $(".title_login").click();
         $("#username").setValue("test_generate");
         $("#password").setValue(newPassword).shouldBe(visible, uiTimeout());
     }
