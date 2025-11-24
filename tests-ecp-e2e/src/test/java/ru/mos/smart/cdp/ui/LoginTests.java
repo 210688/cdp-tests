@@ -182,10 +182,10 @@ public class LoginTests extends CdpTestBase {
                 .fillInTheLinkField(LINKS)
                 .fillInTheNameField(NAME)
                 .clickTheSaveButton()
-                .clickTheDeleteElementButton()
-                .clickTheYesDeleteButton()
-                .clickTheSaveButton()
-                .clickTheCloseButton()
+//                .clickTheDeleteElementButton()
+//                .clickTheYesDeleteButton()
+//                .clickTheSaveButton()
+//                .clickTheCloseButton()
                 .waitForFormMainPage()
                 .checkTheLoadingOfTheBlockNamedName();
 

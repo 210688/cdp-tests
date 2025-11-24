@@ -393,7 +393,6 @@ public class UserPage {
 
     @Step("Проверить, что cлучайный пароль сохранился")
     public UserPage checkThaThePasswordHasBeenSaved(String newPassword) {
-      //  sleep(5000);
         lettersInThePasswordField.setValue(newPassword);
         savePasswordButton.shouldBe(visible, defaultTimeout()).click();
         return this;
@@ -401,18 +400,16 @@ public class UserPage {
 
     @Step("Проверить случайный пароль при авторизации")
     public void checkRandomPasswordDuringLogin(String newPassword) {
-        sleep(15000);
         open(getWebSecureUrl());
-        $(".login-page__login").click();
+        $("#modalLogin").shouldBe(visible, uiTimeout()).click();
         $("#username").setValue("test_generate");
-        $("#password").setValue(newPassword).shouldBe(visible, defaultTimeout());
+        $("#password").setValue(newPassword).shouldBe(visible, uiTimeout());
     }
 
     @Step("Нажать выйти в приложении")
     public UserPage clickExitInTheApplication() {
-        sleep(5000);
-        $("#sidebar_system-name").should(enabled).click();
-        exit.should(enabled).click();
+        $("#sidebar_system-name").should(enabled).shouldBe(visible, longTimeout()).click();
+        exit.should(enabled).shouldBe(visible, longTimeout()).click();
         return this;
     }
 
