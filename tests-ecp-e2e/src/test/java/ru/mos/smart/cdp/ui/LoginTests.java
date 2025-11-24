@@ -257,7 +257,7 @@ public class LoginTests extends CdpTestBase {
     @DisplayName("Функции Back-channel Logout для внутреннего контура")
     @Description("Проверить функцию Back-channel Logout для внутреннего контура")
     void backchannelLogoutFunctionsForInnerLoop() {
-        LoadTestUser user = new LoadTestUser(29);
+        LoadTestUser user = new LoadTestUser(75);
         loginPage.openAutorizationPageWithGosSudir();
         loginPage.mainAuthInSudirGos(user.getLogin(), user.getPassword());
         loginSmsVerificationPage.verifyBySms(user.getPhone());
