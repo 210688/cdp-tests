@@ -234,7 +234,7 @@ public class ReporterTests {
     @AllureId("20297")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Конвертация документа Word (Html, Rtf) с сохранением результатов")
     @Description("Проверить, что происходит конвертация документа Word (Html, Rtf) с сохранением результатов")
     void checkCreationWordAndSavingResults() {
@@ -404,7 +404,7 @@ public class ReporterTests {
     @AllureId("20272")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     void checkCreateAddPdfPageNumberOrLabelFile() {
@@ -680,7 +680,7 @@ public class ReporterTests {
     @AllureId("24878")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Конвертация текста с сохранением результатов")
     @Description("Проверить, что происходит конвертация текста с сохранением результатов")
     void checkCreationTextAndSavingResults() {
