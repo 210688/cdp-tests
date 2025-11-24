@@ -112,11 +112,33 @@ public class AssertionUtils {
             });
         }
 
-        public static <T> void checkJsonBlockEqualityFilterKey(
+
+        public static <T> void checkJsonBlockEqualityAttributes(
+
                 String stepDescription, T expectedBlock, T actualArray, String filterKey, String filterValue) {
             step(stepDescription, () -> {
                 JsonNode expectedJsonBlock = convertToJsonNode(expectedBlock);
                 JsonNode actualJsonArray = convertToJsonNode(actualArray);
+
+
+                // Проверяем, что actualJsonArray - это массив и не пустой
+                if (!actualJsonArray.isArray() || actualJsonArray.size() == 0) {
+                    throw new IllegalArgumentException("Входной actualArray должен быть непустым массивом");
+                }
+
+                // Извлекаем первый объект из массива
+                JsonNode firstObject = actualJsonArray.get(0);
+                if (!firstObject.isObject()) {
+                    throw new IllegalArgumentException("Первый элемент массива actualArray должен быть объектом");
+                }
+
+                // Извлекаем массив "attributes" из первого объекта
+                JsonNode actualAttributesArray = firstObject.get("attributes");
+                if (actualAttributesArray == null || !actualAttributesArray.isArray()) {
+                    throw new IllegalArgumentException("В первом объекте массива отсутствует массив 'attributes'");
+                }
+
+                // Сравниваем найденный объект с ожидаемым
 
                 JsonNode filteredBlock;
                 if (expectedJsonBlock.has("catalogEntryId")) {
@@ -133,14 +155,13 @@ public class AssertionUtils {
                         throw new IllegalArgumentException("Attribute not found for id: " + attributeId + " in catalogEntryId: " + catalogEntryId);
                     }
                 } else {
-                    filteredBlock = findJsonObjectByKey(actualJsonArray, filterKey, filterValue);
-                }
+                    filteredBlock = findJsonObjectByKey(actualJsonArray, filterKey, filterValue);               }
+
 
                 assertThat(filteredBlock.toString())
                         .isEqualToIgnoringWhitespace(expectedJsonBlock.toString());
             });
         }
-
 
         private static <T> JsonNode convertToJsonNode(T object) throws JsonProcessingException {
             if (object instanceof String) {
