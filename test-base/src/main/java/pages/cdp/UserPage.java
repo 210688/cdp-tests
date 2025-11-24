@@ -96,13 +96,13 @@ public class UserPage {
 
     @Step("Нажать кнопку поиска пользователя")
     public UserPage buttonSearchUser() {
-        searchUserButton.click();
+        searchUserButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Проверить загрузку списка пользователей")
     public UserPage checkLoadUserList() {
-        userListTable.shouldHave(sizeGreaterThanOrEqual(1));
+        userListTable.shouldHave(sizeGreaterThanOrEqual(1), defaultTimeout());
         attachScreenshot("Список пользователей");
         return this;
     }
@@ -155,8 +155,7 @@ public class UserPage {
 
     @Step("Нажать на кнопку сохранить")
     public UserPage saveProfileUser() {
-        sleep(5000);
-        saveButtonProfile.click();
+        saveButtonProfile.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
