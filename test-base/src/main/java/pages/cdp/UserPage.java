@@ -84,13 +84,13 @@ public class UserPage {
 
     @Step("Проверить загрузку страницы Пользователи")
     public UserPage checkLoadUserPage() {
-        checkUserSearchField.shouldBe(visible);
+        checkUserSearchField.shouldBe(visible, defaultTimeout());
         return this;
     }
 
     @Step("Выполнить поиск пользователя с именем {login}")
     public UserPage searchUser(String login) {
-        searchUser.val(login).shouldBe(visible, defaultTimeout()).pressEnter();
+        searchUser.val(login).shouldBe(visible, uiTimeout()).pressEnter();
         return this;
     }
 
@@ -102,7 +102,7 @@ public class UserPage {
 
     @Step("Проверить загрузку списка пользователей")
     public UserPage checkLoadUserList() {
-        userListTable.shouldHave(sizeGreaterThanOrEqual(1), defaultTimeout());
+        userListTable.shouldHave(sizeGreaterThanOrEqual(1), uiTimeout());
         attachScreenshot("Список пользователей");
         return this;
     }
@@ -393,9 +393,9 @@ public class UserPage {
 
     @Step("Проверить, что cлучайный пароль сохранился")
     public UserPage checkThaThePasswordHasBeenSaved(String newPassword) {
-        sleep(5000);
+      //  sleep(5000);
         lettersInThePasswordField.setValue(newPassword);
-        savePasswordButton.click();
+        savePasswordButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
