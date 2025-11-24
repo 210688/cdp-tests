@@ -160,13 +160,12 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("21311")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(18)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
-    @Tag("platform"), @Tag("flaky")})
+    @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Установить флаг удаления системному справочнику")
     @Description("Проверить, что системному справочнику устанавливается статус 'Удален'. Сам справочник не удаляется")
