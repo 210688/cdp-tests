@@ -500,7 +500,7 @@ public class CatalogsTest {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"), @Tag("positive"),
-            @Tag("platform"), @Tag("flaky")})
+            @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Структура JSON по типу документа \"PUBLISH\"")
     @Description("Проверить структуру JSON-ответа для документа типа \"PUBLISH\"")
