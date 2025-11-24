@@ -667,7 +667,7 @@ public class FileStoreTest {
     @AllureId("24323")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Получить информацию процессе архивирования")
     @Description("Проверить, что в получаем информацию процессе архивирования")
     void getInformationAboutTheArchivingProcess() throws IOException {

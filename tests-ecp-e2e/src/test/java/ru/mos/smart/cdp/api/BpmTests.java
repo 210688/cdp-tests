@@ -76,7 +76,7 @@ public class BpmTests {
     @DisplayName("Получить актуальную версию сервера BPM-приложения")
     @Description("Проверить, что приходит в ответе актуальная версия BPM-приложения")
     void getTheBpmApplicationServerVersion() {
-        String expectedResponse = "5.0.8";
+        String expectedResponse = "5.0.10";
         Response response = BpmApiSteps.getTheBpmApplicationServerVersion(SC_OK);
         BpmApiSteps.checkThatTheResponseContainsTheCurrentVersionOfTheBpmApplication(response, expectedResponse);
     }
