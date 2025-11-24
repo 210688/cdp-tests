@@ -351,7 +351,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_USERS_USER_ORG_LOGIN_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_org/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=БСА Лужники,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
-        stageValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "1a50eecf-5c30-47eb-8ca0-d6fd4d685fb3");
+        stageValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "cf50f867-6c39-45ed-aa48-62d5d2073462");
         stageValues.put("RNIP_REQUEST_POOL_UPDATE_REQUEST", "filesForTests/rnip/request-poolUpdate/request-poolUpdate.json");
         stageValues.put("RNIP_REQUEST_POOL_UPDATE_RESPONSE", "filesForTests/rnip/request-poolUpdate/responseBody.json");
         stageValues.put("RNIP_DISCOUNT_TYPE_RESPONSE", "filesForTests/rnip/rnip-discount-type/response.json");
