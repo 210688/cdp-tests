@@ -1082,11 +1082,12 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2145")
     @AllureId("24676")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-            @Tag("positive"), @Tag("platform")})
+            @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить типизированные данные каталога по его коду и источнику данных")
     @Description("Проверить, что получаем типизированные данные каталога по его коду \"1001\" и источнику данных \"EHD\"")
     void getTypedDataOfCatalogByItsCodeAndDataSource() throws IOException {
