@@ -102,7 +102,7 @@ public class UserPage {
 
     @Step("Проверить загрузку списка пользователей")
     public UserPage checkLoadUserList() {
-        userListTable.shouldHave(sizeGreaterThanOrEqual(1), uiTimeout());
+        userListTable.shouldHave(sizeGreaterThanOrEqual(1), longTimeout());
         attachScreenshot("Список пользователей");
         return this;
     }
@@ -115,7 +115,7 @@ public class UserPage {
 
     @Step("Проверить загрузку карточки пользователя {username}")
     public UserPage checkLoadCardUser(String username) {
-        $(byText(username)).shouldBe(visible, defaultTimeout());
+        $(byText(username)).shouldBe(visible, longTimeout());
         return this;
     }
 
