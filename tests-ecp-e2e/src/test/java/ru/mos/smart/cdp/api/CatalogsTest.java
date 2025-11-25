@@ -956,8 +956,12 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID_RESPONSE"));
         Response response = CatalogSteps.getTemporaryCatalogDataByPublicationDocumentIdAndPublicationStatus(getDocumentValue
                 ("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID"), "TRUE", SC_OK);
-        checkJsonEquality("Проверить, что получаем данные временного каталога по ид документа публикации и" +
-                " статусам публикации", expectedResponse, response);
+        checkJsonBlockEqualityAttributes("Проверить, что получаем данные временного каталога по ид документа публикации и" +
+                        " статусам публикации",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_ID"));
     }
 
     @Test
@@ -1063,7 +1067,6 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных" +
                 " идентификаторов объектов", expectedResponse, response);
     }
-
     @Test
     @AllureId("24147")
     @Owner("Gordienko")
@@ -1095,15 +1098,13 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_DATA_RESPONSE"));
         Response response = CatalogSteps.getTypedDataOfCatalogByItsCodeAndDataSource(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_CATALOG_CODE"),
                 "1", "16", getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_SOURCE_CODE"), SC_OK);
-        checkJsonBlockEqualityFilterKey("Проверить, что получаем типизированные данные каталога по его коду" +
+        checkJsonBlockEqualityAttributes("Проверить, что получаем типизированные данные каталога по его коду" +
                         " \"1001\" и источнику данных \"EHD\"",
                 expectedResponse,
                 response,
                 "id",
                 getDocumentValue("CATALOGS_DATA_CATALOG_DATA_ID"));
-
     }
-
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2146")

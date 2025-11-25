@@ -667,14 +667,14 @@ public class FileStoreTest {
     @AllureId("24323")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
-    @DisplayName("Получить информацию процессе архивирования")
-    @Description("Проверить, что в получаем информацию процессе архивирования")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить информацию o процессе архивирования")
+    @Description("Проверить, что в получаем информацию о процессе архивирования")
     void getInformationAboutTheArchivingProcess() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE"));
         Response response = FileStoreSteps.getInformationAboutTheArchivingProcess(getDocumentValue
                 ("FILESTORE_V1_ZIP_ZIP_PROCESS"), "AUTOTEST", SC_OK);
-        checkJsonEquality("Проверить, что в получаем информацию процессе архивирования",
+        checkJsonEquality("Проверить, что в получаем информацию о процессе архивирования",
                 expectedResponse, response);
     }
 
@@ -735,6 +735,36 @@ public class FileStoreTest {
         Response response = FileStoreSteps.getFile(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
         fileDownloadManager.downloadAndValidateFile(response);
         clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("24318")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить ЭП файла")
+    @Description("Проверить, что в получаем ЭП файла")
+            void getFilesEp() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        Response response = FileStoreSteps.getFilesEp(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
+                getDocumentValue("FILESTORE_V2_SIGN_ID"), "AUTOTEST", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("24321")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Проверить одну ЭП файла")
+    @Description("Проверить, что в получаем только одну ЭП файла")
+    void checkOneFilesEp() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_SIGN_VERIFY_RESPONSE"));
+        Response response = FileStoreSteps.checkOneFilesEp(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
+                getDocumentValue("FILESTORE_V2_SIGN_ID"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что в получаем только одну ЭП файла",
+                expectedResponse, response);
     }
 
     @Test
