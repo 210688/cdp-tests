@@ -1105,11 +1105,12 @@ public class CatalogsTest {
 
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2146")
     @AllureId("24677")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-            @Tag("positive"), @Tag("platform")})
+            @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить типизированные данные каталога по ид глобальных идентификаторов записей")
     @Description("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов записей")
     void getTypedDirectoryDataByGlobalEntryIdentifiers() throws IOException {
