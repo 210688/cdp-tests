@@ -17,6 +17,7 @@ import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.step;
 import static java.time.Duration.ofSeconds;
@@ -152,8 +153,8 @@ public class MainPage {
     @Step("Проверить доступность всплывающего окна с сообщением Пользователь не имеет прав Read на объект репозитория" +
             " с идентификатором 201")
     public void checkMessageErrorMainPage() {
-        $(byText("Пользователь не имеет прав Read на объект репозитория с идентификатором 456."))
-                .shouldHave(text("Пользователь не имеет прав Read на объект репозитория с идентификатором 456."));
+        $(byText(getDocumentValue("MAIN_PAGE_ID")))
+                .shouldHave(text(getDocumentValue("MAIN_PAGE_ID")));
     }
 
     @Step("Проверить отображение блока  Быстрые ссылки")
