@@ -74,7 +74,7 @@ public class DictTests {
         String name = dictionaryHelper.generateRandomName();
         String system = "TEST";
         String group = "";
-        String dictName = "autotest_dictionary_editing";
+        String dictName = "autotest_editing";
         dictionaryHelper.createElementDict(code, name, system, group, SC_BAD_REQUEST);
         DictionaryAttributes[] dictionaryItems = dictionaryHelper.getDictionaryItems(dictName);
         checkAttributeRequiredError(dictionaryItems, group);
