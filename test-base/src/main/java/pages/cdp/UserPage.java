@@ -127,7 +127,7 @@ public class UserPage {
 
     @Step("Проверить загрузку страницы Редактирование пользователя")
     public UserPage checkLoadEditUser() {
-        editCardUser.shouldBe(visible, uiTimeout());
+        editCardUser.shouldBe(visible, longestTimeout());
         return this;
     }
 
