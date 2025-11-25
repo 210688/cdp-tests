@@ -526,7 +526,7 @@ public class ReporterTests {
     @AllureId("26668")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Вставить Html в документ Word (Html, Rtf) и записать результат в хранилище")
     @Description("Проверить, что создаётся файл с добавленной записью и происходит запись результата в хранилище")
     void checkResultAddHtmlToWordFile() {
