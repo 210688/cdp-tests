@@ -774,12 +774,12 @@ public class CatalogsTest {
     }
 
     @Test
-    @Flaky
+    @Defect("https://itpm.mos.ru/browse/CDP-2141")
     @AllureId("24802")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Получить json-пример по имени схемы")
     @Description("Проверить, что получаем json-пример по имени схемы")
@@ -1061,23 +1061,23 @@ public class CatalogsTest {
                 " идентификаторов объектов", expectedResponse, response);
     }
 
-        @Test
-        @AllureId("24147")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-                @Tag("positive"), @Tag("platform")})
-        @DisplayName("Получить текущее количество записей каталогов")
-        @Description("Проверить, что получаем текущее количество записей каталогов с данными реестров информации")
-        void getTheCurrentNumberOfDirectoryEntries () throws IOException {
-            String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_RESPONSE"));
-            Response response = CatalogSteps.getTheCurrentNumberOfDirectoryEntries(SC_OK);
-            checkJsonBlockEquality("Проверить, что получаем текущее количество записей каталогов с данными реестров информации",
-                    expectedResponse,
-                    response,
-                    "sourceId",
-                    getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_ID"));
-        }
+    @Test
+    @AllureId("24147")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Получить текущее количество записей каталогов")
+    @Description("Проверить, что получаем текущее количество записей каталогов с данными реестров информации")
+    void getTheCurrentNumberOfDirectoryEntries() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_RESPONSE"));
+        Response response = CatalogSteps.getTheCurrentNumberOfDirectoryEntries(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем текущее количество записей каталогов с данными реестров информации",
+                expectedResponse,
+                response,
+                "sourceId",
+                getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_ID"));
+    }
 
     @Test
     @AllureId("24676")
