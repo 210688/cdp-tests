@@ -239,11 +239,12 @@ public class BpmTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2144")
     @AllureId("23858")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить ключи форм пользовательских задач БП по идентификатору")
     @Description("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору")
     void getKeysfBpUserTaskFormsById() throws IOException {
