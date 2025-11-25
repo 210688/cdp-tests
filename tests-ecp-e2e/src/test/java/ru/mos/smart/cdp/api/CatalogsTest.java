@@ -496,11 +496,12 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2147")
     @AllureId("24862")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"), @Tag("positive"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Структура JSON по типу документа \"PUBLISH\"")
     @Description("Проверить структуру JSON-ответа для документа типа \"PUBLISH\"")
