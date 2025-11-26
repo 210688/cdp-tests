@@ -174,7 +174,7 @@ public class SmevTests {
     }
 
     @Test
-    @Defect("")
+    @Defect("https://itpm.mos.ru/browse/CDP-2150")
     @AllureId("24485")
     @Owner("Gordienko")
     @Layer("api")
