@@ -121,7 +121,7 @@ public class UserPage {
 
     @Step("Нажать на кнопку Редактировать сведения")
     public UserPage buttonEditProfileUser() {
-        editProfileUser.click();
+        editProfileUser.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
