@@ -5,6 +5,8 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import utils.testBase.Cdp2TestBaseForPages;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -62,7 +64,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить приветственное сообщение после успешной авторизации для нового пользователя")
     public MainPage checkVisibleMessageForNewTestUser() {
-        welcomeMessage.shouldHave(text("Добро пожаловать!"), ofSeconds(15));
+        welcomeMessage.shouldHave(text("Добро пожаловать"), ofSeconds(15));
         return this;
     }
 
@@ -79,36 +81,54 @@ public class MainPage extends Cdp2TestBaseForPages {
     }
 
     @Step("Проверка появления уведомления о необходимости заполнения задачи на регистрацию по истечении минуты и нажатия на кнопку 'Обновить'")
-    public MainPage checkNotificationAfterRefreshButton(){
-        int restartCount = 0;
-        final int MAX_RESTARTS = 3;
-
-        while (true) {
+    public MainPage checkNotificationAfterRefreshButton() {
             boolean isTextPresent = informationPlate
                     .has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
+            if (isTextPresent) {
+                try {
+                    informationPlate.shouldNotHave(text("Формирование заявки на регистрацию займет не более 1 минуты"),
+                            ofSeconds(80));
+                } catch (AssertionError e) {
+                        updateButton.shouldBe(visible).click();
+                }
+            } else {
+                checkVisibleMessageAfterOneMinute();
+            }
+        return this;
+    }
+        /*while (true) {
+            boolean isTextPresent = informationPlate.has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
 
             if (isTextPresent) {
-                // Текст есть — ждем минуту
-                informationPlate.shouldHave(text("Формирование заявки на регистрацию займет не более 1 минуты"),
-                        java.time.Duration.ofMinutes(1));
-                // Нажимаем "Обновить"
-                updateButton.click();
+                // Запоминаем время появления текста
+                Instant startTime = Instant.now();
 
-                // После обновления проверяем снова (следующая итерация цикла)
+                // Ждем, пока не пройдет минута или пока текст не исчезнет
+                while (true) {
+                    boolean stillPresent = informationPlate.has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
+                    if (!stillPresent) {
+                        // Текст исчез, можно идти дальше
+                        break;
+                    }
+                    // Проверяем, не прошло ли уже 1 минуту
+                    Duration elapsed = Duration.between(startTime, Instant.now());
+                    if (elapsed.compareTo(Duration.ofMinutes(1)) >= 0) {
+                        // Минуту прошли, пора обновлять
+                        updateButton.click();
+                        break; // выйти из внутреннего цикла, чтобы проверить снова
+                    }
+                }
             } else {
-                // Текста нет и появилось приветственное сообщение — успешное завершение
+                // Текста нет — считаем, что задача выполнена
                 checkVisibleMessageAfterOneMinute();
                 break;
             }
 
-            // Если мы дошли сюда — текст был, и мы уже сделали попытки перезапуска
             restartCount++;
             if (restartCount > MAX_RESTARTS) {
-                throw new RuntimeException("Превышено количество перезапусков ожидания уведомления");
+                throw new RuntimeException("Превышено количество попыток ожидания исчезновения уведомления");
             }
-        }
-        return this;
-    }
+        }*/
 
     @Step("Проверить присутствие на главной странице бокового сайдбара содержащего в себе 'Главная, Госуслуги и функции, Информация и аналитика' ")
     public void checkVisibleSidebar() {

@@ -298,8 +298,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage deleteTestUserRole() {
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
-        newUserRoles.click();
-        titleNewUserRoles.shouldBe(visible);
+        //newUserRoles.click();
+        //titleNewUserRoles.shouldBe(visible);
         searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
         tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
         newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
@@ -307,6 +307,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         deleteButtonInSelectedUserModalWindow.click();
         //deleteButtonInRolesAndUsers.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
         buttonConfirmDeleteElement.click();
+        modalWindowOfSelectedUser.shouldNotBe(visible);
         return this;
     }
 

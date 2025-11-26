@@ -543,6 +543,17 @@ public class CdpTests extends Cdp2TestBase {
                 .checkNotExistRegistrationTaskInNewTasksTab()
                 .openCompletedTasksTab()
                 .checkExistRegistrationTaskInCompletedTasksTab();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
     }
 
     @Test
