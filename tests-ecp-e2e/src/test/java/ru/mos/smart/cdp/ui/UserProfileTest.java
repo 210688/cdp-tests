@@ -55,12 +55,12 @@ public class UserProfileTest extends CdpTestBase {
 
     @Test
     @AllureId("19946")
-    @Comment("Посмотреть в сторону апи")
+    @Comment("Посмотреть в сторону апи, не стабильный тест")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(58)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("flaky")})
     @OnPreprodAndStageOnly
     @DisplayName("Переместить пользователя в другую организацию через редактирование")
     @Description("Проверить, что происходит осуществление перевода пользователя в другую организацию, " +
