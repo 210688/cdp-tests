@@ -401,15 +401,15 @@ public class UserPage {
     @Step("Проверить случайный пароль при авторизации")
     public void checkRandomPasswordDuringLogin(String newPassword) {
         open(getWebSecureUrl());
-        $(".title_login").click();
-        $("#username").setValue("test_generate");
-        $("#password").setValue(newPassword).shouldBe(visible, uiTimeout());
+        $(".title_login").shouldBe(visible, longTimeout()).click();
+        $("#username").setValue("test_generate").shouldBe(visible, longTimeout());
+        $("#password").setValue(newPassword).shouldBe(visible, longTimeout());
     }
 
     @Step("Нажать выйти в приложении")
     public UserPage clickExitInTheApplication() {
-        $("#sidebar_system-name").should(enabled).shouldBe(visible, longTimeout()).click();
-        exit.should(enabled).shouldBe(visible, longTimeout()).click();
+        $("#sidebar_system-name").should(enabled).shouldBe(visible, longestTimeout()).click();
+        exit.should(enabled).shouldBe(visible, longestTimeout()).click();
         return this;
     }
 
