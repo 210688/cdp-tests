@@ -529,6 +529,8 @@ public class DocumentValueProvider {
         stageValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST", "filesForTests/bpm/bpm_bp_defenitions_query/request/stage/request.json");
         stageValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/stage/response.json");
         stageValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "1fbf54ca-31db-4218-9a56-d77ebc7c6685");
+        stageValues.put("FILESTORE_V2_SIGN_ID", "32222a17-b2d8-490f-acec-b26eb8f37f84");
+        stageValues.put("FILESTORE_V2_SIGN_VERIFY_RESPONSE", "filesForTests/filestore/filestore_v2_sign_verify/stage/response.json");
         stageValues.put("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE", "filesForTests/mail/mail_crud_fetch_page_num/stage/response.json");
         stageValues.put("MAIL_CRUD_FIND_PAGE_NUM_ID", "00031c37-96ba-4760-a415-8663997a64cc");
         stageValues.put("ORGPROFILE_CRUD_FETCH_ID_PAGE_NUM_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_page_nam/stage/response.json");
@@ -540,6 +542,7 @@ public class DocumentValueProvider {
         stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_REQUEST", "filesForTests/erknm/erknm_rinrif_nadzor/request.json");
         stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_ID", "7ad976d9-41f6-430c-8678-4c11723a1e3e");
         stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/stage/response.json");
+        stageValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "4bf638ea-c0d6-40b8-ba08-e49728460aa9");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1050,6 +1053,8 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST", "filesForTests/bpm/bpm_bp_defenitions_query/request/preprod/request.json");
         preProdValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/preprod/response.json");
         preProdValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "5056c95c-b1fb-400e-8fb7-7e98ee2bb5e0");
+        preProdValues.put("FILESTORE_V2_SIGN_ID", "c698aba5-5093-4a85-87f2-f4f28a42d372");
+        preProdValues.put("FILESTORE_V2_SIGN_VERIFY_RESPONSE", "filesForTests/filestore/filestore_v2_sign_verify/preprod/response.json");
         preProdValues.put("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE", "filesForTests/mail/mail_crud_fetch_page_num/preprod/response.json");
         preProdValues.put("MAIL_CRUD_FIND_PAGE_NUM_ID", "0001445d-9e33-4a46-8243-3a7a878c44ab");
         preProdValues.put("ORGPROFILE_CRUD_FETCH_ID_PAGE_NUM_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_page_nam/preprod/response.json");
@@ -1061,6 +1066,9 @@ public class DocumentValueProvider {
         preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_REQUEST", "filesForTests/erknm/erknm_rinrif_nadzor/request.json");
         preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_ID", "51eb59a9-779c-4cab-b8c2-6b79995efa5a");
         preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/preprod/response.json");
+
+        preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "9b8ab797-7aca-4134-8728-1f68cf18c689");
+
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1478,7 +1486,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_DEFINITIONS_USER_TASKS_RESPONSE", "filesForTests/bpm/bpm_definitions_user_tasks/prod/response.json");
         prodValues.put("BPM_DEFINITIONS_INFO_REQUEST", "filesForTests/bpm/bpm_defenitions_info/request/prod/request.json");
         prodValues.put("BPM_DEFINITIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_defenitions_info/response/prod/response.json");
-        prodValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS", "16b0aca2-1cd9-4fe0-81f2-7985f5fc93b1");
+        prodValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS", "f90f0e80-3045-4abc-be4d-2781114ae0b6");
         prodValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE", "filesForTests/filestore/filestore_v1_zip_zip_process/prod/response.json");
         prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/response.json");
         prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
@@ -1533,6 +1541,8 @@ public class DocumentValueProvider {
         prodValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST", "filesForTests/bpm/bpm_bp_defenitions_query/request/prod/request.json");
         prodValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/prod/response.json");
         prodValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "a8312862-1957-401f-839e-69acdccee9d3");
+        prodValues.put("FILESTORE_V2_SIGN_ID", "872c6831-3980-43c1-b67a-6ce9744974cb");
+        prodValues.put("FILESTORE_V2_SIGN_VERIFY_RESPONSE", "filesForTests/filestore/filestore_v2_sign_verify/prod/response.json");
         prodValues.put("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE", "filesForTests/mail/mail_crud_fetch_page_num/prod/response.json");
         prodValues.put("MAIL_CRUD_FIND_PAGE_NUM_ID", "00004506-a4c9-4bae-820a-ba86eb9bd4fa");
         prodValues.put("ORGPROFILE_CRUD_FETCH_ID_PAGE_NUM_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_page_nam/prod/response.json");
@@ -1541,6 +1551,7 @@ public class DocumentValueProvider {
         prodValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/prod/response.json");
         prodValues.put("SMEV_REQUESTS_FIND_ID", "ccc72319-af4c-4e41-915f-35fd413cd5cd");
         prodValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
+        prodValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "8203538a-dd2b-4b4f-a22d-73b659e2c049");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

@@ -10,6 +10,7 @@ public enum AccessEndpoint {
     ACCESS_LOG_DOC_ID("app/sys/access/log/"),
     ACCESS_LOG_ROW("app/sys/access/log/row/"),
     ACCESS_CRUD_FETCH("app/sys/access/crud/fetch/"),
+    ACCESS_REQUEST_ASSIGN_AUTHORITY("app/sys/access/request/assignAuthority/"),
     ACCESS_CRUD_FETCH_ID("app/sys/access/crud/fetch/"),
     ACCESS_CRUD_COUNT("app/sys/access/crud/count/"),
     ACCESS_CRUD_FIND("app/sys/access/crud/find/"),
