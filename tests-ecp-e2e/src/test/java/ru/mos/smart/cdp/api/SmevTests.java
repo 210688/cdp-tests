@@ -174,12 +174,14 @@ public class SmevTests {
     }
 
     @Test
+    @Defect("")
     @AllureId("24485")
     @Owner("Gordienko")
     @Layer("api")
     @DisplayName("Постраничный поиск запросов БР с фильтром")
     @Description("Проверить, что получаем постраничный поиск запросов БР с фильтром")
-    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
+            @Tag("defect")})
     void pageByPageSearchOfBrQueriesWithFilter() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_RESPONSE"));
         Response response = SmevApiSteps.pageByPageSearchOfBrQueriesWithFilter("0", "10", "requestDate,desc", SC_OK);
