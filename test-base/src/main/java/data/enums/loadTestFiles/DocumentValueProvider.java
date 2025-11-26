@@ -460,7 +460,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_NSI_DICT_REQUEST", "filesForTests/mdm/mdm_api_nsi_dict/request/stage/request.json");
         stageValues.put("MDM_API_V1_NSI_DICT_RESPONSE", "filesForTests/mdm/mdm_api_nsi_dict/response/stage/response.json");
         stageValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:2:162657");
-        stageValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_form_keys/response.json");
+        stageValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/stage/response.json");
         stageValues.put("BPM_BP_DEFINITIONS_LAST_VERSION_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_last_version/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_BY_ID", "bc83f805-4f89-40cc-bdad-2e4ebfd30393");
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_BY_RESPONSE", "filesForTests/filestore/filestore_v2_folder_by_response/stage/response.json");

@@ -315,7 +315,8 @@ public class AddressesTests {
     @AllureId("24988")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором")
     @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором")
     void getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameId() throws IOException {
