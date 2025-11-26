@@ -1549,7 +1549,7 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "8203538a-dd2b-4b4f-a22d-73b659e2c049");
         prodValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 185.");
-        prodValues.put("VERSION_DATA", "5.0.10");
+        prodValues.put("VERSION_DATA", "5.0.8");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
