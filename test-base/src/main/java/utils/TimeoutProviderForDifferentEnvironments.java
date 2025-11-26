@@ -44,8 +44,9 @@ public class TimeoutProviderForDifferentEnvironments {
      * @return 120 сек для PROD, 90 сек для остальных.
      */
     public static Duration longTimeout() {
-        return Duration.ofSeconds((IS_PROD || IS_PROD_CDP2) ? 120 : 60);
+        return Duration.ofSeconds((IS_PROD || IS_PROD_CDP2) ? 120 : 90);
     }
+
 
     public static Duration  longestTimeout() {
         return Duration.ofSeconds((IS_PROD || IS_PROD_CDP2) ? 280 : 60);

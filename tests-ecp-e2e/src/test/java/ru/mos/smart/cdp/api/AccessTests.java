@@ -18,7 +18,7 @@ import java.io.IOException;
 
 import static api.steps.cdp.access.AccessSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
@@ -313,6 +313,19 @@ public class AccessTests {
                 response,
                 "folderId",
                 getDocumentValue("ACCESS_FOLDER_ID"));
+    }
+
+    @Test
+    @AllureId("24627")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Предоставить права доступа по заявке")
+    @Description("Проверить, что получаем права доступа по заявке")
+    void grantAccessRightsUponRequest() {
+        AccessSteps.grantAccessRightsUponRequest(getDocumentValue("ACCESS_LOG_ID_DOC"), SC_OK);
+        AccessSteps.verifyThatWeAreReceivingAccessRightsForTheRequest("ACCESS_LOG_ID", SC_NOT_FOUND);
     }
 }
 
