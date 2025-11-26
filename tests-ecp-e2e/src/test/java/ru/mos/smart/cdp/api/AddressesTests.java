@@ -298,7 +298,8 @@ public class AddressesTests {
     @AllureId("24979")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"BUILDING\"")
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"BUILDING\"")
     void getLogRecordsOfDocumentVirtualEntityOfCertainTypeBuilding() throws IOException {
