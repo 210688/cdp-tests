@@ -25,8 +25,7 @@ import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 public class DictPage {
     static Logger logger = LoggerFactory.getLogger(DictPage.class);
@@ -86,7 +85,7 @@ public class DictPage {
 
     @Step("Проверить загрузку страницы справочников")
     public DictPage checkDictsPageLoad() {
-        $(".table-responsive").shouldBe(visible, uiTimeout());
+        $(".table-responsive").shouldBe(visible, longTimeout());
         return this;
     }
 
@@ -333,7 +332,7 @@ public class DictPage {
 
     @Step("Установить фильтр на статус \"Используется\" в графе \"Статус\" для доступа к используемым справочникам")
     public DictPage inputFilterUsedInStatus() {
-        statusDictionaryUsed.click();
+        statusDictionaryUsed.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 

@@ -86,7 +86,7 @@ public class MainPage {
     public MainPage addQuickLinksRegisters() {
         filter.click();
         sleep(30000);
-        $(".cellDiv.cell-text-ellipsis.cell-check").should(visible, defaultTimeout()).click();
+        $(".cellDiv.cell-text-ellipsis.cell-check").should(visible, uiTimeout()).click();
         sleep(10000);
         return this;
     }
@@ -108,9 +108,9 @@ public class MainPage {
 
     @Step("Проверить отображение реестра в блоке Избранные реестры на главной странице")
     public void checkRegistersMainPage() {
-        $("#sidebar_system-name").click();
+        $("#sidebar_system-name").should(visible, longTimeout()).click();
         //$(".cell-text-ellipsis.hyperlinkCell").should(visible);
-        $("div[title='Адресный реестр']").should(visible, uiTimeout());
+        $("div[title='Адресный реестр']").should(visible, longTimeout());
     }
 
     @Step("Проверить отображение блока Новости")

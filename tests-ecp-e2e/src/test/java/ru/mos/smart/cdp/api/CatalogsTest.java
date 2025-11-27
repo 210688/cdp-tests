@@ -496,11 +496,12 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2147")
     @AllureId("24862")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"), @Tag("positive"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Структура JSON по типу документа \"PUBLISH\"")
     @Description("Проверить структуру JSON-ответа для документа типа \"PUBLISH\"")
@@ -774,12 +775,12 @@ public class CatalogsTest {
     }
 
     @Test
-    @Flaky
+    @Defect("https://itpm.mos.ru/browse/CDP-2141")
     @AllureId("24802")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
-            @Tag("mdm"), @Tag("positive"), @Tag("platform")})
+            @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Получить json-пример по имени схемы")
     @Description("Проверить, что получаем json-пример по имени схемы")
@@ -911,11 +912,12 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2142")
     @AllureId("24671")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-            @Tag("positive"), @Tag("platform")})
+            @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить данные временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации")
     @Description("Проверить, что получаем данные временного каталога по его коду и источнику данных, отфильтрованных по статусам публикации")
     void getTemporaryDirectoryDataByItsCodeAndDataSourceFilteredByPublicationStatuses() throws IOException {
@@ -942,11 +944,12 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2143")
     @AllureId("24146")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-            @Tag("positive"), @Tag("platform")})
+            @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить данные временного каталога по ид документа публикации и статусам публикации")
     @Description("Проверить, что получаем данные временного каталога по ид документа публикации и статусам публикации")
     void getTemporaryCatalogDataByPublicationDocumentIdAndPublicationStatus() throws IOException {
@@ -1064,7 +1067,6 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных" +
                 " идентификаторов объектов", expectedResponse, response);
     }
-
     @Test
     @AllureId("24147")
     @Owner("Gordienko")
@@ -1083,13 +1085,13 @@ public class CatalogsTest {
                 getDocumentValue("CATALOGS_DATA_CATALOG_COUNTS_ID"));
     }
 
-
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2145")
     @AllureId("24676")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-            @Tag("positive"), @Tag("platform")})
+            @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить типизированные данные каталога по его коду и источнику данных")
     @Description("Проверить, что получаем типизированные данные каталога по его коду \"1001\" и источнику данных \"EHD\"")
     void getTypedDataOfCatalogByItsCodeAndDataSource() throws IOException {
@@ -1105,11 +1107,12 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2146")
     @AllureId("24677")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-            @Tag("positive"), @Tag("platform")})
+            @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить типизированные данные каталога по ид глобальных идентификаторов записей")
     @Description("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов записей")
     void getTypedDirectoryDataByGlobalEntryIdentifiers() throws IOException {

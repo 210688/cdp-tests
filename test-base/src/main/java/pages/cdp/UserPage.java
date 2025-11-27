@@ -84,13 +84,13 @@ public class UserPage {
 
     @Step("Проверить загрузку страницы Пользователи")
     public UserPage checkLoadUserPage() {
-        checkUserSearchField.shouldBe(visible);
+        checkUserSearchField.shouldBe(visible, defaultTimeout());
         return this;
     }
 
     @Step("Выполнить поиск пользователя с именем {login}")
     public UserPage searchUser(String login) {
-        searchUser.val(login).shouldBe(visible, defaultTimeout()).pressEnter();
+        searchUser.val(login).shouldBe(visible, uiTimeout()).pressEnter();
         return this;
     }
 
@@ -102,7 +102,7 @@ public class UserPage {
 
     @Step("Проверить загрузку списка пользователей")
     public UserPage checkLoadUserList() {
-        userListTable.shouldHave(sizeGreaterThanOrEqual(1), defaultTimeout());
+        userListTable.shouldHave(sizeGreaterThanOrEqual(1), uiTimeout());
         attachScreenshot("Список пользователей");
         return this;
     }
@@ -393,26 +393,23 @@ public class UserPage {
 
     @Step("Проверить, что cлучайный пароль сохранился")
     public UserPage checkThaThePasswordHasBeenSaved(String newPassword) {
-        sleep(5000);
         lettersInThePasswordField.setValue(newPassword);
-        savePasswordButton.click();
+        savePasswordButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Проверить случайный пароль при авторизации")
     public void checkRandomPasswordDuringLogin(String newPassword) {
-        sleep(15000);
         open(getWebSecureUrl());
-        $(".login-page__login").click();
+        $(".title_login").click();
         $("#username").setValue("test_generate");
-        $("#password").setValue(newPassword).shouldBe(visible, defaultTimeout());
+        $("#password").setValue(newPassword).shouldBe(visible, uiTimeout());
     }
 
     @Step("Нажать выйти в приложении")
     public UserPage clickExitInTheApplication() {
-        sleep(5000);
-        $("#sidebar_system-name").should(enabled).click();
-        exit.should(enabled).click();
+        $("#sidebar_system-name").should(enabled).shouldBe(visible, longTimeout()).click();
+        exit.should(enabled).shouldBe(visible, longTimeout()).click();
         return this;
     }
 

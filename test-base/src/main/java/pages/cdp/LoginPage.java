@@ -135,7 +135,7 @@ public class LoginPage {
 
     @Step("Нажать кнопку \"войти\" на странице входа по логину и паролю")
     public static void clickEnter() {
-        submitButton.shouldBe(visible, longestTimeout()).click();
+        submitButton.shouldBe(visible).click();
         if (!checkErrorMessageDisplay()) {
             sidebarSystemName.shouldBe(visible, longestTimeout());
 

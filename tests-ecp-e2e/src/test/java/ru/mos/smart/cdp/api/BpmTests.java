@@ -76,7 +76,7 @@ public class BpmTests {
     @DisplayName("Получить актуальную версию сервера BPM-приложения")
     @Description("Проверить, что приходит в ответе актуальная версия BPM-приложения")
     void getTheBpmApplicationServerVersion() {
-        String expectedResponse = "5.0.8";
+        String expectedResponse = "5.0.10";
         Response response = BpmApiSteps.getTheBpmApplicationServerVersion(SC_OK);
         BpmApiSteps.checkThatTheResponseContainsTheCurrentVersionOfTheBpmApplication(response, expectedResponse);
     }
@@ -239,11 +239,12 @@ public class BpmTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2144")
     @AllureId("23858")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить ключи форм пользовательских задач БП по идентификатору")
     @Description("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору")
     void getKeysfBpUserTaskFormsById() throws IOException {
