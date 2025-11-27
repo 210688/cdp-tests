@@ -954,6 +954,29 @@ public class UsersCountApiSteps {
                     .isEqualTo(expectedValue);
         });
     }
+
+    public static Response shiftingTheDateAndTimeBySpecifiedNumberOfWorkingDays(String localDateTime, String shiftDays,
+                                                                                            int httpStatusCode){
+        return step("Сдвиг даты-времени на заданное количество рабочих дней", () -> {
+            String url = String.format("%s/%s/%s/", MDM_API_V1_BUSINESS_CALENDAR_ADD_WORK_DAYS.getUrl(), localDateTime, shiftDays);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatWeGetTheDateTimeForTheSpecifiedNumberOfWorkingDays(Response response, String expectedValue) {
+        step("Проверить, что получаем дату-времени на заданное количество рабочих дней", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должна приходить дата в формате ISO")
+                    .isEqualTo(expectedValue);
+        });
+    }
 }
 
 
