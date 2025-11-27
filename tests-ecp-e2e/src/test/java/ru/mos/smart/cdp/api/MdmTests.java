@@ -941,7 +941,9 @@ public class MdmTests {
     @DisplayName("Смещение основной ТЗ системы (+03:00)")
     @Description("Проверить, что получаем часовой пояс основной системы (+03:00)")
     void shiftOfTheMainSystemSpecification() {
-        UsersCountApiSteps.shiftOfTheMainSystemSpecification(SC_OK);
+        String expectedResponse = "+03:00";
+        Response response = UsersCountApiSteps.shiftOfTheMainSystemSpecification(SC_OK);
+        UsersCountApiSteps.checkThatWeAreReceivingTheTimeZoneOfTheMainSystem(response, expectedResponse);
     }
 }
 

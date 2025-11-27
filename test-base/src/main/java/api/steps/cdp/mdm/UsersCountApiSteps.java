@@ -990,6 +990,15 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static void checkThatWeAreReceivingTheTimeZoneOfTheMainSystem(Response response, String expectedValue) {
+        step("Проверить, что получаем часовой пояс основной системы (+03:00)", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должен приходить часовой пояс")
+                    .isEqualTo(expectedValue);
+        });
+    }
 }
 
 
