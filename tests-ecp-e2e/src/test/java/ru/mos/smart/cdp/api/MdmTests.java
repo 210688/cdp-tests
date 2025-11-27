@@ -888,6 +888,19 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем фотографии пользователей (в base64)",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("23980")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Сдвиг даты-времени на заданное количество рабочих дней или заданное в часах и минутах рабочее время")
+    @Description("Проверить, что получаем дата-время в формате ISO_LOCAL_DATE_TIME")
+    void shiftingTheDateTimeBySpecifiedNumberOfWorkingDaysOrSpecifiedWorkingTimeInHoursAndMinutes() {
+        UsersCountApiSteps.shiftingTheDateTimeBySpecifiedNumberOfWorkingDaysOrSpecifiedWorkingTimeInHoursAndMinutes
+                ("PT2H30M45S", "2025-11-27T10:15:30", SC_OK);
+    }
 }
 
 

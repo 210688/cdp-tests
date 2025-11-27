@@ -909,6 +909,20 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response shiftingTheDateTimeBySpecifiedNumberOfWorkingDaysOrSpecifiedWorkingTimeInHoursAndMinutes
+            (String duration, String localDateTime, int httpStatusCode){
+        return step("Сдвиг даты-времени на заданное количество рабочих дней или заданное в часах и минутах рабочее время", () -> {
+            String url = String.format("%s%s", MDM_API_V1_BUSINENESS_CALENDAR.getUrl() + localDateTime, duration);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
