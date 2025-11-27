@@ -923,6 +923,15 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static void checkThatWeReceiveDateTimeFormat(Response response, String expectedValue) {
+        step("Проверить, что получаем дата-время в формате ISO_LOCAL_DATE_TIME", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должна приходить дата-время в формате ISO_LOCAL_DATE_TIME")
+                    .isEqualTo(expectedValue);
+        });
+    }
 }
 
 
