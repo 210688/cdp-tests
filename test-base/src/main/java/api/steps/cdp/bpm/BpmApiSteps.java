@@ -457,4 +457,19 @@ public class BpmApiSteps {
             return response;
         });
     }
+
+    public static Response checkingBpInstanceVersionsByArrayOfIdentifiers(int httpStatusCode) {
+        return step("Проверка версий инстансов БП по массиву идентификаторов", () -> {
+            String url = String.format("%s?suppressErrors=true", BPM_DEFINITIONS_CHECK_BP_VERSION.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
