@@ -14,6 +14,7 @@ public enum SmevEndpoint {
     SMEV_REQUESTS_ORG_PROFILES("smev/requests/orgProfiles/"),
     SMEV_REQUESTS_STATUS("smev/requests/"),
     SMEV_REQUEST_TYPES("smev/requestTypes/"),
+    SMEV_MGETPMV_MESSAGE("smev/mqetpmv/message/ping?messageType="),
     SMEV_REQUESTS_FIND("smev/requests/find/"),
     SMEV_REQUESTS("smev/requests/");
 

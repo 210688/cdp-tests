@@ -144,10 +144,11 @@ public class DictionaryConstructorFormTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить атрибуты файл и булин в тестовый справочник")
-    @Description("Проверить, что атрибуты добавлены в тестовый справочник")
+    @DisplayName("Добавить атрибуты 'FILE' и 'BOOLEAN' в тестовый справочник")
+    @Description("Проверить, что атрибуты 'FILE' и 'BOOLEAN' добавлены в тестовый справочник")
     void addFileAndBulletAttributes(FormRegistry formRegistry) {
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(
+        FormSetupResult result = setupTestDictionaryWithCleanup(
+                formRegistry,
                 DICTIONARY,
                 DEFAULT_ATTRIBUTES,
                 FILE,
