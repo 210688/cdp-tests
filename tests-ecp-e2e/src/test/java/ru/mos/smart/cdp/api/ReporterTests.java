@@ -186,7 +186,6 @@ public class ReporterTests {
     }
 
     @Test
-    @Flaky
     @AllureId("20274")
     @Owner("Soldatov")
     @Layer("api")

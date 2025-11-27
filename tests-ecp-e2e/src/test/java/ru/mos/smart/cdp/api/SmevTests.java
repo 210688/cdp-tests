@@ -76,13 +76,14 @@ public class SmevTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2149")
     @AllureId("24484")
     @Owner("Gordienko")
     @Layer("api")
     @DisplayName("Постраничный поиск запросов БР")
     @Description("Проверить, что приходят ответе документы из базового регистра")
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
-            @Tag("flaky")})
+            @Tag("defect")})
     void pageByPageSearchOfBrQueries() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_PAGE_RESPONSE"));
         Response response = SmevApiSteps.pageByPageSearchOfBrQueries("10", "10", "requestDate,desc", SC_OK);
@@ -173,12 +174,14 @@ public class SmevTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2150")
     @AllureId("24485")
     @Owner("Gordienko")
     @Layer("api")
     @DisplayName("Постраничный поиск запросов БР с фильтром")
     @Description("Проверить, что получаем постраничный поиск запросов БР с фильтром")
-    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
+            @Tag("defect")})
     void pageByPageSearchOfBrQueriesWithFilter() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_RESPONSE"));
         Response response = SmevApiSteps.pageByPageSearchOfBrQueriesWithFilter("0", "10", "requestDate,desc", SC_OK);

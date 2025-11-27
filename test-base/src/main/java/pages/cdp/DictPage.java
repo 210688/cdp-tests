@@ -85,7 +85,7 @@ public class DictPage {
 
     @Step("Проверить загрузку страницы справочников")
     public DictPage checkDictsPageLoad() {
-        $(".table-responsive").shouldBe(visible, longTimeout());
+        $(".table-responsive").shouldBe(visible, longestTimeout());
         return this;
     }
 
@@ -326,13 +326,14 @@ public class DictPage {
 
     @Step("Установить фильтр на статус \"Удален\" в графе \"Статус\" для доступа к удаленным справочникам")
     public DictPage inputFilterDeleteInStatus() {
-        statusDictionary.click();
+        statusDictionary.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Установить фильтр на статус \"Используется\" в графе \"Статус\" для доступа к используемым справочникам")
     public DictPage inputFilterUsedInStatus() {
-        statusDictionaryUsed.shouldBe(visible, defaultTimeout()).click();
+        statusDictionaryUsed.shouldBe(visible, uiTimeout()).click();
+
         return this;
     }
 

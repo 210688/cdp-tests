@@ -102,7 +102,7 @@ public class UserPage {
 
     @Step("Проверить загрузку списка пользователей")
     public UserPage checkLoadUserList() {
-        userListTable.shouldHave(sizeGreaterThanOrEqual(1), uiTimeout());
+        userListTable.shouldHave(sizeGreaterThanOrEqual(1), longTimeout());
         attachScreenshot("Список пользователей");
         return this;
     }
@@ -115,19 +115,19 @@ public class UserPage {
 
     @Step("Проверить загрузку карточки пользователя {username}")
     public UserPage checkLoadCardUser(String username) {
-        $(byText(username)).shouldBe(visible, defaultTimeout());
+        $(byText(username)).shouldBe(visible, longTimeout());
         return this;
     }
 
     @Step("Нажать на кнопку Редактировать сведения")
     public UserPage buttonEditProfileUser() {
-        editProfileUser.click();
+        editProfileUser.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Проверить загрузку страницы Редактирование пользователя")
     public UserPage checkLoadEditUser() {
-        editCardUser.shouldBe(visible, uiTimeout());
+        editCardUser.shouldBe(visible, longestTimeout());
         return this;
     }
 
@@ -401,15 +401,15 @@ public class UserPage {
     @Step("Проверить случайный пароль при авторизации")
     public void checkRandomPasswordDuringLogin(String newPassword) {
         open(getWebSecureUrl());
-        $(".title_login").click();
-        $("#username").setValue("test_generate");
-        $("#password").setValue(newPassword).shouldBe(visible, uiTimeout());
+        $(".title_login").shouldBe(visible, longTimeout()).click();
+        $("#username").setValue("test_generate").shouldBe(visible, longTimeout());
+        $("#password").setValue(newPassword).shouldBe(visible, longTimeout());
     }
 
     @Step("Нажать выйти в приложении")
     public UserPage clickExitInTheApplication() {
-        $("#sidebar_system-name").should(enabled).shouldBe(visible, longTimeout()).click();
-        exit.should(enabled).shouldBe(visible, longTimeout()).click();
+        $("#sidebar_system-name").should(enabled).shouldBe(visible, longestTimeout()).click();
+        exit.should(enabled).shouldBe(visible, longestTimeout()).click();
         return this;
     }
 

@@ -460,7 +460,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_NSI_DICT_REQUEST", "filesForTests/mdm/mdm_api_nsi_dict/request/stage/request.json");
         stageValues.put("MDM_API_V1_NSI_DICT_RESPONSE", "filesForTests/mdm/mdm_api_nsi_dict/response/stage/response.json");
         stageValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:2:162657");
-        stageValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_form_keys/response.json");
+        stageValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/stage/response.json");
         stageValues.put("BPM_BP_DEFINITIONS_LAST_VERSION_RESPONSE", "filesForTests/bpm/bpm_bp_definitions_last_version/stage/response.json");
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_BY_ID", "bc83f805-4f89-40cc-bdad-2e4ebfd30393");
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_BY_RESPONSE", "filesForTests/filestore/filestore_v2_folder_by_response/stage/response.json");
@@ -543,6 +543,8 @@ public class DocumentValueProvider {
         stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_ID", "7ad976d9-41f6-430c-8678-4c11723a1e3e");
         stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/stage/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "4bf638ea-c0d6-40b8-ba08-e49728460aa9");
+        stageValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 456.");
+        stageValues.put("VERSION_DATA", "5.0.10");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1066,9 +1068,9 @@ public class DocumentValueProvider {
         preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_REQUEST", "filesForTests/erknm/erknm_rinrif_nadzor/request.json");
         preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_ID", "51eb59a9-779c-4cab-b8c2-6b79995efa5a");
         preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/preprod/response.json");
-
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "9b8ab797-7aca-4134-8728-1f68cf18c689");
-
+        preProdValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 201.");
+        preProdValues.put("VERSION_DATA", "5.0.8");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1552,6 +1554,8 @@ public class DocumentValueProvider {
         prodValues.put("SMEV_REQUESTS_FIND_ID", "ccc72319-af4c-4e41-915f-35fd413cd5cd");
         prodValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "8203538a-dd2b-4b4f-a22d-73b659e2c049");
+        prodValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 185.");
+        prodValues.put("VERSION_DATA", "5.0.8");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
