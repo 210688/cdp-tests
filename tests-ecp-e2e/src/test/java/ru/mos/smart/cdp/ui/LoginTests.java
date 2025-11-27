@@ -71,7 +71,7 @@ public class LoginTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(76)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
-            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform"), @Tag("flaky")})
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
     @DisplayName("Авторизоваться на портале с отсутствием любых прав на портале")
     @Description("Проверить, что при авторизации если пользователь не имеет  любые права, " +
             "то появляется сообщение -  \"Пользователь не имеет прав Read на объект репозитория с идентификатором 201\"")
@@ -240,7 +240,7 @@ public class LoginTests extends CdpTestBase {
     @DisplayName("Авторизация на портале как госслужащий")
     @Description("Проверить, что авторизация как гос. служащий проходит успешно!")
     void authorizationOnThePortalAsACivilServant() {
-        LoadTestUser user = new LoadTestUser(29);
+        LoadTestUser user = new LoadTestUser(75);
         loginPage.openAutorizationPageWithGosSudir();
         loginPage.mainAuthInSudirGos(user.getLogin(), user.getPassword());
         loginSmsVerificationPage.verifyBySms(user.getPhone());
@@ -257,7 +257,7 @@ public class LoginTests extends CdpTestBase {
     @DisplayName("Функции Back-channel Logout для внутреннего контура")
     @Description("Проверить функцию Back-channel Logout для внутреннего контура")
     void backchannelLogoutFunctionsForInnerLoop() {
-        LoadTestUser user = new LoadTestUser(29);
+        LoadTestUser user = new LoadTestUser(75);
         loginPage.openAutorizationPageWithGosSudir();
         loginPage.mainAuthInSudirGos(user.getLogin(), user.getPassword());
         loginSmsVerificationPage.verifyBySms(user.getPhone());

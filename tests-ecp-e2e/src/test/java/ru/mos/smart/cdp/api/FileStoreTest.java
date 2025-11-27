@@ -18,6 +18,7 @@ import utils.FileDownloadManager;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import static api.steps.cdp.fileStore.CheckFilesAttributes.checkAttributesFileInFolder;
 import static api.steps.cdp.fileStore.CheckFilesAttributes.checkFileNames;
@@ -32,6 +33,7 @@ import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static java.util.Collections.singletonList;
 import static org.apache.http.HttpStatus.*;
+import static org.awaitility.Awaitility.await;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
 import static utils.RandomUtils.*;
@@ -94,15 +96,22 @@ public class FileStoreTest {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
         String fullFileId = getFileId(filesResponse);
+        System.out.println("Полученный полный ID файла: " + fullFileId);
         String trimmedFileId = getTrimmedFileId(fullFileId);
+        System.out.println("Обрезанный ID файла: " + trimmedFileId);
         FilesInfoWrapperResponse fileAttributes = findFileForParameters(defaultFolder);
+        System.out.println("Ответ findFiles: " + filesResponse);
+        System.out.println("Найденные файлы: " + fileAttributes);
+        System.out.println("Файлы в ответе findFiles: " + fileAttributes.getFiles());
         checkAttributesFileInFolder(fileAttributes,
                 fullFileId,
                 NEW_FILE_RANDOM_NUMBER + ".docx",
                 EXPECTED_FILE_SIZE);
         removeFileFromFolder(trimmedFileId);
         clearTempDirectory(TEMP_PATH);
+
     }
+
 
     @Test
     @AllureId("20268")

@@ -1,5 +1,6 @@
 package pages.cdp;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import data.enums.Dicts;
@@ -161,7 +162,7 @@ public class DictPage {
     public DictPage checkSearchDict(Dicts dictName) {
         listSystemDict
                 .findBy(text((dictName.getName())))
-                .shouldBe(visible);
+                .shouldBe(visible, defaultTimeout());
         return this;
     }
 
@@ -222,7 +223,7 @@ public class DictPage {
 
     @Step("Нажать на кнопку \"Сохранить\"")
     public DictPage saveButton() {
-        $(".btn-primary").click();
+        $(".btn-primary").shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
@@ -288,7 +289,7 @@ public class DictPage {
 
     @Step("Проверить создание справочника:")
     public DictPage checkSaveDictionary(String dictionary, String nameDictionary, String systemName, String status, String type) {
-        searchDictCode.val(dictionary);
+        searchDictCode.val(dictionary).shouldBe(visible, uiTimeout());
         listDictsInTable.shouldHave(texts(dictionary, nameDictionary, systemName, status, type, " ", " "));
         return this;
     }

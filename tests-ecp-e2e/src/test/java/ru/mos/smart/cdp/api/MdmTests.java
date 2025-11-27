@@ -588,12 +588,11 @@ public class MdmTests {
     }
 
     @Test
-    @Flaky
     @AllureId("23981")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить имена областей кэш")
     @Description("Проверить, что получаем имена областей кэш")
     void getCacheAreaNames() throws IOException {
