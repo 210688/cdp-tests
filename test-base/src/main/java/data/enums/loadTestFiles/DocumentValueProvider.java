@@ -539,6 +539,9 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/stage/response.json");
         stageValues.put("SMEV_REQUESTS_FIND_ID", "b7482344-a04d-4751-aa92-017a4a9074a2");
         stageValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
+        stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_REQUEST", "filesForTests/erknm/erknm_rinrif_nadzor/request.json");
+        stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_ID", "7ad976d9-41f6-430c-8678-4c11723a1e3e");
+        stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/stage/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "4bf638ea-c0d6-40b8-ba08-e49728460aa9");
         documentValuesMap.put("STAGE", stageValues);
 
@@ -1060,7 +1063,12 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_FIND_RESPONSE", "filesForTests/smev/smev_request_find/response/preprod/response.json");
         preProdValues.put("SMEV_REQUESTS_FIND_ID", "ca94333c-876d-4bce-86a1-3c762af53a0d");
         preProdValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
+        preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_REQUEST", "filesForTests/erknm/erknm_rinrif_nadzor/request.json");
+        preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_ID", "51eb59a9-779c-4cab-b8c2-6b79995efa5a");
+        preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/preprod/response.json");
+
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "9b8ab797-7aca-4134-8728-1f68cf18c689");
+
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();

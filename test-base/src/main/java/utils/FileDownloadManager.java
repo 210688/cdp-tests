@@ -14,12 +14,16 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import static data.endpoints.ConstructorFormEndpoint.DOWNLOAD_FILE_ENDPOINT;
 import static io.qameta.allure.Allure.step;
+import static io.restassured.RestAssured.given;
+import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static utils.SoftAssertUtils.assertAll;
@@ -33,6 +37,7 @@ public class FileDownloadManager {
             "image/jpeg",
             "image/png",
             "text/plain",
+            "text/xml",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document;charset=UTF-8",
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -618,5 +623,36 @@ public class FileDownloadManager {
     private String normalizeContent(String text) {
         return text.trim()
                 .replaceAll("\\s+", " ");
+    }
+
+    public Response downloadFileById(String fileId) {
+        return given()
+                .when()
+                .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + fileId)
+                .then()
+                .statusCode(200)
+                .extract()
+                .response();
+    }
+
+    public void saveFileFromDictionaryToFolder(Response response, String fileName) {
+        step("Сохранить файл: " + fileName, () -> {
+            Path downloadDir = Paths.get(downloadPath);
+            if (!Files.exists(downloadDir)) {
+                Files.createDirectories(downloadDir);
+            }
+            File file = new File(downloadDir.toFile(), fileName);
+            try (InputStream is = response.getBody().asInputStream()) {
+                Files.copy(is, file.toPath(), REPLACE_EXISTING);
+            } catch (IOException e) {
+                throw new RuntimeException("Не удалось сохранить файл: " + fileName, e);
+            }
+            softAssertions()
+                    .assertThat(file)
+                    .as("Файл не был сохранен: " + file.getAbsolutePath())
+                    .exists()
+                    .isFile()
+                    .canRead();
+        });
     }
 }

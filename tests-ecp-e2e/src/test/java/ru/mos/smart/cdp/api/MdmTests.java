@@ -888,6 +888,35 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем фотографии пользователей (в base64)",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("23834")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Проверка по дате рабочего или выходного дня")
+    @Description("Проверить, что получаем рабочий день в ответе от сервера")
+    void checkByDateOfWorkingDayOrWeekend() {
+        String expectedResponse = "true";
+        Response response = UsersCountApiSteps.checkByDateOfWorkingDayOrWeekend("2025-11-20", SC_OK);
+        UsersCountApiSteps.checkThatWeReceiveWorkingDayInTheServersResponse(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("24341")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Сдвиг даты-времени на заданное в часах и минутах рабочее время")
+    @Description("Проверить, что получаем дату  только рабочего дня в ответе от сервера")
+    void shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes() {
+        String expectedResponse = "2025-11-25T16:00:00";
+        Response response = UsersCountApiSteps.shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes("PT1H30M",
+                "2025-11-25T14:30:00", SC_OK);
+        UsersCountApiSteps.checkThatWeReceiveOnlyTheDateOfTheWorkingDayInTheResponseFromTheServer(response, expectedResponse);
+    }
 }
 
 

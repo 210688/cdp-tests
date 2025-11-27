@@ -101,6 +101,8 @@ public class CdpMainPage {
     @Step("Ввести в поле \"Найти задачу\" спец. символы")
     public CdpMainPage enterSpecialInTheFieldSymbols(String value) {
         specialInTheFieldSymbols.setValue(value).pressEnter().shouldBe(visible, longTimeout());
+        specialInTheFieldSymbols.setValue(value).pressEnter();
+
         return this;
     }
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
