@@ -931,6 +931,18 @@ public class MdmTests {
         Response response = UsersCountApiSteps.shiftingTheDateAndTimeBySpecifiedNumberOfWorkingDays("2025-11-27T13:46:00", "3", SC_OK);
         UsersCountApiSteps.checkThatWeGetTheDateTimeForTheSpecifiedNumberOfWorkingDays(response, expectedResponse);
     }
+
+    @Test
+    @AllureId("24409")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Смещение основной ТЗ системы (+03:00)")
+    @Description("Проверить, что получаем часовой пояс основной системы (+03:00)")
+    void shiftOfTheMainSystemSpecification() {
+        UsersCountApiSteps.shiftOfTheMainSystemSpecification(SC_OK);
+    }
 }
 
 

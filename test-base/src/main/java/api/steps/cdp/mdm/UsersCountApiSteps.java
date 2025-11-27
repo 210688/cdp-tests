@@ -977,6 +977,19 @@ public class UsersCountApiSteps {
                     .isEqualTo(expectedValue);
         });
     }
+
+    public static Response shiftOfTheMainSystemSpecification(int httpStatusCode){
+        return step("Смещение основной ТЗ системы (+03:00)", () -> {
+            String url = String.format("%s/", MDM_API_V1_NOW_OFFSET.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
