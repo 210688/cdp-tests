@@ -199,7 +199,6 @@ public class ConstructorFormSteps {
     }
 
     public static Response getDownloadImage(int httpStatusCode) {
-
         return step("Скачать изображение", () -> {
             Response response = givenServiceUserCdpV2()
                     .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "ea055f97-82f2-467d-a51c-0eca09aefa39")
@@ -265,6 +264,19 @@ public class ConstructorFormSteps {
                     .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "ea055f97-82f2-467d-a51c-0eca09aefa39")
                     .then()
                     .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDownloadFileById(String fileId, int httpStatusCode) {
+        return step("Скачать 'pdf' файл", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + fileId)
+                    .then()
+                    .extract()
+                    .response();
+
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });

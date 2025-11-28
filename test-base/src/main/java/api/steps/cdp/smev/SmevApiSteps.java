@@ -189,4 +189,17 @@ public class SmevApiSteps {
                     .isEqualTo(expectedValue);
         });
     }
+
+    public static Response checkReadinessToReceiveEtpmvMessagesOfTheSpecifiedType(String messageType, int httpStatusCode) {
+        return step("Проверить готовность принимать сообщения ЕТПМВ указанного типа", () -> {
+            String url = String.format("%s/%s/", SMEV_MGETPMV_MESSAGE.getUrl(), messageType);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

@@ -910,6 +910,7 @@ public class UsersCountApiSteps {
         });
     }
 
+
     public static Response shiftingTheDateTimeBySpecifiedNumberOfWorkingDaysOrSpecifiedWorkingTimeInHoursAndMinutes
             (String duration, String localDateTime, int httpStatusCode){
         return step("Сдвиг даты-времени на заданное количество рабочих дней или заданное в часах и минутах рабочее время", () -> {
@@ -923,12 +924,56 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+    public static Response checkByDateOfWorkingDayOrWeekend(String localDate, int httpStatusCode){
+        return step("Проверка по дате рабочего или выходного дня", () -> {
+            String url = String.format("%s/%s/", MDM_API_V1_BUSINESS_CALENDAR_DAY.getUrl(), localDate);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
 
     public static void checkThatWeReceiveDateTimeFormat(Response response, String expectedValue) {
         step("Проверить, что получаем дата-время в формате ISO_LOCAL_DATE_TIME", () -> {
             String actualValue = response.getBody().asString().trim();
             assertThat(actualValue)
                     .as("В ответе должна приходить дата-время в формате ISO_LOCAL_DATE_TIME")
+                    .isEqualTo(expectedValue);
+        });
+    }
+    public static void checkThatWeReceiveWorkingDayInTheServersResponse(Response response, String expectedValue) {
+        step("Проверить, что получаем рабочий день в ответе от сервера", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должно приходит булевое значение")
+                    .isEqualTo(expectedValue);
+        });
+    }
+
+    public static Response shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes(String duration, String localDateTime,
+                                                                                            int httpStatusCode){
+        return step("Сдвиг даты-времени на заданное в часах и минутах рабочее время", () -> {
+            String url = String.format("%s/%s/%s/", MDM_API_V1_BUSINESS_CALENDAR_ADD_WORK_HOURS.getUrl(), localDateTime, duration);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatWeReceiveOnlyTheDateOfTheWorkingDayInTheResponseFromTheServer(Response response, String expectedValue) {
+        step("Проверить, что получаем дату  только рабочего дня в ответе от сервера", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должна приходить дата в формате ISO")
                     .isEqualTo(expectedValue);
         });
     }

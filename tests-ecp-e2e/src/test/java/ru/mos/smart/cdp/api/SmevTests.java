@@ -204,4 +204,17 @@ public class SmevTests {
         Response response = SmevApiSteps.checkIfTheQueryTypeIsInTheDirectory("getTuMoek_10090", SC_OK);
         SmevApiSteps.verifyThatWeAreReceivingTheQueryTypeInTheReferenceBook(response, expectedResponse);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2138")
+    @AllureId("24060")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Проверить готовность принимать сообщения ЕТПМВ указанного типа")
+    @Description("Проверить, что получаем сообщения ЕТПМВ указанного типа")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
+    @Tag("defect")})
+    void checkReadinessToReceiveEtpmvMessagesOfTheSpecifiedType() {
+        SmevApiSteps.checkReadinessToReceiveEtpmvMessagesOfTheSpecifiedType("!", SC_NOT_FOUND);
+    }
 }
