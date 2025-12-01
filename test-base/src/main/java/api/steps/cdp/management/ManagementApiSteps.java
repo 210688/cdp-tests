@@ -8,6 +8,7 @@ import static data.endpoints.ManagementEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
+import static org.assertj.core.api.Assertions.assertThat;
 import static utils.FileUtils.readStringFromFile;
 
 public class ManagementApiSteps {
@@ -103,6 +104,15 @@ public class ManagementApiSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static void verifyThatWeReceiveTheFolderIdForTheSpecifiedDocumentInManagement(Response response, String expectedValue) {
+        step("Проверить, что получаем id папки для указанного документа в management", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должен приходить id папки для указанного документа")
+                    .isEqualTo(expectedValue);
         });
     }
 }

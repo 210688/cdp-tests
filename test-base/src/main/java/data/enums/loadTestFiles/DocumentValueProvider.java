@@ -547,6 +547,7 @@ public class DocumentValueProvider {
         stageValues.put("VERSION_DATA", "5.0.10");
         stageValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         stageValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
+        stageValues.put("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID", "cd016139-c4f2-490c-bf84-b76d056ea3dd");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1075,6 +1076,7 @@ public class DocumentValueProvider {
         preProdValues.put("VERSION_DATA", "5.0.8");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
+        preProdValues.put("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID", "8e489cd4-09c3-4da4-8f07-bdce75ab0214");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1562,6 +1564,7 @@ public class DocumentValueProvider {
         prodValues.put("VERSION_DATA", "5.0.8");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
+        prodValues.put("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID", "e228d05d-8b36-4302-8bd4-1a2a0cb3f4e8");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

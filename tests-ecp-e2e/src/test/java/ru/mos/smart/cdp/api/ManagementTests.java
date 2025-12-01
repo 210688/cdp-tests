@@ -121,7 +121,9 @@ public class ManagementTests {
     @DisplayName("Создать папку для указанного документа в management")
     @Description("Проверить, что получаем id папки для указанного документа в management")
     void createFolderForTheSpecifiedDocumentInManagement() {
-        ManagementApiSteps.createFolderForTheSpecifiedDocumentInManagement(getDocumentValue("MANAGEMENT_CRUD_UODATE_ID"), SC_OK);
+        String expectedResponse = getDocumentValue("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID");
+        Response response = ManagementApiSteps.createFolderForTheSpecifiedDocumentInManagement(getDocumentValue("MANAGEMENT_CRUD_UODATE_ID"), SC_OK);
+        ManagementApiSteps.verifyThatWeReceiveTheFolderIdForTheSpecifiedDocumentInManagement(response, expectedResponse);
     }
 }
 
