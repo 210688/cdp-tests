@@ -7,6 +7,7 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.filestore.*;
 import models.cdp.filestore.fileAttrs.FileAttrsResponse;
+import models.cdp.filestore.fileInfo.FilesInfoListResponse;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
 import models.cdp.zip.ZipRequest;
 import models.cdp.zip.ZipRequest.ZipDestination;
@@ -103,6 +104,9 @@ public class FileStoreTest {
         System.out.println("Ответ findFiles: " + filesResponse);
         System.out.println("Найденные файлы: " + fileAttributes);
         System.out.println("Файлы в ответе findFiles: " + fileAttributes.getFiles());
+        for (FilesInfoListResponse file1 : fileAttributes.getFiles()) {
+            System.out.println("Найденный ID: " + file1.getId() + ", Имя: " + file1.getName() + ", Размер: " + file1.getSize());
+        }
         checkAttributesFileInFolder(fileAttributes,
                 fullFileId,
                 NEW_FILE_RANDOM_NUMBER + ".docx",
@@ -111,7 +115,6 @@ public class FileStoreTest {
         clearTempDirectory(TEMP_PATH);
 
     }
-
 
     @Test
     @AllureId("20268")

@@ -112,5 +112,16 @@ public class ManagementTests {
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в management",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("25355")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Создать папку для указанного документа в management")
+    @Description("Проверить, что получаем id папки для указанного документа в management")
+    void createFolderForTheSpecifiedDocumentInManagement() {
+        ManagementApiSteps.createFolderForTheSpecifiedDocumentInManagement(getDocumentValue("MANAGEMENT_CRUD_UODATE_ID"), SC_OK);
+    }
 }
 

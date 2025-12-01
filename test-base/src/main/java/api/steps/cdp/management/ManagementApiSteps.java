@@ -92,6 +92,19 @@ public class ManagementApiSteps {
             return response;
         });
     }
+
+    public static Response createFolderForTheSpecifiedDocumentInManagement(String documentId, int httpStatusCode) {
+        return step("Создать папку для указанного документа в management", () -> {
+            String url = String.format("%s/%s/", MANAGEMENT_API_ACCESS_CREATE_FOLDER.getUrl(), documentId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
