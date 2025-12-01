@@ -963,6 +963,25 @@ public class MdmTests {
                 "nick",
                 "mgz_typeObjectConstruction");
     }
+
+    @Test
+    @AllureId("24429")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить список справочников по части имени справочника")
+    @Description("Проверить, что получаем список справочников по части имени справочника")
+    void getListOfDirectoriesByPartOfTheDirectoryName() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_LIST_ALL_RESPONSE"));
+        Response response = UsersCountApiSteps.getListOfDirectoriesByPartOfTheDirectoryName("Тип", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем список справочников по части имени справочника",
+                expectedResponse,
+                response,
+                "nick",
+                "mgz_typeObjectConstruction");
+
+    }
 }
 
 

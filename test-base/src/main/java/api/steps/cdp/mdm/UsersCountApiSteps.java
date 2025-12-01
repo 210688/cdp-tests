@@ -1012,6 +1012,19 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response getListOfDirectoriesByPartOfTheDirectoryName(String name, int httpStatusCode){
+        return step("Получить список справочников по части имени справочника", () -> {
+            String url = String.format("%s/%s/", MDM_API_V1_NSI_DICT_LIST_FIND_BY_NAME_LIKE.getUrl(), name);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
