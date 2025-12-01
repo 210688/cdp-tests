@@ -553,7 +553,7 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+                .deleteNewUserAccount();
     }
 
     @Test
@@ -571,24 +571,83 @@ public class CdpTests extends Cdp2TestBase {
     void checkingUserRegistration() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkUserRole()
-                .clickOpenAppButton();
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
-                .checkVisibleMessageForNewTestUser();
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateForNewTestUser()
+                .checkNotificationAfterRefreshButton();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
-                //.openRegistrationTask()
-                //.checkAlertMessage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .fillRequiredFieldsInUserRegistrationTask()
+                .clickSendButton();
+        mainPage
+                .checkVisibleMessageForNewTestUser();
+                //.checkAlertMessage();//уведомления сломаны?
+        formTasksPage
+                .openFormTasksPage()
                 .checkNotExistRegistrationTaskInNewTasksTab()
                 .openCompletedTasksTab()
                 .checkExistRegistrationTaskInCompletedTasksTab();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistCheckingRegistrationTaskInTasksRegister()
+                .openCheckingRegistrationTask()
+                .checkExistingModalWindowCheckingRegistrationTask()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .takeTaskToWork()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .clickApproveButton()
+                .shouldVisibleTitleOfTasksSection();
+        mainPage
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkDictRegUsersStatesForExistedNewUserAndRoleAssignment();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkActualDateOfMainPage()
+                .checkSystemLinkBlockOfMainPage()
+                .checkTasksBlockExist()
+                .checkNewsBlockExist();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .deleteNewUserAccount();
     }
 
     @Test

@@ -9,7 +9,9 @@ import static utils.RandomUtils.getRandomStringText;
 public class ValuesOfTasksFields {
 
     private final String nameOfUserRegistrationTask = "Регистрация пользователя";
+    private final String nameOfCheckingRegistrationTask = "Проверка регистрации";
     private final String descriptionOfUserRegistrationTask = "В рамках задачи необходимо внести данные для прохождения регистрации и получения доступов к объектам системы";
+    private final String descriptionOfCheckingRegistrationTask = "В рамках задачи необходимо изучить заявку и принять решение по согласованию/отказу/отправке на доработку";
     private final String newPhoneNumberOfNewUser;
     private final String nameOfNewUser = "Сорокпять";
     private final String surnameOfNewUser = "Сорокпять";

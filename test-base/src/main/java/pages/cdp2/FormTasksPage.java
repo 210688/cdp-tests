@@ -7,6 +7,9 @@ import utils.ValuesOfCreatedProcessFields;
 import utils.ValuesOfTasksFields;
 import utils.testBase.Cdp2TestBaseForPages;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
@@ -26,9 +29,12 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
             anyTaskInRegister = $("div.hyperlinkCell"),
             paginationButtons = $("bsc-ui-pager.grid-pager"),
             newUserRegistrationTask = $("div[title='Регистрация пользователя']"),
+            checkNewUserRegistrationTask = $("div[ref='centerContainer'] div[row-id='0']"),
             linkOfNewUserRegistrationTask = $(byText("Регистрация пользователя")),
+            linkOfCheckingRegistrationTask = $("div[ref='centerContainer'] div[row-id='0']").$(byText("Проверка регистрации")),
             modalWindowOfUserRegistrationTask = $("div.modal-selector-dynamic-form"),
             startTheTaskButton = $("div.modal-selector-dynamic-form button.btn-type-main"),
+            taskCardPage = $("div.card-page-view__card"),
             surnameField = $("input[placeholder='Введите фамилию']"),
             nameField = $("input[placeholder='Введите имя']"),
             patronymicField = $("input[placeholder='Введите отчество']"),
@@ -46,6 +52,8 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
             //chooseOrganizationFullName = $("div[title='Правительство Москвы']"),
             chooseOrganizationFullName = $("div[title='ООО \"Кронверк Лаб\"']"),
             sendButton = $x("//span[text()='Отправить']"),
+            returnForRevisionButton = $x("//span[text()='Вернуть на доработку']"),
+            approveButton = $x("//span[text()='Согласовать']"),
             taskFormField = $("formly-field.form-container"),
             currentActiveTasksTab = $("button.trv-tabset__link_active"),
             completedTasksTab = $(byText("Завершенные задачи")),
@@ -91,6 +99,33 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверка наличия задачи с названием 'Проверка регистрации' на странице 'Задачи'")
+    public FormTasksPage checkExistCheckingRegistrationTaskInTasksRegister() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+        String currentDate = LocalDate.now().format(formatter);
+            checkNewUserRegistrationTask.shouldBe(visible, ofSeconds(5));
+            checkNewUserRegistrationTask.shouldHave(text(valuesOfTasksFields.getNameOfCheckingRegistrationTask()))
+                    .shouldHave(text(currentDate));
+        return this;
+    }
+
+    @Step("Открыть задачу 'Проверка регистрации'")
+    public FormTasksPage openCheckingRegistrationTask() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+        String currentDate = LocalDate.now().format(formatter);
+        linkOfCheckingRegistrationTask.shouldBe(visible).click();
+        return this;
+    }
+
+    @Step("Проверка наличия модального окна о взятии задачи 'Проверка регистрации' в работу")
+    public FormTasksPage checkExistingModalWindowCheckingRegistrationTask() {
+        modalWindowOfUserRegistrationTask.should(exist);
+        modalWindowOfUserRegistrationTask.shouldHave(text(valuesOfTasksFields.getNameOfCheckingRegistrationTask()),ofSeconds(5))
+                .shouldHave(text(valuesOfTasksFields.getDescriptionOfCheckingRegistrationTask()));
+        return this;
+    }
+
+
     @Step("Проверка отсутствия задачи 'Регистрация пользователя' на вкладке 'Новые задачи'")
     public FormTasksPage checkNotExistRegistrationTaskInNewTasksTab() {
         currentActiveTasksTab.shouldHave(text(" Новые задачи "));
@@ -120,8 +155,8 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
     @Step("Проверка наличия модального окна о взятии задачи 'Регистрация пользователя' в работу")
     public FormTasksPage checkExistingModalWindowUserRegistrationTask() {
         modalWindowOfUserRegistrationTask.should(exist);
-        modalWindowOfUserRegistrationTask.shouldHave(text(valuesOfTasksFields.getNameOfUserRegistrationTask()),ofSeconds(5));
-        modalWindowOfUserRegistrationTask.shouldHave(text(valuesOfTasksFields.getDescriptionOfUserRegistrationTask()));
+        modalWindowOfUserRegistrationTask.shouldHave(text(valuesOfTasksFields.getNameOfUserRegistrationTask()),ofSeconds(5))
+                .shouldHave(text(valuesOfTasksFields.getDescriptionOfUserRegistrationTask()));
         return this;
     }
 
@@ -147,6 +182,20 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверка заполненных полей в задаче 'Проверка регистрации'")
+    public FormTasksPage checkFilledFieldsInCheckingRegistrationTask() {
+        taskCardPage.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()))
+                .shouldHave(text(valuesOfTasksFields.getNameOfNewUser()))
+                .shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()))
+                .shouldHave(text(valuesOfTasksFields.getEmailOfNewUser()))
+                .shouldHave(text(valuesOfTasksFields.getJobPositionOfNewUser()))
+                .shouldHave(text(valuesOfTasksFields.getPhoneNumberOfNewUser()))
+                .shouldHave(text(valuesOfTasksFields.getOrganizationFullName()))
+                .shouldHave(text(valuesOfTasksFields.getOrganizationINN()))
+                .shouldHave(text(valuesOfTasksFields.getOrganizationOGRN()));
+        return this;
+    }
+
     @Step("Заполнение обязательных полей в задаче 'Регистрация пользователя'")
     public FormTasksPage fillRequiredFieldsInUserRegistrationTask() {
         jobPositionField.setValue(valuesOfTasksFields.getJobPositionOfNewUser());
@@ -161,8 +210,10 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
         searchOrganizationFullNameList.setValue(valuesOfTasksFields.getOrganizationName()).pressEnter();
         chooseOrganizationFullName.shouldBe(visible).click();
         organizationFullNameField.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()));
-        assertEquals(innField.getAttribute("value"),valuesOfTasksFields.getOrganizationINN());
-        assertEquals(ogrnField.getAttribute("value"),valuesOfTasksFields.getOrganizationOGRN());
+        innField.shouldHave(attribute("value", valuesOfTasksFields.getOrganizationINN()));
+        ogrnField.shouldHave(attribute("value", valuesOfTasksFields.getOrganizationOGRN()));
+        /*assertEquals(innField.getAttribute("value"),valuesOfTasksFields.getOrganizationINN());
+        assertEquals(ogrnField.getAttribute("value"),valuesOfTasksFields.getOrganizationOGRN());*/
         /*taskFormField.shouldHave(text(valuesOfTasksFields.getOrganizationINN()))
                 .shouldHave(text(valuesOfTasksFields.getOrganizationOGRN()));*/
         innField.shouldNotBe(editable);
@@ -177,6 +228,18 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
     @Step("Нажать на кнопку 'Отправить'")
     public FormTasksPage clickSendButton() {
         sendButton.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Вернуть на доработку'")
+    public FormTasksPage clickReturnForRevisionButton() {
+        returnForRevisionButton.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Согласовать'")
+    public FormTasksPage clickApproveButton() {
+        approveButton.click();
         return this;
     }
 

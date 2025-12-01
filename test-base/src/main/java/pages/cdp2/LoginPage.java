@@ -15,7 +15,7 @@ public class LoginPage {
             gosSudir = $(".kc-form-button"),
             header = $(".system-name"),
             techSupportButton = $("a[href='mailto:smart_support@mos.ru']"),
-            registrationProcedureButton = $("a[href='https://newsmart-dev.mos.ru/static/Reg_gos.pdf"),
+            registrationProcedureButton = $("a.login-page-footer__reg"),
             submitButton = $("#bind"),
             pageTitle = $(".page-title"),
             loginInput = $("#login"),
