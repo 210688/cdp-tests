@@ -164,7 +164,10 @@ public class DssSignTests {
     @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Получить список поставщиков УЦ")
     @Description("Проверить, что получаем список поставщиков удостоверяющего центра")
-    void getListOfCaProviders() {
-        DssSignApiSteps.getListOfCaProviders("ACTIVE", SC_OK);
+    void getListOfCaProviders() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_PROVIDER_STATUS_RESPONSE"));
+        Response response = DssSignApiSteps.getListOfCaProviders("ACTIVE", SC_OK);
+        checkJsonEquality("Проверить, что получаем список поставщиков удостоверяющего центра",
+                expectedResponse, response);
     }
 }
