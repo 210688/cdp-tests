@@ -1002,7 +1002,7 @@ public class UsersCountApiSteps {
 
     public static Response getListOfDirectories(String deletedInclude, int httpStatusCode){
         return step("Получить список справочников", () -> {
-            String url = String.format("%s?deletedInclude=%s/", MDM_API_V1_NSI_DICT_LIST_ALL.getUrl(), deletedInclude);
+            String url = String.format("%s?deletedInclude=%s", MDM_API_V1_NSI_DICT_LIST_ALL.getUrl(), deletedInclude);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
