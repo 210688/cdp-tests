@@ -349,5 +349,18 @@ public class DssSignApiSteps {
             return response;
         });
     }
+
+    public static Response getListOfCaProviders(int httpStatusCode) {
+        return step("Получить список поставщиков УЦ", () -> {
+            String url = String.format("%s/", DSSSIGN_API_V1_PROVIDER_STATUS.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
