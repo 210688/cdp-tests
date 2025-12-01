@@ -954,8 +954,14 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить список справочников")
     @Description("Проверить, что получаем список справочников по признаку включения удаленных справочников")
-    void getListOfDirectories() {
-        UsersCountApiSteps.getListOfDirectories("true", SC_OK);
+    void getListOfDirectories() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_LIST_ALL_RESPONSE"));
+        Response response = UsersCountApiSteps.getListOfDirectories("true", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем список справочников по признаку включения удаленных справочников",
+                expectedResponse,
+                response,
+                "nick",
+                "mgz_typeObjectConstruction");
     }
 }
 
