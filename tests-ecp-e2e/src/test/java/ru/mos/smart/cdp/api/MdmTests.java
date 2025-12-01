@@ -990,8 +990,14 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Справочник улиц через find")
     @Description("Проверить, что получаем список справочников улиц через find")
-    void streetDirectoryViaFind() {
-        UsersCountApiSteps.streetDirectoryViaFind(SC_OK);
+    void streetDirectoryViaFind() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_BTI_FIND_RESPONSE"));
+        Response response = UsersCountApiSteps.streetDirectoryViaFind(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем список справочников улиц через find",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("MDM_API_V1_BTI_FIND_ID"));
     }
 }
 
