@@ -165,6 +165,6 @@ public class DssSignTests {
     @DisplayName("Получить список поставщиков УЦ")
     @Description("Проверить, что получаем список поставщиков удостоверяющего центра")
     void getListOfCaProviders() {
-        DssSignApiSteps.getListOfCaProviders(SC_OK);
+        DssSignApiSteps.getListOfCaProviders("ACTIVE", SC_OK);
     }
 }

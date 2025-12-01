@@ -350,9 +350,9 @@ public class DssSignApiSteps {
         });
     }
 
-    public static Response getListOfCaProviders(int httpStatusCode) {
+    public static Response getListOfCaProviders(String status, int httpStatusCode) {
         return step("Получить список поставщиков УЦ", () -> {
-            String url = String.format("%s/", DSSSIGN_API_V1_PROVIDER_STATUS.getUrl());
+            String url = String.format("%s?status=%s", DSSSIGN_API_V1_PROVIDER_STATUS.getUrl(), status);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
