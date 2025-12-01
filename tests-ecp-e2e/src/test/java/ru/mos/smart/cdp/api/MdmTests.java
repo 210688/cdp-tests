@@ -945,6 +945,18 @@ public class MdmTests {
         Response response = UsersCountApiSteps.shiftOfTheMainSystemSpecification(SC_OK);
         UsersCountApiSteps.checkThatWeAreReceivingTheTimeZoneOfTheMainSystem(response, expectedResponse);
     }
+
+    @Test
+    @AllureId("24428")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить список справочников")
+    @Description("Проверить, что получаем список справочников по признаку включения удаленных справочников")
+    void getListOfDirectories() {
+        UsersCountApiSteps.getListOfDirectories("true", SC_OK);
+    }
 }
 
 

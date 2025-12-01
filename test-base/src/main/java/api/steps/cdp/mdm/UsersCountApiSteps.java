@@ -999,6 +999,19 @@ public class UsersCountApiSteps {
                     .isEqualTo(expectedValue);
         });
     }
+
+    public static Response getListOfDirectories(String deletedInclude, int httpStatusCode){
+        return step("Получить список справочников", () -> {
+            String url = String.format("%s?deletedInclude=%s/", MDM_API_V1_NSI_DICT_LIST_ALL.getUrl(), deletedInclude);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
