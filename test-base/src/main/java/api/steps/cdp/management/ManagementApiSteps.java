@@ -97,7 +97,7 @@ public class ManagementApiSteps {
         return step("Создать папку для указанного документа в management", () -> {
             String url = String.format("%s/%s/", MANAGEMENT_API_ACCESS_CREATE_FOLDER.getUrl(), documentId);
             Response response = givenServiceUser()
-                    .get(url)
+                    .post(url)
                     .then()
                     .extract()
                     .response();
