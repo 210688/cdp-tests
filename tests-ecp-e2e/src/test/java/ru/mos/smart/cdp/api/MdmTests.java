@@ -980,7 +980,18 @@ public class MdmTests {
                 response,
                 "nick",
                 "mgz_typeObjectConstruction");
+    }
 
+    @Test
+    @AllureId("24339")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Справочник улиц через find")
+    @Description("Проверить, что получаем список справочников улиц через find")
+    void streetDirectoryViaFind() {
+        UsersCountApiSteps.streetDirectoryViaFind(SC_OK);
     }
 }
 

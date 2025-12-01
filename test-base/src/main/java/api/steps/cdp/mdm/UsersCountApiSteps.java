@@ -1025,6 +1025,21 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response streetDirectoryViaFind(int httpStatusCode) {
+        return step("Справочник улиц через find", () -> {
+            String url = String.format("%s", MDM_API_V1_BTI_FIND.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_BTI_FIND_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

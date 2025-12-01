@@ -550,6 +550,7 @@ public class DocumentValueProvider {
         stageValues.put("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID", "cd016139-c4f2-490c-bf84-b76d056ea3dd");
         stageValues.put("DSSSIGN_API_V1_PROVIDER_STATUS_RESPONSE", "filesForTests/dssign/dssign_api_v1_provider/stage/response.json");
         stageValues.put("MDM_API_V1_NSI_DICT_LIST_ALL_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_list/response.json");
+        stageValues.put("MDM_API_V1_BTI_FIND_REQUEST", "filesForTests/mdm/mdm_v1_api_bti_find/request/request.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1081,6 +1082,7 @@ public class DocumentValueProvider {
         preProdValues.put("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID", "8e489cd4-09c3-4da4-8f07-bdce75ab0214");
         preProdValues.put("DSSSIGN_API_V1_PROVIDER_STATUS_RESPONSE", "filesForTests/dssign/dssign_api_v1_provider/preprod/response.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_LIST_ALL_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_list/response.json");
+        preProdValues.put("MDM_API_V1_BTI_FIND_REQUEST", "filesForTests/mdm/mdm_v1_api_bti_find/request/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1571,6 +1573,7 @@ public class DocumentValueProvider {
         prodValues.put("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID", "e228d05d-8b36-4302-8bd4-1a2a0cb3f4e8");
         prodValues.put("DSSSIGN_API_V1_PROVIDER_STATUS_RESPONSE", "filesForTests/dssign/dssign_api_v1_provider/prod/response.json");
         prodValues.put("MDM_API_V1_NSI_DICT_LIST_ALL_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_list/response.json");
+        prodValues.put("MDM_API_V1_BTI_FIND_REQUEST", "filesForTests/mdm/mdm_v1_api_bti_find/request/request.jso");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
