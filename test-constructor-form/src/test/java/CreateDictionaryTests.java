@@ -3,42 +3,27 @@ import helpers.constructorForm.DataFactory;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.builders.CellPayloadBuilder;
-import models.constructorForm.FileUploadResult;
 import models.constructorForm.FormSetupResult;
-import models.constructorForm.ObjectDto;
 import models.constructorForm.TestElementData;
 import models.constructorForm.update.ObjectFormResponse;
-import models.dictionary.CellPayload;
 import models.dictionary.DictionaryModel;
-import models.dictionary.FileStructura.PivotInstanceDataDto;
-import models.dictionary.FileUploadDto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
-import utils.constructorFormUtils.AttributeUtils;
 
-import java.io.File;
-import java.util.Collections;
 import java.util.List;
 
-import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
-import static io.qameta.allure.Allure.step;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
-import static steps.AssertionService.*;
+import static steps.AssertionService.checkCutRows;
+import static steps.AssertionService.checkDictionaryContents;
 import static steps.ConstructorFormSteps.*;
-import static steps.DynamicFileValidator.validateFileUploadResponse;
-import static steps.FileStorageValidator.loadFileInDictionaryCell;
-import static steps.FileStorageValidator.validateUploadResponse;
-import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
-import static utils.RandomUtils.createNewRandomFile;
-import static utils.constructorFormUtils.AttributeUtils.*;
+import static utils.constructorFormUtils.AttributeUtils.LINK;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 @DeleteObjectFromCreate
@@ -291,33 +276,7 @@ public class CreateDictionaryTests {
 
     }
 
-    @Test
-    @AllureId("21855")
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("Изменения справочника")
-    @Component("Загрузка файла в справочник")
-    @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Загрузить файл с расширением .xml в справочник")
-    @Description("Проверить, что можно загрузить файл c расширение xml в ячейку справочника")
-    void createAndAddFileToCellDictionaryForFormatXml(FormRegistry formRegistry) {
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
-        int dictionaryId = result.getDictionaryId();
-
-        FormSetupResult result = setupTestDictionaryWithCleanup(
-                formRegistry,
-                DICTIONARY,
-                DEFAULT_ATTRIBUTES,
-                LINK(dictionaryId));
-        int dictionaryId = result.getDictionaryId();
-
-        //DictionaryModel model = result.getDictionaryModel();
-        String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
-
-    }
-
-    void checkAddLinkedCellsToLinkedDictionary() {
+/*    void checkAddLinkedCellsToLinkedDictionary() {
         FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
@@ -340,5 +299,5 @@ public class CreateDictionaryTests {
                         "Тестовый элемент для проверки заполнения 2"),
                 2);
 
-    }
+    }*/
 }
