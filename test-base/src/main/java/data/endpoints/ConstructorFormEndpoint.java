@@ -41,11 +41,9 @@ public enum ConstructorFormEndpoint {
             STAGE, "app/cdpmain/repository/api/MetaObjects/",
             PREPROD, "app/cdpmain/repository/api/MetaObjects/",
             PROD, "app/cdpmain/repository/api/MetaObjects/",
-            PREPRODCDPV2, "repository/api/MetaObjects/",
-            PRODCDPV2, "repository/api/MetaObjects/"
+            PREPRODCDPV2, "engine/api/Indicator/SaveObject?indicatorId=%s",
+            PRODCDPV2, "engine/api/Indicator/SaveObject?indicatorId=%s"
     )),
-
-    /engine/api/Indicator/SaveObject?indicatorId={{indicatorId}}
 
     DICTIONARY_ENDPOINT(Map.of(
             STAGE, "stage/values/%s",

@@ -32,7 +32,6 @@ public class ReportSteps {
                         .body(filledJson)
                         .post(url)
                         .then()
-                        .log().all()
                         .extract()
                         .response();
 

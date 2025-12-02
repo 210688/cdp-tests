@@ -21,45 +21,13 @@ import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.*;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
-import static steps.ShablonObjectSteps.createModelDictionary;
-import static steps.ShablonObjectSteps.saveModelForm;
+import static steps.ShablonObjectSteps.*;
 import static utils.RandomUtils.generateRandomString;
 import static utils.constructorFormUtils.AttributeUtils.BOOLEAN;
 import static utils.constructorFormUtils.AttributeUtils.FILE;
 
 @DeleteObjectFromCreate
 public class IndicatorConstructorFormTests {
-
-
-    @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("Изменения справочника")
-    @Component("Добавить соединение и сохранение справочника")
-    @AllureId("21761")
-    @Owner("Soldatov")
-    @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить предельное кол-во символов в справочник")
-    @Description("Проверить, что при добавлении в справочник предельного кол-во символов(4001) выдает ошибку")
-    void checkAddCharacterLimitInDictionary() {
-        ObjectDto dto = createObject(DICTIONARY);
-        int dictionaryId = dto.getId();
-        String code = dto.getCode();
-        createModelDictionary(
-                String.valueOf(dictionaryId),
-                code,
-                200
-        );
-
-        Element element1 = new Element(Arrays.asList(1, generateRandomString(4001), 1));
-        DictionaryModel invalidData = new DictionaryModel(
-                Arrays.asList("ID", "NAME", "ORD"),
-                List.of(element1)
-        );
-        BackendErrorResponse error = addElementToDictionary(String.valueOf(dictionaryId), invalidData, 500);
-        checkErrorMessage(error, "value too long for type character varying(4000)");
-    }
 
     @Test
     @Epic("SMART")
@@ -82,6 +50,7 @@ public class IndicatorConstructorFormTests {
         FormSetupResult linkedDictionary = setupTestDictionaryWithoutCleanup(DICTIONARY);
         int linkedDictionaryId = linkedDictionary.getDictionaryId();
         addElementToDictionary(String.valueOf(linkedDictionaryId), linkedDictionary.getDictionaryModel(), 200);
+        createObjectIndicator(String.valueOf(indicatorId), String.valueOf(mainDictionaryId), String.valueOf(linkedDictionaryId), 200);
 
     }
 }

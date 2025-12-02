@@ -43,10 +43,8 @@ public class ShablonObjectSteps {
 
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
-                        .log().body()
                         .post(url)
                         .then()
-                        .log().all()
                         .extract()
                         .response();
 
@@ -86,8 +84,8 @@ public class ShablonObjectSteps {
         step(format("Создать модель показателя c indicatorId=%s", indicatorId),
                 () -> {
                     try {
-                        String url = META_OBJECT_ENDPOINT.getUrlWithValue(indicatorId);
-                        String template = readStringFromFile(getDocumentValueCF("MODEL_EXTERNAL_DICTIONARY_SHABLON"));
+                        String url = SAVE_OBJECT_INDICATOR.getUrlWithValue(indicatorId);
+                        String template = readStringFromFile(getDocumentValueCF("VALIDATE_SCHEMA_INDICATOR"));
                         String filledJson = template
                                 .replace("{{indicatorId}}", indicatorId)
                                 .replace("{{dictId}}", dictId)
@@ -95,6 +93,7 @@ public class ShablonObjectSteps {
                         new ObjectMapper().readTree(filledJson);
                         Response response = givenServiceUserCdpV2()
                                 .body(filledJson)
+                                .log().body()
                                 .post(url)
                                 .then()
                                 .extract()
@@ -127,10 +126,8 @@ public class ShablonObjectSteps {
 
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
-                        .log().body()
                         .post(url)
                         .then()
-                        .log().all()
                         .extract()
                         .response();
 
