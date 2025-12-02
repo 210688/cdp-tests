@@ -1092,5 +1092,20 @@ public class FileStoreSteps {
             return response;
         });
     }
+
+    public static Response createAnArchiveFileEpWithDivisionIntoVolumes(String systemCode, int httpStatusCode) {
+        return step("Создать архив = файл + ЭП с разбивкой по томам", () -> {
+            String url = format("%s?systemCode=%s", FILESTORE_V1_ZIP_ZIP_SIGNED.getUrl(), systemCode);
+            String requestBody = readStringFromFile(getDocumentValue("FILESTORE_V1_ZIP_ZIP_SIGNED_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

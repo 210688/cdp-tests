@@ -553,6 +553,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_BTI_FIND_REQUEST", "filesForTests/mdm/mdm_v1_api_bti_find/request/request.json");
         stageValues.put("MDM_API_V1_BTI_FIND_RESPONSE", "filesForTests/mdm/mdm_v1_api_bti_find/response/stage/response.json");
         stageValues.put("MDM_API_V1_BTI_FIND_ID", "0427294f-636b-4a1e-9766-8194d5b4478c");
+        stageValues.put("FILESTORE_V1_ZIP_ZIP_SIGNED_REQUEST", "filesForTests/filestore/filestore_v1_zip_zip_signed/request/stage/request.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1087,6 +1088,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_BTI_FIND_REQUEST", "filesForTests/mdm/mdm_v1_api_bti_find/request/request.json");
         preProdValues.put("MDM_API_V1_BTI_FIND_RESPONSE", "filesForTests/mdm/mdm_v1_api_bti_find/response/preprod/response.json");
         preProdValues.put("MDM_API_V1_BTI_FIND_ID", "6edf54fd-0d94-4a59-be9f-775baba17191");
+        preProdValues.put("FILESTORE_V1_ZIP_ZIP_SIGNED_REQUEST", "filesForTests/filestore/filestore_v1_zip_zip_signed/request/preprod/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1580,6 +1582,7 @@ public class DocumentValueProvider {
         prodValues.put("MDM_API_V1_BTI_FIND_REQUEST", "filesForTests/mdm/mdm_v1_api_bti_find/request/request.json");
         prodValues.put("MDM_API_V1_BTI_FIND_RESPONSE", "filesForTests/mdm/mdm_v1_api_bti_find/response/prod/response.json");
         prodValues.put("MDM_API_V1_BTI_FIND_ID", "string");
+        prodValues.put("FILESTORE_V1_ZIP_ZIP_SIGNED_REQUEST", "filesForTests/filestore/filestore_v1_zip_zip_signed/request/prod/request.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

@@ -747,7 +747,7 @@ public class FileStoreTest {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Получить ЭП файла")
     @Description("Проверить, что в получаем ЭП файла")
-            void getFilesEp() {
+    void getFilesEp() {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
         Response response = FileStoreSteps.getFilesEp(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
                 getDocumentValue("FILESTORE_V2_SIGN_ID"), "AUTOTEST", SC_OK);
@@ -794,6 +794,17 @@ public class FileStoreTest {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE"));
         Response response = FileStoreSteps.checkIfTheFileExists(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что существует файл", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24327")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Создать архив = файл + ЭП с разбивкой по томам")
+    @Description("Проверить, что создается архив = файл + ЭП с разбивкой по томам")
+    void createAnArchiveFileEpWithDivisionIntoVolumes() {
+        FileStoreSteps.createAnArchiveFileEpWithDivisionIntoVolumes("AUTOTEST", SC_OK);
     }
 }
 
