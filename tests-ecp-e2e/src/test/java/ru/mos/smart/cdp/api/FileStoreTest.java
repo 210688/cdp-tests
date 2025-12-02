@@ -803,8 +803,10 @@ public class FileStoreTest {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Создать архив = файл + ЭП с разбивкой по томам")
     @Description("Проверить, что создается архив = файл + ЭП с разбивкой по томам")
-    void createAnArchiveFileEpWithDivisionIntoVolumes() {
-        FileStoreSteps.createAnArchiveFileEpWithDivisionIntoVolumes("AUTOTEST", SC_OK);
+    void createAnArchiveFileEpWithDivisionIntoVolumes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V1_ZIP_ZIP_SIGNED_RESPONSE"));
+        Response response = FileStoreSteps.createAnArchiveFileEpWithDivisionIntoVolumes("AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что создается архив = файл + ЭП с разбивкой по томам", expectedResponse, response);
     }
 }
 
