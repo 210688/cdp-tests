@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.Collections;
 
 import static api.steps.cdp.erknm.ErknmApiSteps.*;
 import static api.steps.cdp.eventmanager.EventmanagerApiSteps.deleteDocumentOfSpecifiedType;
@@ -138,8 +139,11 @@ public class ErknmTests {
                 "31F7C04242CA41ABD32A64EBBFC721D6", "70A2997FAAE0D7D9C325711500435C8C");
         String id = actualDocumentSend.getId();
         ErknmRoot documentDelete = deleteDocumentOfTheSpecifiedTypeInspection(id, "INSPECTIONDECISION", SC_OK);
-        ErknmApiSteps.verifyThatTheDocumentIsDeletedForTheGivenTypeInspection(documentDelete, "F454873077DA64F9E0530CB17E0A7662",
+        ErknmApiSteps.deleteDocumentForGivenTypeInspection(documentDelete, "F454873077DA64F9E0530CB17E0A7662",
                 "31F7C04242CA41ABD32A64EBBFC721D6", "70A2997FAAE0D7D9C325711500435C8C");
+        String ids = actualDocumentSend.getId();
+        ErknmData errorMessage = deleteSecondTimeDocumentOfTheSpecifiedTypeInspection(ids, "INSPECTIONDECISION", SC_NOT_FOUND);
+        ErknmApiSteps.verifyThatTheDocumentIsDeletedForTheGivenTypeInspection(errorMessage, DELETE_DOCUMENT_SPECIFIED.content);
     }
 }
 

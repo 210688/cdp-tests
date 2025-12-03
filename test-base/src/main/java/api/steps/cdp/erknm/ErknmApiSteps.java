@@ -6,17 +6,13 @@ import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
 import models.cdp.erknm.ErknmRoot;
 import models.cdp.erknm.inspectionDecision;
-import models.cdp.eventmanager.EventmanagerCrud;
-import utils.FileUtils;
 
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.BpmEndpoint.BPM_DEFINITIONS_FORMS;
 import static data.endpoints.Endpoints.*;
 import static data.endpoints.ErknmEndpoint.*;
-import static data.endpoints.EventmanagerEndpoint.EVENTMANAGER_CRUD_CREATE;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -87,6 +83,7 @@ public class ErknmApiSteps {
                     .body("{}")
                     .post(RECEIVING_INCOMING_PSO_MESSAGES.getUrl(), messageId, messageType)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(ErknmData.class);
@@ -235,12 +232,44 @@ public class ErknmApiSteps {
             return response.as(ErknmRoot.class);
         });
     }
-    public static void verifyThatTheDocumentIsDeletedForTheGivenTypeInspection(ErknmRoot actualDocumentSend, String
+    public static void deleteDocumentForGivenTypeInspection(ErknmRoot actualDocumentSend, String
             expectedSubscriptionTypeCodeSend, String expectedSubscriberCodeSend, String expectedFileIdSend) {
-        step("Проверить, что документ удаляется для заданного типа \"INSPECTIONDECISION\"", () -> {
+        step("Удалить документ для заданного типа \"INSPECTIONDECISION\"", () -> {
             verifyThatAnInspectionDecisionIdOfDocumentOfTheSpecifiedTypeIsCreated(actualDocumentSend, expectedSubscriptionTypeCodeSend);
             verifyThatAnDocKeyOfDocumentOfTheSpecifiedTypeIsCreated(actualDocumentSend, expectedSubscriberCodeSend);
             verifyThatAnObjectIdOfDocumentOfTheSpecifiedTypeIsCreated(actualDocumentSend, expectedFileIdSend);
+        });
+    }
+
+    public static ErknmData deleteSecondTimeDocumentOfTheSpecifiedTypeInspection(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить второй раз документ заданного типа \"INSPECTIONDECISION\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ERKNM_RINRIF_NADZOR_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenAuthUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+//    public static void verifyThatTheDocumentIsDeletedForTheGivenTypeInspection(ErknmData errorMessage, List<String> expectedMessages) {
+//        step("Проверить, что документ удаляется для заданного типа \"INSPECTIONDECISION\"", () -> {
+//            List<String> actualMessages = errorMessage.getUserMessages();
+//            assertThat(actualMessages)
+//                    .as("Ожидаемые сообщения об ошибке - %s, фактические - %s", expectedMessages, actualMessages)
+//                    .isEqualTo(expectedMessages);
+//        });
+//    }
+
+    public static void verifyThatTheDocumentIsDeletedForTheGivenTypeInspection(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ удаляется для заданного типа \"INSPECTIONDECISION\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }
