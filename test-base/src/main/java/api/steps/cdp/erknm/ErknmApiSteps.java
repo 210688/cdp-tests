@@ -253,14 +253,6 @@ public class ErknmApiSteps {
             return response.as(ErknmData.class);
         });
     }
-//    public static void verifyThatTheDocumentIsDeletedForTheGivenTypeInspection(ErknmData errorMessage, List<String> expectedMessages) {
-//        step("Проверить, что документ удаляется для заданного типа \"INSPECTIONDECISION\"", () -> {
-//            List<String> actualMessages = errorMessage.getUserMessages();
-//            assertThat(actualMessages)
-//                    .as("Ожидаемые сообщения об ошибке - %s, фактические - %s", expectedMessages, actualMessages)
-//                    .isEqualTo(expectedMessages);
-//        });
-//    }
 
     public static void verifyThatTheDocumentIsDeletedForTheGivenTypeInspection(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что документ удаляется для заданного типа \"INSPECTIONDECISION\"" + expectedErrorUserMessage, () -> {
