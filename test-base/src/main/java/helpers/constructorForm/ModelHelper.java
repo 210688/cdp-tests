@@ -7,7 +7,6 @@ import models.constructorForm.attributes.Attribute;
 import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -136,6 +135,13 @@ public class ModelHelper {
         String code = object.getCode();
         createModelReport(String.valueOf(reportId), code, dictionaryId, 200);
         return new ReportSetupResult(reportId, code);
+    }
+
+    /**
+     * СОЗДАЕТ ПОКАЗАТЕЛЬ БЕЗ ОЧИСТКИ - минимальная версия
+     */
+    public void createIndicatorWithoutCleanup(ObjectType indicatorType) {
+        ObjectDto object = createObject(indicatorType);
     }
 
     // =========================================================================

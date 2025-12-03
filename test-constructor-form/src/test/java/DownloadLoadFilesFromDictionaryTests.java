@@ -61,8 +61,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 DICTIONARY,
                 testData,
                 DEFAULT_ATTRIBUTES,
-                FILE);
-        int dictionaryId = result.getDictionaryId();
+                FILE);        int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
         addElementToDictionary(String.valueOf(dictionaryId), model, 200);

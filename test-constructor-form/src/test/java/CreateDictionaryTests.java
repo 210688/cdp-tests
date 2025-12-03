@@ -4,7 +4,6 @@ import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FormSetupResult;
-import models.constructorForm.ObjectDto;
 import models.constructorForm.TestElementData;
 import models.constructorForm.update.ObjectFormResponse;
 import models.dictionary.DictionaryModel;
@@ -13,22 +12,18 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
-import utils.constructorFormUtils.AttributeUtils;
 
-import java.util.Collections;
 import java.util.List;
 
-import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
-import static io.qameta.allure.Allure.step;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
-import static steps.AssertionService.*;
+import static steps.AssertionService.checkCutRows;
+import static steps.AssertionService.checkDictionaryContents;
 import static steps.ConstructorFormSteps.*;
-import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
-import static utils.constructorFormUtils.AttributeUtils.*;
+import static utils.constructorFormUtils.AttributeUtils.LINK;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 @DeleteObjectFromCreate
