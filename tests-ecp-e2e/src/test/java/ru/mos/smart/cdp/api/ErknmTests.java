@@ -9,6 +9,7 @@ import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
 import models.cdp.erknm.ErknmRoot;
 import models.cdp.erknm.inspectionDecision;
+import models.cdp.eventmanager.EventmanagerCrud;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -17,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 
 import static api.steps.cdp.erknm.ErknmApiSteps.*;
+import static api.steps.cdp.eventmanager.EventmanagerApiSteps.deleteDocumentOfSpecifiedType;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
@@ -129,6 +131,13 @@ public class ErknmTests {
     @Description("Проверить, что получаем новый документ для проверки отправки в ЕРКНМ")
     void createNewDocumentToVerifySubmissionToTheErcnm() {
         ErknmRoot actualDocumentSend = ErknmApiSteps.createNewDocumentToVerifySubmissionToTheErcnm("INSPECTIONDECISION", SC_OK);
+        ErknmApiSteps.checkThatWeReceiveNewDocumentToVerifyTheSubmissionToTheErknm(actualDocumentSend,
+                "F454873077DA64F9E0530CB17E0A7662",
+                "31F7C04242CA41ABD32A64EBBFC721D6", "70A2997FAAE0D7D9C325711500435C8C");
+        String id = actualDocumentSend.getId();
+        ErknmRoot documentDelete = deleteDocumentOfTheSpecifiedTypeInspection(id, "INSPECTIONDECISION", SC_OK);
+        ErknmApiSteps.verifyThatTheDocumentIsDeletedForTheGivenTypeInspection(documentDelete, "F454873077DA64F9E0530CB17E0A7662",
+                "31F7C04242CA41ABD32A64EBBFC721D6", "70A2997FAAE0D7D9C325711500435C8C");
     }
 }
 

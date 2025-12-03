@@ -1,9 +1,16 @@
 package models.cdp.erknm;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.List;
 import java.util.Map;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ErknmRoot {
+
     private InspectionDecision inspectionDecision;
     private String id;
     private String folderId;
@@ -20,11 +27,13 @@ public class ErknmRoot {
         return folderId;
     }
 
-    // Внутренний класс для InspectionDecision
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class InspectionDecision {
         private String documentId;
         private String folderId;
-        private String InspectionDecisionID;
+        @JsonProperty("InspectionDecisionID")
+        private String inspectionDecisionID;
         private String docKey;
         private int sendToRin;
         private String objectId;
@@ -34,6 +43,9 @@ public class ErknmRoot {
         private CheckOrg checkOrg;
         private String checkOrgId;
         private CheckInfo checkInfo;
+        private CheckPeriod checkPeriod;
+        private List<Event> event;
+        private List<String> checkDocuments;
         private DecisionSigned decisionSigned;
         private DecisionPrepared decisionPrepared;
         private ErknmInfo erknmInfo;
@@ -50,7 +62,7 @@ public class ErknmRoot {
         }
 
         public String getInspectionDecisionID() {
-            return InspectionDecisionID;
+            return inspectionDecisionID;
         }
 
         public String getDocKey() {
@@ -89,6 +101,18 @@ public class ErknmRoot {
             return checkInfo;
         }
 
+        public CheckPeriod getCheckPeriod() {
+            return checkPeriod;
+        }
+
+        public List<Event> getEvent() {
+            return event;
+        }
+
+        public List<String> getCheckDocuments() {
+            return checkDocuments;
+        }
+
         public DecisionSigned getDecisionSigned() {
             return decisionSigned;
         }
@@ -114,7 +138,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для Status
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Status {
         private String statusCode;
         private String statusName;
@@ -133,7 +158,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для CheckOrg
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class CheckOrg {
         private String orgID;
         private OrgRole orgRole;
@@ -172,7 +198,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для OrgRole
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class OrgRole {
         private String code;
         private String name;
@@ -186,7 +213,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для OrgType
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class OrgType {
         private String code;
         private String name;
@@ -200,7 +228,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для CheckInfo
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class CheckInfo {
         private ControlType controlType;
         private String inspectionReasonNum;
@@ -215,9 +244,6 @@ public class ErknmRoot {
         private CheckObject checkObject;
         private String checkAddress;
         private List<Map<String, Object>> checkOPO;
-        private CheckPeriod checkPeriod;
-        private List<Event> event;
-        private List<String> checkDocuments;
 
         public ControlType getControlType() {
             return controlType;
@@ -270,21 +296,10 @@ public class ErknmRoot {
         public List<Map<String, Object>> getCheckOPO() {
             return checkOPO;
         }
-
-        public CheckPeriod getCheckPeriod() {
-            return checkPeriod;
-        }
-
-        public List<Event> getEvent() {
-            return event;
-        }
-
-        public List<String> getCheckDocuments() {
-            return checkDocuments;
-        }
     }
 
-    // Внутренний класс для ControlType
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class ControlType {
         private String code;
         private String name;
@@ -298,7 +313,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для InspectionReason
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class InspectionReason {
         private String code;
         private String name;
@@ -312,7 +328,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для CheckType
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class CheckType {
         private String code;
         private String name;
@@ -326,7 +343,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для CheckSubType
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class CheckSubType {
         private String code;
         private String name;
@@ -340,7 +358,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для Inspect
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Inspect {
         private ResponsibleRole responsibleRole;
         private String login;
@@ -384,7 +403,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для ResponsibleRole
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class ResponsibleRole {
         private String code;
         private String name;
@@ -398,7 +418,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для Department
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Department {
         private String departmentFull;
         private String departmentCode;
@@ -417,7 +438,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для Experts
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Experts {
         private String code;
         private String name;
@@ -431,7 +453,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для CheckSubject
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class CheckSubject {
         private String code;
         private String name;
@@ -445,7 +468,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для CheckObject
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class CheckObject {
         private String code;
         private String name;
@@ -459,7 +483,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для CheckPeriod
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class CheckPeriod {
         private String checkStartDate;
         private String checkEndDate;
@@ -478,7 +503,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для Event
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Event {
         private String code;
         private String name;
@@ -492,7 +518,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для DecisionSigned
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class DecisionSigned {
         private ResponsibleRole responsibleRole;
         private String fioFull;
@@ -531,7 +558,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для DecisionPrepared
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class DecisionPrepared {
         private ResponsibleRole responsibleRole;
         private String fioShort;
@@ -565,7 +593,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для ErknmInfo
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class ErknmInfo {
         private String erknmDate;
         private ErknmSendStatus erknmSendStatus;
@@ -584,7 +613,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для ErknmSendStatus
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class ErknmSendStatus {
         private String code;
         private String name;
@@ -598,7 +628,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для KnmResult
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class KnmResult {
         private DocType docType;
         private String docDate;
@@ -622,7 +653,8 @@ public class ErknmRoot {
         }
     }
 
-    // Внутренний класс для DocType
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class DocType {
         private String code;
         private String name;
@@ -636,4 +668,3 @@ public class ErknmRoot {
         }
     }
 }
-
