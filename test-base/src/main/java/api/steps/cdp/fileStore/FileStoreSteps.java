@@ -1107,5 +1107,20 @@ public class FileStoreSteps {
             return response;
         });
     }
+
+    public static Response createArchiveFileEp(String systemCode, int httpStatusCode) {
+        return step("Создать архив = файл + ЭП", () -> {
+            String url = format("%s?systemCode=%s", FILESTORE_V1_ZIP_ZIP_SIGNED_FILE.getUrl(), systemCode);
+            String requestBody = readStringFromFile(getDocumentValue("FILESTORE_V1_ZIP_ZIP_SIGNED_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

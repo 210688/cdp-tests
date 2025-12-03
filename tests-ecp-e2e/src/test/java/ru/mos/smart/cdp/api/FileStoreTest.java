@@ -808,6 +808,17 @@ public class FileStoreTest {
         Response response = FileStoreSteps.createAnArchiveFileEpWithDivisionIntoVolumes("AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что создается архив = файл + ЭП с разбивкой по томам", expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24326")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Создать архив = файл + ЭП")
+    @Description("Проверить, что создается архив = файл + ЭП")
+    void createArchiveFileEp() {
+        FileStoreSteps.createArchiveFileEp("AUTOTEST", SC_OK);
+    }
 }
 
 
