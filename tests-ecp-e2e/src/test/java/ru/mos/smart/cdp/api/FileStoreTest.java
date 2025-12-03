@@ -817,7 +817,7 @@ public class FileStoreTest {
     @DisplayName("Создать архив = файл + ЭП")
     @Description("Проверить, что создается архив = файл + ЭП")
     void createArchiveFileEp() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V1_ZIP_ZIP_SIGNED_RESPONSE"));
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V1_ZIP_ZIP_SIGNED_FILE_RESPONSE"));
         Response response = FileStoreSteps.createArchiveFileEp("AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что создается архив = файл + ЭП", expectedResponse, response);
     }
