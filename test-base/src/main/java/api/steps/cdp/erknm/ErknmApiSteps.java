@@ -4,13 +4,20 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
+import models.cdp.erknm.ErknmRoot;
 import models.cdp.erknm.inspectionDecision;
+import models.cdp.eventmanager.EventmanagerCrud;
+import utils.FileUtils;
 
 import java.util.List;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.BpmEndpoint.BPM_DEFINITIONS_FORMS;
 import static data.endpoints.Endpoints.*;
 import static data.endpoints.ErknmEndpoint.*;
+import static data.endpoints.EventmanagerEndpoint.EVENTMANAGER_CRUD_CREATE;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -155,6 +162,21 @@ public class ErknmApiSteps {
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static ErknmRoot createNewDocumentToVerifySubmissionToTheErcnm(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать новый документ для проверки отправки в ЕРКНМ", () -> {
+            String url = String.format("%s?flagReindex=true%s/", ERKNM_RINRIF_NADZOR_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = FileUtils.readStringFromFile(getDocumentValue("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmRoot.class);
         });
     }
 }

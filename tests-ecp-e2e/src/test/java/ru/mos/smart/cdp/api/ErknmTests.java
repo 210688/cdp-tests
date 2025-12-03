@@ -7,6 +7,7 @@ import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
+import models.cdp.erknm.ErknmRoot;
 import models.cdp.erknm.inspectionDecision;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -116,6 +117,18 @@ public class ErknmTests {
         checkJsonEquality("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору" +
                         " \"9c15804a-3b2c-49e3-805e-8e632abce9bd\"",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23838")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("erknm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("catalog-register"), @Tag("platform")})
+    @DisplayName("Создать новый документ для проверки отправки в ЕРКНМ")
+    @Description("Проверить, что получаем новый документ для проверки отправки в ЕРКНМ")
+    void createNewDocumentToVerifySubmissionToTheErcnm() {
+        ErknmRoot actualDocumentSend = ErknmApiSteps.createNewDocumentToVerifySubmissionToTheErcnm("INSPECTIONDECISION", SC_OK);
     }
 }
 
