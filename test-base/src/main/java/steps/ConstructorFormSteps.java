@@ -394,7 +394,7 @@ public class ConstructorFormSteps {
 
     public static Response addFillFact(List<ColumnData> payload, String indicatorId, int httpStatusCode) {
         String url = CHANGES_CELLS.getUrlWithValue(indicatorId);
-        return step("Отправить запрос на заполнение факта Строка", () -> {
+        return step("Отправить запрос на заполнение ячеек", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
                     .post(url)

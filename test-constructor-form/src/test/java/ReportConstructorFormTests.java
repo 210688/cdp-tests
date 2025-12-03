@@ -158,18 +158,11 @@ public class ReportConstructorFormTests {
         addFiltersAnd(dictId, saveDictionaryId, 200);
     }
 
-
-
-
-
-
-
-/*    @Test
+  @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения отчета")
-    @AllureId("31389")
-
+    @AllureId("31836")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Форма отчета со справочником")
     @Description("Проверить, что создается тестовая форма отчета с добавленным справочником")
@@ -182,5 +175,5 @@ public class ReportConstructorFormTests {
         createModelReport(valueOf(reportId), valueOf(code), dictionaryId, 200);
         String pivotInstanceGuid = getPivotInstanceIdFormCF(valueOf(reportId), 200);
         checkInstanceId(pivotInstanceGuid);
-    }*/
+    }
 }

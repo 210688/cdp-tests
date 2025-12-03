@@ -80,8 +80,8 @@ public class ShablonObjectSteps {
                 });
     }
 
-    public static void createObjectIndicator(String indicatorId, String dictId, String linkedAttributeDict, int httpStatusCode) {
-        step(format("Создать модель показателя c indicatorId=%s", indicatorId),
+    public static Response createObjectIndicator(String indicatorId, String dictId, String linkedAttributeDict, int httpStatusCode) {
+       return step(format("Создать модель показателя c indicatorId=%s", indicatorId),
                 () -> {
                     try {
                         String url = SAVE_OBJECT_INDICATOR.getUrlWithValue(indicatorId);
@@ -96,8 +96,7 @@ public class ShablonObjectSteps {
                                 .log().body()
                                 .post(url)
                                 .then()
-                                .extract()
-                                .response();
+                                .extract().response();
                         checkStatusCode(response.statusCode(), httpStatusCode);
                         return response;
                     } catch (IOException e) {

@@ -275,29 +275,4 @@ public class CreateDictionaryTests {
                 2);
 
     }
-
-/*    void checkAddLinkedCellsToLinkedDictionary() {
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
-        int dictionaryId = result.getDictionaryId();
-        DictionaryModel model = result.getDictionaryModel();
-        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
-        DictionaryModel listElementDictionary = getDictionaryElements(String.valueOf(dictionaryId), 200);
-        checkDictionaryContents(listElementDictionary, List.of(
-                        "Тестовый элемент для проверки заполнения 1",
-                        "Тестовый элемент для проверки заполнения 2"),
-                2);
-        FormSetupResult linkDictId = setupTestDictionaryWithoutCleanup(
-                DICTIONARY,
-                DEFAULT_ATTRIBUTES,
-                LINK(dictionaryId)
-        );
-        DictionaryModel modelLink = result.getDictionaryModel();
-        addElementToDictionary(String.valueOf(linkDictId), modelLink, 200);
-        DictionaryModel listElementDictionaryLink = getDictionaryElements(String.valueOf(linkDictId), 200);
-        checkDictionaryContents(listElementDictionaryLink, List.of(
-                        "Тестовый элемент для проверки заполнения 1",
-                        "Тестовый элемент для проверки заполнения 2"),
-                2);
-
-    }*/
 }
