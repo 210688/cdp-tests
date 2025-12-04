@@ -5,6 +5,7 @@ import models.constructorForm.attributes.Attribute;
 public class AttributeUtils {
     public static final Attribute FILE = createAttr(20, "Файл", "FILE", "FileLink");
     public static final Attribute BOOLEAN = createAttr(21, "Логический флаг", "BOOLEAN", "Boolean");
+    //public static final Attribute LINK = createAttr(23, "Логический флаг", "BOOLEAN", "Boolean");
 
     // -------------------------------------------
     // БАЗОВЫЙ АТТРИБУТ

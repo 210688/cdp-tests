@@ -52,7 +52,6 @@ public class BpmApiSteps {
             Response response = givenAuthUser()
                     .post(endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -447,6 +446,21 @@ public class BpmApiSteps {
         return step("Получить статистику по нескольким БП", () -> {
             String url = String.format("%s/", BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY.getUrl());
             String requestBody = readStringFromFile(getDocumentValue("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response checkingBpInstanceVersionsByArrayOfIdentifiers(int httpStatusCode) {
+        return step("Проверка версий инстансов БП по массиву идентификаторов", () -> {
+            String url = String.format("%s?suppressErrors=true", BPM_DEFINITIONS_CHECK_BP_VERSION.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .post(url)

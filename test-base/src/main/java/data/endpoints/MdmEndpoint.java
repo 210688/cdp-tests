@@ -42,6 +42,7 @@ public enum MdmEndpoint {
     MDM_API_V1_NSI_DICT_BY_ID("app/sys/mdm/api/v1/nsi/dict/autotests25/byId/"),
     MDM_API_LOG_ROW("app/sys/mdm/log/row/"),
     MDM_API_V1_USERS_USER_PHOTOS("app/sys/mdm/api/v1/users/userPhotos?logins="),
+    MDM_API_V1_BUSINENESS_CALENDAR("app/sys/mdm/api/v1/businessCalendar/addDuration/"),
     MDM_API_V1_BUSINESS_CALENDAR_DAY("app/sys/mdm/api/v1/businessCalendar/isWorkDay/"),
     MDM_API_V1_BUSINESS_CALENDAR_ADD_WORK_HOURS("app/sys/mdm/api/v1/businessCalendar/addWorkHours/"),
     MDM_API_V1_BUSINESS_CALENDAR_ADD_WORK_DAYS("app/sys/mdm/api/v1/businessCalendar/addWorkDays/"),

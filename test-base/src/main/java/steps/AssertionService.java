@@ -522,6 +522,47 @@ public class AssertionService {
         });
     }
 
+    public static void verifyDataTypes(String stepName, Response response, String expectedValue, String expectedDataType) {
+        step(stepName, () -> {
+            assertThat(response.jsonPath().getString("columnsData[0].data[0]"))
+                    .as("columnsData[0].data[0]")
+                    .isEqualTo(expectedValue);
+
+            assertThat(response.jsonPath().getString("stylesData[0].dataType"))
+                    .as("stylesData[0].dataType")
+                    .isEqualTo(expectedDataType);
+        });
+    }
+
+    public static void verifyVirtualTableAndIndicatorDictionaries(
+            Response response,
+            int expectedColumnsCount,
+            int expectedFirstDictMappingsCount,
+            int expectedSecondDictMappingsCount
+    ) {
+        step(" Проверить, что в показатель добавляется информация из связанных справочников", () -> {
+            List<?> columns = response.jsonPath().getList("virtualTable.columns");
+            List<?> firstDictMappings = response.jsonPath().getList("indicatorDictionaries[0].mappings");
+            List<?> secondDictMappings = response.jsonPath().getList("indicatorDictionaries[1].mappings");
+
+            softAssertions().assertThat(columns)
+                    .as("Количество столбцов в virtualTable")
+                    .hasSize(expectedColumnsCount);
+
+            softAssertions()
+                    .assertThat(firstDictMappings)
+                    .as("Количество mappings в indicatorDictionaries[0]")
+                    .hasSize(expectedFirstDictMappingsCount);
+
+            softAssertions()
+                    .assertThat(secondDictMappings)
+                    .as("Количество mappings в indicatorDictionaries[1]")
+                    .hasSize(expectedSecondDictMappingsCount);
+
+            assertAll();
+        });
+    }
+
     public static void checkDictionaryStructure(@Param(mode = HIDDEN) DictionaryItem externalDictionaryResponse,
                                                 String expectedStructureName,
                                                 String expectedStructureCode,
