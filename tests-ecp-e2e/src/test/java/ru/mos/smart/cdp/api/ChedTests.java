@@ -185,6 +185,18 @@ public class ChedTests {
                         "externalId, chedDocumentClass, folderId",
                 expectedResponses, responses);
     }
+
+    @Test
+    @AllureId("24751")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ched"),
+            @Tag("prod"), @Tag("platform")})
+    @DisplayName("Создать документ заданного типа \"DOWNLOAD\"")
+    @Description("Проверить, что создаётся документ заданного типа \"DOWNLOAD\"")
+    void createDocumentOfTheSpecifiedTypeDownload() {
+        ChedSteps.createDocumentOfTheSpecifiedTypeDownload("DOWNLOAD", SC_OK);
+    }
 }
 
 

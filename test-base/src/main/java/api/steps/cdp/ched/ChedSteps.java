@@ -211,5 +211,19 @@ public class ChedSteps {
             return response;
         });
     }
+
+    public static Response createDocumentOfTheSpecifiedTypeDownload(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"DOWNLOAD\"", () -> {
+            String requestBody = readStringFromFile(getDocumentValue("CHED_CRUD_UPDATE_REQUEST"));
+            String url = String.format("%s/%s?flagReindex=true", CHED_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
