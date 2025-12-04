@@ -372,7 +372,7 @@ public class BpmTests {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_RESPONSE"));
         Response response = BpmApiSteps.getTheLatestVersionOfBpByKeyAndDownloadId(getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO_ID"),
                 getDocumentValue("BPM_BP_DEFINITIONS_DEPLOYMENT_INFO"), SC_OK);
-        checkJsonEquality("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"",                expectedResponse, response);
+        checkJsonEquality("Проверить, что получаем последнюю версию БП по ключу \"150005\" и идентификатору загрузки \"sysreg_Libs\"", expectedResponse, response);
     }
 
     @Test
@@ -418,6 +418,22 @@ public class BpmTests {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
         Response response = BpmApiSteps.getListOfExternalPowerSupplyCallsFromThePowerSupplyByIdentifier(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
         checkJsonEquality("Проверить, что получаем список вызовов внешних БП из БП по идентификатору",
+                expectedResponse,
+                response);
+    }
+
+    @Test
+    @AllureId("23841")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Проверка версий инстансов БП по массиву идентификаторов")
+    @Description("Проверить, что получаем версии инстансов БП по массиву идентификаторов")
+    void checkingBpInstanceVersionsByArrayOfIdentifiers() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE"));
+        Response response = BpmApiSteps.checkingBpInstanceVersionsByArrayOfIdentifiers(SC_OK);
+        checkJsonEquality("Проверить, что получаем версии инстансов БП по массиву идентификаторов",
                 expectedResponse,
                 response);
     }
