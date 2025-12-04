@@ -294,7 +294,7 @@ public class AddressesTests {
     }
 
     @Test
-    @Comment("Нужен рестарт сервиса, долго отрабатывает запрос")
+    @Comment("Нужен рестарт сервиса, долго отрабатывает запрос, завели задачу в пф")
     @AllureId("24979")
     @Owner("Gordienko")
     @Layer("api")
@@ -311,7 +311,7 @@ public class AddressesTests {
     }
 
     @Test
-    @Comment("Нужен рестарт сервиса, долго отрабатывает запрос")
+    @Comment("Нужен рестарт сервиса, долго отрабатывает запрос, завели задачу в пф - https://mosdit.planfix.ru/task/112252")
     @AllureId("24988")
     @Owner("Gordienko")
     @Layer("api")
