@@ -890,11 +890,26 @@ public class MdmTests {
     }
 
     @Test
-    @AllureId("23834")
+    @AllureId("23980")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Сдвиг даты-времени на заданное количество рабочих дней или заданное в часах и минутах рабочее время")
+    @Description("Проверить, что получаем дата-время в формате ISO_LOCAL_DATE_TIME")
+    void shiftingTheDateTimeBySpecifiedNumberOfWorkingDaysOrSpecifiedWorkingTimeInHoursAndMinutes() {
+        String expectedResponse = "2025-11-27T13:46:00";
+        Response response = UsersCountApiSteps.shiftingTheDateTimeBySpecifiedNumberOfWorkingDaysOrSpecifiedWorkingTimeInHoursAndMinutes
+                ("PT2H30M45S", "2025-11-27T10:15:30", SC_OK);
+        checkThatWeReceiveDateTimeFormat(response, expectedResponse);
+
+    }
+        @Test
+        @AllureId("23834")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+                @Tag("platform"), @Tag("mdm")})
     @DisplayName("Проверка по дате рабочего или выходного дня")
     @Description("Проверить, что получаем рабочий день в ответе от сервера")
     void checkByDateOfWorkingDayOrWeekend() {
