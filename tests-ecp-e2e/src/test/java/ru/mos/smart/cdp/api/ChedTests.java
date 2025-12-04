@@ -6,6 +6,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.ched.DownloadAsyncRoot;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -195,7 +196,8 @@ public class ChedTests {
     @DisplayName("Создать документ заданного типа \"DOWNLOAD\"")
     @Description("Проверить, что создаётся документ заданного типа \"DOWNLOAD\"")
     void createDocumentOfTheSpecifiedTypeDownload() {
-        ChedSteps.createDocumentOfTheSpecifiedTypeDownload("DOWNLOAD", SC_OK);
+        DownloadAsyncRoot actualDocumentSend = ChedSteps.createDocumentOfTheSpecifiedTypeDownload("DOWNLOAD", SC_OK);
+        ChedSteps.checkThatTheFileIdOfDocumentOfTheGivenTypeIsCreated(actualDocumentSend, "21b160db-b482-44f1-b5cd-812d0ae2b1c9");
     }
 }
 

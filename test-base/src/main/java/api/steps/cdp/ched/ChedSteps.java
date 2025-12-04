@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.ched.ChedData;
+import models.cdp.ched.DownloadAsyncRoot;
+import models.cdp.eventmanager.EventmanagerCrud;
 import models.cdp.smev.SmevModel;
 import org.apache.http.HttpStatus;
 
@@ -212,7 +214,7 @@ public class ChedSteps {
         });
     }
 
-    public static Response createDocumentOfTheSpecifiedTypeDownload(String anyDocumentTypeCode, int httpStatusCode) {
+    public static DownloadAsyncRoot createDocumentOfTheSpecifiedTypeDownload(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"DOWNLOAD\"", () -> {
             String requestBody = readStringFromFile(getDocumentValue("CHED_CRUD_UPDATE_REQUEST"));
             String url = String.format("%s/%s?flagReindex=true", CHED_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
@@ -222,7 +224,18 @@ public class ChedSteps {
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(DownloadAsyncRoot.class);
+        });
+    }
+
+    public static void checkThatTheFileIdOfDocumentOfTheGivenTypeIsCreated(DownloadAsyncRoot actualDocumentSend, String
+            expectedSubscriptionTypeFileIdSend) {
+        step("Проверить, что создаётся fileId документа заданного типа" + expectedSubscriptionTypeFileIdSend, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getDownloadAsync().getDownload().getFilesDownload().getFile().get(0).getFileId();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeFileIdSend, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeFileIdSend);
         });
     }
 }
