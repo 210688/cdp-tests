@@ -7,6 +7,7 @@ import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.ched.DownloadAsyncRoot;
+import models.cdp.erknm.ErknmData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -20,6 +21,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessage.DELETE_DOCUMENT_DOWNLOAD;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -204,10 +206,8 @@ public class ChedTests {
         ChedSteps.checkThatDocumentOfTheSpecifiedTypeDownloadIsBeingDelete(documentDelete,
                 "21b160db-b482-44f1-b5cd-812d0ae2b1c9", "11536",
                 "235a237d-04f2-441e-b0bd-53e48549e631");
-        DownloadAsyncRoot errorMessage = deleteSecondTimeDocumentOfSpecifiedTypeDownload(eventId, "DOWNLOAD", SC_OK);
-       // ChedSteps.checkThatDocumentOfTheSpecifiedTypeDownloadIsBeingDelete(errorMessage, DELETE_DOCUMENT_SPECIFIED.content);
-
-
+        ErknmData errorMessage = deleteSecondTimeDocumentOfSpecifiedTypeDownload(eventId, "DOWNLOAD", SC_NOT_FOUND);
+        ChedSteps.verifyThatTheDocumentIsDeletedForTheGivenTypeDownload(errorMessage, DELETE_DOCUMENT_DOWNLOAD.content);
     }
 }
 

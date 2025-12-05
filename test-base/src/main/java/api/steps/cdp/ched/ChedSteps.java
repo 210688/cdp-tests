@@ -293,7 +293,7 @@ public class ChedSteps {
         });
     }
 
-    public static DownloadAsyncRoot deleteSecondTimeDocumentOfSpecifiedTypeDownload(String anyDocumentTypeCode, String id, int httpStatusCode) {
+    public static ErknmData deleteSecondTimeDocumentOfSpecifiedTypeDownload(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Удалить второй раз документ заданного типа \"DOWNLOAD\"", () -> {
             String url = String.format("%s/%s/%s?flagReindex=true", CHED_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
             Response response = givenServiceUser()
@@ -302,7 +302,7 @@ public class ChedSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(DownloadAsyncRoot.class);
+            return response.as(ErknmData.class);
         });
     }
 
