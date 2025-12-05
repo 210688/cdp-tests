@@ -238,5 +238,48 @@ public class ChedSteps {
                     .isEqualTo(expectedSubscriptionTypeFileIdSend);
         });
     }
+
+    public static void checkThatTheAsgufCodeOfDocumentOfTheGivenTypeIsCreated(DownloadAsyncRoot actualDocumentSend, String
+            expectedSubscriptionTypeAsgufCodeSend) {
+        step("Проверить, что создаётся asgufCode документа заданного типа" + expectedSubscriptionTypeAsgufCodeSend, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getDownloadAsync().getDownload().getFilesDownload().getFile().get(0).getAsgufCode();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeAsgufCodeSend, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeAsgufCodeSend);
+        });
+    }
+
+    public static void checkThatTheExternalIdOfDocumentOfTheGivenTypeIsCreated(DownloadAsyncRoot actualDocumentSend, String
+            expectedSubscriptionTypeExternalIdSend) {
+        step("Проверить, что создаётся externalId документа заданного типа" + expectedSubscriptionTypeExternalIdSend, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getDownloadAsync().getDownload().getFilesDownload().getFile().get(0).getExternalId();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeExternalIdSend, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeExternalIdSend);
+        });
+    }
+
+    public static void checkThatDocumentOfTheSpecifiedTypeDownloadIsBeingCreated(DownloadAsyncRoot actualDocumentSend, String
+            expectedSubscriptionTypeFileIdSend, String expectedSubscriptionTypeAsgufCodeSend, String expectedSubscriptionTypeExternalIdSend) {
+        step("Проверить, что создаётся документ заданного типа \"DOWNLOAD\"", () -> {
+            checkThatTheFileIdOfDocumentOfTheGivenTypeIsCreated(actualDocumentSend, expectedSubscriptionTypeFileIdSend);
+            checkThatTheAsgufCodeOfDocumentOfTheGivenTypeIsCreated(actualDocumentSend, expectedSubscriptionTypeAsgufCodeSend);
+            checkThatTheExternalIdOfDocumentOfTheGivenTypeIsCreated(actualDocumentSend, expectedSubscriptionTypeExternalIdSend);
+        });
+    }
+
+    public static DownloadAsyncRoot deleteDocumentOfSpecifiedTypeDownload(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"DOWNLOAD\"", () -> {
+            String url = String.format("%s/%s?flagReindex=true/%s", CHED_CRUD_DELETE.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(DownloadAsyncRoot.class);
+        });
+    }
 }
 

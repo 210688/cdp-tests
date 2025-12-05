@@ -14,8 +14,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import static api.steps.cdp.ched.ChedSteps.receivingADocument;
-import static api.steps.cdp.ched.ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadFullRename;
+import static api.steps.cdp.ched.ChedSteps.*;
 import static api.steps.cdp.userProfile.UserProfileSteps.assertDocumentNotFoundMessagePresent;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
@@ -197,7 +196,12 @@ public class ChedTests {
     @Description("Проверить, что создаётся документ заданного типа \"DOWNLOAD\"")
     void createDocumentOfTheSpecifiedTypeDownload() {
         DownloadAsyncRoot actualDocumentSend = ChedSteps.createDocumentOfTheSpecifiedTypeDownload("DOWNLOAD", SC_OK);
-        ChedSteps.checkThatTheFileIdOfDocumentOfTheGivenTypeIsCreated(actualDocumentSend, "21b160db-b482-44f1-b5cd-812d0ae2b1c9");
+        ChedSteps.checkThatDocumentOfTheSpecifiedTypeDownloadIsBeingCreated(actualDocumentSend,
+                "21b160db-b482-44f1-b5cd-812d0ae2b1c9", "11536",
+                "235a237d-04f2-441e-b0bd-53e48549e631");
+        String eventId = actualDocumentSend.getId();
+        DownloadAsyncRoot documentDelete = deleteDocumentOfSpecifiedTypeDownload(eventId, "DOWNLOAD", SC_OK);
+
     }
 }
 
