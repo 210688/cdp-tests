@@ -204,7 +204,8 @@ public class ChedTests {
         ChedSteps.checkThatDocumentOfTheSpecifiedTypeDownloadIsBeingDelete(documentDelete,
                 "21b160db-b482-44f1-b5cd-812d0ae2b1c9", "11536",
                 "235a237d-04f2-441e-b0bd-53e48549e631");
-        DownloadAsyncRoot documentDeletes = deleteSecondTimeDocumentOfSpecifiedTypeDownload(eventId, "DOWNLOAD", SC_OK);
+        DownloadAsyncRoot errorMessage = deleteSecondTimeDocumentOfSpecifiedTypeDownload(eventId, "DOWNLOAD", SC_OK);
+       // ChedSteps.checkThatDocumentOfTheSpecifiedTypeDownloadIsBeingDelete(errorMessage, DELETE_DOCUMENT_SPECIFIED.content);
 
 
     }
