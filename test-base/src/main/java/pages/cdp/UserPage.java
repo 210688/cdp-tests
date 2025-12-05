@@ -375,7 +375,7 @@ public class UserPage {
 
     @Step("Ввести в поле пароль меньше  9 букв")
     public UserPage enter9LettersInThePasswordField() {
-        lettersInThePasswordField.setValue("Qwerty12");
+        lettersInThePasswordField.setValue("Qwerty12").shouldBe(visible, defaultTimeout());
         return this;
     }
 
