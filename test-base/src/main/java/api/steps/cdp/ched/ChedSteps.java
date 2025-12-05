@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.ched.ChedData;
 import models.cdp.ched.DownloadAsyncRoot;
+import models.cdp.erknm.ErknmData;
 import models.cdp.eventmanager.EventmanagerCrud;
 import models.cdp.smev.SmevModel;
 import org.apache.http.HttpStatus;
@@ -289,6 +290,30 @@ public class ChedSteps {
             checkThatTheFileIdOfDocumentOfTheGivenTypeIsCreated(actualDocumentSend, expectedSubscriptionTypeFileIdSend);
             checkThatTheAsgufCodeOfDocumentOfTheGivenTypeIsCreated(actualDocumentSend, expectedSubscriptionTypeAsgufCodeSend);
             checkThatTheExternalIdOfDocumentOfTheGivenTypeIsCreated(actualDocumentSend, expectedSubscriptionTypeExternalIdSend);
+        });
+    }
+
+    public static DownloadAsyncRoot deleteSecondTimeDocumentOfSpecifiedTypeDownload(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить второй раз документ заданного типа \"DOWNLOAD\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", CHED_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(DownloadAsyncRoot.class);
+        });
+    }
+
+    public static void verifyThatTheDocumentIsDeletedForTheGivenTypeDownload(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ удаляется для заданного типа \"DOWNLOAD\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }
