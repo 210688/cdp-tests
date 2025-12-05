@@ -272,13 +272,23 @@ public class ChedSteps {
 
     public static DownloadAsyncRoot deleteDocumentOfSpecifiedTypeDownload(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Удалить документ заданного типа \"DOWNLOAD\"", () -> {
-            String url = String.format("%s/%s?flagReindex=true/%s", CHED_CRUD_DELETE.getUrl(), anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true", CHED_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
             Response response = givenServiceUser()
                     .delete(url)
                     .then()
-                    .extract().response();
+                    .extract()
+                    .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(DownloadAsyncRoot.class);
+        });
+    }
+
+    public static void checkThatDocumentOfTheSpecifiedTypeDownloadIsBeingDelete(DownloadAsyncRoot actualDocumentSend, String
+            expectedSubscriptionTypeFileIdSend, String expectedSubscriptionTypeAsgufCodeSend, String expectedSubscriptionTypeExternalIdSend) {
+        step("Проверить, что удаляется документ заданного типа \"DOWNLOAD\"", () -> {
+            checkThatTheFileIdOfDocumentOfTheGivenTypeIsCreated(actualDocumentSend, expectedSubscriptionTypeFileIdSend);
+            checkThatTheAsgufCodeOfDocumentOfTheGivenTypeIsCreated(actualDocumentSend, expectedSubscriptionTypeAsgufCodeSend);
+            checkThatTheExternalIdOfDocumentOfTheGivenTypeIsCreated(actualDocumentSend, expectedSubscriptionTypeExternalIdSend);
         });
     }
 }
