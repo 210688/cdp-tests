@@ -202,12 +202,12 @@ public class ChedTests {
         DownloadAsyncRoot actualDocumentSend = ChedSteps.createDocumentOfTheSpecifiedTypeDownload("DOWNLOAD", SC_OK);
         ChedSteps.checkThatDocumentOfTheSpecifiedTypeDownloadIsBeingCreated(actualDocumentSend,
                 getDocumentValue("SUBSCRIPTION_TYPE_EXTERNAL"), "11536",
-                "235a237d-04f2-441e-b0bd-53e48549e631");
+                getDocumentValue("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND"));
         String eventId = actualDocumentSend.getId();
         DownloadAsyncRoot documentDelete = deleteDocumentOfSpecifiedTypeDownload(eventId, "DOWNLOAD", SC_OK);
         ChedSteps.checkThatDocumentOfTheSpecifiedTypeDownloadIsBeingDelete(documentDelete,
                 getDocumentValue("SUBSCRIPTION_TYPE_EXTERNAL"), "11536",
-                "235a237d-04f2-441e-b0bd-53e48549e631");
+                getDocumentValue("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND"));
         ErknmData errorMessage = deleteSecondTimeDocumentOfSpecifiedTypeDownload(eventId, "DOWNLOAD", SC_NOT_FOUND);
         ChedSteps.verifyThatTheDocumentIsDeletedForTheGivenTypeDownload(errorMessage, DELETE_DOCUMENT_DOWNLOAD.content);
     }
