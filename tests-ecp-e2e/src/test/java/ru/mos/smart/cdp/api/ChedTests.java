@@ -189,11 +189,13 @@ public class ChedTests {
     }
 
     @Test
+    @Comment("Нельзя создавать документы на проде по ched")
+    @OnPreprodAndStageOnly
     @AllureId("24751")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ched"),
-            @Tag("prod"), @Tag("platform")})
+            @Tag("prod"), @Tag("platform"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Создать документ заданного типа \"DOWNLOAD\"")
     @Description("Проверить, что создаётся документ заданного типа \"DOWNLOAD\"")
     void createDocumentOfTheSpecifiedTypeDownload() {
