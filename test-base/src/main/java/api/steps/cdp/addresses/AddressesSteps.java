@@ -528,4 +528,19 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static Response createDocumentWithTheAddressType(int httpStatusCode) {
+        return step("Создать документ с типом \"ADDRESS\"", () -> {
+            String url = String.format("%s/", ADDRESSES_ADDRESS_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

@@ -423,5 +423,16 @@ public class AddressesTests {
         checkJsonBlockEquality("Проверить, что получаем документы заданного типа \"BUILDING\"",
                 expectedResponse, response, "id", getDocumentValue("ADDRESSES_CRUD_ID_RESPONSE"));
     }
+
+    @Test
+    @AllureId("24948")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Создать документ с типом \"ADDRESS\"")
+    @Description("Проверить, что создаётся документ с типом \"ADDRESS\"")
+    void createDocumentWithTheAddressType() {
+        AddressesSteps.createDocumentWithTheAddressType(SC_OK);
+    }
 }
 
