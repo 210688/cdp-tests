@@ -587,4 +587,26 @@ public class AddressesSteps {
             checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedUnom(actualDocumentSend, expectedSubscriptionTypeCodeSendUnom);
         });
     }
+
+    public static AddressRoot deleteDocumentWithTheAddressType(String id, int httpStatusCode) {
+        return step("Удалить документ с типом \"ADDRESS\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressRoot.class);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheAddressTypeIsBeingDeleted(AddressRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendDocumentId, String expectedSubscriptionTypeCodeSendGlobalId, String expectedSubscriptionTypeCodeSendUnom) {
+        step("Проверить, что удаляется документ с типом \"ADDRESS\"", () -> {
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedDocumentId(actualDocumentSend, expectedSubscriptionTypeCodeSendDocumentId);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedGlobalId(actualDocumentSend, expectedSubscriptionTypeCodeSendGlobalId);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedUnom(actualDocumentSend, expectedSubscriptionTypeCodeSendUnom);
+        });
+    }
 }

@@ -436,6 +436,10 @@ public class AddressesTests {
         AddressRoot actualDocumentSend = AddressesSteps.createDocumentWithTheAddressType(SC_OK);
         AddressesSteps.verifyThatDocumentOfTheAddressTypeIsBeingCreated(actualDocumentSend,
                 "1040352711", "1040352711", "5261735");
+        String eventId = actualDocumentSend.getId();
+        AddressRoot documentDelete = AddressesSteps.deleteDocumentWithTheAddressType(eventId, SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheAddressTypeIsBeingDeleted(documentDelete,
+                "1040352711", "1040352711", "5261735");
     }
 }
 
