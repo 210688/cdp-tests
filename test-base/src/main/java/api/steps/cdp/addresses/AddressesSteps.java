@@ -571,7 +571,7 @@ public class AddressesSteps {
     public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedUnom(AddressRoot actualDocumentSend, String
             expectedSubscriptionTypeCodeSendUnom) {
         step("Проверить, что создаётся unom документа заданного типа" + expectedSubscriptionTypeCodeSendUnom, () -> {
-            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAddress().getGlobalId();
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAddress().getUnom();
             assertThat(actualSendSubscriptionTypeCodeValue)
                     .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
                             expectedSubscriptionTypeCodeSendUnom, actualSendSubscriptionTypeCodeValue)
