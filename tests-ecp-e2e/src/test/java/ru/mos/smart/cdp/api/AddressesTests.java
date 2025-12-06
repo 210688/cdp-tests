@@ -6,6 +6,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.addresses.AddressRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.addressesUpdate.BuildingUpdate;
@@ -432,7 +433,9 @@ public class AddressesTests {
     @DisplayName("Создать документ с типом \"ADDRESS\"")
     @Description("Проверить, что создаётся документ с типом \"ADDRESS\"")
     void createDocumentWithTheAddressType() {
-        AddressesSteps.createDocumentWithTheAddressType(SC_OK);
+        AddressRoot actualDocumentSend = AddressesSteps.createDocumentWithTheAddressType(SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheAddressTypeIsBeingCreated(actualDocumentSend,
+                "1040352711", "1040352711", "5261735");
     }
 }
 

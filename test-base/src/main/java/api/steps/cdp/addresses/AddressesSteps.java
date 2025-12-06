@@ -4,9 +4,11 @@ import io.qameta.allure.Param;
 import io.qameta.allure.internal.shadowed.jackson.databind.JsonNode;
 import io.qameta.allure.internal.shadowed.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.addresses.AddressRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.doc.CreateAddressDocument;
+import models.cdp.eventmanager.EventmanagerCrud;
 import models.cdp.unom.UnomDoc;
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.AssertionsForClassTypes;
@@ -529,7 +531,7 @@ public class AddressesSteps {
         });
     }
 
-    public static Response createDocumentWithTheAddressType(int httpStatusCode) {
+    public static AddressRoot createDocumentWithTheAddressType(int httpStatusCode) {
         return step("Создать документ с типом \"ADDRESS\"", () -> {
             String url = String.format("%s/", ADDRESSES_ADDRESS_CREATE.getUrl());
             String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
@@ -540,7 +542,49 @@ public class AddressesSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(AddressRoot.class);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedDocumentId(AddressRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendDocumentId) {
+        step("Проверить, что создаётся documentId документа заданного типа" + expectedSubscriptionTypeCodeSendDocumentId, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAddress().getDocumentId();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendDocumentId, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendDocumentId);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedGlobalId(AddressRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendGlobalId) {
+        step("Проверить, что создаётся globalId документа заданного типа" + expectedSubscriptionTypeCodeSendGlobalId, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAddress().getGlobalId();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendGlobalId, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendGlobalId);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedUnom(AddressRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendUnom) {
+        step("Проверить, что создаётся unom документа заданного типа" + expectedSubscriptionTypeCodeSendUnom, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAddress().getGlobalId();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendUnom, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendUnom);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheAddressTypeIsBeingCreated(AddressRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendDocumentId, String expectedSubscriptionTypeCodeSendGlobalId, String expectedSubscriptionTypeCodeSendUnom) {
+        step("Проверить, что создаётся документ с типом \"ADDRESS\"", () -> {
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedDocumentId(actualDocumentSend, expectedSubscriptionTypeCodeSendDocumentId);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedGlobalId(actualDocumentSend, expectedSubscriptionTypeCodeSendGlobalId);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedUnom(actualDocumentSend, expectedSubscriptionTypeCodeSendUnom);
         });
     }
 }
