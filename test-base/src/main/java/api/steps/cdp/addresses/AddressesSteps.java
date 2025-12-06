@@ -8,6 +8,7 @@ import models.cdp.addresses.AddressRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.doc.CreateAddressDocument;
+import models.cdp.erknm.ErknmData;
 import models.cdp.eventmanager.EventmanagerCrud;
 import models.cdp.unom.UnomDoc;
 import org.assertj.core.api.Assertions;
@@ -601,12 +602,36 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData deleteAgainDocumentWithTheAddressType(String id, int httpStatusCode) {
+        return step("Удалить повторно документ с типом \"ADDRESS\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
     public static void verifyThatDocumentOfTheAddressTypeIsBeingDeleted(AddressRoot actualDocumentSend, String
             expectedSubscriptionTypeCodeSendDocumentId, String expectedSubscriptionTypeCodeSendGlobalId, String expectedSubscriptionTypeCodeSendUnom) {
         step("Проверить, что удаляется документ с типом \"ADDRESS\"", () -> {
             checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedDocumentId(actualDocumentSend, expectedSubscriptionTypeCodeSendDocumentId);
             checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedGlobalId(actualDocumentSend, expectedSubscriptionTypeCodeSendGlobalId);
             checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedUnom(actualDocumentSend, expectedSubscriptionTypeCodeSendUnom);
+        });
+    }
+
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeDownload(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"ADDRESS\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

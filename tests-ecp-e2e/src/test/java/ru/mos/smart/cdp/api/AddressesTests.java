@@ -12,6 +12,7 @@ import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.addressesUpdate.BuildingUpdate;
 import models.cdp.addresses.doc.Address;
 import models.cdp.addresses.doc.CreateAddressDocument;
+import models.cdp.erknm.ErknmData;
 import models.cdp.unom.UnomDoc;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -22,9 +23,11 @@ import java.io.IOException;
 
 import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessage.DELETE_DOCUMENT_ADDRESS;
 import static utils.FileUtils.readStringFromFile;
 
 @Epic("OASI")
@@ -440,6 +443,8 @@ public class AddressesTests {
         AddressRoot documentDelete = AddressesSteps.deleteDocumentWithTheAddressType(eventId, SC_OK);
         AddressesSteps.verifyThatDocumentOfTheAddressTypeIsBeingDeleted(documentDelete,
                 "1040352711", "1040352711", "5261735");
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheAddressType(eventId, SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeDownload(errorMessage, DELETE_DOCUMENT_ADDRESS.content);
     }
 }
 
