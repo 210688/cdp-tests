@@ -4,6 +4,7 @@ import api.steps.cdp.management.ManagementApiSteps;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.management.AccessRoot;
 import models.cdp.management.ManagementAttribute;
 import models.cdp.management.ManagementDocument;
 import org.junit.jupiter.api.DisplayName;
@@ -124,6 +125,19 @@ public class ManagementTests {
         String expectedResponse = getDocumentValue("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID");
         Response response = ManagementApiSteps.createFolderForTheSpecifiedDocumentInManagement(getDocumentValue("MANAGEMENT_CRUD_UODATE_ID"), SC_OK);
         ManagementApiSteps.verifyThatWeReceiveTheFolderIdForTheSpecifiedDocumentInManagement(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("25354")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Создать документ с типом \"ACCESS\"")
+    @Description("Проверить, что получаем документ с типом \"ACCESS\"")
+    void createDocumentWithTheAccessType() {
+        AccessRoot actualDocumentSend = ManagementApiSteps.createDocumentWithTheAccessType(SC_OK);
+        ManagementApiSteps.verifyThatDocumentOfTheAccessTypeIsBeingCreated(actualDocumentSend, "new",
+                "Заявка подана", "primary");
     }
 }
 

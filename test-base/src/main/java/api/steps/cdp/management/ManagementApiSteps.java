@@ -1,9 +1,12 @@
 package api.steps.cdp.management;
 
 import io.restassured.response.Response;
+import models.cdp.addresses.AddressRoot;
+import models.cdp.management.AccessRoot;
 import models.cdp.management.ManagementAttribute;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
+import static data.endpoints.AddressesEndpoint.ADDRESSES_ADDRESS_CREATE;
 import static data.endpoints.ManagementEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -113,6 +116,63 @@ public class ManagementApiSteps {
             assertThat(actualValue)
                     .as("В ответе должен приходить id папки для указанного документа")
                     .isEqualTo(expectedValue);
+        });
+    }
+
+    public static AccessRoot createDocumentWithTheAccessType(int httpStatusCode) {
+        return step("Создать документ с типом \"ACCESS\"", () -> {
+            String url = String.format("%s/", MANAGEMENT_API_DOCUMENT_ACCESS_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AccessRoot.class);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCode(AccessRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode) {
+        step("Проверить, что создаётся code документа заданного типа" + expectedSubscriptionTypeCodeSendCode, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAccess().getStatus().getCode();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendCode, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendCode);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(AccessRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendName) {
+        step("Проверить, что создаётся name документа заданного типа" + expectedSubscriptionTypeCodeSendName, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAccess().getStatus().getName();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendName, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendName);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedColor(AccessRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendColor) {
+        step("Проверить, что создаётся color документа заданного типа" + expectedSubscriptionTypeCodeSendColor, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAccess().getStatus().getName();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendColor, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendColor);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheAccessTypeIsBeingCreated(AccessRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode, String expectedSubscriptionTypeCodeSendName, String expectedSubscriptionTypeCodeSendColor) {
+        step("Проверить, что получаем документ с типом \"ACCESS\"", () -> {
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCode(actualDocumentSend, expectedSubscriptionTypeCodeSendCode);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(actualDocumentSend, expectedSubscriptionTypeCodeSendName);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedColor(actualDocumentSend, expectedSubscriptionTypeCodeSendColor);
         });
     }
 }
