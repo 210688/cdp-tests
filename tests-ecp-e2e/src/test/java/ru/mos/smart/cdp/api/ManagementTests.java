@@ -138,6 +138,8 @@ public class ManagementTests {
         AccessRoot actualDocumentSend = ManagementApiSteps.createDocumentWithTheAccessType(SC_OK);
         ManagementApiSteps.verifyThatDocumentOfTheAccessTypeIsBeingCreated(actualDocumentSend, "new",
                 "Заявка подана", "primary");
+        String eventId = actualDocumentSend.getId();
+        AccessRoot documentDelete = ManagementApiSteps.createFolderForTheSpecifiedDocumentInAccess(eventId, "ACCESS", SC_OK);
     }
 }
 

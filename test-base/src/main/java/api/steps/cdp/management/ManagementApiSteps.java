@@ -159,7 +159,7 @@ public class ManagementApiSteps {
     public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedColor(AccessRoot actualDocumentSend, String
             expectedSubscriptionTypeCodeSendColor) {
         step("Проверить, что создаётся color документа заданного типа" + expectedSubscriptionTypeCodeSendColor, () -> {
-            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAccess().getStatus().getName();
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAccess().getStatus().getColor();
             assertThat(actualSendSubscriptionTypeCodeValue)
                     .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
                             expectedSubscriptionTypeCodeSendColor, actualSendSubscriptionTypeCodeValue)
@@ -173,6 +173,19 @@ public class ManagementApiSteps {
             checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCode(actualDocumentSend, expectedSubscriptionTypeCodeSendCode);
             checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(actualDocumentSend, expectedSubscriptionTypeCodeSendName);
             checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedColor(actualDocumentSend, expectedSubscriptionTypeCodeSendColor);
+        });
+    }
+
+    public static AccessRoot createFolderForTheSpecifiedDocumentInAccess(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ с типом \"ACCESS\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", MANAGEMENT_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AccessRoot.class);
         });
     }
 }
