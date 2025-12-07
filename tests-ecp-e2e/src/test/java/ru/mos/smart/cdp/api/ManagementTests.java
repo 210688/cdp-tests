@@ -1,7 +1,9 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.management.ManagementApiSteps;
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
@@ -131,10 +133,13 @@ public class ManagementTests {
     }
 
     @Test
+    @OnPreprodAndStageOnly
+    @Comment("Нельзя создавать документы на проде для management")
     @AllureId("25354")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
+    @Tag("onPreprodAndStageOnly")})
     @DisplayName("Создать документ с типом \"ACCESS\"")
     @Description("Проверить, что получаем документ с типом \"ACCESS\"")
     void createDocumentWithTheAccessType() {
