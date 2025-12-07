@@ -434,7 +434,7 @@ public class AddressesTests {
     @AllureId("24948")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
             @Tag("platform"), @Tag("onPreprodAndStageOnly")})
     @DisplayName("Создать документ с типом \"ADDRESS\"")
     @Description("Проверить, что создаётся документ с типом \"ADDRESS\"")

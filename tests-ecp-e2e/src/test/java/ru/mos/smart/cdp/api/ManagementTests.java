@@ -138,7 +138,7 @@ public class ManagementTests {
     @AllureId("25354")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
+    @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
     @Tag("onPreprodAndStageOnly")})
     @DisplayName("Создать документ с типом \"ACCESS\"")
     @Description("Проверить, что получаем документ с типом \"ACCESS\"")
