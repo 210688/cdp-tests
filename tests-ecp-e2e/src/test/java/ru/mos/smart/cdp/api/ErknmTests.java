@@ -128,7 +128,7 @@ public class ErknmTests {
     @AllureId("23838")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("erknm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+    @Tags({@Tag("positive"), @Tag("erknm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"),
             @Tag("catalog-register"), @Tag("platform"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Создать новый документ для проверки отправки в ЕРКНМ")
     @Description("Проверить, что получаем новый документ для проверки отправки в ЕРКНМ")
