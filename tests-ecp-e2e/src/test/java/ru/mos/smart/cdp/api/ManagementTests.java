@@ -4,6 +4,7 @@ import api.steps.cdp.management.ManagementApiSteps;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.management.AccessRoot;
 import models.cdp.management.ManagementAttribute;
 import models.cdp.management.ManagementDocument;
@@ -16,8 +17,10 @@ import java.io.IOException;
 
 import static api.steps.cdp.management.ManagementApiSteps.updateDocumentDataOfAGivenTypeViaPartialLdap;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessage.DELETE_DOCUMENT_ACCESS;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -139,7 +142,11 @@ public class ManagementTests {
         ManagementApiSteps.verifyThatDocumentOfTheAccessTypeIsBeingCreated(actualDocumentSend, "new",
                 "Заявка подана", "primary");
         String eventId = actualDocumentSend.getId();
-        AccessRoot documentDelete = ManagementApiSteps.createFolderForTheSpecifiedDocumentInAccess(eventId, "ACCESS", SC_OK);
+        AccessRoot documentDelete = ManagementApiSteps.deleteFolderForTheSpecifiedDocumentInAccess(eventId, "ACCESS", SC_OK);
+        ManagementApiSteps.verifyThatDocumentOfTheAccessTypeIsBeingDelete(documentDelete, "new",
+                "Заявка подана", "primary");
+        ErknmData errorMessage = ManagementApiSteps.deleteAgainFolderForTheSpecifiedDocumentInAccess(eventId, "ACCESS", SC_NOT_FOUND);
+        ManagementApiSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeAccess(errorMessage, DELETE_DOCUMENT_ACCESS.content);
     }
 }
 
