@@ -146,6 +146,25 @@ public class AssertionService {
         });
     }
 
+    public static void checkErrorDeleteFillFromDictionary(BackendErrorResponse errorResponse, String expectedMessage) {
+        step(String.format("Проверить, что строка 'NAME' является обязательной к заполнению '%s'", expectedMessage), () -> {
+
+            assertThat(errorResponse)
+                    .overridingErrorMessage("Ответ об ошибке не должен быть null")
+                    .isNotNull();
+
+            String actualMessage = errorResponse.getMessage();
+
+            assertThat(actualMessage)
+                    .overridingErrorMessage(
+                            "Ожидалось сообщение об ошибке: [%s], но получено: [%s]",
+                            expectedMessage,
+                            actualMessage != null ? actualMessage : "null"
+                    )
+                    .contains(expectedMessage);
+        });
+    }
+
     public static void checkContainsPermission(List<PermissionsDtoItem> items,
                                                String expectedSubjectId, String expectedPermissions) {
         step(String.format("Проверить, что ответ содержится subjectId='%s' и permissions='%s'",

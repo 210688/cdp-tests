@@ -1,3 +1,18 @@
+import groovy.json.JsonSlurper
+
+// ------------------------
+// Чтение JSON с окружениями
+// ------------------------
+def readEnvironment() {
+    def configFile = file("${rootDir}/test-base/src/main/resources/config/environment.json")
+    if (!configFile.exists()) {
+        throw new GradleException("Файл environment.json не найден: ${configFile}")
+    }
+
+    def json = new JsonSlurper().parseText(configFile.text)
+    return json.active ?: "stage" // дефолт "stage"
+}
+
 buildscript {
     ext {
         junitVersion = '5.9.3'
@@ -84,26 +99,58 @@ compileTestJava {
     options.encoding = 'UTF-8'
 }
 
-tasks.withType(Test) {
-    if (System.getProperty("environment") == null) {
-        System.setProperty("environment", "stage")
-        //System.setProperty("environment", "prod")
-        //System.setProperty("environment", "preprod")
-        //System.setProperty("environment", "preprodCdpV2")
-        //System.setProperty("environment", "prodCdpV2")
-    }
+// ------------------------
+// Конфигурация задач типа Test
+// ------------------------
+def env = System.getProperty("environment") ?: readEnvironment()
+System.setProperty("environment", env)
 
-    systemProperties(System.getProperties())
+println "Используем environment: ${env}"
+
+tasks.withType(Test).configureEach {
+    systemProperty "environment", env
     useJUnitPlatform()
-
     testLogging {
         events "started", "skipped", "passed", "failed", "standard_error", "standard_out"
         exceptionFormat "short"
     }
 }
 
+def testTags = [
+        'stage',
+        'preprod',
+        'prod',
+        'preprodCdpV2',
+        'prodCdpV2',
+        'onlyStageAndPreprod',
+        'regres',
+        'debug',
+        'map2D',
+        'mapСD',
+        'mkaopugd',
+        'mkapmii',
+        'mkasdprv',
+        'rayon',
+        'mrgp',
+        'oasi',
+        'ossigmip',
+        'ugd',
+        'swagger',
+        'mydistrict',
+        'lcs',
+        'miss'
+]
 
-tasks.register('stage', Test) {
+testTags.each { tagName ->
+    tasks.register(tagName, Test) {
+        useJUnitPlatform {
+            includeTags tagName
+        }
+    }
+}
+
+
+/*tasks.register('stage', Test) {
     useJUnitPlatform {
         includeTags 'stage'
     }
@@ -161,8 +208,9 @@ task mapСD(type: Test) {
     useJUnitPlatform {
         includeTags 'mapСD'
     }
-}
+}*/
 
+/*
 task mkaopugd(type: Test) {
     useJUnitPlatform {
         includeTags 'mkaopugd'
@@ -225,4 +273,4 @@ task miss(type: Test) {
     useJUnitPlatform {
         includeTags 'miss'
     }
-}
+}*/

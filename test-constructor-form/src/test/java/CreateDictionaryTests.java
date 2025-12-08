@@ -3,6 +3,7 @@ import helpers.constructorForm.DataFactory;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.constructorForm.BackendErrorResponse;
 import models.constructorForm.FormSetupResult;
 import models.constructorForm.TestElementData;
 import models.constructorForm.update.ObjectFormResponse;
@@ -18,10 +19,10 @@ import java.util.List;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static java.lang.String.valueOf;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
-import static steps.AssertionService.checkCutRows;
-import static steps.AssertionService.checkDictionaryContents;
+import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static utils.constructorFormUtils.AttributeUtils.LINK;
 import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
@@ -51,6 +52,27 @@ public class CreateDictionaryTests {
 
         checkDictionaryContents(listElementDictionary, List.of("Тестовый элемент для проверки заполнения 1",
                 "Тестовый элемент для проверки заполнения 2"), 2);
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("История изменений / Добавление атрибута")
+    @AllureId("21769")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Удаление несуществующей строки")
+    @Description("Проверить, что нет возможности удалить строку, поле 'NAME' является обязательным к заполнению")
+    public void CreateFilterForTheReport(FormRegistry formRegistry) {
+        List<TestElementData> elementFromDictionary = List.of(
+                new TestElementData(1, null, 1)
+        );
+
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY, elementFromDictionary, DEFAULT_ATTRIBUTES);
+        int dictionaryId = result.getDictionaryId();
+        BackendErrorResponse errorDeleteFill = addElementToDictionary(valueOf(dictionaryId), result.getDictionaryModel(), 500);
+        checkErrorDeleteFillFromDictionary(errorDeleteFill, "Отсутствует значение для обязательного атрибута \"Наименование\" (NAME) в элементах -1.");
     }
 
     @Test
