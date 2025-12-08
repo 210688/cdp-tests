@@ -890,11 +890,26 @@ public class MdmTests {
     }
 
     @Test
-    @AllureId("23834")
+    @AllureId("23980")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Сдвиг даты-времени на заданное количество рабочих дней или заданное в часах и минутах рабочее время")
+    @Description("Проверить, что получаем дата-время в формате ISO_LOCAL_DATE_TIME")
+    void shiftingTheDateTimeBySpecifiedNumberOfWorkingDaysOrSpecifiedWorkingTimeInHoursAndMinutes() {
+        String expectedResponse = "2025-11-27T13:46:00";
+        Response response = UsersCountApiSteps.shiftingTheDateTimeBySpecifiedNumberOfWorkingDaysOrSpecifiedWorkingTimeInHoursAndMinutes
+                ("PT2H30M45S", "2025-11-27T10:15:30", SC_OK);
+        checkThatWeReceiveDateTimeFormat(response, expectedResponse);
+
+    }
+        @Test
+        @AllureId("23834")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+                @Tag("platform"), @Tag("mdm")})
     @DisplayName("Проверка по дате рабочего или выходного дня")
     @Description("Проверить, что получаем рабочий день в ответе от сервера")
     void checkByDateOfWorkingDayOrWeekend() {
@@ -910,12 +925,40 @@ public class MdmTests {
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Сдвиг даты-времени на заданное в часах и минутах рабочее время")
-    @Description("Проверить, что получаем дату  только рабочего дня в ответе от сервера")
+    @Description("Проверить, что получаем дату только рабочего дня в ответе от сервера")
     void shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes() {
         String expectedResponse = "2025-11-25T16:00:00";
         Response response = UsersCountApiSteps.shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes("PT1H30M",
                 "2025-11-25T14:30:00", SC_OK);
         UsersCountApiSteps.checkThatWeReceiveOnlyTheDateOfTheWorkingDayInTheResponseFromTheServer(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("24340")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Сдвиг даты-времени на заданное количество рабочих дней")
+    @Description("Проверить, что получаем дату-времени на заданное количество рабочих дней")
+    void shiftingTheDateAndTimeBySpecifiedNumberOfWorkingDays() {
+        String expectedResponse = "2025-12-02T17:00:00";
+        Response response = UsersCountApiSteps.shiftingTheDateAndTimeBySpecifiedNumberOfWorkingDays("2025-11-27T13:46:00", "3", SC_OK);
+        UsersCountApiSteps.checkThatWeGetTheDateTimeForTheSpecifiedNumberOfWorkingDays(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("24409")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Смещение основной ТЗ системы (+03:00)")
+    @Description("Проверить, что получаем часовой пояс основной системы (+03:00)")
+    void shiftOfTheMainSystemSpecification() {
+        String expectedResponse = "+03:00";
+        Response response = UsersCountApiSteps.shiftOfTheMainSystemSpecification(SC_OK);
+        UsersCountApiSteps.checkThatWeAreReceivingTheTimeZoneOfTheMainSystem(response, expectedResponse);
     }
 }
 

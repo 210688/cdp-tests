@@ -1,0 +1,27 @@
+[
+  {
+    "processInstanceId": "1599198",
+    "latestVersion": true,
+    "currentBPVersion": {
+      "id": "sysreg_RegisterUsers_prc:10:962508",
+      "key": "sysreg_RegisterUsers_prc",
+      "version": "10",
+      "releaseNum": "46",
+      "releaseDateTime": "2022-01-19T16:27:56",
+      "name": "Регистрация пользователей",
+      "description": "Регистрация пользователей",
+      "startFormDefined": true,
+      "suspended": false,
+      "deployment": {
+        "id": "962505",
+        "name": "sysreg_RegisterUsers_prc.bpmn",
+        "deploymentTime": "2022-05-29T14:19:05.968"
+      },
+      "resourceName": "sysreg_RegisterUsers_prc.bpmn",
+      "diagramResourceName": "sysreg_RegisterUsers_prc.sysreg_RegisterUsers_prc.png",
+      "deploymentId": "962505",
+      "hasStartEvent": true
+    },
+    "latestBPVersion": null
+  }
+]
