@@ -169,6 +169,36 @@ public class ShablonObjectSteps {
                 });
     }
 
+    public static void createModelReportFromFilter(String reportId, String code, int dictionaryId,  int httpStatusCode) {
+        step(format("Создать модель тестового отчета c фильтром и reportId=%s", reportId), () -> {
+            try {
+                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithValue(reportId);
+                String template = readStringFromFile(getDocumentValueCF("MODEL_REPORT_SHABLON_FROM_FILTER"));
+
+                String filledJson = template
+                        .replace("{{code}}", code)
+                        .replace("{{reportId}}", reportId)
+                        .replace("{{dictionaryId}}", String.valueOf(dictionaryId));
+
+                new ObjectMapper().readTree(filledJson);
+
+                Response response = givenServiceUserCdpV2()
+                        .body(filledJson)
+                        .log().body()
+                        .post(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+
     public static void createModelReport(String reportId, String code, int dictionaryId,  int httpStatusCode) {
         step(format("Создать модель тестового отчета c reportId=%s", reportId), () -> {
             try {
@@ -184,6 +214,7 @@ public class ShablonObjectSteps {
 
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
+                        .log().body()
                         .post(url)
                         .then()
                         .extract()
