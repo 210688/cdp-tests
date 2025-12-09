@@ -22,6 +22,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.ErrorMessage.ERKNM_ERROR;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_STATUS_FOR_PGU;
 import static utils.FileUtils.readStringFromFile;
 import static utils.RandomUtils.randomUUIDGenerator;
 
@@ -288,7 +289,7 @@ public class EtpTests {
         EtpSteps.verifyThatDocumentOfTheSpecifiedTypeStatusForPguV61IsBeingDelete(documentDelete,
                 "VERSION_6_1", "065303", "1040");
         EtpStatusForPguRoot documentDeletes = EtpSteps.deleteAgainDocumentOfTheSpecifiedTypeStatusForPguV61(eventId, "STATUS-FOR-PGU-V61", SC_NOT_FOUND);
-        ErknmData errorMessage = EtpSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeStatusForPguV61(documentDeletes, )
+        ErknmData errorMessage = EtpSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeStatusForPguV61(documentDeletes, DELETE_DOCUMENT_STATUS_FOR_PGU.content);
     }
 }
 
