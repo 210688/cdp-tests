@@ -258,18 +258,33 @@ public class EtpTests {
                 getDocumentValue("ETP_CRUD_FETCH_PAGESIZE_ID"));
 
     }
-        @Test
-        @AllureId("24111")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
-        @DisplayName("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
-        @Description("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
-        void getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61 () {
-            Response response = EtpSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61("STATUS-FOR-PGU-V61", SC_OK);
-            EtpSteps.checkTheNumberOfDocumentsOfTheSpecifiedType(response);
-        }
+
+    @Test
+    @AllureId("24111")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61() {
+        Response response = EtpSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61("STATUS-FOR-PGU-V61", SC_OK);
+        EtpSteps.checkTheNumberOfDocumentsOfTheSpecifiedType(response);
     }
+
+    @Test
+    @AllureId("24079")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Создать документ заданного типа \"STATUS-FOR-PGU-V61\"")
+    @Description("Проверить, что создаётся документ заданного типа \"STATUS-FOR-PGU-V61\"")
+    void createDocumentOfTheSpecifiedTypeStatusForPguV61() {
+        EtpStatusForPguRoot actualDocumentSend = EtpSteps.createDocumentOfTheSpecifiedTypeStatusForPguV61
+                ("STATUS-FOR-PGU-V61", SC_OK);
+        EtpSteps.verifyThatDocumentOfTheSpecifiedTypeStatusForPguV61IsBeingCreated(actualDocumentSend,
+                "VERSION_6_1", "065303", "1040");
+    }
+}
 
 
 
