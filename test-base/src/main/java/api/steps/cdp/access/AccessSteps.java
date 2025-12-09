@@ -6,6 +6,7 @@ import io.restassured.http.Method;
 import io.restassured.response.Response;
 import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
+import models.cdp.etp.EtpStatusForPguRoot;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -13,6 +14,7 @@ import java.util.Arrays;
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.AccessEndpoint.*;
+import static data.endpoints.EtpEndpoint.ETP_CRUD_CREATE;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -366,6 +368,21 @@ public class AccessSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static EtpStatusForPguRoot createDocumentOfTheSpecifiedTypeRequest(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"REQUEST\"", () -> {
+            String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(EtpStatusForPguRoot.class);
         });
     }
 }

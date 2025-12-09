@@ -327,6 +327,18 @@ public class AccessTests {
         AccessSteps.grantAccessRightsUponRequest(getDocumentValue("ACCESS_LOG_ID_DOC"), SC_OK);
         AccessSteps.verifyThatWeAreReceivingAccessRightsForTheRequest("ACCESS_LOG_ID", SC_NOT_FOUND);
     }
+
+    @Test
+    @AllureId("24579")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\"")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\"")
+    void createDocumentOfTheSpecifiedTypeRequest() {
+        AccessSteps.createDocumentOfTheSpecifiedTypeRequest("REQUEST", SC_OK);
+    }
 }
 
 
