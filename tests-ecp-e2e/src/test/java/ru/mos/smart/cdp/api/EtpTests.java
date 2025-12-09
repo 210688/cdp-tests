@@ -278,7 +278,7 @@ public class EtpTests {
     @AllureId("24079")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive"),})
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"), @Tag("positive"),})
     @Tag("onPreprodAndStageOnly")
     @DisplayName("Создать документ заданного типа \"STATUS-FOR-PGU-V61\"")
     @Description("Проверить, что создаётся документ заданного типа \"STATUS-FOR-PGU-V61\"")
