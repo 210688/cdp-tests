@@ -341,6 +341,8 @@ public class AccessTests {
         AccessFolderRequestRoot actualDocumentSend = AccessSteps.createDocumentOfTheSpecifiedTypeRequest("REQUEST", SC_OK);
         AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingCreated(actualDocumentSend,
                 "done!", "Завершена!");
+        String eventId = actualDocumentSend.getId();
+        AccessFolderRequestRoot documentDelete = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequest(eventId, "REQUEST", SC_OK);
     }
 }
 
