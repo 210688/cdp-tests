@@ -4,8 +4,10 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.catalog.CatalogDoc;
+import models.cdp.catalog.CatalogsPublishRoot;
 import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
 import models.cdp.catalog.catalogCsv.CsvBuild;
+import models.cdp.eventmanager.EventmanagerCrud;
 import org.assertj.core.api.Assertions;
 
 import java.io.File;
@@ -1042,6 +1044,61 @@ public class CatalogSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+    public static CatalogsPublishRoot createDocumentOfTheSpecifiedTypePublish(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"PUBLISH\"", () -> {
+            String url = String.format("%s/%s?flagReindex=true", CATALOGS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("CATALOGS_CRUD_CREATE_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(CatalogsPublishRoot.class);
+        });
+    }
+    public static void checkThatAsubscriberCodeOfTheFileCatalogSupplierIsCreated(CatalogsPublishRoot actualDocumentSend, String
+            expectedFileCatalogSupplierSend) {
+        step("Проверить, что создаётся catalogSupplier документа заданного типа" + expectedFileCatalogSupplierSend, () -> {
+            String actualSendFileIdValue = actualDocumentSend.getPublish().getCatalogSupplier();
+            Assertions.assertThat(actualSendFileIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedFileCatalogSupplierSend, actualSendFileIdValue)
+                    .isEqualTo(expectedFileCatalogSupplierSend);
+        });
+    }
+
+    public static void checkThatAsubscriberCodeOfTheFileCatalogRecipientIsCreated(CatalogsPublishRoot actualDocumentSend, String
+            expectedFileCatalogRecipientSend) {
+        step("Проверить, что создаётся catalogRecipient документа заданного типа" + expectedFileCatalogRecipientSend, () -> {
+            String actualSendFileIdValue = actualDocumentSend.getPublish().getCatalogRecipient();
+            Assertions.assertThat(actualSendFileIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedFileCatalogRecipientSend, actualSendFileIdValue)
+                    .isEqualTo(expectedFileCatalogRecipientSend);
+        });
+    }
+
+    public static void checkThatAsubscriberCodeOfTheFileCatalogCodeIsCreated(CatalogsPublishRoot actualDocumentSend, String
+            expectedFileCatalogCodeSend) {
+        step("Проверить, что создаётся catalogCode документа заданного типа" + expectedFileCatalogCodeSend, () -> {
+            String actualSendFileIdValue = String.valueOf(actualDocumentSend.getPublish().getCatalogCode());
+            Assertions.assertThat(actualSendFileIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedFileCatalogCodeSend, actualSendFileIdValue)
+                    .isEqualTo(expectedFileCatalogCodeSend);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypePublishIsBeingCreated(CatalogsPublishRoot actualDocumentSend, String
+            expectedFileCatalogSupplierSend, String expectedFileCatalogRecipientSend, String expectedFileCatalogCodeSend) {
+        step("Проверить, что создаётся документ заданного типа \"PUBLISH\"", () -> {
+            checkThatAsubscriberCodeOfTheFileCatalogSupplierIsCreated(actualDocumentSend, expectedFileCatalogSupplierSend);
+            checkThatAsubscriberCodeOfTheFileCatalogRecipientIsCreated(actualDocumentSend, expectedFileCatalogRecipientSend);
+            checkThatAsubscriberCodeOfTheFileCatalogCodeIsCreated(actualDocumentSend, expectedFileCatalogCodeSend);
         });
     }
 }

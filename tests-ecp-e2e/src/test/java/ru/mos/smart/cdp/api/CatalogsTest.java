@@ -5,6 +5,7 @@ import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.catalog.CatalogDoc;
+import models.cdp.catalog.CatalogsPublishRoot;
 import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
 import models.cdp.catalog.catalogCrudUpdate.CatalogDictionary;
 import models.cdp.catalog.catalogCsv.CsvBuild;
@@ -884,7 +885,6 @@ public class CatalogsTest {
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
-
     @DisplayName("Получить данные процессов публикации и результатов публикации каталога по его коду и источнику данных")
     @Description("Проверить, что получаем данные процессов публикации и результатов публикации каталога по его коду и источнику данных")
     void getDataOnPublishingProcessesAndPublishingResultsOfCatalogByItsCodeAndDataSource() throws IOException {
@@ -1067,6 +1067,7 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных" +
                 " идентификаторов объектов", expectedResponse, response);
     }
+
     @Test
     @AllureId("24147")
     @Owner("Gordienko")
@@ -1120,6 +1121,22 @@ public class CatalogsTest {
         Response response = CatalogSteps.getTypedDirectoryDataByGlobalEntryIdentifiers(SC_OK);
         checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов записей",
                 expectedResponse, response);
+    }
+
+    @Test
+    @OnPreprodAndStageOnly
+    @Comment("Нельзя создавать документы на проде для catalogs")
+    @AllureId("24701")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform"), @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ заданного типа \"PUBLISH\"")
+    @Description("Проверить, что создаётся документ заданного типа \"PUBLISH\"")
+    void createDocumentOfTheSpecifiedTypePublish() {
+        CatalogsPublishRoot actualDocumentSend = CatalogSteps.createDocumentOfTheSpecifiedTypePublish("PUBLISH", SC_OK);
+        CatalogSteps.verifyThatDocumentOfTheSpecifiedTypePublishIsBeingCreated(actualDocumentSend,
+                "UGD_EHD", "odopm", "116945");
     }
 }
 
