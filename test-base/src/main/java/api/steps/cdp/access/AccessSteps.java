@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.http.Method;
 import io.restassured.response.Response;
+import models.cdp.access.AccessFolderRequestRoot;
 import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
 import models.cdp.etp.EtpStatusForPguRoot;
@@ -371,7 +372,7 @@ public class AccessSteps {
         });
     }
 
-    public static EtpStatusForPguRoot createDocumentOfTheSpecifiedTypeRequest(String anyDocumentTypeCode, int httpStatusCode) {
+    public static AccessFolderRequestRoot createDocumentOfTheSpecifiedTypeRequest(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"REQUEST\"", () -> {
             String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
             String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
@@ -382,7 +383,37 @@ public class AccessSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(EtpStatusForPguRoot.class);
+            return response.as(AccessFolderRequestRoot.class);
+        });
+    }
+
+    public static void checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCode(AccessFolderRequestRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode) {
+        step("Проверить, что создаётся code документа заданного типа" + expectedSubscriptionTypeCodeSendCode, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getRequest().getStatus().getCode();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendCode, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendCode);
+        });
+    }
+
+    public static void checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(AccessFolderRequestRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendName) {
+        step("Проверить, что создаётся name документа заданного типа" + expectedSubscriptionTypeCodeSendName, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getRequest().getStatus().getCode();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendName, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendName);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingCreated(AccessFolderRequestRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode, String expectedSubscriptionTypeCodeSendName) {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\"", () -> {
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCode(actualDocumentSend, expectedSubscriptionTypeCodeSendCode);
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(actualDocumentSend, expectedSubscriptionTypeCodeSendName);
         });
     }
 }

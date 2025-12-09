@@ -7,6 +7,7 @@ import helpers.junit.annotations.OnPreprodAndStageOnly;
 import helpers.junit.annotations.ResourceValidation;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.access.AccessFolderRequestRoot;
 import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
 import org.junit.jupiter.api.DisplayName;
@@ -337,7 +338,9 @@ public class AccessTests {
     @DisplayName("Создать документ заданного типа \"REQUEST\"")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\"")
     void createDocumentOfTheSpecifiedTypeRequest() {
-        AccessSteps.createDocumentOfTheSpecifiedTypeRequest("REQUEST", SC_OK);
+        AccessFolderRequestRoot actualDocumentSend = AccessSteps.createDocumentOfTheSpecifiedTypeRequest("REQUEST", SC_OK);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingCreated(actualDocumentSend,
+                "done!", "Завершена!");
     }
 }
 
