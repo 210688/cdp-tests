@@ -401,7 +401,7 @@ public class AccessSteps {
     public static void checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(AccessFolderRequestRoot actualDocumentSend, String
             expectedSubscriptionTypeCodeSendName) {
         step("Проверить, что создаётся name документа заданного типа" + expectedSubscriptionTypeCodeSendName, () -> {
-            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getRequest().getStatus().getCode();
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getRequest().getStatus().getName();
             assertThat(actualSendSubscriptionTypeCodeValue)
                     .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
                             expectedSubscriptionTypeCodeSendName, actualSendSubscriptionTypeCodeValue)
