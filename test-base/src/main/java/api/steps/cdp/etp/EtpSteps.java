@@ -1,6 +1,7 @@
 package api.steps.cdp.etp;
 
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.etp.*;
 import models.cdp.unom.UnomDoc;
 import org.assertj.core.api.Assertions;
@@ -352,7 +353,7 @@ public class EtpSteps {
         });
     }
 
-    public static EtpStatusForPguRoot deleteAgainDocumentOfTheSpecifiedTypeStatusForPguV61(String anyDocumentTypeCode, String id, int httpStatusCode) {
+    public static ErknmData deleteAgainDocumentOfTheSpecifiedTypeStatusForPguV61(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Удалить повторно документ заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
             String url = String.format("%s/%s/%s?flagReindex=true", ETP_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
             Response response = givenServiceUser()
@@ -361,11 +362,11 @@ public class EtpSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(EtpStatusForPguRoot.class);
+            return response.as(ErknmData.class);
         });
     }
 
-    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeStatusForPguV61(EtpStatusForPguRoot errorMessage, String expectedErrorUserMessage) {
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeStatusForPguV61(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что документ действительно удалился для заданного типа \"STATUS-FOR-PGU-V61\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();

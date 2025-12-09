@@ -288,8 +288,8 @@ public class EtpTests {
         EtpStatusForPguRoot documentDelete = EtpSteps.deleteDocumentOfTheSpecifiedTypeStatusForPguV61(eventId, "STATUS-FOR-PGU-V61", SC_OK);
         EtpSteps.verifyThatDocumentOfTheSpecifiedTypeStatusForPguV61IsBeingDelete(documentDelete,
                 "VERSION_6_1", "065303", "1040");
-        EtpStatusForPguRoot documentDeletes = EtpSteps.deleteAgainDocumentOfTheSpecifiedTypeStatusForPguV61(eventId, "STATUS-FOR-PGU-V61", SC_NOT_FOUND);
-        ErknmData errorMessage = EtpSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeStatusForPguV61(documentDeletes, DELETE_DOCUMENT_STATUS_FOR_PGU.content);
+        ErknmData errorMessage = EtpSteps.deleteAgainDocumentOfTheSpecifiedTypeStatusForPguV61(eventId, "STATUS-FOR-PGU-V61", SC_NOT_FOUND);
+        EtpSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeStatusForPguV61(errorMessage, DELETE_DOCUMENT_STATUS_FOR_PGU.content);
     }
 }
 
