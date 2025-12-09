@@ -3,9 +3,11 @@ import helpers.constructorForm.DataFactory;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.builders.FormBuilder;
 import models.constructorForm.BackendErrorResponse;
 import models.constructorForm.FormSetupResult;
 import models.constructorForm.TestElementData;
+import models.constructorForm.FormResult;
 import models.constructorForm.update.ObjectFormResponse;
 import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.DisplayName;
@@ -19,6 +21,7 @@ import java.util.List;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static io.qameta.allure.Allure.step;
 import static java.lang.String.valueOf;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
@@ -273,8 +276,8 @@ public class CreateDictionaryTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить связанные ячейки в связанный единичный справочник")
     @Description("Проверить, что создается связанный единичный справочник при попытке связать ячейки в 2 справочниках")
-    void checkAddLinkedCellsToLinkedMoreDictionary() {
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
+    void checkAddLinkedCellsToLinkedMoreDictionary(FormRegistry formRegistry) {
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
         addElementToDictionary(String.valueOf(dictionaryId), model, 200);
@@ -296,5 +299,26 @@ public class CreateDictionaryTests {
                         "Тестовый элемент для проверки заполнения 2"),
                 2);
 
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения отчета")
+    @AllureId("20839")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Получение модели справочника")
+    @Description("Проверить, что получаем модель созданного тестового справочника")
+    void checkGetModelDictionary(FormRegistry formRegistry) {
+        FormResult result = FormBuilder
+                .create(DICTIONARY)
+                .dictionary()
+                .defaultElements()
+                .defaultAttributes()
+                .done()
+                .withCleanup(formRegistry)
+                .build();
     }
 }
