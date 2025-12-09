@@ -12,10 +12,10 @@ import static io.qameta.allure.Allure.step;
 
 public class LoginPage {
     private static final SelenideElement
-            gosSudir = $(".kc-form-button"),
+            gosSudir = $("#social-oidc"),
             header = $(".system-name"),
             techSupportButton = $("a[href='mailto:smart_support@mos.ru']"),
-            registrationProcedureButton = $("a.login-page-footer__reg"),
+            registrationProcedureButton = $(".login-page-footer__reg"),
             submitButton = $("#bind"),
             pageTitle = $(".page-title"),
             loginInput = $("#login"),

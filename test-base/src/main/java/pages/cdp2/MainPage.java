@@ -80,6 +80,36 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверить наличие информационной плашки с сообщением о необходимости оформления заявки на регистрацию")
+    public MainPage checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage() {
+        informationPlate.shouldHave(text("Заполните заявку на регистрацию"), ofSeconds(15));
+        return this;
+    }
+
+    @Step("Проверить наличие информационной плашки с сообщением об успешной отправке")
+    public MainPage checkPresenceOfInformationPlateWithMessageOfSuccessfulSending() {
+        informationPlate.shouldHave(text("Заявка на регистрацию отправлена на проверку"), ofSeconds(15));
+        return this;
+    }
+
+    @Step("Проверить наличие информационной плашки с сообщением о необходимости доработки заявки на регистрацию")
+    public MainPage checkPresenceOfInformationPlateWithNeedToReviseMessage() {
+        informationPlate.shouldHave(text("Заявка на регистрацию требует доработки"), ofSeconds(15));
+        return this;
+    }
+
+    @Step("Проверить наличие информационной плашки с сообщением об успешном завершении регистрации")
+    public MainPage checkPresenceOfInformationPlateWithSuccessfulCompleteOfRegistration() {
+        informationPlate.shouldHave(text("Регистрация успешно завершена"), ofSeconds(15));
+        return this;
+    }
+
+    @Step("Проверить наличие информационной плашки с сообщением об отклонении заявки на регистрацию")
+    public MainPage checkPresenceOfInformationPlateWithRejectionOfRegistration() {
+        informationPlate.shouldHave(text("Заявка на регистрацию отклонена"), ofSeconds(15));
+        return this;
+    }
+
     @Step("Проверка появления уведомления о необходимости заполнения задачи на регистрацию по истечении минуты и нажатия на кнопку 'Обновить'")
     public MainPage checkNotificationAfterRefreshButton() {
             boolean isTextPresent = informationPlate

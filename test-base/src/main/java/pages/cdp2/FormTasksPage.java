@@ -38,6 +38,7 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
             surnameField = $("input[placeholder='Введите фамилию']"),
             nameField = $("input[placeholder='Введите имя']"),
             patronymicField = $("input[placeholder='Введите отчество']"),
+            commentField = $("textarea[placeholder='Введите значение']"),
             emailField = $x("//p[contains(text(), ' Электронная почта  ')]/ancestor::div[contains(@class, 'justify-content-start')]" +
                     "//input[@placeholder='Введите значение']"),
             jobPositionField = $x("//p[contains(text(), ' Должность  ')]/ancestor::div[contains(@class, 'justify-content-start')]" +
@@ -54,13 +55,19 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
             sendButton = $x("//span[text()='Отправить']"),
             returnForRevisionButton = $x("//span[text()='Вернуть на доработку']"),
             approveButton = $x("//span[text()='Согласовать']"),
+            rejectButton = $x("//span[text()='Отказать']"),
+            confirmRejectButton = $x("//span[text()='Подтвердить отказ']"),
+            confirmButton = $x("//span[text()='Подтвердить']/.."),
             taskFormField = $("formly-field.form-container"),
             currentActiveTasksTab = $("button.trv-tabset__link_active"),
             completedTasksTab = $(byText("Завершенные задачи")),
             filterButton = $("button.btn-type-text"),
-            titleOfTasksSection = $("h3.bs-text-ex__h3");
+            //titleOfTasksSection = $("h3.bs-text-ex__h3");
+            titleOfTasksSection = $("h1.bs-text-ex__h1");
 
-
+    static String valueOfRandomComment;
+    static String valueOfNewUserJob;
+    static String valueOfNewUserPhoneNumber;
 
 
     @Step("Открыть страницу 'Задачи'")
@@ -182,6 +189,20 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверка заполненных полей в задаче 'Регистрация пользователя'")
+    public FormTasksPage checkFilledFieldsInUserRegistrationTask() {
+        assertEquals(surnameField.getAttribute("value"),valuesOfTasksFields.getSurnameOfNewUser());
+        assertEquals(nameField.getAttribute("value"),valuesOfTasksFields.getNameOfNewUser());
+        assertEquals(patronymicField.getAttribute("value"),valuesOfTasksFields.getPatronymicOfNewUser());
+        assertEquals(emailField.getAttribute("value"),valuesOfTasksFields.getEmailOfNewUser());
+        organizationFullNameField.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()));
+        innField.shouldHave(attribute("value", valuesOfTasksFields.getOrganizationINN()));
+        ogrnField.shouldHave(attribute("value", valuesOfTasksFields.getOrganizationOGRN()));
+        innField.shouldNotBe(editable);
+        ogrnField.shouldNotBe(editable);
+        return this;
+    }
+
     @Step("Проверка заполненных полей в задаче 'Проверка регистрации'")
     public FormTasksPage checkFilledFieldsInCheckingRegistrationTask() {
         taskCardPage.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()))
@@ -196,11 +217,26 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверка наличия комментария в задаче 'Регистрация пользователя'")
+    public FormTasksPage checkExistCommentInUserRegistrationTask() {
+        taskCardPage.shouldHave(text(valueOfRandomComment));
+        return this;
+    }
+
     @Step("Заполнение обязательных полей в задаче 'Регистрация пользователя'")
     public FormTasksPage fillRequiredFieldsInUserRegistrationTask() {
         jobPositionField.setValue(valuesOfTasksFields.getJobPositionOfNewUser());
         phoneNumberField.setValue(valuesOfTasksFields.getPhoneNumberOfNewUser());
         chooseOrganizationFromList();
+        return this;
+    }
+
+    @Step("Внести изменения в сведения о сотруднике в задаче 'Регистрация пользователя'")
+    public FormTasksPage makeChangesToEmployeeInformationInRegistrationTask() {
+        valueOfNewUserJob = valuesOfTasksFields.getNewJobPositionOfNewUser();
+        jobPositionField.setValue(valueOfNewUserJob);
+        valueOfNewUserPhoneNumber = valuesOfTasksFields.getNewPhoneNumberOfNewUser();
+        phoneNumberField.setValue(valueOfNewUserPhoneNumber);
         return this;
     }
 
@@ -234,12 +270,60 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
     @Step("Нажать на кнопку 'Вернуть на доработку'")
     public FormTasksPage clickReturnForRevisionButton() {
         returnForRevisionButton.click();
+        commentField.shouldBe(visible);
+        return this;
+    }
+
+    @Step("Заполнить поле для комментария")
+    public FormTasksPage fillCommentField() {
+        valueOfRandomComment = valuesOfTasksFields.getRandomComment();
+        commentField.setValue(valueOfRandomComment);
         return this;
     }
 
     @Step("Нажать на кнопку 'Согласовать'")
     public FormTasksPage clickApproveButton() {
         approveButton.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Отказать'")
+    public FormTasksPage clickRejectButton() {
+        rejectButton.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Подтвердить отказ'")
+    public FormTasksPage clickConfirmRejectButton() {
+        confirmRejectButton.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Подтвердить'")
+    public FormTasksPage clickConfirmButton() {
+        confirmButton.shouldNotHave(attribute("disabled"),ofSeconds(3)).click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Подтвердить' без заполнения поля 'Комментарий'")
+    public FormTasksPage clickConfirmButtonWithoutFillCommentField() {
+        try {
+            confirmButton.shouldNotHave(attribute("disabled"), ofSeconds(5)).click();
+        }
+        catch (AssertionError e){
+            shouldVisibleTitleOfTasksSection();
+        }
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Подтвердить отказ' без заполнения поля 'Комментарий'")
+    public FormTasksPage clickConfirmRejectButtonWithoutFillCommentField() {
+        try {
+            confirmRejectButton.shouldNotHave(attribute("disabled"), ofSeconds(5)).click();
+        }
+        catch (AssertionError e){
+            shouldVisibleTitleOfTasksSection();
+        }
         return this;
     }
 
