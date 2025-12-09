@@ -343,6 +343,8 @@ public class AccessTests {
                 "done!", "Завершена!");
         String eventId = actualDocumentSend.getId();
         AccessFolderRequestRoot documentDelete = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequest(eventId, "REQUEST", SC_OK);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDelete(documentDelete,
+                "done!", "Завершена!");
     }
 }
 

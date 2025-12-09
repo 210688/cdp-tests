@@ -429,7 +429,13 @@ public class AccessSteps {
             return response.as(AccessFolderRequestRoot.class);
         });
     }
-
+    public static void verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDelete(AccessFolderRequestRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode, String expectedSubscriptionTypeCodeSendName) {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\"", () -> {
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCode(actualDocumentSend, expectedSubscriptionTypeCodeSendCode);
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(actualDocumentSend, expectedSubscriptionTypeCodeSendName);
+        });
+    }
 }
 
 
