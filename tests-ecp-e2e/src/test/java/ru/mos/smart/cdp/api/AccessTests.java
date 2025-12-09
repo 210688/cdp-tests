@@ -10,6 +10,7 @@ import io.restassured.response.Response;
 import models.cdp.access.AccessFolderRequestRoot;
 import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
+import models.cdp.erknm.ErknmData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -22,6 +23,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -345,6 +347,8 @@ public class AccessTests {
         AccessFolderRequestRoot documentDelete = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequest(eventId, "REQUEST", SC_OK);
         AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDelete(documentDelete,
                 "done!", "Завершена!");
+        ErknmData errorMessage = AccessSteps.deleteAgainDocumentOfTheSpecifiedTypeRequest(eventId, "REQUEST", SC_NOT_FOUND);
+        AccessSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(errorMessage, DELETE_DOCUMENT_REQUEST.content);
     }
 }
 

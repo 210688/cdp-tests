@@ -11,9 +11,11 @@ public enum ErrorMessageApi {
     CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_PHONE("Не указан номер телефона пользователя"),
     PUBMESSAGE_NOT_FOUND("PubMessageType not found. SystemId=null, DocumentType=null"),
     AUTHENTICATION_REQUIRED("Full authentication is required to access this resource"),
-
     DELETE_DOCUMENT_STATUS_FOR_PGU("Удаление документа заданного типа: ресурс не найден, Ошибка удаления документа" +
             " Отправка статуса на ПГУ v6.1., Ошибка получения документа Отправка статуса на ПГУ v6.1.," +
+            " Документ не найден."),
+    DELETE_DOCUMENT_REQUEST("Удаление документа заданного типа: ресурс не найден, Ошибка удаления документа" +
+            " Заявка на предоставление прав доступа., Ошибка получения документа Заявка на предоставление прав доступа.," +
             " Документ не найден.");
 
 
