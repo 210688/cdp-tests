@@ -9,8 +9,27 @@ def readEnvironment() {
         throw new GradleException("Файл environment.json не найден: ${configFile}")
     }
 
-    def json = new JsonSlurper().parseText(configFile.text)
-    return json.active ?: "stage" // дефолт "stage"
+    def json = new JsonSlurper().parseText(configFile.text) as Map
+
+    def available = json["available"] as List ?: []
+    if (available.isEmpty()) {
+        throw new GradleException("Список 'available' в environment.json пустой или отсутствует.")
+    }
+
+    // чтение active
+    def activeFromJson = (json["active"] ?: "stage").toString().trim()
+    if (activeFromJson.isEmpty()) {
+        throw new GradleException("Поле 'active' в environment.json пустое.")
+    }
+
+    // -Denvironment имеет приоритет
+    def env = System.getProperty("environment") ?: activeFromJson
+
+    if (!available.contains(env)) {
+        throw new GradleException("Окружение '${env}' недопустимо! Доступные: ${available}")
+    }
+
+    return env
 }
 
 buildscript {
@@ -100,16 +119,20 @@ compileTestJava {
 }
 
 // ------------------------
-// Конфигурация задач типа Test
+// Установка окружения и вывод
 // ------------------------
-def env = System.getProperty("environment") ?: readEnvironment()
+def env = readEnvironment()
 System.setProperty("environment", env)
-
 println "Используем environment: ${env}"
 
+// ------------------------
+// Настройка Test-тасок
+// ------------------------
 tasks.withType(Test).configureEach {
     systemProperty "environment", env
+
     useJUnitPlatform()
+
     testLogging {
         events "started", "skipped", "passed", "failed", "standard_error", "standard_out"
         exceptionFormat "short"
