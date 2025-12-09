@@ -285,6 +285,8 @@ public class EtpTests {
                 "VERSION_6_1", "065303", "1040");
         String eventId = actualDocumentSend.getId();
         EtpStatusForPguRoot documentDelete = EtpSteps.deleteDocumentOfTheSpecifiedTypeStatusForPguV61(eventId, "STATUS-FOR-PGU-V61", SC_OK);
+        EtpSteps.verifyThatDocumentOfTheSpecifiedTypeStatusForPguV61IsBeingDelete(documentDelete,
+                "VERSION_6_1", "065303", "1040");
     }
 }
 
