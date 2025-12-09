@@ -420,10 +420,8 @@ public class AccessSteps {
     public static AccessFolderRequestRoot deleteDocumentOfTheSpecifiedTypeRequest(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Удалить документ заданного типа \"REQUEST\"", () -> {
             String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
-            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
             Response response = givenServiceUser()
-                    .body(requestBody)
-                    .post(url)
+                    .delete(url)
                     .then()
                     .extract()
                     .response();
