@@ -1,6 +1,7 @@
 package api.steps.cdp.etp;
 
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.etp.*;
 import models.cdp.eventmanager.EventmanagerCrud;
 import models.cdp.unom.UnomDoc;
@@ -363,6 +364,17 @@ public class EtpSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(EtpStatusForPguRoot.class);
+        });
+    }
+
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeStatusForPguV61(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"STATUS-FOR-PGU-V61\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

@@ -6,6 +6,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.etp.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -18,8 +19,7 @@ import java.util.List;
 
 import static api.steps.cdp.etp.EtpSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
-import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.ErrorMessage.ERKNM_ERROR;
 import static utils.FileUtils.readStringFromFile;
@@ -287,6 +287,8 @@ public class EtpTests {
         EtpStatusForPguRoot documentDelete = EtpSteps.deleteDocumentOfTheSpecifiedTypeStatusForPguV61(eventId, "STATUS-FOR-PGU-V61", SC_OK);
         EtpSteps.verifyThatDocumentOfTheSpecifiedTypeStatusForPguV61IsBeingDelete(documentDelete,
                 "VERSION_6_1", "065303", "1040");
+        EtpStatusForPguRoot documentDeletes = EtpSteps.deleteAgainDocumentOfTheSpecifiedTypeStatusForPguV61(eventId, "STATUS-FOR-PGU-V61", SC_NOT_FOUND);
+        ErknmData errorMessage = EtpSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeStatusForPguV61(documentDeletes, )
     }
 }
 
