@@ -330,4 +330,17 @@ public class EtpSteps {
             checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedStatusCode(actualDocumentSend, expectedSubscriptionTypeCodeSendStatusCode);
         });
     }
+
+    public static EtpStatusForPguRoot deleteDocumentOfTheSpecifiedTypeStatusForPguV61(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ETP_CRUD_DELETE.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(EtpStatusForPguRoot.class);
+        });
+    }
 }

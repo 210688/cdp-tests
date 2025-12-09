@@ -13,6 +13,7 @@ public enum EtpEndpoint {
     ETP_LOG_DOC_ID("app/sys/etp/log/"),
     ETP_CRUD_FETCH("app/sys/etp/crud/fetch/"),
     ETP_CRUD_CREATE("app/sys/etp/crud/create/"),
+    ETP_CRUD_DELETE("app/sys/etp/crud/delete/"),
     ETP_LOG_ROW("app/sys/etp/log/row/"),
     ETP_CRUD_COUNT("app/sys/etp/crud/count/"),
     ETP_ENDPOINT( "app/sys/etp");
