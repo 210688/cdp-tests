@@ -560,6 +560,8 @@ public class DocumentValueProvider {
         stageValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/stage/response.json");
         stageValues.put("ETP_CRUD_SERVICE", "065303");
         stageValues.put("ETP_CRUD_STATUS_CODE", "1040");
+        stageValues.put("ACCESS_CRUD_CODE", "done!");
+        stageValues.put("ACCESS_CRUD_NAME", "Завершена!");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1101,6 +1103,8 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/preprod/response.json");
         preProdValues.put("ETP_CRUD_SERVICE", "56");
         preProdValues.put("ETP_CRUD_STATUS_CODE", "103099");
+        preProdValues.put("ACCESS_CRUD_CODE", "inwork!");
+        preProdValues.put("ACCESS_CRUD_NAME", "В работе!");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();

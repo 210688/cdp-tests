@@ -332,21 +332,23 @@ public class AccessTests {
     }
 
     @Test
+    @Comment("Нельзя создавать документы на проде для access")
+    @OnPreprodAndStageOnly
     @AllureId("24579")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("onPreprodAndStageOnly")})
     @DisplayName("Создать документ заданного типа \"REQUEST\"")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\"")
     void createDocumentOfTheSpecifiedTypeRequest() {
         AccessFolderRequestRoot actualDocumentSend = AccessSteps.createDocumentOfTheSpecifiedTypeRequest("REQUEST", SC_OK);
         AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingCreated(actualDocumentSend,
-                "done!", "Завершена!");
+                getDocumentValue("ACCESS_CRUD_CODE"), getDocumentValue("ACCESS_CRUD_NAME"));
         String eventId = actualDocumentSend.getId();
         AccessFolderRequestRoot documentDelete = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequest(eventId, "REQUEST", SC_OK);
         AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDelete(documentDelete,
-                "done!", "Завершена!");
+                getDocumentValue("ACCESS_CRUD_CODE"), getDocumentValue("ACCESS_CRUD_NAME"));
         ErknmData errorMessage = AccessSteps.deleteAgainDocumentOfTheSpecifiedTypeRequest(eventId, "REQUEST", SC_NOT_FOUND);
         AccessSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(errorMessage, DELETE_DOCUMENT_REQUEST.content);
     }
