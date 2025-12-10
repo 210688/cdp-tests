@@ -93,7 +93,6 @@ public class ShablonObjectSteps {
                         new ObjectMapper().readTree(filledJson);
                         Response response = givenServiceUserCdpV2()
                                 .body(filledJson)
-                                .log().body()
                                 .post(url)
                                 .then()
                                 .extract().response();
@@ -184,7 +183,6 @@ public class ShablonObjectSteps {
 
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
-                        .log().body()
                         .post(url)
                         .then()
                         .extract()
@@ -198,6 +196,15 @@ public class ShablonObjectSteps {
             }
         });
     }
+
+
+
+
+
+
+
+
+
 
     public static void createModelReport(String reportId, String code, int dictionaryId,  int httpStatusCode) {
         step(format("Создать модель тестового отчета c reportId=%s", reportId), () -> {
@@ -214,7 +221,6 @@ public class ShablonObjectSteps {
 
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
-                        .log().body()
                         .post(url)
                         .then()
                         .extract()

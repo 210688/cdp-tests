@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.constructorForm.*;
+import models.constructorForm.filter.ApplyFilterResponse;
 import models.constructorForm.getObjectDicitonary.DictionaryItem;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.objectForm.ServerModelResponse;
@@ -289,7 +290,6 @@ public class ConstructorFormSteps {
                     .body(elementsAttribute)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -616,7 +616,7 @@ public class ConstructorFormSteps {
     }
 
     public static Response createUpdate(ObjectFormResponse objectFormResponse, int httpStatusCode) {
-       return step("Создать файл обновления", () -> {
+        return step("Создать файл обновления", () -> {
             String url = CREATE_UPDATES.getUrl();
             Response response = givenServiceUserCdpV2()
                     .body(objectFormResponse)
@@ -630,6 +630,32 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static void filterApplication(String reportId, ApplyFilterResponse applyFilterResponse, int httpStatusCode) {
+        step("Применить фильтр", () -> {
+            String url = GET_INSTANCE_ID_ENDPOINT.getUrlWithValue(reportId);
+            Response response = givenServiceUserCdpV2()
+                    .body(applyFilterResponse)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+    public static Response requestFilters(String reportId, int httpStatusCode) {
+        return step("Запрос фильтра", () -> {
+            String url = GET_PARAMETRS.getUrlWithValue(reportId);
+            Response response = givenServiceUserCdpV2()
+                    .get(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 
     public ObjectDto createExternalDictionary(ObjectDto externalDictionaryData) {
         return createFormData("Создать внешний справочник", externalDictionaryData);
