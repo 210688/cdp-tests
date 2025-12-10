@@ -1137,6 +1137,8 @@ public class CatalogsTest {
         CatalogsPublishRoot actualDocumentSend = CatalogSteps.createDocumentOfTheSpecifiedTypePublish("PUBLISH", SC_OK);
         CatalogSteps.verifyThatDocumentOfTheSpecifiedTypePublishIsBeingCreated(actualDocumentSend,
                 "UGD_EHD", "odopm", "116945");
+        String eventId = actualDocumentSend.getId();
+        CatalogsPublishRoot documentDelete = CatalogSteps.deleteDocumentOfTheSpecifiedTypePublish(eventId, "PUBLISH", SC_OK);
     }
 }
 
