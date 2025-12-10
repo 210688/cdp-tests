@@ -7,6 +7,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.orgprofile.OrgProfileRoot;
 import models.cdp.orgprofile.OrgprofileAtribut;
 import models.cdp.orgprofile.OrgprofileUpdate;
@@ -24,6 +25,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.*;
+import static utils.ErrorMessage.DELETE_DOCUMENT_ORGPROFILE;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -385,6 +387,8 @@ public class OrgprofileTests {
         OrgProfileRoot documentDelete = OrgprofileApiSteps.deleteDocumentOfTheSpecifiedTypeOrgprofile(eventId, "ORGPROFILE", SC_OK);
         OrgprofileApiSteps.verifyThatDocumentOfTheSpecifiedTypeOrgprofileIsBeingDelete(documentDelete,
                 "123", "PREFEKTURA_SEVERO-VOSTOCHNOGO_ADMINISTRATIVNOGO_OKRUGA_GORODA_MOSKVY");
+        ErknmData errorMessage = OrgprofileApiSteps.deleteAgainDocumentOfTheSpecifiedTypeOrgprofile(eventId, "ORGPROFILE", SC_NOT_FOUND);
+        OrgprofileApiSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeOrgprofile(errorMessage, DELETE_DOCUMENT_ORGPROFILE.content);
     }
 }
 
