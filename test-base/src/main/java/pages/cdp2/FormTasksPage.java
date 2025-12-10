@@ -231,6 +231,7 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+
     @Step("Внести изменения в сведения о сотруднике в задаче 'Регистрация пользователя'")
     public FormTasksPage makeChangesToEmployeeInformationInRegistrationTask() {
         valueOfNewUserJob = valuesOfTasksFields.getNewJobPositionOfNewUser();

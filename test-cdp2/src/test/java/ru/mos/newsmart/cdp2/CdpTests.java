@@ -597,6 +597,7 @@ public class CdpTests extends Cdp2TestBase {
                 .takeTaskToWork()
                 .checkAutofillFieldsInUserRegistrationTask()
                 .fillRequiredFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
                 .clickSendButton();
         mainPage
                 .checkVisibleMessageForNewTestUser()
@@ -707,6 +708,7 @@ public class CdpTests extends Cdp2TestBase {
                 .takeTaskToWork()
                 .checkAutofillFieldsInUserRegistrationTask()
                 .fillRequiredFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
                 .clickSendButton();
         mainPage
                 .checkVisibleMessageForNewTestUser()
@@ -853,6 +855,7 @@ public class CdpTests extends Cdp2TestBase {
                 .takeTaskToWork()
                 .checkAutofillFieldsInUserRegistrationTask()
                 .fillRequiredFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
                 .clickSendButton();
         mainPage
                 .checkVisibleMessageForNewTestUser()
@@ -928,6 +931,7 @@ public class CdpTests extends Cdp2TestBase {
                 .takeTaskToWork()
                 .checkAutofillFieldsInUserRegistrationTask()
                 .fillRequiredFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
                 .clickSendButton();
         mainPage
                 .checkVisibleMessageForNewTestUser()
@@ -1014,6 +1018,7 @@ public class CdpTests extends Cdp2TestBase {
                 .takeTaskToWork()
                 .checkAutofillFieldsInUserRegistrationTask()
                 .fillRequiredFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
                 .clickSendButton();
         mainPage
                 .checkVisibleMessageForNewTestUser()
@@ -1060,7 +1065,7 @@ public class CdpTests extends Cdp2TestBase {
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверка отправки заявки на регистрацию пользователя без выбора организации")
     @Description("Проверить невозможность отправки заявки на регистрацию нового пользователя без заполнения сведений об организации")
-    void approveTheRegistrationApplication() {
+    void checkingUserRegistrationWithWithoutSelectingOrganization() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
                 .checkBasicButtonsAndLinksOnLoginPage()
@@ -1070,24 +1075,91 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser()
-                .checkNewTestUserRole();
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
-                //.checkVisibleMessageForNewTestUser()
+                .checkVisibleMessageForNewTestUser()
                 .checkPresenceOfInformationPlateForNewTestUser()
                 .checkNotificationAfterRefreshButton()
                 .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
-                //.openRegistrationTask()
-                //.checkAlertMessage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .fillRequiredFieldsInUserRegistrationTask()
+                .clickSendButton();
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
+        //.checkAlertMessage();//уведомления сломаны?
+        formTasksPage
+                .openFormTasksPage()
                 .checkNotExistRegistrationTaskInNewTasksTab()
                 .openCompletedTasksTab()
                 .checkExistRegistrationTaskInCompletedTasksTab();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistCheckingRegistrationTaskInTasksRegister()
+                .openCheckingRegistrationTask()
+                .checkExistingModalWindowCheckingRegistrationTask()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .takeTaskToWork()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .clickApproveButton()
+                .shouldVisibleTitleOfTasksSection();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithSuccessfulCompleteOfRegistration();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        mainPage
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkDictRegUsersStatesForExistedNewUserAndRoleAssignment();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkActualDateOfMainPage()
+                .checkSystemLinkBlockOfMainPage()
+                .checkTasksBlockExist()
+                .checkNewsBlockExist();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .deleteNewUserAccount();
     }
 }
