@@ -6,6 +6,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.addresses.AddressesBuildingRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.addressesUpdate.BuildingUpdate;
@@ -435,7 +436,9 @@ public class AddressesTests {
     @DisplayName("Создать документ с типом \"BUILDING\"")
     @Description("Проверить, что создаётся документ с типом \"BUILDING\"")
     void createDocumentWithTheBuildingType() {
-        AddressesSteps.createDocumentWithTheBuildingType(SC_OK);
+        AddressesBuildingRoot actualDocumentSend = AddressesSteps.createDocumentWithTheBuildingType(SC_OK);
+        AddressesSteps.checkThatTheDocumentIsCreatedForTheSpecifiedTypeBuilding(actualDocumentSend, "жилое строение",
+                "деревянные", "3");
     }
 }
 

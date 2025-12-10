@@ -4,9 +4,11 @@ import io.qameta.allure.Param;
 import io.qameta.allure.internal.shadowed.jackson.databind.JsonNode;
 import io.qameta.allure.internal.shadowed.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.addresses.AddressesBuildingRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.doc.CreateAddressDocument;
+import models.cdp.eventmanager.EventmanagerCrud;
 import models.cdp.unom.UnomDoc;
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.AssertionsForClassTypes;
@@ -529,7 +531,7 @@ public class AddressesSteps {
         });
     }
 
-    public static Response createDocumentWithTheBuildingType(int httpStatusCode) {
+    public static AddressesBuildingRoot createDocumentWithTheBuildingType(int httpStatusCode) {
         return step("Создать документ с типом \"BUILDING\"", () -> {
             String url = String.format("%s/", ADDRESSES_BUILDING_CREATE.getUrl());
             String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_CREATE_REQUEST"));
@@ -540,7 +542,49 @@ public class AddressesSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(AddressesBuildingRoot.class);
+        });
+    }
+
+    public static void checkThatAsubscriberCodeOfTheFileUseIsCreated(AddressesBuildingRoot actualDocumentSend, String
+            expectedFileUseSend) {
+        step("Проверить, что создаётся use документа заданного типа" + expectedFileUseSend, () -> {
+            String actualSendFileIdValue = actualDocumentSend.getBuilding().getUse();
+            assertThat(actualSendFileIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedFileUseSend, actualSendFileIdValue)
+                    .isEqualTo(expectedFileUseSend);
+        });
+    }
+
+    public static void checkThatAsubscriberCodeOfTheFileWallMaterialIsCreated(AddressesBuildingRoot actualDocumentSend, String
+            expectedFileWallMaterialSend) {
+        step("Проверить, что создаётся wallMaterial документа заданного типа" + expectedFileWallMaterialSend, () -> {
+            String actualSendFileIdValue = actualDocumentSend.getBuilding().getWallMaterial();
+            assertThat(actualSendFileIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedFileWallMaterialSend, actualSendFileIdValue)
+                    .isEqualTo(expectedFileWallMaterialSend);
+        });
+    }
+
+    public static void checkThatAsubscriberCodeOfTheFileFloorIsCreated(AddressesBuildingRoot actualDocumentSend, String
+            expectedFileFloorSend) {
+        step("Проверить, что создаётся floor документа заданного типа" + expectedFileFloorSend, () -> {
+            String actualSendFileIdValue = String.valueOf(actualDocumentSend.getBuilding().getFloor());
+            assertThat(actualSendFileIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedFileFloorSend, actualSendFileIdValue)
+                    .isEqualTo(expectedFileFloorSend);
+        });
+    }
+
+    public static void checkThatTheDocumentIsCreatedForTheSpecifiedTypeBuilding(AddressesBuildingRoot actualDocumentSend, String
+            expectedFileUseSend, String expectedFileWallMaterialSend, String expectedFileFloorSend) {
+        step("Проверить, что создаётся документ с типом \"BUILDING\"", () -> {
+            checkThatAsubscriberCodeOfTheFileUseIsCreated(actualDocumentSend, expectedFileUseSend);
+            checkThatAsubscriberCodeOfTheFileWallMaterialIsCreated(actualDocumentSend, expectedFileWallMaterialSend);
+            checkThatAsubscriberCodeOfTheFileFloorIsCreated(actualDocumentSend, expectedFileFloorSend);
         });
     }
 }
