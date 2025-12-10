@@ -12,6 +12,7 @@ import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.addressesUpdate.BuildingUpdate;
 import models.cdp.addresses.doc.Address;
 import models.cdp.addresses.doc.CreateAddressDocument;
+import models.cdp.erknm.ErknmData;
 import models.cdp.unom.UnomDoc;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -22,6 +23,7 @@ import java.io.IOException;
 
 import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
@@ -443,6 +445,7 @@ public class AddressesTests {
         AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentWithTheBuildingType(eventId, SC_OK);
         AddressesSteps.checkThatTheDocumentIsDeleteForTheSpecifiedTypeBuilding(documentDelete, "жилое строение",
                 "деревянные", "3");
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheBuildingType(eventId, SC_NOT_FOUND);
     }
 }
 

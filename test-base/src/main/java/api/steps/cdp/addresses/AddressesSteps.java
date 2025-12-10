@@ -8,6 +8,7 @@ import models.cdp.addresses.AddressesBuildingRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.doc.CreateAddressDocument;
+import models.cdp.erknm.ErknmData;
 import models.cdp.eventmanager.EventmanagerCrud;
 import models.cdp.unom.UnomDoc;
 import org.assertj.core.api.Assertions;
@@ -607,6 +608,19 @@ public class AddressesSteps {
             checkThatAsubscriberCodeOfTheFileUseIsCreated(actualDocumentSend, expectedFileUseSend);
             checkThatAsubscriberCodeOfTheFileWallMaterialIsCreated(actualDocumentSend, expectedFileWallMaterialSend);
             checkThatAsubscriberCodeOfTheFileFloorIsCreated(actualDocumentSend, expectedFileFloorSend);
+        });
+    }
+
+    public static ErknmData deleteAgainDocumentWithTheBuildingType(String id, int httpStatusCode) {
+        return step("Удалить повторно документ с типом \"BUILDING\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
         });
     }
 }
