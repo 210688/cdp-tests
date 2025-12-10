@@ -381,7 +381,7 @@ public class OrgprofileApiSteps {
 
     public static OrgProfileRoot deleteDocumentOfTheSpecifiedTypeOrgprofile(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Удалить документ заданного типа \"ORGPROFILE\"", () -> {
-            String url = String.format("%s/%s?flagReindex=true", ORGPROFILE_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            String url = String.format("%s/%s/%s?flagReindex=true", ORGPROFILE_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
             Response response = givenServiceUser()
                     .delete(url)
                     .then()
