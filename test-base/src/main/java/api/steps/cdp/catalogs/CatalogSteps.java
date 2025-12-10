@@ -7,11 +7,13 @@ import models.cdp.catalog.CatalogDoc;
 import models.cdp.catalog.CatalogsPublishRoot;
 import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
 import models.cdp.catalog.catalogCsv.CsvBuild;
+import models.cdp.erknm.ErknmData;
 import models.cdp.eventmanager.EventmanagerCrud;
 import org.assertj.core.api.Assertions;
 
 import java.io.File;
 import java.nio.file.Files;
+import java.util.List;
 
 import static authorization.spec.AuthSpec.*;
 import static data.endpoints.CatalogsEndpoint.*;
@@ -1123,5 +1125,29 @@ public class CatalogSteps {
             checkThatAsubscriberCodeOfTheFileCatalogCodeIsCreated(actualDocumentSend, expectedFileCatalogCodeSend);
         });
     }
+
+    public static ErknmData deleteAgainDocumentOfTheSpecifiedTypePublish(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ повторно заданного типа \"PUBLISH\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", CATALOGS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenAuthUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypePublish(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"PUBLISH\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            Assertions.assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
 }
 

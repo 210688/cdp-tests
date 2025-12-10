@@ -9,6 +9,7 @@ import models.cdp.catalog.CatalogsPublishRoot;
 import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
 import models.cdp.catalog.catalogCrudUpdate.CatalogDictionary;
 import models.cdp.catalog.catalogCsv.CsvBuild;
+import models.cdp.erknm.ErknmData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -21,6 +22,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.*;
+import static utils.ErrorMessage.DELETE_DOCUMENT_PUBLISH;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -1141,6 +1143,8 @@ public class CatalogsTest {
         CatalogsPublishRoot documentDelete = CatalogSteps.deleteDocumentOfTheSpecifiedTypePublish(eventId, "PUBLISH", SC_OK);
         CatalogSteps.verifyThatDocumentOfTheSpecifiedTypePublishIsBeingDelete(documentDelete,
                 "UGD_EHD", "odopm", "116945");
+        ErknmData  errorMessage = CatalogSteps.deleteAgainDocumentOfTheSpecifiedTypePublish(eventId, "PUBLISH", SC_NOT_FOUND);
+        CatalogSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypePublish(errorMessage, DELETE_DOCUMENT_PUBLISH.content);
     }
 }
 
