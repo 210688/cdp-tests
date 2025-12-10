@@ -1,11 +1,12 @@
 import api.steps.constructor_form.FormRegistry;
 import helpers.constructorForm.DataFactory;
+import helpers.constructorForm.FormHelper;
+import helpers.constructorForm.ObjectFactory;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.constructorForm.BackendErrorResponse;
-import models.constructorForm.FormSetupResult;
-import models.constructorForm.TestElementData;
+import models.builders.FormBuilder;
+import models.constructorForm.*;
 import models.constructorForm.update.ObjectFormResponse;
 import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.DisplayName;
@@ -16,12 +17,16 @@ import utils.FileDownloadManager;
 
 import java.util.List;
 
+import static helpers.constructorForm.FormHelper.getInstance;
 import static helpers.constructorForm.ModelHelper.*;
+import static helpers.constructorForm.ObjectFactory.ObjectType.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static io.qameta.allure.Allure.step;
 import static java.lang.String.valueOf;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
+import static models.builders.FormBuilder.create;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static utils.constructorFormUtils.AttributeUtils.LINK;
@@ -273,8 +278,8 @@ public class CreateDictionaryTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить связанные ячейки в связанный единичный справочник")
     @Description("Проверить, что создается связанный единичный справочник при попытке связать ячейки в 2 справочниках")
-    void checkAddLinkedCellsToLinkedMoreDictionary() {
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
+    void checkAddLinkedCellsToLinkedMoreDictionary(FormRegistry formRegistry) {
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
         addElementToDictionary(String.valueOf(dictionaryId), model, 200);
@@ -295,6 +300,31 @@ public class CreateDictionaryTests {
                         "Тестовый элемент для проверки заполнения 1",
                         "Тестовый элемент для проверки заполнения 2"),
                 2);
+
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения отчета")
+    @AllureId("20839")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Получение модели справочника")
+    @Description("Проверить, что получаем модель созданного тестового справочника")
+    void checkGetModelDictionary(FormRegistry formRegistry) {
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        int dictionaryId = result.getDictionaryId();
+        DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
+        DictModelItem[] itemsArray = new DictModelItem[]{
+                new DictModelItem()
+                        .setDiscriminator("OwnAttributeDefinitionDto")
+                        .setId(2)
+        };
+       Response response = getModelDictionary(String.valueOf(dictionaryId), itemsArray, 200);
+        verifyAttributesCount(response, "Проверить количество аттрибутов справочника", 3);
 
     }
 }
