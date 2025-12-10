@@ -27,6 +27,7 @@ import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessage.DELETE_DOCUMENT_BUILDING;
 import static utils.FileUtils.readStringFromFile;
 
 @Epic("OASI")
@@ -446,6 +447,7 @@ public class AddressesTests {
         AddressesSteps.checkThatTheDocumentIsDeleteForTheSpecifiedTypeBuilding(documentDelete, "жилое строение",
                 "деревянные", "3");
         ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheBuildingType(eventId, SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING.content);
     }
 }
 
