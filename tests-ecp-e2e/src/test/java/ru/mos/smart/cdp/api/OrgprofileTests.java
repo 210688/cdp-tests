@@ -383,6 +383,8 @@ public class OrgprofileTests {
                 "123", "PREFEKTURA_SEVERO-VOSTOCHNOGO_ADMINISTRATIVNOGO_OKRUGA_GORODA_MOSKVY");
         String eventId = actualDocumentSend.getId();
         OrgProfileRoot documentDelete = OrgprofileApiSteps.deleteDocumentOfTheSpecifiedTypeOrgprofile(eventId, "ORGPROFILE", SC_OK);
+        OrgprofileApiSteps.verifyThatDocumentOfTheSpecifiedTypeOrgprofileIsBeingDelete(documentDelete,
+                "123", "PREFEKTURA_SEVERO-VOSTOCHNOGO_ADMINISTRATIVNOGO_OKRUGA_GORODA_MOSKVY");
     }
 }
 

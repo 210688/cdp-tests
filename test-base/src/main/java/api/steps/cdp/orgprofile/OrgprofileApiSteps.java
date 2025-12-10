@@ -391,4 +391,12 @@ public class OrgprofileApiSteps {
             return response.as(OrgProfileRoot.class);
         });
     }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeOrgprofileIsBeingDelete(OrgProfileRoot actualDocumentSend, String
+            expectedFileParentCodeSend, String expectedFileCodeSend) {
+        step("Проверить, что удаляется документ заданного типа \"ORGPROFILE\"", () -> {
+            checkThatAsubscriberCodeOfTheFileParentCodeIsCreated(actualDocumentSend, expectedFileParentCodeSend);
+            checkThatAsubscriberCodeOfTheFileCodeIsCreated(actualDocumentSend, expectedFileCodeSend);
+        });
+    }
 }
