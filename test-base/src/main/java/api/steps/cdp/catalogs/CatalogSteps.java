@@ -1104,7 +1104,7 @@ public class CatalogSteps {
 
     public static CatalogsPublishRoot deleteDocumentOfTheSpecifiedTypePublish(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Удалить документ заданного типа \"PUBLISH\"", () -> {
-            String url = String.format("%s/%s/%s?flagReindex=true", CATALOGS_CRUD_DELETE.getUrl(), anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true", CATALOGS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
             Response response = givenAuthUser()
                     .delete(url)
                     .then()
