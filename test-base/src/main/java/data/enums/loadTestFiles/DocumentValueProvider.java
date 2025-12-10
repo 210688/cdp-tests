@@ -553,6 +553,7 @@ public class DocumentValueProvider {
         stageValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/stage/request.json");
         stageValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/stage/response.json");
         stageValues.put("CATALOGS_CRUD_CREATE_REQUEST", "filesForTests/catalogs/catalogs_crud_create/request.json");
+        stageValues.put("ORGPROFILE_CRUD_CREATE_REQUEST", "filesForTests/orgprofile/orgprofile_crud_create/request.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1087,6 +1088,7 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/preprod/request.json");
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/preprod/response.json");
         preProdValues.put("CATALOGS_CRUD_CREATE_REQUEST", "filesForTests/catalogs/catalogs_crud_create/request.json");
+        preProdValues.put("ORGPROFILE_CRUD_CREATE_REQUEST", "filesForTests/orgprofile/orgprofile_crud_create/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();

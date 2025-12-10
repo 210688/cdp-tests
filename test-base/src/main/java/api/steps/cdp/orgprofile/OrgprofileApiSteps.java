@@ -1,7 +1,10 @@
 package api.steps.cdp.orgprofile;
 
 import io.restassured.response.Response;
+import models.cdp.catalog.CatalogsPublishRoot;
+import models.cdp.orgprofile.OrgProfileRoot;
 import models.cdp.orgprofile.OrgprofileAtribut;
+import org.assertj.core.api.Assertions;
 
 import java.util.List;
 
@@ -328,6 +331,51 @@ public class OrgprofileApiSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static OrgProfileRoot createDocumentOfTheSpecifiedTypeOrgprofile(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"ORGPROFILE\"", () -> {
+            String url = String.format("%s%s/", ORGPROFILE_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(OrgProfileRoot.class);
+        });
+    }
+
+    public static void checkThatAsubscriberCodeOfTheFileParentCodeIsCreated(OrgProfileRoot actualDocumentSend, String
+            expectedFileParentCodeSend) {
+        step("Проверить, что создаётся parentCode документа заданного типа" + expectedFileParentCodeSend, () -> {
+            String actualSendFileIdValue = actualDocumentSend.getOrgprofile().getParentCode();
+            Assertions.assertThat(actualSendFileIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedFileParentCodeSend, actualSendFileIdValue)
+                    .isEqualTo(expectedFileParentCodeSend);
+        });
+    }
+
+    public static void checkThatAsubscriberCodeOfTheFileCodeIsCreated(OrgProfileRoot actualDocumentSend, String
+            expectedFileCodeSend) {
+        step("Проверить, что создаётся code документа заданного типа" + expectedFileCodeSend, () -> {
+            String actualSendFileIdValue = actualDocumentSend.getOrgprofile().getCode();
+            Assertions.assertThat(actualSendFileIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedFileCodeSend, actualSendFileIdValue)
+                    .isEqualTo(expectedFileCodeSend);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeOrgprofileIsBeingCreated(OrgProfileRoot actualDocumentSend, String
+            expectedFileParentCodeSend, String expectedFileCodeSend) {
+        step("Проверить, что создаётся документ заданного типа \"ORGPROFILE\"", () -> {
+            checkThatAsubscriberCodeOfTheFileParentCodeIsCreated(actualDocumentSend, expectedFileParentCodeSend);
+            checkThatAsubscriberCodeOfTheFileCodeIsCreated(actualDocumentSend, expectedFileCodeSend);
         });
     }
 }

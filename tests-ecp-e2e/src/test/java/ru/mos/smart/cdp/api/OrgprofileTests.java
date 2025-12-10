@@ -1,11 +1,13 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.orgprofile.OrgprofileApiSteps;
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.orgprofile.OrgProfileRoot;
 import models.cdp.orgprofile.OrgprofileAtribut;
 import models.cdp.orgprofile.OrgprofileUpdate;
 import org.junit.jupiter.api.DisplayName;
@@ -363,6 +365,22 @@ public class OrgprofileTests {
                 response,
                 "id",
                 getDocumentValue("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID"));
+    }
+
+    @Test
+    @OnPreprodAndStageOnly
+    @Comment("Нельзя создавать документы на проде для orgprofile")
+    @AllureId("24826")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ заданного типа \"ORGPROFILE\"")
+    @Description("Проверить, что создаётся документ заданного типа \"ORGPROFILE\"")
+    void createDocumentOfTheSpecifiedTypeOrgprofile() {
+        OrgProfileRoot actualDocumentSend = OrgprofileApiSteps.createDocumentOfTheSpecifiedTypeOrgprofile("ORGPROFILE", SC_OK);
+        OrgprofileApiSteps.verifyThatDocumentOfTheSpecifiedTypeOrgprofileIsBeingCreated(actualDocumentSend,
+                "123", "PREFEKTURA_SEVERO-VOSTOCHNOGO_ADMINISTRATIVNOGO_OKRUGA_GORODA_MOSKVY");
     }
 }
 
