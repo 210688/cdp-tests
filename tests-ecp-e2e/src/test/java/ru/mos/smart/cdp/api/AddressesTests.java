@@ -439,6 +439,8 @@ public class AddressesTests {
         AddressesBuildingRoot actualDocumentSend = AddressesSteps.createDocumentWithTheBuildingType(SC_OK);
         AddressesSteps.checkThatTheDocumentIsCreatedForTheSpecifiedTypeBuilding(actualDocumentSend, "жилое строение",
                 "деревянные", "3");
+        String eventId = actualDocumentSend.getId();
+        AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentWithTheBuildingType(eventId, SC_OK);
     }
 }
 

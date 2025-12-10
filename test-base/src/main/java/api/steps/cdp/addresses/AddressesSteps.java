@@ -587,4 +587,17 @@ public class AddressesSteps {
             checkThatAsubscriberCodeOfTheFileFloorIsCreated(actualDocumentSend, expectedFileFloorSend);
         });
     }
+
+    public static AddressesBuildingRoot deleteDocumentWithTheBuildingType(String id, int httpStatusCode) {
+        return step("Удалить документ с типом \"BUILDING\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressesBuildingRoot.class);
+        });
+    }
 }
