@@ -381,6 +381,8 @@ public class OrgprofileTests {
         OrgProfileRoot actualDocumentSend = OrgprofileApiSteps.createDocumentOfTheSpecifiedTypeOrgprofile("ORGPROFILE", SC_OK);
         OrgprofileApiSteps.verifyThatDocumentOfTheSpecifiedTypeOrgprofileIsBeingCreated(actualDocumentSend,
                 "123", "PREFEKTURA_SEVERO-VOSTOCHNOGO_ADMINISTRATIVNOGO_OKRUGA_GORODA_MOSKVY");
+        String eventId = actualDocumentSend.getId();
+        OrgProfileRoot documentDelete = OrgprofileApiSteps.deleteDocumentOfTheSpecifiedTypeOrgprofile(eventId, "ORGPROFILE", SC_OK);
     }
 }
 

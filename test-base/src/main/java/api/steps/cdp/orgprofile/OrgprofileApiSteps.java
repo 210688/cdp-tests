@@ -336,7 +336,7 @@ public class OrgprofileApiSteps {
 
     public static OrgProfileRoot createDocumentOfTheSpecifiedTypeOrgprofile(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"ORGPROFILE\"", () -> {
-            String url = String.format("%s%s/", ORGPROFILE_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String url = String.format("%s/%s?flagReindex=true", ORGPROFILE_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
             String requestBody = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
@@ -376,6 +376,19 @@ public class OrgprofileApiSteps {
         step("Проверить, что создаётся документ заданного типа \"ORGPROFILE\"", () -> {
             checkThatAsubscriberCodeOfTheFileParentCodeIsCreated(actualDocumentSend, expectedFileParentCodeSend);
             checkThatAsubscriberCodeOfTheFileCodeIsCreated(actualDocumentSend, expectedFileCodeSend);
+        });
+    }
+
+    public static OrgProfileRoot deleteDocumentOfTheSpecifiedTypeOrgprofile(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"ORGPROFILE\"", () -> {
+            String url = String.format("%s/%s?flagReindex=true", ORGPROFILE_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(OrgProfileRoot.class);
         });
     }
 }
