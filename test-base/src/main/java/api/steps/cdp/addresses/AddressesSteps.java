@@ -600,4 +600,13 @@ public class AddressesSteps {
             return response.as(AddressesBuildingRoot.class);
         });
     }
+
+    public static void checkThatTheDocumentIsDeleteForTheSpecifiedTypeBuilding(AddressesBuildingRoot actualDocumentSend, String
+            expectedFileUseSend, String expectedFileWallMaterialSend, String expectedFileFloorSend) {
+        step("Проверить, что удаляется документ с типом \"BUILDING\"", () -> {
+            checkThatAsubscriberCodeOfTheFileUseIsCreated(actualDocumentSend, expectedFileUseSend);
+            checkThatAsubscriberCodeOfTheFileWallMaterialIsCreated(actualDocumentSend, expectedFileWallMaterialSend);
+            checkThatAsubscriberCodeOfTheFileFloorIsCreated(actualDocumentSend, expectedFileFloorSend);
+        });
+    }
 }

@@ -441,6 +441,8 @@ public class AddressesTests {
                 "деревянные", "3");
         String eventId = actualDocumentSend.getId();
         AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentWithTheBuildingType(eventId, SC_OK);
+        AddressesSteps.checkThatTheDocumentIsDeleteForTheSpecifiedTypeBuilding(documentDelete, "жилое строение",
+                "деревянные", "3");
     }
 }
 
