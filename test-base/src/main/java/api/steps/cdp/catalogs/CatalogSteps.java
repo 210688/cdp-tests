@@ -1114,5 +1114,14 @@ public class CatalogSteps {
             return response.as(CatalogsPublishRoot.class);
         });
     }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypePublishIsBeingDelete(CatalogsPublishRoot actualDocumentSend, String
+            expectedFileCatalogSupplierSend, String expectedFileCatalogRecipientSend, String expectedFileCatalogCodeSend) {
+        step("Проверить, что удаляется документ заданного типа \"PUBLISH\"", () -> {
+            checkThatAsubscriberCodeOfTheFileCatalogSupplierIsCreated(actualDocumentSend, expectedFileCatalogSupplierSend);
+            checkThatAsubscriberCodeOfTheFileCatalogRecipientIsCreated(actualDocumentSend, expectedFileCatalogRecipientSend);
+            checkThatAsubscriberCodeOfTheFileCatalogCodeIsCreated(actualDocumentSend, expectedFileCatalogCodeSend);
+        });
+    }
 }
 

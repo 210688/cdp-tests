@@ -1139,6 +1139,8 @@ public class CatalogsTest {
                 "UGD_EHD", "odopm", "116945");
         String eventId = actualDocumentSend.getId();
         CatalogsPublishRoot documentDelete = CatalogSteps.deleteDocumentOfTheSpecifiedTypePublish(eventId, "PUBLISH", SC_OK);
+        CatalogSteps.verifyThatDocumentOfTheSpecifiedTypePublishIsBeingDelete(documentDelete,
+                "UGD_EHD", "odopm", "116945");
     }
 }
 

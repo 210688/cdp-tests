@@ -47,7 +47,9 @@ public enum ErrorMessage {
     UNSUPPORTED_BUS_MESSAGE_TYPE("java.lang.UnsupportedOperationException: Unsupported bus message type: 1"),
     CREATE_DATE_FORM_REQUIRED("Required String parameter 'createDateFrom' is not present"),
     DELETE_DOCUMENT_SPECIFIED("Удаление документа заданного типа: ресурс не найден, Ошибка удаления документа" +
-            " Решение о проверке., Ошибка получения документа Решение о проверке., Документ не найден.");
+            " Решение о проверке., Ошибка получения документа Решение о проверке., Документ не найден."),
+    DELETE_DOCUMENT_PUBLISH("Удаление документа заданного типа: ресурс не найден, Ошибка удаления документа" +
+                                      " Публикация каталога., Ошибка получения документа Публикация каталога., Документ не найден.");
 
     public final String content;
 
