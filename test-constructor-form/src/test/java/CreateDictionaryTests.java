@@ -1,13 +1,12 @@
 import api.steps.constructor_form.FormRegistry;
 import helpers.constructorForm.DataFactory;
+import helpers.constructorForm.FormHelper;
+import helpers.constructorForm.ObjectFactory;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.builders.FormBuilder;
-import models.constructorForm.BackendErrorResponse;
-import models.constructorForm.FormSetupResult;
-import models.constructorForm.TestElementData;
-import models.constructorForm.FormResult;
+import models.constructorForm.*;
 import models.constructorForm.update.ObjectFormResponse;
 import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.DisplayName;
@@ -18,13 +17,16 @@ import utils.FileDownloadManager;
 
 import java.util.List;
 
+import static helpers.constructorForm.FormHelper.getInstance;
 import static helpers.constructorForm.ModelHelper.*;
+import static helpers.constructorForm.ObjectFactory.ObjectType.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.valueOf;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
+import static models.builders.FormBuilder.create;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static utils.constructorFormUtils.AttributeUtils.LINK;
@@ -312,13 +314,17 @@ public class CreateDictionaryTests {
     @DisplayName("Получение модели справочника")
     @Description("Проверить, что получаем модель созданного тестового справочника")
     void checkGetModelDictionary(FormRegistry formRegistry) {
-        FormResult result = FormBuilder
-                .create(DICTIONARY)
-                .dictionary()
-                .defaultElements()
-                .defaultAttributes()
-                .done()
-                .withCleanup(formRegistry)
-                .build();
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        int dictionaryId = result.getDictionaryId();
+        DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
+        DictModelItem[] itemsArray = new DictModelItem[]{
+                new DictModelItem()
+                        .setDiscriminator("OwnAttributeDefinitionDto")
+                        .setId(2)
+        };
+       Response response = getModelDictionary(String.valueOf(dictionaryId), itemsArray, 200);
+        verifyAttributesCount(response, "Проверить количество аттрибутов справочника", 3);
+
     }
 }

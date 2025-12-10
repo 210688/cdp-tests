@@ -632,5 +632,16 @@ public class AssertionService {
             assertAll();
         });
     }
+
+    public static void verifyAttributesCount(Response response, String stepName, int expectedCount) {
+        step(stepName, () -> {
+            List<Object> attributes = response.jsonPath().getList("[0].dictionaries[0].attributes");
+
+            assertThat(attributes)
+                    .as("Список атрибутов должен присутствовать в ответе")
+                    .isNotNull()
+                    .hasSize(expectedCount);
+        });
+    }
 }
 

@@ -357,6 +357,15 @@ public enum ConstructorFormEndpoint {
                     PROD, "app/cdpmain/navigator/#/home",
                     PREPRODCDPV2, "engine/api/PivotInstance/DeleteAndHideRows?pivotInstanceGuid=%s",
                     PRODCDPV2, "engine/api/PivotInstance/DeleteAndHideRows?pivotInstanceGuid=%s"
+            )),
+
+    GET_DICTIONARY_MODEL
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "dictionaries/api/DictionaryModel/GetDictionaryAttributeDetailes?dictionaryId=%s",
+                    PRODCDPV2, "dictionaries/api/DictionaryModel/GetDictionaryAttributeDetailes?dictionaryId=%s"
             ));
 
     private final Map<Environment, String> urlsByEnv;

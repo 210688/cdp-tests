@@ -8,13 +8,37 @@ import models.builders.FormBuilder;
 import models.constructorForm.TestElementData;
 import models.constructorForm.attributes.Attribute;
 
-@Getter
+
+import java.util.List;
+
 public class DictionaryConfig {
 
     private List<TestElementData> elements;
     private List<String> attributes;
     private Attribute[] additionalAttributes = new Attribute[0];
     private String customName;
+    private String code;
+
+    // ================= Getters =================
+    public List<TestElementData> getElements() {
+        return elements;
+    }
+
+    public List<String> getAttributes() {
+        return attributes;
+    }
+
+    public Attribute[] getAdditionalAttributes() {
+        return additionalAttributes;
+    }
+
+    public String getName() {
+        return customName;
+    }
+
+    public String getCode() {
+        return code;
+    }
 
     // ================= Builder =================
     public static class Builder {
@@ -57,9 +81,15 @@ public class DictionaryConfig {
             return this;
         }
 
+        public Builder code(String code) {
+            cfg.code = code;
+            return this;
+        }
+
         public FormBuilder done() {
             parent.setDictionaryConfig(cfg);
             return parent;
         }
     }
 }
+
