@@ -1,0 +1,43 @@
+{
+"content": [
+{
+"ackDate": "2024-08-16T11:20:26.943Z",
+"busMessageId": 0,
+"documentTypeCode": "string",
+"egrnRequest": "string",
+"gfCode": "string",
+"guCode": "string",
+"id": "string",
+"includeBinaryView": true,
+"ochdBrFolderGuid": "string",
+"ochdFolderGuid": "string",
+"orgProfile": "string",
+"requestDate": "2024-08-16T11:20:26.943Z",
+"requestName": "string",
+"requestNumber": "string",
+"requestParameters": [
+{
+"description": "string",
+"name": "string",
+"value": "string",
+"valueDescription": "string",
+"valueXml": "string"
+}
+],
+"requestSubject": "string",
+"requestType": "string",
+"responseDate": "2024-08-16T11:20:26.943Z",
+"responseOchdPosted": true,
+"serviceNumber": "string",
+"statusCode": 0,
+"statusDescription": "string",
+"taskNumber": "string",
+"userFio": "string",
+"userLogin": "string"
+}
+],
+"pageNumber": 0,
+"pageSize": 0,
+"totalElements": 0,
+"totalPages": 0
+}

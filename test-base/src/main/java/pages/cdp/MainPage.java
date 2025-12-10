@@ -17,6 +17,7 @@ import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.step;
 import static java.time.Duration.ofSeconds;
@@ -85,18 +86,18 @@ public class MainPage {
     @Step("Добавить реестры в блок избранные реестры")
     public MainPage addQuickLinksRegisters() {
         filter.click();
-        sleep(20000);
-        $(".cellDiv.cell-text-ellipsis.cell-check").should(visible, defaultTimeout()).click();
-        sleep(5000);
+        sleep(30000);
+        $(".cellDiv.cell-text-ellipsis.cell-check").should(visible, uiTimeout()).click();
+        sleep(10000);
         return this;
     }
 
     @Step("Удалить реестры из блока избранные реестры на главной странице")
     public MainPage deleteQuickLinksRegister() {
         filter.should(visible, defaultTimeout()).click();
-        sleep(20000);
+        sleep(30000);
         $(".cellDiv.cell-text-ellipsis.cell-check").should(visible, defaultTimeout()).click();
-        sleep(20000);
+        sleep(30000);
         return this;
     }
 
@@ -108,9 +109,9 @@ public class MainPage {
 
     @Step("Проверить отображение реестра в блоке Избранные реестры на главной странице")
     public void checkRegistersMainPage() {
-        $("#sidebar_system-name").click();
+        $("#sidebar_system-name").should(visible, longTimeout()).click();
         //$(".cell-text-ellipsis.hyperlinkCell").should(visible);
-        $("div[title='Адресный реестр']").should(visible, uiTimeout());
+        $("div[title='Адресный реестр']").should(visible, longTimeout());
     }
 
     @Step("Проверить отображение блока Новости")
@@ -152,8 +153,8 @@ public class MainPage {
     @Step("Проверить доступность всплывающего окна с сообщением Пользователь не имеет прав Read на объект репозитория" +
             " с идентификатором 201")
     public void checkMessageErrorMainPage() {
-        $(byText("Пользователь не имеет прав Read на объект репозитория с идентификатором 456."))
-                .shouldHave(text("Пользователь не имеет прав Read на объект репозитория с идентификатором 456."));
+        $(byText(getDocumentValue("MAIN_PAGE_ID")))
+                .shouldHave(text(getDocumentValue("MAIN_PAGE_ID")));
     }
 
     @Step("Проверить отображение блока  Быстрые ссылки")

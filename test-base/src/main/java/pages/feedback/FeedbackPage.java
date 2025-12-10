@@ -1,12 +1,22 @@
 package pages.feedback;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
+import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import config.ConfigHelper;
 import io.qameta.allure.Step;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 
+import java.time.Duration;
+import java.util.List;
+
+import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
+import static com.codeborne.selenide.Selectors.byTitle;
 import static com.codeborne.selenide.Selenide.*;
 import static data.endpoints.ConstructorFormEndpoint.OPEN_FROM_BUILDER_CDPMAIN;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
@@ -91,15 +101,25 @@ public class FeedbackPage {
 
     @Step("Проверить, что открылся справочник \"Обращения\"")
     public FeedbackPage checkThatTheAppealsDirectoryHasOpened() {
-        $(byText("Обращения")).doubleClick();
+        $("[title='Обращения']").shouldBe(visible);
         return this;
     }
 
-    @Step("Нажать на элемент лонин пользователя \"test_regression\"")
-    public FeedbackPage clickOnTheUsersLoginElementTest_Regression() {
-        $(byText("cdp-test34")).click();
-        return this;
-    }
+    @Step("Нажать на элемент лонин пользователя \"cdp-test34\"")
+    public FeedbackPage selectAllAndClickDeleteUserRecordsTest_Regression() {
+        // Находим все элементы с текстом "cdp-test34" (предположительно, строки таблицы)
+        ElementsCollection userElements = $$(byText("cdp-test34")).shouldHave(sizeGreaterThan(0));;
+        if (userElements.size() > 0) {
+            // Кликаем на первый элемент без модификаторов, чтобы начать выделение
+            userElements.first().click();
+            // Для остальных элементов кликаем с зажатым Ctrl, чтобы добавить их к выделению (множественный выбор)
+            for (int i = 1; i < userElements.size(); i++) {
+                actions().keyDown(Keys.CONTROL).click(userElements.get(i)).keyUp(Keys.CONTROL).perform();            }
+            // Ожидаем, пока кнопка удаления станет активной (enabled), и кликаем на неё
+            $("[title='Удалить элемент']").shouldBe(enabled).click();
+        }
+            return this;
+        }
 
     @Step("Нажать на кнопку \"Удалить элемент\"")
     public FeedbackPage clickOnTheDeleteElementButton() {
@@ -131,10 +151,11 @@ public class FeedbackPage {
         return this;
     }
 
-    @Step("Проверить, что удалился элемент \"test_regression\"")
+    @Step("Проверить, что удалился элемент \"cdp-test34\"")
     public FeedbackPage checkThatTheTest_RegressionElementHasBeenRemoved() {
         $(byText("cdp-test34")).shouldNot(exist);
         return this;
     }
 }
+
 

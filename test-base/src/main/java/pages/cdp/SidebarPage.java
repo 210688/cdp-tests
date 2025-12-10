@@ -44,7 +44,7 @@ public class SidebarPage {
         parentMenu
                 .sibling(0).$$("div.name")
                 .find(text(subMenuName.value()))
-                .shouldBe(visible, longTimeout())
+                .shouldBe(visible)
                 .click();
         return this;
     }
@@ -134,7 +134,6 @@ public class SidebarPage {
                 .find(text(subMenuName.value()))
                 .shouldBe(visible, defaultTimeout())
                 .click();
-
         PageChecker pageChecker = new PageChecker();
         pageChecker.checkPageLoaded(pageIndex);
 

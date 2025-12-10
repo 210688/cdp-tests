@@ -64,8 +64,7 @@ public class DictTests {
     @Owner("Soldatov")
     @Layer("api")
     @Component("Справочники")
-    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform"),
-            @Tag("flaky")})
+    @Tags({@Tag("negative"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("platform")})
     @DisplayName("Создание элемента справочника без обязательных полей")
     @Description("Проверить, что при создании элемента справочника, если не заполнены обязательные поля " +
             "в ответе на запрос придет сообщение об ошибке 'Атрибут обязателен к заполнению'")
@@ -74,7 +73,7 @@ public class DictTests {
         String name = dictionaryHelper.generateRandomName();
         String system = "TEST";
         String group = "";
-        String dictName = "autotest_dictionary_editing";
+        String dictName = "autotest_editing";
         dictionaryHelper.createElementDict(code, name, system, group, SC_BAD_REQUEST);
         DictionaryAttributes[] dictionaryItems = dictionaryHelper.getDictionaryItems(dictName);
         checkAttributeRequiredError(dictionaryItems, group);

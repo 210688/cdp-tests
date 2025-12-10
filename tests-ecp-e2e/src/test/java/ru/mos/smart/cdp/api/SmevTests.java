@@ -1,6 +1,7 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.smev.SmevApiSteps;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
@@ -32,8 +33,6 @@ public class SmevTests {
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("cdp")})
     void checkStatusRnip() {
         SmevApiSteps.checkListSmevDocuments(SC_OK);
-
-
     }
 
     @Test
@@ -77,13 +76,14 @@ public class SmevTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2149")
     @AllureId("24484")
     @Owner("Gordienko")
     @Layer("api")
     @DisplayName("Постраничный поиск запросов БР")
     @Description("Проверить, что приходят ответе документы из базового регистра")
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
-            @Tag("flaky")})
+            @Tag("defect")})
     void pageByPageSearchOfBrQueries() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_PAGE_RESPONSE"));
         Response response = SmevApiSteps.pageByPageSearchOfBrQueries("10", "10", "requestDate,desc", SC_OK);
@@ -171,5 +171,50 @@ public class SmevTests {
                 ("SMEV_REQUESTS_STATUS_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем историю статусов запроса на выдачу документов из Базового Регистра",
                 expectedResponse, response);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2150")
+    @AllureId("24485")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Постраничный поиск запросов БР с фильтром")
+    @Description("Проверить, что получаем постраничный поиск запросов БР с фильтром")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
+            @Tag("defect")})
+    void pageByPageSearchOfBrQueriesWithFilter() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_FIND_RESPONSE"));
+        Response response = SmevApiSteps.pageByPageSearchOfBrQueriesWithFilter("0", "10", "requestDate,desc", SC_OK);
+        checkJsonBlockEqualityArray("Проверить, что получаем постраничный поиск запросов БР с фильтром",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("SMEV_REQUESTS_FIND_ID"));
+    }
+
+    @Test
+    @AllureId("24488")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Проверить наличие типа запроса в справочнике")
+    @Description("Проверить, что получаем тип запроса в справочнике \"getTuMoek_10090\"")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void checkIfTheQueryTypeIsInTheDirectory() {
+        String expectedResponse = "true";
+        Response response = SmevApiSteps.checkIfTheQueryTypeIsInTheDirectory("getTuMoek_10090", SC_OK);
+        SmevApiSteps.verifyThatWeAreReceivingTheQueryTypeInTheReferenceBook(response, expectedResponse);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2138")
+    @AllureId("24060")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Проверить готовность принимать сообщения ЕТПМВ указанного типа")
+    @Description("Проверить, что получаем сообщения ЕТПМВ указанного типа")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
+    @Tag("defect")})
+    void checkReadinessToReceiveEtpmvMessagesOfTheSpecifiedType() {
+        SmevApiSteps.checkReadinessToReceiveEtpmvMessagesOfTheSpecifiedType("!", SC_NOT_FOUND);
     }
 }

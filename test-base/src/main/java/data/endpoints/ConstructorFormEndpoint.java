@@ -37,6 +37,14 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "repository/api/MetaObjects/"
     )),
 
+    SAVE_OBJECT_INDICATOR(Map.of(
+            STAGE, "app/cdpmain/repository/api/MetaObjects/",
+            PREPROD, "app/cdpmain/repository/api/MetaObjects/",
+            PROD, "app/cdpmain/repository/api/MetaObjects/",
+            PREPRODCDPV2, "engine/api/Indicator/SaveObject?indicatorId=%s",
+            PRODCDPV2, "engine/api/Indicator/SaveObject?indicatorId=%s"
+    )),
+
     DICTIONARY_ENDPOINT(Map.of(
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
@@ -85,7 +93,7 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "cards/api/ClientCards/GetObject?id=%s"
     )),
 
-    DICTIONARY_INFO_ENDPOINT(Map.of(
+    GET_DICTIONARY_STRUCTURE(Map.of(
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
             PROD, "prod/values/%s",
@@ -203,6 +211,14 @@ public enum ConstructorFormEndpoint {
             PROD, "prod/values/%s",
             PREPRODCDPV2, "engine/api/Pivot/SaveObject?pivotId=%s",
             PRODCDPV2, "engine/api/Pivot/SaveObject?pivotId=%s"
+    )),
+
+    ADD_FILTERS_ENDPOINT(Map.of(
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "engine/api/Pivot/GetCustomPivotInstance",
+            PRODCDPV2, "engine/api/Pivot/GetCustomPivotInstance"
     )),
 
     GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID(Map.of(
@@ -323,6 +339,15 @@ public enum ConstructorFormEndpoint {
                     PROD, "app/cdpmain/navigator/#/home",
                     PREPRODCDPV2, "engine/api/PivotInstance/SubscribeRowsData?pivotInstanceGuid=%s",
                     PRODCDPV2, "engine/api/PivotInstance/v?pivotInstanceGuid=%s"
+            )),
+
+    CREATE_UPDATES
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "updates/api/Updates/CreateUpdate",
+                    PRODCDPV2, "updates/api/Updates/CreateUpdate"
             )),
 
     DELETE_ROWS_IN_DICTIONARY_ENDPOINT

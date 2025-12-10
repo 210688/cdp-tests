@@ -21,6 +21,7 @@ public enum BpmEndpoint {
     BPM_DEFINITIONS_FORMS("app/sys/bpm/bpdefinitions/"),
     BPM_DEFINITIONS("app/sys/bpm/bpdefinitions/"),
     BPM_DEFINITIONS_INFO("app/sys/bpm/bpdefinitions/info"),
+    BPM_DEFINITIONS_CHECK_BP_VERSION("app/sys/bpm/bpdefinitions/checkBPVersion"),
     BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY("app/sys/bpm/bpstats/processDefinitions/query"),
     BPM_DEFINITIONS_FORM_KEYS("app/sys/bpm/bpdefinitions/"),
     BPM_INFO_SYSTEM("app/sys/bpm/info/system/"),
@@ -29,6 +30,7 @@ public enum BpmEndpoint {
     BPM_BP_STATS_PROCSESS_DEFINITION("app/sys/bpm/bpstats/processDefinition/"),
 
     BPM_BP_DEFINITIONS_DEPLOYMENT_INFO("app/sys/bpm/bpdefinitions/"),
+    BPM_BP_DEFINITIONS_EXTERNAL("app/sys/bpm/bpdefinitions/"),
     BPM_BP_DEFINITIONS_LAST_VERSION("app/sys/bpm/bpdefinitions/"),
     BPM_MANAGER_BPMYTASKS("app/sys/bpm-manager/bpmytasks/recompile/apgr");
 

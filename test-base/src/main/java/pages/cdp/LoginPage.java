@@ -105,7 +105,7 @@ public class LoginPage {
 
     @Step("Проверить сообщение об ошибке: {error}.")
     public void checkMessageWrongPasswordOrName(String error) {
-        wrongLoginOrPasswordSudir.shouldHave(text(error), defaultTimeout());
+        wrongLoginOrPasswordSudir.shouldHave(text(error), uiTimeout());
     }
 
     @Step("Проверить сообщение об ошибке: {error}")
@@ -135,7 +135,7 @@ public class LoginPage {
 
     @Step("Нажать кнопку \"войти\" на странице входа по логину и паролю")
     public static void clickEnter() {
-        submitButton.shouldBe(visible, longestTimeout()).click();
+        submitButton.shouldBe(visible).click();
         if (!checkErrorMessageDisplay()) {
             sidebarSystemName.shouldBe(visible, longestTimeout());
 
@@ -144,7 +144,7 @@ public class LoginPage {
 
     @Step("Проверить отображение логотипа 'Правительство Москвы' на главной странице")
     public static void logoMainPageShouldVisible() {
-        sidebarSystemName.should(visible, longestTimeout());
+        sidebarSystemName.should(visible, defaultTimeout());
 
     }
 

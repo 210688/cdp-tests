@@ -553,8 +553,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage addNewParameter() {
         addButtonInParamsCenterPanel.shouldBe(visible).click();
         newAddedParameter.shouldBe(visible);
-        nameOfNewAddedParameter.shouldBe(visible).setValue(String.valueOf(NAME_OF_PARAMETER));
         checkParameterIsSelected();
+        nameOfNewAddedParameter.shouldBe(visible).setValue(String.valueOf(NAME_OF_PARAMETER));
         selectorOfTypeAddedParameter.shouldBe(visible).click();
         selectStringOfTypeAddedParameter.shouldBe(visible).click();
         selectorOfTypeAddedParameter.shouldBe(visible).shouldHave(text(String.valueOf(TYPE_OF_PARAMETER)));
@@ -649,7 +649,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Выделить ячейку добавленного элемента и нажать кнопку 'Удалить'")
     public NavigatorPage selectCellOfAddedElementAndClickOnDeleteButton() {
-        stackOfAddedElements.first().click();
+        stackOfAddedElements.first().shouldBe(visible).click();
         buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
         buttonConfirmDeleteElement.click();
         return this;

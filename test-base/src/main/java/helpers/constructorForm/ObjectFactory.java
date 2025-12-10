@@ -13,7 +13,8 @@ public class ObjectFactory {
         EXTERNAL_DICTIONARY("ExternalDictionary", "external_dictionary_autotest", "Внешний справочник в рамках автотеста"),
         FORM_REPORT("Pivot", "report_autotest", "Отчет в рамках автотеста"),
         FORM("ClientCard", "form_autotest", "Форма в рамках автотеста"),
-        FOLDER("Folder", "autoFolder", "Папка для работы с авто-тестами", "autotest");
+        FOLDER("Folder", "autoFolder", "Папка для работы с авто-тестами", "autotest"),
+        INDICATOR("Indicator", "from_auto_indicator", "Показатель для автотестов");
 
         final String objectType;
         final String code;

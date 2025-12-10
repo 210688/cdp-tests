@@ -4,10 +4,11 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.constructorForm.*;
-import models.constructorForm.ObjectExternalDicitonary.ExternalDictionaryDTO;
+import models.constructorForm.getObjectDicitonary.DictionaryItem;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.objectForm.ServerModelResponse;
 import models.constructorForm.permissions.PermissionsDtoItem;
+import models.constructorForm.update.ObjectFormResponse;
 import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.DictionaryModel;
 import models.dictionary.FileStructura.PivotInstanceDataDto;
@@ -198,7 +199,6 @@ public class ConstructorFormSteps {
     }
 
     public static Response getDownloadImage(int httpStatusCode) {
-
         return step("Скачать изображение", () -> {
             Response response = givenServiceUserCdpV2()
                     .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "ea055f97-82f2-467d-a51c-0eca09aefa39")
@@ -235,7 +235,7 @@ public class ConstructorFormSteps {
     }
 
     public static Response revokeSubjectsPermission(List<PermissionsDtoItem> payload, int httpStatusCode) {
-       return step("Отозвать права доступа на объект", () -> {
+        return step("Отозвать права доступа на объект", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
                     .post(REVOKE_SUBJECT_PERMISSIONS.getUrl())
@@ -269,6 +269,19 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static Response getDownloadFileById(String fileId, int httpStatusCode) {
+        return step("Скачать 'pdf' файл", () -> {
+            Response response = givenServiceUserCdpV2()
+                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + fileId)
+                    .then()
+                    .extract()
+                    .response();
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
     public static BackendErrorResponse addElementToDictionary(String dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
         return step(format("Добавить элемент в справочник %s", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
@@ -276,6 +289,7 @@ public class ConstructorFormSteps {
                     .body(elementsAttribute)
                     .post(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -283,15 +297,27 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static ExternalDictionaryDTO getInfoExternalDictionary(int externalDictionaryId, int httpStatusCode) {
-        return step("Получить список добавленных объектов на форму", () -> {
-            String url = DICTIONARY_INFO_ENDPOINT.getUrlWithParams(externalDictionaryId);
+    public static DictionaryItem getStructureDictionary(int dictionaryId, int httpStatusCode) {
+        return step("Получить структуру справочника", () -> {
+            String url = GET_DICTIONARY_STRUCTURE.getUrlWithParams(dictionaryId);
             Response response = givenServiceUserCdpV2()
                     .get(url)
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(ExternalDictionaryDTO.class);
+            return response.as(DictionaryItem.class);
+        });
+    }
+
+    public static Response getStructurDictionary(int dictionaryId, int httpStatusCode) {
+        return step("Получить структуру справочника", () -> {
+            String url = GET_DICTIONARY_STRUCTURE.getUrlWithParams(dictionaryId);
+            Response response = givenServiceUserCdpV2()
+                    .get(url)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 
@@ -369,7 +395,7 @@ public class ConstructorFormSteps {
 
     public static Response addFillFact(List<ColumnData> payload, String indicatorId, int httpStatusCode) {
         String url = CHANGES_CELLS.getUrlWithValue(indicatorId);
-        return step("Отправить запрос на заполнение факта Строка", () -> {
+        return step("Отправить запрос на заполнение ячеек", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
                     .post(url)
@@ -575,7 +601,7 @@ public class ConstructorFormSteps {
     }
 
     public static SourceResponse saveModelFormGetObjectVersionId(String formId, SourceResponse objectVersion, int httpStatusCode) {
-       return step("Сохранить модель для получения 'objectVersion'", () -> {
+        return step("Сохранить модель для получения 'objectVersion'", () -> {
             String url = SAVE_OBJECT_MODEL_FORM.getUrlWithValue(formId);
             Response response = givenServiceUserCdpV2()
                     .body(objectVersion)
@@ -586,6 +612,21 @@ public class ConstructorFormSteps {
 
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(SourceResponse.class);
+        });
+    }
+
+    public static Response createUpdate(ObjectFormResponse objectFormResponse, int httpStatusCode) {
+       return step("Создать файл обновления", () -> {
+            String url = CREATE_UPDATES.getUrl();
+            Response response = givenServiceUserCdpV2()
+                    .body(objectFormResponse)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 
@@ -634,3 +675,4 @@ public class ConstructorFormSteps {
         return createFormData("Создать граф", graph);
     }
 }
+

@@ -9,17 +9,19 @@ import io.qameta.allure.Step;
 import lombok.NonNull;
 import models.cdp.lcs.ObjectCreator;
 
+import java.time.Duration;
 import java.util.Map;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
+import static com.codeborne.selenide.Condition.enabled;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getEnvironment;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
+import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 public class CdpMainPage {
     private final SelenideElement
@@ -98,14 +100,16 @@ public class CdpMainPage {
 
     @Step("Ввести в поле \"Найти задачу\" спец. символы")
     public CdpMainPage enterSpecialInTheFieldSymbols(String value) {
-        sleep(10000);
-        specialInTheFieldSymbols.setValue(value).pressEnter().shouldHave(visible, longTimeout());
+        specialInTheFieldSymbols.setValue(value).pressEnter().shouldBe(visible, longTimeout());
+        specialInTheFieldSymbols.setValue(value).pressEnter();
+
         return this;
     }
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
     public CdpMainPage enterLatinLettersInTheFindTaskField(String value) {
-        sleep(10000);
-        specialInTheFieldSymbols.setValue(value).pressEnter();
+        specialInTheFieldSymbols.shouldBe(visible, defaultTimeout())
+                .setValue(value)
+                .pressEnter();
         return this;
     }
 

@@ -1,0 +1,15 @@
+{
+  "sourceCode": "UGD_EHD",
+  "catalogCode": 111257,
+  "globalIds": [
+    "1093025227"
+  ],
+  "hideDeleted": true,
+  "attrs": [
+    "string"
+  ],
+  "resolveRefs": true,
+  "refCatalogs": [
+    0
+  ]
+}

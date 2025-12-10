@@ -23,39 +23,7 @@ import static utils.FileUtils.readStringFromFile;
 
 public class ShablonObjectSteps {
 
-    public static void createModelDictionary_new(String dictId, String code, boolean withFileAttribute, int httpStatusCode) {
-        step(format("Создать модель тестового справочника c dictId=%s", dictId), () -> {
-            try {
-                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
-                String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON"));
-
-                String filledJson = template
-                        .replace("{{code}}", code)
-                        .replace("{{dictId}}", dictId);
-
-                if (!withFileAttribute) {
-                    filledJson = removeFileAttribute(filledJson);
-                }
-
-                new ObjectMapper().readTree(filledJson);
-
-                Response response = givenServiceUserCdpV2()
-                        .body(filledJson)
-                        .post(url)
-                        .then()
-                        .extract()
-                        .response();
-
-                checkStatusCode(response.statusCode(), httpStatusCode);
-                return response;
-
-            } catch (IOException e) {
-                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
-            }
-        });
-    }
-
-    public static void createModelDictionaryAttributes(String dictId, String code, int httpStatusCode,
+    public static void createModelDictionaryAttributes(String dictId, String code, String name, int httpStatusCode,
                                                        Attribute... additionalAttributes) {
         step(format("Создать модель тестового справочника c dictId=%s и аттрибутами", dictId), () -> {
             try {
@@ -64,7 +32,8 @@ public class ShablonObjectSteps {
 
                 String filledJson = template
                         .replace("{{code}}", code)
-                        .replace("{{dictId}}", dictId);
+                        .replace("{{dictId}}", dictId)
+                        .replace("{{name}}", name);
 
                 if (additionalAttributes != null && additionalAttributes.length > 0) {
                     filledJson = addAttributes(filledJson, additionalAttributes);
@@ -111,6 +80,65 @@ public class ShablonObjectSteps {
                 });
     }
 
+    public static Response createObjectIndicator(String indicatorId, String dictId, String linkedAttributeDict, int httpStatusCode) {
+       return step(format("Создать модель показателя c indicatorId=%s", indicatorId),
+                () -> {
+                    try {
+                        String url = SAVE_OBJECT_INDICATOR.getUrlWithValue(indicatorId);
+                        String template = readStringFromFile(getDocumentValueCF("VALIDATE_SCHEMA_INDICATOR"));
+                        String filledJson = template
+                                .replace("{{indicatorId}}", indicatorId)
+                                .replace("{{dictId}}", dictId)
+                                .replace("{{linkedAttributeDict}}", linkedAttributeDict);
+                        new ObjectMapper().readTree(filledJson);
+                        Response response = givenServiceUserCdpV2()
+                                .body(filledJson)
+                                .log().body()
+                                .post(url)
+                                .then()
+                                .extract().response();
+                        checkStatusCode(response.statusCode(), httpStatusCode);
+                        return response;
+                    } catch (IOException e) {
+                        throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+                    }
+                });
+    }
+
+    public static void delete(String dictId, String code, String name, int httpStatusCode,
+                                                       Attribute... additionalAttributes) {
+        step(format("Создать модель тестового справочника c dictId=%s и аттрибутами", dictId), () -> {
+            try {
+                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
+                String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON_ADD_ATTRIBUTES"));
+
+                String filledJson = template
+                        .replace("{{code}}", code)
+                        .replace("{{dictId}}", dictId)
+                        .replace("{{name}}", name);
+
+                if (additionalAttributes != null && additionalAttributes.length > 0) {
+                    filledJson = addAttributes(filledJson, additionalAttributes);
+                }
+
+                new ObjectMapper().readTree(filledJson);
+
+                Response response = givenServiceUserCdpV2()
+                        .body(filledJson)
+                        .post(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+
 
     public static Response createModelDictionaryFromAttribute(String dictId, String code, int httpStatusCode) {
         return step(format("Создать модель тестового справочника c dictId=%s, добавленными атрибутами", dictId),
@@ -141,6 +169,36 @@ public class ShablonObjectSteps {
                 });
     }
 
+    public static void createModelReportFromFilter(String reportId, String code, int dictionaryId,  int httpStatusCode) {
+        step(format("Создать модель тестового отчета c фильтром и reportId=%s", reportId), () -> {
+            try {
+                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithValue(reportId);
+                String template = readStringFromFile(getDocumentValueCF("MODEL_REPORT_SHABLON_FROM_FILTER"));
+
+                String filledJson = template
+                        .replace("{{code}}", code)
+                        .replace("{{reportId}}", reportId)
+                        .replace("{{dictionaryId}}", String.valueOf(dictionaryId));
+
+                new ObjectMapper().readTree(filledJson);
+
+                Response response = givenServiceUserCdpV2()
+                        .body(filledJson)
+                        .log().body()
+                        .post(url)
+                        .then()
+                        .extract()
+                        .response();
+
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response;
+
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
+            }
+        });
+    }
+
     public static void createModelReport(String reportId, String code, int dictionaryId,  int httpStatusCode) {
         step(format("Создать модель тестового отчета c reportId=%s", reportId), () -> {
             try {
@@ -156,6 +214,7 @@ public class ShablonObjectSteps {
 
                 Response response = givenServiceUserCdpV2()
                         .body(filledJson)
+                        .log().body()
                         .post(url)
                         .then()
                         .extract()
@@ -258,7 +317,7 @@ public class ShablonObjectSteps {
         Map<String, Object> dictionaryStructure = (Map<String, Object>) jsonMap.get("dictionaryStructure");
 
         if (dictionaryStructure == null) {
-            throw new IOException("dictionaryStructure not found in JSON");
+            throw new IOException("dictionaryStructure не существует в JSON");
         }
 
         @SuppressWarnings("unchecked")

@@ -43,9 +43,9 @@ public class ActionsPage {
 
     @Step("Запустить бизнес-процесс {businessProcess}")
     public void openToBusinessProcess(OpportunityList businessProcess) {
-        buttonFilter.should(visible, defaultTimeout()).click();
-        businessProcessInputField.should(visible, defaultTimeout());
-        $(byText(businessProcess.value())).click();
+        buttonFilter.should(visible, uiTimeout()).click();
+        businessProcessInputField.should(visible, uiTimeout());
+        $(byText(businessProcess.value())).should(visible, uiTimeout()).click();
     }
 
     @Step("Проверить список возможностей доступных пользователю")
@@ -95,16 +95,16 @@ public class ActionsPage {
     @Step("Добавить возможность в блок \"Возможностей в избранном\"")
     public ActionsPage addFeaturesToTheBlock() {
         filterButton.click();
-        sleep(15000);
+        sleep(25000);
         clickOnTheStar.click();
-        sleep(5000);
+        sleep(10000);
         return this;
     }
 
     @Step("Проверить отображение возможности \"Инициировать обращение в техническую поддержку\" в блоке \"Возможностей" +
             " в избранном\"")
     public ActionsPage checkTheDisplayOfTheOpportunityInTheOpportunitiesinFavoritesBlock() {
-        moscowGovernmentButton.click();
+        moscowGovernmentButton.shouldBe(visible, uiTimeout()).click();
         checkingTheDisplayCapability.shouldHave(text("Инициировать обращение в техническую поддержку"), uiTimeout());
         return this;
     }
@@ -112,9 +112,9 @@ public class ActionsPage {
     @Step("Удалить возможность из блока \"Возможностей в избранном\"")
     public ActionsPage removeAnOpportunityFromTheOpportunitiesInFavoritesBlock() {
         filterButton.click();
-        sleep(25000);
+        sleep(30000);
         clickOnTheStar.click();
-        sleep(8000);
+        sleep(15000);
         return this;
     }
 

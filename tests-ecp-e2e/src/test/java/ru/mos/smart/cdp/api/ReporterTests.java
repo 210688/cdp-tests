@@ -23,6 +23,9 @@ import utils.MorpherDataUtils;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -183,7 +186,6 @@ public class ReporterTests {
     }
 
     @Test
-    @Flaky
     @AllureId("20274")
     @Owner("Soldatov")
     @Layer("api")
@@ -231,7 +233,7 @@ public class ReporterTests {
     @AllureId("20297")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Конвертация документа Word (Html, Rtf) с сохранением результатов")
     @Description("Проверить, что происходит конвертация документа Word (Html, Rtf) с сохранением результатов")
     void checkCreationWordAndSavingResults() {
@@ -274,7 +276,7 @@ public class ReporterTests {
     @AllureId("20290")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Добавить номера страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление номеров страниц или надписей на страницы pdf-файла и запись результата в хранилище")
     void checkAddPdfPageNumberOrLabel() {
@@ -401,7 +403,7 @@ public class ReporterTests {
     @AllureId("20272")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     void checkCreateAddPdfPageNumberOrLabelFile() {
@@ -488,7 +490,7 @@ public class ReporterTests {
     @AllureId("24932")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Превью результата вставки Html в документ Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл превью результата добавления вставки Html в документ Word (Html, Rtf)")
     void checkResultAddHtmlInWordFile() {
@@ -523,7 +525,7 @@ public class ReporterTests {
     @AllureId("26668")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Вставить Html в документ Word (Html, Rtf) и записать результат в хранилище")
     @Description("Проверить, что создаётся файл с добавленной записью и происходит запись результата в хранилище")
     void checkResultAddHtmlToWordFile() {
@@ -677,7 +679,7 @@ public class ReporterTests {
     @AllureId("24878")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Конвертация текста с сохранением результатов")
     @Description("Проверить, что происходит конвертация текста с сохранением результатов")
     void checkCreationTextAndSavingResults() {
@@ -884,6 +886,33 @@ public class ReporterTests {
         String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_PDF_REGISTERED_RESPONSE"));
         Response response = ReporterSteps.getListOfAvailableFonts(SC_OK);
         checkJsonEquality("Проверить, что получаем список семейств доступных шрифтов сервера",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24909")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Получить числа страниц pdf-файла из хранилища")
+    @Description("Проверить, что получаем числа страниц pdf-файла из хранилища")
+    void getPageCountOfPdfFileFromStorage() {
+        String expectedResponse = "1";
+        Response response = ReporterSteps.getPageCountOfPdfFileFromStorage("AUTOTEST", getDocumentValue("FILE_ID_FOR_ADD_PDF_PREVIEWS"), SC_OK);
+        verifyThatWeAreGettingThePageCountOfThePdfFileFromTheRepository(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("24893")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @DisplayName("Возвращение числительной прописи")
+    @Description("Проверить, что получаем числительную пропись")
+    void theReturnOfTheNumeralSpelling() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE"));
+        Response response = ReporterSteps.theReturnOfTheNumeralSpelling(SC_OK);
+        checkJsonEquality("Проверить, что получаем числительную пропись",
                 expectedResponse, response);
     }
 }

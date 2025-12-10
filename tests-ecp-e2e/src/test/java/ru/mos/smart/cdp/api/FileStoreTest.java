@@ -7,6 +7,7 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.filestore.*;
 import models.cdp.filestore.fileAttrs.FileAttrsResponse;
+import models.cdp.filestore.fileInfo.FilesInfoListResponse;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
 import models.cdp.zip.ZipRequest;
 import models.cdp.zip.ZipRequest.ZipDestination;
@@ -18,6 +19,7 @@ import utils.FileDownloadManager;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import static api.steps.cdp.fileStore.CheckFilesAttributes.checkAttributesFileInFolder;
 import static api.steps.cdp.fileStore.CheckFilesAttributes.checkFileNames;
@@ -32,6 +34,7 @@ import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static java.util.Collections.singletonList;
 import static org.apache.http.HttpStatus.*;
+import static org.awaitility.Awaitility.await;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
 import static utils.RandomUtils.*;
@@ -94,14 +97,23 @@ public class FileStoreTest {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
         String fullFileId = getFileId(filesResponse);
+        System.out.println("Полученный полный ID файла: " + fullFileId);
         String trimmedFileId = getTrimmedFileId(fullFileId);
+        System.out.println("Обрезанный ID файла: " + trimmedFileId);
         FilesInfoWrapperResponse fileAttributes = findFileForParameters(defaultFolder);
+        System.out.println("Ответ findFiles: " + filesResponse);
+        System.out.println("Найденные файлы: " + fileAttributes);
+        System.out.println("Файлы в ответе findFiles: " + fileAttributes.getFiles());
+        for (FilesInfoListResponse file1 : fileAttributes.getFiles()) {
+            System.out.println("Найденный ID: " + file1.getId() + ", Имя: " + file1.getName() + ", Размер: " + file1.getSize());
+        }
         checkAttributesFileInFolder(fileAttributes,
                 fullFileId,
                 NEW_FILE_RANDOM_NUMBER + ".docx",
                 EXPECTED_FILE_SIZE);
         removeFileFromFolder(trimmedFileId);
         clearTempDirectory(TEMP_PATH);
+
     }
 
     @Test
@@ -658,14 +670,14 @@ public class FileStoreTest {
     @AllureId("24323")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Получить информацию процессе архивирования")
-    @Description("Проверить, что в получаем информацию процессе архивирования")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
+    @DisplayName("Получить информацию o процессе архивирования")
+    @Description("Проверить, что в получаем информацию о процессе архивирования")
     void getInformationAboutTheArchivingProcess() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE"));
         Response response = FileStoreSteps.getInformationAboutTheArchivingProcess(getDocumentValue
                 ("FILESTORE_V1_ZIP_ZIP_PROCESS"), "AUTOTEST", SC_OK);
-        checkJsonEquality("Проверить, что в получаем информацию процессе архивирования",
+        checkJsonEquality("Проверить, что в получаем информацию о процессе архивирования",
                 expectedResponse, response);
     }
 
@@ -712,6 +724,76 @@ public class FileStoreTest {
                 "AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что в получаем описание папки \"AUTOTEST\"",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24068")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить файл")
+    @Description("Проверить, что в получаем файл")
+    void getFile() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        Response response = FileStoreSteps.getFile(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("24318")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить ЭП файла")
+    @Description("Проверить, что в получаем ЭП файла")
+            void getFilesEp() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        Response response = FileStoreSteps.getFilesEp(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
+                getDocumentValue("FILESTORE_V2_SIGN_ID"), "AUTOTEST", SC_OK);
+        fileDownloadManager.downloadAndValidateFile(response);
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
+    @AllureId("24321")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Проверить одну ЭП файла")
+    @Description("Проверить, что в получаем только одну ЭП файла")
+    void checkOneFilesEp() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_SIGN_VERIFY_RESPONSE"));
+        Response response = FileStoreSteps.checkOneFilesEp(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
+                getDocumentValue("FILESTORE_V2_SIGN_ID"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что в получаем только одну ЭП файла",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24311")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Проверить существование папки")
+    @Description("Проверить, что существующая папка есть")
+    void checkIfFolderExists() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE"));
+        Response response = FileStoreSteps.checkIfFolderExists(getDocumentValue("FILESTORE_V2_FOLDER_MOVE_FOLDER_ID"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что существующая папка есть", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24277")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Проверить существование файла")
+    @Description("Проверить, что существует файл")
+    void checkFileExistence() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE"));
+        Response response = FileStoreSteps.checkIfTheFileExists(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
+        checkJsonEquality("Проверить, что существует файл", expectedResponse, response);
     }
 }
 

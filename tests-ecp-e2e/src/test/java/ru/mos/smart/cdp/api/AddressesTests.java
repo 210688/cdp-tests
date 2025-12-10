@@ -294,10 +294,12 @@ public class AddressesTests {
     }
 
     @Test
+    @Comment("Нужен рестарт сервиса, долго отрабатывает запрос, завели задачу в пф")
     @AllureId("24979")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"BUILDING\"")
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"BUILDING\"")
     void getLogRecordsOfDocumentVirtualEntityOfCertainTypeBuilding() throws IOException {
@@ -309,10 +311,12 @@ public class AddressesTests {
     }
 
     @Test
+    @Comment("Нужен рестарт сервиса, долго отрабатывает запрос, завели задачу в пф - https://mosdit.planfix.ru/task/112252")
     @AllureId("24988")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform"), @Tag("flaky")})
     @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором")
     @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором")
     void getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameId() throws IOException {
@@ -392,6 +396,7 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа в addresses",
                 expectedResponse, response);
     }
+
     @Test
     @AllureId("24991")
     @Owner("Gordienko")
@@ -401,6 +406,22 @@ public class AddressesTests {
     @Description("Проверить, что получаем количество документов заданного типа \"BUILDING\"")
     void getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding() {
         Response response = AddressesSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding("BUILDING", SC_OK);
-        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(response);    }
+        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(response);
+    }
+
+    @Test
+    @AllureId("24994")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Постраничное получение документов заданного типа \"BUILDING\"")
+    @Description("Проверить, что получаем документы заданного типа \"BUILDING\"")
+    void pageByPageRetrievalOfDocumentsOfTheSpecifiedTypeBuilding() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_RESPONSE"));
+        Response response = AddressesSteps.pageByPageRetrievalOfDocumentsOfTheSpecifiedTypeBuilding("BUILDING", "1",
+                "16", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем документы заданного типа \"BUILDING\"",
+                expectedResponse, response, "id", getDocumentValue("ADDRESSES_CRUD_ID_RESPONSE"));
+    }
 }
 

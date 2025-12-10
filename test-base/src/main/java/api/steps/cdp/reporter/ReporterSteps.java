@@ -18,8 +18,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.ManagementEndpoint.MANAGEMENT_LOG_ROW;
+import static data.endpoints.MdmEndpoint.MDM_API_V1_NSI_DICT;
 import static data.endpoints.ReporterEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -422,6 +424,43 @@ public class ReporterSteps {
             String url = String.format("%s/", REPORTER_V1_PDF_REGISTERED.getUrl());
             Response response = givenServiceUser()
                     .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getPageCountOfPdfFileFromStorage(String systemCode, String versionSeriesGuid, int httpStatusCode) {
+        return step("Получить числа страниц pdf-файла из хранилища", () -> {
+            String url = String.format("%s/%s?systemCode=%s", REPORTER_V1_PDF_GET_NUMBER.getUrl(), versionSeriesGuid, systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeAreGettingThePageCountOfThePdfFileFromTheRepository(Response response, String expectedValue) {
+        step("Проверить, что получаем числа страниц pdf-файла из хранилища", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должно приходить числовое значение")
+                    .isEqualTo(expectedValue);
+        });
+    }
+
+    public static Response theReturnOfTheNumeralSpelling(int httpStatusCode) {
+        return step("Возвращение числительной прописи", () -> {
+            String url = String.format("%s/", REPORTER_V1_MORPHER_SPELL_NUMBER.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
                     .then()
                     .extract()
                     .response();

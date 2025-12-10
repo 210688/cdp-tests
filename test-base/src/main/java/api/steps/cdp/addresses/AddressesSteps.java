@@ -514,4 +514,18 @@ public class AddressesSteps {
                     .isNotNull();
         });
     }
+
+    public static Response pageByPageRetrievalOfDocumentsOfTheSpecifiedTypeBuilding(String anyDocumentTypeCode, String pageNum,
+                                                                                    String pageSize, int httpStatusCode) {
+        return step("Постраничное получение документов заданного типа \"BUILDING\"", () -> {
+            String url = String.format("%s/%s/%s/%s/%s/%s/",  ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum/", pageNum, "/pageSize/", pageSize);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

@@ -32,4 +32,9 @@ public class Attribute {
     private String locale;
     private Boolean isUnique;
     private Boolean enableBackValues;
+    private Integer linkedDictionaryId;
+    private Integer linkedAttributeId;
+    private Integer linkedAttributeNameId;
+    private Attribute attributeLink;
+
 }

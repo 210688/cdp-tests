@@ -161,13 +161,13 @@ public class MdmTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("mdm")})
-    @DisplayName("Поиск пользователей по группе, департаменту и должности")
-    @Description("Проверить, что происходит поиск пользователей по группе, департаменту и должности")
+    @DisplayName("Поиск пользователей по департаменту и должности")
+    @Description("Проверить, что происходит поиск пользователей по департаменту и должности")
     void searchUsersByGroupDepartmentAndPosition() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_RESPONSE"));
         Response response = UsersCountApiSteps.searchUsersByGroupDepartmentAndPosition("KRLB",
-                "тестовая учетная запись  мэп для автотестов", SC_OK);
-        checkJsonEquality("Проверить, что происходит поиск пользователей по группе, департаменту и должности",
+                "автотесты", SC_OK);
+        checkJsonEquality("Проверить, что происходит поиск пользователей по департаменту и должности",
                 expectedResponse, response);
     }
 
@@ -588,12 +588,11 @@ public class MdmTests {
     }
 
     @Test
-    @Flaky
     @AllureId("23981")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("flaky")})
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Получить имена областей кэш")
     @Description("Проверить, что получаем имена областей кэш")
     void getCacheAreaNames() throws IOException {
@@ -780,6 +779,7 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем справочник \"autotests25\" с элементами справочника по идентификаторам",
                 expectedResponse, response);
     }
+
     @Test
     @AllureId("24416")
     @Owner("Gordienko")
@@ -811,6 +811,156 @@ public class MdmTests {
         checkJsonEquality("Проверить, что получаем полную информацию записи лога документа \"USER\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24377")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить элемент справочника по идентификатору")
+    @Description("Проверить, что получаем элемент справочника по идентификатору")
+    void getDirectoryElementById() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_ID_RESPONSE"));
+        Response response = UsersCountApiSteps.getDirectoryElementById(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS"),
+                "autotests24", SC_OK);
+        checkJsonEquality("Проверить, что получаем элемент справочника по идентификатору",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24381")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить элемент справочника по идентификатору версии v2")
+    @Description("Проверить, что получаем элемент справочника по идентификатору версии v2")
+    void getDirectoryItemByVersionIdV2() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_ID_RESPONSE"));
+        Response response = UsersCountApiSteps.getDirectoryItemByVersionIdV2(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS"),
+                "autotests24", SC_OK);
+        checkJsonEquality("Проверить, что получаем элемент справочника по идентификатору версии v2",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24424")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить элемент справочника по идентификатору nsi-controller")
+    @Description("Проверить, что получаем элемент справочника по идентификатору nsi-controller")
+    void getDirectoryEntryByIdNsiController() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_ID_RESPONSE"));
+        Response response = UsersCountApiSteps.getDirectoryElementById(getDocumentValue("MDM_API_V1_DICTIONARY_DTO_BY_IDS"),
+                "autotests24", SC_OK);
+        checkJsonEquality("Проверить, что получаем элемент справочника по идентификатору nsi-controller",
+                expectedResponse, response);
+    }
+
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2108")
+    @AllureId("24393")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("defect")})
+    @DisplayName("Получить фотографию пользователя")
+    @Description("Проверить, что получаем фотографию пользователя")
+    void getUserPhoto() {
+        UsersCountApiSteps.getUserPhoto("1", SC_NOT_FOUND);
+    }
+
+    @Test
+    @AllureId("24394")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить фотографии пользователей (в base64)")
+    @Description("Проверить, что получаем фотографии пользователей (в base64)")
+    void getUserPhotos() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_USER_PHOTOS_RESPONSE"));
+        Response response = UsersCountApiSteps.getUserPhotos("cdp-test1", SC_OK);
+        checkJsonEquality("Проверить, что получаем фотографии пользователей (в base64)",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("23980")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Сдвиг даты-времени на заданное количество рабочих дней или заданное в часах и минутах рабочее время")
+    @Description("Проверить, что получаем дата-время в формате ISO_LOCAL_DATE_TIME")
+    void shiftingTheDateTimeBySpecifiedNumberOfWorkingDaysOrSpecifiedWorkingTimeInHoursAndMinutes() {
+        String expectedResponse = "2025-11-27T13:46:00";
+        Response response = UsersCountApiSteps.shiftingTheDateTimeBySpecifiedNumberOfWorkingDaysOrSpecifiedWorkingTimeInHoursAndMinutes
+                ("PT2H30M45S", "2025-11-27T10:15:30", SC_OK);
+        checkThatWeReceiveDateTimeFormat(response, expectedResponse);
+
+    }
+        @Test
+        @AllureId("23834")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+                @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Проверка по дате рабочего или выходного дня")
+    @Description("Проверить, что получаем рабочий день в ответе от сервера")
+    void checkByDateOfWorkingDayOrWeekend() {
+        String expectedResponse = "true";
+        Response response = UsersCountApiSteps.checkByDateOfWorkingDayOrWeekend("2025-11-20", SC_OK);
+        UsersCountApiSteps.checkThatWeReceiveWorkingDayInTheServersResponse(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("24341")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Сдвиг даты-времени на заданное в часах и минутах рабочее время")
+    @Description("Проверить, что получаем дату только рабочего дня в ответе от сервера")
+    void shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes() {
+        String expectedResponse = "2025-11-25T16:00:00";
+        Response response = UsersCountApiSteps.shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes("PT1H30M",
+                "2025-11-25T14:30:00", SC_OK);
+        UsersCountApiSteps.checkThatWeReceiveOnlyTheDateOfTheWorkingDayInTheResponseFromTheServer(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("24340")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Сдвиг даты-времени на заданное количество рабочих дней")
+    @Description("Проверить, что получаем дату-времени на заданное количество рабочих дней")
+    void shiftingTheDateAndTimeBySpecifiedNumberOfWorkingDays() {
+        String expectedResponse = "2025-12-02T17:00:00";
+        Response response = UsersCountApiSteps.shiftingTheDateAndTimeBySpecifiedNumberOfWorkingDays("2025-11-27T13:46:00", "3", SC_OK);
+        UsersCountApiSteps.checkThatWeGetTheDateTimeForTheSpecifiedNumberOfWorkingDays(response, expectedResponse);
+    }
+
+    @Test
+    @AllureId("24409")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Смещение основной ТЗ системы (+03:00)")
+    @Description("Проверить, что получаем часовой пояс основной системы (+03:00)")
+    void shiftOfTheMainSystemSpecification() {
+        String expectedResponse = "+03:00";
+        Response response = UsersCountApiSteps.shiftOfTheMainSystemSpecification(SC_OK);
+        UsersCountApiSteps.checkThatWeAreReceivingTheTimeZoneOfTheMainSystem(response, expectedResponse);
+    }
 }
+
 
 

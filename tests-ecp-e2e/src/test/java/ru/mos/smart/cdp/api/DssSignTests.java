@@ -113,8 +113,7 @@ public class DssSignTests {
     @AllureId("25035")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"),
-            @Tag("flaky")})
+    @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Мой профиль для подписи")
     @Description("Проверить, что приходит мой профиль для подписи")
     void mySignatureProfile() throws IOException {
@@ -156,5 +155,19 @@ public class DssSignTests {
         String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE"));
         Response response = DssSignApiSteps.getSigningOperationFromUser(getDocumentValue("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем конкретную операцию подписания по id у пользователя", expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("25036")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить список поставщиков УЦ")
+    @Description("Проверить, что получаем список поставщиков удостоверяющего центра")
+    void getListOfCaProviders() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("DSSSIGN_API_V1_PROVIDER_STATUS_RESPONSE"));
+        Response response = DssSignApiSteps.getListOfCaProviders("ACTIVE", SC_OK);
+        checkJsonEquality("Проверить, что получаем список поставщиков удостоверяющего центра",
+                expectedResponse, response);
     }
 }

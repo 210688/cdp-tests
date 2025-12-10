@@ -84,25 +84,25 @@ public class UserPage {
 
     @Step("Проверить загрузку страницы Пользователи")
     public UserPage checkLoadUserPage() {
-        checkUserSearchField.shouldBe(visible);
+        checkUserSearchField.shouldBe(visible, defaultTimeout());
         return this;
     }
 
     @Step("Выполнить поиск пользователя с именем {login}")
     public UserPage searchUser(String login) {
-        searchUser.val(login).shouldBe(visible, defaultTimeout()).pressEnter();
+        searchUser.val(login).shouldBe(visible, uiTimeout()).pressEnter();
         return this;
     }
 
     @Step("Нажать кнопку поиска пользователя")
     public UserPage buttonSearchUser() {
-        searchUserButton.click();
+        searchUserButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Проверить загрузку списка пользователей")
     public UserPage checkLoadUserList() {
-        userListTable.shouldHave(sizeGreaterThanOrEqual(1));
+        userListTable.shouldHave(sizeGreaterThanOrEqual(1), longTimeout());
         attachScreenshot("Список пользователей");
         return this;
     }
@@ -115,19 +115,19 @@ public class UserPage {
 
     @Step("Проверить загрузку карточки пользователя {username}")
     public UserPage checkLoadCardUser(String username) {
-        $(byText(username)).shouldBe(visible, defaultTimeout());
+        $(byText(username)).shouldBe(visible, longTimeout());
         return this;
     }
 
     @Step("Нажать на кнопку Редактировать сведения")
     public UserPage buttonEditProfileUser() {
-        editProfileUser.click();
+        editProfileUser.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Проверить загрузку страницы Редактирование пользователя")
     public UserPage checkLoadEditUser() {
-        editCardUser.shouldBe(visible, uiTimeout());
+        editCardUser.shouldBe(visible, longestTimeout());
         return this;
     }
 
@@ -155,14 +155,13 @@ public class UserPage {
 
     @Step("Нажать на кнопку сохранить")
     public UserPage saveProfileUser() {
-        sleep(5000);
-        saveButtonProfile.click();
+        saveButtonProfile.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Проверить сохранение новой организации в карточке пользователя")
     public UserPage checkOrganization(String organization) {
-        checkOrganization.shouldHave(text(organization), uiTimeout());
+        checkOrganization.shouldHave(text(organization), longTimeout());
         return this;
     }
 
@@ -206,9 +205,9 @@ public class UserPage {
     public UserPage blockUser() {
         step("Заблокировать учетную запись", () -> {
             $("button[title='Заблокировать учетную запись']").should(enabled).click();
-            $("modal-container .ng-arrow-wrapper").should(visible, uiTimeout()).click();
-            $(byText("Неподтвержденная учетная запись")).should(visible, uiTimeout()).click();
-            $$(".modal-footer").get(0).$(byText("Сохранить")).should(enabled, uiTimeout()).click();
+            $("modal-container .ng-arrow-wrapper").should(visible, longTimeout()).click();
+            $(byText("Неподтвержденная учетная запись")).should(visible, longTimeout()).click();
+            $$(".modal-footer").get(0).$(byText("Сохранить")).should(enabled, longTimeout()).click();
         });
         return this;
     }
@@ -376,7 +375,7 @@ public class UserPage {
 
     @Step("Ввести в поле пароль меньше  9 букв")
     public UserPage enter9LettersInThePasswordField() {
-        lettersInThePasswordField.setValue("Qwerty12");
+        lettersInThePasswordField.setValue("Qwerty12").shouldBe(visible, defaultTimeout());
         return this;
     }
 
@@ -394,26 +393,23 @@ public class UserPage {
 
     @Step("Проверить, что cлучайный пароль сохранился")
     public UserPage checkThaThePasswordHasBeenSaved(String newPassword) {
-        sleep(5000);
         lettersInThePasswordField.setValue(newPassword);
-        savePasswordButton.click();
+        savePasswordButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Проверить случайный пароль при авторизации")
     public void checkRandomPasswordDuringLogin(String newPassword) {
-        sleep(15000);
         open(getWebSecureUrl());
-        $(".login-page__login").click();
-        $("#username").setValue("test_generate");
-        $("#password").setValue(newPassword).shouldBe(visible, defaultTimeout());
+        $(".title_login").shouldBe(visible, longTimeout()).click();
+        $("#username").setValue("test_generate").shouldBe(visible, longTimeout());
+        $("#password").setValue(newPassword).shouldBe(visible, longTimeout());
     }
 
     @Step("Нажать выйти в приложении")
     public UserPage clickExitInTheApplication() {
-        sleep(5000);
-        $("#sidebar_system-name").should(enabled).click();
-        exit.should(enabled).click();
+        $("#sidebar_system-name").should(enabled).shouldBe(visible, longestTimeout()).click();
+        exit.should(enabled).shouldBe(visible, longestTimeout()).click();
         return this;
     }
 

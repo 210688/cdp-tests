@@ -1,0 +1,41 @@
+{
+            "id": "ca94333c-876d-4bce-86a1-3c762af53a0d",
+            "requestNumber": "BR-BUS-00000-21851",
+            "requestType": "getEgrnExtractRealty_14267_00",
+            "requestName": "Выписка из ЕГРН об объекте недвижимости (1.2.2)",
+            "requestSubject": "Объекты",
+            "documentTypeCode": "14267",
+            "busMessageId": 27229391,
+            "serviceNumber": "0874-9000154-086601-000084/25",
+            "taskNumber": "0874-9000154-086601-000084/25/1",
+            "guCode": "086601",
+            "ochdFolderGuid": "4d2bc654-6eea-4b06-9c23-f578cc9be118",
+            "ochdBrFolderGuid": "f42be3f6-12d8-4c02-b3fb-94919f4da5c1",
+            "orgProfile": "UGD_V6",
+            "includeBinaryView": true,
+            "requestParameters": [
+                {
+                    "name": "dataAction",
+                    "description": "Тип запроса",
+                    "value": "extractDataAction",
+                    "valueDescription": "Запрос на предоставление данных по объекту недвижимости"
+                },
+                {
+                    "name": "extractDataType",
+                    "description": "Вид запрашиваемых сведений по объекту недвижимости",
+                    "value": "extractRealty",
+                    "valueDescription": "Выписка из Единого государственного реестра объектов недвижимости об объекте недвижимости"
+                },
+                {
+                    "name": "objectTypeCode",
+                    "description": "Вид объекта недвижимости",
+                    "value": "002001002000",
+                    "valueDescription": "Здание"
+                },
+                {
+                    "name": "cadastralNumber",
+                    "description": "Кадастровый номер",
+                    "value": "77:03:0005010:1072"
+                }
+            ]
+        }

@@ -21,7 +21,7 @@ public class CreateSubscriptionTest {
     private String subscriptionId;
 
     @Test
-    @Comment("На проде нельзя создавать объекты")
+    @Comment("На проде нельзя создавать объекты, отдаёт 503")
     @AllureId("25153")
     @Owner("Gordienko")
     @Layer("api")

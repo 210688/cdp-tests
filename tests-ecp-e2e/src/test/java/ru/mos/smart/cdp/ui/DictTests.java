@@ -8,6 +8,7 @@ import models.cdp.dicts.DictionaryData;
 import org.junit.jupiter.api.*;
 import utils.testBase.CdpTestBase;
 
+import java.time.Instant;
 import java.util.Random;
 
 import static com.codeborne.selenide.Configuration.fileDownload;
@@ -116,12 +117,12 @@ public class DictTests extends CdpTestBase {
     @UserParameter(17)
     @Component("Справочники")
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"),
-            @Tag("onlyStageAndPreprod"), @Tag("platform"), @Tag("flaky")})
+            @Tag("onlyStageAndPreprod"), @Tag("platform")})
     @DisplayName("Создать и удалить системный справочник")
     @Description("Проверить cоздание и сохранение введенных данных в системном справочнике")
     void checkCreateSystemDictionary() {
         Random random = new Random();
-        String randomDictionary = "dict_autotest_" + random.nextInt(2000);
+        String randomDictionary = "dict_autotest_" + Instant.now().toEpochMilli() + "_" + random.nextInt(100000);
         DictionaryData dictionaryData = new DictionaryData()
                 .setNickDictionary(randomDictionary)
                 .setNameDictionary("Для создания справочника через автотест")
@@ -159,13 +160,12 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
-    @Flaky
     @AllureId("21311")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(18)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
-    @Tag("platform"), @Tag("flaky")})
+    @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Установить флаг удаления системному справочнику")
     @Description("Проверить, что системному справочнику устанавливается статус 'Удален'. Сам справочник не удаляется")

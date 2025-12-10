@@ -59,7 +59,7 @@ public class ModelHelper {
      * СОЗДАЕТ ВНЕШНИй СЛОВАРЬ БЕЗ ОЧИСТКИ - полная версия
      * Используется для дебаг тестов с кастомными настройками
      *
-     * @param objectType           тип объекта словаря
+     * @param objectType тип объекта словаря
      */
     public static ExternalDictionarySetupResult setupTestExternalDictionaryWithoutCleanup(ObjectType objectType) {
         ObjectDto dto = createObject(objectType);
@@ -84,8 +84,9 @@ public class ModelHelper {
 
         ObjectDto dto = createObject(objectType);
         int dictionaryId = dto.getId();
+        String dictionaryName = dto.getName();
         formRegistry.register(dictionaryId);
-        return setupDictionaryInternal(dictionaryId, dto.getCode(),
+        return setupDictionaryInternal(dictionaryId, dto.getCode(), dictionaryName,
                 elementsData, attributes, additionalAttributes);
     }
 
@@ -106,7 +107,8 @@ public class ModelHelper {
 
         ObjectDto dto = createObject(objectType);
         int dictionaryId = dto.getId();
-        return setupDictionaryInternal(dictionaryId, dto.getCode(),
+        String dictionaryName = dto.getName();
+        return setupDictionaryInternal(dictionaryId, dto.getCode(), dictionaryName,
                 elementsData, attributes, additionalAttributes);
     }
 
@@ -133,6 +135,13 @@ public class ModelHelper {
         String code = object.getCode();
         createModelReport(String.valueOf(reportId), code, dictionaryId, 200);
         return new ReportSetupResult(reportId, code);
+    }
+
+    /**
+     * СОЗДАЕТ ПОКАЗАТЕЛЬ БЕЗ ОЧИСТКИ - минимальная версия
+     */
+    public void createIndicatorWithoutCleanup(ObjectType indicatorType) {
+        ObjectDto object = createObject(indicatorType);
     }
 
     // =========================================================================
@@ -239,6 +248,20 @@ public class ModelHelper {
         return setupTestDictionaryWithoutCleanup(objectType, attributes, new Attribute[0]);
     }
 
+    /**
+     * Создает словарь без очистки - с кастомным именем
+     */
+    public static FormSetupResult setupTestDictionaryWithoutCleanup(
+            ObjectType objectType, String dictionaryName, List<TestElementData> elementsData,
+            List<String> attributes, Attribute... additionalAttributes) {
+
+        validateAttributes(attributes);
+
+        ObjectDto dto = createObject(objectType);
+        int dictionaryId = dto.getId();
+        return setupDictionaryInternal(dictionaryId, dto.getCode(), dictionaryName,
+                elementsData, attributes, additionalAttributes);
+    }
 
     // =========================================================================
     // ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ
@@ -263,10 +286,10 @@ public class ModelHelper {
      * Внутренний метод создания форм
      */
     private static FormSetupResult setupDictionaryInternal(
-            int dictionaryId, String code, List<TestElementData> elementsData,
+            int dictionaryId, String code, String name, List<TestElementData> elementsData,
             List<String> defaultAttributes, Attribute... additionalAttributes) {
 
-        createModelDictionaryAttributes(String.valueOf(dictionaryId), code,
+        createModelDictionaryAttributes(String.valueOf(dictionaryId), code, name,
                 200, additionalAttributes);
 
         List<Element> elements = elementsData.stream()

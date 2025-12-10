@@ -3,6 +3,7 @@ import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
+import io.restassured.response.Response;
 import models.constructorForm.*;
 import models.constructorForm.objectForm.ServerModelResponse;
 import models.dictionary.DictionaryModel;
@@ -18,12 +19,13 @@ import java.util.List;
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectFactory.ObjectType.*;
-import static steps.AssertionService.checkErrorMessage;
-import static steps.AssertionService.checkObjectsExistWithNames;
+import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionary;
 import static steps.ShablonObjectSteps.saveModelForm;
 import static utils.RandomUtils.generateRandomString;
+import static utils.constructorFormUtils.AttributeUtils.BOOLEAN;
+import static utils.constructorFormUtils.AttributeUtils.FILE;
 
 @DeleteObjectFromCreate
 public class DictionaryConstructorFormTests {
@@ -131,6 +133,31 @@ public class DictionaryConstructorFormTests {
                 "Справочник для добавления на форму",
                 "Отчёт для добавления на форму",
                 2);
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("История изменений/Добавление атрибута")
+    @AllureId("31829")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавить атрибуты 'FILE' и 'BOOLEAN' в тестовый справочник")
+    @Description("Проверить, что атрибуты 'FILE' и 'BOOLEAN' добавлены в тестовый справочник")
+    void addFileAndBulletAttributes(FormRegistry formRegistry) {
+        FormSetupResult result = setupTestDictionaryWithCleanup(
+                formRegistry,
+                DICTIONARY,
+                DEFAULT_ATTRIBUTES,
+                FILE,
+                BOOLEAN);
+        int dictionaryId = result.getDictionaryId();
+        Response response = getStructurDictionary(dictionaryId, 200);
+        checkAddFileAttributeFromDictionary(response, 20, "Файл", "FILE");
+        checkAddBooleanAttributeFromDictionary(response, 21, "Логический флаг", "BOOLEAN");
+
     }
 }
 
