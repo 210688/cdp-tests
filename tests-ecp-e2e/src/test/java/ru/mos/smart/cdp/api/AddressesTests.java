@@ -466,6 +466,10 @@ public class AddressesTests {
                 "деревянные", "3");
         String eventId = actualDocumentSend.getId();
         AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingDelete(actualDocumentSend, "жилое строение",
+                "деревянные", "3");
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING.content);
     }
 }
 
