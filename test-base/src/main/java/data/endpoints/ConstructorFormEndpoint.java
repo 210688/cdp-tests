@@ -359,6 +359,15 @@ public enum ConstructorFormEndpoint {
                     PRODCDPV2, "engine/api/PivotInstance/DeleteAndHideRows?pivotInstanceGuid=%s"
             )),
 
+    GET_PARAMETRS
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "engine/api/Pivot/GetParameters?pivotId=%s",
+                    PRODCDPV2, "engine/api/Pivot/GetParameters?pivotId=%s"
+            )),
+
     GET_DICTIONARY_MODEL
             (Map.of(
                     STAGE, "app/cdpmain/navigator/#/home",

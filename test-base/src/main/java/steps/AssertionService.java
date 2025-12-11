@@ -553,6 +553,29 @@ public class AssertionService {
         });
     }
 
+    public static void verifyTypedValue(String stepName, Response response, String expectedValue, String expectedDataType) {
+        step(stepName, () -> {
+            // Проверяем значение в массиве value
+            assertThat(response.jsonPath().getString("[0].value[0]"))
+                    .as("Проверит значения в массиве value")
+                    .isEqualTo(expectedValue);
+
+            // Проверяем тип данных
+            assertThat(response.jsonPath().getString("[0].dataType"))
+                    .as("Проверить тип данных")
+                    .isEqualTo(expectedDataType);
+        });
+    }
+
+    public static void verifyAllParameterNames(Response response, String... expectedParameterNames) {
+        step("Проверить, что в ответе отображаются добавленные фильтры в отчете", () -> {
+            List<String> actualParameterNames = response.jsonPath().getList("name");
+            assertThat(actualParameterNames)
+                    .as("Проверить точный список добавленных фильтров")
+                    .containsExactlyInAnyOrder(expectedParameterNames);
+        });
+    }
+
     public static void verifyVirtualTableAndIndicatorDictionaries(
             Response response,
             int expectedColumnsCount,
