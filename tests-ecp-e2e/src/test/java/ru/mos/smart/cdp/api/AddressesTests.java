@@ -462,6 +462,10 @@ public class AddressesTests {
     @Description("Проверить, что создаётся документ заданного типа \"BUILDING\"")
     void createDocumentOfTheSpecifiedTypeBuilding() {
         AddressesBuildingRoot actualDocumentSend = AddressesSteps.createDocumentOfTheSpecifiedTypeBuilding("BUILDING", SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingCreated(actualDocumentSend, "жилое строение",
+                "деревянные", "3");
+        String eventId = actualDocumentSend.getId();
+        AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_OK);
     }
 }
 

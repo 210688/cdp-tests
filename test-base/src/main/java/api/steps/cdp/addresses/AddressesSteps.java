@@ -649,4 +649,26 @@ public class AddressesSteps {
             return response.as(AddressesBuildingRoot.class);
         });
     }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingCreated(AddressesBuildingRoot actualDocumentSend, String
+            expectedFileUseSend, String expectedFileWallMaterialSend, String expectedFileFloorSend) {
+        step("Проверить, что создаётся документ заданного типа \"BUILDING\"", () -> {
+            checkThatAsubscriberCodeOfTheFileUseIsCreated(actualDocumentSend, expectedFileUseSend);
+            checkThatAsubscriberCodeOfTheFileWallMaterialIsCreated(actualDocumentSend, expectedFileWallMaterialSend);
+            checkThatAsubscriberCodeOfTheFileFloorIsCreated(actualDocumentSend, expectedFileFloorSend);
+        });
+    }
+
+    public static AddressesBuildingRoot deleteDocumentOfSpecifiedBuildingType(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"BUILDING\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ADDRESSES_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressesBuildingRoot.class);
+        });
+    }
 }
