@@ -449,5 +449,19 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheBuildingType(eventId, SC_NOT_FOUND);
         AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING.content);
     }
+
+    @Test
+    @Comment("На проде нельзя создавать документы для addresses")
+    @OnPreprodAndStageOnly
+    @AllureId("24976")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ заданного типа \"BUILDING\"")
+    @Description("Проверить, что создаётся документ заданного типа \"BUILDING\"")
+    void createDocumentOfTheSpecifiedTypeBuilding() {
+        AddressesBuildingRoot actualDocumentSend = AddressesSteps.createDocumentOfTheSpecifiedTypeBuilding("BUILDING", SC_OK);
+    }
 }
 

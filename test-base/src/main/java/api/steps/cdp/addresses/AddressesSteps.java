@@ -634,4 +634,19 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static AddressesBuildingRoot createDocumentOfTheSpecifiedTypeBuilding(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"BUILDING\"", () -> {
+            String url = String.format("%s/%s?flagReindex=true", ADDRESSES_BUILDING_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressesBuildingRoot.class);
+        });
+    }
 }
