@@ -657,6 +657,22 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static Response getModelDictionary(String dictionaryId, DictModelItem[] modelAttributes, int httpStatusCode) {
+        return step(format("Получить модель тестовго справочника %s", dictionaryId), () -> {
+            String url = GET_DICTIONARY_MODEL.getUrlWithValue(dictionaryId);
+            Response response = givenServiceUserCdpV2()
+                    .body(modelAttributes)
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+
     public ObjectDto createExternalDictionary(ObjectDto externalDictionaryData) {
         return createFormData("Создать внешний справочник", externalDictionaryData);
     }
