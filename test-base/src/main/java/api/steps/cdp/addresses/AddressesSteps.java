@@ -637,7 +637,7 @@ public class AddressesSteps {
 
     public static AddressesBuildingRoot createDocumentOfTheSpecifiedTypeBuilding(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"BUILDING\"", () -> {
-            String url = String.format("%s/%s?flagReindex=true", ADDRESSES_BUILDING_CREATE.getUrl(), anyDocumentTypeCode);
+            String url = String.format("%s/%s?flagReindex=true", ADDRESSES_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
             String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
