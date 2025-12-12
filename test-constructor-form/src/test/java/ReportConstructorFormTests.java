@@ -232,6 +232,5 @@ public class ReportConstructorFormTests {
         createModelReportFromFilter(valueOf(reportId), valueOf(code), dictionaryId, 200, customParam);
         Response response = requestFilters(valueOf(reportId), 200);
         verifyAllParameterNames(response, "Наименование", "Идентификатор");
-
     }
 }
