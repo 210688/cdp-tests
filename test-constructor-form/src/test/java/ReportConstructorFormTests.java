@@ -224,7 +224,7 @@ public class ReportConstructorFormTests {
                       "name": "Идентификатор"
                     }
                 """;
-        FormSetupResult mainDictionary = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        FormSetupResult mainDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = mainDictionary.getDictionaryId();
         ReportSetupResult persistentReport = setupTestReportWithoutCleanup(FORM_REPORT, dictionaryId);
         int reportId = persistentReport.getReportId();
