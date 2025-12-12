@@ -12,6 +12,7 @@ import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.addressesUpdate.BuildingUpdate;
 import models.cdp.addresses.doc.Address;
 import models.cdp.addresses.doc.CreateAddressDocument;
+import models.cdp.erknm.ErknmData;
 import models.cdp.unom.UnomDoc;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -22,7 +23,7 @@ import java.io.IOException;
 
 import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
@@ -439,6 +440,11 @@ public class AddressesTests {
         AddressesLandRoot actualDocumentSend = AddressesSteps.createDocumentWithTheLandType(SC_OK);
         AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeLandIsBeingCreate(actualDocumentSend,
                 "30000", getDocumentValue("ODOPM_ID"));
+        String eventId = actualDocumentSend.getId();
+        AddressesSteps.deleteDocumentWithTheLandType(eventId, SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeLandIsBeingDelete(actualDocumentSend,
+                "30000", getDocumentValue("ODOPM_ID"));
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheLandType(eventId, SC_NOT_FOUND);
     }
 }
 

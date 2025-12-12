@@ -8,6 +8,7 @@ import models.cdp.addresses.AddressesLandRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.doc.CreateAddressDocument;
+import models.cdp.erknm.ErknmData;
 import models.cdp.unom.UnomDoc;
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.AssertionsForClassTypes;
@@ -572,6 +573,40 @@ public class AddressesSteps {
         step("Проверить, что создаётся документ с типом \"LAND\"", () -> {
             checkThatAsubscriberCodeOfTheFileOdopmDatasetIdIsCreated(actualDocumentSend, expectedFileOdopmDatasetIdSend);
             checkThatAsubscriberCodeOfTheFileOdopmIdIsCreated(actualDocumentSend, expectedFileOdopmIdSend);
+        });
+    }
+
+    public static AddressesLandRoot deleteDocumentWithTheLandType(String id, int httpStatusCode) {
+        return step("Удалить документ с типом \"LAND\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressesLandRoot.class);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeLandIsBeingDelete(AddressesLandRoot actualDocumentSend, String
+            expectedFileOdopmDatasetIdSend, String expectedFileOdopmIdSend) {
+        step("Проверить, что удаляется документ с типом \"LAND\"", () -> {
+            checkThatAsubscriberCodeOfTheFileOdopmDatasetIdIsCreated(actualDocumentSend, expectedFileOdopmDatasetIdSend);
+            checkThatAsubscriberCodeOfTheFileOdopmIdIsCreated(actualDocumentSend, expectedFileOdopmIdSend);
+        });
+    }
+
+    public static ErknmData deleteAgainDocumentWithTheLandType(String id, int httpStatusCode) {
+        return step("Удалить повторно документ с типом \"LAND\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
         });
     }
 }
