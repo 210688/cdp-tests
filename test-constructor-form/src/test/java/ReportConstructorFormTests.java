@@ -224,7 +224,7 @@ public class ReportConstructorFormTests {
                       "name": "Идентификатор"
                     }
                 """;
-        FormSetupResult mainDictionary = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        FormSetupResult mainDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = mainDictionary.getDictionaryId();
         ReportSetupResult persistentReport = setupTestReportWithoutCleanup(FORM_REPORT, dictionaryId);
         int reportId = persistentReport.getReportId();
@@ -232,6 +232,5 @@ public class ReportConstructorFormTests {
         createModelReportFromFilter(valueOf(reportId), valueOf(code), dictionaryId, 200, customParam);
         Response response = requestFilters(valueOf(reportId), 200);
         verifyAllParameterNames(response, "Наименование", "Идентификатор");
-
     }
 }
