@@ -231,6 +231,19 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Удалить обязательное поле в задаче 'Регистрация пользователя'")
+    public FormTasksPage deleteRequiredFieldInUserRegistrationTask() {
+        phoneNumberField.clear();
+        taskCardPage.shouldHave(text(valuesOfTasksFields.getFieldIsRequiredErrorMessage()));
+        return this;
+    }
+
+    @Step("Появление ошибки о необходимости заполнения обязательного поля")
+    public FormTasksPage checkAppearNeedToFillRequiredFieldError() {
+        taskCardPage.shouldHave(text(valuesOfTasksFields.getFieldIsRequiredErrorMessage()));
+        return this;
+    }
+
 
     @Step("Внести изменения в сведения о сотруднике в задаче 'Регистрация пользователя'")
     public FormTasksPage makeChangesToEmployeeInformationInRegistrationTask() {

@@ -19,6 +19,7 @@ public class ValuesOfTasksFields {
     private final String emailOfNewUser = "sudir-test45@it.mos.ru";
     private final String phoneNumberOfNewUser = "89563342453";
     private final String jobPositionOfNewUser = "Новый пользователь";
+    private final String fieldIsRequiredErrorMessage = "Новый пользователь";
     private final String newJobPositionOfNewUser;
     private final String organizationName = "Кронверк";
     private final String organizationFullName = "ООО \"Кронверк Лаб\"";

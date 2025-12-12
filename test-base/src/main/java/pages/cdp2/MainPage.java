@@ -74,6 +74,12 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверить отсутствие приветственного сообщения на главной странице")
+    public MainPage checkThatNoVisibleMessageOnMainPage() {
+        welcomeUserMessage.shouldNotHave(text("Добро пожаловать"), ofSeconds(15));
+        return this;
+    }
+
     @Step("Проверить наличие информационной плашки с сообщением 'Формирование заявки на регистрацию займет не более 1 минуты'")
     public MainPage checkPresenceOfInformationPlateForNewTestUser() {
         informationPlate.shouldHave(text("Формирование заявки на регистрацию займет не более 1 минуты"), ofSeconds(15));
