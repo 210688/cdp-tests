@@ -19,6 +19,7 @@ public enum AddressesEndpoint {
     ADDRESSES_BUILDING_FIND_BY_UNOM("app/sys/addresses/building/findByUnoms"),
     ADDRESSES_BUILDING_FIND_BY_USES("app/sys/addresses/building/findByUses"),
     ADDRESSES_CRUD_FETCH("app/sys/addresses/crud/fetch/"),
+    ADDRESSES_LAND_CREATE("app/sys/addresses/land/create/"),
     ADDRESSES_LOG("app/sys/addresses/log/"),
     ADDRESSES_CRUD_FETCH_ID("app/sys/addresses/crud/fetch/"),
     ADDRESSES_LAND_ID("app/sys/addresses/land/"),
