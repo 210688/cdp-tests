@@ -7,6 +7,7 @@ import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.addresses.AddressesBuildingRoot;
+import models.cdp.addresses.AddressesLandRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.addressesUpdate.BuildingUpdate;
@@ -471,6 +472,22 @@ public class AddressesTests {
                 "деревянные", "3");
         ErknmData errorMessage = AddressesSteps.deleteAgainDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING_TYPE.content);
+    }
+
+    @Test
+    @Comment("На проде нельзя создавать документы для addresses")
+    @OnPreprodAndStageOnly
+    @AllureId("25013")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ с типом \"LAND\"")
+    @Description("Проверить, что создаётся документ с типом \"LAND\"")
+    void createDocumentWithTheLandType() {
+        AddressesLandRoot actualDocumentSend = AddressesSteps.createDocumentWithTheLandType(SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeLandIsBeingCreate(actualDocumentSend,
+                "30000", getDocumentValue("ODOPM_ID"));
     }
 }
 

@@ -21,6 +21,7 @@ public enum AddressesEndpoint {
     ADDRESSES_CRUD_FETCH("app/sys/addresses/crud/fetch/"),
     ADDRESSES_BUILDING_CREATE("app/sys/addresses/building/create/"),
     ADDRESSES_CRUD_CREATE("app/sys/addresses/crud/create/"),
+    ADDRESSES_LAND_CREATE("app/sys/addresses/land/create/"),
     ADDRESSES_BUILDING("app/sys/addresses/building/"),
     ADDRESSES_CRUD_DELETE("app/sys/addresses/crud/delete/"),
     ADDRESSES_LOG("app/sys/addresses/log/"),
