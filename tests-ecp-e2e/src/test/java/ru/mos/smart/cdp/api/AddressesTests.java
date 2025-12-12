@@ -26,6 +26,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_LAND;
 import static utils.FileUtils.readStringFromFile;
 
 @Epic("OASI")
@@ -445,7 +446,7 @@ public class AddressesTests {
         AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeLandIsBeingDelete(actualDocumentSend,
                 "30000", getDocumentValue("ODOPM_ID"));
         ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheLandType(eventId, SC_NOT_FOUND);
-        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeLand(errorMessage, )
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeLand(errorMessage, DELETE_DOCUMENT_LAND.content);
     }
 }
 

@@ -10,7 +10,10 @@ public enum ErrorMessageApi {
     CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_EMAIL("Не указан адрес электронной почты пользователя"),
     CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_PHONE("Не указан номер телефона пользователя"),
     PUBMESSAGE_NOT_FOUND("PubMessageType not found. SystemId=null, DocumentType=null"),
-    AUTHENTICATION_REQUIRED("Full authentication is required to access this resource");
+    AUTHENTICATION_REQUIRED("Full authentication is required to access this resource"),
+    DELETE_DOCUMENT_LAND("Удаление документа: ресурс не найден, Ошибка удаления документа" +
+                                          " Кадастровыq участок., Ошибка получения документа Кадастровыq участок.," +
+                                          " Документ не найден.");
 
 
     public final String content;
