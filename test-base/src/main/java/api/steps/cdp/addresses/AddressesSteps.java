@@ -609,6 +609,17 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeLand(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"LAND\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            Assertions.assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

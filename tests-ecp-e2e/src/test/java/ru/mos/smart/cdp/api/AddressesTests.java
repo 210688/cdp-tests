@@ -445,6 +445,7 @@ public class AddressesTests {
         AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeLandIsBeingDelete(actualDocumentSend,
                 "30000", getDocumentValue("ODOPM_ID"));
         ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheLandType(eventId, SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeLand(errorMessage, )
     }
 }
 
