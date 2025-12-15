@@ -10,7 +10,9 @@ public enum ManagementEndpoint {
     MANAGEMENT_LOG("app/sys/management/log/"),
     MANAGEMENT_LOG_ROW("app/sys/management/log/row/"),
     MANAGEMENT_API_ACCESS_CREATE_FOLDER("app/sys/management/api/access/createFolder"),
-    MANAGEMENT_API_ACCESS_SEND_NOT("app/sys/management/api/access/sendNotAccessMail/");
+    MANAGEMENT_API_ACCESS_SEND_NOT("app/sys/management/api/access/sendNotAccessMail/"),
+    MANAGEMENT_CRUD_CREATE("app/sys/management/crud/create/"),
+    MANAGEMENT_CRUD_DELETE("app/sys/management/crud/delete/");
 
     private final String url;
 

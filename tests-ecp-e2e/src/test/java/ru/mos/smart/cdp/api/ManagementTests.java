@@ -150,7 +150,7 @@ public class ManagementTests {
         ManagementDocumentRoot documentDelete = ManagementApiSteps.deleteDocumentOfTheSpecifiedTypeUserRegRequest(eventId, "USER-REG-REQUEST", SC_OK);
         ManagementApiSteps.verifyThatDocumentOfTheSpecifiedTypeUserRegRequestIsBeingDelete(documentDelete, "new",
                 "Заявка подана", "primary");
-        ErknmData errorMessage = ManagementApiSteps.deleteAgainFolderForTheSpecifiedDocumentInAccess(eventId, "USER-REG-REQUEST", SC_NOT_FOUND);
+        ErknmData errorMessage = ManagementApiSteps.deleteAgainDocumentOfTheSpecifiedTypeUserRegRequest(eventId, "USER-REG-REQUEST", SC_NOT_FOUND);
         ManagementApiSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeUserRegRequest(errorMessage, DELETE_DOCUMENT_USER_REG_REQUEST.content);
     }
 }
