@@ -13,7 +13,8 @@ public enum ErrorMessageApi {
     AUTHENTICATION_REQUIRED("Full authentication is required to access this resource"),
     DELETE_DOCUMENT_LAND("Удаление документа: ресурс не найден, Ошибка удаления документа" +
                                           " Кадастровыq участок., Ошибка получения документа Кадастровыq участок.," +
-                                          " Документ не найден.");
+                                          " Документ не найден."),
+    DELETE_DOCUMENT_PROVIDER("Удаление провайдера: ресурс не найден, Провайдер УЦ не найден.");
 
 
     public final String content;
