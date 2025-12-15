@@ -223,6 +223,21 @@ public class ManagementApiSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static AccessRoot createDocumentOfTheSpecifiedTypeUserRegRequest(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"USER-REG-REQUEST\"", () -> {
+            String url = String.format("%s/%s?flagReindex=true", MANAGEMENT_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("MANAGEMENT_CRUD_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AccessRoot.class);
+        });
+    }
 }
 
 

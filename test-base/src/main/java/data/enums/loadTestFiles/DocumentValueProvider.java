@@ -555,6 +555,7 @@ public class DocumentValueProvider {
         stageValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "235a237d-04f2-441e-b0bd-53e48549e631");
         stageValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
         stageValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
+        stageValues.put("MANAGEMENT_CRUD_CREATE_REQUEST", "filesForTests/management/management_crud_create/request.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1091,6 +1092,7 @@ public class DocumentValueProvider {
         preProdValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "54de5140-9d80-4b64-90b9-c82211a1d8f6");
         preProdValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
         preProdValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
+        preProdValues.put("MANAGEMENT_CRUD_CREATE_REQUEST", "filesForTests/management/management_crud_create/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();

@@ -139,7 +139,7 @@ public class ManagementTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
-    @Tag("onPreprodAndStageOnly")})
+            @Tag("onPreprodAndStageOnly")})
     @DisplayName("Создать документ с типом \"ACCESS\"")
     @Description("Проверить, что получаем документ с типом \"ACCESS\"")
     void createDocumentWithTheAccessType() {
@@ -152,6 +152,22 @@ public class ManagementTests {
                 "Заявка подана", "primary");
         ErknmData errorMessage = ManagementApiSteps.deleteAgainFolderForTheSpecifiedDocumentInAccess(eventId, "ACCESS", SC_NOT_FOUND);
         ManagementApiSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeAccess(errorMessage, DELETE_DOCUMENT_ACCESS.content);
+    }
+
+    @Test
+    @OnPreprodAndStageOnly
+    @Comment("Нельзя создавать документы на проде для management")
+    @AllureId("25360")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ заданного типа \"USER-REG-REQUEST\"")
+    @Description("Проверить, что создаётся документ заданного типа \"USER-REG-REQUEST\"")
+    void createDocumentOfTheSpecifiedTypeUserRegRequest() {
+        AccessRoot actualDocumentSend = ManagementApiSteps.createDocumentOfTheSpecifiedTypeUserRegRequest("USER-REG-REQUEST", SC_OK);
+        ManagementApiSteps.verifyThatDocumentOfTheAccessTypeIsBeingCreated(actualDocumentSend, "new",
+                "Заявка подана", "primary");
     }
 }
 
