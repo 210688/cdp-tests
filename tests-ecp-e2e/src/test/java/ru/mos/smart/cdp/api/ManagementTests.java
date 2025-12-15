@@ -24,6 +24,7 @@ import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.DELETE_DOCUMENT_ACCESS;
+import static utils.ErrorMessage.DELETE_DOCUMENT_USER_REG_REQUEST;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -173,6 +174,8 @@ public class ManagementTests {
         ManagementDocumentRoot documentDelete = ManagementApiSteps.deleteDocumentOfTheSpecifiedTypeUserRegRequest(eventId, "USER-REG-REQUEST", SC_OK);
         ManagementApiSteps.verifyThatDocumentOfTheSpecifiedTypeUserRegRequestIsBeingDelete(documentDelete, "new",
                 "Заявка подана", "primary");
+        ErknmData errorMessage = ManagementApiSteps.deleteAgainFolderForTheSpecifiedDocumentInAccess(eventId, "USER-REG-REQUEST", SC_NOT_FOUND);
+        ManagementApiSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeUserRegRequest(errorMessage, DELETE_DOCUMENT_USER_REG_REQUEST.content);
     }
 }
 

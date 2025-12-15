@@ -303,6 +303,30 @@ public class ManagementApiSteps {
             checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedColorUser(actualDocumentSend, expectedSubscriptionTypeColorSendCode);
         });
     }
+
+    public static ManagementDocumentRoot deleteAgainDocumentOfTheSpecifiedTypeUserRegRequest(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить повторно документ заданного типа \"USER-REG-REQUEST\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", MANAGEMENT_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ManagementDocumentRoot.class);
+        });
+    }
+
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeUserRegRequest(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"USER-REG-REQUEST\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
