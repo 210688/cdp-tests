@@ -5,6 +5,7 @@ import models.cdp.addresses.AddressRoot;
 import models.cdp.erknm.ErknmData;
 import models.cdp.management.AccessRoot;
 import models.cdp.management.ManagementAttribute;
+import models.cdp.management.ManagementDocumentRoot;
 
 import java.util.List;
 
@@ -224,7 +225,7 @@ public class ManagementApiSteps {
         });
     }
 
-    public static AccessRoot createDocumentOfTheSpecifiedTypeUserRegRequest(String anyDocumentTypeCode, int httpStatusCode) {
+    public static ManagementDocumentRoot createDocumentOfTheSpecifiedTypeUserRegRequest(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"USER-REG-REQUEST\"", () -> {
             String url = String.format("%s/%s?flagReindex=true", MANAGEMENT_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
             String requestBody = readStringFromFile(getDocumentValue("MANAGEMENT_CRUD_CREATE_REQUEST"));
@@ -235,7 +236,49 @@ public class ManagementApiSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(AccessRoot.class);
+            return response.as(ManagementDocumentRoot.class);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCodeUser(ManagementDocumentRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode) {
+        step("Проверить, что создаётся code документа заданного типа \"USER-REG-REQUEST\"" + expectedSubscriptionTypeCodeSendCode, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getDocument().getStatus().getCode();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendCode, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendCode);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedNameUser(ManagementDocumentRoot actualDocumentSend, String
+            expectedSubscriptionTypeNameSendCode) {
+        step("Проверить, что создаётся name документа заданного типа \"USER-REG-REQUEST\"" + expectedSubscriptionTypeNameSendCode, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getDocument().getStatus().getName();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeNameSendCode, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeNameSendCode);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedColorUser(ManagementDocumentRoot actualDocumentSend, String
+            expectedSubscriptionTypeColorSendCode) {
+        step("Проверить, что создаётся color документа заданного типа \"USER-REG-REQUEST\"" + expectedSubscriptionTypeColorSendCode, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getDocument().getStatus().getColor();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeColorSendCode, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeColorSendCode);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeUserRegRequestIsBeingCreated(ManagementDocumentRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode, String expectedSubscriptionTypeNameSendCode, String expectedSubscriptionTypeColorSendCode) {
+        step("Проверить, что создаётся документ заданного типа \"USER-REG-REQUEST\"", () -> {
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCodeUser(actualDocumentSend, expectedSubscriptionTypeCodeSendCode);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedNameUser(actualDocumentSend, expectedSubscriptionTypeNameSendCode);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedColorUser(actualDocumentSend, expectedSubscriptionTypeColorSendCode);
         });
     }
 }

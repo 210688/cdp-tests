@@ -10,6 +10,7 @@ import models.cdp.erknm.ErknmData;
 import models.cdp.management.AccessRoot;
 import models.cdp.management.ManagementAttribute;
 import models.cdp.management.ManagementDocument;
+import models.cdp.management.ManagementDocumentRoot;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -165,8 +166,8 @@ public class ManagementTests {
     @DisplayName("Создать документ заданного типа \"USER-REG-REQUEST\"")
     @Description("Проверить, что создаётся документ заданного типа \"USER-REG-REQUEST\"")
     void createDocumentOfTheSpecifiedTypeUserRegRequest() {
-        AccessRoot actualDocumentSend = ManagementApiSteps.createDocumentOfTheSpecifiedTypeUserRegRequest("USER-REG-REQUEST", SC_OK);
-        ManagementApiSteps.verifyThatDocumentOfTheAccessTypeIsBeingCreated(actualDocumentSend, "new",
+        ManagementDocumentRoot actualDocumentSend = ManagementApiSteps.createDocumentOfTheSpecifiedTypeUserRegRequest("USER-REG-REQUEST", SC_OK);
+        ManagementApiSteps.verifyThatDocumentOfTheSpecifiedTypeUserRegRequestIsBeingCreated(actualDocumentSend, "new",
                 "Заявка подана", "primary");
     }
 }
