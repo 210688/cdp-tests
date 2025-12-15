@@ -171,6 +171,8 @@ public class ManagementTests {
                 "Заявка подана", "primary");
         String eventId = actualDocumentSend.getId();
         ManagementDocumentRoot documentDelete = ManagementApiSteps.deleteDocumentOfTheSpecifiedTypeUserRegRequest(eventId, "USER-REG-REQUEST", SC_OK);
+        ManagementApiSteps.verifyThatDocumentOfTheSpecifiedTypeUserRegRequestIsBeingDelete(documentDelete, "new",
+                "Заявка подана", "primary");
     }
 }
 

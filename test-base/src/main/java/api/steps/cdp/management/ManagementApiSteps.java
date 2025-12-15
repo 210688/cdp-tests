@@ -294,6 +294,15 @@ public class ManagementApiSteps {
             return response.as(ManagementDocumentRoot.class);
         });
     }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeUserRegRequestIsBeingDelete(ManagementDocumentRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode, String expectedSubscriptionTypeNameSendCode, String expectedSubscriptionTypeColorSendCode) {
+        step("Проверить, что удаляется документ заданного типа \"USER-REG-REQUEST\"", () -> {
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCodeUser(actualDocumentSend, expectedSubscriptionTypeCodeSendCode);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedNameUser(actualDocumentSend, expectedSubscriptionTypeNameSendCode);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedColorUser(actualDocumentSend, expectedSubscriptionTypeColorSendCode);
+        });
+    }
 }
 
 
