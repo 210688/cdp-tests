@@ -281,6 +281,19 @@ public class ManagementApiSteps {
             checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedColorUser(actualDocumentSend, expectedSubscriptionTypeColorSendCode);
         });
     }
+
+    public static ManagementDocumentRoot deleteDocumentOfTheSpecifiedTypeUserRegRequest(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"USER-REG-REQUEST\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", MANAGEMENT_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ManagementDocumentRoot.class);
+        });
+    }
 }
 
 

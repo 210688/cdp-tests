@@ -169,6 +169,8 @@ public class ManagementTests {
         ManagementDocumentRoot actualDocumentSend = ManagementApiSteps.createDocumentOfTheSpecifiedTypeUserRegRequest("USER-REG-REQUEST", SC_OK);
         ManagementApiSteps.verifyThatDocumentOfTheSpecifiedTypeUserRegRequestIsBeingCreated(actualDocumentSend, "new",
                 "Заявка подана", "primary");
+        String eventId = actualDocumentSend.getId();
+        ManagementDocumentRoot documentDelete = ManagementApiSteps.deleteDocumentOfTheSpecifiedTypeUserRegRequest(eventId, "USER-REG-REQUEST", SC_OK);
     }
 }
 
