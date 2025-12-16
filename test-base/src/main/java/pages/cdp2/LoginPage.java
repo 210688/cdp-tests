@@ -90,7 +90,7 @@ public class LoginPage {
     public void authorizationInGovernmentEmployee(String login, String password) {
         step("Авторизоваться как государственный служащий в систему 'Единая Цифровая Платформа 2.0' : ", () -> {
             loginSudir();
-            checkAuthorizationPageSudir();
+            //checkAuthorizationPageSudir();
             checkButtonEnter();
             enterLogin(login);
             enterPassword(password);

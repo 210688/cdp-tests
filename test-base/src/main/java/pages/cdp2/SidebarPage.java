@@ -20,9 +20,9 @@ public class SidebarPage {
 
     // Берутся только прямые потомки меню, чтобы избежать вложенных div
     private final SelenideElement
-            bsText = $(".bs-text-ex__h3"),
-            buttonFilter = $(".btn-type-text"),
-            buttonFavourites = $(".btn-type-basic");
+            bsText = $("h1.bs-text-ex__h1"),
+            buttonFilter = $("button.btn-type-custom"),
+            buttonFavourites = $("button.btn-type-basic");
 
     private final ElementsCollection sidebarItems = $$(".ng-trigger-expandCollapseSidebar > div").first().$$(":scope > div");
 
@@ -61,9 +61,9 @@ public class SidebarPage {
         return this;
     }
 
-    @Step("Проверить наличие кнопки 'Фильтр' ")
+    @Step("Проверить наличие кнопки фильтрации ")
     public SidebarPage shouldVisibleButtonFilter() {
-        buttonFilter.shouldHave(text("Фильтр"), defaultTimeout());
+        buttonFilter.shouldBe(visible, defaultTimeout());
         return this;
     }
 

@@ -7,8 +7,6 @@ import org.junit.jupiter.api.*;
 import utils.testBase.Cdp2TestBase;
 
 import static data.enums.NavigatorPageCdp2.*;
-import static data.enums.NavigatorPageCdp2.DICTIONARY_REGISTRATION_USER_STATES;
-import static data.enums.NavigatorPageCdp2.DICT_REG_USER_STATES;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
