@@ -545,6 +545,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "4bf638ea-c0d6-40b8-ba08-e49728460aa9");
         stageValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 456.");
         stageValues.put("VERSION_DATA", "5.0.10");
+        stageValues.put("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST", "filesForTests/erknm/erknm_crud_create/request/request.json");
         stageValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         stageValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
         stageValues.put("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID", "cd016139-c4f2-490c-bf84-b76d056ea3dd");
@@ -1084,6 +1085,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "9b8ab797-7aca-4134-8728-1f68cf18c689");
         preProdValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 201.");
         preProdValues.put("VERSION_DATA", "5.0.8");
+        preProdValues.put("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST", "filesForTests/erknm/erknm_crud_create/request/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
         preProdValues.put("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID", "8e489cd4-09c3-4da4-8f07-bdce75ab0214");
@@ -1582,6 +1584,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "8203538a-dd2b-4b4f-a22d-73b659e2c049");
         prodValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 185.");
         prodValues.put("VERSION_DATA", "5.0.8");
+        prodValues.put("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST", "filesForTests/erknm/erknm_crud_create/request/request.json");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
         prodValues.put("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID", "e228d05d-8b36-4302-8bd4-1a2a0cb3f4e8");
