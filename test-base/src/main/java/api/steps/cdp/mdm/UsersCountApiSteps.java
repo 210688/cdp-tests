@@ -1022,6 +1022,47 @@ public class UsersCountApiSteps {
                     .isEqualTo(expectedValue);
         });
     }
+
+    public static Response getListOfDirectories(String deletedInclude, int httpStatusCode){
+        return step("Получить список справочников", () -> {
+            String url = String.format("%s?deletedInclude=%s", MDM_API_V1_NSI_DICT_LIST_ALL.getUrl(), deletedInclude);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getListOfDirectoriesByPartOfTheDirectoryName(String name, int httpStatusCode){
+        return step("Получить список справочников по части имени справочника", () -> {
+            String url = String.format("%s/%s/", MDM_API_V1_NSI_DICT_LIST_FIND_BY_NAME_LIKE.getUrl(), name);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response streetDirectoryViaFind(int httpStatusCode) {
+        return step("Справочник улиц через find", () -> {
+            String url = String.format("%s", MDM_API_V1_BTI_FIND.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_BTI_FIND_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
