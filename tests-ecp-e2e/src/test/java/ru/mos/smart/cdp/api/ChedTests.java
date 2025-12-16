@@ -21,7 +21,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
-import static utils.ErrorMessage.DELETE_DOCUMENT_DOWNLOAD;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_DOWNLOAD;
 import static utils.FileUtils.readStringFromFile;
 
 
