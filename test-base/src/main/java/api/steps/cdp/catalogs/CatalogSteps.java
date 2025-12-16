@@ -1044,5 +1044,20 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms(String publishDocId, int httpStatusCode) {
+        return step("Сохранить статусы и публикации данных каталога в ОДОПМ", () -> {
+            String url = String.format("%s/%s/", CATALOGS_ODOPM_PUBLISH.getUrl(), publishDocId);
+            String requestBody = readStringFromFile(getDocumentValue("CATALOGS_ODOPM_PUBLISH_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

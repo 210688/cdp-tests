@@ -1067,6 +1067,7 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных" +
                 " идентификаторов объектов", expectedResponse, response);
     }
+
     @Test
     @AllureId("24147")
     @Owner("Gordienko")
@@ -1119,6 +1120,22 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_CATALOG_DATA_FIND_BY_RESPONSE"));
         Response response = CatalogSteps.getTypedDirectoryDataByGlobalEntryIdentifiers(SC_OK);
         checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов записей",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24789")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Сохранить статусы и публикации данных каталога в ОДОПМ")
+    @Description("Проверить, что сохраняются статусы и публикации данных каталога в ОДОПМ")
+    void saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_ODOPM_PUBLISH_RESPONSE"));
+        Response response = CatalogSteps.saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms
+                (getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID"), SC_OK);
+        checkJsonEquality("Проверить, что сохраняются статусы и публикации данных каталога в ОДОПМ",
                 expectedResponse, response);
     }
 }
