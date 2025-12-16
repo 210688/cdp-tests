@@ -555,6 +555,7 @@ public class DocumentValueProvider {
         stageValues.put("DSSSIGN_API_V1_ADMIN_PROVIDER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_provider/request.json");
         stageValues.put("MANAGEMENT_CRUD_CREATE_REQUEST", "filesForTests/management/management_crud_create/request.json");
         stageValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/request/request.json");
+        stageValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/response/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1091,6 +1092,7 @@ public class DocumentValueProvider {
         preProdValues.put("DSSSIGN_API_V1_ADMIN_PROVIDER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_provider/request.json");
         preProdValues.put("MANAGEMENT_CRUD_CREATE_REQUEST", "filesForTests/management/management_crud_create/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/request/request.json");
+        preProdValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/response/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1583,6 +1585,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/prod/request.json");
         prodValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/prod/response.json");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/request/request.json");
+        prodValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/response/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
