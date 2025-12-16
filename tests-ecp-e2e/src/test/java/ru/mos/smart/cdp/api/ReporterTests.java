@@ -915,5 +915,16 @@ public class ReporterTests {
         checkJsonEquality("Проверить, что получаем числительную пропись",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24895")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform")})
+    @DisplayName("Сумма в рублях и копейках прописью через морфологические преобразования")
+    @Description("Проверить, что получаем сумму в рублях и копейках прописью через морфологические преобразования")
+    void verifyThatWeGetTheAmountInRublesAndKopecksInWordsThrough() {
+        ReporterSteps.verifyThatWeGetTheAmountInRublesAndKopecksInWordsThrough(SC_OK);
+    }
 }
 
