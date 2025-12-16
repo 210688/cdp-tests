@@ -1,0 +1,10 @@
+{
+  "active": "preprodCdpV2",
+  "available": [
+    "stage",
+    "preprod",
+    "prod",
+    "preprodCdpV2",
+    "prodCdpV2"
+  ]
+}
