@@ -549,6 +549,10 @@ public class DocumentValueProvider {
         stageValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
         stageValues.put("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID", "cd016139-c4f2-490c-bf84-b76d056ea3dd");
         stageValues.put("DSSSIGN_API_V1_PROVIDER_STATUS_RESPONSE", "filesForTests/dssign/dssign_api_v1_provider/stage/response.json");
+        stageValues.put("MDM_API_V1_NSI_DICT_LIST_ALL_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_list/response.json");
+        stageValues.put("MDM_API_V1_BTI_FIND_REQUEST", "filesForTests/mdm/mdm_v1_api_bti_find/request/request.json");
+        stageValues.put("MDM_API_V1_BTI_FIND_RESPONSE", "filesForTests/mdm/mdm_v1_api_bti_find/response/stage/response.json");
+        stageValues.put("MDM_API_V1_BTI_FIND_ID", "0427294f-636b-4a1e-9766-8194d5b4478c");
         stageValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/stage/request.json");
         stageValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
@@ -1081,6 +1085,10 @@ public class DocumentValueProvider {
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
         preProdValues.put("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID", "8e489cd4-09c3-4da4-8f07-bdce75ab0214");
         preProdValues.put("DSSSIGN_API_V1_PROVIDER_STATUS_RESPONSE", "filesForTests/dssign/dssign_api_v1_provider/preprod/response.json");
+        preProdValues.put("MDM_API_V1_NSI_DICT_LIST_ALL_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_list/response.json");
+        preProdValues.put("MDM_API_V1_BTI_FIND_REQUEST", "filesForTests/mdm/mdm_v1_api_bti_find/request/request.json");
+        preProdValues.put("MDM_API_V1_BTI_FIND_RESPONSE", "filesForTests/mdm/mdm_v1_api_bti_find/response/preprod/response.json");
+        preProdValues.put("MDM_API_V1_BTI_FIND_ID", "6edf54fd-0d94-4a59-be9f-775baba17191");
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/preprod/request.json");
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
@@ -1572,6 +1580,10 @@ public class DocumentValueProvider {
         prodValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
         prodValues.put("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID", "e228d05d-8b36-4302-8bd4-1a2a0cb3f4e8");
         prodValues.put("DSSSIGN_API_V1_PROVIDER_STATUS_RESPONSE", "filesForTests/dssign/dssign_api_v1_provider/prod/response.json");
+        prodValues.put("MDM_API_V1_NSI_DICT_LIST_ALL_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_list/response.json");
+        prodValues.put("MDM_API_V1_BTI_FIND_REQUEST", "filesForTests/mdm/mdm_v1_api_bti_find/request/request.json");
+        prodValues.put("MDM_API_V1_BTI_FIND_RESPONSE", "filesForTests/mdm/mdm_v1_api_bti_find/response/prod/response.json");
+        prodValues.put("MDM_API_V1_BTI_FIND_ID", "string");
         prodValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/prod/request.json");
         prodValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
