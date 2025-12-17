@@ -366,10 +366,12 @@ public class OrgprofileTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2251")
     @AllureId("24857")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
+    @Tag("drfect")})
     @DisplayName("Создать профиль организаций")
     @Description("Проверить, что создаётся профиль организаций")
     void createAnOrganizationProfile() {
