@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.catalog.CatalogDoc;
+import models.cdp.catalog.CatalogsProcessResponse;
 import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
 import models.cdp.catalog.catalogCsv.CsvBuild;
 import org.assertj.core.api.Assertions;
@@ -1057,6 +1058,15 @@ public class CatalogSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static void checkThatTheStatusesAndPublicationsOfTheCatalogDataAreSavedInTheOdpms(Response response) {
+        step("Проверить, что сохраняются статусы и публикации данных каталога в ОДОПМ", () -> {
+            CatalogsProcessResponse catalogsProcessResponse = response.as(CatalogsProcessResponse.class);
+            assertThat(catalogsProcessResponse.getProcessId())
+                    .as("processId и publishProcessId должны быть разными")
+                    .isNotEqualTo(catalogsProcessResponse.getPublishProcessId());
         });
     }
 }

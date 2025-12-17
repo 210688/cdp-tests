@@ -1131,12 +1131,10 @@ public class CatalogsTest {
             @Tag("positive"), @Tag("platform")})
     @DisplayName("Сохранить статусы и публикации данных каталога в ОДОПМ")
     @Description("Проверить, что сохраняются статусы и публикации данных каталога в ОДОПМ")
-    void saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_ODOPM_PUBLISH_RESPONSE"));
+    void saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms() {
         Response response = CatalogSteps.saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms
                 (getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID"), SC_OK);
-        checkJsonEquality("Проверить, что сохраняются статусы и публикации данных каталога в ОДОПМ",
-                expectedResponse, response);
+       CatalogSteps.checkThatTheStatusesAndPublicationsOfTheCatalogDataAreSavedInTheOdpms(response);
     }
 }
 
