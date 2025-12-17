@@ -62,7 +62,10 @@ public class MsgLogTests {
             @Tag("platform")})
     @DisplayName("Создать событие в MSGLOG")
     @Description("Проверить, что создаётся событие в MSGLOG")
-    void createAnEventInMslog() {
-        MsgLogSteps.createAnEventInMslog(SC_OK);
+    void createAnEventInMslog() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MSGLOG_EVENT_CREATE_RESPONSE"));
+        Response response = MsgLogSteps.createAnEventInMslog(SC_OK);
+        checkJsonEquality("Проверить, что создаётся событие в MSGLOG",
+                expectedResponse, response);
     }
 }
