@@ -1134,7 +1134,7 @@ public class CatalogsTest {
     void saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms() {
         Response response = CatalogSteps.saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms
                 (getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID"), SC_OK);
-       CatalogSteps.checkThatTheStatusesAndPublicationsOfTheCatalogDataAreSavedInTheOdpms(response);
+        CatalogSteps.checkThatTheStatusesAndPublicationsOfTheCatalogDataAreSavedInTheOdpms(response);
     }
 }
 

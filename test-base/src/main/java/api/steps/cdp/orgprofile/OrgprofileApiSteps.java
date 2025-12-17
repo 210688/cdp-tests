@@ -330,4 +330,17 @@ public class OrgprofileApiSteps {
             return response;
         });
     }
+
+    public static Response createAnOrganizationProfile(String code, int httpStatusCode) {
+        return step("Создать профиль организаций", () -> {
+            String url = String.format("%s?code=%s/", ORGPROFILE_CRREATE.getUrl(), code);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

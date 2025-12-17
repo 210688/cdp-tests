@@ -364,6 +364,17 @@ public class OrgprofileTests {
                 "id",
                 getDocumentValue("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID"));
     }
+
+    @Test
+    @AllureId("24857")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @DisplayName("Создать профиль организаций")
+    @Description("Проверить, что создаётся профиль организаций")
+    void createAnOrganizationProfile() {
+        OrgprofileApiSteps.createAnOrganizationProfile("!", SC_OK);
+    }
 }
 
 
