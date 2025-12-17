@@ -6,6 +6,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.msglog.MsgLogMessageRoot;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -62,10 +63,9 @@ public class MsgLogTests {
             @Tag("platform")})
     @DisplayName("Создать событие в MSGLOG")
     @Description("Проверить, что создаётся событие в MSGLOG")
-    void createAnEventInMslog() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("MSGLOG_EVENT_CREATE_RESPONSE"));
-        Response response = MsgLogSteps.createAnEventInMslog(SC_OK);
-        checkJsonEquality("Проверить, что создаётся событие в MSGLOG",
-                expectedResponse, response);
+    void createAnEventInMslog() {
+        MsgLogMessageRoot actualDocumentSend = MsgLogSteps.createAnEventInMslog(SC_OK);
+        MsgLogSteps.verifyThatAnEventIsBeingCreatedInMsglog(actualDocumentSend, getDocumentValue("MESSAGE_TYPE"),
+                "INFO", getDocumentValue("SYSTEM_CODE"));
     }
 }

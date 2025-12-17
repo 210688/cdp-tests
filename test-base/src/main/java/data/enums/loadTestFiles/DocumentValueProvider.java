@@ -562,7 +562,8 @@ public class DocumentValueProvider {
         stageValues.put("SUBSCRIPTION_TYPE_EXTERNAL", "21b160db-b482-44f1-b5cd-812d0ae2b1c9");
         stageValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "235a237d-04f2-441e-b0bd-53e48549e631");
         stageValues.put("CATALOGS_ODOPM_PUBLISH_REQUEST", "filesForTests/catalogs/catalogs_odopm_puplish/request/request.json");
-        stageValues.put("MSGLOG_EVENT_CREATE_RESPONSE", "filesForTests/msglog/msglog_event_create/response/stage/response.json");
+        stageValues.put("MESSAGE_TYPE", "ASUR_REQUEST");
+        stageValues.put("SYSTEM_CODE", "UGD");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1106,7 +1107,8 @@ public class DocumentValueProvider {
         preProdValues.put("SUBSCRIPTION_TYPE_EXTERNAL", "83EB84B3-C240-4BC1-B612-4FA13A99E9F7");
         preProdValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "54de5140-9d80-4b64-90b9-c82211a1d8f6");
         preProdValues.put("CATALOGS_ODOPM_PUBLISH_REQUEST", "filesForTests/catalogs/catalogs_odopm_puplish/request/request.json");
-        preProdValues.put("MSGLOG_EVENT_CREATE_RESPONSE", "filesForTests/msglog/msglog_event_create/response/preprod/response.json");
+        preProdValues.put("MESSAGE_TYPE", "REQUEST_PGU");
+        preProdValues.put("SYSTEM_CODE", "ETP");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
