@@ -9,21 +9,19 @@ import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
 import models.cdp.erknm.ErknmRoot;
 import models.cdp.erknm.inspectionDecision;
-import models.cdp.eventmanager.EventmanagerCrud;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.util.Collections;
 
 import static api.steps.cdp.erknm.ErknmApiSteps.*;
-import static api.steps.cdp.eventmanager.EventmanagerApiSteps.deleteDocumentOfSpecifiedType;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.*;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_SPECIFIED;
 import static utils.FileUtils.readStringFromFile;
 
 
