@@ -7,8 +7,7 @@ import java.nio.file.Files;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.DsssignEndpoint.DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION;
-import static data.endpoints.Endpoints.MSGLOG_EVENT_EVENT_ID;
-import static data.endpoints.Endpoints.MSGLOG_EVENT_FIND_EVENTS;
+import static data.endpoints.Endpoints.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -37,6 +36,20 @@ public class MsgLogSteps {
                     .then()
                     .extract()
                     .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response createAnEventInMslog(int httpStatusCode) {
+        return step("Создать событие в MSGLOG", () -> {
+            String requestBody = readStringFromFile(getDocumentValue("MSGLOG_EVENT_EVENT_ID"));
+            String url = String.format("%s/", MSGLOG_EVENT_CREATE.getUrl());
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });

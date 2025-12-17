@@ -1,7 +1,9 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.msglog.MsgLogSteps;
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.DisplayName;
@@ -48,5 +50,19 @@ public class MsgLogTests {
         Response response = MsgLogSteps.getOneEvent(getDocumentValue("MSGLOG_EVENT_EVENT_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем одно событие набора сообщений",
                 expectedResponse, response);
+    }
+
+    @Test
+    @Comment("На проде нельзя создвать события в MSGLOG")
+    @OnPreprodAndStageOnly
+    @AllureId("25345")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("msglog"), @Tag("stage"), @Tag("preprod"), @Tag("onPreprodAndStageOnly"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Создать событие в MSGLOG")
+    @Description("Проверить, что создаётся событие в MSGLOG")
+    void createAnEventInMslog() {
+        MsgLogSteps.createAnEventInMslog(SC_OK);
     }
 }
