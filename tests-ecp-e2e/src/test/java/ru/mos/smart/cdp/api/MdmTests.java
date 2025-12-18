@@ -1030,6 +1030,7 @@ public class MdmTests {
     @Description("Проверить, что создаётся справочник улиц")
     void createStreetDirectory() {
         Response createResponse = UsersCountApiSteps.createStreetDirectory(SC_OK);
+        UsersCountApiSteps.verifyThatStreetDirectoryIsBeingCreated(createResponse);
         String responseBody = createResponse.getBody().asString();
         String eventId = responseBody.trim();
         UsersCountApiSteps.deleteStreetDirectory(eventId, SC_OK);

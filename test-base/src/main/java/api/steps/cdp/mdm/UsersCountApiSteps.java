@@ -1080,6 +1080,14 @@ public class UsersCountApiSteps {
         });
     }
 
+    public static void verifyThatStreetDirectoryIsBeingCreated(Response response) {
+        step("Проверить, что создаётся справочник улиц", () -> {
+            assertThat(response)
+                    .as("В ответе должно приходить id")
+                    .isNotNull();
+        });
+    }
+
     public static Response deleteStreetDirectory(String eventId, int httpStatusCode) {
         return step("Удалить справочник улиц", () -> {
             String url = String.format("%s", MDM_API_V1_BTI_DELETE.getUrl());
