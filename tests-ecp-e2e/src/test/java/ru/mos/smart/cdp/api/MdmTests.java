@@ -904,12 +904,13 @@ public class MdmTests {
         checkThatWeReceiveDateTimeFormat(response, expectedResponse);
 
     }
-        @Test
-        @AllureId("23834")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-                @Tag("platform"), @Tag("mdm")})
+
+    @Test
+    @AllureId("23834")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Проверка по дате рабочего или выходного дня")
     @Description("Проверить, что получаем рабочий день в ответе от сервера")
     void checkByDateOfWorkingDayOrWeekend() {
@@ -1013,6 +1014,20 @@ public class MdmTests {
                 response,
                 "id",
                 getDocumentValue("MDM_API_V1_BTI_FIND_ID"));
+    }
+
+    @Test
+    @AllureId("23979")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Создать справочник улиц")
+    @Description("Проверить, что создаётся справочник улиц")
+    void createStreetDirectory() {
+        String responseBody = String.valueOf(UsersCountApiSteps.createStreetDirectory(SC_OK));
+        String eventId = responseBody.trim();
+        UsersCountApiSteps.deleteStreetDirectory(eventId, SC_OK);
     }
 }
 

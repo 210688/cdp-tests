@@ -1063,6 +1063,46 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response createStreetDirectory(int httpStatusCode) {
+        return step("Создать справочник улиц", () -> {
+            String url = String.format("%s", MDM_API_V1_BTI_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_BTI_FIND_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response deleteStreetDirectory(String eventId, int httpStatusCode) {
+        return step("Удалить справочник улиц", () -> {
+            String url = String.format("%s", MDM_API_V1_BTI_DELETE.getUrl());
+            String requestBody = String.format(
+                    "{ \"btiCode\": \"string\", \"btiName\": \"string\", \"id\": \"%s\", \"sortValue\": \"string\" }",
+                    eventId
+            );
+
+            // Альтернатива: используйте POJO для тела и Jackson для сериализации
+            // DeleteRequestBody body = new DeleteRequestBody("string", "string", eventId, "string");
+            // ObjectMapper mapper = new ObjectMapper();
+            // String requestBody = mapper.writeValueAsString(body);
+
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
