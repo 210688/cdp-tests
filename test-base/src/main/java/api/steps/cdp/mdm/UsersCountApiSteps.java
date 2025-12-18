@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.filestore.FilestoreData;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
@@ -1096,7 +1097,7 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static Response deleteAgainStreetDirectory(String eventId, int httpStatusCode) {
+    public static ErknmData deleteAgainStreetDirectory(String eventId, int httpStatusCode) {
         return step("Удалить повторно справочник улиц", () -> {
             String url = String.format("%s", MDM_API_V1_BTI_DELETE.getUrl());
             String requestBody = String.format(
@@ -1109,7 +1110,18 @@ public class UsersCountApiSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatTheDocumentIsDeletedForStreetDirectories(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ удаляется для справочников улиц" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

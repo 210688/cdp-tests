@@ -8,6 +8,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.filestore.FilestoreData;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
@@ -31,6 +32,7 @@ import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.CREATE_DATE_FORM_REQUIRED;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_BTI;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -1029,7 +1031,8 @@ public class MdmTests {
         String responseBody = createResponse.getBody().asString();
         String eventId = responseBody.trim();
         UsersCountApiSteps.deleteStreetDirectory(eventId, SC_OK);
-        UsersCountApiSteps.deleteAgainStreetDirectory(eventId, SC_INTERNAL_SERVER_ERROR);
+        ErknmData errorMessage = UsersCountApiSteps.deleteAgainStreetDirectory(eventId, SC_INTERNAL_SERVER_ERROR);
+        UsersCountApiSteps.checkThatTheDocumentIsDeletedForStreetDirectories(errorMessage, DELETE_DOCUMENT_BTI.content);
     }
 }
 
