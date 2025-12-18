@@ -1025,9 +1025,11 @@ public class MdmTests {
     @DisplayName("Создать справочник улиц")
     @Description("Проверить, что создаётся справочник улиц")
     void createStreetDirectory() {
-        String responseBody = String.valueOf(UsersCountApiSteps.createStreetDirectory(SC_OK));
+        Response createResponse = UsersCountApiSteps.createStreetDirectory(SC_OK);
+        String responseBody = createResponse.getBody().asString();
         String eventId = responseBody.trim();
         UsersCountApiSteps.deleteStreetDirectory(eventId, SC_OK);
+        UsersCountApiSteps.deleteAgainStreetDirectory(eventId, SC_INTERNAL_SERVER_ERROR);
     }
 }
 
