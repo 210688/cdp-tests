@@ -1019,11 +1019,13 @@ public class MdmTests {
     }
 
     @Test
+    @OnPreprodAndStageOnly
+    @Comment("На проде нелязя создавать справояники для улиц в bti")
     @AllureId("23979")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm")})
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("onPreprodAndStageOnly")})
     @DisplayName("Создать справочник улиц")
     @Description("Проверить, что создаётся справочник улиц")
     void createStreetDirectory() {
