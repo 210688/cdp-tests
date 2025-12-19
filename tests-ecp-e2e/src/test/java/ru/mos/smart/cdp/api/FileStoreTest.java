@@ -821,6 +821,17 @@ public class FileStoreTest {
         Response response = FileStoreSteps.createArchiveFileEp("AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что создается архив = файл + ЭП", expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24287")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Создать папку в filestore")
+    @Description("Проверить, что создаётся папка в filestore")
+    void createFolderInTheFilestore() {
+
+    }
 }
 
 

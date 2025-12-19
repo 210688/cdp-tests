@@ -1122,5 +1122,20 @@ public class FileStoreSteps {
             return response;
         });
     }
+
+    public static Response createFolderInTheFilestore(String systemCode, int httpStatusCode) {
+        return step("Создать папку в filestore", () -> {
+            String url = format("%s?systemCode=%s", FILESTORE_V2_FOLDER_CREATE.getUrl(), systemCode);
+            String requestBody = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
