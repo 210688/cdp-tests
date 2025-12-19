@@ -47,6 +47,8 @@ public enum MdmEndpoint {
     MDM_API_V1_BUSINESS_CALENDAR_ADD_WORK_HOURS("app/sys/mdm/api/v1/businessCalendar/addWorkHours/"),
     MDM_API_V1_BUSINESS_CALENDAR_ADD_WORK_DAYS("app/sys/mdm/api/v1/businessCalendar/addWorkDays/"),
     MDM_API_V1_NOW_OFFSET("app/sys/mdm/api/v1/now/offset/"),
+    MDM_API_V1_NSI_DICT_LIST_ALL("app/sys/mdm/api/v1/nsi/dict/list/all"),
+    MDM_API_V1_NSI_DICT_LIST_FIND_BY_NAME_LIKE("app/sys/mdm/api/v1/nsi/dict/list/findByNameLike/"),
     MDM_API_V1_NSI_META_DICT("app/sys/mdm/api/v1/nsi/meta/dict/"),
     MDM_API_V1_DICTIONARY_DTO_BY_IDS("app/sys/mdm/api/v1/dictionary/dto/"),
     MDM_API_V2_DICTIONARY_DTO_BY_IDS("app/sys/mdm/api/v2/dictionary/dto/"),
@@ -81,6 +83,7 @@ public enum MdmEndpoint {
     MDM_API_V2_DICTIONARY_DTO("app/sys/mdm/api/v2/dictionary/dto/"),
     MDM_API_V1_USERS_USER_GROUPS("app/sys/mdm/api/v1/users/userGroups/map"),
     MDM_API_V1_NSI_DICT_META_EXISTS("app/sys/mdm/api/v1/nsi/dict/meta/exists"),
+    MDM_API_V1_BTI_FIND("app/sys/mdm/api/v1/bti/find"),
     MDM_API_V1_NSI_DICT("app/sys/mdm/api/v1/nsi/dict/"),
     MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR("app/sys/mdm/api/v1/businessCalendar/workOrCalendarDateEnd/");
 

@@ -6,6 +6,8 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.ched.DownloadAsyncRoot;
+import models.cdp.erknm.ErknmData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -13,13 +15,13 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import static api.steps.cdp.ched.ChedSteps.receivingADocument;
-import static api.steps.cdp.ched.ChedSteps.updateDocumentDataOfTheSpecifiedTypeDownloadFullRename;
+import static api.steps.cdp.ched.ChedSteps.*;
 import static api.steps.cdp.userProfile.UserProfileSteps.assertDocumentNotFoundMessagePresent;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_DOWNLOAD;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -184,6 +186,30 @@ public class ChedTests {
                         "c изменнёными параметрами status, fileAlfId, fileChedId, system, dateRequest, fileId, asgufCode," +
                         "externalId, chedDocumentClass, folderId",
                 expectedResponses, responses);
+    }
+
+    @Test
+    @Comment("Нельзя создавать документы на проде по ched")
+    @OnPreprodAndStageOnly
+    @AllureId("24751")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ched"), @Tag("platform"),
+            @Tag("onlyStageAndPreprod")})
+    @DisplayName("Создать документ заданного типа \"DOWNLOAD\"")
+    @Description("Проверить, что создаётся документ заданного типа \"DOWNLOAD\"")
+    void createDocumentOfTheSpecifiedTypeDownload() {
+        DownloadAsyncRoot actualDocumentSend = ChedSteps.createDocumentOfTheSpecifiedTypeDownload("DOWNLOAD", SC_OK);
+        ChedSteps.checkThatDocumentOfTheSpecifiedTypeDownloadIsBeingCreated(actualDocumentSend,
+                getDocumentValue("SUBSCRIPTION_TYPE_EXTERNAL"), "11536",
+                getDocumentValue("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND"));
+        String eventId = actualDocumentSend.getId();
+        DownloadAsyncRoot documentDelete = deleteDocumentOfSpecifiedTypeDownload(eventId, "DOWNLOAD", SC_OK);
+        ChedSteps.checkThatDocumentOfTheSpecifiedTypeDownloadIsBeingDelete(documentDelete,
+                getDocumentValue("SUBSCRIPTION_TYPE_EXTERNAL"), "11536",
+                getDocumentValue("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND"));
+        ErknmData errorMessage = deleteSecondTimeDocumentOfSpecifiedTypeDownload(eventId, "DOWNLOAD", SC_NOT_FOUND);
+        ChedSteps.verifyThatTheDocumentIsDeletedForTheGivenTypeDownload(errorMessage, DELETE_DOCUMENT_DOWNLOAD.content);
     }
 }
 

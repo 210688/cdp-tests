@@ -118,6 +118,7 @@ compileTestJava {
     options.encoding = 'UTF-8'
 }
 
+
 // ------------------------
 // Установка окружения и вывод
 // ------------------------
@@ -130,6 +131,7 @@ println "Используем environment: ${env}"
 // ------------------------
 tasks.withType(Test).configureEach {
     systemProperty "environment", env
+
 
     useJUnitPlatform()
 

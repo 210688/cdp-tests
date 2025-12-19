@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "active": "preprod",
+=======
+  "active": "stage",
+>>>>>>> f5f052427c67a46ce66cf59cba8b7b3a4e700957
   "available": [
     "stage",
     "preprod",
