@@ -10,7 +10,16 @@ public enum ErrorMessageApi {
     CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_EMAIL("Не указан адрес электронной почты пользователя"),
     CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_PHONE("Не указан номер телефона пользователя"),
     PUBMESSAGE_NOT_FOUND("PubMessageType not found. SystemId=null, DocumentType=null"),
-    AUTHENTICATION_REQUIRED("Full authentication is required to access this resource");
+    AUTHENTICATION_REQUIRED("Full authentication is required to access this resource"),
+    DELETE_DOCUMENT_DOWNLOAD("Удаление документа заданного типа: ресурс не найден, Ошибка удаления документа" +
+            " Загрузка файлов в ЦХЭД., Ошибка получения документа Загрузка файлов в ЦХЭД., Документ не найден."),
+    DELETE_DOCUMENT_SPECIFIED("Удаление документа заданного типа: ресурс не найден, Ошибка удаления документа" +
+            " Решение о проверке., Ошибка получения документа Решение о проверке., Документ не найден."),
+    DELETE_DOCUMENT_ADDRESS("Удаление документа: ресурс не найден, Ошибка удаления документа" +
+            " Адрес., Ошибка получения документа Адрес., Документ не найден."),
+    DELETE_DOCUMENT_ACCESS("Удаление документа заданного типа: ресурс не найден, Ошибка удаления документа" +
+            " Заявка на предоставление прав доступа., Ошибка получения документа Заявка на предоставление прав доступа.," +
+            " Документ не найден.");
 
 
     public final String content;

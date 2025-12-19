@@ -27,7 +27,7 @@ import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
-import static utils.ErrorMessage.DELETE_DOCUMENT_ADDRESS;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_ADDRESS;
 import static utils.FileUtils.readStringFromFile;
 
 @Epic("OASI")

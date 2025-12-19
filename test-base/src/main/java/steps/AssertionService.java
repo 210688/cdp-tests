@@ -146,6 +146,25 @@ public class AssertionService {
         });
     }
 
+    public static void checkErrorDeleteFillFromDictionary(BackendErrorResponse errorResponse, String expectedMessage) {
+        step(String.format("Проверить, что строка 'NAME' является обязательной к заполнению '%s'", expectedMessage), () -> {
+
+            assertThat(errorResponse)
+                    .overridingErrorMessage("Ответ об ошибке не должен быть null")
+                    .isNotNull();
+
+            String actualMessage = errorResponse.getMessage();
+
+            assertThat(actualMessage)
+                    .overridingErrorMessage(
+                            "Ожидалось сообщение об ошибке: [%s], но получено: [%s]",
+                            expectedMessage,
+                            actualMessage != null ? actualMessage : "null"
+                    )
+                    .contains(expectedMessage);
+        });
+    }
+
     public static void checkContainsPermission(List<PermissionsDtoItem> items,
                                                String expectedSubjectId, String expectedPermissions) {
         step(String.format("Проверить, что ответ содержится subjectId='%s' и permissions='%s'",
@@ -534,6 +553,29 @@ public class AssertionService {
         });
     }
 
+    public static void verifyTypedValue(String stepName, Response response, String expectedValue, String expectedDataType) {
+        step(stepName, () -> {
+            // Проверяем значение в массиве value
+            assertThat(response.jsonPath().getString("[0].value[0]"))
+                    .as("Проверит значения в массиве value")
+                    .isEqualTo(expectedValue);
+
+            // Проверяем тип данных
+            assertThat(response.jsonPath().getString("[0].dataType"))
+                    .as("Проверить тип данных")
+                    .isEqualTo(expectedDataType);
+        });
+    }
+
+    public static void verifyAllParameterNames(Response response, String... expectedParameterNames) {
+        step("Проверить, что в ответе отображаются добавленные фильтры в отчете", () -> {
+            List<String> actualParameterNames = response.jsonPath().getList("name");
+            assertThat(actualParameterNames)
+                    .as("Проверить точный список добавленных фильтров")
+                    .containsExactlyInAnyOrder(expectedParameterNames);
+        });
+    }
+
     public static void verifyVirtualTableAndIndicatorDictionaries(
             Response response,
             int expectedColumnsCount,
@@ -611,6 +653,17 @@ public class AssertionService {
                     .isEmpty();
 
             assertAll();
+        });
+    }
+
+    public static void verifyAttributesCount(Response response, String stepName, int expectedCount) {
+        step(stepName, () -> {
+            List<Object> attributes = response.jsonPath().getList("[0].dictionaries[0].attributes");
+
+            assertThat(attributes)
+                    .as("Список атрибутов должен присутствовать в ответе")
+                    .isNotNull()
+                    .hasSize(expectedCount);
         });
     }
 }

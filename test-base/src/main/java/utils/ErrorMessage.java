@@ -45,17 +45,7 @@ public enum ErrorMessage {
     REPORTER_WORD_ERROR("Вставка документа Word (Html, Rtf) в исходный документ Word (Html, Rtf) " +
             "и запись результата в хранилище: внутренняя ошибка сервера"),
     UNSUPPORTED_BUS_MESSAGE_TYPE("java.lang.UnsupportedOperationException: Unsupported bus message type: 1"),
-    CREATE_DATE_FORM_REQUIRED("Required String parameter 'createDateFrom' is not present"),
-    DELETE_DOCUMENT_DOWNLOAD("Удаление документа заданного типа: ресурс не найден, Ошибка удаления документа" +
-            " Загрузка файлов в ЦХЭД., Ошибка получения документа Загрузка файлов в ЦХЭД., Документ не найден."),
-
-    DELETE_DOCUMENT_ADDRESS("Удаление документа: ресурс не найден, Ошибка удаления документа" +
-                                     " Адрес., Ошибка получения документа Адрес., Документ не найден."),
-
-    DELETE_DOCUMENT_ACCESS("Удаление документа заданного типа: ресурс не найден, Ошибка удаления документа" +
-            " Заявка на предоставление прав доступа., Ошибка получения документа Заявка на предоставление прав доступа.," +
-            " Документ не найден.");
-
+    CREATE_DATE_FORM_REQUIRED("Required String parameter 'createDateFrom' is not present");
 
     public final String content;
 

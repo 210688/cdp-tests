@@ -1,3 +1,37 @@
+import groovy.json.JsonSlurper
+
+// ------------------------
+// Чтение JSON с окружениями
+// ------------------------
+def readEnvironment() {
+    def configFile = file("${rootDir}/test-base/src/main/resources/config/environment.json")
+    if (!configFile.exists()) {
+        throw new GradleException("Файл environment.json не найден: ${configFile}")
+    }
+
+    def json = new JsonSlurper().parseText(configFile.text) as Map
+
+    def available = json["available"] as List ?: []
+    if (available.isEmpty()) {
+        throw new GradleException("Список 'available' в environment.json пустой или отсутствует.")
+    }
+
+    // чтение active
+    def activeFromJson = (json["active"] ?: "stage").toString().trim()
+    if (activeFromJson.isEmpty()) {
+        throw new GradleException("Поле 'active' в environment.json пустое.")
+    }
+
+    // -Denvironment имеет приоритет
+    def env = System.getProperty("environment") ?: activeFromJson
+
+    if (!available.contains(env)) {
+        throw new GradleException("Окружение '${env}' недопустимо! Доступные: ${available}")
+    }
+
+    return env
+}
+
 buildscript {
     ext {
         junitVersion = '5.9.3'
@@ -83,17 +117,20 @@ compileJava {
 compileTestJava {
     options.encoding = 'UTF-8'
 }
+// ------------------------
+// Установка окружения и вывод
+// ------------------------
+def env = readEnvironment()
+System.setProperty("environment", env)
+println "Используем environment: ${env}"
 
-tasks.withType(Test) {
-    if (System.getProperty("environment") == null) {
-        System.setProperty("environment", "stage")
-        //System.setProperty("environment", "prod")
-        //System.setProperty("environment", "preprod")
-        //System.setProperty("environment", "preprodCdpV2")
-        //System.setProperty("environment", "prodCdpV2")
-    }
+// ------------------------
+// Настройка Test-тасок
+// ------------------------
+tasks.withType(Test).configureEach {
+    systemProperty "environment", env
 
-    systemProperties(System.getProperties())
+
     useJUnitPlatform()
 
     testLogging {
@@ -102,8 +139,41 @@ tasks.withType(Test) {
     }
 }
 
+def testTags = [
+        'stage',
+        'preprod',
+        'prod',
+        'preprodCdpV2',
+        'prodCdpV2',
+        'onlyStageAndPreprod',
+        'regres',
+        'debug',
+        'map2D',
+        'mapСD',
+        'mkaopugd',
+        'mkapmii',
+        'mkasdprv',
+        'rayon',
+        'mrgp',
+        'oasi',
+        'ossigmip',
+        'ugd',
+        'swagger',
+        'mydistrict',
+        'lcs',
+        'miss'
+]
 
-tasks.register('stage', Test) {
+testTags.each { tagName ->
+    tasks.register(tagName, Test) {
+        useJUnitPlatform {
+            includeTags tagName
+        }
+    }
+}
+
+
+/*tasks.register('stage', Test) {
     useJUnitPlatform {
         includeTags 'stage'
     }
@@ -161,8 +231,9 @@ task mapСD(type: Test) {
     useJUnitPlatform {
         includeTags 'mapСD'
     }
-}
+}*/
 
+/*
 task mkaopugd(type: Test) {
     useJUnitPlatform {
         includeTags 'mkaopugd'
@@ -225,4 +296,4 @@ task miss(type: Test) {
     useJUnitPlatform {
         includeTags 'miss'
     }
-}
+}*/

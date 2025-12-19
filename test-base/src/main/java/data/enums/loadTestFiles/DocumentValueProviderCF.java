@@ -34,6 +34,7 @@ public class DocumentValueProviderCF {
         preprodCdpV2Values.put("MODEL_DICTIONARY_SHABLON", "filesForTests/constructor_form/objectShablon/base-dictionary.json");
         preprodCdpV2Values.put("MODEL_DICTIONARY_SHABLON_ADD_ATTRIBUTES", "filesForTests/constructor_form/preprod/base-dictionary-attributes.json");
         preprodCdpV2Values.put("MODEL_REPORT_SHABLON", "filesForTests/constructor_form/preprod/modelObjectReport.json");
+        preprodCdpV2Values.put("MODEL_REPORT_SHABLON_FROM_FILTER", "filesForTests/constructor_form/preprod/report/report_filter.json");
         preprodCdpV2Values.put("MODEL_DICTIONARY_SHABLON_ATTRIBUTE", "filesForTests/constructor_form/objectShablon/modeObjectDictionaryAttribute.json");
         preprodCdpV2Values.put("MODEL_FORM_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectForm.json");
         preprodCdpV2Values.put("MODEL_FORM_ADD_SOURCE", "filesForTests/constructor_form/preprod/addSource.json");
@@ -58,6 +59,7 @@ public class DocumentValueProviderCF {
         prodCdpV2Values.put("MODEL_DICTIONARY_SHABLON_ATTRIBUTE", "filesForTests/constructor_form/objectShablon/modeObjectDictionaryAttribute.json");
         prodCdpV2Values.put("MODEL_FORM_SHABLON", "filesForTests/constructor_form/objectShablon/modelObjectForm.json");
         prodCdpV2Values.put("MODEL_REPORT_SHABLON", "filesForTests/constructor_form/prod/modelObjectReport.json");
+        prodCdpV2Values.put("MODEL_REPORT_SHABLON_FROM_FILTER", "filesForTests/constructor_form/preprod/report/report_filter.json");
         prodCdpV2Values.put("MODEL_FORM_ADD_SOURCE", "filesForTests/constructor_form/prod/addSource.json");
         prodCdpV2Values.put("MODEL_EXTERNAL_DICTIONARY_SHABLON", "filesForTests/constructor_form/prod/external_dictionary_base_shablon.json");
         prodCdpV2Values.put("ATTRIBUTE_SHABLON", "filesForTests/constructor_form/objectShablon/attributeShablon.json");
