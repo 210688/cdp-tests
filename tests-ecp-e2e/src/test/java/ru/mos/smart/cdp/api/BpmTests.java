@@ -243,11 +243,10 @@ public class BpmTests {
     @AllureId("23858")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform"), @Tag("defect")})
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить ключи форм пользовательских задач БП по идентификатору")
     @Description("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору")
-    void getKeysfBpUserTaskFormsById() throws IOException {
+    void getKeysBpUserTaskFormsById() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
         Response response = BpmApiSteps.getKeysfBpUserTaskFormsById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
         checkJsonEquality("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору",
