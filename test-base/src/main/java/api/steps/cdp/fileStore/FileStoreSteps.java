@@ -2,6 +2,7 @@ package api.steps.cdp.fileStore;
 
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import models.cdp.erknm.ErknmData;
 import models.cdp.eventmanager.EventmanagerCrud;
 import models.cdp.filestore.*;
 import models.cdp.filestore.fileAttrs.DeltaFileAttrs;
@@ -1178,6 +1179,44 @@ public class FileStoreSteps {
             checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedPath(actualDocumentSend, expectedSubscriptionPathTypeCodeSend);
             checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(actualDocumentSend, expectedSubscriptionNameTypeCodeSend);
             checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedDescription(actualDocumentSend, expectedSubscriptionDescriptionTypeCodeSend);
+        });
+    }
+
+    public static Response deleteFolderInTheFilestore(String id, String systemCode, int httpStatusCode) {
+        return step("Удалить папку в filestore", () -> {
+            String url = format("%s/%s?errorIfNotEmpty=true&systemCode=%s", FILESTORE_V2_FOLDER_REMOVE_FOLDER.getUrl(), id,  systemCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static ErknmData deleteAgainFolderInTheFilestore(String id, String systemCode, int httpStatusCode) {
+        return step("Удалить повторно папку в filestore", () -> {
+            String url = format("%s/%s?errorIfNotEmpty=true&systemCode=%s", FILESTORE_V2_FOLDER_REMOVE_FOLDER.getUrl(), id,  systemCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheFolderIsActuallyBeingDeleted(ErknmData errorMessage, String expectedErrorUserMessage,
+                                                                 String eventId) {
+        step("Проверить, что действительно удаляется папка" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = String.format(expectedErrorUserMessage, eventId).trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

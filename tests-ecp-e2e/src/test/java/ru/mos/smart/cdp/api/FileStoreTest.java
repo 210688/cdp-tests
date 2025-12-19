@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.filestore.*;
 import models.cdp.filestore.fileAttrs.FileAttrsResponse;
 import models.cdp.filestore.fileInfo.FilesInfoListResponse;
@@ -36,6 +37,7 @@ import static java.util.Collections.singletonList;
 import static org.apache.http.HttpStatus.*;
 import static org.awaitility.Awaitility.await;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessageApi.DELETE_FOLDER_FILESTORE;
 import static utils.FileUtils.readStringFromFile;
 import static utils.RandomUtils.*;
 import static utils.SoftAssertUtils.assertAll;
@@ -832,8 +834,12 @@ public class FileStoreTest {
     void createFolderInTheFilestore() {
         FolderResponse actualDocumentSend = FileStoreSteps.createFolderInTheFilestore("AUTOTEST", SC_OK);
         FileStoreSteps.verifyThatFolderIsCreatedInTheFilestore(actualDocumentSend,
-                getDocumentValue("FILESTORE_PATH"),"поменять на название папки английское название",
+                getDocumentValue("FILESTORE_PATH"), "поменять на название папки английское название",
                 "Описание папки");
+        String eventId = actualDocumentSend.getId();
+        FileStoreSteps.deleteFolderInTheFilestore(eventId, "AUTOTEST", SC_NO_CONTENT);
+        ErknmData errorMessage = FileStoreSteps.deleteAgainFolderInTheFilestore(eventId, "AUTOTEST", SC_NOT_FOUND);
+        FileStoreSteps.verifyThatTheFolderIsActuallyBeingDeleted(errorMessage, DELETE_FOLDER_FILESTORE.content, eventId);
     }
 }
 
