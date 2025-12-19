@@ -830,7 +830,10 @@ public class FileStoreTest {
     @DisplayName("Создать папку в filestore")
     @Description("Проверить, что создаётся папка в filestore")
     void createFolderInTheFilestore() {
-
+        FolderResponse actualDocumentSend = FileStoreSteps.createFolderInTheFilestore("AUTOTEST", SC_OK);
+        FileStoreSteps.verifyThatFolderIsCreatedInTheFilestore(actualDocumentSend,
+                getDocumentValue("FILESTORE_PATH"),"поменять на название папки английское название",
+                "Описание папки");
     }
 }
 
