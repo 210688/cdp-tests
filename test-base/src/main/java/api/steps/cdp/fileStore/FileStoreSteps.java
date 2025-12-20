@@ -1220,16 +1220,16 @@ public class FileStoreSteps {
         });
     }
 
-    public static Documents createSignatureInTheFilestore(String fileId, String systemCode, int httpStatusCode) {
-        return step("Создать подпись в filestore", () -> {
-            String url = format("%s/%s?enhance=true&systemCode=%s", FILESTORE_V2_SIGN_ADD.getUrl(), fileId, systemCode);
+    public static SignAttrResponseItem deleteOneFilesEp(String fileid, String sign, String systemCode, int httpStatusCode) {
+        return step("Удалить одну ЭП файла", () -> {
+            String url = format("%s/%s/%s?systemCode=/%s", FILESTORE_V2_SIGN_DELETE.getUrl(), sign, fileid, systemCode);
             Response response = givenServiceUser()
-                    .post(url)
+                    .delete(url)
                     .then()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(Documents.class);
+            return response.as(SignAttrResponseItem.class);
         });
     }
 }

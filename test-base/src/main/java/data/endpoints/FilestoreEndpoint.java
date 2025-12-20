@@ -15,6 +15,7 @@ public enum FilestoreEndpoint {
     FILESTORE_V2_FOLDER_CREATE("filestore/v2/folder/createFolder"),
     FILESTORE_V2_SIGN_ADD("filestore/v2/sign/add/"),
     FILESTORE_V2_FOLDER_REMOVE_FOLDER("filestore/v2/folder/removeFolder/"),
+    FILESTORE_V2_SIGN_DELETE("filestore/v2/sign/delete/"),
     FILESTORE_V2_FOLDER_RENAME_FOLDER("filestore/v2/folder/renameFolder/"),
     FILESTORE_V1_ZIP_ZIP_PROCESS("filestore/v1/zip/zip/process/"),
     FILESTORE_V2_FOLDER_FOLDER_CONTENT("filestore/v2/folder/folderContent"),

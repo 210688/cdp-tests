@@ -10,6 +10,7 @@ import models.cdp.filestore.*;
 import models.cdp.filestore.fileAttrs.FileAttrsResponse;
 import models.cdp.filestore.fileInfo.FilesInfoListResponse;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
+import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
 import models.cdp.zip.ZipRequest;
 import models.cdp.zip.ZipRequest.ZipDestination;
 import org.junit.jupiter.api.*;
@@ -47,6 +48,7 @@ import static utils.SoftAssertUtils.assertAll;
 @Feature("CDP")
 @Story("FILESTORE")
 public class FileStoreTest {
+    final String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/12.sig";
     private static final Logger logger = LoggerFactory.getLogger(FileStoreTest.class);
     private static final String SYSTEM_CODE = "AUTOTEST";
     private static final int LENGTH = 5;
@@ -850,8 +852,11 @@ public class FileStoreTest {
     @DisplayName("Создать подпись в filestore")
     @Description("Проверить, что создаётся подпись в filestore")
     void createSignatureInTheFilestore() {
-        Documents actualDocumentSend = FileStoreSteps.createSignatureInTheFilestore(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
-                "AUTOTEST", SC_OK);
+        File signature = new File(SIGN_PATH);
+        FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("CREATE_SIGN_FILE"), SYSTEM_CODE);
+        SignAttrResponseItem actualResponse = createSign(fileSignInfo, signature, SC_OK);
+        String eventId = actualResponse.getId();
+        FileStoreSteps.deleteOneFilesEp(eventId, getDocumentValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_OK);
     }
 }
 
