@@ -21,7 +21,6 @@ import utils.FileDownloadManager;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 import static api.steps.cdp.fileStore.CheckFilesAttributes.checkAttributesFileInFolder;
 import static api.steps.cdp.fileStore.CheckFilesAttributes.checkFileNames;
@@ -36,7 +35,6 @@ import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static java.util.Collections.singletonList;
 import static org.apache.http.HttpStatus.*;
-import static org.awaitility.Awaitility.await;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessageApi.DELETE_FOLDER_FILESTORE;
 import static utils.FileUtils.readStringFromFile;
@@ -856,7 +854,7 @@ public class FileStoreTest {
         FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("CREATE_SIGN_FILE"), SYSTEM_CODE);
         SignAttrResponseItem actualResponse = createSign(fileSignInfo, signature, SC_OK);
         String eventId = actualResponse.getId();
-        FileStoreSteps.deleteOneFilesEp(eventId, getDocumentValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_OK);
+        FileStoreSteps.deleteOneFilesEp(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_OK);
     }
 }
 
