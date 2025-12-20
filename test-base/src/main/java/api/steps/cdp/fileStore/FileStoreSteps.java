@@ -1222,14 +1222,12 @@ public class FileStoreSteps {
 
     public static SignAttrResponseItem deleteOneFilesEp(String fileId, String signId, String systemCode, int httpStatusCode) {
         return step("Удалить одну ЭП файла", () -> {
-            String url = format("%s/%s/%s?systemCode=%s", FILESTORE_V2_SIGN_DELETE.getUrl(), fileId, signId, systemCode);
-            System.out.println("Delete URL: " + url);
+            String url = format("%s/%s/%s?systemCode=%s", FILESTORE_V2_SIGN_DELETE.getUrl(), signId, fileId, systemCode);
             Response response = givenServiceUser()
                     .delete(url)
                     .then()
                     .extract()
                     .response();
-            System.out.println("Response body: " + response.asString());
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(SignAttrResponseItem.class);
         });

@@ -853,7 +853,7 @@ public class FileStoreTest {
         File signature = new File(SIGN_PATH);
         FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("CREATE_SIGN_FILE"), SYSTEM_CODE);
         SignAttrResponseItem actualResponse = createSign(fileSignInfo, signature, SC_OK);
-        String eventId = actualResponse.getId();
+        String eventId = actualResponse.getVersionSeriesId();
         FileStoreSteps.deleteOneFilesEp(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_OK);
     }
 }
