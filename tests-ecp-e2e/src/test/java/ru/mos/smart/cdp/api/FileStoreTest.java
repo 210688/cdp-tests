@@ -841,6 +841,18 @@ public class FileStoreTest {
         ErknmData errorMessage = FileStoreSteps.deleteAgainFolderInTheFilestore(eventId, "AUTOTEST", SC_NOT_FOUND);
         FileStoreSteps.verifyThatTheFolderIsActuallyBeingDeleted(errorMessage, DELETE_FOLDER_FILESTORE.content, eventId);
     }
+
+    @Test
+    @AllureId("24320")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Создать подпись в filestore")
+    @Description("Проверить, что создаётся подпись в filestore")
+    void createSignatureInTheFilestore() {
+        Documents actualDocumentSend = FileStoreSteps.createSignatureInTheFilestore(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
+                "AUTOTEST", SC_OK);
+    }
 }
 
 

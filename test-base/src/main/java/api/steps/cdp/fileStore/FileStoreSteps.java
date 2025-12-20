@@ -1219,5 +1219,18 @@ public class FileStoreSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static Documents createSignatureInTheFilestore(String fileId, String systemCode, int httpStatusCode) {
+        return step("Создать подпись в filestore", () -> {
+            String url = format("%s/%s?enhance=true&systemCode=%s", FILESTORE_V2_SIGN_ADD.getUrl(), fileId, systemCode);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(Documents.class);
+        });
+    }
 }
 
