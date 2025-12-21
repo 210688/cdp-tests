@@ -1047,7 +1047,8 @@ public class MdmTests {
     @DisplayName("Получить текущую дата в основной ТЗ системы")
     @Description("Проверить, что получаем текущую дата в основной ТЗ системы")
     void getTheCurrentDateInTheMainSystemSpecification() {
-        UsersCountApiSteps.getTheCurrentDateInTheMainSystemSpecification(SC_OK);
+        Response response = UsersCountApiSteps.getTheCurrentDateInTheMainSystemSpecification(SC_OK);
+        UsersCountApiSteps.verifyThatWeReceiveTheNextDayDate(response);
     }
 }
 

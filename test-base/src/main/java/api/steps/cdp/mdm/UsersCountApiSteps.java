@@ -8,7 +8,10 @@ import models.cdp.erknm.ErknmData;
 import models.cdp.filestore.FilestoreData;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
+import org.assertj.core.api.Assertions;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 
@@ -1137,12 +1140,29 @@ public class UsersCountApiSteps {
         return step("Получить текущую дата в основной ТЗ системы", () -> {
             String url = String.format("%s", MDM_API_V1_NOW_LOCAL_DATE.getUrl());
             Response response = givenAuthUser()
-                    .post(url)
+                    .get(url)
                     .then()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static void verifyThatWeReceiveTheNextDayDate(Response response) {
+        step("Проверить, что получаем текущую дату", () -> {
+            Assertions.assertThat(response)
+                    .as("В ответе должно приходить значение даты")
+                    .isNotNull();
+            String responseBody = response.asString();
+            Assertions.assertThat(responseBody)
+                    .as("Дата должна быть в формате yyyy-MM-dd")
+                    .matches("\\d{4}-\\d{2}-\\d{2}");
+            LocalDate expectedDate = LocalDate.now();
+            LocalDate actualDate = LocalDate.parse(responseBody, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            Assertions.assertThat(actualDate)
+                    .as("Дата должна быть текущей")
+                    .isEqualTo(expectedDate);
         });
     }
 }
