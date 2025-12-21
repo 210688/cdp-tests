@@ -23,7 +23,7 @@ public enum ErrorMessageApi {
             " Решение о проверке., Ошибка получения документа Решение о проверке., Документ не найден."),
     DELETE_DOCUMENT_BTI("Справочник улиц: внутренняя ошибка сервера"),
     DELETE_FOLDER_FILESTORE("Удалить папку: ресурс не найден, Папка не найдена %s"),
-    DELETE_SIGN_FILE("File does not have given signature");
+    DELETE_SIGN_FILE("File does not have a signature");
 
 
     public final String content;
