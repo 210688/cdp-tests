@@ -857,7 +857,7 @@ public class FileStoreTest {
         String eventId = actualResponse.getVersionSeriesId();
         FileStoreSteps.deleteOneFilesEp(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_OK);
         ErknmData errorMessage = FileStoreSteps.checkOneFilesEps(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_NOT_FOUND);
-        FileStoreSteps.checkThatTheFileDoesNotHaveTheSpecifiedSignature(errorMessage, DELETE_SIGN_FILE.content);
+        FileStoreSteps.checkThatTheFileDoesNotHaveTheSpecifiedSignature(errorMessage, getDocumentValue("DELETE_SIGN_FILE"));
     }
 }
 

@@ -565,6 +565,7 @@ public class DocumentValueProvider {
         stageValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "235a237d-04f2-441e-b0bd-53e48549e631");
         stageValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
         stageValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (stage)/поменять на название папки английское название");
+        stageValues.put("DELETE_SIGN_FILE", "File does not have a signature");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1111,6 +1112,7 @@ public class DocumentValueProvider {
         preProdValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "54de5140-9d80-4b64-90b9-c82211a1d8f6");
         preProdValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
         preProdValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (predprod)/поменять на название папки английское название");
+        preProdValues.put("DELETE_SIGN_FILE", "File does not have a signature");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1612,6 +1614,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/prod/response.json");
         prodValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
         prodValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (prod)/поменять на название папки английское название");
+        prodValues.put("DELETE_SIGN_FILE", "File does not have given signature");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
