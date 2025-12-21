@@ -1132,6 +1132,19 @@ public class UsersCountApiSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static Response getTheCurrentDateInTheMainSystemSpecification(int httpStatusCode) {
+        return step("Получить текущую дата в основной ТЗ системы", () -> {
+            String url = String.format("%s", MDM_API_V1_NOW_LOCAL_DATE.getUrl());
+            Response response = givenAuthUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

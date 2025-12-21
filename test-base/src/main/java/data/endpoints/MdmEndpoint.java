@@ -85,6 +85,7 @@ public enum MdmEndpoint {
     MDM_API_V1_NSI_DICT_META_EXISTS("app/sys/mdm/api/v1/nsi/dict/meta/exists"),
     MDM_API_V1_BTI_FIND("app/sys/mdm/api/v1/bti/find"),
     MDM_API_V1_BTI_CREATE("app/sys/mdm/api/v1/bti/create"),
+    MDM_API_V1_NOW_LOCAL_DATE("app/sys/mdm/api/v1/now/localDate"),
     MDM_API_V1_BTI_DELETE("app/sys/mdm/api/v1/bti/delete"),
     MDM_API_V1_NSI_DICT("app/sys/mdm/api/v1/nsi/dict/"),
     MDM_API_V1_BUSINESS_CALENDAR_WORK_OR_CALENDAR("app/sys/mdm/api/v1/businessCalendar/workOrCalendarDateEnd/");

@@ -1037,6 +1037,18 @@ public class MdmTests {
         ErknmData errorMessage = UsersCountApiSteps.deleteAgainStreetDirectory(eventId, SC_INTERNAL_SERVER_ERROR);
         UsersCountApiSteps.checkThatTheDocumentIsDeletedForStreetDirectories(errorMessage, DELETE_DOCUMENT_BTI.content);
     }
+
+    @Test
+    @AllureId("23994")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("prod")})
+    @DisplayName("Получить текущую дата в основной ТЗ системы")
+    @Description("Проверить, что получаем текущую дата в основной ТЗ системы")
+    void getTheCurrentDateInTheMainSystemSpecification() {
+        UsersCountApiSteps.getTheCurrentDateInTheMainSystemSpecification(SC_OK);
+    }
 }
 
 
