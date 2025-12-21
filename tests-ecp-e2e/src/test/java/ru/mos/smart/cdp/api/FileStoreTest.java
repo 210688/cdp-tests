@@ -855,6 +855,7 @@ public class FileStoreTest {
         SignAttrResponseItem actualResponse = createSign(fileSignInfo, signature, SC_OK);
         String eventId = actualResponse.getVersionSeriesId();
         FileStoreSteps.deleteOneFilesEp(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_OK);
+        FileStoreSteps.checkOneFilesEp(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_NOT_FOUND);
     }
 }
 
