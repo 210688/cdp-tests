@@ -6,6 +6,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.etp.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -18,10 +19,10 @@ import java.util.List;
 
 import static api.steps.cdp.etp.EtpSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
-import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.ErrorMessage.ERKNM_ERROR;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_STATUS_FOR_PGU;
 import static utils.FileUtils.readStringFromFile;
 import static utils.RandomUtils.randomUUIDGenerator;
 
@@ -256,18 +257,42 @@ public class EtpTests {
                 getDocumentValue("ETP_CRUD_FETCH_PAGESIZE_ID"));
 
     }
-        @Test
-        @AllureId("24111")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
-        @DisplayName("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
-        @Description("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
-        void getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61 () {
-            Response response = EtpSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61("STATUS-FOR-PGU-V61", SC_OK);
-            EtpSteps.checkTheNumberOfDocumentsOfTheSpecifiedType(response);
-        }
+
+    @Test
+    @AllureId("24111")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @DisplayName("Получить количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61() {
+        Response response = EtpSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeStatusForPguV61("STATUS-FOR-PGU-V61", SC_OK);
+        EtpSteps.checkTheNumberOfDocumentsOfTheSpecifiedType(response);
     }
+
+    @Test
+    @Comment("Нельзя создвать документы на проде для etp")
+    @OnPreprodAndStageOnly
+    @AllureId("24079")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"), @Tag("positive"),})
+    @Tag("onPreprodAndStageOnly")
+    @DisplayName("Создать документ заданного типа \"STATUS-FOR-PGU-V61\"")
+    @Description("Проверить, что создаётся документ заданного типа \"STATUS-FOR-PGU-V61\"")
+    void createDocumentOfTheSpecifiedTypeStatusForPguV61() {
+        EtpStatusForPguRoot actualDocumentSend = EtpSteps.createDocumentOfTheSpecifiedTypeStatusForPguV61
+                ("STATUS-FOR-PGU-V61", SC_OK);
+        EtpSteps.verifyThatDocumentOfTheSpecifiedTypeStatusForPguV61IsBeingCreated(actualDocumentSend,
+                "VERSION_6_1", getDocumentValue("ETP_CRUD_SERVICE"), getDocumentValue("ETP_CRUD_STATUS_CODE"));
+        String eventId = actualDocumentSend.getId();
+        EtpStatusForPguRoot documentDelete = EtpSteps.deleteDocumentOfTheSpecifiedTypeStatusForPguV61(eventId, "STATUS-FOR-PGU-V61", SC_OK);
+        EtpSteps.verifyThatDocumentOfTheSpecifiedTypeStatusForPguV61IsBeingDelete(documentDelete,
+                "VERSION_6_1", getDocumentValue("ETP_CRUD_SERVICE"), getDocumentValue("ETP_CRUD_STATUS_CODE"));
+        ErknmData errorMessage = EtpSteps.deleteAgainDocumentOfTheSpecifiedTypeStatusForPguV61(eventId, "STATUS-FOR-PGU-V61", SC_NOT_FOUND);
+        EtpSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeStatusForPguV61(errorMessage, DELETE_DOCUMENT_STATUS_FOR_PGU.content);
+    }
+}
 
 
 
