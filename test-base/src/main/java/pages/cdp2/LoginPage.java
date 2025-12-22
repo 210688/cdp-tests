@@ -16,6 +16,7 @@ public class LoginPage {
             header = $(".system-name"),
             submitButton = $("#bind"),
             pageTitle = $(".page-title"),
+            newPageTitle = $("h2.system-header__h1"),
             loginInput = $("#login"),
             passwordInput = $("#password");
 
@@ -37,6 +38,11 @@ public class LoginPage {
         pageTitle.shouldHave(text("Вход в Единую Цифровую Платформу")); //после правки страницы со стороны дита строку заменить на pageTitle.shouldHave(text("Вход в Единую Цифровую Платформу 2.0"));
     }
 */
+
+    @Step("Проверить доступность страницы авторизации 'Вход в Единую Цифровую Платформу 2.0' ")
+    public static void checkNewAuthorizationPageSudir() {
+        newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"));
+    }
 
     @Step("Проверить доступность кнопки 'Войти' на странице 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkButtonEnter() {
@@ -65,7 +71,7 @@ public class LoginPage {
     public void authorizationInGovernmentEmployee(String login, String password) {
         step("Авторизоваться как государственный служащий в систему 'Единая Цифровая Платформа 2.0' : ", () -> {
             loginSudir();
-            checkAuthorizationPageSudir();
+            checkNewAuthorizationPageSudir();
             checkButtonEnter();
             enterLogin(login);
             enterPassword(password);
