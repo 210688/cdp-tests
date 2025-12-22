@@ -18,6 +18,8 @@ public enum OrgProfileEndpoint {
     ORGPROFILE_LOG_DOC_ID("app/sys/orgprofile/log/"),
     ORGPROFILE_LOG_DOC_ID_ALL_TYPES("app/sys/orgprofile/log/"),
     ORGPROFILE_CRUD_FETCH("app/sys/orgprofile/crud/fetch/"),
+    ORGPROFILE_CRUD_CREATE("app/sys/orgprofile/crud/create/"),
+    ORGPROFILE_CRUD_DELETE("app/sys/orgprofile/crud/delete/"),
     ORGPROFILE_CRUD_FETCH_ID("/app/sys/orgprofile/crud/fetch/"),
     ORGPROFILE_CRUD_COUNT("/app/sys/orgprofile/crud/count/"),
     ORGPROFILE_LOG_ROW("/app/sys/orgprofile/log/row/"),

@@ -4,15 +4,20 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.http.Method;
 import io.restassured.response.Response;
+import models.cdp.access.AccessFolderRequestRoot;
 import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
+import models.cdp.erknm.ErknmData;
+import models.cdp.etp.EtpStatusForPguRoot;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.List;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.AccessEndpoint.*;
+import static data.endpoints.EtpEndpoint.ETP_CRUD_CREATE;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -366,6 +371,95 @@ public class AccessSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static AccessFolderRequestRoot createDocumentOfTheSpecifiedTypeRequest(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"REQUEST\"", () -> {
+            String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AccessFolderRequestRoot.class);
+        });
+    }
+
+    public static void checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCode(AccessFolderRequestRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode) {
+        step("Проверить, что создаётся code документа заданного типа" + expectedSubscriptionTypeCodeSendCode, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getRequest().getStatus().getCode();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendCode, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendCode);
+        });
+    }
+
+    public static void checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(AccessFolderRequestRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendName) {
+        step("Проверить, что создаётся name документа заданного типа" + expectedSubscriptionTypeCodeSendName, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getRequest().getStatus().getName();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendName, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendName);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingCreated(AccessFolderRequestRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode, String expectedSubscriptionTypeCodeSendName) {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\"", () -> {
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCode(actualDocumentSend, expectedSubscriptionTypeCodeSendCode);
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(actualDocumentSend, expectedSubscriptionTypeCodeSendName);
+        });
+    }
+
+    public static AccessFolderRequestRoot deleteDocumentOfTheSpecifiedTypeRequest(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"REQUEST\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AccessFolderRequestRoot.class);
+        });
+    }
+    public static void verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDelete(AccessFolderRequestRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode, String expectedSubscriptionTypeCodeSendName) {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\"", () -> {
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCode(actualDocumentSend, expectedSubscriptionTypeCodeSendCode);
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(actualDocumentSend, expectedSubscriptionTypeCodeSendName);
+        });
+    }
+
+    public static ErknmData deleteAgainDocumentOfTheSpecifiedTypeRequest(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить повторно документ заданного типа \"REQUEST\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"REQUEST\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

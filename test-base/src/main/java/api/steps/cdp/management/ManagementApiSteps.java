@@ -1,7 +1,11 @@
 package api.steps.cdp.management;
 
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
+import models.cdp.management.AccessRoot;
 import models.cdp.management.ManagementAttribute;
+
+import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.ManagementEndpoint.*;
@@ -113,6 +117,108 @@ public class ManagementApiSteps {
             assertThat(actualValue)
                     .as("В ответе должен приходить id папки для указанного документа")
                     .isEqualTo(expectedValue);
+        });
+    }
+
+    public static AccessRoot createDocumentWithTheAccessType(int httpStatusCode) {
+        return step("Создать документ с типом \"ACCESS\"", () -> {
+            String url = String.format("%s/", MANAGEMENT_API_DOCUMENT_ACCESS_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AccessRoot.class);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCode(AccessRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode) {
+        step("Проверить, что создаётся code документа заданного типа" + expectedSubscriptionTypeCodeSendCode, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAccess().getStatus().getCode();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendCode, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendCode);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(AccessRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendName) {
+        step("Проверить, что создаётся name документа заданного типа" + expectedSubscriptionTypeCodeSendName, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAccess().getStatus().getName();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendName, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendName);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedColor(AccessRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendColor) {
+        step("Проверить, что создаётся color документа заданного типа" + expectedSubscriptionTypeCodeSendColor, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAccess().getStatus().getColor();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendColor, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendColor);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheAccessTypeIsBeingCreated(AccessRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode, String expectedSubscriptionTypeCodeSendName, String expectedSubscriptionTypeCodeSendColor) {
+        step("Проверить, что получаем документ с типом \"ACCESS\"", () -> {
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCode(actualDocumentSend, expectedSubscriptionTypeCodeSendCode);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(actualDocumentSend, expectedSubscriptionTypeCodeSendName);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedColor(actualDocumentSend, expectedSubscriptionTypeCodeSendColor);
+        });
+    }
+
+    public static AccessRoot deleteFolderForTheSpecifiedDocumentInAccess(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ с типом \"ACCESS\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", MANAGEMENT_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AccessRoot.class);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheAccessTypeIsBeingDelete(AccessRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendCode, String expectedSubscriptionTypeCodeSendName, String expectedSubscriptionTypeCodeSendColor) {
+        step("Проверить, что удаляется документ с типом \"ACCESS\"", () -> {
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedCode(actualDocumentSend, expectedSubscriptionTypeCodeSendCode);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(actualDocumentSend, expectedSubscriptionTypeCodeSendName);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedColor(actualDocumentSend, expectedSubscriptionTypeCodeSendColor);
+        });
+    }
+
+    public static ErknmData deleteAgainFolderForTheSpecifiedDocumentInAccess(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить  повторно документ с типом \"ACCESS\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", MANAGEMENT_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeAccess(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"ACCESS\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

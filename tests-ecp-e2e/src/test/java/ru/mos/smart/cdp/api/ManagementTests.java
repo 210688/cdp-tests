@@ -1,9 +1,13 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.management.ManagementApiSteps;
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
+import models.cdp.management.AccessRoot;
 import models.cdp.management.ManagementAttribute;
 import models.cdp.management.ManagementDocument;
 import org.junit.jupiter.api.DisplayName;
@@ -15,8 +19,10 @@ import java.io.IOException;
 
 import static api.steps.cdp.management.ManagementApiSteps.updateDocumentDataOfAGivenTypeViaPartialLdap;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_ACCESS;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -124,6 +130,28 @@ public class ManagementTests {
         String expectedResponse = getDocumentValue("MANAGEMENT_API_ACCESS_CREATE_FOLDER_ID");
         Response response = ManagementApiSteps.createFolderForTheSpecifiedDocumentInManagement(getDocumentValue("MANAGEMENT_CRUD_UODATE_ID"), SC_OK);
         ManagementApiSteps.verifyThatWeReceiveTheFolderIdForTheSpecifiedDocumentInManagement(response, expectedResponse);
+    }
+
+    @Test
+    @OnPreprodAndStageOnly
+    @Comment("Нельзя создавать документы на проде для management")
+    @AllureId("25354")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ с типом \"ACCESS\"")
+    @Description("Проверить, что получаем документ с типом \"ACCESS\"")
+    void createDocumentWithTheAccessType() {
+        AccessRoot actualDocumentSend = ManagementApiSteps.createDocumentWithTheAccessType(SC_OK);
+        ManagementApiSteps.verifyThatDocumentOfTheAccessTypeIsBeingCreated(actualDocumentSend, "new",
+                "Заявка подана", "primary");
+        String eventId = actualDocumentSend.getId();
+        AccessRoot documentDelete = ManagementApiSteps.deleteFolderForTheSpecifiedDocumentInAccess(eventId, "ACCESS", SC_OK);
+        ManagementApiSteps.verifyThatDocumentOfTheAccessTypeIsBeingDelete(documentDelete, "new",
+                "Заявка подана", "primary");
+        ErknmData errorMessage = ManagementApiSteps.deleteAgainFolderForTheSpecifiedDocumentInAccess(eventId, "ACCESS", SC_NOT_FOUND);
+        ManagementApiSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeAccess(errorMessage, DELETE_DOCUMENT_ACCESS.content);
     }
 }
 
