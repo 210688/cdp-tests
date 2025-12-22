@@ -2,14 +2,13 @@ package helpers.junit;
 
 import helpers.junit.annotations.CleanupDictionaryAfter;
 import org.junit.jupiter.api.extension.*;
-import org.junit.jupiter.api.extension.ExtensionContext.Namespace;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Method;
 
 import static data.enums.ConstructorFormEnvironmentIds.getId;
-import static steps.constructor_form.DictionarySteps.deleteAllElements;
+import static api.steps.constructor_form.DictionarySteps.deleteAllElements;
 
 public class FormCleanupExtension implements ParameterResolver, AfterTestExecutionCallback {
 

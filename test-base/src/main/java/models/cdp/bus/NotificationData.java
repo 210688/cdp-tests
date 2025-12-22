@@ -1,8 +1,9 @@
 package models.cdp.bus;
 
 import lombok.Getter;
+import utils.RandomUtils;
 
-import static utils.RandomUtils.getRandomInt;
+import static utils.RandomUtils.randomDigits;
 
 
 @Getter
@@ -20,7 +21,7 @@ public class NotificationData {
 
     public NotificationData() {
         this.name = "ОАТИ";
-        this.id = getRandomInt(32);
+        this.id = RandomUtils.randomDigits(32);
         this.code = "UGD_NotificationOATI_newStatus";
         this.link = "/ugd/oati/#/app/oati/notification/view/2a8fd173-1bff-4ed7-94b2-7b8523a5ee0f";
         this.groups = null;

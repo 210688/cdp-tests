@@ -1,6 +1,9 @@
 import api.steps.constructor_form.FormRegistry;
+import api.steps.constructor_form.ObjectSteps;
 import helpers.constructorForm.DataFactory;
 import helpers.constructorForm.ModelHelperr;
+import helpers.constructorForm.ObjectDtoFactory;
+import helpers.constructorForm.ObjectType;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -17,23 +20,45 @@ import utils.FileDownloadManager;
 
 import java.util.List;
 
+import static api.steps.constructor_form.DictionaryRowsSteps.deleteRow;
+import static api.steps.constructor_form.DictionarySteps.addElement;
+import static api.steps.constructor_form.DictionarySteps.getElements;
 import static api.steps.constructor_form.ObjectSteps.createObject;
+import static api.steps.constructor_form.PivotInstanceSteps.getPivotInstanceId;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ModelHelperr.*;
-import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
+import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
-import static steps.constructor_form.DictionaryRowsSteps.deleteRow;
-import static steps.constructor_form.DictionarySteps.*;
-import static steps.constructor_form.PivotInstanceSteps.getPivotInstanceId;
 
 @DeleteObjectFromCreate
 public class CreateDictionaryTests {
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("История изменений / Добавление атрибута")
+    @AllureId("32691")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Создать справочник")
+    @Description("Проверить, что создается справочник с тестовыми данными")
+    void checkCreateDictionaryTest() {
+        ObjectDto createdDto = createObject(DICTIONARY, d -> d
+                .setObjectType("Dictionary")
+                .setCode("dictionary_autotest")
+                .setName("Справочник в рамках автотеста")
+                .setAuthor("autotest")
+                .setParentId(2729)
+        );
+    }
 
     @Test
     @Epic("SMART")
@@ -68,17 +93,6 @@ public class CreateDictionaryTests {
                 2
         );
     }
-
-/*        FormSetupResult dictionary =
-                ModelHelperr.setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
-        int dictionaryId = dictionary.getDictionaryId();
-        DictionaryModel model = dictionary.getDictionaryModel();
-
-        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
-        DictionaryModel listElementDictionary = getDictionaryElements(String.valueOf(dictionaryId), 200);
-
-        checkDictionaryContents(listElementDictionary, List.of("Тестовый элемент для проверки заполнения 1",
-                "Тестовый элемент для проверки заполнения 2"), 2);*/
 
     @Test
     @Epic("SMART")

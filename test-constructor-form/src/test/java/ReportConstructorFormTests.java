@@ -14,21 +14,21 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import steps.ShablonObjectSteps;
-import steps.constructor_form.PivotInstanceSteps;
+import api.steps.constructor_form.PivotInstanceSteps;
 
 import java.util.List;
 
 import static helpers.constructorForm.ModelHelper.*;
-import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
-import static helpers.constructorForm.ObjectFactory.ObjectType.FORM_REPORT;
+import static helpers.constructorForm.ObjectType.DICTIONARY;
+import static helpers.constructorForm.ObjectType.FORM_REPORT;
 import static java.lang.String.valueOf;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.FilterService.createModelReportFromFilter;
 import static steps.ReportSteps.addFiltersAnd;
 import static steps.ShablonObjectSteps.createModelReport;
-import static steps.constructor_form.DictionarySteps.addElement;
-import static steps.constructor_form.DictionarySteps.getElements;
+import static api.steps.constructor_form.DictionarySteps.addElement;
+import static api.steps.constructor_form.DictionarySteps.getElements;
 
 @DeleteObjectFromCreate
 public class ReportConstructorFormTests {

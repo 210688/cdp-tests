@@ -11,21 +11,21 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import steps.constructor_form.PivotInstanceSteps;
+import api.steps.constructor_form.PivotInstanceSteps;
 
 import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ModelHelper.*;
-import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
-import static helpers.constructorForm.ObjectFactory.ObjectType.INDICATOR;
+import static helpers.constructorForm.ObjectType.DICTIONARY;
+import static helpers.constructorForm.ObjectType.INDICATOR;
 import static java.lang.String.valueOf;
 import static steps.AssertionService.verifyDataTypes;
 import static steps.AssertionService.verifyVirtualTableAndIndicatorDictionaries;
 import static steps.ConstructorFormSteps.addFillFact;
 import static steps.ConstructorFormSteps.savePivotChanges;
 import static steps.ShablonObjectSteps.createObjectIndicator;
-import static steps.constructor_form.DictionarySteps.addElement;
+import static api.steps.constructor_form.DictionarySteps.addElement;
 
 @DeleteObjectFromCreate
 public class IndicatorConstructorFormTests {

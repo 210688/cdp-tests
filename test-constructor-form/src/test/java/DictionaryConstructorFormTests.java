@@ -18,12 +18,12 @@ import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ModelHelper.*;
-import static helpers.constructorForm.ObjectFactory.ObjectType.*;
+import static helpers.constructorForm.ObjectType.*;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionary;
 import static steps.ShablonObjectSteps.saveModelForm;
-import static steps.constructor_form.DictionarySteps.addElement;
+import static api.steps.constructor_form.DictionarySteps.addElement;
 import static utils.RandomUtils.generateRandomString;
 import static utils.constructorFormUtils.AttributeUtils.BOOLEAN;
 import static utils.constructorFormUtils.AttributeUtils.FILE;

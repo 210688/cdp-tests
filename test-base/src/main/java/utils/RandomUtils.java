@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Pattern;
 
 import static java.lang.String.format;
@@ -69,15 +70,22 @@ public class RandomUtils {
         return result.toString();
     }
 
-    public static String getRandomInt(int length) {
-        String numbers = "0123456789";
-        StringBuilder result = new StringBuilder();
-        while (result.length() < length) {
-            int index = RANDOM.nextInt(numbers.length());
-            result.append(numbers.charAt(index));
+    /**
+     * Возвращаем строку из N цифр, например "047193"
+     */
+    public static String randomDigits(int length) {
+        if (length <= 0) {
+            throw new IllegalArgumentException("длина должна быть > 0");
         }
-        return result.toString();
+
+        StringBuilder sb = new StringBuilder(length);
+
+        for (int i = 0; i < length; i++) {
+            sb.append(ThreadLocalRandom.current().nextInt(10));
+        }
+        return sb.toString();
     }
+
 
     public static String generateRandomString(int length) {
         char[] chars = ALPHANUMERIC_CHARACTERS.toCharArray();
@@ -104,9 +112,9 @@ public class RandomUtils {
                 ", ", ", ", ", ", ". ", ". "};
 
         StringBuilder message = new StringBuilder();
-        int messageLength = getRandomInt(min, max);
+        int messageLength = randomDigits(min, max);
         while (message.length() < messageLength) {
-            int wordIndex = getRandomInt(0, words.length - 1);
+            int wordIndex = randomDigits(0, words.length - 1);
             message.append(words[wordIndex]).append(" ");
         }
 
@@ -120,7 +128,7 @@ public class RandomUtils {
         return readyMessage;
     }
 
-    public static int getRandomInt(int min, int max) {
+    public static int randomDigits(int min, int max) {
         return RANDOM.nextInt((max - min) + 1) + min;
     }
 

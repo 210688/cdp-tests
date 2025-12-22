@@ -1,7 +1,6 @@
 package helpers.constructorForm;
 
 import api.steps.constructor_form.FormRegistry;
-import helpers.constructorForm.ObjectFactory.ObjectType;
 import models.constructorForm.*;
 import models.constructorForm.attributes.Attribute;
 import models.dictionary.DictionaryModel;
@@ -10,7 +9,6 @@ import models.dictionary.Element;
 import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
-import static org.apache.commons.lang3.ObjectUtils.requireNonEmpty;
 import static steps.ShablonObjectSteps.*;
 
 /**
@@ -36,7 +34,8 @@ public class ModelHelperr {
 
     private static final List<TestElementData> DEFAULT_ELEMENTS = List.of(DEFAULT_ELEMENT_1, DEFAULT_ELEMENT_2);
 
-    private ModelHelperr() {}
+    private ModelHelperr() {
+    }
 
     // =========================================================================
     // EXTERNAL DICTIONARY (внешний справочник)
