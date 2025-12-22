@@ -24,7 +24,7 @@ public class FormActionsPage {
             allActionsButton = $(byText("Все возможности")),
             sidebarButtonGovermentServiceAndFunctions = $(byText("Госуслуги и функции")),
             sidebarButtonToActions = $(byText("Возможности")),
-            titleOfActionsPage = $("h1.bs-text-ex__h1"),
+            titleOfActionsPage = $("h3.bs-text-ex__h3"),
             fav = $("div.checked"),
             notFav = $("div.cell-check:not(.checked)"),
             filterFieldInput = $("input.formly-input-text__control"),
@@ -110,7 +110,7 @@ public class FormActionsPage {
         openFormActionsPage();
         registersBlock.shouldBe(visible);
         fav.shouldBe(visible);
-        stackOfFav.shouldHave(sizeGreaterThan(2));
+        stackOfFav.shouldHave(sizeGreaterThan(3));
         int countFavActions = countFavouriteInBlock(registersBlock, "div.checked");
         return countFavActions;
     }
