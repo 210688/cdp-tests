@@ -8,6 +8,7 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.addresses.AddressesBuildingRoot;
 import models.cdp.addresses.AddressesLandRoot;
+import models.cdp.addresses.AddressRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.addressesUpdate.BuildingUpdate;
@@ -30,6 +31,7 @@ import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_BUILDING;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_BUILDING_TYPE;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_ADDRESS;
 import static utils.FileUtils.readStringFromFile;
 
 @Epic("OASI")
@@ -488,6 +490,29 @@ public class AddressesTests {
         AddressesLandRoot actualDocumentSend = AddressesSteps.createDocumentWithTheLandType(SC_OK);
         AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeLandIsBeingCreate(actualDocumentSend,
                 "30000", getDocumentValue("ODOPM_ID"));
+    }
+
+    @Test
+    @Comment("На проде нельзя создавать документы для address")
+    @OnPreprodAndStageOnly
+    @AllureId("24948")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform"), @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ с типом \"ADDRESS\"")
+    @Description("Проверить, что создаётся документ с типом \"ADDRESS\"")
+    void createDocumentWithTheAddressType() {
+        AddressRoot actualDocumentSend = AddressesSteps.createDocumentWithTheAddressType(SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheAddressTypeIsBeingCreated(actualDocumentSend,
+                "1040352711", "1040352711", "5261735");
+        String eventId = actualDocumentSend.getId();
+        AddressRoot documentDelete = AddressesSteps.deleteDocumentWithTheAddressType(eventId, SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheAddressTypeIsBeingDeleted(documentDelete,
+                "1040352711", "1040352711", "5261735");
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheAddressType(eventId, SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeDownload(errorMessage, DELETE_DOCUMENT_ADDRESS.content);
+
     }
 }
 
