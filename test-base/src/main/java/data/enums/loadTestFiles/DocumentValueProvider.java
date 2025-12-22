@@ -559,6 +559,8 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V1_ZIP_ZIP_SIGNED_FILE_RESPONSE", "filesForTests/filestore/filestore_zip_file/stage/response.json");
         stageValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/stage/request.json");
         stageValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/stage/response.json");
+        stageValues.put("CATALOGS_CRUD_CREATE_REQUEST", "filesForTests/catalogs/catalogs_crud_create/request.json");
+        stageValues.put("ORGPROFILE_CRUD_CREATE_REQUEST", "filesForTests/orgprofile/orgprofile_crud_create/request.json");
         stageValues.put("ETP_CRUD_SERVICE", "065303");
         stageValues.put("ETP_CRUD_STATUS_CODE", "1040");
         stageValues.put("ACCESS_CRUD_CODE", "done!");
@@ -1107,6 +1109,8 @@ public class DocumentValueProvider {
         preProdValues.put("FILESTORE_V1_ZIP_ZIP_SIGNED_FILE_RESPONSE", "filesForTests/filestore/filestore_zip_file/preprod/response.json");
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/preprod/request.json");
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/preprod/response.json");
+        preProdValues.put("CATALOGS_CRUD_CREATE_REQUEST", "filesForTests/catalogs/catalogs_crud_create/request.json");
+        preProdValues.put("ORGPROFILE_CRUD_CREATE_REQUEST", "filesForTests/orgprofile/orgprofile_crud_create/request.json");
         preProdValues.put("ETP_CRUD_SERVICE", "56");
         preProdValues.put("ETP_CRUD_STATUS_CODE", "103099");
         preProdValues.put("ACCESS_CRUD_CODE", "inwork!");
