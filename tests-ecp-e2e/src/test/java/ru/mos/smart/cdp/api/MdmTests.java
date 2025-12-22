@@ -1050,6 +1050,18 @@ public class MdmTests {
         Response response = UsersCountApiSteps.getTheCurrentDateInTheMainSystemSpecification(SC_OK);
         UsersCountApiSteps.verifyThatWeReceiveTheNextDayDate(response);
     }
+
+    @Test
+    @AllureId("24403")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("prod")})
+    @DisplayName("Проверить текущий момент времени в мс в основной ТЗ системы")
+    @Description("Проверить, что получаем текущий момент времени в мс в основной ТЗ системы")
+    void checkTheCurrentTimeInMsInTheMainSystemSpecification() {
+        UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(SC_OK);
+    }
 }
 
 

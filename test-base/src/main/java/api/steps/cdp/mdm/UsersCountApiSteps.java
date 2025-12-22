@@ -1165,6 +1165,19 @@ public class UsersCountApiSteps {
                     .isEqualTo(expectedDate);
         });
     }
+
+    public static Response checkTheCurrentTimeInMsInTheMainSystemSpecification(int httpStatusCode) {
+        return step("Проверить текущий момент времени в мс в основной ТЗ системы", () -> {
+            String url = String.format("%s", MDM_API_V1_NOW_DATE.getUrl());
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
