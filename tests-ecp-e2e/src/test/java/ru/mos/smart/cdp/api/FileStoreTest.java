@@ -37,7 +37,6 @@ import static java.util.Collections.singletonList;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessageApi.DELETE_FOLDER_FILESTORE;
-import static utils.ErrorMessageApi.DELETE_SIGN_FILE;
 import static utils.FileUtils.readStringFromFile;
 import static utils.RandomUtils.*;
 import static utils.SoftAssertUtils.assertAll;
