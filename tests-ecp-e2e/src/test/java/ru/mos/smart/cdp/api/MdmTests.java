@@ -21,7 +21,6 @@ import utils.FileDownloadManager;
 import java.io.IOException;
 import java.util.List;
 
-import static api.steps.cdp.fileStore.FileStoreSteps.checkFile;
 import static api.steps.cdp.mdm.MdmSteps.*;
 import static api.steps.cdp.mdm.UsersCountApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -1060,7 +1059,8 @@ public class MdmTests {
     @DisplayName("Проверить текущий момент времени в мс в основной ТЗ системы")
     @Description("Проверить, что получаем текущий момент времени в мс в основной ТЗ системы")
     void checkTheCurrentTimeInMsInTheMainSystemSpecification() {
-        UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(SC_OK);
+        Response response = UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(SC_OK);
+        UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(response);
     }
 }
 
