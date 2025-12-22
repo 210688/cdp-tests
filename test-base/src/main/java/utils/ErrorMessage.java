@@ -54,7 +54,6 @@ public enum ErrorMessage {
     DELETE_DOCUMENT_ORGPROFILE("Удаление документа заданного типа: ресурс не найден, Ошибка удаления документа" +
             " Профиль организации., Ошибка получения документа Профиль организации., Документ не найден.");
 
-
     public final String content;
 
     ErrorMessage(String content) {
