@@ -1185,10 +1185,12 @@ public class UsersCountApiSteps {
 
     public static void checkTheCurrentTimeInMsInTheMainSystemSpecification(Response response) {
         step("Проверить текущий момент времени в мс в основной ТЗ системы", () -> {
-            List<Integer> numbers = response.jsonPath().getList("numbers", Integer.class);
-            Assertions.assertThat(numbers)
-                    .as("В ответе должно приходить 13 чисел")
-                    .isNotNull()
+            Long currentTimeMs = response.jsonPath().getLong("");
+            Assertions.assertThat(currentTimeMs)
+                    .as("Ответ должен быть числом")
+                    .isNotNull();
+            Assertions.assertThat(currentTimeMs.toString())
+                    .as("Текущее время должно быть в миллисекундах")
                     .hasSize(13);
         });
     }
