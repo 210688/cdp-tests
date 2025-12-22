@@ -42,7 +42,6 @@ public class EtpTests {
         EtpData errorMessage = acceptanceOfPSUStatusAccordingToVersion("PGU-STATUS-V61", SC_INTERNAL_SERVER_ERROR);
         checkErrorMessagePgu(errorMessage, ERKNM_ERROR.content);
     }
-
     @Test
     @Comment("Отправка статуса ПГУ отправка post запроса, запрещено на продуктивной среде")
     @OnPreprodAndStageOnly
@@ -92,7 +91,6 @@ public class EtpTests {
         performPatchUpdate("2020-03-27T03:24:21.213", "ETP_CRUD_PATCH_ID_CONTROLLER_RESPONSE");
         performPatchUpdate("2024-03-27T03:23:21.213", "ETP_CRUD_PATCH_ID_CONTROLLER_RESPONSE_DATA");
     }
-
     private void performPatchUpdate(String responseDate, String expectedResponseKey) throws IOException {
         List<EtpCrudItem> etpCrudItems = createEtpCrudItems(responseDate);
         String expectedResponse = readStringFromFile(getDocumentValue(expectedResponseKey));

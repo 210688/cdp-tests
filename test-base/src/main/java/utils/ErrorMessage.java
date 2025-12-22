@@ -47,7 +47,6 @@ public enum ErrorMessage {
     UNSUPPORTED_BUS_MESSAGE_TYPE("java.lang.UnsupportedOperationException: Unsupported bus message type: 1"),
     CREATE_DATE_FORM_REQUIRED("Required String parameter 'createDateFrom' is not present");
 
-
     public final String content;
 
     ErrorMessage(String content) {
