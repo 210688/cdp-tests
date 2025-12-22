@@ -5,6 +5,7 @@ import io.qameta.allure.internal.shadowed.jackson.databind.JsonNode;
 import io.qameta.allure.internal.shadowed.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.addresses.AddressesLandRoot;
+import models.cdp.addresses.AddressRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.doc.CreateAddressDocument;
@@ -497,6 +498,7 @@ public class AddressesSteps {
             return response;
         });
     }
+
     public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить количество документов заданного типа \"BUILDING\"", () -> {
             String url = String.format("%s/%s/", ADDRESSES_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
@@ -509,6 +511,7 @@ public class AddressesSteps {
             return response;
         });
     }
+
     public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeBuilding(Response response) {
         step("Проверить, что получаем количество документов заданного типа \"BUILDING\"", () -> {
             Assertions.assertThat(response)
@@ -520,7 +523,7 @@ public class AddressesSteps {
     public static Response pageByPageRetrievalOfDocumentsOfTheSpecifiedTypeBuilding(String anyDocumentTypeCode, String pageNum,
                                                                                     String pageSize, int httpStatusCode) {
         return step("Постраничное получение документов заданного типа \"BUILDING\"", () -> {
-            String url = String.format("%s/%s/%s/%s/%s/%s/",  ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum/", pageNum, "/pageSize/", pageSize);
+            String url = String.format("%s/%s/%s/%s/%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum/", pageNum, "/pageSize/", pageSize);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -543,6 +546,21 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(AddressesLandRoot.class);
+        });
+    }
+
+    public static AddressRoot createDocumentWithTheAddressType(int httpStatusCode) {
+        return step("Создать документ с типом \"ADDRESS\"", () -> {
+            String url = String.format("%s/", ADDRESSES_ADDRESS_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressRoot.class);
         });
     }
 
@@ -589,6 +607,61 @@ public class AddressesSteps {
         });
     }
 
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedDocumentId(AddressRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendDocumentId) {
+        step("Проверить, что создаётся documentId документа заданного типа" + expectedSubscriptionTypeCodeSendDocumentId, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAddress().getDocumentId();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendDocumentId, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendDocumentId);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedGlobalId(AddressRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendGlobalId) {
+        step("Проверить, что создаётся globalId документа заданного типа" + expectedSubscriptionTypeCodeSendGlobalId, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAddress().getGlobalId();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendGlobalId, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendGlobalId);
+        });
+    }
+
+    public static void checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedUnom(AddressRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendUnom) {
+        step("Проверить, что создаётся unom документа заданного типа" + expectedSubscriptionTypeCodeSendUnom, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAddress().getUnom();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendUnom, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendUnom);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheAddressTypeIsBeingCreated(AddressRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendDocumentId, String expectedSubscriptionTypeCodeSendGlobalId, String expectedSubscriptionTypeCodeSendUnom) {
+        step("Проверить, что создаётся документ с типом \"ADDRESS\"", () -> {
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedDocumentId(actualDocumentSend, expectedSubscriptionTypeCodeSendDocumentId);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedGlobalId(actualDocumentSend, expectedSubscriptionTypeCodeSendGlobalId);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedUnom(actualDocumentSend, expectedSubscriptionTypeCodeSendUnom);
+        });
+    }
+
+    public static AddressRoot deleteDocumentWithTheAddressType(String id, int httpStatusCode) {
+        return step("Удалить документ с типом \"ADDRESS\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressRoot.class);
+        });
+    }
+
     public static void verifyThatDocumentOfTheSpecifiedTypeLandIsBeingDelete(AddressesLandRoot actualDocumentSend, String
             expectedFileOdopmDatasetIdSend, String expectedFileOdopmIdSend) {
         step("Проверить, что удаляется документ с типом \"LAND\"", () -> {
@@ -610,12 +683,46 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData deleteAgainDocumentWithTheAddressType(String id, int httpStatusCode) {
+        return step("Удалить повторно документ с типом \"ADDRESS\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeLand(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что документ действительно удалился для заданного типа \"LAND\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             Assertions.assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheAddressTypeIsBeingDeleted(AddressRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendDocumentId, String expectedSubscriptionTypeCodeSendGlobalId, String expectedSubscriptionTypeCodeSendUnom) {
+        step("Проверить, что удаляется документ с типом \"ADDRESS\"", () -> {
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedDocumentId(actualDocumentSend, expectedSubscriptionTypeCodeSendDocumentId);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedGlobalId(actualDocumentSend, expectedSubscriptionTypeCodeSendGlobalId);
+            checkThatSubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedUnom(actualDocumentSend, expectedSubscriptionTypeCodeSendUnom);
+        });
+    }
+
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeDownload(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"ADDRESS\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });

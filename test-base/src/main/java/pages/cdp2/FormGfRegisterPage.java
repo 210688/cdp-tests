@@ -13,7 +13,7 @@ import static pages.cdp2.FormAddingGfPage.*;
 public class FormGfRegisterPage {
 
     private static final SelenideElement
-            formGfRegisterText = $(".bs-text-ex__h2"),
+            formGfRegisterText = $("h2.bs-text-ex__h2"),
             createdGfInRegister = $$("span.hyperlinkText")
                     .findBy(Condition.exactText("Госфункция для автотестов")),
             titleOfCreatedGf = $("h3.bs-text-ex__h3"),
