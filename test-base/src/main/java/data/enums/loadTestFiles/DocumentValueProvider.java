@@ -566,6 +566,12 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
         stageValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (stage)/поменять на название папки английское название");
         stageValues.put("DELETE_SIGN_FILE", "File does not have a signature");
+        stageValues.put("ETP_CRUD_SERVICE", "065303");
+        stageValues.put("ETP_CRUD_STATUS_CODE", "1040");
+        stageValues.put("ACCESS_CRUD_CODE", "done!");
+        stageValues.put("ACCESS_CRUD_NAME", "Завершена!");
+        stageValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
+        stageValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1108,11 +1114,17 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/preprod/response.json");
         preProdValues.put("ADDRESSES_BUILDING_CREATE_REQUEST", "filesForTests/addresses/addresses_building_create/request.json");
         preProdValues.put("ODOPM_ID", "37866244");
-        preProdValues.put("SUBSCRIPTION_TYPE_EXTERNAL", "83EB84B3-C240-4BC1-B612-4FA13A99E9F7");
-        preProdValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "54de5140-9d80-4b64-90b9-c82211a1d8f6");
         preProdValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
         preProdValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (predprod)/поменять на название папки английское название");
         preProdValues.put("DELETE_SIGN_FILE", "File does not have a signature");
+        preProdValues.put("ETP_CRUD_SERVICE", "56");
+        preProdValues.put("ETP_CRUD_STATUS_CODE", "103099");
+        preProdValues.put("ACCESS_CRUD_CODE", "inwork!");
+        preProdValues.put("ACCESS_CRUD_NAME", "В работе!");
+        preProdValues.put("SUBSCRIPTION_TYPE_EXTERNAL", "83EB84B3-C240-4BC1-B612-4FA13A99E9F7");
+        preProdValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "54de5140-9d80-4b64-90b9-c82211a1d8f6");
+        preProdValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
+        preProdValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1615,6 +1627,7 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
         prodValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (prod)/поменять на название папки английское название");
         prodValues.put("DELETE_SIGN_FILE", "File does not have given signature");
+        prodValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
