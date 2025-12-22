@@ -23,6 +23,7 @@ import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionary;
 import static steps.ShablonObjectSteps.saveModelForm;
+import static steps.constructor_form.DictionarySteps.addElement;
 import static utils.RandomUtils.generateRandomString;
 import static utils.constructorFormUtils.AttributeUtils.BOOLEAN;
 import static utils.constructorFormUtils.AttributeUtils.FILE;
@@ -57,7 +58,7 @@ public class DictionaryConstructorFormTests {
                 Arrays.asList("ID", "NAME", "ORD"),
                 List.of(element1)
         );
-        BackendErrorResponse error = addElementToDictionary(String.valueOf(dictionaryId), invalidData, 500);
+        BackendErrorResponse error = addElement(dictionaryId, invalidData, 200);
         checkErrorMessage(error, "value too long for type character varying(4000)");
     }
 
@@ -157,7 +158,6 @@ public class DictionaryConstructorFormTests {
         Response response = getStructurDictionary(dictionaryId, 200);
         checkAddFileAttributeFromDictionary(response, 20, "Файл", "FILE");
         checkAddBooleanAttributeFromDictionary(response, 21, "Логический флаг", "BOOLEAN");
-
     }
 }
 

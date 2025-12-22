@@ -15,6 +15,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import steps.constructor_form.PivotInstanceSteps;
 import utils.FileDownloadManager;
 
 import java.io.File;
@@ -29,10 +30,10 @@ import static steps.ConstructorFormSteps.*;
 import static steps.DynamicFileValidator.validateFileUploadResponse;
 import static steps.FileStorageValidator.loadFileInDictionaryCell;
 import static steps.FileStorageValidator.validateUploadResponse;
+import static steps.constructor_form.DictionarySteps.addElement;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
 import static utils.constructorFormUtils.AttributeUtils.FILE;
-import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 @DeleteObjectFromCreate
 public class DownloadLoadFilesFromDictionaryTests {
@@ -61,11 +62,12 @@ public class DownloadLoadFilesFromDictionaryTests {
                 DICTIONARY,
                 testData,
                 DEFAULT_ATTRIBUTES,
-                FILE);        int dictionaryId = result.getDictionaryId();
+                FILE);
+        int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
-        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
-        String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
+        addElement(dictionaryId, model, 200);
+        String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(String.valueOf(dictionaryId));
 
         FileUploadDto request = FileUploadDto.builder()
                 .elementId(1)
@@ -114,8 +116,8 @@ public class DownloadLoadFilesFromDictionaryTests {
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
-        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
-        String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
+        addElement(dictionaryId, model, 200);
+        String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(String.valueOf(dictionaryId));
 
         FileUploadDto request = FileUploadDto.builder()
                 .elementId(1)
@@ -165,8 +167,8 @@ public class DownloadLoadFilesFromDictionaryTests {
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
-        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
-        String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
+        addElement(dictionaryId, model, 200);
+        String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(String.valueOf(dictionaryId));
 
         FileUploadDto request = FileUploadDto.builder()
                 .elementId(1)

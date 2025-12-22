@@ -11,7 +11,6 @@ import models.constructorForm.objectForm.ServerModelResponse;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.update.ObjectFormResponse;
 import models.constructorForm.validateShema.ValidateSchema;
-import models.dictionary.DictionaryModel;
 import models.dictionary.FileStructura.PivotInstanceDataDto;
 import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
 import org.slf4j.Logger;
@@ -29,25 +28,12 @@ import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static io.restassured.http.ContentType.MULTIPART;
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
 import static utils.FileUtils.readStringFromFile;
 
 public class ConstructorFormSteps {
 
     private static final Logger logger = LoggerFactory.getLogger(ConstructorFormSteps.class);
-
-    private static Response postWithCheck(String url, int httpStatusCode) {
-        Response response = givenServiceUserCdpV2()
-                .body(new RequestBodyModel())
-                .post(url)
-                .then()
-                .extract()
-                .response();
-
-        checkStatusCode(response.statusCode(), httpStatusCode);
-        return response;
-    }
-
+    private static final int HTTP_OK = 200;
 
     private ObjectDto createFormData(String stepName, ObjectDto formData) {
         return step(stepName, () -> {
@@ -283,19 +269,6 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static BackendErrorResponse addElementToDictionary(String dictionaryId, DictionaryModel elementsAttribute, int httpStatusCode) {
-        return step(format("Добавить элемент в справочник %s", dictionaryId), () -> {
-            String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
-            Response response = givenServiceUserCdpV2()
-                    .body(elementsAttribute)
-                    .post(url)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(BackendErrorResponse.class);
-        });
-    }
 
     public static DictionaryItem getStructureDictionary(int dictionaryId, int httpStatusCode) {
         return step("Получить структуру справочника", () -> {
@@ -333,32 +306,6 @@ public class ConstructorFormSteps {
         });
     }
 
-
-    public static void deleteElementInDictionary(String dictionaryId, int httpStatusCode) {
-        String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
-        step("Удалить элементы в тестовом справочнике", () -> {
-            Response response = givenServiceUserCdpV2()
-                    .delete(url)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-        });
-    }
-
-    public static DictionaryModel getDictionaryElements(String dictionaryId, int httpStatusCode) {
-        String url = DICTIONARY_ENDPOINT.getUrlWithValue(dictionaryId);
-        return step("Получить данные тестового справочника", () -> {
-            Response response = givenServiceUserCdpV2()
-                    .get(url)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(DictionaryModel.class);
-        });
-    }
-
     public static Response savePivotChanges(String pivotInstanceGuid, int httpStatusCode) {
         String url = SAVE_PIVOT_INSTANCE.getUrlWithValue(pivotInstanceGuid);
         return step("Сохранить изменения объекта после внесения изменений", () -> {
@@ -372,26 +319,7 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static String getPivotInstanceId(String formId, int httpStatusCode) {
-        String url = GET_INSTANCE_ID_ENDPOINT.getUrlWithValue(formId);
 
-        return step("Получить 'pivotInstanceId' формы созданной в Конструкторе Форм: " + formId, () -> {
-            Response response = postWithCheck(url, httpStatusCode);
-
-            FormElementModel form = response.as(FormElementModel.class);
-            String pivotInstanceIdStr = form.getInstanceId();
-
-            if (pivotInstanceIdStr == null || pivotInstanceIdStr.isBlank()) {
-                throw new IllegalStateException("Поле 'pivotInstanceId' отсутствует или пустое в ответе");
-            }
-
-            try {
-                return pivotInstanceIdStr;
-            } catch (IllegalArgumentException e) {
-                throw new IllegalStateException("Невозможно преобразовать 'pivotInstanceId' в UUID: " + pivotInstanceIdStr, e);
-            }
-        });
-    }
 
     public static Response addFillFact(List<ColumnData> payload, String indicatorId, int httpStatusCode) {
         String url = CHANGES_CELLS.getUrlWithValue(indicatorId);
@@ -501,7 +429,7 @@ public class ConstructorFormSteps {
 
     public static Response deleteRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
         return step("Удалить строку из справочника", () -> {
-            String url = DELETE_ROWS_IN_DICTIONARY_ENDPOINT.getUrlWithValue(pivotInstanceId);
+            String url = DELETE_ROWS_IN_DICTIONARY.getUrlWithValue(pivotInstanceId);
             Response response = givenServiceUserCdpV2()
                     .body(requestBody)
                     .post(url)
@@ -575,14 +503,6 @@ public class ConstructorFormSteps {
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
-        });
-    }
-
-
-    public static void closeInstance(String instanceId, int httpStatusCode) {
-        String url = CLOSE_INSTANCE_ENDPOINT.getUrlWithValue(instanceId);
-        step("Закрытие инстанса: " + instanceId, () -> {
-            postWithCheck(url, httpStatusCode);
         });
     }
 
