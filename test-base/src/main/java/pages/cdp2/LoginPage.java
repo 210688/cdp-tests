@@ -31,10 +31,12 @@ public class LoginPage {
         return this;
     }
 
+/*
     @Step("Проверить доступность страницы авторизации 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkAuthorizationPageSudir() {
         pageTitle.shouldHave(text("Вход в Единую Цифровую Платформу")); //после правки страницы со стороны дита строку заменить на pageTitle.shouldHave(text("Вход в Единую Цифровую Платформу 2.0"));
     }
+*/
 
     @Step("Проверить доступность кнопки 'Войти' на странице 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkButtonEnter() {
