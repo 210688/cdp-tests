@@ -904,12 +904,13 @@ public class MdmTests {
         checkThatWeReceiveDateTimeFormat(response, expectedResponse);
 
     }
-        @Test
-        @AllureId("23834")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-                @Tag("platform"), @Tag("mdm")})
+
+    @Test
+    @AllureId("23834")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Проверка по дате рабочего или выходного дня")
     @Description("Проверить, что получаем рабочий день в ответе от сервера")
     void checkByDateOfWorkingDayOrWeekend() {
@@ -1013,6 +1014,18 @@ public class MdmTests {
                 response,
                 "id",
                 getDocumentValue("MDM_API_V1_BTI_FIND_ID"));
+    }
+
+    @Test
+    @AllureId("24344")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Черный день календаря (рабочая суббота и пр.)?")
+    @Description("Проверить, что получаем черный день календаря (рабочая суббота и пр.)?")
+    void blackDayOnTheCalendar() {
+        UsersCountApiSteps.blackDayOnTheCalendar("2025-11-01", SC_OK);
     }
 }
 

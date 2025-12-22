@@ -1063,6 +1063,19 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static Response blackDayOnTheCalendar(String localDate, int httpStatusCode){
+        return step("Черный день календаря (рабочая суббота и пр.)?", () -> {
+            String url = String.format("%s/%s/", MDM_API_V1_BUSINESS_CALENDAR_IS_BLACK_DAY.getUrl(), localDate);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
