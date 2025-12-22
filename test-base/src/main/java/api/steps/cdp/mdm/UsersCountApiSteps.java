@@ -1076,6 +1076,15 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+
+    public static void checkThatWeGetBlackDayOnTheCalendar(Response response, String expectedValue) {
+        step("Проверить, что получаем черный день календаря (рабочая суббота и пр.)?", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должно приходит булевое значение")
+                    .isEqualTo(expectedValue);
+        });
+    }
 }
 
 
