@@ -12,6 +12,7 @@ import models.cdp.solr.SolrModel;
 import java.io.File;
 import java.nio.file.Files;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.CATALOGS_SOURCE_CODES;
 import static data.endpoints.SearchEndpoint.*;
@@ -231,8 +232,9 @@ public class SolrSteps {
 
     public static Response exportingTheApgrApgrApgrDirectory(String documentType, int httpStatusCode) {
         return step("Экспорт справочника APGR_APGR_APGR", () -> {
-            String url = String.format("%s/%s/", SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES.getUrl(), documentType);
-            Response response = givenServiceUser()
+            String url = String.format("%s?documentType=%s", SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES.getUrl(), documentType);
+            Response response = givenAuthUser()
+                    .accept("application/zip")
                     .get(url)
                     .then()
                     .extract()
