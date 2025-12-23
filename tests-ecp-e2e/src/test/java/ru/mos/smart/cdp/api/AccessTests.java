@@ -7,8 +7,10 @@ import helpers.junit.annotations.OnPreprodAndStageOnly;
 import helpers.junit.annotations.ResourceValidation;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.access.AccessFolderRequestRoot;
 import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
+import models.cdp.erknm.ErknmData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -21,6 +23,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -326,6 +329,28 @@ public class AccessTests {
     void grantAccessRightsUponRequest() {
         AccessSteps.grantAccessRightsUponRequest(getDocumentValue("ACCESS_LOG_ID_DOC"), SC_OK);
         AccessSteps.verifyThatWeAreReceivingAccessRightsForTheRequest("ACCESS_LOG_ID", SC_NOT_FOUND);
+    }
+
+    @Test
+    @Comment("Нельзя создавать документы на проде для access")
+    @OnPreprodAndStageOnly
+    @AllureId("24579")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\"")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\"")
+    void createDocumentOfTheSpecifiedTypeRequest() {
+        AccessFolderRequestRoot actualDocumentSend = AccessSteps.createDocumentOfTheSpecifiedTypeRequest("REQUEST", SC_OK);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingCreated(actualDocumentSend,
+                getDocumentValue("ACCESS_CRUD_CODE"), getDocumentValue("ACCESS_CRUD_NAME"));
+        String eventId = actualDocumentSend.getId();
+        AccessFolderRequestRoot documentDelete = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequest(eventId, "REQUEST", SC_OK);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDelete(documentDelete,
+                getDocumentValue("ACCESS_CRUD_CODE"), getDocumentValue("ACCESS_CRUD_NAME"));
+        ErknmData errorMessage = AccessSteps.deleteAgainDocumentOfTheSpecifiedTypeRequest(eventId, "REQUEST", SC_NOT_FOUND);
+        AccessSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(errorMessage, DELETE_DOCUMENT_REQUEST.content);
     }
 }
 

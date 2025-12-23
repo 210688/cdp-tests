@@ -1,0 +1,15 @@
+{
+  "accessTokenResource": "string",
+  "accessTokenServiceUrl": "string",
+  "authenticationMode": "PASSWORD",
+  "certificatesServiceUrl": "string",
+  "clientId": "string",
+  "clientSecret": "string",
+  "confirmationServiceUrl": "string",
+  "documentsServiceUrl": "string",
+  "dssIamClientId": "string",
+  "dssIamClientSecret": "string",
+  "name": "string",
+  "restApiServiceUrl": "string",
+  "transactionsServiceUrl": "string"
+}

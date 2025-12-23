@@ -5,9 +5,7 @@ import models.constructorForm.update.Filter;
 import models.constructorForm.update.MetaObjectSettingsItem;
 import models.constructorForm.update.ObjectFormResponse;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class DataFactory {
     public static ObjectFormResponse.ObjectFormResponseBuilder defaultMainDto(Integer dictId) {

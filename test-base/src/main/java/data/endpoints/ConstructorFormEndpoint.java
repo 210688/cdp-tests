@@ -350,7 +350,7 @@ public enum ConstructorFormEndpoint {
                     PRODCDPV2, "updates/api/Updates/CreateUpdate"
             )),
 
-    DELETE_ROWS_IN_DICTIONARY_ENDPOINT
+    DELETE_ROWS_IN_DICTIONARY
             (Map.of(
                     STAGE, "app/cdpmain/navigator/#/home",
                     PREPROD, "app/cdpmain/navigator/#/home",

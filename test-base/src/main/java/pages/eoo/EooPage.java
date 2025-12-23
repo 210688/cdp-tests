@@ -4,7 +4,6 @@ import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
-import utils.RandomUtils;
 
 import java.util.Arrays;
 import java.util.List;
@@ -14,7 +13,7 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
-import static utils.RandomUtils.getRandomInt;
+import static utils.RandomUtils.randomDigits;
 
 /**
  * Описание EOO (Общественные обсуждения).
@@ -28,7 +27,7 @@ public class EooPage {
     private final SelenideElement viewForm = $("#collapseBody");
 
     private SelenideElement getLinkElement() {
-        return tables.get(getRandomInt(3, 5)).$$("td").get(1).$("a");
+        return tables.get(randomDigits(3, 5)).$$("td").get(1).$("a");
     }
 
     @Step("Проверить открытие реестра {registerName}")

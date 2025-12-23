@@ -5,9 +5,11 @@ import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.catalog.CatalogDoc;
+import models.cdp.catalog.CatalogsPublishRoot;
 import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
 import models.cdp.catalog.catalogCrudUpdate.CatalogDictionary;
 import models.cdp.catalog.catalogCsv.CsvBuild;
+import models.cdp.erknm.ErknmData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -20,6 +22,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.*;
+import static utils.ErrorMessage.DELETE_DOCUMENT_PUBLISH;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -884,7 +887,6 @@ public class CatalogsTest {
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
-
     @DisplayName("Получить данные процессов публикации и результатов публикации каталога по его коду и источнику данных")
     @Description("Проверить, что получаем данные процессов публикации и результатов публикации каталога по его коду и источнику данных")
     void getDataOnPublishingProcessesAndPublishingResultsOfCatalogByItsCodeAndDataSource() throws IOException {
@@ -1121,6 +1123,28 @@ public class CatalogsTest {
         Response response = CatalogSteps.getTypedDirectoryDataByGlobalEntryIdentifiers(SC_OK);
         checkJsonEquality("Проверить, что получаем типизированные данные каталога по ид глобальных идентификаторов записей",
                 expectedResponse, response);
+    }
+
+    @Test
+    @OnPreprodAndStageOnly
+    @Comment("Нельзя создавать документы на проде для catalogs")
+    @AllureId("24701")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform"), @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ заданного типа \"PUBLISH\"")
+    @Description("Проверить, что создаётся документ заданного типа \"PUBLISH\"")
+    void createDocumentOfTheSpecifiedTypePublish() {
+        CatalogsPublishRoot actualDocumentSend = CatalogSteps.createDocumentOfTheSpecifiedTypePublish("PUBLISH", SC_OK);
+        CatalogSteps.verifyThatDocumentOfTheSpecifiedTypePublishIsBeingCreated(actualDocumentSend,
+                "UGD_EHD", "odopm", "116945");
+        String eventId = actualDocumentSend.getId();
+        CatalogsPublishRoot documentDelete = CatalogSteps.deleteDocumentOfTheSpecifiedTypePublish(eventId, "PUBLISH", SC_OK);
+        CatalogSteps.verifyThatDocumentOfTheSpecifiedTypePublishIsBeingDelete(documentDelete,
+                "UGD_EHD", "odopm", "116945");
+        ErknmData  errorMessage = CatalogSteps.deleteAgainDocumentOfTheSpecifiedTypePublish(eventId, "PUBLISH", SC_NOT_FOUND);
+        CatalogSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypePublish(errorMessage, DELETE_DOCUMENT_PUBLISH.content);
     }
 
     @Test

@@ -915,5 +915,19 @@ public class ReporterTests {
         checkJsonEquality("Проверить, что получаем числительную пропись",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24895")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform")})
+    @DisplayName("Сумма в рублях и копейках прописью через морфологические преобразования")
+    @Description("Проверить, что получаем сумму в рублях и копейках прописью через морфологические преобразования")
+    void verifyThatWeGetTheAmountInRublesAndKopecksInWordsThrough() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_SPELL_RUB_KOP_RESPONSE"));
+        Response response = ReporterSteps.verifyThatWeGetTheAmountInRublesAndKopecksInWordsThrough(SC_OK);
+        checkJsonEquality("Проверить, что получаем сумму в рублях и копейках прописью через морфологические преобразования",
+                expectedResponse, response);
+    }
 }
 

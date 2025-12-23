@@ -1,10 +1,8 @@
 package api.steps.cdp.etp;
 
 import io.restassured.response.Response;
-import models.cdp.etp.EtpCrudItem;
-import models.cdp.etp.EtpData;
-import models.cdp.etp.ResponseStatusForPguItem;
-import models.cdp.etp.StatusWrapper;
+import models.cdp.erknm.ErknmData;
+import models.cdp.etp.*;
 import models.cdp.unom.UnomDoc;
 import org.assertj.core.api.Assertions;
 
@@ -268,12 +266,114 @@ public class EtpSteps {
         });
     }
 
-
     public static void checkTheNumberOfDocumentsOfTheSpecifiedType(Response response) {
         step("Проверить, что получаем количество документов заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
             Assertions.assertThat(response)
                     .as("В ответе должно приходить числовое значение")
                     .isNotNull();
+        });
+    }
+
+    public static EtpStatusForPguRoot createDocumentOfTheSpecifiedTypeStatusForPguV61(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
+            String url = String.format("%s/%s?flagReindex=true", ETP_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ETP_CRUD_FIND_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(EtpStatusForPguRoot.class);
+        });
+    }
+
+    public static void checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedVersion(EtpStatusForPguRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendVersion) {
+        step("Проверить, что создаётся version документа заданного типа" + expectedSubscriptionTypeCodeSendVersion, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getVersion();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendVersion, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendVersion);
+        });
+    }
+
+    public static void checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedService(EtpStatusForPguRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendService) {
+        step("Проверить, что создаётся service документа заданного типа" + expectedSubscriptionTypeCodeSendService, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getService();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendService, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendService);
+        });
+    }
+
+    public static void checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedStatusCode(EtpStatusForPguRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendStatusCode) {
+        step("Проверить, что создаётся statusCode документа заданного типа" + expectedSubscriptionTypeCodeSendStatusCode, () -> {
+            String actualSendSubscriptionTypeCodeValue = String.valueOf(actualDocumentSend.getStatusCode());
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSendStatusCode, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSendStatusCode);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeStatusForPguV61IsBeingCreated(EtpStatusForPguRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendVersion, String expectedSubscriptionTypeCodeSendService, String expectedSubscriptionTypeCodeSendStatusCode) {
+        step("Проверить, что создаётся документ заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedVersion(actualDocumentSend, expectedSubscriptionTypeCodeSendVersion);
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedService(actualDocumentSend, expectedSubscriptionTypeCodeSendService);
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedStatusCode(actualDocumentSend, expectedSubscriptionTypeCodeSendStatusCode);
+        });
+    }
+
+    public static EtpStatusForPguRoot deleteDocumentOfTheSpecifiedTypeStatusForPguV61(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ETP_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(EtpStatusForPguRoot.class);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeStatusForPguV61IsBeingDelete(EtpStatusForPguRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSendVersion, String expectedSubscriptionTypeCodeSendService, String expectedSubscriptionTypeCodeSendStatusCode) {
+        step("Проверить, что удаляется документ заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedVersion(actualDocumentSend, expectedSubscriptionTypeCodeSendVersion);
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedService(actualDocumentSend, expectedSubscriptionTypeCodeSendService);
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedStatusCode(actualDocumentSend, expectedSubscriptionTypeCodeSendStatusCode);
+        });
+    }
+
+    public static ErknmData deleteAgainDocumentOfTheSpecifiedTypeStatusForPguV61(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить повторно документ заданного типа \"STATUS-FOR-PGU-V61\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ETP_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeStatusForPguV61(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"STATUS-FOR-PGU-V61\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }
