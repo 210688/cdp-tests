@@ -22,6 +22,7 @@ public enum Endpoints {
     HEALTH_CONTROLLER_LIVENESS("app/sys/bus/health/liveness/"),
     MSGLOG_EVENT_FIND_EVENTS("app/sys/msglog/event/findEvents/"),
     MSGLOG_EVENT_EVENT_ID("app/sys/msglog/event/"),
+    MSGLOG_EVENT_CREATE("app/sys/msglog/event/create/"),
     METRICS_CONTROLLER_METRICS("app/sys/bus/metrics"),
     GET_LIST_OF_USERS_TO_GRANT_ACCESS_RIGHTS("app/sys/access/request/availableForTSUserList/"),
 

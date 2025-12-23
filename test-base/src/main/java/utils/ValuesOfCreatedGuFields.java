@@ -2,7 +2,7 @@ package utils;
 
 import lombok.Getter;
 
-import static utils.RandomUtils.getRandomInt;
+import static utils.RandomUtils.randomDigits;
 import static utils.RandomUtils.getRandomStringText;
 
 @Getter
@@ -37,7 +37,7 @@ public class ValuesOfCreatedGuFields {
         this.listOfGroundsForSuspension = getRandomStringText(10);
         this.amountOfFeecharged = getRandomStringText(10);
         this.otherRequirements = getRandomStringText(10);
-        this.serviceProvisionPeriod = getRandomInt(1);
+        this.serviceProvisionPeriod = RandomUtils.randomDigits(1);
         this.requiredListOfDocuments = getRandomStringText(10);
     }
 

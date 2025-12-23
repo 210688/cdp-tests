@@ -4,18 +4,21 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 import static config.ConfigHelper.getWebUrl;
 import static config.ConfigHelper.getWebUrlCdpV2;
 import static io.qameta.allure.Allure.step;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class LoginPage {
     private static final SelenideElement
-            gosSudir = $(".kc-form-button"),
+            gosSudir = $("#social-oidc"),
             header = $(".system-name"),
-            submitButton = $("#bind"),
+            submitButton = $("button#bind"),
             pageTitle = $(".page-title"),
+            newPageTitle = $("h2.system-header__h1"),
             loginInput = $("#login"),
             passwordInput = $("#password");
 
@@ -36,6 +39,11 @@ public class LoginPage {
         pageTitle.shouldHave(text("Вход в Единую Цифровую Платформу")); //после правки страницы со стороны дита строку заменить на pageTitle.shouldHave(text("Вход в Единую Цифровую Платформу 2.0"));
     }
 
+    @Step("Проверить доступность страницы авторизации 'Вход в Единую Цифровую Платформу 2.0' ")
+    public static void checkNewAuthorizationPageSudir() {
+        newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"));
+    }
+
     @Step("Проверить доступность кнопки 'Войти' на странице 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkButtonEnter() {
         submitButton.shouldHave(text("Войти"));
@@ -43,6 +51,7 @@ public class LoginPage {
 
     @Step("Нажать на кнопку 'Войти как госслужащий' на странице авторизации Единой Цифровой платформы 2.0 ")
     public static void loginSudir() {
+        gosSudir.shouldBe(visible, defaultTimeout());
         gosSudir.click();
     }
 
@@ -63,7 +72,7 @@ public class LoginPage {
     public void authorizationInGovernmentEmployee(String login, String password) {
         step("Авторизоваться как государственный служащий в систему 'Единая Цифровая Платформа 2.0' : ", () -> {
             loginSudir();
-            checkAuthorizationPageSudir();
+            checkNewAuthorizationPageSudir();
             checkButtonEnter();
             enterLogin(login);
             enterPassword(password);
