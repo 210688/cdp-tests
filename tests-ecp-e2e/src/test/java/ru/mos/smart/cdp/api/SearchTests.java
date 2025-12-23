@@ -190,4 +190,16 @@ public class SearchTests {
         checkJsonEquality("Проверить, что получаем список предупреждений о незначительных ошибках конфигурации",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24453")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Экспорт справочника APGR_APGR_APGR")
+    @Description("Проверить, что получаем экспорт справочника APGR_APGR_APGR")
+    void exportingTheApgrApgrApgrDirectory() {
+        SolrSteps.exportingTheApgrApgrApgrDirectory("APGR_APGR_APGR", SC_OK);
+    }
 }

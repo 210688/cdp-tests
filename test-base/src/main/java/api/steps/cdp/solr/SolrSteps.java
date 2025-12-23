@@ -228,4 +228,17 @@ public class SolrSteps {
             return response;
         });
     }
+
+    public static Response exportingTheApgrApgrApgrDirectory(String documentType, int httpStatusCode) {
+        return step("Экспорт справочника APGR_APGR_APGR", () -> {
+            String url = String.format("%s/%s/", SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES.getUrl(), documentType);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
