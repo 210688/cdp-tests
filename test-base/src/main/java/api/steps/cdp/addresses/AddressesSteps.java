@@ -553,7 +553,7 @@ public class AddressesSteps {
         step("Проверить, что создаётся use документа заданного типа" + expectedFileUseSend, () -> {
             String actualSendFileIdValue = actualDocumentSend.getBuilding().getUse();
             assertThat(actualSendFileIdValue)
-                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                    .as("Ожидаемый код отправки - [%s], фактический код отправки - [%s]",
                             expectedFileUseSend, actualSendFileIdValue)
                     .isEqualTo(expectedFileUseSend);
         });
