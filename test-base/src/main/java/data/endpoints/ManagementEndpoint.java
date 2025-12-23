@@ -12,7 +12,8 @@ public enum ManagementEndpoint {
     MANAGEMENT_API_ACCESS_CREATE_FOLDER("app/sys/management/api/access/createFolder"),
     MANAGEMENT_API_ACCESS_SEND_NOT("app/sys/management/api/access/sendNotAccessMail/"),
     MANAGEMENT_CRUD_CREATE("app/sys/management/crud/create/"),
-    MANAGEMENT_CRUD_DELETE("app/sys/management/crud/delete/");
+    MANAGEMENT_CRUD_DELETE("app/sys/management/crud/delete/"),
+    MANAGEMENT_API_DOCUMENT_ACCESS_CREATE("app/sys/management/api/document/access/create");
 
     private final String url;
 

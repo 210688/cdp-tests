@@ -1,33 +1,31 @@
 import api.steps.constructor_form.FormRegistry;
-import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.constructorForm.*;
+import models.constructorForm.FormSetupResult;
+import models.constructorForm.ObjectDto;
+import models.constructorForm.TestElementData;
 import models.constructorForm.indicator.ColumnData;
-import models.constructorForm.objectForm.ServerModelResponse;
-import models.dictionary.DictionaryModel;
-import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import api.steps.constructor_form.PivotInstanceSteps;
 
-import java.util.Arrays;
 import java.util.List;
 
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static helpers.constructorForm.ModelHelper.*;
-import static helpers.constructorForm.ObjectFactory.ObjectType.*;
+import static helpers.constructorForm.ObjectType.DICTIONARY;
+import static helpers.constructorForm.ObjectType.INDICATOR;
 import static java.lang.String.valueOf;
-import static steps.AssertionService.*;
-import static steps.ConstructorFormSteps.*;
-import static steps.ShablonObjectSteps.*;
-import static utils.RandomUtils.generateRandomString;
-import static utils.constructorFormUtils.AttributeUtils.BOOLEAN;
-import static utils.constructorFormUtils.AttributeUtils.FILE;
-import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
+import static steps.AssertionService.verifyDataTypes;
+import static steps.AssertionService.verifyVirtualTableAndIndicatorDictionaries;
+import static steps.ConstructorFormSteps.addFillFact;
+import static steps.ConstructorFormSteps.savePivotChanges;
+import static steps.ShablonObjectSteps.createObjectIndicator;
+import static api.steps.constructor_form.DictionarySteps.addElement;
 
 @DeleteObjectFromCreate
 public class IndicatorConstructorFormTests {
@@ -48,11 +46,11 @@ public class IndicatorConstructorFormTests {
 
         FormSetupResult mainDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int mainDictionaryId = mainDictionary.getDictionaryId();
-        addElementToDictionary(valueOf(mainDictionaryId), mainDictionary.getDictionaryModel(), 200);
+        addElement(mainDictionaryId, mainDictionary.getDictionaryModel(), 200);
 
         FormSetupResult linkedDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int linkedDictionaryId = linkedDictionary.getDictionaryId();
-        addElementToDictionary(valueOf(linkedDictionaryId), linkedDictionary.getDictionaryModel(), 200);
+        addElement(linkedDictionaryId, linkedDictionary.getDictionaryModel(), 200);
 
         Response response = createObjectIndicator(valueOf(indicatorId), valueOf(mainDictionaryId), valueOf(linkedDictionaryId), 200);
         verifyVirtualTableAndIndicatorDictionaries(response, 7, 6, 1);
@@ -87,14 +85,14 @@ public class IndicatorConstructorFormTests {
 
         FormSetupResult mainDictionary = setupTestDictionaryWithoutCleanup(DICTIONARY, mainDict, DEFAULT_ATTRIBUTES);
         int mainDictionaryId = mainDictionary.getDictionaryId();
-        addElementToDictionary(valueOf(mainDictionaryId), mainDictionary.getDictionaryModel(), 200);
+        addElement(mainDictionaryId, mainDictionary.getDictionaryModel(), 200);
 
         FormSetupResult linkedDictionary = setupTestDictionaryWithoutCleanup(DICTIONARY, linkedDict, DEFAULT_ATTRIBUTES);
         int linkedDictionaryId = linkedDictionary.getDictionaryId();
-        addElementToDictionary(valueOf(linkedDictionaryId), linkedDictionary.getDictionaryModel(), 200);
+        addElement(linkedDictionaryId, linkedDictionary.getDictionaryModel(), 200);
 
         createObjectIndicator(valueOf(indicatorId), valueOf(mainDictionaryId), valueOf(linkedDictionaryId), 200);
-        String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(indicatorId), 200);
+        String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(String.valueOf(indicatorId));
         List<ColumnData> payload = List.of(
                 new ColumnData()
                         .setColumn(1)

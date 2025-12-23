@@ -1,6 +1,6 @@
 import api.steps.constructor_form.FormRegistry;
 import api.steps.constructor_form.ObjectSteps;
-import helpers.constructorForm.ModelHelper;
+import api.steps.constructor_form.PivotInstanceSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
@@ -11,8 +11,6 @@ import models.constructorForm.FormSetupResult;
 import models.constructorForm.ObjectDto;
 import models.constructorForm.TestElementData;
 import models.constructorForm.indicator.ColumnData;
-import models.constructorForm.permissions.PermissionObject;
-import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.*;
@@ -24,28 +22,26 @@ import utils.FileDownloadManager;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Stream;
 
-import static data.enums.ConstructorFormEnvironmentIds.getId;
+import static api.steps.constructor_form.DictionarySteps.addElement;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
-import static helpers.constructorForm.ModelHelper.*;
-import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
-import static helpers.constructorForm.ObjectFactory.ObjectType.FORM_REPORT;
+import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
+import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
+import static helpers.constructorForm.ObjectType.DICTIONARY;
+import static helpers.constructorForm.ObjectType.FORM_REPORT;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.FileStorageValidator.validateUploadResponse;
-import static steps.ShablonObjectSteps.createModelDictionary;
 import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
-import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
 
 public class ConstructorFormTests {
 
@@ -143,8 +139,8 @@ public class ConstructorFormTests {
         );
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
-        addElementToDictionary(String.valueOf(dictionaryId), model, 200);
-        String instanceId = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);
+        addElement(dictionaryId, model, 200);
+        String instanceId = PivotInstanceSteps.getPivotInstanceId(String.valueOf(dictionaryId));
         List<ColumnData> payload = List.of(
                 new ColumnData()
                         .setColumn(3)

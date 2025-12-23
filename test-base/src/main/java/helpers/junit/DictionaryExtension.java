@@ -5,11 +5,12 @@ import models.constructorForm.ObjectDto;
 import org.junit.jupiter.api.extension.*;
 import org.junit.platform.commons.support.AnnotationSupport;
 import steps.ConstructorFormSteps;
+import utils.RandomUtils;
 import utils.testBase.ConstructorFormTestBase;
 
 import java.util.Optional;
 
-import static utils.RandomUtils.getRandomInt;
+import static utils.RandomUtils.randomDigits;
 
 public class DictionaryExtension implements BeforeEachCallback, ParameterResolver {
     private final ConstructorFormSteps steps = new ConstructorFormSteps();
@@ -26,7 +27,7 @@ public class DictionaryExtension implements BeforeEachCallback, ParameterResolve
         CreateDictionary config = annotation.get();
 
         ObjectDto dictionary = new ObjectDto()
-                .setCode(config.prefix() + getRandomInt(3))
+                .setCode(config.prefix() + RandomUtils.randomDigits(3))
                 .setName(config.name())
                 .setObjectType("Dictionary")
                 .setParentId(ConstructorFormTestBase.folderId);
