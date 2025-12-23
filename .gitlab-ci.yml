@@ -1,4 +1,0 @@
-test_now:
-  script: echo "Экстренный тест CI"
-  tags: 
-    - gitrun-run001d3-10p.passport.local
