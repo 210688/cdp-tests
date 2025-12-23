@@ -1,24 +1,19 @@
 package api.steps.constructor_form;
 
-import io.qameta.allure.Param;
 import io.restassured.response.Response;
 import models.constructorForm.BackendErrorResponse;
-import models.constructorForm.ObjectDto;
-import models.constructorForm.dictionary.MessageForCreateDictionaryResponse;
+import models.constructorForm.ErrorResponseDto;
+import models.constructorForm.SuccessObjectDto;
 import models.dictionary.DictionaryModel;
 
-import java.util.List;
+import java.util.Optional;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
-import static data.endpoints.ConstructorFormEndpoint.DELETE_ROWS_IN_DICTIONARY;
 import static data.endpoints.ConstructorFormEndpoint.DICTIONARY_ENDPOINT;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
-import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
-import static utils.SoftAssertUtils.assertAll;
-import static utils.SoftAssertUtils.softAssertions;
 
 public class DictionarySteps {
 
@@ -85,15 +80,22 @@ public class DictionarySteps {
         });
     }
 
-    public static void verifyDictionaryNameValidationError(ObjectDto response, String expectedErrorMessage) {
+    public static void verifyDictionaryNameValidationError(ErrorResponseDto response, String expectedErrorMessage) {
 
-        step(format("Проверить, что система возвращает ошибку: '%s'", expectedErrorMessage),
-                () -> {
-            String errorText = response.getInnerException().getInnerException().getData().getMessageText();
+        step(String.format("Проверить, что система возвращает ошибку: '%s'", expectedErrorMessage), () -> {
 
-                    assertThat(errorText)
-                            .as("Ошибка превышения максимальной длины имени справочника")
-                            .isEqualTo(expectedErrorMessage);
-                });
+            // Попытка получить MessageText безопасно через Optional
+            String errorText = Optional.ofNullable(response.getInnerException())
+                    // Если есть вложенный InnerException, берем его, иначе используем текущий
+                    .map(inner -> inner.getInnerException() != null ? inner.getInnerException() : inner)
+                    .map(ErrorResponseDto.InnerException::getData)
+                    .map(ErrorResponseDto.Data::getMessageText)
+                    .orElseThrow(() -> new RuntimeException("MessageText отсутствует в ответе ErrorResponseDto"));
+
+            // Проверка текста ошибки
+            assertThat(errorText)
+                    .as("Ошибка превышения максимальной длины имени справочника")
+                    .isEqualTo(expectedErrorMessage);
+        });
     }
 }

@@ -3,12 +3,14 @@ package api.steps.constructor_form;
 import helpers.constructorForm.ObjectDtoFactory;
 import helpers.constructorForm.ObjectType;
 import io.restassured.response.Response;
-import models.constructorForm.ObjectDto;
+import models.constructorForm.SuccessObjectDto;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
 
 import static api.steps.constructor_form.BaseSteps.createObjectData;
 import static api.steps.constructor_form.BaseSteps.deleteObjects;
@@ -18,30 +20,27 @@ import static utils.SoftAssertUtils.assertAll;
 import static utils.SoftAssertUtils.softAssertions;
 
 public class ObjectSteps {
-    public static String resp;
 
-    /**
-     * Используем класс для создания объекта.
-     */
-    public static ObjectDto createObject(ObjectType type) {
+/*
+    public static SuccessObjectDto createObject(ObjectType type) {
         return createObject(type, 200);
     }
 
-    public static ObjectDto createObject(ObjectType type, Consumer<ObjectDto> customizer) {
+    public static SuccessObjectDto createObject(ObjectType type, Consumer<SuccessObjectDto> customizer) {
         return createObject(type, customizer, 200);
     }
 
-    public static ObjectDto createObject(ObjectType type, int expectedStatus) {
+    public static SuccessObjectDto createObject(ObjectType type, int expectedStatus) {
         return step("Создание " + type.name().toLowerCase(), () ->
                 createObjectData(ObjectDtoFactory.buildFormData(type), expectedStatus)
         );
     }
 
-    public static ObjectDto createObject(ObjectType type, Consumer<ObjectDto> customizer, int expectedStatus) {
+    public static SuccessObjectDto createObject(ObjectType type, Consumer<SuccessObjectDto> customizer, int expectedStatus) {
         return step("Создание " + type.name().toLowerCase() + " с кастомными данными (ожидается статус " + expectedStatus + ")", () ->
                 createObjectData(ObjectDtoFactory.buildFormData(type, customizer), expectedStatus)
         );
-    }
+    }*/
 
 
     /**

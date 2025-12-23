@@ -4,7 +4,7 @@ import helpers.junit.annotations.DeleteObjectFromCreate;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.ExternalDictionarySetupResult;
-import models.constructorForm.ObjectDto;
+import models.constructorForm.SuccessObjectDto;
 import models.constructorForm.getObjectDicitonary.DictionaryItem;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import static api.steps.constructor_form.ObjectSteps.createObject;
+import static api.steps.constructor_form.ObjectApi.createObject;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.EXTERNAL_DICTIONARY;
@@ -39,7 +39,7 @@ public class ExternalDictionaryConstructorFormTests {
     @Description("Проверить добавление соединения и сохранения справочника")
     void checkAddConnectionAndSaveExternalDictionary(FormRegistry formRegistry) throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValueCF("CONNECTION_RESPONSE"));
-        ObjectDto dto = createObject(EXTERNAL_DICTIONARY);
+        SuccessObjectDto dto = createObject(EXTERNAL_DICTIONARY);
         int dictionaryId = dto.getId();
         formRegistry.register(dictionaryId);
         String code = dto.getCode();

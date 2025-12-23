@@ -1,20 +1,17 @@
 import api.steps.constructor_form.FormRegistry;
-import api.steps.constructor_form.ObjectSteps;
+import api.steps.constructor_form.ObjectApi;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import helpers.constructorForm.DataFactory;
 import helpers.constructorForm.ModelHelperr;
-import helpers.constructorForm.ObjectDtoFactory;
-import helpers.constructorForm.ObjectType;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.constructorForm.ErrorResponseDto;
 import models.constructorForm.FormSetupResult;
-import models.constructorForm.ObjectDto;
+import models.constructorForm.SuccessObjectDto;
 import models.constructorForm.TestElementData;
 import models.constructorForm.update.ObjectFormResponse;
 import models.dictionary.DictionaryModel;
-import org.apache.http.HttpStatus;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -25,7 +22,7 @@ import java.util.List;
 
 import static api.steps.constructor_form.DictionaryRowsSteps.deleteRow;
 import static api.steps.constructor_form.DictionarySteps.*;
-import static api.steps.constructor_form.ObjectSteps.createObject;
+import static api.steps.constructor_form.ObjectApi.createObject;
 import static api.steps.constructor_form.PivotInstanceSteps.getPivotInstanceId;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ModelHelperr.*;
@@ -33,7 +30,6 @@ import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
-import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
@@ -57,7 +53,7 @@ public class CreateDictionaryTests {
     @DisplayName("Создать справочник")
     @Description("Проверить, что создается справочник с тестовыми данными")
     void checkCreateDictionaryTest() {
-        ObjectDto createdDto = createObject(DICTIONARY, d -> d
+        SuccessObjectDto createdDto = createObject(DICTIONARY, d -> d
                 .setObjectType("Dictionary")
                 .setCode("dictionary_autotest")
                 .setName("Справочник в рамках автотеста")
@@ -79,8 +75,8 @@ public class CreateDictionaryTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать справочник превышающий разрешенное количество символов в имени")
     @Description("Проверить, что справочник не создается, если превышен лимит символов на создание в количестве 201 символа")
-    void checkLimitSymbolCreateDictionary() throws JsonProcessingException {
-        ObjectDto dto = createObject(DICTIONARY, d -> d
+    void checkLimitSymbolCreateDictionary() {
+        ErrorResponseDto errorDto = createObject(DICTIONARY, d -> d
                         .setObjectType("Dictionary")
                         .setCode("dictionary_autotest")
                         .setName(result)
@@ -88,9 +84,7 @@ public class CreateDictionaryTests {
                         .setParentId(2729),
                 SC_INTERNAL_SERVER_ERROR //TODO скорее всего на 400 поменять статус код
         );
-        String resp = response.jsonPath().getString("InnerException.InnerException.Data.MessageText");
-
-        //verifyDictionaryNameValidationError(dto, "value too long for type character varying(200)");
+        verifyDictionaryNameValidationError(errorDto, "value too long for type character varying(200)");
     }
 
     @Test
@@ -239,7 +233,7 @@ public class CreateDictionaryTests {
     @DisplayName("Добавить столбцы/строки в справочник")
     @Description("Проверить, что добавляются столбцы и строки в справочник, а также есть записи этих изменений")
     void checkAddAttributesInDictionaryTest(FormRegistry formRegistry) {
-        ObjectDto dto = createObject(DICTIONARY);
+        SuccessObjectDto dto = createObject(DICTIONARY);
         int dictionaryId = dto.getId();
         formRegistry.register(dictionaryId);
         String code = dto.getCode();
