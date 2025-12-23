@@ -36,10 +36,24 @@ public class RandomUtils {
     private static final Logger logger = LoggerFactory.getLogger(RandomUtils.class);
     private static final Random RANDOM = new Random();
     private static final Pattern FILE_NAME_REGEX = compile("^[^<>:\"/|?*]+$");
+    private static final char[] RUSSIAN_LETTERS = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя".toCharArray();
+    private static final char[] ENGLISH_LETTERS = "abcdefghijklmnopqrstuvwxyz".toCharArray();
+    private static final char[] SPECIAL_CHARS = "!@#$%^&*()_-+=[]{}|;:,.<>?/".toCharArray();
     private static final String ALPHANUMERIC_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     private static final String ALPHA_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     private static final String SPECIAL_SYMBOLS = "!@#$%^&*№?";
     private static final DateTimeFormatter TIMESTAMP_FORMATTER = ofPattern("yyyyMMdd_HHmmss");
+
+    public static String generateEnglishStringMixed(int length) {
+        if (length <= 0) return "";
+
+        char[] result = new char[length];
+        for (int i = 0; i < length; i++) {
+            char letter = ENGLISH_LETTERS[RANDOM.nextInt(ENGLISH_LETTERS.length)];
+            result[i] = RANDOM.nextBoolean() ? Character.toUpperCase(letter) : letter;
+        }
+        return new String(result);
+    }
 
     public static String getRandomString(int length) {
         String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";

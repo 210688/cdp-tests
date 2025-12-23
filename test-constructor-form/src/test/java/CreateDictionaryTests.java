@@ -34,17 +34,19 @@ import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
+import static utils.RandomUtils.generateEnglishStringMixed;
 
 @DeleteObjectFromCreate
 public class CreateDictionaryTests {
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
+    private static final String result = generateEnglishStringMixed(201);
 
     @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
-    @AllureId("32691")
+    @AllureId("32680")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -55,6 +57,27 @@ public class CreateDictionaryTests {
                 .setObjectType("Dictionary")
                 .setCode("dictionary_autotest")
                 .setName("Справочник в рамках автотеста")
+                .setAuthor("autotest")
+                .setParentId(2729)
+        );
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("История изменений / Добавление атрибута")
+    @AllureId("32681")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Создать справочник превышающий разрешенное количество символов в имени")
+    @Description("Проверить, что справочник не создается, если превышен лимит символов на создание в количестве 201 символа")
+    void checkLimitSymbolCreateDictionary() {
+        ObjectDto createdDto = createObject(DICTIONARY, d -> d
+                .setObjectType("Dictionary")
+                .setCode("dictionary_autotest")
+                .setName(result)
                 .setAuthor("autotest")
                 .setParentId(2729)
         );
