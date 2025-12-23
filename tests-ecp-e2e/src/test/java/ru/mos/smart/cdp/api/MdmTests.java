@@ -20,7 +20,6 @@ import utils.FileDownloadManager;
 import java.io.IOException;
 import java.util.List;
 
-import static api.steps.cdp.fileStore.FileStoreSteps.checkFile;
 import static api.steps.cdp.mdm.MdmSteps.*;
 import static api.steps.cdp.mdm.UsersCountApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
