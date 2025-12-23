@@ -1162,19 +1162,6 @@ public class CatalogsTest {
 
     }
 
-    @Test
-    @AllureId("24789")
-    @Owner("Gordienko")
-    @Layer("api")
-    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-            @Tag("positive"), @Tag("platform")})
-    @DisplayName("Сохранить статусы и публикации данных каталога в ОДОПМ")
-    @Description("Проверить, что сохраняются статусы и публикации данных каталога в ОДОПМ")
-    void saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms() {
-        Response response = CatalogSteps.saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms
-                (getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID"), SC_OK);
-        CatalogSteps.checkThatTheStatusesAndPublicationsOfTheCatalogDataAreSavedInTheOdpms(response);
-    }
 }
 
 

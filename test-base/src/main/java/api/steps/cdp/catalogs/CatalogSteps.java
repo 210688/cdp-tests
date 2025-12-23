@@ -1065,21 +1065,6 @@ public class CatalogSteps {
         });
     }
 
-    public static CatalogsPublishRoot createDocumentOfTheSpecifiedTypePublish(String anyDocumentTypeCode, int httpStatusCode) {
-        return step("Создать документ заданного типа \"PUBLISH\"", () -> {
-            String url = String.format("%s/%s?flagReindex=true", CATALOGS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
-            String requestBody = readStringFromFile(getDocumentValue("CATALOGS_CRUD_CREATE_REQUEST"));
-            Response response = givenAuthUser()
-                    .body(requestBody)
-                    .post(url)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(CatalogsPublishRoot.class);
-        });
-    }
-
     public static void checkThatTheStatusesAndPublicationsOfTheCatalogDataAreSavedInTheOdpms(Response response) {
         step("Проверить, что сохраняются статусы и публикации данных каталога в ОДОПМ", () -> {
             CatalogsProcessResponse catalogsProcessResponse = response.as(CatalogsProcessResponse.class);
