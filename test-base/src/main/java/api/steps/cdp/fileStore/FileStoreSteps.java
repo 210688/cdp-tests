@@ -2,6 +2,8 @@ package api.steps.cdp.fileStore;
 
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import models.cdp.erknm.ErknmData;
+import models.cdp.eventmanager.EventmanagerCrud;
 import models.cdp.filestore.*;
 import models.cdp.filestore.fileAttrs.DeltaFileAttrs;
 import models.cdp.filestore.fileAttrs.FileAttrsResponse;
@@ -1120,6 +1122,101 @@ public class FileStoreSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static FolderResponse createFolderInTheFilestore(String systemCode, int httpStatusCode) {
+        return step("Создать папку в filestore", () -> {
+            String url = format("%s?systemCode=%s", FILESTORE_V2_FOLDER_CREATE.getUrl(), systemCode);
+            String requestBody = readStringFromFile(getDocumentValue("FILESTORE_V2_FOLDER_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(FolderResponse.class);
+        });
+    }
+
+    public static void checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(FolderResponse actualDocumentSend, String
+            expectedSubscriptionNameTypeCodeSend) {
+        step("Проверить, что создаётся parentId документа заданного типа" + expectedSubscriptionNameTypeCodeSend, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getName();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionNameTypeCodeSend, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionNameTypeCodeSend);
+        });
+    }
+
+    public static void checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedPath(FolderResponse actualDocumentSend, String
+            expectedSubscriptionPathTypeCodeSend) {
+        step("Проверить, что создаётся path документа заданного типа" + expectedSubscriptionPathTypeCodeSend, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getPath();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionPathTypeCodeSend, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionPathTypeCodeSend);
+        });
+    }
+
+    public static void checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedDescription(FolderResponse actualDocumentSend, String
+            expectedSubscriptionDescriptionTypeCodeSend) {
+        step("Проверить, что создаётся path документа заданного типа" + expectedSubscriptionDescriptionTypeCodeSend, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentSend.getAttrs().getDescription();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionDescriptionTypeCodeSend, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionDescriptionTypeCodeSend);
+        });
+    }
+
+    public static void verifyThatFolderIsCreatedInTheFilestore(FolderResponse actualDocumentSend, String
+            expectedSubscriptionPathTypeCodeSend, String expectedSubscriptionNameTypeCodeSend, String expectedSubscriptionDescriptionTypeCodeSend) {
+        step("Проверить, что создаётся папка в filestore", () -> {
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedPath(actualDocumentSend, expectedSubscriptionPathTypeCodeSend);
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedName(actualDocumentSend, expectedSubscriptionNameTypeCodeSend);
+            checkThatASubscriptionTypeCodeOfTheSpecifiedTypeIsCreatedDescription(actualDocumentSend, expectedSubscriptionDescriptionTypeCodeSend);
+        });
+    }
+
+    public static Response deleteFolderInTheFilestore(String id, String systemCode, int httpStatusCode) {
+        return step("Удалить папку в filestore", () -> {
+            String url = format("%s/%s?errorIfNotEmpty=true&systemCode=%s", FILESTORE_V2_FOLDER_REMOVE_FOLDER.getUrl(), id,  systemCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static ErknmData deleteAgainFolderInTheFilestore(String id, String systemCode, int httpStatusCode) {
+        return step("Удалить повторно папку в filestore", () -> {
+            String url = format("%s/%s?errorIfNotEmpty=true&systemCode=%s", FILESTORE_V2_FOLDER_REMOVE_FOLDER.getUrl(), id,  systemCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheFolderIsActuallyBeingDeleted(ErknmData errorMessage, String expectedErrorUserMessage,
+                                                                 String eventId) {
+        step("Проверить, что действительно удаляется папка" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = String.format(expectedErrorUserMessage, eventId).trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

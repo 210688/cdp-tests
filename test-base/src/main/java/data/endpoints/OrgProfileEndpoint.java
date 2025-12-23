@@ -21,6 +21,7 @@ public enum OrgProfileEndpoint {
     ORGPROFILE_CRUD_CREATE("app/sys/orgprofile/crud/create/"),
     ORGPROFILE_CRUD_DELETE("app/sys/orgprofile/crud/delete/"),
     ORGPROFILE_CRUD_FETCH_ID("/app/sys/orgprofile/crud/fetch/"),
+    ORGPROFILE_CRREATE("/app/sys/orgprofile/orgprofile/create"),
     ORGPROFILE_CRUD_COUNT("/app/sys/orgprofile/crud/count/"),
     ORGPROFILE_LOG_ROW("/app/sys/orgprofile/log/row/"),
     ORGPROFILE_SCHEMA_BY_XSD("app/sys/orgprofile/schema/byXsd/"),
