@@ -1126,9 +1126,23 @@ public class CatalogsTest {
     }
 
     @Test
+    @AllureId("24789")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform")})
+    @DisplayName("Сохранить статусы и публикации данных каталога в ОДОПМ")
+    @Description("Проверить, что сохраняются статусы и публикации данных каталога в ОДОПМ")
+    void saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms() {
+        Response response = CatalogSteps.saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms
+                (getDocumentValue("CATALOGS_DATA_BUFF_CATALOG_PUBLISH_DOC_ID"), SC_OK);
+        CatalogSteps.checkThatTheStatusesAndPublicationsOfTheCatalogDataAreSavedInTheOdpms(response);
+    }
+
+    @Test
+    @AllureId("24701")
     @OnPreprodAndStageOnly
     @Comment("Нельзя создавать документы на проде для catalogs")
-    @AllureId("24701")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
@@ -1143,9 +1157,11 @@ public class CatalogsTest {
         CatalogsPublishRoot documentDelete = CatalogSteps.deleteDocumentOfTheSpecifiedTypePublish(eventId, "PUBLISH", SC_OK);
         CatalogSteps.verifyThatDocumentOfTheSpecifiedTypePublishIsBeingDelete(documentDelete,
                 "UGD_EHD", "odopm", "116945");
-        ErknmData  errorMessage = CatalogSteps.deleteAgainDocumentOfTheSpecifiedTypePublish(eventId, "PUBLISH", SC_NOT_FOUND);
+        ErknmData errorMessage = CatalogSteps.deleteAgainDocumentOfTheSpecifiedTypePublish(eventId, "PUBLISH", SC_NOT_FOUND);
         CatalogSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypePublish(errorMessage, DELETE_DOCUMENT_PUBLISH.content);
+
     }
+
 }
 
 
