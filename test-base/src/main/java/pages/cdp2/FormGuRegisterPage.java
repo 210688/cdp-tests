@@ -13,7 +13,7 @@ import static pages.cdp2.FormAddingGuPage.*;
 public class FormGuRegisterPage {
     private static final SelenideElement
 
-            formGuRegisterText = $(".bs-text-ex__h4"),
+            formGuRegisterText = $("h1.bs-text-ex__h1"),
             createdGuInRegister = $$("span.hyperlinkText")
                     .findBy(Condition.exactText("Госуслуга для автотестов")),
             titleOfCreatedGu = $("h3.bs-text-ex__h3"),
