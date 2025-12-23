@@ -5,12 +5,15 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.catalog.CatalogDoc;
 import models.cdp.catalog.CatalogsProcessResponse;
+import models.cdp.catalog.CatalogsPublishRoot;
 import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
 import models.cdp.catalog.catalogCsv.CsvBuild;
+import models.cdp.erknm.ErknmData;
 import org.assertj.core.api.Assertions;
 
 import java.io.File;
 import java.nio.file.Files;
+import java.util.List;
 
 import static authorization.spec.AuthSpec.*;
 import static data.endpoints.CatalogsEndpoint.*;
@@ -988,6 +991,7 @@ public class CatalogSteps {
             return response;
         });
     }
+
     public static Response getTheCurrentNumberOfDirectoryEntries(int httpStatusCode) {
         return step("Получить текущее количество записей каталогов", () -> {
             String url = String.format("%s/", CATALOGS_DATA_CATALOG_COUNTS.getUrl());
@@ -1002,7 +1006,7 @@ public class CatalogSteps {
     }
 
     public static Response getTypedDirectoryDataByGlobalObjectIdentifier(String catalogCode, String globalIds,
-                                                                          String sourceCode, int httpStatusCode) {
+                                                                         String sourceCode, int httpStatusCode) {
         return step("Получить типизированные данные каталога по ид глобальных идентификаторов объектов", () -> {
             String url = String.format("%s/%s/%s?globalIds=%s", CATALOGS_DATA_CATALOG_DATA.getUrl(), sourceCode, catalogCode, globalIds);
             Response response = givenServiceUser()
@@ -1061,12 +1065,115 @@ public class CatalogSteps {
         });
     }
 
+    public static CatalogsPublishRoot createDocumentOfTheSpecifiedTypePublish(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"PUBLISH\"", () -> {
+            String url = String.format("%s/%s?flagReindex=true", CATALOGS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("CATALOGS_CRUD_CREATE_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(CatalogsPublishRoot.class);
+        });
+    }
+
     public static void checkThatTheStatusesAndPublicationsOfTheCatalogDataAreSavedInTheOdpms(Response response) {
         step("Проверить, что сохраняются статусы и публикации данных каталога в ОДОПМ", () -> {
             CatalogsProcessResponse catalogsProcessResponse = response.as(CatalogsProcessResponse.class);
             assertThat(catalogsProcessResponse.getProcessId())
                     .as("processId и publishProcessId должны быть разными")
                     .isNotEqualTo(catalogsProcessResponse.getPublishProcessId());
+        });
+    }
+
+    public static void checkThatAsubscriberCodeOfTheFileCatalogSupplierIsCreated(CatalogsPublishRoot actualDocumentSend, String
+            expectedFileCatalogSupplierSend) {
+        step("Проверить, что создаётся catalogSupplier документа заданного типа" + expectedFileCatalogSupplierSend, () -> {
+            String actualSendFileIdValue = actualDocumentSend.getPublish().getCatalogSupplier();
+            Assertions.assertThat(actualSendFileIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedFileCatalogSupplierSend, actualSendFileIdValue)
+                    .isEqualTo(expectedFileCatalogSupplierSend);
+        });
+    }
+
+    public static void checkThatAsubscriberCodeOfTheFileCatalogRecipientIsCreated(CatalogsPublishRoot actualDocumentSend, String
+            expectedFileCatalogRecipientSend) {
+        step("Проверить, что создаётся catalogRecipient документа заданного типа" + expectedFileCatalogRecipientSend, () -> {
+            String actualSendFileIdValue = actualDocumentSend.getPublish().getCatalogRecipient();
+            Assertions.assertThat(actualSendFileIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedFileCatalogRecipientSend, actualSendFileIdValue)
+                    .isEqualTo(expectedFileCatalogRecipientSend);
+        });
+    }
+
+    public static void checkThatAsubscriberCodeOfTheFileCatalogCodeIsCreated(CatalogsPublishRoot actualDocumentSend, String
+            expectedFileCatalogCodeSend) {
+        step("Проверить, что создаётся catalogCode документа заданного типа" + expectedFileCatalogCodeSend, () -> {
+            String actualSendFileIdValue = String.valueOf(actualDocumentSend.getPublish().getCatalogCode());
+            Assertions.assertThat(actualSendFileIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedFileCatalogCodeSend, actualSendFileIdValue)
+                    .isEqualTo(expectedFileCatalogCodeSend);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypePublishIsBeingCreated(CatalogsPublishRoot actualDocumentSend, String
+            expectedFileCatalogSupplierSend, String expectedFileCatalogRecipientSend, String expectedFileCatalogCodeSend) {
+        step("Проверить, что создаётся документ заданного типа \"PUBLISH\"", () -> {
+            checkThatAsubscriberCodeOfTheFileCatalogSupplierIsCreated(actualDocumentSend, expectedFileCatalogSupplierSend);
+            checkThatAsubscriberCodeOfTheFileCatalogRecipientIsCreated(actualDocumentSend, expectedFileCatalogRecipientSend);
+            checkThatAsubscriberCodeOfTheFileCatalogCodeIsCreated(actualDocumentSend, expectedFileCatalogCodeSend);
+        });
+    }
+
+    public static CatalogsPublishRoot deleteDocumentOfTheSpecifiedTypePublish(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"PUBLISH\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", CATALOGS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenAuthUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(CatalogsPublishRoot.class);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypePublishIsBeingDelete(CatalogsPublishRoot actualDocumentSend, String
+            expectedFileCatalogSupplierSend, String expectedFileCatalogRecipientSend, String expectedFileCatalogCodeSend) {
+        step("Проверить, что удаляется документ заданного типа \"PUBLISH\"", () -> {
+            checkThatAsubscriberCodeOfTheFileCatalogSupplierIsCreated(actualDocumentSend, expectedFileCatalogSupplierSend);
+            checkThatAsubscriberCodeOfTheFileCatalogRecipientIsCreated(actualDocumentSend, expectedFileCatalogRecipientSend);
+            checkThatAsubscriberCodeOfTheFileCatalogCodeIsCreated(actualDocumentSend, expectedFileCatalogCodeSend);
+        });
+    }
+
+    public static ErknmData deleteAgainDocumentOfTheSpecifiedTypePublish(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ повторно заданного типа \"PUBLISH\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", CATALOGS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenAuthUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypePublish(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"PUBLISH\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            Assertions.assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

@@ -7,13 +7,14 @@ import models.cdp.dicts.DictionarElement.DictionaryData;
 import models.cdp.dicts.DictionarElement.DictionaryData.ValueDict;
 import models.cdp.dicts.DictionarElement.DictionaryData.ValueDict.Element;
 import models.cdp.dicts.DictionaryAttributes;
+import utils.RandomUtils;
 
 import static api.steps.cdp.dictionary.DictionarySteps.getDictionaryData;
 import static api.steps.cdp.dictionary.DictionarySteps.saveDictionary;
 import static helpers.factories.DictsItemTestFactory.createItem;
 import static io.qameta.allure.Allure.step;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.RandomUtils.getRandomInt;
+import static utils.RandomUtils.randomDigits;
 import static utils.RandomUtils.getRandomString;
 
 
@@ -22,7 +23,7 @@ public class DictionaryHelper {
     private static final String EDIT_DICT = "autotest_editing";
 
     public String generateRandomCode() {
-        return getRandomInt(2);
+        return RandomUtils.randomDigits(2);
     }
 
     public String generateRandomName() {
