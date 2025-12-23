@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.filestore.FilestoreData;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
@@ -1061,6 +1062,74 @@ public class UsersCountApiSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static Response createStreetDirectory(int httpStatusCode) {
+        return step("Создать справочник улиц", () -> {
+            String url = String.format("%s", MDM_API_V1_BTI_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_BTI_FIND_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatStreetDirectoryIsBeingCreated(Response response) {
+        step("Проверить, что создаётся справочник улиц", () -> {
+            assertThat(response)
+                    .as("В ответе должно приходить id")
+                    .isNotNull();
+        });
+    }
+
+    public static Response deleteStreetDirectory(String eventId, int httpStatusCode) {
+        return step("Удалить справочник улиц", () -> {
+            String url = String.format("%s", MDM_API_V1_BTI_DELETE.getUrl());
+            String requestBody = String.format(
+                    "{ \"btiCode\": \"string\", \"btiName\": \"string\", \"id\": \"%s\", \"sortValue\": \"string\" }",
+                    eventId);
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static ErknmData deleteAgainStreetDirectory(String eventId, int httpStatusCode) {
+        return step("Удалить повторно справочник улиц", () -> {
+            String url = String.format("%s", MDM_API_V1_BTI_DELETE.getUrl());
+            String requestBody = String.format(
+                    "{ \"btiCode\": \"string\", \"btiName\": \"string\", \"id\": \"%s\", \"sortValue\": \"string\" }",
+                    eventId);
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatTheDocumentIsDeletedForStreetDirectories(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ удаляется для справочников улиц" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

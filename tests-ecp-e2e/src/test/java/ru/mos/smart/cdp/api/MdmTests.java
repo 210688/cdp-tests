@@ -8,6 +8,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.filestore.FilestoreData;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
@@ -31,6 +32,7 @@ import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.CREATE_DATE_FORM_REQUIRED;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_BTI;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -904,12 +906,13 @@ public class MdmTests {
         checkThatWeReceiveDateTimeFormat(response, expectedResponse);
 
     }
-        @Test
-        @AllureId("23834")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-                @Tag("platform"), @Tag("mdm")})
+
+    @Test
+    @AllureId("23834")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Проверка по дате рабочего или выходного дня")
     @Description("Проверить, что получаем рабочий день в ответе от сервера")
     void checkByDateOfWorkingDayOrWeekend() {
@@ -1013,6 +1016,26 @@ public class MdmTests {
                 response,
                 "id",
                 getDocumentValue("MDM_API_V1_BTI_FIND_ID"));
+    }
+
+    @Test
+    @OnPreprodAndStageOnly
+    @Comment("На проде нелязя создавать справояники для улиц в bti")
+    @AllureId("23979")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать справочник улиц")
+    @Description("Проверить, что создаётся справочник улиц")
+    void createStreetDirectory() {
+        Response createResponse = UsersCountApiSteps.createStreetDirectory(SC_OK);
+        UsersCountApiSteps.verifyThatStreetDirectoryIsBeingCreated(createResponse);
+        String responseBody = createResponse.getBody().asString();
+        String eventId = responseBody.trim();
+        UsersCountApiSteps.deleteStreetDirectory(eventId, SC_OK);
+        ErknmData errorMessage = UsersCountApiSteps.deleteAgainStreetDirectory(eventId, SC_INTERNAL_SERVER_ERROR);
+        UsersCountApiSteps.checkThatTheDocumentIsDeletedForStreetDirectories(errorMessage, DELETE_DOCUMENT_BTI.content);
     }
 }
 
