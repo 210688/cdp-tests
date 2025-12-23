@@ -1018,9 +1018,24 @@ public class MdmTests {
     }
 
     @Test
+    @AllureId("24344")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Черный день календаря (рабочая суббота и пр.)?")
+    @Description("Проверить, что получаем черный день календаря (рабочая суббота и пр.)?")
+            void blackDayOnTheCalendar() {
+        String expectedResponse = "true";
+        Response response = UsersCountApiSteps.blackDayOnTheCalendar("2025-11-01", SC_OK);
+        UsersCountApiSteps.checkThatWeGetBlackDayOnTheCalendar(response, expectedResponse);
+
+    }
+
+    @Test
+    @AllureId("23979")
     @OnPreprodAndStageOnly
     @Comment("На проде нелязя создавать справояники для улиц в bti")
-    @AllureId("23979")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),

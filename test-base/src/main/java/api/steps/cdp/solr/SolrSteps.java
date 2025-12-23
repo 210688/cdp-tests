@@ -7,11 +7,22 @@ import models.cdp.search.GeneralSearchRequest;
 import models.cdp.search.SearchData;
 import models.cdp.solr.CoresAndTypes;
 import models.cdp.solr.SolrModel;
+import org.assertj.core.api.Assertions;
 
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.CATALOGS_SOURCE_CODES;
 import static data.endpoints.SearchEndpoint.*;
@@ -228,4 +239,20 @@ public class SolrSteps {
             return response;
         });
     }
+
+    public static Response exportingTheApgrApgrApgrDirectory(String documentType, int httpStatusCode) {
+        return step("Экспорт справочника APGR_APGR_APGR", () -> {
+            String url = String.format("%s?documentType=%s", SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES.getUrl(), documentType);
+            Response response = givenAuthUser()
+                    .accept("application/zip")
+                    .get(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
+

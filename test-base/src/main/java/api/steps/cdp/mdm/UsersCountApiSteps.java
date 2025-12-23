@@ -1072,6 +1072,19 @@ public class UsersCountApiSteps {
         });
     }
 
+
+    public static Response blackDayOnTheCalendar(String localDate, int httpStatusCode){
+        return step("Черный день календаря (рабочая суббота и пр.)?", () -> {
+            String url = String.format("%s/%s/", MDM_API_V1_BUSINESS_CALENDAR_IS_BLACK_DAY.getUrl(), localDate);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static Response createStreetDirectory(int httpStatusCode) {
         return step("Создать справочник улиц", () -> {
             String url = String.format("%s", MDM_API_V1_BTI_CREATE.getUrl());
@@ -1086,7 +1099,14 @@ public class UsersCountApiSteps {
             return response;
         });
     }
-
+    public static void checkThatWeGetBlackDayOnTheCalendar(Response response, String expectedValue) {
+        step("Проверить, что получаем черный день календаря (рабочая суббота и пр.)?", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должно приходит булевое значение")
+                    .isEqualTo(expectedValue);
+        });
+    }
     public static void verifyThatStreetDirectoryIsBeingCreated(Response response) {
         step("Проверить, что создаётся справочник улиц", () -> {
             assertThat(response)

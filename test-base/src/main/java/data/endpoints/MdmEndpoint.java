@@ -47,6 +47,7 @@ public enum MdmEndpoint {
     MDM_API_V1_BUSINESS_CALENDAR_ADD_WORK_HOURS("app/sys/mdm/api/v1/businessCalendar/addWorkHours/"),
     MDM_API_V1_BUSINESS_CALENDAR_ADD_WORK_DAYS("app/sys/mdm/api/v1/businessCalendar/addWorkDays/"),
     MDM_API_V1_NOW_OFFSET("app/sys/mdm/api/v1/now/offset/"),
+    MDM_API_V1_BUSINESS_CALENDAR_IS_BLACK_DAY("app/sys/mdm/api/v1/businessCalendar/isBlackDay/"),
     MDM_API_V1_NSI_DICT_LIST_ALL("app/sys/mdm/api/v1/nsi/dict/list/all"),
     MDM_API_V1_NSI_DICT_LIST_FIND_BY_NAME_LIKE("app/sys/mdm/api/v1/nsi/dict/list/findByNameLike/"),
     MDM_API_V1_NSI_META_DICT("app/sys/mdm/api/v1/nsi/meta/dict/"),
