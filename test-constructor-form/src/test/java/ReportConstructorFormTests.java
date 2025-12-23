@@ -13,22 +13,22 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import steps.FilterService;
 import steps.ShablonObjectSteps;
+import api.steps.constructor_form.PivotInstanceSteps;
 
 import java.util.List;
 
 import static helpers.constructorForm.ModelHelper.*;
-import static helpers.constructorForm.ObjectFactory.ObjectType.*;
-import static io.qameta.allure.Allure.step;
+import static helpers.constructorForm.ObjectType.DICTIONARY;
+import static helpers.constructorForm.ObjectType.FORM_REPORT;
 import static java.lang.String.valueOf;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.FilterService.createModelReportFromFilter;
 import static steps.ReportSteps.addFiltersAnd;
 import static steps.ShablonObjectSteps.createModelReport;
-import static steps.ShablonObjectSteps.createModelReportFromFilter;
-import static utils.constructorFormUtils.DictionaryHelper.getPivotInstanceIdFormCF;
+import static api.steps.constructor_form.DictionarySteps.addElement;
+import static api.steps.constructor_form.DictionarySteps.getElements;
 
 @DeleteObjectFromCreate
 public class ReportConstructorFormTests {
@@ -49,7 +49,7 @@ public class ReportConstructorFormTests {
         int reportId = persistentReport.getReportId();
         String code = persistentReport.getReportCode();
         createModelReport(valueOf(reportId), valueOf(code), dictionaryId, 200);
-        String pivotInstanceGuid = getPivotInstanceIdFormCF(valueOf(reportId), 200);
+        String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(valueOf(reportId));
         checkInstanceId(pivotInstanceGuid);
     }
 
@@ -67,11 +67,11 @@ public class ReportConstructorFormTests {
         FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
-        addElementToDictionary(valueOf(dictionaryId), model, 200);
+        addElement(dictionaryId, model, 200);
         ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictionaryId);
         int reportId = persistentReport.getReportId();
-        getPivotInstanceIdFormCF(valueOf(reportId), 200);
-        DictionaryModel listElementDictionary = getDictionaryElements(valueOf(dictionaryId), 200);
+        PivotInstanceSteps.getPivotInstanceId(valueOf(reportId));
+        DictionaryModel listElementDictionary = getElements(dictionaryId, 200);
         checkDictionaryContents(listElementDictionary, List.of("Тестовый элемент для проверки заполнения 1",
                 "Тестовый элемент для проверки заполнения 2"), 2);
     }
@@ -97,7 +97,7 @@ public class ReportConstructorFormTests {
         setupDictionaryData(result);
         ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, result.getDictionaryId());
         int reportId = persistentReport.getReportId();
-        String pivotInstanceGuid = getPivotInstanceIdFormCF(valueOf(reportId), 200);
+        String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(valueOf(reportId));
         Response response = cutRowsInDictionary(pivotInstanceGuid, new int[]{0}, 200);
         checkCutRows(response);
     }
@@ -122,11 +122,11 @@ public class ReportConstructorFormTests {
         FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY, customElements, DEFAULT_ATTRIBUTES);
         setupDictionaryData(result);
 
-        String pivotInstanceGuid = getPivotInstanceIdFormCF(valueOf(result.getDictionaryId()), 200);
+        String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(valueOf(result.getDictionaryId()));
         deleteRowsInDictionary(pivotInstanceGuid, new int[]{1}, 200);
         Response response = savePivotChanges(pivotInstanceGuid, 200);
         checkResponseIsTrue(response);
-        DictionaryModel initialElements = getDictionaryElements(valueOf(result.getDictionaryId()), 200);
+        DictionaryModel initialElements = getElements(result.getDictionaryId(), 200);
         checkDictionaryContents(initialElements, List.of("Тестовый элемент для проверки удаления 1",
                 "Тестовый элемент для проверки удаления 3"), 2);
     }
@@ -134,7 +134,7 @@ public class ReportConstructorFormTests {
     private void setupDictionaryData(FormSetupResult result) {
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
-        addElementToDictionary(valueOf(dictionaryId), model, 200);
+        addElement(dictionaryId, model, 200);
     }
 
     @Test
@@ -174,7 +174,7 @@ public class ReportConstructorFormTests {
 
         FormSetupResult mainDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY, elementFromDictionary, DEFAULT_ATTRIBUTES);
         int dictionaryId = mainDictionary.getDictionaryId();
-        addElementToDictionary(valueOf(dictionaryId), mainDictionary.getDictionaryModel(), 200);
+        addElement(dictionaryId, mainDictionary.getDictionaryModel(), 200);
         ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictionaryId);
         int reportId = persistentReport.getReportId();
         String code = persistentReport.getReportCode();

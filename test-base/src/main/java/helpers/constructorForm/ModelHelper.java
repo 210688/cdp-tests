@@ -1,7 +1,6 @@
 package helpers.constructorForm;
 
 import api.steps.constructor_form.FormRegistry;
-import helpers.constructorForm.ObjectFactory.ObjectType;
 import models.constructorForm.*;
 import models.constructorForm.attributes.Attribute;
 import models.dictionary.DictionaryModel;

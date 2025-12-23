@@ -1,13 +1,19 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.dssign.DssSignApiSteps;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.dssign.DssSignProfile;
 import models.cdp.dssign.DssignData;
 import models.cdp.dssign.UserAttributesResponse;
 import models.cdp.dssign.UserRegisterData;
+import models.cdp.erknm.ErknmData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -21,6 +27,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.*;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_PROVIDER;
 import static utils.FileUtils.readStringFromFile;
 import static utils.RandomUtils.getRandomLatinsCharacters;
 
@@ -169,5 +176,26 @@ public class DssSignTests {
         Response response = DssSignApiSteps.getListOfCaProviders("ACTIVE", SC_OK);
         checkJsonEquality("Проверить, что получаем список поставщиков удостоверяющего центра",
                 expectedResponse, response);
+    }
+
+    @Test
+    @Comment("На проде нельзя создавать документы для dssign")
+    @OnPreprodAndStageOnly
+    @AllureId("25021")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("dsssign"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"), @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать новый провайдер в контроллере поставщиков")
+    @Description("Проверить, что получаем новый провайдер в контроллере поставщиков")
+    void createNewProviderInTheProviderController() throws JsonProcessingException {
+        Response response = DssSignApiSteps.createNewProviderInTheProviderController(SC_OK);
+        DssSignApiSteps.verifyThatWeReceiveNewProviderInTheProviderController(response);
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode jsonNode = mapper.readTree(response.getBody().asString());
+        int providerId = jsonNode.get("id").asInt();
+        DssSignApiSteps.deleteNewProviderInTheProviderController(String.valueOf(providerId), SC_OK);
+        ErknmData errorMessage = DssSignApiSteps.deleteAgainNewProviderInTheProviderController(String.valueOf(providerId), SC_NOT_FOUND);
+        DssSignApiSteps.checkThatTheDocumentHasActuallyBeenDeletedInTheSupplierController(errorMessage, DELETE_DOCUMENT_PROVIDER.content);
+
     }
 }
