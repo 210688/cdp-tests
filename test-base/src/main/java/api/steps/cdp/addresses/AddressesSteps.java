@@ -535,6 +535,22 @@ public class AddressesSteps {
         });
     }
 
+
+    public static AddressesLandRoot createDocumentWithTheLandType(int httpStatusCode) {
+        return step("Создать документ с типом \"LAND\"", () -> {
+            String url = String.format("%s/", ADDRESSES_LAND_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_LAND_ID_RESPONSE"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressesLandRoot.class);
+        });
+    }
+
     public static AddressesBuildingRoot createDocumentWithTheBuildingType(int httpStatusCode) {
         return step("Создать документ с типом \"BUILDING\"", () -> {
             String url = String.format("%s/", ADDRESSES_BUILDING_CREATE.getUrl());
@@ -562,6 +578,38 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(AddressRoot.class);
+        });
+    }
+
+    public static void checkThatAsubscriberCodeOfTheFileOdopmIdIsCreated(AddressesLandRoot actualDocumentSend, String
+            expectedFileOdopmIdSend) {
+        step("Проверить, что создаётся odopmId документа заданного типа" + expectedFileOdopmIdSend, () -> {
+            String actualSendFileIdValue = actualDocumentSend.getLand().getOdopm().getOdopmId();
+            assertThat(actualSendFileIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedFileOdopmIdSend, actualSendFileIdValue)
+                    .isEqualTo(expectedFileOdopmIdSend);
+        });
+    }
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeLandIsBeingCreate(AddressesLandRoot actualDocumentSend, String
+            expectedFileOdopmDatasetIdSend, String expectedFileOdopmIdSend) {
+        step("Проверить, что создаётся документ с типом \"LAND\"", () -> {
+            checkThatAsubscriberCodeOfTheFileOdopmDatasetIdIsCreated(actualDocumentSend, expectedFileOdopmDatasetIdSend);
+            checkThatAsubscriberCodeOfTheFileOdopmIdIsCreated(actualDocumentSend, expectedFileOdopmIdSend);
+        });
+    }
+
+    public static AddressesLandRoot deleteDocumentWithTheLandType(String id, int httpStatusCode) {
+        return step("Удалить документ с типом \"LAND\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressesLandRoot.class);
         });
     }
 
@@ -617,6 +665,7 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(AddressesBuildingRoot.class);
+
         });
     }
 
@@ -675,6 +724,28 @@ public class AddressesSteps {
         });
     }
 
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeLandIsBeingDelete(AddressesLandRoot actualDocumentSend, String
+            expectedFileOdopmDatasetIdSend, String expectedFileOdopmIdSend) {
+        step("Проверить, что удаляется документ с типом \"LAND\"", () -> {
+            checkThatAsubscriberCodeOfTheFileOdopmDatasetIdIsCreated(actualDocumentSend, expectedFileOdopmDatasetIdSend);
+            checkThatAsubscriberCodeOfTheFileOdopmIdIsCreated(actualDocumentSend, expectedFileOdopmIdSend);
+        });
+    }
+
+    public static ErknmData deleteAgainDocumentWithTheLandType(String id, int httpStatusCode) {
+        return step("Удалить повторно документ с типом \"LAND\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
     public static void checkThatTheDocumentIsDeleteForTheSpecifiedTypeBuilding(AddressesBuildingRoot actualDocumentSend, String
             expectedFileUseSend, String expectedFileWallMaterialSend, String expectedFileFloorSend) {
         step("Проверить, что удаляется документ с типом \"BUILDING\"", () -> {
@@ -711,6 +782,17 @@ public class AddressesSteps {
     }
 
 
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeLand(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"LAND\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            Assertions.assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что документ действительно удалился для заданного типа \"BUILDING\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -737,7 +819,6 @@ public class AddressesSteps {
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
-
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
@@ -803,21 +884,6 @@ public class AddressesSteps {
         });
     }
 
-    public static AddressesLandRoot createDocumentWithTheLandType(int httpStatusCode) {
-        return step("Создать документ с типом \"LAND\"", () -> {
-            String url = String.format("%s/", ADDRESSES_LAND_CREATE.getUrl());
-            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_LAND_ID_RESPONSE"));
-            Response response = givenServiceUser()
-                    .body(requestBody)
-                    .post(url)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(AddressesLandRoot.class);
-        });
-    }
-
     public static void checkThatAsubscriberCodeOfTheFileOdopmDatasetIdIsCreated(AddressesLandRoot actualDocumentSend, String
             expectedFileOdopmDatasetIdSend) {
         step("Проверить, что создаётся odopmDatasetId документа заданного типа" + expectedFileOdopmDatasetIdSend, () -> {
@@ -828,23 +894,6 @@ public class AddressesSteps {
                     .isEqualTo(expectedFileOdopmDatasetIdSend);
         });
     }
-
-    public static void checkThatAsubscriberCodeOfTheFileOdopmIdIsCreated(AddressesLandRoot actualDocumentSend, String
-            expectedFileOdopmIdSend) {
-        step("Проверить, что создаётся odopmId документа заданного типа" + expectedFileOdopmIdSend, () -> {
-            String actualSendFileIdValue = actualDocumentSend.getLand().getOdopm().getOdopmId();
-            assertThat(actualSendFileIdValue)
-                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
-                            expectedFileOdopmIdSend, actualSendFileIdValue)
-                    .isEqualTo(expectedFileOdopmIdSend);
-        });
-    }
-
-    public static void verifyThatDocumentOfTheSpecifiedTypeLandIsBeingCreate(AddressesLandRoot actualDocumentSend, String
-            expectedFileOdopmDatasetIdSend, String expectedFileOdopmIdSend) {
-        step("Проверить, что создаётся документ с типом \"LAND\"", () -> {
-            checkThatAsubscriberCodeOfTheFileOdopmDatasetIdIsCreated(actualDocumentSend, expectedFileOdopmDatasetIdSend);
-            checkThatAsubscriberCodeOfTheFileOdopmIdIsCreated(actualDocumentSend, expectedFileOdopmIdSend);
-        });
-    }
 }
+
+

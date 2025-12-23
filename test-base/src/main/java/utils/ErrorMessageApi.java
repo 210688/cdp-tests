@@ -11,6 +11,9 @@ public enum ErrorMessageApi {
     CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_PHONE("Не указан номер телефона пользователя"),
     PUBMESSAGE_NOT_FOUND("PubMessageType not found. SystemId=null, DocumentType=null"),
     AUTHENTICATION_REQUIRED("Full authentication is required to access this resource"),
+    DELETE_DOCUMENT_LAND("Удаление документа: ресурс не найден, Ошибка удаления документа" +
+                                          " Кадастровыq участок., Ошибка получения документа Кадастровыq участок.," +
+                                          " Документ не найден."),
     DELETE_DOCUMENT_BUILDING("Удаление документа: ресурс не найден, Ошибка удаления документа" +
             " Характеристики здания, строения, сооружения., Ошибка получения документа Характеристики здания, строения, сооружения.," +
             " Документ не найден."),
@@ -32,6 +35,7 @@ public enum ErrorMessageApi {
     DELETE_DOCUMENT_ACCESS("Удаление документа заданного типа: ресурс не найден, Ошибка удаления документа" +
             " Заявка на предоставление прав доступа., Ошибка получения документа Заявка на предоставление прав доступа.," +
             " Документ не найден.");
+
 
     public final String content;
 
