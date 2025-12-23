@@ -84,4 +84,4 @@ validate_branch_from_master:
     - if: '$CI_MERGE_REQUEST_IID'
       when: always
   tags:  
-      - git-to-git
+      - git-runner-1p
