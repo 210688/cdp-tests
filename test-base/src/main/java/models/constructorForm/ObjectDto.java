@@ -2,7 +2,9 @@ package models.constructorForm;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
+import models.constructorForm.error.ErrorResponseDto;
 
 @Getter
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -17,7 +19,23 @@ public class ObjectDto {
     private Integer objectVersion;
     private String author;
     private String permissions;
+    private InnerException InnerException;
 
+    @Getter
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class InnerException {
+        private String Message;
+        private Data Data;
+        private InnerException InnerException; // вложенный InnerException
+    }
+
+    @Getter
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class Data {
+        private String MessageText;
+    }
 
     public ObjectDto setCode(String code) {
         this.code = code;

@@ -13,27 +13,36 @@ import java.util.function.Consumer;
 import static api.steps.constructor_form.BaseSteps.createObjectData;
 import static api.steps.constructor_form.BaseSteps.deleteObjects;
 import static helpers.BaseApiSteps.checkStatusCode;
-import static helpers.constructorForm.ObjectDtoFactory.buildFormData;
 import static io.qameta.allure.Allure.step;
 import static utils.SoftAssertUtils.assertAll;
 import static utils.SoftAssertUtils.softAssertions;
 
 public class ObjectSteps {
+    public static String resp;
 
     /**
      * Используем класс для создания объекта.
      */
     public static ObjectDto createObject(ObjectType type) {
-        return step("Создание " + type.name().toLowerCase(), () ->
-                createObjectData(ObjectDtoFactory.buildFormData(type))
-        );
+        return createObject(type, 200);
     }
 
     public static ObjectDto createObject(ObjectType type, Consumer<ObjectDto> customizer) {
-        return step("Создание " + type.name().toLowerCase() + " с кастомными данными", () ->
-                createObjectData(ObjectDtoFactory.buildFormData(type, customizer))
+        return createObject(type, customizer, 200);
+    }
+
+    public static ObjectDto createObject(ObjectType type, int expectedStatus) {
+        return step("Создание " + type.name().toLowerCase(), () ->
+                createObjectData(ObjectDtoFactory.buildFormData(type), expectedStatus)
         );
     }
+
+    public static ObjectDto createObject(ObjectType type, Consumer<ObjectDto> customizer, int expectedStatus) {
+        return step("Создание " + type.name().toLowerCase() + " с кастомными данными (ожидается статус " + expectedStatus + ")", () ->
+                createObjectData(ObjectDtoFactory.buildFormData(type, customizer), expectedStatus)
+        );
+    }
+
 
     /**
      * Массовое удаление объектов

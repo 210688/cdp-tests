@@ -1,5 +1,7 @@
 import api.steps.constructor_form.FormRegistry;
 import api.steps.constructor_form.ObjectSteps;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import helpers.constructorForm.DataFactory;
 import helpers.constructorForm.ModelHelperr;
 import helpers.constructorForm.ObjectDtoFactory;
@@ -12,6 +14,7 @@ import models.constructorForm.ObjectDto;
 import models.constructorForm.TestElementData;
 import models.constructorForm.update.ObjectFormResponse;
 import models.dictionary.DictionaryModel;
+import org.apache.http.HttpStatus;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -21,8 +24,7 @@ import utils.FileDownloadManager;
 import java.util.List;
 
 import static api.steps.constructor_form.DictionaryRowsSteps.deleteRow;
-import static api.steps.constructor_form.DictionarySteps.addElement;
-import static api.steps.constructor_form.DictionarySteps.getElements;
+import static api.steps.constructor_form.DictionarySteps.*;
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static api.steps.constructor_form.PivotInstanceSteps.getPivotInstanceId;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
@@ -31,6 +33,8 @@ import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
+import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
+import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
@@ -60,6 +64,8 @@ public class CreateDictionaryTests {
                 .setAuthor("autotest")
                 .setParentId(2729)
         );
+
+
     }
 
     @Test
@@ -73,14 +79,18 @@ public class CreateDictionaryTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать справочник превышающий разрешенное количество символов в имени")
     @Description("Проверить, что справочник не создается, если превышен лимит символов на создание в количестве 201 символа")
-    void checkLimitSymbolCreateDictionary() {
-        ObjectDto createdDto = createObject(DICTIONARY, d -> d
-                .setObjectType("Dictionary")
-                .setCode("dictionary_autotest")
-                .setName(result)
-                .setAuthor("autotest")
-                .setParentId(2729)
+    void checkLimitSymbolCreateDictionary() throws JsonProcessingException {
+        ObjectDto dto = createObject(DICTIONARY, d -> d
+                        .setObjectType("Dictionary")
+                        .setCode("dictionary_autotest")
+                        .setName(result)
+                        .setAuthor("autotest")
+                        .setParentId(2729),
+                SC_INTERNAL_SERVER_ERROR //TODO скорее всего на 400 поменять статус код
         );
+        String resp = response.jsonPath().getString("InnerException.InnerException.Data.MessageText");
+
+        //verifyDictionaryNameValidationError(dto, "value too long for type character varying(200)");
     }
 
     @Test

@@ -35,14 +35,14 @@ public abstract class BaseSteps {
     /**
      * Отправка запроса на создание формы.
      */
-    public static ObjectDto createObjectData(ObjectDto objectData) {
+    public static ObjectDto createObjectData(ObjectDto objectData, int expectedStatus) {
         Response response = givenServiceUserCdpV2()
                 .body(objectData)
                 .post(META_OBJECT_ENDPOINT.getUrl())
                 .then()
                 .log().all()
                 .extract().response();
-        checkStatusCode(response.statusCode(), 200);
+        checkStatusCode(response.statusCode(), expectedStatus);
         return response.as(ObjectDto.class);
     }
 
