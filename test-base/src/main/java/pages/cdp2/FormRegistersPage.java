@@ -16,7 +16,7 @@ public class FormRegistersPage {
             registersBlock = $(".ag-center-cols-clipper"),
             sidebarButtonInformationAndAnalytics = $(byText("Информация и аналитика")),
             sidebarButtonToRegister = $(byText("Реестры")),
-            titleOfRegisterPage = $("h4.bs-text-ex__h4"),
+            titleOfRegisterPage = $("h1.bs-text-ex__h1"),
             fav = $("div.checked");
 
     @Step("Открыть страницу \"Реестры\"")
