@@ -564,7 +564,7 @@ public class AddressesSteps {
         step("Проверить, что создаётся wallMaterial документа заданного типа" + expectedFileWallMaterialSend, () -> {
             String actualSendFileIdValue = actualDocumentSend.getBuilding().getWallMaterial();
             assertThat(actualSendFileIdValue)
-                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                    .as("Ожидаемый код отправки - [%s], фактический код отправки - [%s]",
                             expectedFileWallMaterialSend, actualSendFileIdValue)
                     .isEqualTo(expectedFileWallMaterialSend);
         });
@@ -575,7 +575,7 @@ public class AddressesSteps {
         step("Проверить, что создаётся floor документа заданного типа" + expectedFileFloorSend, () -> {
             String actualSendFileIdValue = String.valueOf(actualDocumentSend.getBuilding().getFloor());
             assertThat(actualSendFileIdValue)
-                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                    .as("Ожидаемый код отправки - [%s], фактический код отправки - [%s]",
                             expectedFileFloorSend, actualSendFileIdValue)
                     .isEqualTo(expectedFileFloorSend);
         });
@@ -713,7 +713,7 @@ public class AddressesSteps {
         step("Проверить, что создаётся odopmDatasetId документа заданного типа" + expectedFileOdopmDatasetIdSend, () -> {
             String actualSendFileIdValue = actualDocumentSend.getLand().getOdopm().getOdopmDatasetId();
             assertThat(actualSendFileIdValue)
-                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                    .as("Ожидаемый код отправки - [%s], фактический код отправки - [%s]",
                             expectedFileOdopmDatasetIdSend, actualSendFileIdValue)
                     .isEqualTo(expectedFileOdopmDatasetIdSend);
         });
