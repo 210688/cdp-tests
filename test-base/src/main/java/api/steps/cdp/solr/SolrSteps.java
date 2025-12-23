@@ -7,10 +7,20 @@ import models.cdp.search.GeneralSearchRequest;
 import models.cdp.search.SearchData;
 import models.cdp.solr.CoresAndTypes;
 import models.cdp.solr.SolrModel;
+import org.assertj.core.api.Assertions;
 
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
@@ -237,6 +247,7 @@ public class SolrSteps {
                     .accept("application/zip")
                     .get(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -244,3 +255,4 @@ public class SolrSteps {
         });
     }
 }
+

@@ -7,6 +7,15 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import io.restassured.response.Response;
+import org.assertj.core.api.Assertions;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -53,6 +62,56 @@ public class AssertionUtils {
                 JsonNode expectedJson = xmlMapper.readTree(expectedResponse);
                 JsonNode actualJson = xmlMapper.readTree(response.getBody().asString());
                 assertEquals(expectedJson, actualJson);
+            });
+        }
+
+        public static void checkZipEquality(String stepDescription, String expectedZip, String actualZip) {
+            step(stepDescription, () -> {
+                // Распарсить expected ZIP
+                Map<String, String> expectedJsons = new HashMap<>();
+                try (ZipInputStream zis = new ZipInputStream(new ByteArrayInputStream(expectedZip.getBytes(StandardCharsets.ISO_8859_1)))) {
+                    ZipEntry entry;
+                    while ((entry = zis.getNextEntry()) != null) {
+                        if (!entry.isDirectory() && entry.getName().endsWith(".json")) {
+                            String content = new String(zis.readAllBytes());
+                            expectedJsons.put(entry.getName(), content);
+                        }
+                    }
+                } catch (IOException e) {
+                    throw new RuntimeException("Ошибка извлечения expected ZIP", e);
+                }
+
+                // Распарсить actual ZIP
+                Map<String, String> actualJsons = new HashMap<>();
+                try (ZipInputStream zis = new ZipInputStream(new ByteArrayInputStream(actualZip.getBytes(StandardCharsets.ISO_8859_1)))) {
+                    ZipEntry entry;
+                    while ((entry = zis.getNextEntry()) != null) {
+                        if (!entry.isDirectory() && entry.getName().endsWith(".json")) {
+                            String content = new String(zis.readAllBytes());
+                            actualJsons.put(entry.getName(), content);
+                        }
+                    }
+                } catch (IOException e) {
+                    throw new RuntimeException("Ошибка извлечения actual ZIP", e);
+                }
+
+                // Сравнить JSON (по аналогии с checkJsonEquality)
+                ObjectMapper mapper = new ObjectMapper();
+                for (String fileName : expectedJsons.keySet()) {
+                    Assertions.assertThat(actualJsons)
+                            .as("ZIP должен содержать файл " + fileName)
+                            .containsKey(fileName);
+
+                    try {
+                        JsonNode expectedJson = mapper.readTree(expectedJsons.get(fileName));
+                        JsonNode actualJson = mapper.readTree(actualJsons.get(fileName));
+                        Assertions.assertThat(actualJson.toString())
+                                .as("Содержимое файла " + fileName + " должно совпадать")
+                                .isEqualToIgnoringWhitespace(expectedJson.toString());
+                    } catch (IOException e) {
+                        throw new RuntimeException("Ошибка парсинга JSON для " + fileName, e);
+                    }
+                }
             });
         }
 

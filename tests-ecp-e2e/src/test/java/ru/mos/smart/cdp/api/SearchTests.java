@@ -25,6 +25,7 @@ import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.AssertionUtils.JsonAssertions.checkZipEquality;
 import static utils.ErrorMessage.POST_NOT_SUPPORTED;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
@@ -192,14 +193,18 @@ public class SearchTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2268")
     @AllureId("24453")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Экспорт справочника APGR_APGR_APGR")
     @Description("Проверить, что получаем экспорт справочника APGR_APGR_APGR")
-    void exportingTheApgrApgrApgrDirectory() {
-        SolrSteps.exportingTheApgrApgrApgrDirectory("APGR_APGR_APGR", SC_OK);
+    void exportingTheApgrApgrApgrDirectory() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES_RESPONSE"));
+        Response actualZip = SolrSteps.exportingTheApgrApgrApgrDirectory("APGR_APGR_APGR", SC_OK);
+        checkZipEquality("Проверить, что получаем экспорт справочника APGR_APGR_APGR", expectedResponse, String.valueOf(actualZip));
+
     }
 }
