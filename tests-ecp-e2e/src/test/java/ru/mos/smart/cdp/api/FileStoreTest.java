@@ -10,6 +10,7 @@ import models.cdp.filestore.*;
 import models.cdp.filestore.fileAttrs.FileAttrsResponse;
 import models.cdp.filestore.fileInfo.FilesInfoListResponse;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
+import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
 import models.cdp.zip.ZipRequest;
 import models.cdp.zip.ZipRequest.ZipDestination;
 import org.junit.jupiter.api.*;
@@ -20,7 +21,6 @@ import utils.FileDownloadManager;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 import static api.steps.cdp.fileStore.CheckFilesAttributes.checkAttributesFileInFolder;
 import static api.steps.cdp.fileStore.CheckFilesAttributes.checkFileNames;
@@ -35,7 +35,6 @@ import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static java.util.Collections.singletonList;
 import static org.apache.http.HttpStatus.*;
-import static org.awaitility.Awaitility.await;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessageApi.DELETE_FOLDER_FILESTORE;
 import static utils.FileUtils.readStringFromFile;
@@ -47,6 +46,7 @@ import static utils.SoftAssertUtils.assertAll;
 @Feature("CDP")
 @Story("FILESTORE")
 public class FileStoreTest {
+    final String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/12.sig";
     private static final Logger logger = LoggerFactory.getLogger(FileStoreTest.class);
     private static final String SYSTEM_CODE = "AUTOTEST";
     private static final int LENGTH = 5;
@@ -840,6 +840,23 @@ public class FileStoreTest {
         FileStoreSteps.deleteFolderInTheFilestore(eventId, "AUTOTEST", SC_NO_CONTENT);
         ErknmData errorMessage = FileStoreSteps.deleteAgainFolderInTheFilestore(eventId, "AUTOTEST", SC_NOT_FOUND);
         FileStoreSteps.verifyThatTheFolderIsActuallyBeingDeleted(errorMessage, DELETE_FOLDER_FILESTORE.content, eventId);
+    }
+
+    @Test
+    @AllureId("24320")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Создать подпись в filestore")
+    @Description("Проверить, что создаётся подпись в filestore")
+    void createSignatureInTheFilestore() {
+        File signature = new File(SIGN_PATH);
+        FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("CREATE_SIGN_FILE"), SYSTEM_CODE);
+        SignAttrResponseItem actualResponse = createSign(fileSignInfo, signature, SC_OK);
+        String eventId = actualResponse.getVersionSeriesId();
+        FileStoreSteps.deleteOneFilesEp(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_OK);
+        ErknmData errorMessage = FileStoreSteps.checkOneFilesEps(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_NOT_FOUND);
+        FileStoreSteps.checkThatTheFileDoesNotHaveTheSpecifiedSignature(errorMessage, getDocumentValue("DELETE_SIGN_FILE"));
     }
 }
 

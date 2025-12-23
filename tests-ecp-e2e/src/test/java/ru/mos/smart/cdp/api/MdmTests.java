@@ -21,7 +21,6 @@ import utils.FileDownloadManager;
 import java.io.IOException;
 import java.util.List;
 
-import static api.steps.cdp.fileStore.FileStoreSteps.checkFile;
 import static api.steps.cdp.mdm.MdmSteps.*;
 import static api.steps.cdp.mdm.UsersCountApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -1036,6 +1035,32 @@ public class MdmTests {
         UsersCountApiSteps.deleteStreetDirectory(eventId, SC_OK);
         ErknmData errorMessage = UsersCountApiSteps.deleteAgainStreetDirectory(eventId, SC_INTERNAL_SERVER_ERROR);
         UsersCountApiSteps.checkThatTheDocumentIsDeletedForStreetDirectories(errorMessage, DELETE_DOCUMENT_BTI.content);
+    }
+
+    @Test
+    @AllureId("23994")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("prod")})
+    @DisplayName("Получить текущую дата в основной ТЗ системы")
+    @Description("Проверить, что получаем текущую дата в основной ТЗ системы")
+    void getTheCurrentDateInTheMainSystemSpecification() {
+        Response response = UsersCountApiSteps.getTheCurrentDateInTheMainSystemSpecification(SC_OK);
+        UsersCountApiSteps.verifyThatWeReceiveTheNextDayDate(response);
+    }
+
+    @Test
+    @AllureId("24403")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("prod")})
+    @DisplayName("Проверить текущий момент времени в мс в основной ТЗ системы")
+    @Description("Проверить, что получаем текущий момент времени в мс в основной ТЗ системы")
+    void checkTheCurrentTimeInMsInTheMainSystemSpecification() {
+        Response response = UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(SC_OK);
+        UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(response);
     }
 }
 

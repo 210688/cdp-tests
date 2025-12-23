@@ -27,14 +27,11 @@ import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
-
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_BUILDING;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_BUILDING_TYPE;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_LAND;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
-
-import static utils.ErrorMessageApi.DELETE_DOCUMENT_BUILDING;
-import static utils.ErrorMessageApi.DELETE_DOCUMENT_BUILDING_TYPE;
-
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_ADDRESS;
 import static utils.FileUtils.readStringFromFile;
 
@@ -522,7 +519,6 @@ public class AddressesTests {
                 "1040352711", "1040352711", "5261735");
         ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheAddressType(eventId, SC_NOT_FOUND);
         AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeDownload(errorMessage, DELETE_DOCUMENT_ADDRESS.content);
-
     }
 }
 
