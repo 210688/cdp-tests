@@ -20,7 +20,6 @@ public class LoginPage {
             submitButton = $("button#bind"),
             techSupportButton = $("a[href='mailto:smart_support@mos.ru']"),
             registrationProcedureButton = $(".login-page-footer__reg"),
-            submitButton = $("#bind"),
             pageTitle = $(".page-title"),
             newPageTitle = $("h2.system-header__h1"),
             loginInput = $("#login"),
