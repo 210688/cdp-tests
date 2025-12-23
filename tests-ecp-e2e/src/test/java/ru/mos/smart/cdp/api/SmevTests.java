@@ -213,8 +213,19 @@ public class SmevTests {
     @DisplayName("Проверить готовность принимать сообщения ЕТПМВ указанного типа")
     @Description("Проверить, что получаем сообщения ЕТПМВ указанного типа")
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
-    @Tag("defect")})
+            @Tag("defect")})
     void checkReadinessToReceiveEtpmvMessagesOfTheSpecifiedType() {
         SmevApiSteps.checkReadinessToReceiveEtpmvMessagesOfTheSpecifiedType("!", SC_NOT_FOUND);
+    }
+
+    @Test
+    @AllureId("24490")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Чтение описания параметров запроса из xsd-схемы ServiceProperties")
+    @Description("Проверить, что получаем чтение описания параметров запроса из xsd-схемы ServiceProperties")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void readingRequestParameterDescriptionsFromTheServicePropertiesXsdSchema() {
+        SmevApiSteps.readingRequestParameterDescriptionsFromTheServicePropertiesXsdSchema(SC_OK);
     }
 }
