@@ -1,0 +1,14 @@
+[
+  {
+    "name": "inn",
+    "type": "STRING",
+    "description": "ИНН",
+    "required": false
+  },
+  {
+    "name": "ogrn",
+    "type": "STRING",
+    "description": "ОГРН",
+    "required": false
+  }
+]
