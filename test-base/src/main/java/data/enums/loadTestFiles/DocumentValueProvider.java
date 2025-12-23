@@ -559,6 +559,10 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V1_ZIP_ZIP_SIGNED_FILE_RESPONSE", "filesForTests/filestore/filestore_zip_file/stage/response.json");
         stageValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/stage/request.json");
         stageValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/stage/response.json");
+        stageValues.put("DSSSIGN_API_V1_ADMIN_PROVIDER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_provider/request.json");
+        stageValues.put("MANAGEMENT_CRUD_CREATE_REQUEST", "filesForTests/management/management_crud_create/request.json");
+        stageValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/request/request.json");
+        stageValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/response/response.json");
         stageValues.put("ADDRESSES_BUILDING_CREATE_REQUEST", "filesForTests/addresses/addresses_building_create/request.json");
         stageValues.put("ODOPM_ID", "37935935");
         stageValues.put("CATALOGS_CRUD_CREATE_REQUEST", "filesForTests/catalogs/catalogs_crud_create/request.json");
@@ -1111,6 +1115,11 @@ public class DocumentValueProvider {
         preProdValues.put("FILESTORE_V1_ZIP_ZIP_SIGNED_FILE_RESPONSE", "filesForTests/filestore/filestore_zip_file/preprod/response.json");
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/preprod/request.json");
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/preprod/response.json");
+        preProdValues.put("DSSSIGN_API_V1_ADMIN_PROVIDER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_provider/request.json");
+        preProdValues.put("MANAGEMENT_CRUD_CREATE_REQUEST", "filesForTests/management/management_crud_create/request.json");
+        preProdValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/request/request.json");
+        preProdValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/response/response.json");
+        preProdValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "54de5140-9d80-4b64-90b9-c82211a1d8f6");
         preProdValues.put("ADDRESSES_BUILDING_CREATE_REQUEST", "filesForTests/addresses/addresses_building_create/request.json");
         preProdValues.put("ODOPM_ID", "37866244");
         preProdValues.put("CATALOGS_CRUD_CREATE_REQUEST", "filesForTests/catalogs/catalogs_crud_create/request.json");
@@ -1120,7 +1129,6 @@ public class DocumentValueProvider {
         preProdValues.put("ACCESS_CRUD_CODE", "inwork!");
         preProdValues.put("ACCESS_CRUD_NAME", "В работе!");
         preProdValues.put("SUBSCRIPTION_TYPE_EXTERNAL", "83EB84B3-C240-4BC1-B612-4FA13A99E9F7");
-        preProdValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "54de5140-9d80-4b64-90b9-c82211a1d8f6");
         preProdValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
         preProdValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
@@ -1622,6 +1630,8 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V1_ZIP_ZIP_SIGNED_FILE_RESPONSE", "filesForTests/filestore/filestore_zip_file/prod/response.json");
         prodValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/prod/request.json");
         prodValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/prod/response.json");
+        prodValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/request/request.json");
+        prodValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/response/response.json");
         prodValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);

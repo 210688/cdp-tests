@@ -468,4 +468,19 @@ public class ReporterSteps {
             return response;
         });
     }
+
+    public static Response verifyThatWeGetTheAmountInRublesAndKopecksInWordsThrough(int httpStatusCode) {
+        return step("Сумма в рублях и копейках прописью через морфологические преобразования", () -> {
+            String url = String.format("%s/", REPORTER_V1_MORPHER_SPELL_RUB_KOP.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("REPORTER_V1_MORPHER_SPELL_RUB_KOP_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
