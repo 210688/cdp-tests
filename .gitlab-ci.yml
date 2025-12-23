@@ -4,6 +4,10 @@ stages:
 
 validate_branch_from_master:
   stage: validation
+  tags:
+    - docker
+    - RM04dockerlinux
+    - shared-runner
   script:
     - |
       set -e
@@ -83,5 +87,3 @@ validate_branch_from_master:
   rules:
     - if: '$CI_MERGE_REQUEST_IID'
       when: always
-  tags:  
-      - git-runner-1p
