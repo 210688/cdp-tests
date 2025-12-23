@@ -1,0 +1,89 @@
+# .gitlab-ci.yml
+stages:
+  - validation
+
+validate_branch_from_master:
+  stage: validation
+  script:
+    - |
+      set -e
+      
+      echo "==============================================="
+      echo "ПРОВЕРКА: Ветка от master"
+      echo "==============================================="
+      
+      CURRENT_BRANCH="${CI_COMMIT_REF_NAME:-unknown}"
+      TARGET_BRANCH="${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-unknown}"
+      
+      echo "Текущая ветка: $CURRENT_BRANCH"
+      echo "Целевая ветка MR: $TARGET_BRANCH"
+      echo "ID MR: ${CI_MERGE_REQUEST_IID:-none}"
+      
+      # 1. Только для MR в master
+      if [[ "$TARGET_BRANCH" != "master" ]]; then
+        echo "ℹ️  Не MR в master - проверка пропущена"
+        exit 0
+      fi
+      
+      # 2. Не проверяем саму master
+      if [[ "$CURRENT_BRANCH" == "master" || "$CURRENT_BRANCH" == "main" ]]; then
+        echo "ℹ️  Это master ветка - проверка не требуется"
+        exit 0
+      fi
+      
+      # 3. Получаем актуальный master
+      echo "🔄 Получаем историю master"
+      if ! git fetch origin master --depth=50 2>/dev/null; then
+        echo "⚠️  Не удалось получить master, использую локальную историю"
+      fi
+      
+      # 4. Основная проверка
+      echo "🔎 Проверяю историю ветки..."
+      if git merge-base --is-ancestor origin/master "$CI_COMMIT_SHA" 2>/dev/null; then
+        echo "==============================================="
+        echo "✅ УСПЕХ: Ветка '$CURRENT_BRANCH' создана от master"
+        echo "==============================================="
+        exit 0
+      else
+        # Детальная диагностика
+        echo ""
+        echo "📊 ДИАГНОСТИКА:"
+        echo "   Первый коммит ветки: $(git rev-list --max-parents=0 "$CI_COMMIT_SHA" 2>/dev/null | cut -c1-8 || echo 'unknown')"
+        echo "   Merge base с master: $(git merge-base origin/master "$CI_COMMIT_SHA" 2>/dev/null | cut -c1-8 || echo 'none')"
+        echo ""
+      
+        echo "==============================================="
+        echo "❌ ОШИБКА: Ветка '$CURRENT_BRANCH' не создана от master!"
+        echo "==============================================="
+      
+        echo ""
+        echo " Исправление:"
+        echo ""
+        echo "1. Сохранить текущие изменения:"
+        echo "   git stash"
+        echo ""
+        echo "2. Пересоздать ветку правильно:"
+        echo "   git checkout master"
+        echo "   git pull origin master"
+        echo "   git checkout -b <имя-ветки>"
+        echo ""
+        echo "3. Восстановить изменения:"
+        echo "   git stash pop"
+        echo ""
+        echo "4. Обновить удаленную ветку:"
+        echo "   git push --force-with-lease origin <имя-ветки>"
+        echo ""
+        echo " Если изменения небольшие то можно как ниже:"
+        echo "   git checkout master"
+        echo "   git pull origin master"
+        echo "   git checkout -b <имя-ветки>-new"
+        echo "   # Скопируйте измененные файлы вручную"
+        echo ""
+        echo "🔍 Для анализа истории:"
+        echo "   git log --oneline --graph --all --decorate -20"
+        echo ""
+        exit 1
+      fi
+  rules:
+    - if: '$CI_MERGE_REQUEST_IID'
+      when: always
