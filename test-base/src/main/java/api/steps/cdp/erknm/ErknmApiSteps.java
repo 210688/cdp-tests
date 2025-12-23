@@ -4,17 +4,21 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
+import models.cdp.erknm.ErknmRoot;
 import models.cdp.erknm.inspectionDecision;
 
 import java.util.List;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.*;
 import static data.endpoints.ErknmEndpoint.*;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static utils.FileUtils.readStringFromFile;
 
 public class ErknmApiSteps {
 
@@ -79,6 +83,7 @@ public class ErknmApiSteps {
                     .body("{}")
                     .post(RECEIVING_INCOMING_PSO_MESSAGES.getUrl(), messageId, messageType)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(ErknmData.class);
@@ -155,6 +160,108 @@ public class ErknmApiSteps {
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static ErknmRoot createNewDocumentToVerifySubmissionToTheErcnm(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать новый документ для проверки отправки в ЕРКНМ", () -> {
+            String url = String.format("%s/%s?flagReindex=true", ERKNM_RINRIF_NADZOR_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmRoot.class);
+        });
+    }
+
+    public static void verifyThatAnInspectionDecisionIdOfDocumentOfTheSpecifiedTypeIsCreated(ErknmRoot actualDocumentInspectionDecisionIDSend, String
+            expectedSubscriptionTypeCodeSend) {
+        step("Проверить, что создаётся InspectionDecisionID документа заданного типа" + expectedSubscriptionTypeCodeSend, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentInspectionDecisionIDSend.getInspectionDecision().getInspectionDecisionID();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSend, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSend);
+        });
+    }
+
+    public static void verifyThatAnDocKeyOfDocumentOfTheSpecifiedTypeIsCreated(ErknmRoot actualDocumentDocKeySend, String
+            expectedSubscriptionTypeCodeSend) {
+        step("Проверить, что создаётся docKey документа заданного типа" + expectedSubscriptionTypeCodeSend, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentDocKeySend.getInspectionDecision().getDocKey();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSend, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSend);
+        });
+    }
+
+    public static void verifyThatAnObjectIdOfDocumentOfTheSpecifiedTypeIsCreated(ErknmRoot actualDocumentObjectIdSend, String
+            expectedSubscriptionTypeCodeSend) {
+        step("Проверить, что создаётся docKey документа заданного типа" + expectedSubscriptionTypeCodeSend, () -> {
+            String actualSendSubscriptionTypeCodeValue = actualDocumentObjectIdSend.getInspectionDecision().getObjectId();
+            assertThat(actualSendSubscriptionTypeCodeValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedSubscriptionTypeCodeSend, actualSendSubscriptionTypeCodeValue)
+                    .isEqualTo(expectedSubscriptionTypeCodeSend);
+        });
+    }
+
+    public static void checkThatWeReceiveNewDocumentToVerifyTheSubmissionToTheErknm(ErknmRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSend, String expectedSubscriberCodeSend, String expectedFileIdSend) {
+        step("Проверить, что получаем новый документ для проверки отправки в ЕРКНМ", () -> {
+            verifyThatAnInspectionDecisionIdOfDocumentOfTheSpecifiedTypeIsCreated(actualDocumentSend, expectedSubscriptionTypeCodeSend);
+            verifyThatAnDocKeyOfDocumentOfTheSpecifiedTypeIsCreated(actualDocumentSend, expectedSubscriberCodeSend);
+            verifyThatAnObjectIdOfDocumentOfTheSpecifiedTypeIsCreated(actualDocumentSend, expectedFileIdSend);
+        });
+    }
+
+    public static ErknmRoot deleteDocumentOfTheSpecifiedTypeInspection(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"INSPECTIONDECISION\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ERKNM_RINRIF_NADZOR_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenAuthUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmRoot.class);
+        });
+    }
+    public static void deleteDocumentForGivenTypeInspection(ErknmRoot actualDocumentSend, String
+            expectedSubscriptionTypeCodeSend, String expectedSubscriberCodeSend, String expectedFileIdSend) {
+        step("Удалить документ для заданного типа \"INSPECTIONDECISION\"", () -> {
+            verifyThatAnInspectionDecisionIdOfDocumentOfTheSpecifiedTypeIsCreated(actualDocumentSend, expectedSubscriptionTypeCodeSend);
+            verifyThatAnDocKeyOfDocumentOfTheSpecifiedTypeIsCreated(actualDocumentSend, expectedSubscriberCodeSend);
+            verifyThatAnObjectIdOfDocumentOfTheSpecifiedTypeIsCreated(actualDocumentSend, expectedFileIdSend);
+        });
+    }
+
+    public static ErknmData deleteSecondTimeDocumentOfTheSpecifiedTypeInspection(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить второй раз документ заданного типа \"INSPECTIONDECISION\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ERKNM_RINRIF_NADZOR_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenAuthUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheDocumentIsDeletedForTheGivenTypeInspection(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ удаляется для заданного типа \"INSPECTIONDECISION\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

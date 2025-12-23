@@ -960,6 +960,60 @@ public class MdmTests {
         Response response = UsersCountApiSteps.shiftOfTheMainSystemSpecification(SC_OK);
         UsersCountApiSteps.checkThatWeAreReceivingTheTimeZoneOfTheMainSystem(response, expectedResponse);
     }
+
+    @Test
+    @AllureId("24428")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить список справочников")
+    @Description("Проверить, что получаем список справочников по признаку включения удаленных справочников")
+    void getListOfDirectories() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_LIST_ALL_RESPONSE"));
+        Response response = UsersCountApiSteps.getListOfDirectories("true", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем список справочников по признаку включения удаленных справочников",
+                expectedResponse,
+                response,
+                "nick",
+                "mgz_typeObjectConstruction");
+    }
+
+    @Test
+    @AllureId("24429")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Получить список справочников по части имени справочника")
+    @Description("Проверить, что получаем список справочников по части имени справочника")
+    void getListOfDirectoriesByPartOfTheDirectoryName() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_LIST_ALL_RESPONSE"));
+        Response response = UsersCountApiSteps.getListOfDirectoriesByPartOfTheDirectoryName("Тип", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем список справочников по части имени справочника",
+                expectedResponse,
+                response,
+                "nick",
+                "mgz_typeObjectConstruction");
+    }
+
+    @Test
+    @AllureId("24339")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Справочник улиц через find")
+    @Description("Проверить, что получаем список справочников улиц через find")
+    void streetDirectoryViaFind() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_BTI_FIND_RESPONSE"));
+        Response response = UsersCountApiSteps.streetDirectoryViaFind(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем список справочников улиц через find",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("MDM_API_V1_BTI_FIND_ID"));
+    }
 }
 
 
