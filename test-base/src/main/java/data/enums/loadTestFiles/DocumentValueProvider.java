@@ -573,6 +573,8 @@ public class DocumentValueProvider {
         stageValues.put("ACCESS_CRUD_NAME", "Завершена!");
         stageValues.put("SUBSCRIPTION_TYPE_EXTERNAL", "21b160db-b482-44f1-b5cd-812d0ae2b1c9");
         stageValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "235a237d-04f2-441e-b0bd-53e48549e631");
+        stageValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
+        stageValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (stage)/поменять на название папки английское название");
         stageValues.put("CATALOGS_ODOPM_PUBLISH_REQUEST", "filesForTests/catalogs/catalogs_odopm_puplish/request/request.json");
         stageValues.put("MESSAGE_TYPE", "ASUR_REQUEST");
         stageValues.put("SYSTEM_CODE", "UGD");
@@ -1135,6 +1137,8 @@ public class DocumentValueProvider {
         preProdValues.put("ACCESS_CRUD_CODE", "inwork!");
         preProdValues.put("ACCESS_CRUD_NAME", "В работе!");
         preProdValues.put("SUBSCRIPTION_TYPE_EXTERNAL", "83EB84B3-C240-4BC1-B612-4FA13A99E9F7");
+        preProdValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
+        preProdValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (predprod)/поменять на название папки английское название");
         preProdValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
         preProdValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
@@ -1636,6 +1640,8 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V1_ZIP_ZIP_SIGNED_FILE_RESPONSE", "filesForTests/filestore/filestore_zip_file/prod/response.json");
         prodValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/prod/request.json");
         prodValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/prod/response.json");
+        prodValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
+        prodValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (prod)/поменять на название папки английское название");
         prodValues.put("CATALOGS_ODOPM_PUBLISH_REQUEST", "filesForTests/catalogs/catalogs_odopm_puplish/request/request.json");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/request/request.json");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/response/response.json");

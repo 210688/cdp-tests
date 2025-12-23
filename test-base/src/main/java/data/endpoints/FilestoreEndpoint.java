@@ -12,6 +12,8 @@ public enum FilestoreEndpoint {
     FILESTORE_V2_FOLDER_FOLDER_BY("filestore/v2/folder/folderByName"),
     FILESTORE_V1_ZIP_ZIP_SIGNED("filestore/v1/zip/zipSignedFileSplit"),
     FILESTORE_V1_ZIP_ZIP_SIGNED_FILE("filestore/v1/zip/zipSignedFile"),
+    FILESTORE_V2_FOLDER_CREATE("filestore/v2/folder/createFolder"),
+    FILESTORE_V2_FOLDER_REMOVE_FOLDER("filestore/v2/folder/removeFolder/"),
     FILESTORE_V2_FOLDER_RENAME_FOLDER("filestore/v2/folder/renameFolder/"),
     FILESTORE_V1_ZIP_ZIP_PROCESS("filestore/v1/zip/zip/process/"),
     FILESTORE_V2_FOLDER_FOLDER_CONTENT("filestore/v2/folder/folderContent"),
