@@ -16,7 +16,7 @@ import java.io.IOException;
 import static api.steps.constructor_form.ObjectSteps.createObject;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.constructorForm.ModelHelper.*;
-import static helpers.constructorForm.ObjectFactory.ObjectType.EXTERNAL_DICTIONARY;
+import static helpers.constructorForm.ObjectType.EXTERNAL_DICTIONARY;
 import static io.qameta.allure.Allure.step;
 import static steps.AssertionService.checkDictionaryStructure;
 import static steps.AssertionService.checkMainExternalDictionaryFields;

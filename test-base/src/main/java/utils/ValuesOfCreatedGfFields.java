@@ -2,7 +2,7 @@ package utils;
 
 import lombok.Getter;
 
-import static utils.RandomUtils.getRandomInt;
+import static utils.RandomUtils.randomDigits;
 import static utils.RandomUtils.getRandomStringText;
 
 @Getter
@@ -18,7 +18,7 @@ public class ValuesOfCreatedGfFields {
         this.listOfRegulatoryLegalActs = getRandomStringText(10);
         this.resultExecution = getRandomStringText(10);
         this.objectsInRelationToWhichStateFunctions = getRandomStringText(10);
-        this.subjectOfStateFunction = getRandomInt(1);
+        this.subjectOfStateFunction = RandomUtils.randomDigits(1);
     }
 
 }

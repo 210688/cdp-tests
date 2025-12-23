@@ -1,17 +1,19 @@
 package api.steps.constructor_form;
 
-import helpers.constructorForm.ObjectFactory.ObjectType;
+import helpers.constructorForm.ObjectDtoFactory;
+import helpers.constructorForm.ObjectType;
 import io.restassured.response.Response;
 import models.constructorForm.ObjectDto;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
-import static api.steps.constructor_form.ObjectApiClient.createObjectData;
-import static api.steps.constructor_form.ObjectApiClient.deleteObjects;
+import static api.steps.constructor_form.BaseSteps.createObjectData;
+import static api.steps.constructor_form.BaseSteps.deleteObjects;
 import static helpers.BaseApiSteps.checkStatusCode;
-import static helpers.constructorForm.ObjectFactory.buildFormData;
+import static helpers.constructorForm.ObjectDtoFactory.buildFormData;
 import static io.qameta.allure.Allure.step;
 import static utils.SoftAssertUtils.assertAll;
 import static utils.SoftAssertUtils.softAssertions;
@@ -22,10 +24,15 @@ public class ObjectSteps {
      * Используем класс для создания объекта.
      */
     public static ObjectDto createObject(ObjectType type) {
-        return step("Создание " + type.name().toLowerCase(), () -> {
-            ObjectDto objectData = buildFormData(type);
-            return createObjectData(objectData);
-        });
+        return step("Создание " + type.name().toLowerCase(), () ->
+                createObjectData(ObjectDtoFactory.buildFormData(type))
+        );
+    }
+
+    public static ObjectDto createObject(ObjectType type, Consumer<ObjectDto> customizer) {
+        return step("Создание " + type.name().toLowerCase() + " с кастомными данными", () ->
+                createObjectData(ObjectDtoFactory.buildFormData(type, customizer))
+        );
     }
 
     /**

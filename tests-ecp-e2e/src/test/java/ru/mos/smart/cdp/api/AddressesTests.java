@@ -25,12 +25,13 @@ import java.io.IOException;
 
 import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_NOT_FOUND;
-import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_BUILDING;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_BUILDING_TYPE;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_LAND;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
+import static org.apache.http.HttpStatus.SC_OK;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_ADDRESS;
 import static utils.FileUtils.readStringFromFile;
 
@@ -490,6 +491,12 @@ public class AddressesTests {
         AddressesLandRoot actualDocumentSend = AddressesSteps.createDocumentWithTheLandType(SC_OK);
         AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeLandIsBeingCreate(actualDocumentSend,
                 "30000", getDocumentValue("ODOPM_ID"));
+        String eventId = actualDocumentSend.getId();
+        AddressesSteps.deleteDocumentWithTheLandType(eventId, SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeLandIsBeingDelete(actualDocumentSend,
+                "30000", getDocumentValue("ODOPM_ID"));
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheLandType(eventId, SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeLand(errorMessage, DELETE_DOCUMENT_LAND.content);
     }
 
     @Test
