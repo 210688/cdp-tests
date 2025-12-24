@@ -324,6 +324,19 @@ public class ManagementApiSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static Response setAccessRightsAccordingToTheApplication(String documentId, int httpStatusCode) {
+        return step("Установить права доступа в соответствии с заявкой", () -> {
+            String url = String.format("%s/%s/", MANAGEMENT_API_ACCESS_SET.getUrl(), documentId);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

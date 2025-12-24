@@ -186,7 +186,7 @@ public class ManagementTests {
     @DisplayName("Установить права доступа в соответствии с заявкой")
     @Description("Проверить, что получаем права доступа с типом \"ACCESS\"")
     void setAccessRightsAccordingToTheApplication() {
-
+        ManagementApiSteps.setAccessRightsAccordingToTheApplication(getDocumentValue("MANAGEMENT_CRUD_UODATE_ID"), SC_OK);
     }
 }
 
