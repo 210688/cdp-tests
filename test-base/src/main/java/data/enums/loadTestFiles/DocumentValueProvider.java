@@ -576,10 +576,6 @@ public class DocumentValueProvider {
         stageValues.put("ETP_CRUD_STATUS_CODE", "1040");
         stageValues.put("ACCESS_CRUD_CODE", "done!");
         stageValues.put("ACCESS_CRUD_NAME", "Завершена!");
-        stageValues.put("SUBSCRIPTION_TYPE_EXTERNAL", "21b160db-b482-44f1-b5cd-812d0ae2b1c9");
-        stageValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "235a237d-04f2-441e-b0bd-53e48549e631");
-        stageValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
-        stageValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (stage)/поменять на название папки английское название");
         stageValues.put("CATALOGS_ODOPM_PUBLISH_REQUEST", "filesForTests/catalogs/catalogs_odopm_puplish/request/request.json");
         stageValues.put("MESSAGE_TYPE", "ASUR_REQUEST");
         stageValues.put("SYSTEM_CODE", "UGD");
@@ -588,6 +584,7 @@ public class DocumentValueProvider {
         stageValues.put("SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES_RESPONSE", "filesForTests/search/search_v1_solr_admin_export/response.json");
         stageValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST", "filesForTests/smev/smev_request_types_params/request.json");
         stageValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
+        stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1153,6 +1150,7 @@ public class DocumentValueProvider {
         preProdValues.put("SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES_RESPONSE", "filesForTests/search/search_v1_solr_admin_export/response.json");
         preProdValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST", "filesForTests/smev/smev_request_types_params/request.json");
         preProdValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
+        preProdValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1662,6 +1660,7 @@ public class DocumentValueProvider {
         prodValues.put("SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES_RESPONSE", "filesForTests/search/search_v1_solr_admin_export/response.json");
         prodValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST", "filesForTests/smev/smev_request_types_params/request.json");
         prodValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
+        prodValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

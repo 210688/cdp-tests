@@ -240,7 +240,7 @@ public class SmevTests {
     @Description("Проверить, что получаем параметры запроса xsd-схемы с дефолтным namespace комплексных элементов из xsd-схемы ServiceProperties")
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     void readingXsdSchemaRequestParametersWithDefaultNamespaceOfComplexElementsFromServicePropertiesXsdSchema() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE"));
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_TYPES_XSD_RESPONSE"));
         Response response = SmevApiSteps.readingXsdSchemaRequestParametersWithDefaultNamespaceOfComplexElementsFromServicePropertiesXsdSchema(SC_OK);
         checkJsonEquality("Проверить, что получаем параметры запроса xsd-схемы с дефолтным namespace комплексных элементов из xsd-схемы ServiceProperties",
                 expectedResponse, response);
