@@ -167,7 +167,7 @@ public class RnipTest {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"), @Tag("onlyStageAndPreprod"),
-    @Tag("defect")})
+            @Tag("defect")})
     @DisplayName("Получить все начисления")
     @Description("Проверить, что приходят все начисления")
     void getAllAccruals() throws IOException {
@@ -571,6 +571,18 @@ public class RnipTest {
                 response,
                 "id",
                 getDocumentValue("RNIP_QUITTANCE_PAYER_IDENTIFIER"));
+    }
+
+    @Test
+    @AllureId("25227")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
+            @Tag("prod")})
+    @DisplayName("Обновить данные услуги")
+    @Description("Проверить, что обновляются данные услуги")
+    void updateServiceData() {
+        RnipSteps.updateServiceData("54742502-41b9-44eb-9eb0-df8af59360a2", SC_OK);
     }
 }
 

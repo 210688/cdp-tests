@@ -15,6 +15,7 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.CREATING_AN_ACCRUAL;
 import static data.endpoints.RnipEndpoint.*;
+import static data.endpoints.SearchEndpoint.SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -975,6 +976,21 @@ public class RnipSteps {
         return step("Получить информацию документов обо всех квитанциях с заданным уникальным идентификатором начисления(УИН) в системе рнип", () -> {
             Response response = givenServiceUser()
                     .get(RNIP_QUITTANCE_CHARGE_UIN.getUrl() + uin)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response updateServiceData(String id, int httpStatusCode) {
+        return step("Обновить данные услуги", () -> {
+            String url = String.format("%s/%s", RNIP_SERVICE.getUrl(), id);
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_SERVICE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .post(url)
                     .then()
                     .extract()
                     .response();
