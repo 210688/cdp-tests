@@ -177,5 +177,16 @@ public class ManagementTests {
         ErknmData errorMessage = ManagementApiSteps.deleteAgainFolderForTheSpecifiedDocumentInAccess(eventId, "ACCESS", SC_NOT_FOUND);
         ManagementApiSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeAccess(errorMessage, DELETE_DOCUMENT_ACCESS.content);
     }
+
+    @Test
+    @AllureId("25359")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"), @Tag("prod")})
+    @DisplayName("Установить права доступа в соответствии с заявкой")
+    @Description("Проверить, что получаем права доступа с типом \"ACCESS\"")
+    void setAccessRightsAccordingToTheApplication() {
+
+    }
 }
 
