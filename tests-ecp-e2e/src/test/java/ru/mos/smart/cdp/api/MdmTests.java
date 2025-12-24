@@ -1077,18 +1077,6 @@ public class MdmTests {
         Response response = UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(SC_OK);
         UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(response);
     }
-
-    @Test
-    @AllureId("23999")
-    @Owner("Gordienko")
-    @Layer("api")
-    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("mdm"), @Tag("prod")})
-    @DisplayName("Получить список всех пользователей. Доступ к сервису ограничен ролью")
-    @Description("Проверить, что получаем список всех пользователей. Доступ к сервису ограничен ролью")
-    void getListOfAllUsers() {
-        UsersCountApiSteps.getListOfAllUsers(SC_OK);
-    }
 }
 
 

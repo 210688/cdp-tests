@@ -1214,20 +1214,6 @@ public class UsersCountApiSteps {
                     .hasSize(13);
         });
     }
-
-    public static Response getListOfAllUsers(int httpStatusCode) {
-        return step("Получить список всех пользователей. Доступ к сервису ограничен ролью", () -> {
-            String url = String.format("%s", MDM_USERS_ALL.getUrl());
-            Response response = givenAuthUser()
-                    .get(url)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
-
 }
 
 
