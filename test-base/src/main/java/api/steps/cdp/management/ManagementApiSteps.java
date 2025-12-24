@@ -337,6 +337,30 @@ public class ManagementApiSteps {
             return response;
         });
     }
+
+    public static ErknmData setAccessRightsAccordingToRequestNotOfTypeAccess(String documentId, int httpStatusCode) {
+        return step("Установить права доступа в соответствии с заявкой не с типом \"ACCESS\"", () -> {
+            String url = String.format("%s/%s/", MANAGEMENT_API_ACCESS_SET.getUrl(), documentId);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingAccessRightsWithTheAccessType(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем права доступа с типом \"ACCESS\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
