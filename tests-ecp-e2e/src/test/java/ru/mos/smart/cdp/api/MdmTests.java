@@ -8,6 +8,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.filestore.FilestoreData;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
@@ -20,7 +21,6 @@ import utils.FileDownloadManager;
 import java.io.IOException;
 import java.util.List;
 
-import static api.steps.cdp.fileStore.FileStoreSteps.checkFile;
 import static api.steps.cdp.mdm.MdmSteps.*;
 import static api.steps.cdp.mdm.UsersCountApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -31,6 +31,7 @@ import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.CREATE_DATE_FORM_REQUIRED;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_BTI;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -904,12 +905,13 @@ public class MdmTests {
         checkThatWeReceiveDateTimeFormat(response, expectedResponse);
 
     }
-        @Test
-        @AllureId("23834")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-                @Tag("platform"), @Tag("mdm")})
+
+    @Test
+    @AllureId("23834")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
     @DisplayName("Проверка по дате рабочего или выходного дня")
     @Description("Проверить, что получаем рабочий день в ответе от сервера")
     void checkByDateOfWorkingDayOrWeekend() {
@@ -1013,6 +1015,67 @@ public class MdmTests {
                 response,
                 "id",
                 getDocumentValue("MDM_API_V1_BTI_FIND_ID"));
+    }
+
+    @Test
+    @AllureId("24344")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm")})
+    @DisplayName("Черный день календаря (рабочая суббота и пр.)?")
+    @Description("Проверить, что получаем черный день календаря (рабочая суббота и пр.)?")
+            void blackDayOnTheCalendar() {
+        String expectedResponse = "true";
+        Response response = UsersCountApiSteps.blackDayOnTheCalendar("2025-11-01", SC_OK);
+        UsersCountApiSteps.checkThatWeGetBlackDayOnTheCalendar(response, expectedResponse);
+
+    }
+
+    @Test
+    @AllureId("23979")
+    @OnPreprodAndStageOnly
+    @Comment("На проде нелязя создавать справояники для улиц в bti")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать справочник улиц")
+    @Description("Проверить, что создаётся справочник улиц")
+    void createStreetDirectory() {
+        Response createResponse = UsersCountApiSteps.createStreetDirectory(SC_OK);
+        UsersCountApiSteps.verifyThatStreetDirectoryIsBeingCreated(createResponse);
+        String responseBody = createResponse.getBody().asString();
+        String eventId = responseBody.trim();
+        UsersCountApiSteps.deleteStreetDirectory(eventId, SC_OK);
+        ErknmData errorMessage = UsersCountApiSteps.deleteAgainStreetDirectory(eventId, SC_INTERNAL_SERVER_ERROR);
+        UsersCountApiSteps.checkThatTheDocumentIsDeletedForStreetDirectories(errorMessage, DELETE_DOCUMENT_BTI.content);
+    }
+
+    @Test
+    @AllureId("23994")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("prod")})
+    @DisplayName("Получить текущую дата в основной ТЗ системы")
+    @Description("Проверить, что получаем текущую дата в основной ТЗ системы")
+    void getTheCurrentDateInTheMainSystemSpecification() {
+        Response response = UsersCountApiSteps.getTheCurrentDateInTheMainSystemSpecification(SC_OK);
+        UsersCountApiSteps.verifyThatWeReceiveTheNextDayDate(response);
+    }
+
+    @Test
+    @AllureId("24403")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("prod")})
+    @DisplayName("Проверить текущий момент времени в мс в основной ТЗ системы")
+    @Description("Проверить, что получаем текущий момент времени в мс в основной ТЗ системы")
+    void checkTheCurrentTimeInMsInTheMainSystemSpecification() {
+        Response response = UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(SC_OK);
+        UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(response);
     }
 }
 

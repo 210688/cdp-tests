@@ -76,7 +76,7 @@ public class CreateAndCheckSignTests {
         FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("CREATE_SIGN_FILE"), SYSTEM_CODE);
         SignAttrResponseItem actualResponse = createSign(fileSignInfo, signature, SC_OK);
         String expectedJsonFilePath = readStringFromFile(getDocumentValue("CREATE_SIGN_ATTRIBUTES"));
-       ExpectedCertData expectedCertData = readExpectedCertDataFromResources(expectedJsonFilePath);
+        ExpectedCertData expectedCertData = readExpectedCertDataFromResources(expectedJsonFilePath);
 
         actualResponse.getAttrs().getCertAttrs().stream()
                 .filter(certAttrsItem -> certAttrsItem.getCertSerialNumber().equals(expectedCertData.getCertSerialNumber()))

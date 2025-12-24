@@ -1,7 +1,6 @@
 package api.steps.cdp.orgprofile;
 
 import io.restassured.response.Response;
-import models.cdp.catalog.CatalogsPublishRoot;
 import models.cdp.erknm.ErknmData;
 import models.cdp.orgprofile.OrgProfileRoot;
 import models.cdp.orgprofile.OrgprofileAtribut;
@@ -57,6 +56,7 @@ public class OrgprofileApiSteps {
             return response;
         });
     }
+
     public static Response updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPut(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа заданного типа \"ORGPROFILE\" через метод PUT с изменнём параметром parentCode \"AO_AEREKO!\"", () -> {
             String requestBody = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_REQUEST"));
@@ -70,6 +70,7 @@ public class OrgprofileApiSteps {
             return response;
         });
     }
+
     public static Response updateDocumentDataOfTheSpecifiedTypeOrgprofileViaJsonPatchPartialPutParentCode(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа заданного типа \"ORGPROFILE\" через метод PUT с изменённым параметром parentCode \"123\"", () -> {
             String requestBody = readStringFromFile(getDocumentValue("ORGPROFILE_CRUD_PATCH_ID_REQUEST_PARENTCODE"));
@@ -83,6 +84,7 @@ public class OrgprofileApiSteps {
             return response;
         });
     }
+
     public static Response getXsdSchemasBySchemaNameOrgprofile(String xsdSchemaName, int expectedHttpStatusCode) {
         return step("Получить xsd-схемы по имени схемы \"orgprofile\"", () -> {
             Response response = givenServiceUser()
@@ -133,7 +135,7 @@ public class OrgprofileApiSteps {
         });
     }
 
-    public static Response getOrGenerateXsdSchemaDescriptionInJsonFormatBySchemaNameOrgprofile(String xsdSchemaName , int expectedHttpStatusCode) {
+    public static Response getOrGenerateXsdSchemaDescriptionInJsonFormatBySchemaNameOrgprofile(String xsdSchemaName, int expectedHttpStatusCode) {
         return step("Получить описание xsd-схемы в json-формате по имени схемы \"orgprofile\"", () -> {
             Response response = givenServiceUser()
                     .get(ORGPROFILE_SCHEMA_JSON_REPRESENTATION_BY_XSD.getUrl() + xsdSchemaName)
@@ -183,7 +185,7 @@ public class OrgprofileApiSteps {
         });
     }
 
-    public static Response getDescriptionAllTypesOfOrgprofileDocuments (int httpStatusCode) {
+    public static Response getDescriptionAllTypesOfOrgprofileDocuments(int httpStatusCode) {
         return step("Получить описание типов документов \"MAIL\", \"ORGPROFILE\" по модулю \"ORGPROFILE\"", () -> {
             Response response = givenServiceUser()
                     .get(ORGPROFILE_DOCUMENT_TYPES_ALL.getUrl())
@@ -195,7 +197,7 @@ public class OrgprofileApiSteps {
         });
     }
 
-    public static Response getDescriptionOfDocumentTypeOrgprofile (int httpStatusCode) {
+    public static Response getDescriptionOfDocumentTypeOrgprofile(int httpStatusCode) {
         return step("Получить описание типа документа \"ORGPROFILE\" по модулю \"ORGPROFILE\"", () -> {
             Response response = givenServiceUser()
                     .get(ORGPROFILE_DOCUMENT_TYPES_ORGPROFILE.getUrl())
@@ -325,6 +327,19 @@ public class OrgprofileApiSteps {
                                                                                       String pageSize, int httpStatusCode) {
         return step("Постраничное получение документов заданного типа \"ORGPROFILE\"", () -> {
             String url = String.format("%s/%s/%s/%s/%s/%s/", ORGPROFILE_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, "/pageNum", pageNum, "/pageSize", pageSize);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response createAnOrganizationProfile(String code, int httpStatusCode) {
+        return step("Создать профиль организаций", () -> {
+            String url = String.format("%s?code=%s/", ORGPROFILE_CRREATE.getUrl(), code);
             Response response = givenServiceUser()
                     .get(url)
                     .then()

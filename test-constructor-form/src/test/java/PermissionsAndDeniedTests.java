@@ -15,8 +15,7 @@ import java.util.Collections;
 import java.util.List;
 
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
-import static helpers.constructorForm.ObjectFactory.ObjectType.DICTIONARY;
+import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 

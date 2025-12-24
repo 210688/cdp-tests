@@ -1,0 +1,9 @@
+{
+  "attrs": {
+    "description": "Описание папки",
+    "folderIsHidden": false,
+    "folderTypeID": "default"
+  },
+  "errorIfAlreadyExists": false,
+  "path": "/ИС АВТОТЕСТ/поменять на название папки английское название"
+}

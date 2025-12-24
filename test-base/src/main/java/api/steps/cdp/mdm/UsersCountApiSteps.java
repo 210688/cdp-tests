@@ -4,16 +4,19 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.filestore.FilestoreData;
 import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.mdm.UsersCountItem;
+import org.assertj.core.api.Assertions;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_CRUD_FETCH;
 import static data.endpoints.MdmEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -765,7 +768,8 @@ public class UsersCountApiSteps {
     public static Response getMetadataForCodeReferences(int httpStatusCode) {
         return step("Получить метаданные справочников по кодам", () -> {
             String url = String.format("%s", MDM_API_V1_NSI_DICT_META_BY_NICKS.getUrl());
-            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST"));Response response = givenAuthUser()
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST"));
+            Response response = givenAuthUser()
                     .body(requestBody)
                     .post(url)
                     .then()
@@ -777,7 +781,7 @@ public class UsersCountApiSteps {
     }
 
 
-    public static Response getAllDelegationRules(int httpStatusCode){
+    public static Response getAllDelegationRules(int httpStatusCode) {
         return step("Получить все правила делегирования", () -> {
             String url = String.format("%s/", MDM_API_V1_DELEGATE_RULES_ALL.getUrl());
             Response response = givenServiceUser()
@@ -820,7 +824,7 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static Response getDirectoryWithDirectoryElementById(String id, String nickDict , int httpStatusCode){
+    public static Response getDirectoryWithDirectoryElementById(String id, String nickDict, int httpStatusCode) {
         return step("Получить справочник с элементом справочника по идентификатору", () -> {
             String url = String.format("%s/", MDM_API_V1_NSI_DICT_BY_ID.getUrl() + id + nickDict);
             Response response = givenServiceUser()
@@ -833,7 +837,7 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static Response getFullDocumentLogEntryInformation(String logId, int httpStatusCode){
+    public static Response getFullDocumentLogEntryInformation(String logId, int httpStatusCode) {
         return step("Получить полную информацию записи лога документа \"USER\"", () -> {
             String url = String.format("%s/%s/", MDM_API_LOG_ROW.getUrl(), logId);
             Response response = givenServiceUser()
@@ -846,7 +850,7 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static Response getDirectoryElementById(String id, String nickDict,  int httpStatusCode){
+    public static Response getDirectoryElementById(String id, String nickDict, int httpStatusCode) {
         return step("Получить элемент справочника по идентификатору", () -> {
             String url = String.format("%s/%s/%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V1_DICTIONARY_DTO.getUrl(), nickDict, "byId", id);
             Response response = givenServiceUser()
@@ -859,7 +863,7 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static Response getDirectoryItemByVersionIdV2(String id, String nickDict,  int httpStatusCode){
+    public static Response getDirectoryItemByVersionIdV2(String id, String nickDict, int httpStatusCode) {
         return step("Получить элемент справочника по идентификатору версии v2", () -> {
             String url = String.format("%s/%s/%s/%s?deleted=false&expandLinksMode=DEEP&linkAsArray=true", MDM_API_V2_DICTIONARY_DTO.getUrl(), nickDict, "byId", id);
             Response response = givenServiceUser()
@@ -872,7 +876,7 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static Response getDirectoryEntryByIdNsiController(String id, String nickDict,  int httpStatusCode){
+    public static Response getDirectoryEntryByIdNsiController(String id, String nickDict, int httpStatusCode) {
         return step("Получить элемент справочника по идентификатору nsi-controller", () -> {
             String url = String.format("%s/%s/%s/%s?deleted=true&expandLinksMode=DEEP", MDM_API_V1_NSI_DICT_ELEMENTS.getUrl(), nickDict, "byId", id);
             Response response = givenServiceUser()
@@ -884,7 +888,8 @@ public class UsersCountApiSteps {
             return response;
         });
     }
-    public static Response getUserPhotos(String logins, int httpStatusCode){
+
+    public static Response getUserPhotos(String logins, int httpStatusCode) {
         return step("Получить фотографии пользователей (в base64)", () -> {
             String url = String.format("%s", MDM_API_V1_USERS_USER_PHOTOS.getUrl() + logins);
             Response response = givenServiceUser()
@@ -896,7 +901,8 @@ public class UsersCountApiSteps {
             return response;
         });
     }
-    public static Response getUserPhoto(String login,  int httpStatusCode){
+
+    public static Response getUserPhoto(String login, int httpStatusCode) {
         return step("Получить фотографию пользователя", () -> {
             String url = String.format("%s%s/", MDM_API_V1_USERS_USER_PHOTO.getUrl(), login);
             Response response = givenServiceUser()
@@ -912,7 +918,7 @@ public class UsersCountApiSteps {
 
 
     public static Response shiftingTheDateTimeBySpecifiedNumberOfWorkingDaysOrSpecifiedWorkingTimeInHoursAndMinutes
-            (String duration, String localDateTime, int httpStatusCode){
+            (String duration, String localDateTime, int httpStatusCode) {
         return step("Сдвиг даты-времени на заданное количество рабочих дней или заданное в часах и минутах рабочее время", () -> {
             String url = String.format("%s/%s/", MDM_API_V1_BUSINENESS_CALENDAR.getUrl() + localDateTime, duration);
             Response response = givenServiceUser()
@@ -924,7 +930,8 @@ public class UsersCountApiSteps {
             return response;
         });
     }
-    public static Response checkByDateOfWorkingDayOrWeekend(String localDate, int httpStatusCode){
+
+    public static Response checkByDateOfWorkingDayOrWeekend(String localDate, int httpStatusCode) {
         return step("Проверка по дате рабочего или выходного дня", () -> {
             String url = String.format("%s/%s/", MDM_API_V1_BUSINESS_CALENDAR_DAY.getUrl(), localDate);
             Response response = givenServiceUser()
@@ -946,6 +953,7 @@ public class UsersCountApiSteps {
                     .isEqualTo(expectedValue);
         });
     }
+
     public static void checkThatWeReceiveWorkingDayInTheServersResponse(Response response, String expectedValue) {
         step("Проверить, что получаем рабочий день в ответе от сервера", () -> {
             String actualValue = response.getBody().asString().trim();
@@ -956,7 +964,7 @@ public class UsersCountApiSteps {
     }
 
     public static Response shiftingTheDateAndTimeByTheSpecifiedWorkingTimeInHoursAndMinutes(String duration, String localDateTime,
-                                                                                            int httpStatusCode){
+                                                                                            int httpStatusCode) {
         return step("Сдвиг даты-времени на заданное в часах и минутах рабочее время", () -> {
             String url = String.format("%s/%s/%s/", MDM_API_V1_BUSINESS_CALENDAR_ADD_WORK_HOURS.getUrl(), localDateTime, duration);
             Response response = givenServiceUser()
@@ -979,7 +987,7 @@ public class UsersCountApiSteps {
     }
 
     public static Response shiftingTheDateAndTimeBySpecifiedNumberOfWorkingDays(String localDateTime, String shiftDays,
-                                                                                            int httpStatusCode){
+                                                                                int httpStatusCode) {
         return step("Сдвиг даты-времени на заданное количество рабочих дней", () -> {
             String url = String.format("%s/%s/%s/", MDM_API_V1_BUSINESS_CALENDAR_ADD_WORK_DAYS.getUrl(), localDateTime, shiftDays);
             Response response = givenServiceUser()
@@ -1001,7 +1009,7 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static Response shiftOfTheMainSystemSpecification(int httpStatusCode){
+    public static Response shiftOfTheMainSystemSpecification(int httpStatusCode) {
         return step("Смещение основной ТЗ системы (+03:00)", () -> {
             String url = String.format("%s/", MDM_API_V1_NOW_OFFSET.getUrl());
             Response response = givenServiceUser()
@@ -1023,7 +1031,7 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static Response getListOfDirectories(String deletedInclude, int httpStatusCode){
+    public static Response getListOfDirectories(String deletedInclude, int httpStatusCode) {
         return step("Получить список справочников", () -> {
             String url = String.format("%s?deletedInclude=%s", MDM_API_V1_NSI_DICT_LIST_ALL.getUrl(), deletedInclude);
             Response response = givenServiceUser()
@@ -1036,7 +1044,7 @@ public class UsersCountApiSteps {
         });
     }
 
-    public static Response getListOfDirectoriesByPartOfTheDirectoryName(String name, int httpStatusCode){
+    public static Response getListOfDirectoriesByPartOfTheDirectoryName(String name, int httpStatusCode) {
         return step("Получить список справочников по части имени справочника", () -> {
             String url = String.format("%s/%s/", MDM_API_V1_NSI_DICT_LIST_FIND_BY_NAME_LIKE.getUrl(), name);
             Response response = givenServiceUser()
@@ -1061,6 +1069,149 @@ public class UsersCountApiSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+
+    public static Response blackDayOnTheCalendar(String localDate, int httpStatusCode){
+        return step("Черный день календаря (рабочая суббота и пр.)?", () -> {
+            String url = String.format("%s/%s/", MDM_API_V1_BUSINESS_CALENDAR_IS_BLACK_DAY.getUrl(), localDate);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static Response createStreetDirectory(int httpStatusCode) {
+        return step("Создать справочник улиц", () -> {
+            String url = String.format("%s", MDM_API_V1_BTI_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("MDM_API_V1_BTI_FIND_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+    public static void checkThatWeGetBlackDayOnTheCalendar(Response response, String expectedValue) {
+        step("Проверить, что получаем черный день календаря (рабочая суббота и пр.)?", () -> {
+            String actualValue = response.getBody().asString().trim();
+            assertThat(actualValue)
+                    .as("В ответе должно приходит булевое значение")
+                    .isEqualTo(expectedValue);
+        });
+    }
+    public static void verifyThatStreetDirectoryIsBeingCreated(Response response) {
+        step("Проверить, что создаётся справочник улиц", () -> {
+            assertThat(response)
+                    .as("В ответе должно приходить id")
+                    .isNotNull();
+        });
+    }
+
+    public static Response deleteStreetDirectory(String eventId, int httpStatusCode) {
+        return step("Удалить справочник улиц", () -> {
+            String url = String.format("%s", MDM_API_V1_BTI_DELETE.getUrl());
+            String requestBody = String.format(
+                    "{ \"btiCode\": \"string\", \"btiName\": \"string\", \"id\": \"%s\", \"sortValue\": \"string\" }",
+                    eventId);
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static ErknmData deleteAgainStreetDirectory(String eventId, int httpStatusCode) {
+        return step("Удалить повторно справочник улиц", () -> {
+            String url = String.format("%s", MDM_API_V1_BTI_DELETE.getUrl());
+            String requestBody = String.format(
+                    "{ \"btiCode\": \"string\", \"btiName\": \"string\", \"id\": \"%s\", \"sortValue\": \"string\" }",
+                    eventId);
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatTheDocumentIsDeletedForStreetDirectories(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ удаляется для справочников улиц" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static Response getTheCurrentDateInTheMainSystemSpecification(int httpStatusCode) {
+        return step("Получить текущую дата в основной ТЗ системы", () -> {
+            String url = String.format("%s", MDM_API_V1_NOW_LOCAL_DATE.getUrl());
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeReceiveTheNextDayDate(Response response) {
+        step("Проверить, что получаем текущую дату", () -> {
+            Assertions.assertThat(response)
+                    .as("В ответе должно приходить значение даты")
+                    .isNotNull();
+            String responseBody = response.asString();
+            Assertions.assertThat(responseBody)
+                    .as("Дата должна быть в формате yyyy-MM-dd")
+                    .matches("\\d{4}-\\d{2}-\\d{2}");
+            LocalDate expectedDate = LocalDate.now();
+            LocalDate actualDate = LocalDate.parse(responseBody, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            Assertions.assertThat(actualDate)
+                    .as("Дата должна быть текущей")
+                    .isEqualTo(expectedDate);
+        });
+    }
+
+    public static Response checkTheCurrentTimeInMsInTheMainSystemSpecification(int httpStatusCode) {
+        return step("Проверить текущий момент времени в мс в основной ТЗ системы", () -> {
+            String url = String.format("%s", MDM_API_V1_NOW_DATE.getUrl());
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkTheCurrentTimeInMsInTheMainSystemSpecification(Response response) {
+        step("Проверить текущий момент времени в мс в основной ТЗ системы", () -> {
+            Long currentTimeMs = response.jsonPath().getLong("");
+            Assertions.assertThat(currentTimeMs)
+                    .as("Ответ должен быть числом")
+                    .isNotNull();
+            Assertions.assertThat(currentTimeMs.toString())
+                    .as("Текущее время должно быть в миллисекундах")
+                    .hasSize(13);
         });
     }
 }

@@ -202,4 +202,19 @@ public class SmevApiSteps {
             return response;
         });
     }
+
+    public static Response readingRequestParameterDescriptionsFromTheServicePropertiesXsdSchema(int httpStatusCode) {
+        return step("Чтение описания параметров запроса из xsd-схемы ServiceProperties", () -> {
+            String url = String.format("%s/", SMEV_REQUESTS_TYPES_PARAMS_PARSE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

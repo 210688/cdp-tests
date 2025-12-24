@@ -4,11 +4,11 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.catalog.CatalogDoc;
+import models.cdp.catalog.CatalogsProcessResponse;
 import models.cdp.catalog.CatalogsPublishRoot;
 import models.cdp.catalog.catalogCrudUpdate.CatalogAttributs;
 import models.cdp.catalog.catalogCsv.CsvBuild;
 import models.cdp.erknm.ErknmData;
-import models.cdp.eventmanager.EventmanagerCrud;
 import org.assertj.core.api.Assertions;
 
 import java.io.File;
@@ -991,6 +991,7 @@ public class CatalogSteps {
             return response;
         });
     }
+
     public static Response getTheCurrentNumberOfDirectoryEntries(int httpStatusCode) {
         return step("Получить текущее количество записей каталогов", () -> {
             String url = String.format("%s/", CATALOGS_DATA_CATALOG_COUNTS.getUrl());
@@ -1005,7 +1006,7 @@ public class CatalogSteps {
     }
 
     public static Response getTypedDirectoryDataByGlobalObjectIdentifier(String catalogCode, String globalIds,
-                                                                          String sourceCode, int httpStatusCode) {
+                                                                         String sourceCode, int httpStatusCode) {
         return step("Получить типизированные данные каталога по ид глобальных идентификаторов объектов", () -> {
             String url = String.format("%s/%s/%s?globalIds=%s", CATALOGS_DATA_CATALOG_DATA.getUrl(), sourceCode, catalogCode, globalIds);
             Response response = givenServiceUser()
@@ -1048,6 +1049,30 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response saveTheStatusesAndPublicationsOfTheCatalogDataInTheOdpms(String publishDocId, int httpStatusCode) {
+        return step("Сохранить статусы и публикации данных каталога в ОДОПМ", () -> {
+            String url = String.format("%s/%s/", CATALOGS_ODOPM_PUBLISH.getUrl(), publishDocId);
+            String requestBody = readStringFromFile(getDocumentValue("CATALOGS_ODOPM_PUBLISH_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheStatusesAndPublicationsOfTheCatalogDataAreSavedInTheOdpms(Response response) {
+        step("Проверить, что сохраняются статусы и публикации данных каталога в ОДОПМ", () -> {
+            CatalogsProcessResponse catalogsProcessResponse = response.as(CatalogsProcessResponse.class);
+            assertThat(catalogsProcessResponse.getProcessId())
+                    .as("processId и publishProcessId должны быть разными")
+                    .isNotEqualTo(catalogsProcessResponse.getPublishProcessId());
+        });
+    }
     public static CatalogsPublishRoot createDocumentOfTheSpecifiedTypePublish(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"PUBLISH\"", () -> {
             String url = String.format("%s/%s?flagReindex=true", CATALOGS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
@@ -1062,6 +1087,7 @@ public class CatalogSteps {
             return response.as(CatalogsPublishRoot.class);
         });
     }
+
     public static void checkThatAsubscriberCodeOfTheFileCatalogSupplierIsCreated(CatalogsPublishRoot actualDocumentSend, String
             expectedFileCatalogSupplierSend) {
         step("Проверить, что создаётся catalogSupplier документа заданного типа" + expectedFileCatalogSupplierSend, () -> {
@@ -1138,6 +1164,7 @@ public class CatalogSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypePublish(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что документ действительно удалился для заданного типа \"PUBLISH\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();

@@ -2,7 +2,7 @@ package utils;
 
 import lombok.Getter;
 
-import static utils.RandomUtils.getRandomInt;
+import static utils.RandomUtils.randomDigits;
 import static utils.RandomUtils.getRandomStringText;
 
 @Getter

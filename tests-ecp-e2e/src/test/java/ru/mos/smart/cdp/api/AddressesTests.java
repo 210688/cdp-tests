@@ -6,6 +6,8 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.addresses.AddressesBuildingRoot;
+import models.cdp.addresses.AddressesLandRoot;
 import models.cdp.addresses.AddressRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
@@ -23,10 +25,13 @@ import java.io.IOException;
 
 import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_NOT_FOUND;
-import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_BUILDING;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_BUILDING_TYPE;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_LAND;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
+import static org.apache.http.HttpStatus.SC_OK;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_ADDRESS;
 import static utils.FileUtils.readStringFromFile;
 
@@ -426,6 +431,72 @@ public class AddressesTests {
                 "16", SC_OK);
         checkJsonBlockEquality("Проверить, что получаем документы заданного типа \"BUILDING\"",
                 expectedResponse, response, "id", getDocumentValue("ADDRESSES_CRUD_ID_RESPONSE"));
+    }
+
+    @Test
+    @Comment("На проде нельзя создавать документы для addresses")
+    @OnPreprodAndStageOnly
+    @AllureId("24966")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ с типом \"BUILDING\"")
+    @Description("Проверить, что создаётся документ с типом \"BUILDING\"")
+    void createDocumentWithTheBuildingType() {
+        AddressesBuildingRoot actualDocumentSend = AddressesSteps.createDocumentWithTheBuildingType(SC_OK);
+        AddressesSteps.checkThatTheDocumentIsCreatedForTheSpecifiedTypeBuilding(actualDocumentSend, "жилое строение",
+                "деревянные", "3");
+        String eventId = actualDocumentSend.getId();
+        AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentWithTheBuildingType(eventId, SC_OK);
+        AddressesSteps.checkThatTheDocumentIsDeleteForTheSpecifiedTypeBuilding(documentDelete, "жилое строение",
+                "деревянные", "3");
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheBuildingType(eventId, SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING.content);
+    }
+
+    @Test
+    @Comment("На проде нельзя создавать документы для addresses")
+    @OnPreprodAndStageOnly
+    @AllureId("24976")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ заданного типа \"BUILDING\"")
+    @Description("Проверить, что создаётся документ заданного типа \"BUILDING\"")
+    void createDocumentOfTheSpecifiedTypeBuilding() {
+        AddressesBuildingRoot actualDocumentSend = AddressesSteps.createDocumentOfTheSpecifiedTypeBuilding("BUILDING", SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingCreated(actualDocumentSend, "жилое строение",
+                "деревянные", "3");
+        String eventId = actualDocumentSend.getId();
+        AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingDelete(actualDocumentSend, "жилое строение",
+                "деревянные", "3");
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING_TYPE.content);
+    }
+
+    @Test
+    @Comment("На проде нельзя создавать документы для addresses")
+    @OnPreprodAndStageOnly
+    @AllureId("25013")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ с типом \"LAND\"")
+    @Description("Проверить, что создаётся документ с типом \"LAND\"")
+    void createDocumentWithTheLandType() {
+        AddressesLandRoot actualDocumentSend = AddressesSteps.createDocumentWithTheLandType(SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeLandIsBeingCreate(actualDocumentSend,
+                "30000", getDocumentValue("ODOPM_ID"));
+        String eventId = actualDocumentSend.getId();
+        AddressesSteps.deleteDocumentWithTheLandType(eventId, SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeLandIsBeingDelete(actualDocumentSend,
+                "30000", getDocumentValue("ODOPM_ID"));
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheLandType(eventId, SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeLand(errorMessage, DELETE_DOCUMENT_LAND.content);
     }
 
     @Test
