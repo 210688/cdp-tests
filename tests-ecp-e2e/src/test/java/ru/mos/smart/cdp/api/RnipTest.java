@@ -582,7 +582,14 @@ public class RnipTest {
     @DisplayName("Обновить данные услуги")
     @Description("Проверить, что обновляются данные услуги")
     void updateServiceData() {
-        RnipSteps.updateServiceData("54742502-41b9-44eb-9eb0-df8af59360a2", SC_OK);
+        RnipService update = RnipSteps.updateServiceData("54742502-41b9-44eb-9eb0-df8af59360a2", SC_OK);
+        RnipSteps.checkThatDataIsComingToUpdateTheData(update, "54742502-41b9-44eb-9eb0-df8af59360a2",
+                "54742502-41b9-44eb-9eb0-df8af59360a2",
+                "2c49988d-8519-409c-b31a-0f14621c4069", "NZPR000007");
+        RnipService clear = RnipSteps.clearCatalogData("54742502-41b9-44eb-9eb0-df8af59360a2", SC_OK);
+        RnipSteps.checkThatDataIsComingToUpdateTheData(clear, "54742502-41b9-44eb-9eb0-df8af59360a2",
+                "54742502-41b9-44eb-9eb0-df8af59360a2",
+                "2c49988d-8519-409c-b31a-0f14621c4069", "NZPR000007");
     }
 }
 

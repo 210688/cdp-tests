@@ -984,18 +984,18 @@ public class RnipSteps {
         });
     }
 
-    public static Response updateServiceData(String id, int httpStatusCode) {
+    public static RnipService updateServiceData(String id, int httpStatusCode) {
         return step("Обновить данные услуги", () -> {
             String url = String.format("%s/%s", RNIP_SERVICE.getUrl(), id);
             String requestMessage = readStringFromFile(getDocumentValue("RNIP_SERVICE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(url)
+                    .patch(url)
                     .then()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(RnipService.class);
         });
     }
 }
