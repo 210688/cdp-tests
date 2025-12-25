@@ -603,7 +603,9 @@ public class RnipTest {
     @DisplayName("Создать услугу")
     @Description("Проверить, что создаётся услуга")
     void createService() {
-        RnipSteps.createService(SC_OK);
+        RnipService create = RnipSteps.createService(SC_OK);
+        RnipSteps.checkThatDataIsBeingReceivedToCreateTheService(create, "2c49988d-8519-409c-b31a-0f14621c4069",
+                "CREATED", "NZPR000007");
     }
 }
 

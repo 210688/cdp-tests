@@ -999,7 +999,7 @@ public class RnipSteps {
         });
     }
 
-    public static Response createService(int httpStatusCode) {
+    public static RnipService createService(int httpStatusCode) {
         return step("Создать услугу", () -> {
             String url = String.format("%s/", RNIP_SERVICE_CREATE.getUrl());
             String requestMessage = readStringFromFile(getDocumentValue("RNIP_SERVICE_CREATE_REQUEST"));
@@ -1010,7 +1010,46 @@ public class RnipSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(RnipService.class);
+        });
+    }
+
+    public static void checkThatTheCatalogIdIsReceivedWhenCreatingService(RnipService actualServiceSend, String expectedCatalogIdSend) {
+        step("Проверить, что приходит catalogId на создания услуги" + expectedCatalogIdSend, () -> {
+            String actualSendIdValue = actualServiceSend.getService().getCatalogId();
+            assertThat(actualSendIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedCatalogIdSend, actualSendIdValue)
+                    .isEqualTo(expectedCatalogIdSend);
+        });
+    }
+
+    public static void checkThatTheDocumentStatusIsReceivedWhenCreatingService(RnipService actualServiceSend, String expectedDocumentStatusSend) {
+        step("Проверить, что приходит documentStatus на создания услуги" + expectedDocumentStatusSend, () -> {
+            String actualSendIdValue = actualServiceSend.getService().getDocumentStatus();
+            assertThat(actualSendIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedDocumentStatusSend, actualSendIdValue)
+                    .isEqualTo(expectedDocumentStatusSend);
+        });
+    }
+
+    public static void checkThatTheCodeIsReceivedWhenCreatingService(RnipService actualServiceSend, String expectedCodeSend) {
+        step("Проверить, что приходит code на создания услуги" + expectedCodeSend, () -> {
+            String actualSendIdValue = actualServiceSend.getService().getServiceCategory().getCode();
+            assertThat(actualSendIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedCodeSend, actualSendIdValue)
+                    .isEqualTo(expectedCodeSend);
+        });
+    }
+
+    public static void checkThatDataIsBeingReceivedToCreateTheService(RnipService actualServiceSend, String
+            expectedCatalogIdSend, String expectedDocumentStatusSend, String expectedCodeSend) {
+        step("Проверить, что приходят данные на создания услуги", () -> {
+            checkThatTheCatalogIdIsReceivedWhenCreatingService(actualServiceSend, expectedCatalogIdSend);
+            checkThatTheDocumentStatusIsReceivedWhenCreatingService(actualServiceSend, expectedDocumentStatusSend);
+            checkThatTheCodeIsReceivedWhenCreatingService(actualServiceSend, expectedCodeSend);
         });
     }
 }
