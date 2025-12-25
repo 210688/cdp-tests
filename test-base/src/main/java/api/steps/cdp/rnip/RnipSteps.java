@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.rnip.*;
 import models.cdp.rnip.RnipDocument.RnipIteam;
 import models.cdp.rnip.chargeCreate.ResponseCharge;
@@ -1063,6 +1064,37 @@ public class RnipSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(RnipService.class);
+        });
+    }
+
+    public static void checkThatDataIsBeingReceivedToDeleteTheService(RnipService actualServiceSend, String
+            expectedCatalogIdSend, String expectedDocumentStatusSend, String expectedCodeSend) {
+        step("Проверить, что приходят данные на удаление услуги", () -> {
+            checkThatTheCatalogIdIsReceivedWhenCreatingService(actualServiceSend, expectedCatalogIdSend);
+            checkThatTheDocumentStatusIsReceivedWhenCreatingService(actualServiceSend, expectedDocumentStatusSend);
+            checkThatTheCodeIsReceivedWhenCreatingService(actualServiceSend, expectedCodeSend);
+        });
+    }
+
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeService(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"SERVICE\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getServiceForService(String id, int httpStatusCode) {
+        return step("Получить услугу для SERVICE", () -> {
+            Response response = givenServiceUser()
+                    .get(RNIP_SERVICE_ID.getUrl() + id)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
         });
     }
 }

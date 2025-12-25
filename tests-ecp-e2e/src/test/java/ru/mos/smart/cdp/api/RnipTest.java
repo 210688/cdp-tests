@@ -7,6 +7,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.rnip.*;
 import models.cdp.rnip.chargeCreate.ResponseCharge;
 import models.cdp.rnip.rnipPayment.PaymentResponse;
@@ -21,9 +22,9 @@ import java.io.IOException;
 import static api.steps.cdp.rnip.RnipSteps.*;
 import static data.enums.ResponseFromServer.UNRECOGNIZED_TOKEN;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
-import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.*;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_SERVICE;
 import static utils.FileUtils.readStringFromFile;
 
 @Epic("OASI")
@@ -608,6 +609,10 @@ public class RnipTest {
                 "CREATED", "NZPR000007");
         String eventId = create.getId();
         RnipService documentDelete = RnipSteps.deleteDocumentOfTheSpecifiedTypeService(eventId, "SERVICE", SC_OK);
+        RnipSteps.checkThatDataIsBeingReceivedToDeleteTheService(documentDelete, "2c49988d-8519-409c-b31a-0f14621c4069",
+                "CREATED", "NZPR000007");
+        ErknmData errorMessage = RnipSteps.getServiceForService(eventId, SC_NOT_FOUND);
+        RnipSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeService(errorMessage, DELETE_DOCUMENT_SERVICE.content);
     }
 }
 
