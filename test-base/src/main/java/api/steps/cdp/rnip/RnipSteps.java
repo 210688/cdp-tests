@@ -1055,7 +1055,7 @@ public class RnipSteps {
 
     public static RnipService deleteDocumentOfTheSpecifiedTypeService(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Удалить документ заданного типа \"SERVICE\"", () -> {
-            String url = String.format("%s/%s/%s?flagReindex=true", RNIP_CRUD_DELETE.getUrl(), anyDocumentTypeCode, id);
+            String url = String.format("%s/%s/%s?flagReindex=true", RNIP_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
             Response response = givenServiceUser()
                     .delete(url)
                     .then()
