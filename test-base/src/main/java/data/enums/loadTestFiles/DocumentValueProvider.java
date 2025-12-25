@@ -585,6 +585,7 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST", "filesForTests/smev/smev_request_types_params/request.json");
         stageValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
         stageValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
+        stageValues.put("RNIP_SERVICE_CREATE_REQUEST", "filesForTests/rnip/rnip_service_create/request.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1151,6 +1152,7 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST", "filesForTests/smev/smev_request_types_params/request.json");
         preProdValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
         preProdValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
+        preProdValues.put("RNIP_SERVICE_CREATE_REQUEST", "filesForTests/rnip/rnip_service_create/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();

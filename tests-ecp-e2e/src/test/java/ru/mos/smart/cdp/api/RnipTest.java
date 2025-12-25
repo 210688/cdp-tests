@@ -591,6 +591,20 @@ public class RnipTest {
                 "54742502-41b9-44eb-9eb0-df8af59360a2",
                 "2c49988d-8519-409c-b31a-0f14621c4069", "NZPR000007");
     }
+
+    @Test
+    @Comment("На проде нельзя создавать услуги для рнип")
+    @OnPreprodAndStageOnly
+    @AllureId("25229")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать услугу")
+    @Description("Проверить, что создаётся услуга")
+    void createService() {
+        RnipSteps.createService(SC_OK);
+    }
 }
 
 

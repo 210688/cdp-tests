@@ -998,4 +998,19 @@ public class RnipSteps {
             return response.as(RnipService.class);
         });
     }
+
+    public static Response createService(int httpStatusCode) {
+        return step("Создать услугу", () -> {
+            String url = String.format("%s/", RNIP_SERVICE_CREATE.getUrl());
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_SERVICE_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
