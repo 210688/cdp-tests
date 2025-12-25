@@ -1,9 +1,7 @@
 package api.steps.constructor_form;
 
 import io.restassured.response.Response;
-import models.constructorForm.BackendErrorResponse;
 import models.constructorForm.ErrorResponseDto;
-import models.constructorForm.SuccessObjectDto;
 import models.dictionary.DictionaryModel;
 
 import java.util.Optional;
@@ -22,8 +20,12 @@ public class DictionarySteps {
     private DictionarySteps() {
     }
 
-    public static BackendErrorResponse addElement(int dictionaryId, DictionaryModel body) {
+ /*   public static BackendErrorResponse addElement(int dictionaryId, DictionaryModel body) {
         return addElement(dictionaryId, body, HTTP_OK);
+    }*/
+
+    public static void addElement(int dictionaryId, DictionaryModel body) {
+        addElement(dictionaryId, body, HTTP_OK);
     }
 
     public static DictionaryModel getElements(int dictionaryId) {
@@ -36,8 +38,8 @@ public class DictionarySteps {
 
     // ======Универсальные методы======
 
-    public static BackendErrorResponse addElement(int dictionaryId, DictionaryModel body, int expectedStatus) {
-        return step(format("Добавить элементы в справочник %d", dictionaryId), () -> {
+    public static void addElement(int dictionaryId, DictionaryModel body, int expectedStatus) {
+        step(format("Добавить элементы в справочник %d", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
 
             Response response = givenServiceUserCdpV2()
@@ -48,7 +50,6 @@ public class DictionarySteps {
                     .response();
 
             checkStatusCode(response.statusCode(), expectedStatus);
-            return response.as(BackendErrorResponse.class);
         });
     }
 

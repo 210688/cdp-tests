@@ -9,17 +9,27 @@ import lombok.Getter;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class SuccessObjectDto {
 
-    private String code;
-    private String name;
-    private Integer parentId;
+
+    private String guid;
     private String objectType;
-    private Integer id;
     private Integer objectVersion;
     private String author;
+    private String description;
     private String permissions;
+    private Integer parentId;
+    private String code;
+    private Integer id;
+    private String name;
+    private String createDate;
+    private String changeDate;
 
     public SuccessObjectDto setCode(String code) {
         this.code = code;
+        return this;
+    }
+
+    public SuccessObjectDto setDescription(String description) {
+        this.description = description;
         return this;
     }
 

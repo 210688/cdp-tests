@@ -30,6 +30,7 @@ import static utils.SoftAssertUtils.softAssertions;
 
 public class AssertionService {
     private static final LoadTestUser LCS_AUTOTESTS = new LoadTestUser(12);
+    private static final int NAME_COLUMN_INDEX = 1;
 
     public void checkCreateFolder(FolderDto actualFolderId) {
         step(MessageFormat.format("Проверить, что папка c ID {0} создана", actualFolderId.getId()), () -> {
@@ -239,23 +240,6 @@ public class AssertionService {
                     .as("Поле 'viewSettings.views[0].areRowsColumnsNamesHidden' должно присутствовать в ответе и быть " + expectedValue)
                     .isNotNull()
                     .isEqualTo(expectedValue);
-        });
-    }
-
-    public static void checkDictionaryContents(@Param(mode = HIDDEN) DictionaryModel actualElementDictionary,
-                                               List<String> expectedNames, int expectedCount) {
-
-        step(format("Проверить, что в тестовый справочник добавлено %d записи и он содержит: %s",
-                expectedCount, expectedNames), () -> {
-
-            softAssertions()
-                    .assertThat(actualElementDictionary.getElements())
-                    .hasSize(expectedCount);
-            softAssertions()
-                    .assertThat(actualElementDictionary.getElements())
-                    .extracting(element -> element.getValues().get(1))
-                    .containsExactlyInAnyOrderElementsOf(expectedNames);
-            assertAll();
         });
     }
 

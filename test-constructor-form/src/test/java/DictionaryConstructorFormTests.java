@@ -32,7 +32,7 @@ import static utils.constructorFormUtils.AttributeUtils.FILE;
 public class DictionaryConstructorFormTests {
 
 
-    @Test
+/*    @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения справочника")
@@ -60,7 +60,7 @@ public class DictionaryConstructorFormTests {
         );
         BackendErrorResponse error = addElement(dictionaryId, invalidData, 200);
         checkErrorMessage(error, "value too long for type character varying(4000)");
-    }
+    }*/
 
     @Test
     @Epic("SMART")

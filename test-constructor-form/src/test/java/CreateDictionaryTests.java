@@ -1,8 +1,5 @@
 import api.steps.constructor_form.FormRegistry;
-import api.steps.constructor_form.ObjectApi;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import helpers.constructorForm.DataFactory;
-import helpers.constructorForm.ModelHelperr;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -20,17 +17,21 @@ import utils.FileDownloadManager;
 
 import java.util.List;
 
-import static api.steps.constructor_form.DictionaryRowsSteps.deleteRow;
+import static api.steps.constructor_form.BaseSteps.deleteObjects;
+import static api.steps.constructor_form.DictionaryAsserts.*;
+import static api.steps.constructor_form.DictionaryRowsSteps.deleteRowsByPivot;
 import static api.steps.constructor_form.DictionarySteps.*;
 import static api.steps.constructor_form.ObjectApi.createObject;
 import static api.steps.constructor_form.PivotInstanceSteps.getPivotInstanceId;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
-import static helpers.constructorForm.ModelHelperr.*;
+import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithCleanup;
+import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
+import static org.apache.http.HttpStatus.SC_OK;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
@@ -60,8 +61,19 @@ public class CreateDictionaryTests {
                 .setAuthor("autotest")
                 .setParentId(2729)
         );
+        int createDictionaryId = createdDto.getId();
 
+        try {
+            checkDictionaryCreated(
+                    createdDto,
+                    "dictionary_autotest",
+                    "Справочник в рамках автотеста",
+                    2729,
+                    "autotest");
 
+        } finally {
+            deleteObjects(List.of(createDictionaryId));
+        }
     }
 
     @Test
@@ -98,26 +110,18 @@ public class CreateDictionaryTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить строки в справочник")
     @Description("Проверить, что в справочник добавляются строки")
-    void checkCreateAndDeleteElementDictionaryTest() { //FormRegistry formRegistry
-        int dictionaryId = 6647;
-        DictionaryModel model = new DictionaryModel(
-                ModelHelperr.DEFAULT_ATTRIBUTES,
-                List.of(
-                        DEFAULT_ELEMENT_1.toElement(),
-                        DEFAULT_ELEMENT_2.toElement()
-                )
-        );
+    void checkCreateElementsDictionaryTest(FormRegistry formRegistry) {
+        FormSetupResult setup = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        int dictionaryId = setup.getDictionaryId();
+        DictionaryModel model = setup.getDictionaryModel();
 
-        addElement(dictionaryId, model, 200);
-        DictionaryModel listElementDictionary = getElements(dictionaryId, 200);
+        addElement(dictionaryId, model);
+        DictionaryModel initialElements = getElements(dictionaryId);
 
-        checkDictionaryContents(
-                listElementDictionary,
-                List.of(
+        checkDictionaryContents(initialElements, List.of(
                         "Тестовый элемент для проверки заполнения 1",
                         "Тестовый элемент для проверки заполнения 2"
-                ),
-                2
+                ), 2
         );
     }
 
@@ -126,28 +130,27 @@ public class CreateDictionaryTests {
     @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
-    @AllureId("28449")
+    @AllureId("32684")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить и удалить элементы тестового справочника")
     @Description("Проверить, добавления и последующее удаление элементов в тестовом справочнике")
-    void checkCreateAndCheckDeleteElementDictionaryTest() {
-        int dictionaryId = 6648;
-        DictionaryModel model = defaultDictionaryModel();
+    void checkCreateAndCheckDeleteElementDictionaryTest(FormRegistry formRegistry) {
+        FormSetupResult setup = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        int dictionaryId = setup.getDictionaryId();
+        DictionaryModel model = setup.getDictionaryModel();
 
-        addElement(dictionaryId, model, 200);
-
-        checkDictionaryContents(
-                getElements(dictionaryId),
-                defaultElementNames(),
-                2
+        addElement(dictionaryId, model);
+        String pivotInstanceGuid = getPivotInstanceId(String.valueOf(dictionaryId));
+        deleteRowsByPivot(pivotInstanceGuid, new int[]{0});
+        savePivotChanges(pivotInstanceGuid, 200);
+        checkFirstElementDeleted(
+                dictionaryId,
+                SC_OK,
+                "Тестовый элемент для проверки заполнения 1",
+                "Тестовый элемент для проверки заполнения 2"
         );
-
-        deleteRow(dictionaryId, 1);
-
-        DictionaryModel listElementDictionary = getElements(dictionaryId, 200);
-        checkDictionaryContents(listElementDictionary, List.of(), 0);
     }
 
     @Test

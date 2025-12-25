@@ -226,6 +226,7 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(REVOKE_SUBJECT_PERMISSIONS.getUrl())
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
@@ -306,7 +307,7 @@ public class ConstructorFormSteps {
     }
 
     public static Response savePivotChanges(String pivotInstanceGuid, int httpStatusCode) {
-        String url = SAVE_PIVOT_INSTANCE.getUrlWithValue(pivotInstanceGuid);
+        String url = SAVE_PIVOT_INSTANCE.getUrlWithParams(pivotInstanceGuid);
         return step("Сохранить изменения объекта после внесения изменений", () -> {
             Response response = givenServiceUserCdpV2()
                     .post(url)
@@ -568,7 +569,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -583,7 +583,6 @@ public class ConstructorFormSteps {
                     .body(modelAttributes)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
