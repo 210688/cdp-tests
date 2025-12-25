@@ -8,7 +8,7 @@ import models.dictionary.Element;
 
 import java.util.List;
 
-import static api.steps.constructor_form.ObjectSteps.createObject;
+import static api.steps.constructor_form.ObjectApi.createObject;
 import static steps.ShablonObjectSteps.*;
 
 /**
@@ -48,7 +48,7 @@ public class ModelHelperr {
             FormRegistry formRegistry,
             ObjectType objectType
     ) {
-        ObjectDto dto = createAndRegisterIfNeeded(objectType, formRegistry);
+        SuccessObjectDto dto = createAndRegisterIfNeeded(objectType, formRegistry);
         return setupExternalDictionaryInternal(dto.getId());
     }
 
@@ -56,7 +56,7 @@ public class ModelHelperr {
      * Создает внешний справочник без очистки (без регистрации в FormRegistry)
      */
     public static ExternalDictionarySetupResult setupTestExternalDictionaryWithoutCleanup(ObjectType objectType) {
-        ObjectDto dto = createObject(objectType);
+        SuccessObjectDto dto = createObject(objectType);
         return setupExternalDictionaryInternal(dto.getId());
     }
 
@@ -147,7 +147,7 @@ public class ModelHelperr {
     /**
      * Создает показатель без очистки
      */
-    public static ObjectDto createIndicatorWithoutCleanup(ObjectType indicatorType) {
+    public static SuccessObjectDto createIndicatorWithoutCleanup(ObjectType indicatorType) {
         return createObject(indicatorType);
     }
 
@@ -155,8 +155,8 @@ public class ModelHelperr {
     // PRIVATE HELPERS
     // =========================================================================
 
-    private static ObjectDto createAndRegisterIfNeeded(ObjectType objectType, FormRegistry formRegistry) {
-        ObjectDto dto = createObject(objectType);
+    private static SuccessObjectDto createAndRegisterIfNeeded(ObjectType objectType, FormRegistry formRegistry) {
+        SuccessObjectDto dto = createObject(objectType);
         if (formRegistry != null) {
             formRegistry.register(dto.getId());
         }
@@ -174,7 +174,7 @@ public class ModelHelperr {
         validateAttributes(attributes);
         requireNonEmpty(elementsData, "Элементы словаря обязательны");
 
-        ObjectDto dto = createAndRegisterIfNeeded(objectType, formRegistry);
+        SuccessObjectDto dto = createAndRegisterIfNeeded(objectType, formRegistry);
 
         String dictionaryName = (dictionaryNameOverride != null) ? dictionaryNameOverride : dto.getName();
 
@@ -189,7 +189,7 @@ public class ModelHelperr {
     }
 
     private static ReportSetupResult setupReport(FormRegistry formRegistry, ObjectType reportType, int dictionaryId) {
-        ObjectDto object = createAndRegisterIfNeeded(reportType, formRegistry);
+        SuccessObjectDto object = createAndRegisterIfNeeded(reportType, formRegistry);
 
         int reportId = object.getId();
         String code = object.getCode();

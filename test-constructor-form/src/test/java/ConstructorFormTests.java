@@ -1,4 +1,5 @@
 import api.steps.constructor_form.FormRegistry;
+import api.steps.constructor_form.ObjectApi;
 import api.steps.constructor_form.ObjectSteps;
 import api.steps.constructor_form.PivotInstanceSteps;
 import helpers.junit.annotations.Comment;
@@ -8,7 +9,7 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
 import models.constructorForm.FormSetupResult;
-import models.constructorForm.ObjectDto;
+import models.constructorForm.SuccessObjectDto;
 import models.constructorForm.TestElementData;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.validateShema.ValidateSchema;
@@ -26,6 +27,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import static api.steps.constructor_form.DictionarySteps.addElement;
+import static api.steps.constructor_form.ObjectApi.*;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
@@ -198,7 +200,7 @@ public class ConstructorFormTests {
             "false, false",
     })
     void checkReturnNumberingDictionaryTest(String requestParam, boolean expectedValue, FormRegistry formRegistry) {
-        ObjectDto object = ObjectSteps.createObject(FORM_REPORT);
+        SuccessObjectDto object = createObject(FORM_REPORT);
         int dictionaryId = object.getId();
         formRegistry.register(dictionaryId);
         Response response = returnDictionaryNumbering(

@@ -18,6 +18,7 @@ import api.steps.constructor_form.PivotInstanceSteps;
 
 import java.util.List;
 
+import static api.steps.constructor_form.DictionaryAsserts.checkDictionaryContents;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.FORM_REPORT;

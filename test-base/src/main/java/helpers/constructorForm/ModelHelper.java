@@ -9,7 +9,7 @@ import models.dictionary.Element;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static api.steps.constructor_form.ObjectSteps.createObject;
+import static api.steps.constructor_form.ObjectApi.createObject;
 import static steps.ShablonObjectSteps.*;
 
 /**
@@ -48,7 +48,7 @@ public class ModelHelper {
     public static ExternalDictionarySetupResult setupTestExternalDictionaryWithCleanup(
             FormRegistry formRegistry, ObjectType objectType) {
 
-        ObjectDto dto = createObject(objectType);
+        SuccessObjectDto dto = createObject(objectType);
         int dictionaryId = dto.getId();
         formRegistry.register(dictionaryId);
         return setupExternalDictionaryInternal(dictionaryId);
@@ -61,7 +61,7 @@ public class ModelHelper {
      * @param objectType тип объекта словаря
      */
     public static ExternalDictionarySetupResult setupTestExternalDictionaryWithoutCleanup(ObjectType objectType) {
-        ObjectDto dto = createObject(objectType);
+        SuccessObjectDto dto = createObject(objectType);
         int dictionaryId = dto.getId();
         return setupExternalDictionaryInternal(dictionaryId);
     }
@@ -81,7 +81,7 @@ public class ModelHelper {
 
         validateAttributes(attributes);
 
-        ObjectDto dto = createObject(objectType);
+        SuccessObjectDto dto = createObject(objectType);
         int dictionaryId = dto.getId();
         String dictionaryName = dto.getName();
         formRegistry.register(dictionaryId);
@@ -104,7 +104,7 @@ public class ModelHelper {
 
         validateAttributes(attributes);
 
-        ObjectDto dto = createObject(objectType);
+        SuccessObjectDto dto = createObject(objectType);
         int dictionaryId = dto.getId();
         String dictionaryName = dto.getName();
         return setupDictionaryInternal(dictionaryId, dto.getCode(), dictionaryName,
@@ -116,7 +116,7 @@ public class ModelHelper {
      * Использует переданный dictionaryId для привязки отчета к словарю
      */
     public static ReportSetupResult setupTestReportWithCleanup(FormRegistry formRegistry, ObjectType reportType, int dictionaryId) {
-        ObjectDto object = createObject(reportType);
+        SuccessObjectDto object = createObject(reportType);
         int reportId = object.getId();
         String code = object.getCode();
         formRegistry.register(reportId);
@@ -129,7 +129,7 @@ public class ModelHelper {
      * Использует переданный dictionaryId для привязки отчета к словарю
      */
     public static ReportSetupResult setupTestReportWithoutCleanup(ObjectType reportType, int dictionaryId) {
-        ObjectDto object = createObject(reportType);
+        SuccessObjectDto object = createObject(reportType);
         int reportId = object.getId();
         String code = object.getCode();
         createModelReport(String.valueOf(reportId), code, dictionaryId, 200);
@@ -140,7 +140,7 @@ public class ModelHelper {
      * СОЗДАЕТ ПОКАЗАТЕЛЬ БЕЗ ОЧИСТКИ - минимальная версия
      */
     public void createIndicatorWithoutCleanup(ObjectType indicatorType) {
-        ObjectDto object = createObject(indicatorType);
+        SuccessObjectDto object = createObject(indicatorType);
     }
 
     // =========================================================================
@@ -256,7 +256,7 @@ public class ModelHelper {
 
         validateAttributes(attributes);
 
-        ObjectDto dto = createObject(objectType);
+        SuccessObjectDto dto = createObject(objectType);
         int dictionaryId = dto.getId();
         return setupDictionaryInternal(dictionaryId, dto.getCode(), dictionaryName,
                 elementsData, attributes, additionalAttributes);

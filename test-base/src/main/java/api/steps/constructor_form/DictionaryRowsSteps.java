@@ -10,7 +10,7 @@ import static io.qameta.allure.Allure.step;
 public class DictionaryRowsSteps {
 
     private static final int HTTP_OK = 200;
-
+/*
     private DictionaryRowsSteps() {}
 
     public static void deleteRow(int dictionaryId, int row) {
@@ -23,9 +23,9 @@ public class DictionaryRowsSteps {
                 PivotInstanceSteps.getPivotInstanceId(String.valueOf(dictionaryId));
 
         deleteRowsByPivot(pivotInstanceGuid, rows);
-    }
+    }*/
 
-    private static Response deleteRowsByPivot(String pivotInstanceGuid, int[] rows) {
+    public static Response deleteRowsByPivot(String pivotInstanceGuid, int[] rows) {
         return step("Удалить строки из справочника (pivot=" + pivotInstanceGuid + ")", () -> {
             String url = DELETE_ROWS_IN_DICTIONARY.getUrlWithParams(pivotInstanceGuid);
             Response response = givenServiceUserCdpV2()

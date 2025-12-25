@@ -1,15 +1,17 @@
 package api.steps.constructor_form;
 
 import io.restassured.response.Response;
-import models.constructorForm.BackendErrorResponse;
+import models.constructorForm.ErrorResponseDto;
 import models.dictionary.DictionaryModel;
 
+import java.util.Optional;
+
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
-import static data.endpoints.ConstructorFormEndpoint.DELETE_ROWS_IN_DICTIONARY;
 import static data.endpoints.ConstructorFormEndpoint.DICTIONARY_ENDPOINT;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class DictionarySteps {
 
@@ -18,8 +20,12 @@ public class DictionarySteps {
     private DictionarySteps() {
     }
 
-    public static BackendErrorResponse addElement(int dictionaryId, DictionaryModel body) {
+ /*   public static BackendErrorResponse addElement(int dictionaryId, DictionaryModel body) {
         return addElement(dictionaryId, body, HTTP_OK);
+    }*/
+
+    public static void addElement(int dictionaryId, DictionaryModel body) {
+        addElement(dictionaryId, body, HTTP_OK);
     }
 
     public static DictionaryModel getElements(int dictionaryId) {
@@ -32,8 +38,8 @@ public class DictionarySteps {
 
     // ======Универсальные методы======
 
-    public static BackendErrorResponse addElement(int dictionaryId, DictionaryModel body, int expectedStatus) {
-        return step(format("Добавить элементы в справочник %d", dictionaryId), () -> {
+    public static void addElement(int dictionaryId, DictionaryModel body, int expectedStatus) {
+        step(format("Добавить элементы в справочник %d", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
 
             Response response = givenServiceUserCdpV2()
@@ -44,7 +50,6 @@ public class DictionarySteps {
                     .response();
 
             checkStatusCode(response.statusCode(), expectedStatus);
-            return response.as(BackendErrorResponse.class);
         });
     }
 
@@ -73,6 +78,25 @@ public class DictionarySteps {
                     .response();
 
             checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+    public static void verifyDictionaryNameValidationError(ErrorResponseDto response, String expectedErrorMessage) {
+
+        step(String.format("Проверить, что система возвращает ошибку: '%s'", expectedErrorMessage), () -> {
+
+            // Попытка получить MessageText безопасно через Optional
+            String errorText = Optional.ofNullable(response.getInnerException())
+                    // Если есть вложенный InnerException, берем его, иначе используем текущий
+                    .map(inner -> inner.getInnerException() != null ? inner.getInnerException() : inner)
+                    .map(ErrorResponseDto.InnerException::getData)
+                    .map(ErrorResponseDto.Data::getMessageText)
+                    .orElseThrow(() -> new RuntimeException("MessageText отсутствует в ответе ErrorResponseDto"));
+
+            // Проверка текста ошибки
+            assertThat(errorText)
+                    .as("Ошибка превышения максимальной длины имени справочника")
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }
