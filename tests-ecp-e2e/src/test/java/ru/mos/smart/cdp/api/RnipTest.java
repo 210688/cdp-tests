@@ -606,6 +606,8 @@ public class RnipTest {
         RnipService create = RnipSteps.createService(SC_OK);
         RnipSteps.checkThatDataIsBeingReceivedToCreateTheService(create, "2c49988d-8519-409c-b31a-0f14621c4069",
                 "CREATED", "NZPR000007");
+        String eventId = create.getId();
+        RnipService documentDelete = RnipSteps.deleteDocumentOfTheSpecifiedTypeService(eventId, "SERVICE", SC_OK);
     }
 }
 

@@ -34,6 +34,7 @@ public enum RnipEndpoint {
     RNIP_PAYMENT_CREATE("rnip/payment/create/"),
     RNIP_SERVICE("rnip/service/"),
     RNIP_SERVICE_CREATE("rnip/service/create/"),
+    RNIP_CRUD_DELETE("rnip/crud/delete/"),
     RNIP_CHARGE_ID_ACKNOWLEDGMENT("rnip/charge/"),
     RNIP_QUITTANCE_ID_EXPORT("rnip/quittance/"),
     RNIP_QUITTANCE("rnip/quittance/"),
