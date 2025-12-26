@@ -484,4 +484,15 @@ public class BpmApiSteps {
             return response;
         });
     }
+
+    public static Response verifyThatWeAreReceivingTheBpDiagramByTheIdentifier(Response response) {
+        return step("Проверить, что получаем диаграмму БП по идентификатору \"sysreg_RegisterUsers_prc:15:247508\"", () -> {
+            // Проверка Content-Type
+            assertEquals("image/png", response.getHeader("Content-Type"), "Неверный Content-Type");
+            // Проверка, что тело не пустое
+            byte[] bodyBytes = response.asByteArray();
+            assertTrue(bodyBytes.length > 0, "Тело ответа пустое, диаграмма не получена");
+            return response;
+        });
+    }
 }
