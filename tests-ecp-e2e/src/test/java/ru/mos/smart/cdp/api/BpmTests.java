@@ -436,6 +436,18 @@ public class BpmTests {
                 expectedResponse,
                 response);
     }
+
+    @Test
+    @AllureId("23857")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Получить диаграмму БП по идентификатору \"sysreg_RegisterUsers_prc:15:247508\"")
+    @Description("Проверить, что получаем диаграмму БП по идентификатору \"sysreg_RegisterUsers_prc:15:247508\"")
+    void getTheBpDiagramByIdSysregRegisterUsersPrc() {
+        BpmApiSteps.getTheBpDiagramByIdSysregRegisterUsersPrc(getDocumentValue("BPM_BP_DEFINITIONS_INFO_ID"), SC_OK);
+    }
 }
 
 
