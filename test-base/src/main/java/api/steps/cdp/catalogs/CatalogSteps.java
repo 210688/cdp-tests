@@ -1175,7 +1175,7 @@ public class CatalogSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
-    public static CatalogsPublishRoot getDataFromTheCurrentPublishingProcess(String publishProcessId, int httpStatusCode) {
+    public static Response getDataFromTheCurrentPublishingProcess(String publishProcessId, int httpStatusCode) {
         return step("Получить данные текущего процесса публикации", () -> {
             String url = String.format("%s/%s/", CATALOGS_DATA_BUFF_PROCESS_MODEL.getUrl(), publishProcessId);
             Response response = givenAuthUser()
@@ -1184,7 +1184,7 @@ public class CatalogSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(CatalogsPublishRoot.class);
+            return response;
         });
     }
 }

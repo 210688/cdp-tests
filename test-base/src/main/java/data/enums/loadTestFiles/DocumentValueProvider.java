@@ -576,10 +576,6 @@ public class DocumentValueProvider {
         stageValues.put("ETP_CRUD_STATUS_CODE", "1040");
         stageValues.put("ACCESS_CRUD_CODE", "done!");
         stageValues.put("ACCESS_CRUD_NAME", "Завершена!");
-        stageValues.put("SUBSCRIPTION_TYPE_EXTERNAL", "21b160db-b482-44f1-b5cd-812d0ae2b1c9");
-        stageValues.put("SUBSCRIPTION_TYPE_EXTERNAL_ID_SEND", "235a237d-04f2-441e-b0bd-53e48549e631");
-        stageValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
-        stageValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (stage)/поменять на название папки английское название");
         stageValues.put("CATALOGS_ODOPM_PUBLISH_REQUEST", "filesForTests/catalogs/catalogs_odopm_puplish/request/request.json");
         stageValues.put("MESSAGE_TYPE", "ASUR_REQUEST");
         stageValues.put("SYSTEM_CODE", "UGD");
@@ -589,6 +585,7 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST", "filesForTests/smev/smev_request_types_params/request.json");
         stageValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "c99b4709-5390-4796-a4b9-3c36778d51e7");
+        stageValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1155,6 +1152,7 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST", "filesForTests/smev/smev_request_types_params/request.json");
         preProdValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "aeb5ec8d-bcdb-4c80-98d4-f1b3e6e7c110");
+        preProdValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1665,6 +1663,7 @@ public class DocumentValueProvider {
         prodValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST", "filesForTests/smev/smev_request_types_params/request.json");
         prodValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "03eec17b-177d-4143-befb-cd218a7f48e5");
+        prodValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

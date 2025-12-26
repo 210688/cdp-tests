@@ -1170,8 +1170,11 @@ public class CatalogsTest {
             @Tag("positive"), @Tag("platform"), @Tag("prod")})
     @DisplayName("Получить данные текущего процесса публикации")
     @Description("Проверить, что получаем данные текущего процесса публикации")
-    void getDataFromTheCurrentPublishingProcess() {
-        CatalogSteps.getDataFromTheCurrentPublishingProcess(getDocumentValue("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID"), SC_OK);
+    void getDataFromTheCurrentPublishingProcess() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE"));
+        Response response = CatalogSteps.getDataFromTheCurrentPublishingProcess(getDocumentValue("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем данные текущего процесса публикации",
+                expectedResponse, response);
     }
 }
 
