@@ -1171,7 +1171,7 @@ public class CatalogsTest {
     @DisplayName("Получить данные текущего процесса публикации")
     @Description("Проверить, что получаем данные текущего процесса публикации")
     void getDataFromTheCurrentPublishingProcess() {
-        CatalogSteps.getDataFromTheCurrentPublishingProcess("c99b4709-5390-4796-a4b9-3c36778d51e7", SC_OK);
+        CatalogSteps.getDataFromTheCurrentPublishingProcess(getDocumentValue("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID"), SC_OK);
     }
 }
 
