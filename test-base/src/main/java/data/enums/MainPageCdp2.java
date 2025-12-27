@@ -18,6 +18,7 @@ public enum MainPageCdp2 {
     FILTER_VALUE("изменить"),
     CHANGE_NEWS("Изменить новость"),
     REGISTERS("Реестры"),
+    NEWS_AND_NOTIFICATIONS("Новости и уведомления"),
     ALL_NEWS("Все новости");
 
     private final String value;

@@ -3,6 +3,7 @@ package pages.cdp2;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
+import org.openqa.selenium.Keys;
 import utils.ValuesOfCreatedProcessFields;
 import utils.ValuesOfTasksFields;
 import utils.testBase.Cdp2TestBaseForPages;
@@ -35,6 +36,7 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
             modalWindowOfUserRegistrationTask = $("div.modal-selector-dynamic-form"),
             startTheTaskButton = $("div.modal-selector-dynamic-form button.btn-type-main"),
             taskCardPage = $("div.card-page-view__card"),
+            emptyFieldErrorMessage = $("div.invalid-feedback"),
             surnameField = $("input[placeholder='Введите фамилию']"),
             nameField = $("input[placeholder='Введите имя']"),
             patronymicField = $("input[placeholder='Введите отчество']"),
@@ -56,13 +58,13 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
             returnForRevisionButton = $x("//span[text()='Вернуть на доработку']"),
             approveButton = $x("//span[text()='Согласовать']"),
             rejectButton = $x("//span[text()='Отказать']"),
-            confirmRejectButton = $x("//span[text()='Подтвердить отказ']"),
+            confirmRejectButton = $x("//span[text()='Подтвердить отказ']/.."),
             confirmButton = $x("//span[text()='Подтвердить']/.."),
             taskFormField = $("formly-field.form-container"),
             currentActiveTasksTab = $("button.trv-tabset__link_active"),
             completedTasksTab = $(byText("Завершенные задачи")),
             filterButton = $("button.btn-type-text"),
-            //titleOfTasksSection = $("h3.bs-text-ex__h3");
+            titleOfCurrentTask = $("h4.bs-text-ex__h4"),
             titleOfTasksSection = $("h1.bs-text-ex__h1");
 
     static String valueOfRandomComment;
@@ -81,6 +83,12 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
     @Step("Проверить название заголовка раздела 'Задачи'")
     public FormTasksPage shouldVisibleTitleOfTasksSection() {
         titleOfTasksSection.shouldHave(text(TASKS.toString()), ofSeconds(15));
+        return this;
+    }
+
+    @Step("Проверить название текущей задачи")
+    public FormTasksPage checkNameOfCurrentTask() {
+        titleOfCurrentTask.shouldHave(text(valuesOfTasksFields.getTitleNameOfOpenedCheckingRegistrationTask()));
         return this;
     }
 
@@ -108,18 +116,23 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
 
     @Step("Проверка наличия задачи с названием 'Проверка регистрации' на странице 'Задачи'")
     public FormTasksPage checkExistCheckingRegistrationTaskInTasksRegister() {
+            checkNewUserRegistrationTask.shouldBe(visible, ofSeconds(5))
+                    .shouldHave(text(valuesOfTasksFields.getNameOfCheckingRegistrationTask()));
+        return this;
+    }
+
+/*    @Step("Проверка наличия задачи с названием 'Проверка регистрации' на странице 'Задачи'") //Вариант проверки с временем не учитывает выходные и время с 18:00 пятницы
+    public FormTasksPage checkExistCheckingRegistrationTaskInTasksRegister() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
         String currentDate = LocalDate.now().format(formatter);
             checkNewUserRegistrationTask.shouldBe(visible, ofSeconds(5));
             checkNewUserRegistrationTask.shouldHave(text(valuesOfTasksFields.getNameOfCheckingRegistrationTask()))
                     .shouldHave(text(currentDate));
         return this;
-    }
+    }*/
 
     @Step("Открыть задачу 'Проверка регистрации'")
     public FormTasksPage openCheckingRegistrationTask() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
-        String currentDate = LocalDate.now().format(formatter);
         linkOfCheckingRegistrationTask.shouldBe(visible).click();
         return this;
     }
@@ -217,6 +230,20 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверка заполненных полей в задаче 'Проверка регистрации' после внесения изменений")
+    public FormTasksPage checkFilledFieldsInCheckingRegistrationTaskAfterMakingChanges() {
+        taskCardPage.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()))
+                .shouldHave(text(valuesOfTasksFields.getNameOfNewUser()))
+                .shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()))
+                .shouldHave(text(valuesOfTasksFields.getEmailOfNewUser()))
+                .shouldHave(text(valueOfNewUserJob))
+                .shouldHave(text(valueOfNewUserPhoneNumber))
+                .shouldHave(text(valuesOfTasksFields.getOrganizationFullName()))
+                .shouldHave(text(valuesOfTasksFields.getOrganizationINN()))
+                .shouldHave(text(valuesOfTasksFields.getOrganizationOGRN()));
+        return this;
+    }
+
     @Step("Проверка наличия комментария в задаче 'Регистрация пользователя'")
     public FormTasksPage checkExistCommentInUserRegistrationTask() {
         taskCardPage.shouldHave(text(valueOfRandomComment));
@@ -227,20 +254,19 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
     public FormTasksPage fillRequiredFieldsInUserRegistrationTask() {
         jobPositionField.setValue(valuesOfTasksFields.getJobPositionOfNewUser());
         phoneNumberField.setValue(valuesOfTasksFields.getPhoneNumberOfNewUser());
-        chooseOrganizationFromList();
         return this;
     }
 
     @Step("Удалить обязательное поле в задаче 'Регистрация пользователя'")
     public FormTasksPage deleteRequiredFieldInUserRegistrationTask() {
-        phoneNumberField.clear();
-        taskCardPage.shouldHave(text(valuesOfTasksFields.getFieldIsRequiredErrorMessage()));
+        phoneNumberField.doubleClick().sendKeys(Keys.BACK_SPACE);
+        jobPositionField.setValue("");
         return this;
     }
 
     @Step("Появление ошибки о необходимости заполнения обязательного поля")
     public FormTasksPage checkAppearNeedToFillRequiredFieldError() {
-        taskCardPage.shouldHave(text(valuesOfTasksFields.getFieldIsRequiredErrorMessage()));
+        emptyFieldErrorMessage.shouldHave(text(valuesOfTasksFields.getFieldIsRequiredErrorMessage()));
         return this;
     }
 
@@ -309,7 +335,7 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Подтвердить отказ'")
     public FormTasksPage clickConfirmRejectButton() {
-        confirmRejectButton.click();
+        confirmRejectButton.shouldNotHave(attribute("disabled"), ofSeconds(5)).click();
         return this;
     }
 
@@ -325,7 +351,8 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
             confirmButton.shouldNotHave(attribute("disabled"), ofSeconds(5)).click();
         }
         catch (AssertionError e){
-            shouldVisibleTitleOfTasksSection();
+            checkNameOfCurrentTask();
+            //shouldVisibleTitleOfTasksSection();
         }
         return this;
     }
@@ -336,7 +363,8 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
             confirmRejectButton.shouldNotHave(attribute("disabled"), ofSeconds(5)).click();
         }
         catch (AssertionError e){
-            shouldVisibleTitleOfTasksSection();
+            checkNameOfCurrentTask();
+            //shouldVisibleTitleOfTasksSection();
         }
         return this;
     }

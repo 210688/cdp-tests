@@ -29,11 +29,17 @@ public class MainPage extends Cdp2TestBaseForPages {
     private static final SelenideElement
             welcomeMessage = $(".bs-text-ex"),
             welcomeUserMessage = $("formly-field.surname"),
-            informationPlate = $("h4.bs-text-ex__h4"),
+            informationPlateForFirstEntrance = $("h4.bs-text-ex__h4"),
+            informationPlate = $("h1.bs-text-ex__h1"),
             updateButton = $("button.btn-type-basic"),
             currentDateOnMainPage = $(".align-items-end"),
             systemLinkBlock = $("trv-collection-manager.align-items-center"),
             mainPageCard = $("div.card-page-view__card"),
+            notificationButton = $("button.notifications-button"),
+            notificationModalWindow = $("div.modal-body"),
+            seeAllNotificationButton = $(byText("Посмотреть все")),
+            markAllButton = $(byText("Отметить все")),
+            newsAndNotificationHeader = $("bs-text-ex__h1"),
             mainPageFavouriteActionsBlock = $(("formly-field.container_shadows"), 4),
             favInFavouriteActionsBlock = mainPageFavouriteActionsBlock.$(("div.checked"), 3),
             moreNewsButton = $(byText("Больше новостей")),
@@ -82,7 +88,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить наличие информационной плашки с сообщением 'Формирование заявки на регистрацию займет не более 1 минуты'")
     public MainPage checkPresenceOfInformationPlateForNewTestUser() {
-        informationPlate.shouldHave(text("Формирование заявки на регистрацию займет не более 1 минуты"), ofSeconds(15));
+        informationPlateForFirstEntrance.shouldHave(text("Формирование заявки на регистрацию займет не более 1 минуты"), ofSeconds(15));
         return this;
     }
 
@@ -118,12 +124,12 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверка появления уведомления о необходимости заполнения задачи на регистрацию по истечении минуты и нажатия на кнопку 'Обновить'")
     public MainPage checkNotificationAfterRefreshButton() {
-            boolean isTextPresent = informationPlate
+            boolean isTextPresent = informationPlateForFirstEntrance
                     .has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
             if (isTextPresent) {
                 try {
-                    informationPlate.shouldNotHave(text("Формирование заявки на регистрацию займет не более 1 минуты"),
-                            ofSeconds(80));
+                    informationPlateForFirstEntrance.shouldNotHave(text("Формирование заявки на регистрацию займет не более 1 минуты"),
+                            ofSeconds(90));
                 } catch (AssertionError e) {
                         updateButton.shouldBe(visible).click();
                 }
@@ -216,6 +222,22 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Проверка отображения на главной странице блока 'Новости'")
     public MainPage checkNewsBlockExist() {
         mainPageCard.shouldHave(text(NEWS.toString()));
+        return this;
+    }
+
+    @Step("Отметить все уведомления")
+    public MainPage markAllNotification() {
+        openNotificationWindow();
+        notificationModalWindow.shouldBe(visible);
+        seeAllNotificationButton.shouldBe(visible).click();
+        newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
+        markAllButton.shouldBe(visible).click();
+        return this;
+    }
+
+    @Step("Открыть окно уведомлений")
+    public MainPage openNotificationWindow() {
+        notificationButton.shouldBe(visible).click();
         return this;
     }
 

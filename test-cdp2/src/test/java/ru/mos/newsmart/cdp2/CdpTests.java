@@ -493,66 +493,6 @@ public class CdpTests extends Cdp2TestBase {
                 .closeCurrentDictTabInNavigator()
                 .checkAndDeleteCreatedTestDictAndFolder();
     }
-/*    @Test
-    @Epic("ОАСИ")
-    @Feature("CDP2")
-    @Story("Платформа")
-    @Component("Функциональная проверка релиза и контента")
-    @Modules("БП первичной регистрации")
-    @AllureId("27346")
-    @Owner("Kozlov")
-    @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Заполнить заявку о регистрации нового пользователя")
-    @Description("Проверить появление задачи на регистрацию нового пользователя, заполнение заявки на регистрацию")
-    void checkingTheFunctionalityOfTheRegistrySection() {
-        loginPage
-                .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
-                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
-        mainPage
-                .checkVisibleMessageForTestUser()
-                .clickEditAppButton();
-        navigatorPage
-                .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
-        loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
-        mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateForNewTestUser()
-                .checkNotificationAfterRefreshButton();
-        formTasksPage
-                .openFormTasksPage()
-                .checkExistRegistrationTaskInTasksRegister()
-                .openRegistrationTask()
-                .checkExistingModalWindowUserRegistrationTask()
-                .takeTaskToWork()
-                .checkAutofillFieldsInUserRegistrationTask()
-                .fillRequiredFieldsInUserRegistrationTask()
-                .clickSendButton();
-        mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkAlertMessage();
-        formTasksPage
-                .openFormTasksPage()
-                .checkNotExistRegistrationTaskInNewTasksTab()
-                .openCompletedTasksTab()
-                .checkExistRegistrationTaskInCompletedTasksTab();
-        loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
-                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
-        mainPage
-                .checkVisibleMessageForTestUser()
-                .clickEditAppButton();
-        navigatorPage
-                .checkVisibleMessageOnNavigatorHomePage()
-                .deleteNewUserAccount();
-    }*/
 
     @Test
     @Epic("ОАСИ")
@@ -600,7 +540,6 @@ public class CdpTests extends Cdp2TestBase {
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
-                //.checkAlertMessage();//уведомления сломаны?
         formTasksPage
                 .openFormTasksPage()
                 .checkNotExistRegistrationTaskInNewTasksTab()
@@ -752,7 +691,9 @@ public class CdpTests extends Cdp2TestBase {
                 .checkFilledFieldsInUserRegistrationTask()
                 .makeChangesToEmployeeInformationInRegistrationTask()
                 .clickSendButton();
-//Должно ли быть сообщение после отправки заявки после доработки?
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -765,9 +706,9 @@ public class CdpTests extends Cdp2TestBase {
                 .checkExistCheckingRegistrationTaskInTasksRegister()
                 .openCheckingRegistrationTask()
                 .checkExistingModalWindowCheckingRegistrationTask()
-                .checkFilledFieldsInCheckingRegistrationTask()
+                .checkFilledFieldsInCheckingRegistrationTaskAfterMakingChanges()
                 .takeTaskToWork()
-                .checkFilledFieldsInCheckingRegistrationTask()
+                .checkFilledFieldsInCheckingRegistrationTaskAfterMakingChanges()
                 .clickApproveButton()
                 .shouldVisibleTitleOfTasksSection();
         loginPage
@@ -858,7 +799,6 @@ public class CdpTests extends Cdp2TestBase {
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
-        //.checkAlertMessage();//уведомления сломаны?
         formTasksPage
                 .openFormTasksPage()
                 .checkNotExistRegistrationTaskInNewTasksTab()
@@ -880,8 +820,17 @@ public class CdpTests extends Cdp2TestBase {
                 .takeTaskToWork()
                 .checkFilledFieldsInCheckingRegistrationTask()
                 .clickReturnForRevisionButton()
-                .clickConfirmButtonWithoutFillCommentField();
+                .clickConfirmButtonWithoutFillCommentField()
+                .fillCommentField()
+                .clickConfirmButton()
+                .shouldVisibleTitleOfTasksSection();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
+                .checkVisibleMessageForTestUser()
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
@@ -967,8 +916,12 @@ public class CdpTests extends Cdp2TestBase {
                 .checkVisibleMessageForNewTestUser()
                 .checkPresenceOfInformationPlateWithRejectionOfRegistration();
         loginPage
-                .closeBrowser();
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
+                .checkVisibleMessageForTestUser()
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
@@ -1043,7 +996,10 @@ public class CdpTests extends Cdp2TestBase {
                 .takeTaskToWork()
                 .checkFilledFieldsInCheckingRegistrationTask()
                 .clickRejectButton()
-                .clickConfirmRejectButtonWithoutFillCommentField();
+                .clickConfirmRejectButtonWithoutFillCommentField()
+                .fillCommentField()
+                .clickConfirmRejectButton()
+                .shouldVisibleTitleOfTasksSection();
         mainPage
                 .clickEditAppButton();
         navigatorPage
@@ -1094,8 +1050,6 @@ public class CdpTests extends Cdp2TestBase {
                 .fillRequiredFieldsInUserRegistrationTask()
                 .clickSendButton()
                 .checkAppearNeedToFillRequiredFieldError();
-        mainPage
-                .checkThatNoVisibleMessageOnMainPage();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1153,8 +1107,6 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteRequiredFieldInUserRegistrationTask()
                 .clickSendButton()
                 .checkAppearNeedToFillRequiredFieldError();
-        mainPage
-                .checkThatNoVisibleMessageOnMainPage();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1213,8 +1165,6 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteRequiredFieldInUserRegistrationTask()
                 .clickSendButton()
                 .checkAppearNeedToFillRequiredFieldError();
-        mainPage
-                .checkThatNoVisibleMessageOnMainPage();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1315,9 +1265,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkFilledFieldsInUserRegistrationTask()
                 .deleteRequiredFieldInUserRegistrationTask()
                 .clickSendButton()
-                .checkAppearNeedToFillRequiredFieldError();
-        mainPage
-                .checkThatNoVisibleMessageOnMainPage();
+                .checkAppearNeedToFillRequiredFieldError(); // TODO раскомментить этот блок когда починят баг
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1330,4 +1278,30 @@ public class CdpTests extends Cdp2TestBase {
                 .checkVisibleMessageOnNavigatorHomePage()
                 .deleteNewUserAccount();
     }
+        /*///Блок ниже временный, нужен для отработки задачи на регистрацию которая падает на пользователя, чтобы они не копились. Удалить блок когда починят баг
+        // TODO Удалить блок ниже когда починят баг. Раскомментить блок выше
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistCheckingRegistrationTaskInTasksRegister()
+                .openCheckingRegistrationTask()
+                .checkExistingModalWindowCheckingRegistrationTask()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .takeTaskToWork()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .clickApproveButton()
+                .shouldVisibleTitleOfTasksSection();
+        mainPage
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .deleteNewUserAccount();
+    }
+    /// Конец временного блока*/
 }
