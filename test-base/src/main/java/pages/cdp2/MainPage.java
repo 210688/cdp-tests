@@ -5,8 +5,6 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import utils.testBase.Cdp2TestBaseForPages;
 
-import java.time.Duration;
-import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -17,12 +15,10 @@ import java.util.regex.Pattern;
 import static com.codeborne.selenide.CollectionCondition.texts;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$$;
+import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
-import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
 
 public class MainPage extends Cdp2TestBaseForPages {
 
@@ -124,18 +120,33 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверка появления уведомления о необходимости заполнения задачи на регистрацию по истечении минуты и нажатия на кнопку 'Обновить'")
     public MainPage checkNotificationAfterRefreshButton() {
-            boolean isTextPresent = informationPlateForFirstEntrance
-                    .has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
-            if (isTextPresent) {
-                try {
-                    informationPlateForFirstEntrance.shouldNotHave(text("Формирование заявки на регистрацию займет не более 1 минуты"),
-                            ofSeconds(90));
-                } catch (AssertionError e) {
+        boolean isTextPresent = informationPlateForFirstEntrance
+                .has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
+        if (isTextPresent) {
+            try {
+                checkPresenceOfInformationPlateForNewTestUser();
+                informationPlateForFirstEntrance.shouldNotHave(text("Формирование заявки на регистрацию займет не более 1 минуты"),
+                        ofSeconds(70));
+            } catch (AssertionError e) {
+                updateButton.shouldBe(visible).click();
+                sleep(2000);
+                boolean isTextStillPresent = informationPlateForFirstEntrance
+                        .has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
+                if (isTextStillPresent) {
+                    try {
+                        refresh();
+                        sleep(2000);
+                        informationPlateForFirstEntrance.shouldNotHave(text("Формирование заявки на регистрацию займет не более 1 минуты"),
+                                ofSeconds(10));
+                    } catch (AssertionError error) {
                         updateButton.shouldBe(visible).click();
+                    }
                 }
-            } else {
-                checkVisibleMessageAfterOneMinute();
             }
+        } else {
+            checkVisibleMessageAfterOneMinute();
+            checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+        }
         return this;
     }
         /*while (true) {

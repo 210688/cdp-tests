@@ -816,7 +816,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                     .searchAndDeleteAccountRecordFromDictRegUsersStates()
                     .checkAndDeleteDictRegUsersStatesForExistedNewUser()
                     .closeCurrentDictTabInNavigator()
-                    .deleteTestUserRole();
+                    .deleteTestUserRole()
+                    .waitAfterDeleteUser();;
         }
         return this;
     }
@@ -835,19 +836,6 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         }
         return this;
     }
-
-/*    @Step("Проверка справочника \"Dict_reg_users_states\" на наличие учетной записи нового пользователя и назначение роли 'Эксплуатирующая организация'")
-    public NavigatorPage checkDictRegUsersStatesForExistedNewUserAndRoleAssignment() {
-        if (navigatorCdp2Steps.checkNewUserLoginInDictionary(SC_OK)) {
-            openNavigatorSearch()
-                    .searchInNavigatorTree(String.valueOf(DICTIONARY_REGISTRATION_USER_STATES))
-                    .openDictInSearchResult(String.valueOf(DICT_REG_USER_STATES))
-                    .searchApproveStatusAccountRecordFromDictRegUsersStates()
-                    .closeCurrentDictTabInNavigator()
-                    .setTestUserRole();
-        }
-        return this;
-    }*/
 
     @Step("Проверка справочника \"Dict_reg_users_states\" на наличие учетной записи нового пользователя и назначение роли 'Эксплуатирующая организация'")
     public NavigatorPage checkDictRegUsersStatesForExistedNewUserAndRoleAssignment() {

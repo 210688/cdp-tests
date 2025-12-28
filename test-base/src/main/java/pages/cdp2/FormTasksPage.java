@@ -49,10 +49,8 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
                     "//input[@placeholder='Введите значение']"),
             innField = $x("//p[contains(text(), ' ИНН   ')]/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
             ogrnField = $x("//span[contains(text(), 'ОГРН ')]/ancestor::div[contains(@class, 'justify-content-start')]//input[@placeholder='Введите значение']"),
-            alertMessage = $("div[role='alert']"),
             organizationFullNameField = $("a.selector-parameters-item__value"),
             searchOrganizationFullNameList = $("input.selector-parameters__search"),
-            //chooseOrganizationFullName = $("div[title='Правительство Москвы']"),
             chooseOrganizationFullName = $("div[title='ООО \"Кронверк Лаб\"']"),
             sendButton = $x("//span[text()='Отправить']"),
             returnForRevisionButton = $x("//span[text()='Вернуть на доработку']"),
@@ -60,7 +58,6 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
             rejectButton = $x("//span[text()='Отказать']"),
             confirmRejectButton = $x("//span[text()='Подтвердить отказ']/.."),
             confirmButton = $x("//span[text()='Подтвердить']/.."),
-            taskFormField = $("formly-field.form-container"),
             currentActiveTasksTab = $("button.trv-tabset__link_active"),
             completedTasksTab = $(byText("Завершенные задачи")),
             filterButton = $("button.btn-type-text"),
@@ -190,15 +187,9 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
     @Step("Проверка автоматического заполнения полей в задаче 'Регистрация пользователя'")
     public FormTasksPage checkAutofillFieldsInUserRegistrationTask() {
         assertEquals(surnameField.getAttribute("value"),valuesOfTasksFields.getSurnameOfNewUser());
-        //surnameField.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()));
         assertEquals(nameField.getAttribute("value"),valuesOfTasksFields.getNameOfNewUser());
-        //nameField.shouldHave(text(valuesOfTasksFields.getNameOfNewUser()));
         assertEquals(patronymicField.getAttribute("value"),valuesOfTasksFields.getPatronymicOfNewUser());
-        //patronymicField.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()));
         assertEquals(emailField.getAttribute("value"),valuesOfTasksFields.getEmailOfNewUser());
-        //emailField.shouldHave(text(valuesOfTasksFields.getEmailOfNewUser()));
-        //jobPositionField.shouldHave(text(valuesOfTasksFields.getJobPositionOfNewUser()));
-        //phoneNumberField.shouldHave(text(valuesOfTasksFields.getPhoneNumberOfNewUser()));
         return this;
     }
 
@@ -288,16 +279,8 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
         organizationFullNameField.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()));
         innField.shouldHave(attribute("value", valuesOfTasksFields.getOrganizationINN()));
         ogrnField.shouldHave(attribute("value", valuesOfTasksFields.getOrganizationOGRN()));
-        /*assertEquals(innField.getAttribute("value"),valuesOfTasksFields.getOrganizationINN());
-        assertEquals(ogrnField.getAttribute("value"),valuesOfTasksFields.getOrganizationOGRN());*/
-        /*taskFormField.shouldHave(text(valuesOfTasksFields.getOrganizationINN()))
-                .shouldHave(text(valuesOfTasksFields.getOrganizationOGRN()));*/
         innField.shouldNotBe(editable);
         ogrnField.shouldNotBe(editable);;
-        //assertEquals(innField.getAttribute("value"),valuesOfTasksFields.getOrganizationINN());
-        //assertEquals(ogrnField.getAttribute("value"),valuesOfTasksFields.getOrganizationOGRN());
-        /*taskFormField.shouldHave(text(valuesOfTasksFields.getOrganizationINN()))
-                .shouldHave(text(valuesOfTasksFields.getOrganizationOGRN()));*/
         return this;
     }
 
@@ -352,7 +335,6 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
         }
         catch (AssertionError e){
             checkNameOfCurrentTask();
-            //shouldVisibleTitleOfTasksSection();
         }
         return this;
     }
@@ -364,7 +346,6 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
         }
         catch (AssertionError e){
             checkNameOfCurrentTask();
-            //shouldVisibleTitleOfTasksSection();
         }
         return this;
     }

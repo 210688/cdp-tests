@@ -500,7 +500,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    //@AllureId("27347")
+    @AllureId("32706")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -523,8 +523,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateForNewTestUser()
                 .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
                 .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
         formTasksPage
                 .openFormTasksPage()
@@ -610,7 +610,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    //@AllureId("27347")
+    @AllureId("32707")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -633,8 +633,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateForNewTestUser()
                 .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
                 .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
         formTasksPage
                 .openFormTasksPage()
@@ -759,7 +759,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    //@AllureId("27347")
+    @AllureId("32708")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -782,8 +782,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateForNewTestUser()
                 .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
                 .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
         formTasksPage
                 .openFormTasksPage()
@@ -843,7 +843,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    //@AllureId("27348")
+    @AllureId("32709")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -866,8 +866,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateForNewTestUser()
                 .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
                 .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
         formTasksPage
                 .openFormTasksPage()
@@ -934,7 +934,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    //@AllureId("27348")
+    @AllureId("32710")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -957,8 +957,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateForNewTestUser()
                 .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
                 .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
         formTasksPage
                 .openFormTasksPage()
@@ -1013,7 +1013,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    //@AllureId("27349")
+    @AllureId("32711")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1036,8 +1036,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateForNewTestUser()
                 .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
                 .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
         formTasksPage
                 .openFormTasksPage()
@@ -1069,7 +1069,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    //@AllureId("27349")
+    @AllureId("32712")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1092,8 +1092,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateForNewTestUser()
                 .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
                 .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
         formTasksPage
                 .openFormTasksPage()
@@ -1126,7 +1126,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    //@AllureId("27349")
+    @AllureId("32713")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1149,8 +1149,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateForNewTestUser()
                 .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
                 .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
         formTasksPage
                 .openFormTasksPage()
@@ -1184,7 +1184,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    //@AllureId("27347")
+    @AllureId("32714")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1207,8 +1207,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateForNewTestUser()
                 .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
                 .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
         formTasksPage
                 .openFormTasksPage()
@@ -1265,7 +1265,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkFilledFieldsInUserRegistrationTask()
                 .deleteRequiredFieldInUserRegistrationTask()
                 .clickSendButton()
-                .checkAppearNeedToFillRequiredFieldError(); // TODO раскомментить этот блок когда починят баг
+                .checkAppearNeedToFillRequiredFieldError();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1278,30 +1278,4 @@ public class CdpTests extends Cdp2TestBase {
                 .checkVisibleMessageOnNavigatorHomePage()
                 .deleteNewUserAccount();
     }
-        /*///Блок ниже временный, нужен для отработки задачи на регистрацию которая падает на пользователя, чтобы они не копились. Удалить блок когда починят баг
-        // TODO Удалить блок ниже когда починят баг. Раскомментить блок выше
-        loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
-                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
-        mainPage
-                .checkVisibleMessageForTestUser();
-        formTasksPage
-                .openFormTasksPage()
-                .checkExistCheckingRegistrationTaskInTasksRegister()
-                .openCheckingRegistrationTask()
-                .checkExistingModalWindowCheckingRegistrationTask()
-                .checkFilledFieldsInCheckingRegistrationTask()
-                .takeTaskToWork()
-                .checkFilledFieldsInCheckingRegistrationTask()
-                .clickApproveButton()
-                .shouldVisibleTitleOfTasksSection();
-        mainPage
-                .clickEditAppButton();
-        navigatorPage
-                .checkVisibleMessageOnNavigatorHomePage()
-                .deleteNewUserAccount();
-    }
-    /// Конец временного блока*/
 }
