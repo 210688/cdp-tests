@@ -1,7 +1,7 @@
 package helpers.junit;
 
 import helpers.junit.annotations.CreateDictionary;
-import models.constructorForm.ObjectDto;
+import models.constructorForm.SuccessObjectDto;
 import org.junit.jupiter.api.extension.*;
 import org.junit.platform.commons.support.AnnotationSupport;
 import steps.ConstructorFormSteps;
@@ -26,7 +26,7 @@ public class DictionaryExtension implements BeforeEachCallback, ParameterResolve
 
         CreateDictionary config = annotation.get();
 
-        ObjectDto dictionary = new ObjectDto()
+        SuccessObjectDto dictionary = new SuccessObjectDto()
                 .setCode(config.prefix() + RandomUtils.randomDigits(3))
                 .setName(config.name())
                 .setObjectType("Dictionary")
