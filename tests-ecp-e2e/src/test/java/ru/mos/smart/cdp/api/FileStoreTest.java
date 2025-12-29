@@ -858,6 +858,17 @@ public class FileStoreTest {
         ErknmData errorMessage = FileStoreSteps.checkOneFilesEps(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_NOT_FOUND);
         FileStoreSteps.checkThatTheFileDoesNotHaveTheSpecifiedSignature(errorMessage, getDocumentValue("DELETE_SIGN_FILE"));
     }
+
+    @Test
+    @AllureId("24332")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Запустить процесс архивирования файлов папки")
+    @Description("Проверить, что запустился процесс архивирования файлов папки")
+    void startTheProcessOfArchivingFolderFiles() {
+        FileStoreSteps.startTheProcessOfArchivingFolderFiles("AUTOTEST", SC_OK);
+    }
 }
 
 
