@@ -1253,13 +1253,14 @@ public class FileStoreSteps {
     }
     public static Response startTheProcessOfArchivingFolderFiles(String systemCode, int expectedStatusCode) {
         return step("Запустить процесс архивирования файлов папки", () -> {
-            String url = format("%s/%s?systemCode=", FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC.getUrl(), systemCode);
+            String url = format("%s?systemCode=%s", FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC.getUrl(), systemCode);
             String requestBody = readStringFromFile(getDocumentValue("FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .post(url)
                     .then()
-                    .extract().response();
+                    .extract()
+                    .response();
             checkStatusCode(response.statusCode(), expectedStatusCode);
             return response;
         });
