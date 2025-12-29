@@ -145,6 +145,7 @@ def testTags = [
         'prod',
         'preprodCdpV2',
         'prodCdpV2',
+        'debug',
         'onlyStageAndPreprod',
         'regres',
         'debug',
