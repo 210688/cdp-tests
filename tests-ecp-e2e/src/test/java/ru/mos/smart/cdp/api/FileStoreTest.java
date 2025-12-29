@@ -867,7 +867,8 @@ public class FileStoreTest {
     @DisplayName("Запустить процесс архивирования файлов папки")
     @Description("Проверить, что запустился процесс архивирования файлов папки")
     void startTheProcessOfArchivingFolderFiles() {
-        FileStoreSteps.startTheProcessOfArchivingFolderFiles("AUTOTEST", SC_OK);
+        Response response = FileStoreSteps.startTheProcessOfArchivingFolderFiles("AUTOTEST", SC_OK);
+        FileStoreSteps.checkThatTheProcessOfArchivingTheFolderFilesHasStarted(response);
     }
 }
 

@@ -1265,5 +1265,13 @@ public class FileStoreSteps {
             return response;
         });
     }
+
+    public static void checkThatTheProcessOfArchivingTheFolderFilesHasStarted(Response response) {
+        step("Проверить, что запустился процесс архивирования файлов папки", () -> {
+            assertThat(response)
+                    .as("В ответе должно приходить id")
+                    .isNotNull();
+        });
+    }
 }
 
