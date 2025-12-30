@@ -30,6 +30,24 @@ public class CdpV2TokenProvider {
         });
     }
 
+    public static String loadTokenForUser_CDPv2(int userId){
+        logger.info("Загрузка пользователя с ID {}", userId);
+        Optional<LoadUserFromCdpV2> optionalUser = LoadTestUserFromCdpV2.loadUserCdpV2(userId);
+        /*if (optionalUser.isEmpty()) {
+            logger.error("Тестовый пользователь с ID {} не найден", userId);
+            throw new AuthorizationException("User не определен", null, "User не определен");
+        }*/
+        LoadUserFromCdpV2 user = optionalUser.get();
+
+        String data = buildAuthorizationData(user);
+        logger.debug("Данные авторизации сформированы");
+
+        String response = performAuthorizationRequest(data);
+        logger.info("Запрос авторизации выполнен");
+
+        return response;
+    }
+
     private static String loadTokenForUser(int userId) {
         logger.info("Загрузка пользователя с ID {}", userId);
 

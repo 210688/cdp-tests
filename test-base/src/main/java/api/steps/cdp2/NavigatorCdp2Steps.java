@@ -6,6 +6,7 @@ import io.restassured.response.Response;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.spec.AuthSpec.givenServiceUserCdpV2_1;
 import static data.endpoints.NavigatorCdp2Endpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -15,7 +16,7 @@ import static org.hamcrest.Matchers.hasItem;
 public class NavigatorCdp2Steps {
     public void getListOfNameGuInDictionary(int httpStatusCode) {
         step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenServiceUserCdpV2_1()
                     .get(DICT_GU.getUrl());
             checkStatusCode(response.statusCode(), httpStatusCode);
             List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
@@ -27,7 +28,7 @@ public class NavigatorCdp2Steps {
     @Step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции")
     public void getListOfNameGfInDictionary(int httpStatusCode) {
         step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenServiceUserCdpV2_1()
                     .get(DICT_GF.getUrl());
             checkStatusCode(response.statusCode(), httpStatusCode);
             List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
@@ -38,7 +39,7 @@ public class NavigatorCdp2Steps {
 
     @Step("Проверка на наличие в списке наименований госуслуг в справочнике DICT_GU созданной госуслуги")
     public boolean checkCreatedGuInDictionary(int httpStatusCode) {
-        Response response = givenServiceUserCdpV2()
+        Response response = givenServiceUserCdpV2_1()
                 .get(DICT_GU.getUrl())
                 .then()
                 .extract().response();
@@ -50,7 +51,7 @@ public class NavigatorCdp2Steps {
 
     @Step("Проверка отсутствия в списке наименований созданных госуслуг в справочнике DICT_GU")
     public boolean checkGuIsAbsentInDictionary(int httpStatusCode) {
-        Response response = givenServiceUserCdpV2()
+        Response response = givenServiceUserCdpV2_1()
                 .get(DICT_GU.getUrl())
                 .then()
                 .extract().response();
@@ -61,7 +62,7 @@ public class NavigatorCdp2Steps {
 
     @Step("Проверка на наличие в списке наименований госфункций в справочнике DICT_GF созданной госфункции")
     public boolean checkCreatedGfInDictionary(int httpStatusCode) {
-        Response response = givenServiceUserCdpV2()
+        Response response = givenServiceUserCdpV2_1()
                 .get(DICT_GF.getUrl());
         checkStatusCode(response.statusCode(), httpStatusCode);
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
@@ -69,7 +70,7 @@ public class NavigatorCdp2Steps {
     }
     @Step("Проверка на наличие в списке логина нового пользователя в справочнике 'Dict_reg_users_states'")
     public boolean checkNewUserLoginInDictionary(int httpStatusCode) {
-        Response response = givenServiceUserCdpV2()
+        Response response = givenServiceUserCdpV2_1()
                 .get(DICT_REG_USERS_STATES.getUrl());
         checkStatusCode(response.statusCode(), httpStatusCode);
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
@@ -78,7 +79,7 @@ public class NavigatorCdp2Steps {
 
     @Step("Проверка отсутствия в списке наименований созданных госфункций в справочнике DICT_GU")
     public boolean checkGfIsAbsentInDictionary(int httpStatusCode) {
-        Response response = givenServiceUserCdpV2()
+        Response response = givenServiceUserCdpV2_1()
                 .get(DICT_GF.getUrl())
                 .then()
                 .extract().response();

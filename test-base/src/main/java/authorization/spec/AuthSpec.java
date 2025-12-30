@@ -9,6 +9,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
 
 import static authorization.CdpV2TokenProvider.getTokenForUserCdpV2;
+import static authorization.CdpV2TokenProvider.loadTokenForUser_CDPv2;
 import static authorization.TokenProvider.getBearerTokenForUser;
 import static authorization.spec.config.RestAssuredBaseSpec.baseSpec;
 import static config.ConfigHelper.*;
@@ -44,6 +45,13 @@ public class AuthSpec {
     public static RequestSpecification givenServiceUserCdpV2() {
         if (specServiceUserCdpV2 == null) {
             specServiceUserCdpV2 = createSpecForUserCdpV2(SERVICE_USER_CDP_V2.getUserId());
+        }
+        return given(specServiceUserCdpV2);
+    }
+
+    public static RequestSpecification givenServiceUserCdpV2_1() {
+        if (specServiceUserCdpV2 == null) {
+            specServiceUserCdpV2 = createSpecForUserCdpV2_1(SERVICE_USER_CDP_V2.getUserId());
         }
         return given(specServiceUserCdpV2);
     }
@@ -139,6 +147,16 @@ public class AuthSpec {
                 .setContentType(JSON)
                 .log(ALL)
                 .addHeader(AUTHORIZATION_HEADER, getTokenForUserCdpV2(userId))
+                .build();
+
+        return baseSpec(spec);
+    }
+    private static RequestSpecification createSpecForUserCdpV2_1(int userId) {
+        RequestSpecification spec = new RequestSpecBuilder()
+                .setBaseUri(WEB_URL_CDP_V2)
+                .setContentType(JSON)
+                .log(ALL)
+                .addHeader(AUTHORIZATION_HEADER, loadTokenForUser_CDPv2(userId))
                 .build();
 
         return baseSpec(spec);
