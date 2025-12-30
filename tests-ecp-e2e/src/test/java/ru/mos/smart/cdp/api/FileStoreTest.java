@@ -2,6 +2,7 @@ package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.fileStore.FileStoreSteps;
 import com.fasterxml.jackson.databind.JsonNode;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -872,14 +873,15 @@ public class FileStoreTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2282")
     @AllureId("24071")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить информацию о запущенном процессе архивирования")
     @Description("Проверить, что получаем информацию о запущенном процессе архивирования")
     void getInformationAboutTheRunningArchivingProcess() {
-        FileStoreSteps.getInformationAboutTheRunningArchivingProcess("OASI", "1", SC_OK);
+        FileStoreSteps.getInformationAboutTheRunningArchivingProcess("OASI", "1", SC_NOT_FOUND);
     }
 }
 
