@@ -1187,5 +1187,18 @@ public class CatalogSteps {
             return response;
         });
     }
+
+    public static Response receiveMessageSentToTheOdpmc(String catalogCode, String sourceCode, String systemObjectId, int httpStatusCode) {
+        return step("Получить сообщение, направляемое в ОДОПМ", () -> {
+            String url = String.format("%s/%s/%s/%s/",  CATALOGS_ODOPM_STATUS.getUrl(), catalogCode, sourceCode, systemObjectId);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 

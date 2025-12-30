@@ -587,6 +587,9 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "c99b4709-5390-4796-a4b9-3c36778d51e7");
         stageValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/stage/response.json");
         stageValues.put("FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC_REQUEST", "filesForTests/filestore/filestore_v2_zip_zip_folder/request/stage/request.json");
+        stageValues.put("CATALOGS_ODOPM_STATUS_CODE", "337");
+        stageValues.put("CATALOGS_ODOPM_STATUS_SOURCE_CODE", "MKA");
+        stageValues.put("CATALOGS_ODOPM_ODGECT_ID", "6eb4872e-7fd2-48d0-869a-1bb369531cd3");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1155,6 +1158,9 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "aeb5ec8d-bcdb-4c80-98d4-f1b3e6e7c110");
         preProdValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/preprod/response.json");
         preProdValues.put("FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC_REQUEST", "filesForTests/filestore/filestore_v2_zip_zip_folder/request/preprod/request.json");
+        preProdValues.put("CATALOGS_ODOPM_STATUS_CODE", "340");
+        preProdValues.put("CATALOGS_ODOPM_STATUS_SOURCE_CODE", "MKA");
+        preProdValues.put("CATALOGS_ODOPM_ODGECT_ID", "20a5705f-588a-4bde-aca3-11cd8ce58465");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1667,6 +1673,9 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "03eec17b-177d-4143-befb-cd218a7f48e5");
         prodValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/prod/response.json");
         prodValues.put("FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC_REQUEST", "filesForTests/filestore/filestore_v2_zip_zip_folder/request/prod/request.json");
+        prodValues.put("CATALOGS_ODOPM_STATUS_CODE", "116945");
+        prodValues.put("CATALOGS_ODOPM_STATUS_SOURCE_CODE", "UGD_EHD");
+        prodValues.put("CATALOGS_ODOPM_ODGECT_ID", "07ef7052-9345-455b-bc1a-be94fa1801a9");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

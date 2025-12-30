@@ -1176,6 +1176,19 @@ public class CatalogsTest {
         checkJsonEquality("Проверить, что получаем данные текущего процесса публикации",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("24788")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить сообщение направляемое в ОДОПМ")
+    @Description("Проверить, что получаем сообщение направляемое в ОДОПМ")
+    void receiveMessageSentToTheOdpmc() {
+        CatalogSteps.receiveMessageSentToTheOdpmc(getDocumentValue("CATALOGS_ODOPM_STATUS_CODE"),
+                getDocumentValue("CATALOGS_ODOPM_STATUS_SOURCE_CODE"), getDocumentValue("CATALOGS_ODOPM_ODGECT_ID"), SC_OK);
+    }
 }
 
 
