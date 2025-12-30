@@ -1273,5 +1273,18 @@ public class FileStoreSteps {
                     .isNotNull();
         });
     }
+
+    public static Response getInformationAboutTheRunningArchivingProcess(String systemCode, String threadId, int expectedStatusCode) {
+        return step("Получить информацию о запущенном процессе архивирования", () -> {
+            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_ZIP_ZIP_PROCESS_INFO.getUrl(), threadId, systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedStatusCode);
+            return response;
+        });
+    }
 }
 

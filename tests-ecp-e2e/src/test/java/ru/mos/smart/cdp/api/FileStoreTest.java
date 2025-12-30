@@ -870,6 +870,17 @@ public class FileStoreTest {
         Response response = FileStoreSteps.startTheProcessOfArchivingFolderFiles("AUTOTEST", SC_OK);
         FileStoreSteps.checkThatTheProcessOfArchivingTheFolderFilesHasStarted(response);
     }
+
+    @Test
+    @AllureId("24071")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить информацию о запущенном процессе архивирования")
+    @Description("Проверить, что получаем информацию о запущенном процессе архивирования")
+    void getInformationAboutTheRunningArchivingProcess() {
+        FileStoreSteps.getInformationAboutTheRunningArchivingProcess("OASI", "1", SC_OK);
+    }
 }
 
 
