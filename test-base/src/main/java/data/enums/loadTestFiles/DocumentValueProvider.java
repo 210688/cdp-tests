@@ -590,6 +590,8 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_ODOPM_STATUS_CODE", "337");
         stageValues.put("CATALOGS_ODOPM_STATUS_SOURCE_CODE", "MKA");
         stageValues.put("CATALOGS_ODOPM_ODGECT_ID", "6eb4872e-7fd2-48d0-869a-1bb369531cd3");
+        stageValues.put("CATALOGS_ODOPM_RESPONSE", "");
+        stageValues.put("CATALOGS_ODOPM_MESSAGE_RESPONSE", "filesForTests/catalogs/catalogs_odopm_response/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1161,6 +1163,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_ODOPM_STATUS_CODE", "340");
         preProdValues.put("CATALOGS_ODOPM_STATUS_SOURCE_CODE", "MKA");
         preProdValues.put("CATALOGS_ODOPM_ODGECT_ID", "20a5705f-588a-4bde-aca3-11cd8ce58465");
+        preProdValues.put("CATALOGS_ODOPM_MESSAGE_RESPONSE", "filesForTests/catalogs/catalogs_odopm_response/preprod/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1676,6 +1679,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_ODOPM_STATUS_CODE", "116945");
         prodValues.put("CATALOGS_ODOPM_STATUS_SOURCE_CODE", "UGD_EHD");
         prodValues.put("CATALOGS_ODOPM_ODGECT_ID", "07ef7052-9345-455b-bc1a-be94fa1801a9");
+        prodValues.put("CATALOGS_ODOPM_MESSAGE_RESPONSE", "filesForTests/catalogs/catalogs_odopm_response/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
