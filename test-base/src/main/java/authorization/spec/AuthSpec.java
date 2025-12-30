@@ -48,13 +48,6 @@ public class AuthSpec {
         return given(specServiceUserCdpV2);
     }
 
-    public static RequestSpecification givenServiceUserCdpV2_1() {
-        if (specServiceUserCdpV2 == null) {
-            specServiceUserCdpV2 = createSpecForUserCdpV2_1(SERVICE_USER_CDP_V2.getUserId());
-        }
-        return given(specServiceUserCdpV2);
-    }
-
     /**
      * Возвращает спецификацию запроса с авторизацией сервисного пользователя.
      * Можно использовать для вызовов, где требуется токен сервисного юзера.
@@ -144,18 +137,8 @@ public class AuthSpec {
         RequestSpecification spec = new RequestSpecBuilder()
                 .setBaseUri(WEB_URL_CDP_V2)
                 .setContentType(JSON)
-                .log(ALL)
+                .log(URI)
                 .addHeader(AUTHORIZATION_HEADER, getTokenForUserCdpV2(userId))
-                .build();
-
-        return baseSpec(spec);
-    }
-    private static RequestSpecification createSpecForUserCdpV2_1(int userId) {
-        RequestSpecification spec = new RequestSpecBuilder()
-                .setBaseUri(WEB_URL_CDP_V2)
-                .setContentType(JSON)
-                .log(ALL)
-                .addHeader(AUTHORIZATION_HEADER, getTokenForUserCdpV2_1(userId))
                 .build();
 
         return baseSpec(spec);
