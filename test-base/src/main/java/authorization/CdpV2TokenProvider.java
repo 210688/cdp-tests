@@ -30,7 +30,12 @@ public class CdpV2TokenProvider {
         });
     }
 
-    public static String loadTokenForUser_CDPv2(int userId){
+    public static String getTokenForUserCdpV2_1(int userId) {
+        String token = loadTokenForUser_CDPv2(userId);
+        return "Bearer " + token;
+    }
+
+    public static String loadTokenForUser_CDPv2 (int userId){
         logger.info("Загрузка пользователя с ID {}", userId);
         Optional<LoadUserFromCdpV2> optionalUser = LoadTestUserFromCdpV2.loadUserCdpV2(userId);
         /*if (optionalUser.isEmpty()) {

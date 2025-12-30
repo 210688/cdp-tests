@@ -8,8 +8,7 @@ import io.restassured.specification.RequestSpecification;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
 
-import static authorization.CdpV2TokenProvider.getTokenForUserCdpV2;
-import static authorization.CdpV2TokenProvider.loadTokenForUser_CDPv2;
+import static authorization.CdpV2TokenProvider.*;
 import static authorization.TokenProvider.getBearerTokenForUser;
 import static authorization.spec.config.RestAssuredBaseSpec.baseSpec;
 import static config.ConfigHelper.*;
@@ -156,7 +155,7 @@ public class AuthSpec {
                 .setBaseUri(WEB_URL_CDP_V2)
                 .setContentType(JSON)
                 .log(ALL)
-                .addHeader(AUTHORIZATION_HEADER, loadTokenForUser_CDPv2(userId))
+                .addHeader(AUTHORIZATION_HEADER, getTokenForUserCdpV2_1(userId))
                 .build();
 
         return baseSpec(spec);
