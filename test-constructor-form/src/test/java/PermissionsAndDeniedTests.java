@@ -1,9 +1,11 @@
 import api.steps.constructor_form.FormRegistry;
+import api.steps.constructor_form.PermissionsSteps;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FormSetupResult;
+import models.constructorForm.UserInfoByUserId;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import org.junit.jupiter.api.DisplayName;
@@ -15,12 +17,16 @@ import java.util.Collections;
 import java.util.List;
 
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
+import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
+import static org.apache.http.HttpStatus.SC_OK;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 
 @DeleteObjectFromCreate
 public class PermissionsAndDeniedTests {
+    private PermissionsSteps permissionsSteps = new PermissionsSteps();
+
 
     @Test
     @Epic("SMART")
@@ -33,10 +39,10 @@ public class PermissionsAndDeniedTests {
     @DisplayName("Выдача прав доступа на чтение справочника тестовому пользователю")
     @Description("Проверить права тестового пользователя на чтение справочника")
     void grantReadAccessDictionaryUser(FormRegistry formRegistry) {
-        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         PermissionsDtoItem item = new PermissionsDtoItem()
-                .setSubjectId("cdp_autotest")
+                .setSubjectId("test_user_01")
                 .setPermissions("Read")
                 .setPermissionObject(new PermissionObject()
                         .setDiscriminator("SimplePermissionObjectDto")
@@ -44,7 +50,7 @@ public class PermissionsAndDeniedTests {
         List<PermissionsDtoItem> payload = Collections.singletonList(item);
         addDictionaryReadAccess(payload, 200);
         List<PermissionsDtoItem> responseItems = getUserAccessRightToTheObject(String.valueOf(dictionaryId), 200);
-        checkContainsPermission(responseItems, "cdp_autotest", "Read");
+        checkContainsPermission(responseItems, "test_user_01", "Read");
     }
 
     @Test
@@ -87,15 +93,29 @@ public class PermissionsAndDeniedTests {
         FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         PermissionsDtoItem item = new PermissionsDtoItem()
-                .setSubjectId("ecp_autotests")
+                .setSubjectId("test_user_01")
                 .setPermissionObject(new PermissionObject()
                         .setDiscriminator("SimplePermissionObjectDto")
                         .setMetaObjectId(dictionaryId))
                 .setPermissions("All");
         List<PermissionsDtoItem> payload = Collections.singletonList(item);
-        revokeSubjectsPermission(payload, 200);
         Response response = revokeSubjectsPermission(payload, 404);
-        checkMessage(response, String.format("Не найдены права доступа субъекта ecp_autotests для объекта репозитория %s.", dictionaryId));
+        checkMessage(response, String.format("Не найдены права доступа субъекта test_user_01 для объекта репозитория %s.", dictionaryId));
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Права и доступы")
+    @Component("Отзыв группы")
+    @AllureId("32682")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Снятие группы доступа с пользователя")
+    @Description("Проверить, что у тестового пользователя удаляется группа доступа")
+    void checkUserAccessGroupRemoval() {
+
+        String userId = permissionsSteps.searchUserForConstructorForm("test_user_02", SC_OK);
 
     }
 }

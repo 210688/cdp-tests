@@ -27,6 +27,22 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "cards/api/FormModel/%s"
     )),
 
+    ADD_ROLES_TO_USER(Map.of(
+            STAGE, "app/cdpmain/repository/api/MetaObjects/",
+            PREPROD, "app/cdpmain/repository/api/MetaObjects/",
+            PROD, "app/cdpmain/repository/api/MetaObjects/",
+            PREPRODCDPV2, "subjects/api/RoleMappings/AddRolesToUser?userId=%s",
+            PRODCDPV2, "subjects/api/RoleMappings/AddRolesToUser?userId=%s"
+    )),
+
+    SEARCH_USERS_FOR_USER_NAME(Map.of(
+            STAGE, "app/cdpmain/repository/api/MetaObjects/",
+            PREPROD, "app/cdpmain/repository/api/MetaObjects/",
+            PROD, "app/cdpmain/repository/api/MetaObjects/",
+            PREPRODCDPV2, "subjects/api/Users/SearchUsers?userName=%s",
+            PRODCDPV2, "subjects/api/Users/SearchUsers?userName=%s"
+    )),
+
 
 
     META_OBJECT_ENDPOINT(Map.of(

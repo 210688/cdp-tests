@@ -1,7 +1,10 @@
 package api.steps.constructor_form;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import models.constructorForm.ObjectDto;
+import models.constructorForm.SuccessObjectDto;
 import models.constructorForm.RequestBodyModel;
 
 import java.util.List;
@@ -10,6 +13,7 @@ import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
+import static io.restassured.RestAssured.given;
 
 public abstract class BaseSteps {
 
@@ -33,18 +37,20 @@ public abstract class BaseSteps {
     }
 
     /**
-     * Отправка запроса на создание формы.
+     * Отправка запроса и получение тела ответа
      */
-    public static ObjectDto createObjectData(ObjectDto objectData) {
+    static String createObjectData(SuccessObjectDto requestBody, int expectedStatus) {
         Response response = givenServiceUserCdpV2()
-                .body(objectData)
+                .body(requestBody)
                 .post(META_OBJECT_ENDPOINT.getUrl())
                 .then()
-                .log().all()
-                .extract().response();
-        checkStatusCode(response.statusCode(), 200);
-        return response.as(ObjectDto.class);
+                .extract()
+                .response();
+        checkStatusCode(response.statusCode(), expectedStatus);
+
+        return response.getBody().asString();
     }
+
 
     public static Response deleteObjects(List<Integer> objectIds) {
         return givenServiceUserCdpV2()

@@ -12,7 +12,6 @@ import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.update.ObjectFormResponse;
 import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.FileStructura.PivotInstanceDataDto;
-import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,7 +34,7 @@ public class ConstructorFormSteps {
     private static final Logger logger = LoggerFactory.getLogger(ConstructorFormSteps.class);
     private static final int HTTP_OK = 200;
 
-    private ObjectDto createFormData(String stepName, ObjectDto formData) {
+    private SuccessObjectDto createFormData(String stepName, SuccessObjectDto formData) {
         return step(stepName, () -> {
             Response response = givenServiceUserCdpV2()
                     .body(formData)
@@ -43,7 +42,7 @@ public class ConstructorFormSteps {
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
-            return response.as(ObjectDto.class);
+            return response.as(SuccessObjectDto.class);
         });
     }
 
@@ -227,6 +226,7 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(REVOKE_SUBJECT_PERMISSIONS.getUrl())
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
@@ -307,7 +307,7 @@ public class ConstructorFormSteps {
     }
 
     public static Response savePivotChanges(String pivotInstanceGuid, int httpStatusCode) {
-        String url = SAVE_PIVOT_INSTANCE.getUrlWithValue(pivotInstanceGuid);
+        String url = SAVE_PIVOT_INSTANCE.getUrlWithParams(pivotInstanceGuid);
         return step("Сохранить изменения объекта после внесения изменений", () -> {
             Response response = givenServiceUserCdpV2()
                     .post(url)
@@ -569,7 +569,6 @@ public class ConstructorFormSteps {
             Response response = givenServiceUserCdpV2()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -584,7 +583,6 @@ public class ConstructorFormSteps {
                     .body(modelAttributes)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -593,47 +591,47 @@ public class ConstructorFormSteps {
     }
 
 
-    public ObjectDto createExternalDictionary(ObjectDto externalDictionaryData) {
+    public SuccessObjectDto createExternalDictionary(SuccessObjectDto externalDictionaryData) {
         return createFormData("Создать внешний справочник", externalDictionaryData);
     }
 
-    public ObjectDto createDictionary(ObjectDto dictionaryData) {
+    public SuccessObjectDto createDictionary(SuccessObjectDto dictionaryData) {
         return createFormData("Создать справочник", dictionaryData);
     }
 
-    public ObjectDto createCalendarDictionary(ObjectDto calendarDictionaryData) {
+    public SuccessObjectDto createCalendarDictionary(SuccessObjectDto calendarDictionaryData) {
         return createFormData("Создать календарный справочник", calendarDictionaryData);
     }
 
-    public ObjectDto createForm(ObjectDto formData) {
+    public SuccessObjectDto createForm(SuccessObjectDto formData) {
         return createFormData("Создать форму", formData);
     }
 
-    public ObjectDto createReport(ObjectDto reportData) {
+    public SuccessObjectDto createReport(SuccessObjectDto reportData) {
         return createFormData("Создать форму отчёта", reportData);
     }
 
-    public ObjectDto createIndicatorForm(ObjectDto indicator) {
+    public SuccessObjectDto createIndicatorForm(SuccessObjectDto indicator) {
         return createFormData("Создать форму показателя", indicator);
     }
 
-    public ObjectDto createCalculationMethod(ObjectDto calculationMethod) {
+    public SuccessObjectDto createCalculationMethod(SuccessObjectDto calculationMethod) {
         return createFormData("Создать форму методики расчета", calculationMethod);
     }
 
-    public ObjectDto createResourceForm(ObjectDto resourceMethod) {
+    public SuccessObjectDto createResourceForm(SuccessObjectDto resourceMethod) {
         return createFormData("Создать форму ресурсов", resourceMethod);
     }
 
-    public ObjectDto createSourceConnectionForm(ObjectDto sourceConnection) {
+    public SuccessObjectDto createSourceConnectionForm(SuccessObjectDto sourceConnection) {
         return createFormData("Создать Новое соединение с источником", sourceConnection);
     }
 
-    public ObjectDto createEventflow(ObjectDto eventflow) {
+    public SuccessObjectDto createEventflow(SuccessObjectDto eventflow) {
         return createFormData("Создать новое уведомление", eventflow);
     }
 
-    public ObjectDto createGraph(ObjectDto graph) {
+    public SuccessObjectDto createGraph(SuccessObjectDto graph) {
         return createFormData("Создать граф", graph);
     }
 }

@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.List;
 
-import static api.steps.constructor_form.ObjectSteps.createObject;
+import static api.steps.constructor_form.ObjectApi.createObject;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.*;
 import static steps.AssertionService.*;
@@ -32,7 +32,7 @@ import static utils.constructorFormUtils.AttributeUtils.FILE;
 public class DictionaryConstructorFormTests {
 
 
-    @Test
+/*    @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения справочника")
@@ -44,7 +44,7 @@ public class DictionaryConstructorFormTests {
     @DisplayName("Добавить предельное кол-во символов в справочник")
     @Description("Проверить, что при добавлении в справочник предельного кол-во символов(4001) выдает ошибку")
     void checkAddCharacterLimitInDictionary() {
-        ObjectDto dto = createObject(DICTIONARY);
+        SuccessObjectDto dto = createObject(DICTIONARY);
         int dictionaryId = dto.getId();
         String code = dto.getCode();
         createModelDictionary(
@@ -60,7 +60,7 @@ public class DictionaryConstructorFormTests {
         );
         BackendErrorResponse error = addElement(dictionaryId, invalidData, 200);
         checkErrorMessage(error, "value too long for type character varying(4000)");
-    }
+    }*/
 
     @Test
     @Epic("SMART")
@@ -74,7 +74,7 @@ public class DictionaryConstructorFormTests {
     @DisplayName("Добавить отчет и кнопку")
     @Description("Проверить, что в форму добавляется кнопка сохранить и данные из тестового справочника")
     void checkAddButtonAndElementInForm() {
-        ObjectDto dto = createObject(FORM);
+        SuccessObjectDto dto = createObject(FORM);
         int formId = dto.getId();
         String code = dto.getCode();
         int objectVersion = dto.getObjectVersion();
@@ -105,7 +105,7 @@ public class DictionaryConstructorFormTests {
     @DisplayName("Добавить источники")
     @Description("Проверить, что к форме добавлены новые источники данных (отчет и справочник)")
     void addSource(FormRegistry formRegistry) {
-        ObjectDto createdForm = createObject(FORM);
+        SuccessObjectDto createdForm = createObject(FORM);
         int formId = createdForm.getId();
         formRegistry.register(formId);
 

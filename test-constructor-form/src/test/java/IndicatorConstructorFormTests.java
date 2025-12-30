@@ -4,7 +4,7 @@ import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FormSetupResult;
-import models.constructorForm.ObjectDto;
+import models.constructorForm.SuccessObjectDto;
 import models.constructorForm.TestElementData;
 import models.constructorForm.indicator.ColumnData;
 import org.junit.jupiter.api.DisplayName;
@@ -15,7 +15,7 @@ import api.steps.constructor_form.PivotInstanceSteps;
 
 import java.util.List;
 
-import static api.steps.constructor_form.ObjectSteps.createObject;
+import static api.steps.constructor_form.ObjectApi.createObject;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.INDICATOR;
@@ -41,8 +41,8 @@ public class IndicatorConstructorFormTests {
     @DisplayName("Добавить элементы и факты в показатель")
     @Description("Проверить, что выводит информацию о справочнике, а также сохраняет данные")
     void addElementsAndFactsInIndicator(FormRegistry formRegistry) {
-        ObjectDto objectDto = createObject(INDICATOR);
-        int indicatorId = objectDto.getId();
+        SuccessObjectDto successObjectDto = createObject(INDICATOR);
+        int indicatorId = successObjectDto.getId();
 
         FormSetupResult mainDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int mainDictionaryId = mainDictionary.getDictionaryId();
@@ -80,8 +80,8 @@ public class IndicatorConstructorFormTests {
                 new TestElementData(1, "Тестовый элемент", 1)
         );
 
-        ObjectDto objectDto = createObject(INDICATOR);
-        int indicatorId = objectDto.getId();
+        SuccessObjectDto successObjectDto = createObject(INDICATOR);
+        int indicatorId = successObjectDto.getId();
 
         FormSetupResult mainDictionary = setupTestDictionaryWithoutCleanup(DICTIONARY, mainDict, DEFAULT_ATTRIBUTES);
         int mainDictionaryId = mainDictionary.getDictionaryId();
