@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.rnip.*;
 import models.cdp.rnip.RnipDocument.RnipIteam;
 import models.cdp.rnip.chargeCreate.ResponseCharge;
@@ -15,6 +16,7 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.CREATING_AN_ACCRUAL;
 import static data.endpoints.RnipEndpoint.*;
+import static data.endpoints.SearchEndpoint.SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -980,6 +982,119 @@ public class RnipSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static RnipService updateServiceData(String id, int httpStatusCode) {
+        return step("Обновить данные услуги", () -> {
+            String url = String.format("%s/%s", RNIP_SERVICE.getUrl(), id);
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_SERVICE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RnipService.class);
+        });
+    }
+
+    public static RnipService createService(int httpStatusCode) {
+        return step("Создать услугу", () -> {
+            String url = String.format("%s/", RNIP_SERVICE_CREATE.getUrl());
+            String requestMessage = readStringFromFile(getDocumentValue("RNIP_SERVICE_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RnipService.class);
+        });
+    }
+
+    public static void checkThatTheCatalogIdIsReceivedWhenCreatingService(RnipService actualServiceSend, String expectedCatalogIdSend) {
+        step("Проверить, что приходит catalogId на создания услуги" + expectedCatalogIdSend, () -> {
+            String actualSendIdValue = actualServiceSend.getService().getCatalogId();
+            assertThat(actualSendIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedCatalogIdSend, actualSendIdValue)
+                    .isEqualTo(expectedCatalogIdSend);
+        });
+    }
+
+    public static void checkThatTheDocumentStatusIsReceivedWhenCreatingService(RnipService actualServiceSend, String expectedDocumentStatusSend) {
+        step("Проверить, что приходит documentStatus на создания услуги" + expectedDocumentStatusSend, () -> {
+            String actualSendIdValue = actualServiceSend.getService().getDocumentStatus();
+            assertThat(actualSendIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedDocumentStatusSend, actualSendIdValue)
+                    .isEqualTo(expectedDocumentStatusSend);
+        });
+    }
+
+    public static void checkThatTheCodeIsReceivedWhenCreatingService(RnipService actualServiceSend, String expectedCodeSend) {
+        step("Проверить, что приходит code на создания услуги" + expectedCodeSend, () -> {
+            String actualSendIdValue = actualServiceSend.getService().getServiceCategory().getCode();
+            assertThat(actualSendIdValue)
+                    .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
+                            expectedCodeSend, actualSendIdValue)
+                    .isEqualTo(expectedCodeSend);
+        });
+    }
+
+    public static void checkThatDataIsBeingReceivedToCreateTheService(RnipService actualServiceSend, String
+            expectedCatalogIdSend, String expectedDocumentStatusSend, String expectedCodeSend) {
+        step("Проверить, что приходят данные на создания услуги", () -> {
+            checkThatTheCatalogIdIsReceivedWhenCreatingService(actualServiceSend, expectedCatalogIdSend);
+            checkThatTheDocumentStatusIsReceivedWhenCreatingService(actualServiceSend, expectedDocumentStatusSend);
+            checkThatTheCodeIsReceivedWhenCreatingService(actualServiceSend, expectedCodeSend);
+        });
+    }
+
+    public static RnipService deleteDocumentOfTheSpecifiedTypeService(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"SERVICE\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", RNIP_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RnipService.class);
+        });
+    }
+
+    public static void checkThatDataIsBeingReceivedToDeleteTheService(RnipService actualServiceSend, String
+            expectedCatalogIdSend, String expectedDocumentStatusSend, String expectedCodeSend) {
+        step("Проверить, что приходят данные на удаление услуги", () -> {
+            checkThatTheCatalogIdIsReceivedWhenCreatingService(actualServiceSend, expectedCatalogIdSend);
+            checkThatTheDocumentStatusIsReceivedWhenCreatingService(actualServiceSend, expectedDocumentStatusSend);
+            checkThatTheCodeIsReceivedWhenCreatingService(actualServiceSend, expectedCodeSend);
+        });
+    }
+
+    public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeService(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что документ действительно удалился для заданного типа \"SERVICE\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getServiceForService(String id, int httpStatusCode) {
+        return step("Получить услугу для SERVICE", () -> {
+            Response response = givenServiceUser()
+                    .get(RNIP_SERVICE_ID.getUrl() + id)
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
         });
     }
 }

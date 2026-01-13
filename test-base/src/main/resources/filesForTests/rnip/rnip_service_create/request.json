@@ -1,0 +1,184 @@
+{
+  "id": "54742502-41b9-44eb-9eb0-df8af59360a2",
+  "service": {
+    "documentId": "54742502-41b9-44eb-9eb0-df8af59360a2",
+    "catalogId": "2c49988d-8519-409c-b31a-0f14621c4069",
+    "documentStatus": "ERROR",
+    "documentStatusDate": "2025-12-24T14:53:44.581",
+    "isMunicipal": true,
+    "ServiceCategory": {
+      "code": "NZPR000007",
+      "name": "Недвижимость тест, земля тест, застройка тест"
+    },
+    "PaymentParameters": {
+      "descriptionSimpleParameterOrDescriptionComplexParameter": [
+        {
+          "DescriptionSimpleParameter": {
+            "name": "KBK",
+            "label": "Код бюджетной классификации",
+            "required": true,
+            "readonly": true,
+            "isId": 0,
+            "visible": true,
+            "forSearch": true,
+            "forPayment": true,
+            "defaultValue": "76111502020028000140"
+          }
+        },
+        {
+          "DescriptionSimpleParameter": {
+            "name": "SRV_CODE",
+            "label": "Код услуги",
+            "required": true,
+            "readonly": true,
+            "isId": 0,
+            "visible": false,
+            "forSearch": true,
+            "forPayment": true,
+            "defaultValue": "AAAA362DFA0000102051"
+          }
+        },
+        {
+          "DescriptionSimpleParameter": {
+            "name": "duplication",
+            "label": "Признак дублирования в ГИС ГМП",
+            "required": false,
+            "readonly": true,
+            "isId": 0,
+            "visible": false,
+            "forSearch": false,
+            "forPayment": false,
+            "defaultValue": "on"
+          }
+        },
+        {
+          "DescriptionSimpleParameter": {
+            "name": "Recipient",
+            "label": "Наименование получателя",
+            "required": true,
+            "readonly": true,
+            "isId": 0,
+            "visible": false,
+            "forSearch": false,
+            "forPayment": true,
+            "defaultValue": "УФК по г. Москве (Москомархитектура л/сч. № 04732761000)"
+          }
+        },
+        {
+          "DescriptionSimpleParameter": {
+            "name": "payerIdentifier",
+            "label": "СНИЛС",
+            "required": true,
+            "readonly": false,
+            "isId": 1,
+            "visible": true,
+            "forSearch": true,
+            "forPayment": true,
+            "regexp": "^114(0){8}\\d{11}$"
+          }
+        },
+        {
+          "DescriptionSimpleParameter": {
+            "name": "STATUS",
+            "label": "Статус плательщика",
+            "required": true,
+            "readonly": true,
+            "isId": 0,
+            "visible": false,
+            "forSearch": false,
+            "forPayment": true,
+            "defaultValue": "24"
+          }
+        },
+        {
+          "DescriptionSimpleParameter": {
+            "name": "PAYTREASON",
+            "label": "Основание платежа",
+            "required": true,
+            "readonly": true,
+            "isId": 0,
+            "visible": false,
+            "forSearch": false,
+            "forPayment": true,
+            "defaultValue": "0"
+          }
+        },
+        {
+          "DescriptionSimpleParameter": {
+            "name": "TAXDOCDATE",
+            "label": "Показатель даты документа",
+            "required": true,
+            "readonly": true,
+            "isId": 0,
+            "visible": false,
+            "forSearch": false,
+            "forPayment": true,
+            "defaultValue": "0"
+          }
+        },
+        {
+          "DescriptionSimpleParameter": {
+            "name": "TAXPERIOD",
+            "label": "Налоговый период",
+            "required": true,
+            "readonly": true,
+            "isId": 0,
+            "visible": false,
+            "forSearch": false,
+            "forPayment": true,
+            "defaultValue": "0"
+          }
+        },
+        {
+          "DescriptionSimpleParameter": {
+            "name": "TAXDOCNUMBER",
+            "label": "Показатель номера документа",
+            "required": true,
+            "readonly": true,
+            "isId": 0,
+            "visible": false,
+            "forSearch": false,
+            "forPayment": true,
+            "defaultValue": "0"
+          }
+        },
+        {
+          "DescriptionSimpleParameter": {
+            "name": "PURPOSE",
+            "label": "Назначение платежа",
+            "required": true,
+            "readonly": true,
+            "isId": 0,
+            "visible": false,
+            "forSearch": false,
+            "forPayment": true,
+            "defaultValue": "Оплата начислений МКА"
+          }
+        }
+      ]
+    },
+    "Payee": {
+      "OrgAccount": {
+        "Bank": {
+          "name": "ГУ Банка России по ЦФО",
+          "bik": "004525988",
+          "correspondentBankAccount": "40102810545370000003"
+        },
+        "accountNumber": "03100643000000017300"
+      },
+      "oktmo": "45382000",
+      "name": "УФК по г. Москве (Москомархитектура л/сч. № 04732761000)",
+      "inn": "7710145589",
+      "kpp": "771001001",
+      "ogrn": "1027739900836"
+    },
+    "name": "Предоставление сведений, содержащихся в ИАИС ОГД г. Москвы",
+    "code": "AAAA362DFA0000102051",
+    "desc": "Услуги предоставления сведений и документов, содержащихся в ИАИС ОГД г. Москвы. Оплата за предоставление справок по разделам ИАИС ОГД и копий документов, содержащихся в ИАИС ОГД г. Москвы",
+    "expires": "2020-12-30",
+    "isActive": true,
+    "revisionDate": "2020-12-30",
+    "isSpecial": false,
+    "paymentKind": 2
+  }
+}
