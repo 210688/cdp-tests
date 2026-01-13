@@ -732,13 +732,13 @@ public class CatalogsTest {
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Получить информацию о спецификации атрибутов каталога по его коду и источнику данных")
-    @Description("Проверить, что получаем информацию о спецификации атрибутов каталога по его коду \"4235C\"" +
+    @Description("Проверить, что получаем информацию о спецификации атрибутов каталога по его коду \"4235\"" +
             " и источнику данных \"EHD\"")
     void getInformationAboutTheSpecificationOfAttributesOfDirectory() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SPECS_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutTheSpecificationOfAttributesOfDirectory("4235", "EHD", SC_OK);
         checkJsonEquality("Проверить, что получаем информацию о спецификации атрибутов каталога по его коду" +
-                        " \"4235C\" и источнику данных \"EHD\"",
+                        " \"4235\" и источнику данных \"EHD\"",
                 expectedResponse, response);
     }
 
