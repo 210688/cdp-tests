@@ -52,7 +52,7 @@ public class LoginPage {
             passwordField = $("#password"),
             loginButton = $("#bind"),
             theErrorMessage = $(".blockquote-danger"),
-            systemHeaderSudir = $(".system-name"),
+            systemHeaderSudir = $(".system-header__desc"),
             systemHeader = $(".login-page__title"),
             gosSudir = $(byText("Войти как госслужащий")),
             logoutButton = $(".fa-sign-out"),
@@ -78,7 +78,7 @@ public class LoginPage {
 
     @Step("Проверить сообщение на странице авторизации войти как госслужащий")
     public static void checkLoginPageGosSudir() {
-        systemHeaderSudir.shouldHave(text("Единая система доступа"));
+        systemHeaderSudir.shouldHave(text("Единая Цифровая Платформа SMART (Тест)"));
         submitButtonSudir.shouldHave(text("Войти"));
     }
 
