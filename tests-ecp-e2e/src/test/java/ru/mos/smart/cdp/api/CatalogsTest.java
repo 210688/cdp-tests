@@ -250,11 +250,11 @@ public class CatalogsTest {
     void updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_20"));
         Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut20("CATALOGSPEC",
-                "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+                "0bcf77b0-53da-41c1-afe0-e2ac343ff8e1", SC_OK);
         checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_15"));
         Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut15("CATALOGSPEC",
-                "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+                "0bcf77b0-53da-41c1-afe0-e2ac343ff8e1", SC_OK);
         checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
     }
 
