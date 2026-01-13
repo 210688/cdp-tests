@@ -137,7 +137,7 @@ public class AuthSpec {
         RequestSpecification spec = new RequestSpecBuilder()
                 .setBaseUri(WEB_URL_CDP_V2)
                 .setContentType(JSON)
-                .log(URI)
+                .log(ALL)
                 .addHeader(AUTHORIZATION_HEADER, getTokenForUserCdpV2(userId))
                 .build();
 

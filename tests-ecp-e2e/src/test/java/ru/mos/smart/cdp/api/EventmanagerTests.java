@@ -1,10 +1,9 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.eventmanager.EventmanagerApiSteps;
-import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.eventmanager.EventmanagerCrud;
@@ -45,7 +44,7 @@ public class EventmanagerTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-1992")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25146")
     @Owner("Gordienko")
     @Layer("api")
@@ -67,7 +66,7 @@ public class EventmanagerTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-1992")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25154")
     @Owner("Gordienko")
     @Layer("api")
@@ -84,7 +83,7 @@ public class EventmanagerTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-1992")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25147")
     @Owner("Gordienko")
     @Layer("api")

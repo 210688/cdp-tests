@@ -11,6 +11,6 @@ import java.lang.annotation.Target;
 @ExtendWith(RunTestOnPreprodOrStageOnlyExtension.class)
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.TYPE, ElementType.METHOD})
-public @interface OnPreprodAndStageOnly {
+public @interface OnPreprodAndStageAndLcsOnly {
 }
 

@@ -2,7 +2,7 @@ package ru.mos.smart.cdp.jdbc;
 
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.*;
 
@@ -16,7 +16,7 @@ import static api.steps.cdp.jdbc.CdpauditSteps.testAuditTrailCdpMain;
 public class CdpauditTests {
     @Test
     @Comment("Нужно переписывать метод на авторизацию")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("20514")
     @Owner("Gordienko")
     @Layer("api")
