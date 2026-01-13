@@ -45,6 +45,7 @@ public class CatalogSteps {
             Response response = givenServiceUser()
                     .get(CATALOG_ENDPOINT.getUrl() + "/{sourceCode}/{catalogCode}", sourceCode, catalogCode)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(CatalogDoc.class);
