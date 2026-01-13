@@ -16,6 +16,7 @@ import static org.apache.http.HttpStatus.SC_OK;
 public class CdpTests extends Cdp2TestBase {
 
     LoadTestUser user = new LoadTestUser(3);
+    LoadTestUser newUser = new LoadTestUser(6);
 
     @Test
     @Epic("ОАСИ")
@@ -491,5 +492,790 @@ public class CdpTests extends Cdp2TestBase {
                 .checkNameOfCreatedReport()
                 .closeCurrentDictTabInNavigator()
                 .checkAndDeleteCreatedTestDictAndFolder();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @AllureId("32706")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @DisplayName("Проверка регистрации пользователя")
+    @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, утверждение заявки, проверка утверждения заявки.")
+    void checkingUserRegistration() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
+                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .fillRequiredFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickSendButton();
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
+        formTasksPage
+                .openFormTasksPage()
+                .checkNotExistRegistrationTaskInNewTasksTab()
+                .openCompletedTasksTab()
+                .checkExistRegistrationTaskInCompletedTasksTab();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistCheckingRegistrationTaskInTasksRegister()
+                .openCheckingRegistrationTask()
+                .checkExistingModalWindowCheckingRegistrationTask()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .takeTaskToWork()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .clickApproveButton()
+                .shouldVisibleTitleOfTasksSection();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithSuccessfulCompleteOfRegistration();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        mainPage
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkDictRegUsersStatesForExistedNewUserAndRoleAssignment();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkActualDateOfMainPage()
+                .checkSystemLinkBlockOfMainPage()
+                .checkTasksBlockExist()
+                .checkNewsBlockExist();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @AllureId("32707")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @DisplayName("Проверка регистрации пользователя c отправкой заявки на доработку")
+    @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, отправка задачи на доработку, редактирование и утверждение заявки, проверка утверждения заявки.")
+    void checkingUserRegistrationWithRevisionRequest() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
+                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .fillRequiredFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickSendButton();
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
+        formTasksPage
+                .openFormTasksPage()
+                .checkNotExistRegistrationTaskInNewTasksTab()
+                .openCompletedTasksTab()
+                .checkExistRegistrationTaskInCompletedTasksTab();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistCheckingRegistrationTaskInTasksRegister()
+                .openCheckingRegistrationTask()
+                .checkExistingModalWindowCheckingRegistrationTask()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .takeTaskToWork()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .clickReturnForRevisionButton()
+                .fillCommentField()
+                .clickConfirmButton()
+                .shouldVisibleTitleOfTasksSection();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithNeedToReviseMessage();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkExistCommentInUserRegistrationTask()
+                .checkFilledFieldsInUserRegistrationTask()
+                .makeChangesToEmployeeInformationInRegistrationTask()
+                .clickSendButton();
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistCheckingRegistrationTaskInTasksRegister()
+                .openCheckingRegistrationTask()
+                .checkExistingModalWindowCheckingRegistrationTask()
+                .checkFilledFieldsInCheckingRegistrationTaskAfterMakingChanges()
+                .takeTaskToWork()
+                .checkFilledFieldsInCheckingRegistrationTaskAfterMakingChanges()
+                .clickApproveButton()
+                .shouldVisibleTitleOfTasksSection();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithSuccessfulCompleteOfRegistration();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        mainPage
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkDictRegUsersStatesForExistedNewUserAndRoleAssignment();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkActualDateOfMainPage()
+                .checkSystemLinkBlockOfMainPage()
+                .checkTasksBlockExist()
+                .checkNewsBlockExist();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @AllureId("32708")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @DisplayName("Проверка регистрации пользователя c отправкой заявки на доработку без заполнения комментария")
+    @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, отправка задачи на доработку без заполнения комментария")
+    void checkingUserRegistrationWithRevisionRequestWithoutFillCommentField() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
+                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .fillRequiredFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickSendButton();
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
+        formTasksPage
+                .openFormTasksPage()
+                .checkNotExistRegistrationTaskInNewTasksTab()
+                .openCompletedTasksTab()
+                .checkExistRegistrationTaskInCompletedTasksTab();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistCheckingRegistrationTaskInTasksRegister()
+                .openCheckingRegistrationTask()
+                .checkExistingModalWindowCheckingRegistrationTask()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .takeTaskToWork()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .clickReturnForRevisionButton()
+                .clickConfirmButtonWithoutFillCommentField()
+                .fillCommentField()
+                .clickConfirmButton()
+                .shouldVisibleTitleOfTasksSection();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @AllureId("32709")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @DisplayName("Проверка регистрации пользователя c отклонением заявки на регистрацию")
+    @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, отклонение заявки на регистрацию")
+    void checkingUserRegistrationWithRejectRequestOfRegistration() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
+                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .fillRequiredFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickSendButton();
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();;
+
+        formTasksPage
+                .openFormTasksPage()
+                .checkNotExistRegistrationTaskInNewTasksTab()
+                .openCompletedTasksTab()
+                .checkExistRegistrationTaskInCompletedTasksTab();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistCheckingRegistrationTaskInTasksRegister()
+                .openCheckingRegistrationTask()
+                .checkExistingModalWindowCheckingRegistrationTask()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .takeTaskToWork()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .clickRejectButton()
+                .fillCommentField()
+                .clickConfirmRejectButton()
+                .shouldVisibleTitleOfTasksSection();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithRejectionOfRegistration();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @AllureId("32710")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @DisplayName("Проверка регистрации пользователя c отклонением заявки на регистрацию без заполнения комментария")
+    @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, отклонение заявки на регистрацию без заполнения комментария")
+    void checkingUserRegistrationWithRejectRequestOfRegistrationWithoutFillCommentField() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
+                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .fillRequiredFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickSendButton();
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();;
+
+        formTasksPage
+                .openFormTasksPage()
+                .checkNotExistRegistrationTaskInNewTasksTab()
+                .openCompletedTasksTab()
+                .checkExistRegistrationTaskInCompletedTasksTab();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistCheckingRegistrationTaskInTasksRegister()
+                .openCheckingRegistrationTask()
+                .checkExistingModalWindowCheckingRegistrationTask()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .takeTaskToWork()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .clickRejectButton()
+                .clickConfirmRejectButtonWithoutFillCommentField()
+                .fillCommentField()
+                .clickConfirmRejectButton()
+                .shouldVisibleTitleOfTasksSection();
+        mainPage
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @AllureId("32711")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @DisplayName("Проверка отправки заявки на регистрацию пользователя без выбора организации")
+    @Description("Проверить невозможность отправки заявки на регистрацию нового пользователя без заполнения сведений об организации")
+    void checkingUserRegistrationWithoutSelectingOrganization() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
+                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .fillRequiredFieldsInUserRegistrationTask()
+                .clickSendButton()
+                .checkAppearNeedToFillRequiredFieldError();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @AllureId("32712")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @DisplayName("Проверка отправки заявки на регистрацию пользователя без сведений о сотруднике и организации")
+    @Description("Проверить невозможность отправки заявки на регистрацию нового пользователя при удалении информации в полях раздела 'Сведения о сотруднике' и не заполненной информацией в разделе 'Сведения об организации'")
+    void checkingUserRegistrationWithoutEmployeeAndOrganizationInformation() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
+                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .fillRequiredFieldsInUserRegistrationTask()
+                .deleteRequiredFieldInUserRegistrationTask()
+                .clickSendButton()
+                .checkAppearNeedToFillRequiredFieldError();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @AllureId("32713")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @DisplayName("Проверка отправки заявки на регистрацию пользователя без сведений о сотруднике")
+    @Description("Проверить невозможность отправки заявки на регистрацию нового пользователя при удалении информации в полях раздела 'Сведения о сотруднике' и заполненной информацией в разделе 'Сведения об организации'")
+    void checkingUserRegistrationWithoutEmployeeInformation() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
+                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .fillRequiredFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .deleteRequiredFieldInUserRegistrationTask()
+                .clickSendButton()
+                .checkAppearNeedToFillRequiredFieldError();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @AllureId("32714")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @DisplayName("Проверка регистрации пользователя c отправкой заявки на доработку и удалении сведений о сотруднике")
+    @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, отправка задачи на доработку, удаление информации в полях раздела 'Сведения о сотруднике' и попытка отправки заявки")
+    void checkingUserRegistrationWithRevisionRequestAndDeleteEmployeeInformation() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkNotificationAfterRefreshButton()
+                .checkVisibleMessageAfterOneMinute()
+                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .fillRequiredFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickSendButton();
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
+        formTasksPage
+                .openFormTasksPage()
+                .checkNotExistRegistrationTaskInNewTasksTab()
+                .openCompletedTasksTab()
+                .checkExistRegistrationTaskInCompletedTasksTab();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistCheckingRegistrationTaskInTasksRegister()
+                .openCheckingRegistrationTask()
+                .checkExistingModalWindowCheckingRegistrationTask()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .takeTaskToWork()
+                .checkFilledFieldsInCheckingRegistrationTask()
+                .clickReturnForRevisionButton()
+                .fillCommentField()
+                .clickConfirmButton()
+                .shouldVisibleTitleOfTasksSection();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkPresenceOfInformationPlateWithNeedToReviseMessage();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistRegistrationTaskInTasksRegister()
+                .openRegistrationTask()
+                .checkExistingModalWindowUserRegistrationTask()
+                .takeTaskToWork()
+                .checkExistCommentInUserRegistrationTask()
+                .checkFilledFieldsInUserRegistrationTask()
+                .deleteRequiredFieldInUserRegistrationTask()
+                .clickSendButton()
+                .checkAppearNeedToFillRequiredFieldError();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .deleteNewUserAccount();
     }
 }
