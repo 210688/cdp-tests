@@ -1,5 +1,6 @@
 package authorization.spec;
 
+import authorization.CdpV2TokenProviderbuk;
 import authorization.CookieAuthorization;
 import io.qameta.allure.Step;
 import io.restassured.builder.RequestSpecBuilder;
@@ -8,13 +9,11 @@ import io.restassured.specification.RequestSpecification;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
 
-import static authorization.CdpV2TokenProvider.*;
 import static authorization.TokenProvider.getBearerTokenForUser;
 import static authorization.spec.config.RestAssuredBaseSpec.baseSpec;
 import static config.ConfigHelper.*;
 import static data.enums.TestUser.*;
 import static io.restassured.RestAssured.given;
-import static io.restassured.filter.log.LogDetail.ALL;
 import static io.restassured.filter.log.LogDetail.URI;
 import static io.restassured.http.ContentType.JSON;
 import static io.restassured.http.ContentType.MULTIPART;
@@ -137,8 +136,7 @@ public class AuthSpec {
         RequestSpecification spec = new RequestSpecBuilder()
                 .setBaseUri(WEB_URL_CDP_V2)
                 .setContentType(JSON)
-                .log(ALL)
-                .addHeader(AUTHORIZATION_HEADER, getTokenForUserCdpV2(userId))
+                .addHeader(AUTHORIZATION_HEADER, CdpV2TokenProviderbuk.getTokenForUserCdpV2(userId))
                 .build();
 
         return baseSpec(spec);

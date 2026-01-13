@@ -15,10 +15,10 @@ import static io.restassured.http.ContentType.URLENC;
 import static java.util.Objects.requireNonNull;
 import static org.slf4j.LoggerFactory.getLogger;
 
-public class CdpV2TokenProvider {
+public class CdpV2TokenProviderbuk {
 
     private static final Map<Integer,String> tokenCache = new ConcurrentHashMap<>();
-    private static final Logger logger = getLogger(CdpV2TokenProvider.class);
+    private static final Logger logger = getLogger(CdpV2TokenProviderbuk.class);
     private static final String CLIENT_ID = getClientId();
     private static final String REALM = getRealm();
     private static final String TOKEN_ENDPOINT = "/auth/realms/" + REALM + "/protocol/openid-connect/token";
@@ -73,6 +73,9 @@ public class CdpV2TokenProvider {
                     .when()
                     .post(authorizationUri)
                     .then()
+                    .log().ifValidationFails()
+                    .log().body()
+                    .log().headers()
                     .statusCode(200)
                     .extract()
                     .path("access_token");
