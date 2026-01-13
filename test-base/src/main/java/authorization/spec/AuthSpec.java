@@ -8,12 +8,13 @@ import io.restassured.specification.RequestSpecification;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
 
-import static authorization.CdpV2TokenProvider.getTokenForUserCdpV2;
+import static authorization.CdpV2TokenProvider.*;
 import static authorization.TokenProvider.getBearerTokenForUser;
 import static authorization.spec.config.RestAssuredBaseSpec.baseSpec;
 import static config.ConfigHelper.*;
 import static data.enums.TestUser.*;
 import static io.restassured.RestAssured.given;
+import static io.restassured.filter.log.LogDetail.ALL;
 import static io.restassured.filter.log.LogDetail.URI;
 import static io.restassured.http.ContentType.JSON;
 import static io.restassured.http.ContentType.MULTIPART;

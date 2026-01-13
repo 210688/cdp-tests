@@ -61,7 +61,7 @@ public class SidebarPage {
         return this;
     }
 
-    @Step("Проверить наличие кнопки 'Фильтр' ")
+    @Step("Проверить наличие кнопки фильтрации ")
     public SidebarPage shouldVisibleButtonFilter() {
         buttonFilter.shouldBe(visible, defaultTimeout());
         return this;

@@ -99,5 +99,12 @@ tasks.register('prodCdpV2', Test) {
     useJUnitPlatform {
         includeTags 'prodCdpV2'
     }
-
 }
+
+
+tasks.register('debug', Test) {
+        useJUnitPlatform {
+            includeTags 'debug'
+        }
+}
+

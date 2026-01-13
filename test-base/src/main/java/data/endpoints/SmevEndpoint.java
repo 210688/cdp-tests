@@ -17,6 +17,7 @@ public enum SmevEndpoint {
     SMEV_MGETPMV_MESSAGE("smev/mqetpmv/message/ping?messageType="),
     SMEV_REQUESTS_FIND("smev/requests/find/"),
     SMEV_REQUESTS_TYPES_PARAMS_PARSE("smev/requestTypes/params/parse"),
+    SMEV_REQUESTS_TYPES_XSD("smev/requestTypes/xsd/parseServiceProperties"),
     SMEV_REQUESTS("smev/requests/");
 
 

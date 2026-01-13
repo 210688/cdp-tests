@@ -1025,7 +1025,7 @@ public class MdmTests {
             @Tag("platform"), @Tag("mdm")})
     @DisplayName("Черный день календаря (рабочая суббота и пр.)?")
     @Description("Проверить, что получаем черный день календаря (рабочая суббота и пр.)?")
-            void blackDayOnTheCalendar() {
+    void blackDayOnTheCalendar() {
         String expectedResponse = "true";
         Response response = UsersCountApiSteps.blackDayOnTheCalendar("2025-11-01", SC_OK);
         UsersCountApiSteps.checkThatWeGetBlackDayOnTheCalendar(response, expectedResponse);

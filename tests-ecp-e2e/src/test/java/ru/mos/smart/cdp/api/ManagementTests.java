@@ -23,8 +23,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
-import static utils.ErrorMessageApi.DELETE_DOCUMENT_USER_REG_REQUEST;
-import static utils.ErrorMessageApi.DELETE_DOCUMENT_ACCESS;
+import static utils.ErrorMessageApi.*;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -176,6 +175,19 @@ public class ManagementTests {
                 "Заявка подана", "primary");
         ErknmData errorMessage = ManagementApiSteps.deleteAgainFolderForTheSpecifiedDocumentInAccess(eventId, "ACCESS", SC_NOT_FOUND);
         ManagementApiSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeAccess(errorMessage, DELETE_DOCUMENT_ACCESS.content);
+    }
+
+    @Test
+    @AllureId("25359")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("management"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"), @Tag("prod")})
+    @DisplayName("Установить права доступа в соответствии с заявкой")
+    @Description("Проверить, что получаем права доступа с типом \"ACCESS\"")
+    void setAccessRightsAccordingToTheApplication() {
+        ManagementApiSteps.setAccessRightsAccordingToTheApplication(getDocumentValue("MANAGEMENT_CRUD_UODATE_ID"), SC_OK);
+        ErknmData errorMessage = ManagementApiSteps.setAccessRightsAccordingToRequestNotOfTypeAccess("!", SC_NOT_FOUND);
+        ManagementApiSteps.verifyThatWeAreReceivingAccessRightsWithTheAccessType(errorMessage, VERIFY_DOCUMENT_ACCESS.content);
     }
 }
 
