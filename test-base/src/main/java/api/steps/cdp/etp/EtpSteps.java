@@ -107,6 +107,7 @@ public class EtpSteps {
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPatch(List<EtpCrudItem> attributesEtp, String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Частично обновить документ типа \"STATUS-FOR-PGU-V61\" методом Patch", () -> {
             Response response = givenServiceUser()
+                    .log().all()
                     .body(attributesEtp)
                     .patch(ETP_CRUD_PATCH_ID_CONTROLLER.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
