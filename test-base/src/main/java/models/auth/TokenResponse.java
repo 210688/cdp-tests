@@ -1,10 +1,8 @@
 package models.auth;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class TokenResponse {
 
@@ -24,9 +22,6 @@ public class TokenResponse {
     private String tokenType;
 
     private String scope;
-
-    @JsonProperty("not-before-policy")
-    private Integer notBeforePolicy;
 
     public String getAccessToken() {
         return accessToken;

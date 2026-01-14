@@ -121,6 +121,14 @@ public class AuthSpec {
         return baseSpec(spec);
     }
 
+    public static RequestSpecification givenServiceTokenForCdpV2() {
+        if (specServiceUserCdpV2 == null) {
+            specServiceUserCdpV2 = specTokenForUserCdpV2();
+        }
+        return given(specServiceUserCdpV2);
+    }
+
+
     private static RequestSpecification createSpecForUser(int userId) {
         RequestSpecification spec = new RequestSpecBuilder()
                 .setBaseUri(APPLICATION_URL)
@@ -141,6 +149,17 @@ public class AuthSpec {
 
         return baseSpec(spec);
     }
+
+    //С новым методом получения токена
+    private static RequestSpecification specTokenForUserCdpV2() {
+        RequestSpecification spec = new RequestSpecBuilder()
+                .setBaseUri(WEB_URL_CDP_V2)
+                .setContentType(JSON)
+                .build();
+
+        return baseSpec(spec);
+    }
+
 
     private static RequestSpecification ConstructorFormSpec(String baseUrl) {
         var spec = new RequestSpecBuilder()
