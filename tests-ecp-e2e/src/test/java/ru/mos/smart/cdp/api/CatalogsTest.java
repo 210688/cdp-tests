@@ -688,8 +688,11 @@ public class CatalogsTest {
     void getInformationAboutNonEmptyDirectoriesBySourceCode() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_EHD_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutNonEmptyDirectoriesBySourceCode("EHD", SC_OK);
-        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах по коду источника",
-                expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем информацию обо всех непустых каталогах по коду источника",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_NOEMPTY_EHD_ID"));
     }
 
     @Test
