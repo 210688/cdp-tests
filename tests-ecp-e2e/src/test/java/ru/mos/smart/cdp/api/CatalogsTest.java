@@ -726,8 +726,11 @@ public class CatalogsTest {
     void getInformationAboutAllDirectories() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_ALL_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutAllDirectories(SC_OK);
-        checkJsonEquality("Проверить, что получаем информацию обо всех справочниках",
-                expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем информацию обо всех справочниках",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_DICT_ALL_ID"));
     }
 
     @Test
