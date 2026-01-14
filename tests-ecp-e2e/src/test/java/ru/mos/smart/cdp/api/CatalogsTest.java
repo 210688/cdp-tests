@@ -836,9 +836,12 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_LOG_DOC_ID_RESPONSE"));
         Response response = CatalogSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInCatalogs("CATALOGSPEC",
                 getDocumentValue("CATALOGS_LOG_DOC_ID"), "ASC", SC_OK);
-        checkJsonEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного" +
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного" +
                         " типа в catalogs",
-                expectedResponse, response);
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_LOG_DOC"));
     }
 
     @Test
