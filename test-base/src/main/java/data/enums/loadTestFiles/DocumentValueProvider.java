@@ -586,6 +586,7 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
         stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         stageValues.put("CATALOGS_NOEMPTY_EHD_ID", "8028b136-e422-4bc8-937f-e11403a1d6f1");
+        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "4afa29e6-1941-477e-b0d8-b9b0799362fe");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
