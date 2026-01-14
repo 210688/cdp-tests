@@ -1,0 +1,6 @@
+{
+  "processId": "LVFLH",
+  "status": "ERROR",
+  "donePercent": 0,
+  "resultMsg": "Start: Fri Dec 26 07:34:12 MSK 2025\n\nCatalog entry with id=additionalProp1 not found\nError: Catalog entry with id=additionalProp1 not found\n\nEnd: Fri Dec 26 07:36:13 MSK 2025\n"
+}

@@ -1162,6 +1162,20 @@ public class CatalogsTest {
 
     }
 
+    @Test
+    @AllureId("24673")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить данные текущего процесса публикации")
+    @Description("Проверить, что получаем данные текущего процесса публикации")
+    void getDataFromTheCurrentPublishingProcess() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE"));
+        Response response = CatalogSteps.getDataFromTheCurrentPublishingProcess(getDocumentValue("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем данные текущего процесса публикации",
+                expectedResponse, response);
+    }
 }
 
 
