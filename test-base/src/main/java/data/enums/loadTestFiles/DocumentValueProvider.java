@@ -590,6 +590,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
         stageValues.put("CATALOGS_NOEMPTY_ID", "63fd7283-9312-4aba-8469-99733af0cbbc");
         stageValues.put("CATALOGS_LOG_DOC", "75a19366-8eef-419b-8114-aeaa48ca8f5f");
+        stageValues.put("ETP_CRUD_FIND_SERVICE", "065303");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
