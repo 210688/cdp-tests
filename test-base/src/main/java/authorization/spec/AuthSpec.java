@@ -1,6 +1,6 @@
 package authorization.spec;
 
-import authorization.CdpV2TokenProviderbukk;
+import authorization.CdpV2TokenProviderbuk;
 import authorization.CookieAuthorization;
 import io.qameta.allure.Step;
 import io.restassured.builder.RequestSpecBuilder;
@@ -144,7 +144,7 @@ public class AuthSpec {
         RequestSpecification spec = new RequestSpecBuilder()
                 .setBaseUri(WEB_URL_CDP_V2)
                 .setContentType(JSON)
-                .addHeader(AUTHORIZATION_HEADER, CdpV2TokenProviderbukk.getTokenForUserCdpV2(userId))
+                .addHeader(AUTHORIZATION_HEADER, CdpV2TokenProviderbuk.getTokenForUserCdpV2(userId))
                 .build();
 
         return baseSpec(spec);

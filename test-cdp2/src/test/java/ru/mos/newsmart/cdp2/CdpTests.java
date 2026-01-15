@@ -15,6 +15,10 @@ import static org.apache.http.HttpStatus.SC_OK;
 
 public class CdpTests extends Cdp2TestBase {
 
+    private static final int USER_ID = 1;
+    @RegisterExtension
+    static CdpV2RestAssuredAuthExtension auth =
+            new CdpV2RestAssuredAuthExtension(USER_ID);
     LoadTestUser user = new LoadTestUser(3);
     LoadTestUser newUser = new LoadTestUser(6);
 
