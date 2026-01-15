@@ -1154,7 +1154,7 @@ public class DocumentValueProvider {
         preProdValues.put("SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES_RESPONSE", "filesForTests/search/search_v1_solr_admin_export/response.json");
         preProdValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST", "filesForTests/smev/smev_request_types_params/request.json");
         preProdValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
-        preProdValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "aeb5ec8d-bcdb-4c80-98d4-f1b3e6e7c110");
+        preProdValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "b04de2b3-3a29-49f0-9c8b-3031e941a9bd");
         preProdValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/preprod/response.json");
         preProdValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
         preProdValues.put("RNIP_SERVICE_CREATE_REQUEST", "filesForTests/rnip/rnip_service_create/request.json");
