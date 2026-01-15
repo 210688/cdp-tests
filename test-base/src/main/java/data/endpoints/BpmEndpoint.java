@@ -22,6 +22,7 @@ public enum BpmEndpoint {
     BPM_DEFINITIONS("app/sys/bpm/bpdefinitions/"),
     BPM_DEFINITIONS_INFO("app/sys/bpm/bpdefinitions/info"),
     BPM_DEFINITIONS_CHECK_BP_VERSION("app/sys/bpm/bpdefinitions/checkBPVersion"),
+    BPM_DEFINITIONS_DIAGRAM("app/sys/bpm/bpdefinitions/"),
     BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY("app/sys/bpm/bpstats/processDefinitions/query"),
     BPM_DEFINITIONS_FORM_KEYS("app/sys/bpm/bpdefinitions/"),
     BPM_INFO_SYSTEM("app/sys/bpm/info/system/"),

@@ -1,11 +1,9 @@
 package ru.mos.newsmart.cdp2;
 
-import helpers.junit.CdpV2RestAssuredAuthExtension;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
 import org.junit.jupiter.api.*;
-import org.junit.jupiter.api.extension.RegisterExtension;
 import utils.testBase.Cdp2TestBase;
 
 import static data.enums.NavigatorPageCdp2.*;
@@ -13,12 +11,8 @@ import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
 
-public class CdpTests extends Cdp2TestBase {
 
-    private static final int USER_ID = 1;
-    @RegisterExtension
-    static CdpV2RestAssuredAuthExtension auth =
-            new CdpV2RestAssuredAuthExtension(USER_ID);
+public class CdpTests extends Cdp2TestBase {
     LoadTestUser user = new LoadTestUser(3);
     LoadTestUser newUser = new LoadTestUser(6);
 

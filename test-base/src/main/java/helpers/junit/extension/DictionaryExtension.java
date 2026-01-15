@@ -1,4 +1,4 @@
-package helpers.junit;
+package helpers.junit.extension;
 
 import helpers.junit.annotations.CreateDictionary;
 import models.constructorForm.SuccessObjectDto;

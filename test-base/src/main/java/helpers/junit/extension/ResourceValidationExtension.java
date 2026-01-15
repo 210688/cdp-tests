@@ -1,4 +1,4 @@
-package helpers.junit;
+package helpers.junit.extension;
 
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;

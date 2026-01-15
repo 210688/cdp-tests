@@ -1,0 +1,6 @@
+{
+  "processId": "RSTJU",
+  "status": "ERROR",
+  "donePercent": 0,
+  "resultMsg": "Start: Thu Dec 25 21:30:54 MSK 2025\n\nCatalog entry with id=additionalProp1 not found\nError: Catalog entry with id=additionalProp1 not found\n\nEnd: Thu Dec 25 21:32:55 MSK 2025\n"
+}

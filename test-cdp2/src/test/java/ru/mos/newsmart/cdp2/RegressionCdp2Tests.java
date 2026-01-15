@@ -1,36 +1,29 @@
 package ru.mos.newsmart.cdp2;
 
-import helpers.junit.CdpV2RestAssuredAuthExtension;
+import helpers.junit.annotations.cdp_2.AuthorizedAs;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.Owner;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.RegisterExtension;
 
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
-import static data.enums.TestUser.SERVICE_USER_CDP_V2;
+import static authorization.spec.cdp_2.AuthorizationSpec.givenServiceUser;
 import static helpers.BaseApiSteps.checkStatusCode;
-import static io.restassured.RestAssured.given;
 
+@ServiceUser
 public class RegressionCdp2Tests {
 
-    private static final int USER_ID = 1;
-    @RegisterExtension
-    static CdpV2RestAssuredAuthExtension auth =
-            new CdpV2RestAssuredAuthExtension(USER_ID);
     @Test
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp2")})
     void checkUserInOrganizationEo() {
-        given()
-                .log().headers()
+       Response response = givenServiceUser()
                 .when()
                 .get("/dictionaries/")
                 .then()
-                .statusCode(200);
-/*                .extract().response();
-        checkStatusCode(response.statusCode(), 200);*/
+                .extract().response();
+        checkStatusCode(response.statusCode(), 200);
     }
 }
 //
