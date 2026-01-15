@@ -1,6 +1,6 @@
 package helpers.junit.annotations;
 
-import helpers.junit.FormCleanupExtension;
+import helpers.junit.extension.FormCleanupExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.lang.annotation.Retention;

@@ -1,20 +1,22 @@
-package helpers.filter;
+package helpers.filter.cdp_2;
 
-import authorization.CdpV2TokenProviderbukk;
+import authorization.cdp_2.TokenProvider;
 import io.restassured.filter.Filter;
 import io.restassured.filter.FilterContext;
 import io.restassured.response.Response;
 import io.restassured.specification.FilterableRequestSpecification;
 import io.restassured.specification.FilterableResponseSpecification;
 
-public class CdpV2AuthFilter implements Filter {
+import static authorization.cdp_2.TokenProvider.getTokenForServiceUser;
+
+public class AuthFilter implements Filter {
 
     private static final String AUTH_HEADER = "Authorization";
     private static final String TOKEN_PATH_MARKER = "/protocol/openid-connect/token";
 
     private final int userId;
 
-    public CdpV2AuthFilter(int userId) {
+    public AuthFilter(int userId) {
         this.userId = userId;
     }
 
@@ -28,14 +30,14 @@ public class CdpV2AuthFilter implements Filter {
         }
 
         // перезаписываем Authorization
-        req.header(AUTH_HEADER, CdpV2TokenProviderbukk.getTokenForUserCdpV2(userId));
+        req.header(AUTH_HEADER, getTokenForServiceUser(userId));
         Response response = ctx.next(req, res);
 
         // 401 -> сбрасываем access -> повторяем 1 раз
         if (response.statusCode() == 401) {
-            CdpV2TokenProviderbukk.invalidateAccess(userId);
+            TokenProvider.invalidateAccess(userId);
 
-            req.header(AUTH_HEADER, CdpV2TokenProviderbukk.getTokenForUserCdpV2(userId));
+            req.header(AUTH_HEADER, getTokenForServiceUser(userId));
             response = ctx.next(req, res);
         }
 

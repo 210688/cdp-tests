@@ -1,6 +1,6 @@
 package helpers.junit.annotations;
 
-import helpers.junit.RunTestOnPreprodOrStageOnlyExtension;
+import helpers.junit.extension.RunTestOnPreprodOrStageOnlyExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.lang.annotation.ElementType;

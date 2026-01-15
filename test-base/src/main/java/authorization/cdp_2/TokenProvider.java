@@ -1,9 +1,9 @@
-package authorization;
+package authorization.cdp_2;
 
 import io.restassured.http.ContentType;
 import models.auth.TokenResponse;
 import models.auth.TokenState;
-import models.user.LoadUserFromCdpV2;
+import models.user.cdp_2.LoadTestUser;
 import org.slf4j.Logger;
 
 import java.net.URI;
@@ -22,9 +22,9 @@ import static org.slf4j.LoggerFactory.getLogger;
  * Автоматически продлевает access-token и реализует повторную авторизацию при истечении срока действия токенов.
  * Реализовам вместе с RestAssured Filter для авторизации HTTP-запросов без участия тестов.
  */
-public class CdpV2TokenProviderbukk {
+public class TokenProvider {
 
-    private static final Logger logger = getLogger(CdpV2TokenProviderbukk.class);
+    private static final Logger logger = getLogger(TokenProvider.class);
 
     /** Кеш токенов */
     private static final Map<Integer, TokenState> tokenCache = new ConcurrentHashMap<>();
@@ -67,7 +67,7 @@ public class CdpV2TokenProviderbukk {
      * @param userId идентификатор тестового пользователя для получения токенов
      * @return получаем строку вида {"Bearer <access_token>"}
      */
-    public static String getTokenForUserCdpV2(int userId) {
+    public static String getTokenForServiceUser(int userId) {
         long now = System.currentTimeMillis();
         TokenState state = tokenCache.get(userId);
 
@@ -125,13 +125,13 @@ public class CdpV2TokenProviderbukk {
      * @return ответ token endpoint с access и refresh токенами
      */
     private static TokenResponse login(int userId) {
-        Optional<LoadUserFromCdpV2> optionalUser = LoadUserFromCdpV2.loadUserCdpV2(userId);
+        Optional<LoadTestUser> optionalUser = LoadTestUser.loadTestUser(userId);
         if (optionalUser.isEmpty()) {
             logger.error("Тестовый пользователь с ID {} не найден", userId);
             throw new AuthorizationException("User не определен", null, "User не определен");
         }
 
-        LoadUserFromCdpV2 user = optionalUser.get();
+        LoadTestUser user = optionalUser.get();
 
         String clientSecret = getClientSecretCdpV2();
         requireNonNull(clientSecret, "Отсутствует client secret");
