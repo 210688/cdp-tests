@@ -157,7 +157,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("28834")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
     @DisplayName("Создание и редактирование госфункции")
     @Description("Проверить успешное создание госфункции и возможность ее редактирования")
     void checkCreateAndEditGovernmentFunction() {
@@ -508,7 +508,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @OnPreprodAndStageAndLcsOnly
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверка регистрации пользователя")
     @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, утверждение заявки, проверка утверждения заявки.")
     void checkingUserRegistration() {
@@ -618,7 +618,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("32707")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверка регистрации пользователя c отправкой заявки на доработку")
     @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, отправка задачи на доработку, редактирование и утверждение заявки, проверка утверждения заявки.")
     void checkingUserRegistrationWithRevisionRequest() {
@@ -767,7 +767,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("32708")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверка регистрации пользователя c отправкой заявки на доработку без заполнения комментария")
     @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, отправка задачи на доработку без заполнения комментария")
     void checkingUserRegistrationWithRevisionRequestWithoutFillCommentField() {
@@ -851,7 +851,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("32709")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверка регистрации пользователя c отклонением заявки на регистрацию")
     @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, отклонение заявки на регистрацию")
     void checkingUserRegistrationWithRejectRequestOfRegistration() {
@@ -942,7 +942,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("32710")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверка регистрации пользователя c отклонением заявки на регистрацию без заполнения комментария")
     @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, отклонение заявки на регистрацию без заполнения комментария")
     void checkingUserRegistrationWithRejectRequestOfRegistrationWithoutFillCommentField() {
@@ -1021,7 +1021,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("32711")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверка отправки заявки на регистрацию пользователя без выбора организации")
     @Description("Проверить невозможность отправки заявки на регистрацию нового пользователя без заполнения сведений об организации")
     void checkingUserRegistrationWithoutSelectingOrganization() {
@@ -1077,7 +1077,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("32712")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверка отправки заявки на регистрацию пользователя без сведений о сотруднике и организации")
     @Description("Проверить невозможность отправки заявки на регистрацию нового пользователя при удалении информации в полях раздела 'Сведения о сотруднике' и не заполненной информацией в разделе 'Сведения об организации'")
     void checkingUserRegistrationWithoutEmployeeAndOrganizationInformation() {
@@ -1134,7 +1134,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("32713")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверка отправки заявки на регистрацию пользователя без сведений о сотруднике")
     @Description("Проверить невозможность отправки заявки на регистрацию нового пользователя при удалении информации в полях раздела 'Сведения о сотруднике' и заполненной информацией в разделе 'Сведения об организации'")
     void checkingUserRegistrationWithoutEmployeeInformation() {
@@ -1192,7 +1192,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("32714")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверка регистрации пользователя c отправкой заявки на доработку и удалении сведений о сотруднике")
     @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, отправка задачи на доработку, удаление информации в полях раздела 'Сведения о сотруднике' и попытка отправки заявки")
     void checkingUserRegistrationWithRevisionRequestAndDeleteEmployeeInformation() {
