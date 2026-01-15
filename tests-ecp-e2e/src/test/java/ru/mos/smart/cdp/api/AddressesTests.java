@@ -3,7 +3,7 @@ package ru.mos.smart.cdp.api;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.addresses.AddressesBuildingRoot;
@@ -68,7 +68,7 @@ public class AddressesTests {
 
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Запрещено создание документов на продуктивной среде")
     @AllureId("22308")
     @Owner("Gordienko")
@@ -435,7 +435,7 @@ public class AddressesTests {
 
     @Test
     @Comment("На проде нельзя создавать документы для addresses")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("24966")
     @Owner("Gordienko")
     @Layer("api")
@@ -457,7 +457,7 @@ public class AddressesTests {
 
     @Test
     @Comment("На проде нельзя создавать документы для addresses")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("24976")
     @Owner("Gordienko")
     @Layer("api")
@@ -479,7 +479,7 @@ public class AddressesTests {
 
     @Test
     @Comment("На проде нельзя создавать документы для addresses")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25013")
     @Owner("Gordienko")
     @Layer("api")
@@ -501,7 +501,7 @@ public class AddressesTests {
 
     @Test
     @Comment("На проде нельзя создавать документы для address")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("24948")
     @Owner("Gordienko")
     @Layer("api")

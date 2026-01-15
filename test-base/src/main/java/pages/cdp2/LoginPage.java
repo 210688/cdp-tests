@@ -7,6 +7,7 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrl;
 import static config.ConfigHelper.getWebUrlCdpV2;
 import static io.qameta.allure.Allure.step;
@@ -17,6 +18,8 @@ public class LoginPage {
             gosSudir = $("#social-oidc"),
             header = $(".system-name"),
             submitButton = $("button#bind"),
+            techSupportButton = $("a[href='mailto:smart_support@mos.ru']"),
+            registrationProcedureButton = $(".login-page-footer__reg"),
             pageTitle = $(".page-title"),
             newPageTitle = $("h2.system-header__h1"),
             loginInput = $("#login"),
@@ -31,6 +34,12 @@ public class LoginPage {
     @Step("Открыть страницу авторизации Войти как госслужащий")
     public LoginPage openAutorizationPageWithGosSudirCdp2() {
         open(getWebUrlCdpV2());
+        return this;
+    }
+
+    @Step("Закрытие браузера")
+    public LoginPage closeBrowser() {
+        closeWebDriver();
         return this;
     }
 
@@ -53,6 +62,25 @@ public class LoginPage {
     public static void loginSudir() {
         gosSudir.shouldBe(visible, defaultTimeout());
         gosSudir.click();
+    }
+
+    @Step("Проверка наличия ссылки 'Техподдержка' на странице авторизации")
+    public LoginPage checkTechSupportButton() {
+        techSupportButton.shouldHave(text("Техподдержка")).shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверка наличия ссылки 'Порядок регистрации' на странице авторизации")
+    public LoginPage checkRegistrationProcedureButton() {
+        registrationProcedureButton.shouldHave(text("Порядок регистрации")).shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверка наличия наличия базовых кнопок и ссылок на странице авторизации")
+    public LoginPage checkBasicButtonsAndLinksOnLoginPage() {
+        checkTechSupportButton()
+                .checkRegistrationProcedureButton();
+        return this;
     }
 
     @Step("Ввести логин")

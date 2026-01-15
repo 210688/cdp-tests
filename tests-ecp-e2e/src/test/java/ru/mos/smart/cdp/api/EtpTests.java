@@ -3,7 +3,7 @@ package ru.mos.smart.cdp.api;
 import api.steps.cdp.etp.EtpSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
@@ -45,7 +45,7 @@ public class EtpTests {
     }
     @Test
     @Comment("Отправка статуса ПГУ отправка post запроса, запрещено на продуктивной среде")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("20951")
     @Owner("Soldatov")
     @Layer("api")
@@ -272,7 +272,7 @@ public class EtpTests {
 
     @Test
     @Comment("Нельзя создвать документы на проде для etp")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("24079")
     @Owner("Gordienko")
     @Layer("api")

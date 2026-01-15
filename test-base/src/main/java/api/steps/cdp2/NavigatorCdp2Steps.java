@@ -6,6 +6,7 @@ import io.restassured.response.Response;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.spec.cdp_2.AuthorizationSpec.givenServiceUser;
 import static data.endpoints.NavigatorCdp2Endpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -67,13 +68,13 @@ public class NavigatorCdp2Steps {
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
         return allValues.contains("Госфункция для автотестов");
     }
-    @Step("Проверка на наличие в списке добавленных записей из таблицы справочника 'DICT_BP_TASKS'")
-    public boolean checkCreatedTaskRecordsInDictionary(int httpStatusCode) {
-        Response response = givenServiceUserCdpV2()
-                .get(DICT_BP_TASKS_Search.getUrl());
+    @Step("Проверка на наличие в списке логина нового пользователя в справочнике 'Dict_reg_users_states'")
+    public boolean checkNewUserLoginInDictionary(int httpStatusCode) {
+        Response response = givenServiceUser()
+                .get(DICT_REG_USERS_STATES.getUrl());
         checkStatusCode(response.statusCode(), httpStatusCode);
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
-        return allValues.contains("FromAutotest");
+        return allValues.contains("sudir-test45");
     }
 
     @Step("Проверка отсутствия в списке наименований созданных госфункций в справочнике DICT_GU")

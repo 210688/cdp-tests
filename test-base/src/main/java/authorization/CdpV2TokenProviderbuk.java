@@ -1,7 +1,7 @@
 package authorization;
 
 import models.user.LoadTestUserFromCdpV2;
-import models.user.LoadUserFromCdpV2;
+import models.user.cdp_2.LoadTestUser;
 import org.slf4j.Logger;
 
 import java.net.URI;
@@ -15,10 +15,10 @@ import static io.restassured.http.ContentType.URLENC;
 import static java.util.Objects.requireNonNull;
 import static org.slf4j.LoggerFactory.getLogger;
 
-public class CdpV2TokenProvider {
+public class CdpV2TokenProviderbuk {
 
     private static final Map<Integer,String> tokenCache = new ConcurrentHashMap<>();
-    private static final Logger logger = getLogger(CdpV2TokenProvider.class);
+    private static final Logger logger = getLogger(CdpV2TokenProviderbuk.class);
     private static final String CLIENT_ID = getClientId();
     private static final String REALM = getRealm();
     private static final String TOKEN_ENDPOINT = "/auth/realms/" + REALM + "/protocol/openid-connect/token";
@@ -33,13 +33,13 @@ public class CdpV2TokenProvider {
     private static String loadTokenForUser(int userId) {
         logger.info("Загрузка пользователя с ID {}", userId);
 
-        Optional<LoadUserFromCdpV2> optionalUser = LoadTestUserFromCdpV2.loadUserCdpV2(userId);
+        Optional<LoadTestUser> optionalUser = LoadTestUserFromCdpV2.loadUserCdpV2(userId);
         if (optionalUser.isEmpty()) {
             logger.error("Тестовый пользователь с ID {} не найден", userId);
             throw new AuthorizationException("User не определен", null, "User не определен");
         }
 
-        LoadUserFromCdpV2 user = optionalUser.get();
+        LoadTestUser user = optionalUser.get();
 
         String data = buildAuthorizationData(user);
         logger.debug("Данные авторизации сформированы");
@@ -50,7 +50,7 @@ public class CdpV2TokenProvider {
         return response;
     }
 
-    private static String buildAuthorizationData(LoadUserFromCdpV2 user) {
+    private static String buildAuthorizationData(LoadTestUser user) {
         String clientSecret = getClientSecretCdpV2();
         requireNonNull(clientSecret, "Отсутствует client secret");
         requireNonNull(user.login(), "Отсутствует логин пользователя");
@@ -73,6 +73,9 @@ public class CdpV2TokenProvider {
                     .when()
                     .post(authorizationUri)
                     .then()
+                    .log().ifValidationFails()
+                    .log().body()
+                    .log().headers()
                     .statusCode(200)
                     .extract()
                     .path("access_token");

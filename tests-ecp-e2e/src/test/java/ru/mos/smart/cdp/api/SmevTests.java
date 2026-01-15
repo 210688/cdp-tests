@@ -3,7 +3,7 @@ package ru.mos.smart.cdp.api;
 import api.steps.cdp.smev.SmevApiSteps;
 import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.smev.SmevModel;
@@ -61,7 +61,7 @@ public class SmevTests {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("19913")
     @Owner("Soldatov")
     @Layer("api")
@@ -223,12 +223,26 @@ public class SmevTests {
     @Owner("Gordienko")
     @Layer("api")
     @DisplayName("Чтение описания параметров запроса из xsd-схемы ServiceProperties")
-    @Description("Проверить, что получаем чтение описания параметров запроса из xsd-схемы ServiceProperties")
+    @Description("Проверить, что получаем описания параметров запроса из xsd-схемы ServiceProperties")
     @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
     void readingRequestParameterDescriptionsFromTheServicePropertiesXsdSchema() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE"));
-        Response response =SmevApiSteps.readingRequestParameterDescriptionsFromTheServicePropertiesXsdSchema(SC_OK);
-        checkJsonEquality("Проверить, что получаем чтение описания параметров запроса из xsd-схемы ServiceProperties",
+        Response response = SmevApiSteps.readingRequestParameterDescriptionsFromTheServicePropertiesXsdSchema(SC_OK);
+        checkJsonEquality("Проверить, что получаем описания параметров запроса из xsd-схемы ServiceProperties",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24491")
+    @Owner("Gordienko")
+    @Layer("api")
+    @DisplayName("Чтение параметров запроса xsd-схемы с дефолтным namespace комплексных элементов из xsd-схемы ServiceProperties")
+    @Description("Проверить, что получаем параметры запроса xsd-схемы с дефолтным namespace комплексных элементов из xsd-схемы ServiceProperties")
+    @Tags({@Tag("positive"), @Tag("smev"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    void readingXsdSchemaRequestParametersWithDefaultNamespaceOfComplexElementsFromServicePropertiesXsdSchema() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_TYPES_XSD_RESPONSE"));
+        Response response = SmevApiSteps.readingXsdSchemaRequestParametersWithDefaultNamespaceOfComplexElementsFromServicePropertiesXsdSchema(SC_OK);
+        checkJsonEquality("Проверить, что получаем параметры запроса xsd-схемы с дефолтным namespace комплексных элементов из xsd-схемы ServiceProperties",
                 expectedResponse, response);
     }
 }

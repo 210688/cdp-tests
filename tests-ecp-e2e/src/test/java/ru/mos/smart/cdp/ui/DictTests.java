@@ -110,7 +110,7 @@ public class DictTests extends CdpTestBase {
 
     @Test
     @Comment("Создание любых документов, справочников запрещено на продуктивной среде")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("19922")
     @Owner("Soldatov")
     @Layer("ui")
@@ -491,7 +491,7 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Defect({"https://itpm.mos.ru/browse/CDP-1429"})
     @AllureId("23159")
     @Owner("Soldatov")

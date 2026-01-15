@@ -1,6 +1,6 @@
 package helpers.junit.annotations;
 
-import helpers.junit.ObjectRegistryExtension;
+import helpers.junit.extension.ObjectRegistryExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.lang.annotation.Retention;
