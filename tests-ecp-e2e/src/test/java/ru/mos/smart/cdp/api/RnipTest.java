@@ -4,7 +4,7 @@ import api.steps.cdp.rnip.RnipSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
@@ -34,7 +34,7 @@ public class RnipTest {
     RnipSteps rnipSteps = new RnipSteps();
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("19888")
     @Owner("Soldatov")
     @Layer("api")
@@ -61,7 +61,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("20409")
     @Owner("Soldatov")
     @Layer("api")
@@ -136,7 +136,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25220")
     @Owner("Gordienko")
     @Layer("api")
@@ -150,7 +150,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25218")
     @Owner("Gordienko")
     @Layer("api")
@@ -162,7 +162,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Defect({"https://itpm.mos.ru/browse/CDP-1488"})
     @AllureId("25120")
     @Owner("Gordienko")
@@ -344,7 +344,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25122")
     @Owner("Gordienko")
     @Layer("api")
@@ -410,7 +410,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("На проде нельзя создавать новые квитанции. Здесь проверяется ещё тест 25210")
     @AllureId("25213")
     @Owner("Gordienko")
@@ -429,7 +429,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("На проде нельзя создавать новые начисления")
     @AllureId("25125")
     @Owner("Gordienko")
@@ -445,7 +445,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("На проде нельзя создавать новые платежи")
     @AllureId("25205")
     @Owner("Gordienko")
@@ -461,7 +461,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("На проде нельзя формировать запросы в ИС РНИП")
     @AllureId("25123")
     @Owner("Gordienko")
@@ -595,7 +595,7 @@ public class RnipTest {
 
     @Test
     @Comment("На проде нельзя создавать услуги для рнип")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25229")
     @Owner("Gordienko")
     @Layer("api")

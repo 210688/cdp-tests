@@ -1,7 +1,7 @@
-package helpers.junit;
+package helpers.junit.extension;
 
-import helpers.junit.annotations.UserParameter;
-import models.user.User;
+import helpers.junit.annotations.UserParameterFromVault;
+import models.user.LoadUserFromVault;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.slf4j.Logger;
@@ -17,15 +17,15 @@ import static com.codeborne.selenide.Selenide.closeWebDriver;
 import static com.codeborne.selenide.Selenide.open;
 import static config.ConfigHelper.getWebSecureUrl;
 
-public class RunTestOnUserExtension implements BeforeEachCallback {
+public class RunTestOnUserFromVaultExtension implements BeforeEachCallback {
 
-    private final Logger log = LoggerFactory.getLogger(RunTestOnUserExtension.class);
+    private final Logger log = LoggerFactory.getLogger(RunTestOnUserFromVaultExtension.class);
 
     @Override
     public void beforeEach(ExtensionContext context) {
         int userNumber = getUserNumber(context);
-        Optional<User> optionalUser = User.loadUser(userNumber);
-        User user = optionalUser.orElseThrow(() -> new NoSuchElementException("Пользователь не найден"));
+        Optional<LoadUserFromVault> optionalUser = LoadUserFromVault.loadUser(userNumber);
+        LoadUserFromVault user = optionalUser.orElseThrow(() -> new NoSuchElementException("Пользователь не найден"));
 
         log.info("Начинаем авторизацию за пользователя: {}", user.login());
 
@@ -51,7 +51,7 @@ public class RunTestOnUserExtension implements BeforeEachCallback {
     }
 
     private int getUserNumber(ExtensionContext context) {
-        UserParameter annotation = findUserParameterAnnotation(context, UserParameter.class);
+        UserParameterFromVault annotation = findUserParameterAnnotation(context, UserParameterFromVault.class);
         return annotation.value();
     }
 
@@ -62,8 +62,8 @@ public class RunTestOnUserExtension implements BeforeEachCallback {
         return testMethod.flatMap(method -> findAnnotationOnMethodOrClass(method, annotationType))
                 .or(() -> testClass.flatMap(clazz -> findAnnotationOnMethodOrClass(clazz, annotationType)))
                 .orElseThrow(() -> {
-                    log.error("❗️Забыли объявить аннотацию @UserParameter");
-                    return new IllegalStateException("Забыли объявить аннотацию @UserParameter");
+                    log.error("❗️Забыли объявить аннотацию @UserParameterFromVault");
+                    return new IllegalStateException("Забыли объявить аннотацию @UserParameterFromVault");
                 });
     }
 

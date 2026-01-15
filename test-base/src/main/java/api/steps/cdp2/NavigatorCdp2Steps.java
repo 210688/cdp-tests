@@ -6,6 +6,7 @@ import io.restassured.response.Response;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.spec.cdp_2.AuthorizationSpec.givenServiceUser;
 import static data.endpoints.NavigatorCdp2Endpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -69,7 +70,7 @@ public class NavigatorCdp2Steps {
     }
     @Step("Проверка на наличие в списке логина нового пользователя в справочнике 'Dict_reg_users_states'")
     public boolean checkNewUserLoginInDictionary(int httpStatusCode) {
-        Response response = givenServiceUserCdpV2()
+        Response response = givenServiceUser()
                 .get(DICT_REG_USERS_STATES.getUrl());
         checkStatusCode(response.statusCode(), httpStatusCode);
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");

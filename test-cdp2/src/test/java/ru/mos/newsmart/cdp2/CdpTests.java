@@ -11,8 +11,6 @@ import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
 
-
-
 public class CdpTests extends Cdp2TestBase {
 
     LoadTestUser user = new LoadTestUser(3);
@@ -503,6 +501,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("32706")
     @Owner("Kozlov")
     @Layer("UI")
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
     @DisplayName("Проверка регистрации пользователя")
     @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, утверждение заявки, проверка утверждения заявки.")

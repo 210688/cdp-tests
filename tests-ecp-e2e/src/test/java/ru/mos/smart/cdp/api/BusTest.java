@@ -4,7 +4,7 @@ import api.steps.cdp.bus.BusApiSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.bus.BusData;
@@ -128,7 +128,7 @@ public class BusTest {
 
     @Test
     @Comment("На проде нельзя запускать такой тест, приходит заявка")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("23894")
     @Owner("Gordienko")
     @Layer("api")
@@ -143,7 +143,7 @@ public class BusTest {
 
     @Test
     @Comment("На проде нельзя запускать такой тест, приходит заявка")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("24939")
     @Owner("Gordienko")
     @Layer("api")
