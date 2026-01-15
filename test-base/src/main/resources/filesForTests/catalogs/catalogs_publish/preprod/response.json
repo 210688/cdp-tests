@@ -1,16 +1,1 @@
-{
-  "id": "c1466682-ae24-4ea4-a99f-c40c19939ad9",
-  "publish": {
-    "documentID": "c1466682-ae24-4ea4-a99f-c40c19939ad9",
-    "catalogSupplier": "MKA",
-    "catalogRecipient": "EHD",
-    "catalogCode": 340,
-    "catalogName": "ПКР",
-    "userGroup": "KRLB",
-    "entryIds": [
-      "3c167d5b-3b94-4de2-9ac7-ead1c171cdda"
-    ],
-    "publishProcessId": "86b41503-8757-4505-aee7-00d68e3888ec",
-    "completed": true
-  }
-}
+{"id":"c1466682-ae24-4ea4-a99f-c40c19939ad9","publish":{"documentID":"c1466682-ae24-4ea4-a99f-c40c19939ad9","catalogSupplier":"MKA","catalogRecipient":"EHD","catalogCode":340,"catalogName":"ПКР","userGroup":"KRLB","entryIds":["3c167d5b-3b94-4de2-9ac7-ead1c171cdda"],"publishProcessId":"b04de2b3-3a29-49f0-9c8b-3031e941a9bd","completed":true}}
