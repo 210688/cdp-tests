@@ -1,6 +1,7 @@
 package ru.mos.newsmart.cdp2;
 
 import helpers.junit.annotations.*;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
 import org.junit.jupiter.api.*;
@@ -11,7 +12,7 @@ import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
 
-
+@ServiceUser
 public class CdpTests extends Cdp2TestBase {
     LoadTestUser user = new LoadTestUser(3);
     LoadTestUser newUser = new LoadTestUser(6);
@@ -92,7 +93,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("28845")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
     @DisplayName("Создание и редактирование госуслуги")
     @Description("Проверить успешное создание госуслуги и возможность ее редактирования")
     void checkCreateAndEditGovernmentService() {
