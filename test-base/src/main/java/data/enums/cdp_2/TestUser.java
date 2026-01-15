@@ -1,4 +1,4 @@
-package data.enums;
+package data.enums.cdp_2;
 
 import lombok.Getter;
 

@@ -6,7 +6,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.dssign.DssSignProfile;
@@ -180,7 +180,7 @@ public class DssSignTests {
 
     @Test
     @Comment("На проде нельзя создавать документы для dssign")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25021")
     @Owner("Gordienko")
     @Layer("api")

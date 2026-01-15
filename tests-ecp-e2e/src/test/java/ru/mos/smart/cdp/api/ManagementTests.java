@@ -3,7 +3,7 @@ package ru.mos.smart.cdp.api;
 import api.steps.cdp.management.ManagementApiSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
@@ -134,7 +134,7 @@ public class ManagementTests {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Нельзя создавать документы на проде для management")
     @AllureId("25360")
     @Owner("Gordienko")
@@ -156,7 +156,7 @@ public class ManagementTests {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Нельзя создавать документы на проде для management")
     @AllureId("25354")
     @Owner("Gordienko")

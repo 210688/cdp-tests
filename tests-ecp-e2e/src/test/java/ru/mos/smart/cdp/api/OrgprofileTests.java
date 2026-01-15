@@ -4,7 +4,7 @@ import api.steps.cdp.orgprofile.OrgprofileApiSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
@@ -35,7 +35,7 @@ import static utils.FileUtils.readStringFromFile;
 public class OrgprofileTests {
     @Test
     @Defect({"https://itpm.mos.ru/browse/CDP-1484"})
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("24858")
     @Owner("Gordienko")
     @Layer("api")
@@ -383,7 +383,7 @@ public class OrgprofileTests {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Нельзя создавать документы на проде для orgprofile")
     @AllureId("24826")
     @Owner("Gordienko")

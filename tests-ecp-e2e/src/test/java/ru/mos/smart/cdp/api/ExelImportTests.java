@@ -2,7 +2,7 @@ package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.exelImport.ExelImportApiSteps;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.DisplayName;
@@ -53,7 +53,7 @@ public class ExelImportTests {
     @AllureId("25158")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("positive"), @Tag("exelimport"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
             @Tag("platform")})
     @DisplayName("Обновить конфигурацию для указанного типа документа")
