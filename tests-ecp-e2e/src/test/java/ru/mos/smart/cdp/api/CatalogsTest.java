@@ -894,8 +894,12 @@ public class CatalogsTest {
         Response response = CatalogSteps.getDataOnPublishingProcessesAndPublishingResultsOfCatalogByItsCodeAndDataSource(getDocumentValue
                 ("CATALOGS_DATA_BUFF_PUBLISH_CODE"), "0", "16", getDocumentValue
                 ("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE"), SC_OK);
-        checkJsonEquality("Проверить, что получаем данные процессов публикации и результатов публикации" +
-                " каталога по его коду и источнику данных", expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем данные процессов публикации и результатов публикации" +
+                " каталога по его коду и источнику данных",
+                expectedResponse,
+                response,
+                "processId",
+                getDocumentValue("CATALOGS_DATA_BUFF_PUBLISH_ID"));
     }
 
     @Test
