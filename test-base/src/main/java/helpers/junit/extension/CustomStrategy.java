@@ -1,4 +1,4 @@
-package helpers.junit;
+package helpers.junit.extension;
 
 import config.ConfigHelper;
 import org.junit.platform.engine.ConfigurationParameters;

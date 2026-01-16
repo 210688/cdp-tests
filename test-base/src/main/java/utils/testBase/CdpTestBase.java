@@ -1,7 +1,7 @@
 package utils.testBase;
 
 import com.codeborne.selenide.Configuration;
-import helpers.junit.CustomListener;
+import helpers.junit.extension.CustomListener;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.TestInfo;

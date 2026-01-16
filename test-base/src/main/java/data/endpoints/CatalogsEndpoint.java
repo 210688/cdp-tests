@@ -55,6 +55,7 @@ public enum CatalogsEndpoint {
     CATALOGS_ODOPM_PUBLISH("catalogs/odopm/publish/"),
     CATALOGS_CRUD_CREATE("catalogs/crud/create/"),
     CATALOGS_CRUD_DELETE("catalogs/crud/delete/"),
+    CATALOGS_DATA_BUFF_PROCESS_MODEL("catalogs/databuff/processModel/"),
     CATALOGS_DATA_BUFF_CATALOG_COUNT("catalogs/databuff/catalogCount/"),
     CATALOGS_ODOPM_STATUS("catalogs/odopm/status/"),
     CATALOGS_DATA_CATALOG_DATA("catalogs/data/catalogData/"),

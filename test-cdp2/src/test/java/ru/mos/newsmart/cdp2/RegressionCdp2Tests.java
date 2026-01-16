@@ -1,37 +1,25 @@
 package ru.mos.newsmart.cdp2;
 
+import helpers.junit.annotations.cdp_2.AuthorizedAs;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.Owner;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.spec.cdp_2.AuthorizationSpec.givenServiceUser;
 import static helpers.BaseApiSteps.checkStatusCode;
 
-//import helper.junit.annotations.Annotation;
-//import io.qameta.allure.AllureId;
-//import io.qameta.allure.Description;
-//import io.qameta.allure.Owner;
-//import io.restassured.response.Response;
-//import models.cdp.user.UserModelItem;
-//import models.cdp.roles.RoleModelItem;
-//import org.junit.jupiter.api.*;
-//
-//import java.util.List;
-//
-//import static api.steps.cdp.mdm.MdmSteps.checkUserInfo;
-//import static helpers.BaseApiSteps.checkStatusCode;
-//import static steps.AssertionService.checkUserInGroup;
-//
-//
+@ServiceUser
 public class RegressionCdp2Tests {
 
     @Test
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp2")})
     void checkUserInOrganizationEo() {
-        Response response = givenServiceUserCdpV2()
+       Response response = givenServiceUser()
+                .when()
                 .get("/dictionaries/")
                 .then()
                 .extract().response();

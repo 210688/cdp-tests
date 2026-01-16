@@ -53,7 +53,7 @@ public class CatalogsTest {
     @AllureId("24792")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
@@ -70,7 +70,7 @@ public class CatalogsTest {
     @AllureId("24793")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
@@ -88,7 +88,7 @@ public class CatalogsTest {
     @AllureId("24141")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
@@ -109,7 +109,7 @@ public class CatalogsTest {
     @AllureId("24778")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
@@ -130,7 +130,7 @@ public class CatalogsTest {
     @AllureId("24689")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
@@ -150,7 +150,7 @@ public class CatalogsTest {
     @AllureId("24780")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
@@ -166,7 +166,7 @@ public class CatalogsTest {
     @AllureId("24775")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
@@ -185,7 +185,7 @@ public class CatalogsTest {
     @AllureId("24785")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
@@ -205,7 +205,7 @@ public class CatalogsTest {
     @AllureId("24786")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
@@ -226,7 +226,7 @@ public class CatalogsTest {
     @AllureId("24806")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
@@ -267,7 +267,7 @@ public class CatalogsTest {
     @AllureId("24783")
     @Owner("Soldatov")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
@@ -288,7 +288,7 @@ public class CatalogsTest {
     @AllureId("24690")
     @Owner("Soldatov")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("defect")})
     @Component("Справочники")
@@ -309,7 +309,7 @@ public class CatalogsTest {
     @AllureId("24148")
     @Owner("Soldatov")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("defect")})
     @Component("Справочники")
     @DisplayName("Запустить обновление справочной информации в каталогах")
@@ -330,7 +330,7 @@ public class CatalogsTest {
     @AllureId("24779")
     @Owner("Soldatov")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
@@ -351,7 +351,7 @@ public class CatalogsTest {
     @AllureId("24781")
     @Owner("Soldatov")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
@@ -373,7 +373,7 @@ public class CatalogsTest {
     @AllureId("24776")
     @Owner("Soldatov")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
@@ -395,7 +395,7 @@ public class CatalogsTest {
     @AllureId("24777")
     @Owner("Soldatov")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
@@ -417,7 +417,7 @@ public class CatalogsTest {
     @AllureId("24782")
     @Owner("Soldatov")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
@@ -438,7 +438,7 @@ public class CatalogsTest {
     @AllureId("24805")
     @Owner("Soldatov")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("dicts"),
             @Tag("mdm"), @Tag("positive"), @Tag("platform"), @Tag("miss"), @Tag("defect")})
     @Component("Справочники")
@@ -1159,7 +1159,7 @@ public class CatalogsTest {
 
     @Test
     @AllureId("24701")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Нельзя создавать документы на проде для catalogs")
     @Owner("Gordienko")
     @Layer("api")
@@ -1180,6 +1180,20 @@ public class CatalogsTest {
 
     }
 
+    @Test
+    @AllureId("24673")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить данные текущего процесса публикации")
+    @Description("Проверить, что получаем данные текущего процесса публикации")
+    void getDataFromTheCurrentPublishingProcess() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE"));
+        Response response = CatalogSteps.getDataFromTheCurrentPublishingProcess(getDocumentValue("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем данные текущего процесса публикации",
+                expectedResponse, response);
+    }
 }
 
 

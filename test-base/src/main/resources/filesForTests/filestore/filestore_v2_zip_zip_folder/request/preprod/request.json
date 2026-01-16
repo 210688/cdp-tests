@@ -1,0 +1,10 @@
+{
+  "folderId": "e87eb6b3-a56f-472c-8130-614799fa579e",
+  "zipDestination": {
+    "splitArchive": true,
+    "zipFileDocEntityID": "string",
+    "zipFileDocTypeID": "string",
+    "zipFileFolderId": "string",
+    "zipFileNameWithoutExt": "string"
+  }
+}

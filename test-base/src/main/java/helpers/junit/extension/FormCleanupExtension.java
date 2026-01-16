@@ -1,4 +1,4 @@
-package helpers.junit;
+package helpers.junit.extension;
 
 import helpers.junit.annotations.CleanupDictionaryAfter;
 import org.junit.jupiter.api.extension.*;

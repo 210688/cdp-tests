@@ -3,7 +3,7 @@ package ru.mos.smart.cdp.api;
 import api.steps.cdp.ched.ChedSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.ched.DownloadAsyncRoot;
@@ -47,7 +47,7 @@ public class ChedTests {
     @AllureId("24683")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("positive"), @Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ched"), @Tag("onlyStageAndPreprod")})
     @DisplayName("Загрузить документ с типом \"UPLOAD\"")
     @Description("Проверить, что приходит загружаемый документ с типом \"UPLOAD\"")
@@ -91,7 +91,7 @@ public class ChedTests {
     @AllureId("24684")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("positive"), @Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ched"),
             @Tag("onlyStageAndPreprod")})
     @DisplayName("Запрос статусов загрузки с типом \"UPLOAD\"")
@@ -190,7 +190,7 @@ public class ChedTests {
 
     @Test
     @Comment("Нельзя создавать документы на проде по ched")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("24751")
     @Owner("Gordienko")
     @Layer("api")

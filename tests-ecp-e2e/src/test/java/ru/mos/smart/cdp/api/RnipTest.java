@@ -4,9 +4,10 @@ import api.steps.cdp.rnip.RnipSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import models.cdp.rnip.*;
 import models.cdp.rnip.chargeCreate.ResponseCharge;
 import models.cdp.rnip.rnipPayment.PaymentResponse;
@@ -21,9 +22,9 @@ import java.io.IOException;
 import static api.steps.cdp.rnip.RnipSteps.*;
 import static data.enums.ResponseFromServer.UNRECOGNIZED_TOKEN;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
-import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.*;
+import static utils.ErrorMessageApi.DELETE_DOCUMENT_SERVICE;
 import static utils.FileUtils.readStringFromFile;
 
 @Epic("OASI")
@@ -33,7 +34,7 @@ public class RnipTest {
     RnipSteps rnipSteps = new RnipSteps();
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("19888")
     @Owner("Soldatov")
     @Layer("api")
@@ -60,7 +61,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("20409")
     @Owner("Soldatov")
     @Layer("api")
@@ -135,7 +136,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25220")
     @Owner("Gordienko")
     @Layer("api")
@@ -149,7 +150,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25218")
     @Owner("Gordienko")
     @Layer("api")
@@ -161,13 +162,13 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Defect({"https://itpm.mos.ru/browse/CDP-1488"})
     @AllureId("25120")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"), @Tag("onlyStageAndPreprod"),
-    @Tag("defect")})
+            @Tag("defect")})
     @DisplayName("Получить все начисления")
     @Description("Проверить, что приходят все начисления")
     void getAllAccruals() throws IOException {
@@ -343,7 +344,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25122")
     @Owner("Gordienko")
     @Layer("api")
@@ -409,7 +410,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("На проде нельзя создавать новые квитанции. Здесь проверяется ещё тест 25210")
     @AllureId("25213")
     @Owner("Gordienko")
@@ -428,7 +429,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("На проде нельзя создавать новые начисления")
     @AllureId("25125")
     @Owner("Gordienko")
@@ -444,7 +445,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("На проде нельзя создавать новые платежи")
     @AllureId("25205")
     @Owner("Gordienko")
@@ -460,7 +461,7 @@ public class RnipTest {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("На проде нельзя формировать запросы в ИС РНИП")
     @AllureId("25123")
     @Owner("Gordienko")
@@ -571,6 +572,47 @@ public class RnipTest {
                 response,
                 "id",
                 getDocumentValue("RNIP_QUITTANCE_PAYER_IDENTIFIER"));
+    }
+
+    @Test
+    @AllureId("25227")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
+            @Tag("prod")})
+    @DisplayName("Обновить данные услуги")
+    @Description("Проверить, что обновляются данные услуги")
+    void updateServiceData() {
+        RnipService update = RnipSteps.updateServiceData("54742502-41b9-44eb-9eb0-df8af59360a2", SC_OK);
+        RnipSteps.checkThatDataIsComingToUpdateTheData(update, "54742502-41b9-44eb-9eb0-df8af59360a2",
+                "54742502-41b9-44eb-9eb0-df8af59360a2",
+                "2c49988d-8519-409c-b31a-0f14621c4069", "NZPR000007");
+        RnipService clear = RnipSteps.clearCatalogData("54742502-41b9-44eb-9eb0-df8af59360a2", SC_OK);
+        RnipSteps.checkThatDataIsComingToUpdateTheData(clear, "54742502-41b9-44eb-9eb0-df8af59360a2",
+                "54742502-41b9-44eb-9eb0-df8af59360a2",
+                "2c49988d-8519-409c-b31a-0f14621c4069", "NZPR000007");
+    }
+
+    @Test
+    @Comment("На проде нельзя создавать услуги для рнип")
+    @OnPreprodAndStageAndLcsOnly
+    @AllureId("25229")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать услугу")
+    @Description("Проверить, что создаётся услуга")
+    void createService() {
+        RnipService create = RnipSteps.createService(SC_OK);
+        RnipSteps.checkThatDataIsBeingReceivedToCreateTheService(create, "2c49988d-8519-409c-b31a-0f14621c4069",
+                "CREATED", "NZPR000007");
+        String eventId = create.getId();
+        RnipService documentDelete = RnipSteps.deleteDocumentOfTheSpecifiedTypeService(eventId, "SERVICE", SC_OK);
+        RnipSteps.checkThatDataIsBeingReceivedToDeleteTheService(documentDelete, "2c49988d-8519-409c-b31a-0f14621c4069",
+                "CREATED", "NZPR000007");
+        ErknmData errorMessage = RnipSteps.getServiceForService(eventId, SC_NOT_FOUND);
+        RnipSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeService(errorMessage, DELETE_DOCUMENT_SERVICE.content);
     }
 }
 

@@ -1,6 +1,6 @@
 package helpers.junit.annotations;
 
-import helpers.junit.RunTestOnUserFromVaultExtension;
+import helpers.junit.extension.RunTestOnUserFromVaultExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.lang.annotation.ElementType;

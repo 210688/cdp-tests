@@ -3,7 +3,7 @@ package ru.mos.smart.cdp.api;
 import api.steps.cdp.mqetpv.MqetpmvSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import models.cdp.etp.EtpData;
 import models.cdp.mqetpmv.MqetpmvModel;
@@ -26,7 +26,7 @@ public class MqetpmvTests {
 
     @Test
     @Comment("Отправка сообщения в очередь, отправка запрещена на продуктивной среде")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("19904")
     @Owner("Soldatov")
     @Layer("api")

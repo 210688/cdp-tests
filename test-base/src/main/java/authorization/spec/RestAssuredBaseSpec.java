@@ -1,4 +1,4 @@
-package authorization.spec.config;
+package authorization.spec;
 
 import helpers.filter.AllureRequestResponseFilter;
 import io.restassured.config.LogConfig;
