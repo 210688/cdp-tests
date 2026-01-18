@@ -8,6 +8,7 @@ import io.qameta.allure.Param;
 import io.qameta.allure.Step;
 import lombok.NonNull;
 import models.cdp.lcs.ObjectCreator;
+import utils.TimeoutProviderForDifferentEnvironments;
 
 import java.time.Duration;
 import java.util.Map;
@@ -100,7 +101,8 @@ public class CdpMainPage {
 
     @Step("Ввести в поле \"Найти задачу\" спец. символы")
     public CdpMainPage enterSpecialInTheFieldSymbols(String value) {
-        specialInTheFieldSymbols.setValue(value).pressEnter().shouldBe(visible);
+       // sleep(30000);
+        specialInTheFieldSymbols.setValue(value).pressEnter().shouldBe(visible, TimeoutProviderForDifferentEnvironments.longTimeout());
         specialInTheFieldSymbols.setValue(value).pressEnter();
 
         return this;
