@@ -14,8 +14,7 @@ import java.time.Duration;
 import java.util.Map;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
-import static com.codeborne.selenide.Condition.enabled;
-import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getEnvironment;
 import static io.qameta.allure.Allure.step;
@@ -101,8 +100,8 @@ public class CdpMainPage {
 
     @Step("Ввести в поле \"Найти задачу\" спец. символы")
     public CdpMainPage enterSpecialInTheFieldSymbols(String value) {
-       // sleep(30000);
-        specialInTheFieldSymbols.setValue(value).pressEnter().shouldBe(visible, TimeoutProviderForDifferentEnvironments.longTimeout());
+        specialInTheFieldSymbols.shouldBe(visible, TimeoutProviderForDifferentEnvironments.longTimeout());
+        specialInTheFieldSymbols.shouldBe(interactable, TimeoutProviderForDifferentEnvironments.defaultTimeout());
         specialInTheFieldSymbols.setValue(value).pressEnter();
 
         return this;
