@@ -44,7 +44,7 @@ public class SidebarPage {
         parentMenu
                 .sibling(0).$$("div.name")
                 .find(text(subMenuName.value()))
-                .shouldBe(visible)
+                .shouldBe(visible, defaultTimeout())
                 .click();
         return this;
     }
