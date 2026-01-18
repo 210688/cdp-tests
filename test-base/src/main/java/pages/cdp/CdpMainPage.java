@@ -100,12 +100,13 @@ public class CdpMainPage {
 
     @Step("Ввести в поле \"Найти задачу\" спец. символы")
     public CdpMainPage enterSpecialInTheFieldSymbols(String value) {
-        specialInTheFieldSymbols.shouldBe(visible, TimeoutProviderForDifferentEnvironments.longTimeout());
-        specialInTheFieldSymbols.shouldBe(interactable, TimeoutProviderForDifferentEnvironments.defaultTimeout());
-        specialInTheFieldSymbols.setValue(value).pressEnter();
-
+        specialInTheFieldSymbols
+                .shouldBe(visible, TimeoutProviderForDifferentEnvironments.longTimeout())
+                .shouldBe(interactable, TimeoutProviderForDifferentEnvironments.defaultTimeout())
+                .setValue(value).pressEnter();
         return this;
     }
+
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
     public CdpMainPage enterLatinLettersInTheFindTaskField(String value) {
         specialInTheFieldSymbols.shouldBe(visible, defaultTimeout())
