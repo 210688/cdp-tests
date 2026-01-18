@@ -21,6 +21,7 @@ import java.util.*;
 
 
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.spec.cdp_2.AuthorizationSpec.givenServiceUser;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -186,7 +187,7 @@ public class ConstructorFormSteps {
 
     public static Response getDownloadImage(int httpStatusCode) {
         return step("Скачать изображение", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenServiceUser()
                     .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "ea055f97-82f2-467d-a51c-0eca09aefa39")
                     .then()
                     .extract().response();

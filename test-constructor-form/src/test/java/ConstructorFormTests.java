@@ -20,6 +20,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import utils.FileDownloadManager;
+import utils.TestFileCreator;
 
 import java.io.File;
 import java.io.IOException;
@@ -359,5 +360,20 @@ public class ConstructorFormTests {
     void checkValidationSchemaChangeReportTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_CHANGE_REPORT", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
+    }
+
+    @Test
+    void testCreateFile() throws Exception {
+        File file = TestFileCreator.createFile(
+                "договор",
+                TestFileCreator.FileType.PDF,
+                5
+        );
+
+        System.out.println("Создан файл: " + file.getAbsolutePath());
+        System.out.println("Имя: " + file.getName());
+        System.out.println("Размер: " + (file.length() / (1024 * 1024)) + " MB");
+
+        file.delete();
     }
 }
