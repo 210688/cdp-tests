@@ -42,7 +42,7 @@ public class FilterService {
                                                    int httpStatusCode, String... additionalParamsJson) {
         step(format("Создание фильтра. ReportId=%s", reportId), () -> {
             try {
-                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithValue(reportId);
+                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithParams(reportId);
                 String template = readStringFromFile(getDocumentValueCF("MODEL_REPORT_SHABLON_FROM_FILTER"));
 
                 String filledJson = template

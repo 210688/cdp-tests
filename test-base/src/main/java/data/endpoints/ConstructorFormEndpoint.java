@@ -44,7 +44,6 @@ public enum ConstructorFormEndpoint {
     )),
 
 
-
     META_OBJECT_ENDPOINT(Map.of(
             STAGE, "app/cdpmain/repository/api/MetaObjects/",
             PREPROD, "app/cdpmain/repository/api/MetaObjects/",
@@ -391,6 +390,24 @@ public enum ConstructorFormEndpoint {
                     PROD, "app/cdpmain/navigator/#/home",
                     PREPRODCDPV2, "dictionaries/api/DictionaryModel/GetDictionaryAttributeDetailes?dictionaryId=%s",
                     PRODCDPV2, "dictionaries/api/DictionaryModel/GetDictionaryAttributeDetailes?dictionaryId=%s"
+            )),
+
+    CREATE_USER
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "subjects/api/Users/CreateUser",
+                    PRODCDPV2, "subjects/api/Users/CreateUser"
+            )),
+
+    GET_USER_BY_USER_NAME
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "subjects/api/Users/GetUserByUserName?userName=%s",
+                    PRODCDPV2, "subjects/api/Users/GetUserByUserName?userName=%s"
             ));
 
     private final Map<Environment, String> urlsByEnv;
@@ -416,19 +433,5 @@ public enum ConstructorFormEndpoint {
      */
     public String getUrlWithParams(Object... params) {
         return String.format(getUrl(), params); //TODO заменить все вызовы на новый метод в рефакторинг
-    }
-
-    /**
-     * Возвращает URL с подстановкой параметра
-     */
-    public String getUrlWithValue(String value) {
-        return String.format(getUrl(), value);
-    }
-
-    /**
-     * Возвращает URL с подстановкой двух параметров
-     */
-    public String getUrlTwoWithValue(String pivotInstanceGuid, String targetRow) {
-        return String.format(getUrl(), pivotInstanceGuid, targetRow);
     }
 }

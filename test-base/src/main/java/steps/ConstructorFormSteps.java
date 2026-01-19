@@ -50,7 +50,7 @@ public class ConstructorFormSteps {
     public static UserInfoByUserId getUserInfoById(String userIdentificator) {
         return step("Получить данные о пользователе по идентификатору", () -> {
             Response response = givenServiceUserCdpV2()
-                    .get(USER_INFO_BY_ID.getUrlWithValue(userIdentificator))
+                    .get(USER_INFO_BY_ID.getUrlWithParams(userIdentificator))
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
@@ -85,7 +85,7 @@ public class ConstructorFormSteps {
     public static void addButtonAndElementsToForm(String formId, String code, String objectVersion, int httpStatusCode) {
         step("Добавить кнопку и отчет", () -> {
             try {
-                String formModelUrl = FORM_MODEL_ENDPOINT.getUrlWithValue(formId);
+                String formModelUrl = FORM_MODEL_ENDPOINT.getUrlWithParams(formId);
                 String template = readStringFromFile(getDocumentValueCF("ADD_FORM_BUTTON_DOCUMENT"));
                 String filledJson = template
                         .replace("{{formId}}", formId)
@@ -115,7 +115,7 @@ public class ConstructorFormSteps {
     public static Response addConnectionAndSaveDictionary(String dictId, String code, int httpStatusCode) {
         return step("Добавить соединение и сохранить справочник", () -> {
             try {
-                String url = SAVE_OBJECT_ENDPOINT.getUrlWithValue(dictId);
+                String url = SAVE_OBJECT_ENDPOINT.getUrlWithParams(dictId);
                 String template = readStringFromFile(getDocumentValueCF("CONNECTION_RESPONSE"));
                 String filledJson = template
                         .replace("{{code}}", code)
@@ -139,7 +139,7 @@ public class ConstructorFormSteps {
     public static void saveModelFormAddFromDictionaryAndReport(String formId, String dictId, String reportId, String objectVersion, int httpStatusCode) {
         step("Сохранить изменение модели с добавленным справочником и отчетом ", () -> {
             try {
-                String url = ADD_SOURCE_TO_FORM.getUrlWithValue(formId);
+                String url = ADD_SOURCE_TO_FORM.getUrlWithParams(formId);
                 String template = readStringFromFile(getDocumentValueCF("MODEL_FORM_ADD_SOURCE"));
                 String filledJson = template
                         .replace("{{dictId}}", dictId)
@@ -165,7 +165,7 @@ public class ConstructorFormSteps {
     public static Response getUserRoles(String userId, int httpStatusCode) {
         return step("Получить список групп доступа у пользователя", () -> {
             Response response = givenServiceUserCdpV2()
-                    .get(GET_ROLES_FOR_USER_ENDPOINT.getUrlWithValue(userId))
+                    .get(GET_ROLES_FOR_USER_ENDPOINT.getUrlWithParams(userId))
                     .then()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -237,7 +237,7 @@ public class ConstructorFormSteps {
     public static void deleteAllAccessToObject(String formId, int httpStatusCode) {
         step("Удалить все права доступа объекта репозитория.", () -> {
             Response response = givenServiceUserCdpV2()
-                    .delete(DELETE_ALL_PERMISSIONS_SUBJECT.getUrlWithValue(formId))
+                    .delete(DELETE_ALL_PERMISSIONS_SUBJECT.getUrlWithParams(formId))
                     .then()
                     .extract().response();
 
@@ -297,7 +297,7 @@ public class ConstructorFormSteps {
 
     public static ServerModelResponse getListObjectForm(String formId, int httpStatusCode) {
         return step("Получить список добавленных объектов на форму", () -> {
-            String url = GEt_OBJECT_ID_ENDPOINT.getUrlWithValue(formId);
+            String url = GEt_OBJECT_ID_ENDPOINT.getUrlWithParams(formId);
             Response response = givenServiceUserCdpV2()
                     .get(url)
                     .then()
@@ -323,7 +323,7 @@ public class ConstructorFormSteps {
 
 
     public static Response addFillFact(List<ColumnData> payload, String indicatorId, int httpStatusCode) {
-        String url = CHANGES_CELLS.getUrlWithValue(indicatorId);
+        String url = CHANGES_CELLS.getUrlWithParams(indicatorId);
         return step("Отправить запрос на заполнение ячеек", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
@@ -337,7 +337,7 @@ public class ConstructorFormSteps {
     }
 
     public static FileUploadResult loadFileInStorage(String storage, File fileToUpload, int httpStatusCode) {
-        String url = LOAD_FILE_IN_STORAGE_TYPE_ENDPOINT.getUrlWithValue(storage) + fileToUpload.getName();
+        String url = LOAD_FILE_IN_STORAGE_TYPE_ENDPOINT.getUrlWithParams(storage) + fileToUpload.getName();
 
         return step("Загрузить файл в хранилище", () -> {
             Response response = givenServiceUserCdpV2()
@@ -353,7 +353,7 @@ public class ConstructorFormSteps {
     }
 
     public static Response getFileFromStorage(String fileId, int httpStatusCode) {
-        String url = FILES_STORAGE_ENDPOINT.getUrlWithValue(fileId);
+        String url = FILES_STORAGE_ENDPOINT.getUrlWithParams(fileId);
         return step("Получить файл из хранилище", () -> {
             Response response = givenServiceUserCdpV2()
                     .get(url)
@@ -367,7 +367,7 @@ public class ConstructorFormSteps {
 
     public static void removeFileInStorage(String fileId, int expectedHttpStatusCode) {
         step("Удалить созданный файл в хранилище", () -> {
-            String url = FILES_STORAGE_ENDPOINT.getUrlWithValue(fileId);
+            String url = FILES_STORAGE_ENDPOINT.getUrlWithParams(fileId);
             Response response = givenServiceUserCdpV2()
                     .delete(url)
                     .then()
@@ -390,7 +390,7 @@ public class ConstructorFormSteps {
     public static Response returnDictionaryNumbering(String dictId, String column, int httpStatusCode) {
         return step(format("Возвращение / Скрытие нумерации в справочнике=%s", dictId), () -> {
             try {
-                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithValue(dictId);
+                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithParams(dictId);
                 String template = readStringFromFile(getDocumentValueCF("NUMBERING"));
 
                 String filledJson = template
@@ -417,7 +417,7 @@ public class ConstructorFormSteps {
 
     public static Response cutRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
         return step("Вырезать строку из справочника", () -> {
-            String url = CUT_ROWS_IN_DICTIONARY_ENDPOINT.getUrlWithValue(pivotInstanceId);
+            String url = CUT_ROWS_IN_DICTIONARY_ENDPOINT.getUrlWithParams(pivotInstanceId);
             Response response = givenServiceUserCdpV2()
                     .body(requestBody)
                     .post(url)
@@ -428,9 +428,9 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response deleteRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
-        return step("Удалить строку из справочника", () -> {
-            String url = DELETE_ROWS_IN_DICTIONARY.getUrlWithValue(pivotInstanceId);
+    public static void deleteRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
+        step("Удалить строку из справочника", () -> {
+            String url = DELETE_ROWS_IN_DICTIONARY.getUrlWithParams(pivotInstanceId);
             Response response = givenServiceUserCdpV2()
                     .body(requestBody)
                     .post(url)
@@ -443,7 +443,7 @@ public class ConstructorFormSteps {
 
     public static void copyDictionaryRows(String pivotInstanceId, int[] rowsBody, int expectedHttpStatusCode) {
         step("Скопировать строку  из таблицы", () -> {
-            String url = COPY_ROWS_FROM_DICTIONARY.getUrlWithValue(pivotInstanceId);
+            String url = COPY_ROWS_FROM_DICTIONARY.getUrlWithParams(pivotInstanceId);
             Response response = givenServiceUserCdpV2()
                     .body(rowsBody)
                     .post(url)
@@ -455,7 +455,7 @@ public class ConstructorFormSteps {
 
     public static void pasteDictionaryRows(String pivotInstanceId, int rowsBody, int expectedHttpStatusCode) {
         step(String.format("Вставить скопированные строки с позиции %s", (rowsBody)), () -> {
-            String url = PASTE_ROWS_FROM_DICTIONARY.getUrlTwoWithValue(pivotInstanceId, String.valueOf(rowsBody));
+            String url = PASTE_ROWS_FROM_DICTIONARY.getUrlWithParams(pivotInstanceId, String.valueOf(rowsBody));
             Response response = givenServiceUserCdpV2()
                     .body(rowsBody)
                     .post(url)
@@ -467,7 +467,7 @@ public class ConstructorFormSteps {
 
     public static void pasteRowsInDictionaryBuck(String pivotInstanceId, int[] rowsBody, int expectedHttpStatusCode) {
         step(String.format("Вставить скопированные строки с позиции %s", Arrays.toString(rowsBody)), () -> {
-            String url = PASTE_ROWS_FROM_DICTIONARY.getUrlTwoWithValue(pivotInstanceId, Arrays.toString(rowsBody));
+            String url = PASTE_ROWS_FROM_DICTIONARY.getUrlWithParams(pivotInstanceId, Arrays.toString(rowsBody));
             Response response = givenServiceUserCdpV2()
                     .body(rowsBody)
                     .post(url)
@@ -492,7 +492,7 @@ public class ConstructorFormSteps {
 
     public static void subscribeRowsInDictionary(String pivotInstanceId, int[] rowsBody, int expectedHttpStatusCode) {
         step(String.format("Вставить скопированные строки с позиции %s", Arrays.toString(rowsBody)), () -> {
-            String url = SUBSCRIBE_ROWS_FROM_DICTIONARY.getUrlTwoWithValue(pivotInstanceId, Arrays.toString(rowsBody));
+            String url = SUBSCRIBE_ROWS_FROM_DICTIONARY.getUrlWithParams(pivotInstanceId, Arrays.toString(rowsBody));
 
             Map<String, int[]> requestBody = new HashMap<>();
             requestBody.put("rows", rowsBody);
@@ -508,7 +508,7 @@ public class ConstructorFormSteps {
     }
 
     public static PivotInstanceDataDto writeFileToCell(String pivotId, Object payload, int httpStatusCode) {
-        String url = CHANGES_CELLS.getUrlWithValue(pivotId);
+        String url = CHANGES_CELLS.getUrlWithParams(pivotId);
         return step("Отправить запрос на запись ссылки на файл в ячейку", () -> {
             Response response = givenServiceUserCdpV2()
                     .body(payload)
@@ -523,7 +523,7 @@ public class ConstructorFormSteps {
 
     public static SourceResponse saveModelFormGetObjectVersionId(String formId, SourceResponse objectVersion, int httpStatusCode) {
         return step("Сохранить модель для получения 'objectVersion'", () -> {
-            String url = SAVE_OBJECT_MODEL_FORM.getUrlWithValue(formId);
+            String url = SAVE_OBJECT_MODEL_FORM.getUrlWithParams(formId);
             Response response = givenServiceUserCdpV2()
                     .body(objectVersion)
                     .post(url)
@@ -553,7 +553,7 @@ public class ConstructorFormSteps {
 
     public static void filterApplication(String reportId, ApplyFilterResponse applyFilterResponse, int httpStatusCode) {
         step("Применить фильтр", () -> {
-            String url = GET_INSTANCE_ID_ENDPOINT.getUrlWithValue(reportId);
+            String url = GET_INSTANCE_ID_ENDPOINT.getUrlWithParams(reportId);
             Response response = givenServiceUserCdpV2()
                     .body(applyFilterResponse)
                     .post(url)
@@ -566,7 +566,7 @@ public class ConstructorFormSteps {
 
     public static Response requestFilters(String reportId, int httpStatusCode) {
         return step("Запрос фильтра", () -> {
-            String url = GET_PARAMETRS.getUrlWithValue(reportId);
+            String url = GET_PARAMETRS.getUrlWithParams(reportId);
             Response response = givenServiceUserCdpV2()
                     .get(url)
                     .then()
@@ -579,7 +579,7 @@ public class ConstructorFormSteps {
 
     public static Response getModelDictionary(String dictionaryId, DictModelItem[] modelAttributes, int httpStatusCode) {
         return step(format("Получить модель тестовго справочника %s", dictionaryId), () -> {
-            String url = GET_DICTIONARY_MODEL.getUrlWithValue(dictionaryId);
+            String url = GET_DICTIONARY_MODEL.getUrlWithParams(dictionaryId);
             Response response = givenServiceUserCdpV2()
                     .body(modelAttributes)
                     .post(url)

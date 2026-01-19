@@ -30,7 +30,7 @@ public abstract class BaseSteps {
     }
 
     public static void closeInstance(String instanceId, int httpStatusCode) {
-        String url = CLOSE_INSTANCE_ENDPOINT.getUrlWithValue(instanceId);
+        String url = CLOSE_INSTANCE_ENDPOINT.getUrlWithParams(instanceId);
         step("Закрытие инстанса: " + instanceId, () -> {
             postWithCheck(url, httpStatusCode);
         });
