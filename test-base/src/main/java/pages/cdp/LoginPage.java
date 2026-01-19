@@ -52,7 +52,8 @@ public class LoginPage {
             passwordField = $("#password"),
             loginButton = $("#bind"),
             theErrorMessage = $(".blockquote-danger"),
-            systemHeaderSudir = $(".system-header__desc"),
+            systemHeaderSudir = $(".system-name"),
+            systemHeaderLoginMethods = $(".system-header__desc"),
             systemHeader = $(".login-page__title"),
             gosSudir = $(byText("Войти как госслужащий")),
             logoutButton = $(".fa-sign-out"),
@@ -76,9 +77,15 @@ public class LoginPage {
         return this;
     }
 
+    @Step("Проверить сообщение на странице авторизации другие способы входа")
+    public static void checkTheMessageOnTheLoginPageForOtherLoginMethods() {
+        systemHeaderLoginMethods.shouldHave(text("Единая Цифровая Платформа SMART"));
+        submitButtonSudir.shouldHave(text("Войти"));
+    }
+
     @Step("Проверить сообщение на странице авторизации войти как госслужащий")
     public static void checkLoginPageGosSudir() {
-        systemHeaderSudir.shouldHave(text("Единая Цифровая Платформа SMART (Тест)"));
+        systemHeaderSudir.shouldHave(text("Единая система доступа"));
         submitButtonSudir.shouldHave(text("Войти"));
     }
 
@@ -242,14 +249,15 @@ public class LoginPage {
         return this;
     }
 
-    public static void mainAuthInSudirGoss(String login, String password) {
-        step("Авторизоваться как государственный служащий: ", () -> {
+    public LoginPage logInUsingOtherLoginMethods(String login, String password) {
+        step("Авторизоваться через другие способы входа: ", () -> {
             loginGosSudir();
             checkLoginPageGosSudir();
             enterLoginSudir(login);
             enterPassword(password);
             clickEnterSudir();
         });
+        return this;
     }
 
     public LoginPage mainAuthSudirWithoutPassword(String login) {

@@ -8,13 +8,13 @@ import io.qameta.allure.Param;
 import io.qameta.allure.Step;
 import lombok.NonNull;
 import models.cdp.lcs.ObjectCreator;
+import utils.TimeoutProviderForDifferentEnvironments;
 
 import java.time.Duration;
 import java.util.Map;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
-import static com.codeborne.selenide.Condition.enabled;
-import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getEnvironment;
 import static io.qameta.allure.Allure.step;
@@ -100,11 +100,13 @@ public class CdpMainPage {
 
     @Step("Ввести в поле \"Найти задачу\" спец. символы")
     public CdpMainPage enterSpecialInTheFieldSymbols(String value) {
-        specialInTheFieldSymbols.setValue(value).pressEnter().shouldBe(visible, longTimeout());
-        specialInTheFieldSymbols.setValue(value).pressEnter();
-
+        specialInTheFieldSymbols
+                .shouldBe(visible, TimeoutProviderForDifferentEnvironments.longTimeout())
+                .shouldBe(interactable, TimeoutProviderForDifferentEnvironments.defaultTimeout())
+                .setValue(value).pressEnter();
         return this;
     }
+
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
     public CdpMainPage enterLatinLettersInTheFindTaskField(String value) {
         specialInTheFieldSymbols.shouldBe(visible, defaultTimeout())

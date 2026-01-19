@@ -65,7 +65,7 @@ public class MainPage {
 
     @Step("Проверить загрузку главной страницы")
     public MainPage waitForFormMainPage() {
-        blockNews.should(visible, defaultTimeout()).shouldHave(text("Новости"));
+        blockNews.should(visible, uiTimeout()).shouldHave(text("Новости"));
         attachScreenshot("Главная страница");
         return this;
     }
