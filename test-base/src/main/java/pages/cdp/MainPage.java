@@ -331,7 +331,7 @@ public class MainPage {
     }
     @Step("Проверить загрузку блока с названием \"Наименование\"")
     public void checkTheLoadingOfTheBlockNamedName() {
-        blockNamedName.shouldHave(Condition.text("Наименование")).shouldBe(visible, defaultTimeout());
+        blockNamedName.shouldHave(Condition.text("Наименование")).shouldBe(visible, uiTimeout());
     }
 
     @Step("Проверить загрузку блока с названием \"2\"")

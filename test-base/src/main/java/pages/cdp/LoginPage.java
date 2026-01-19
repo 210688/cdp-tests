@@ -78,7 +78,7 @@ public class LoginPage {
 
     @Step("Проверить сообщение на странице авторизации войти как госслужащий")
     public static void checkLoginPageGosSudir() {
-        systemHeaderSudir.shouldHave(text("Единая Цифровая Платформа SMART"));
+        systemHeaderSudir.shouldHave(text("Единая Цифровая Платформа SMART (Тест)"));
         submitButtonSudir.shouldHave(text("Войти"));
     }
 

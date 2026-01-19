@@ -2,6 +2,7 @@ package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.fileStore.FileStoreSteps;
 import com.fasterxml.jackson.databind.JsonNode;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -857,6 +858,30 @@ public class FileStoreTest {
         FileStoreSteps.deleteOneFilesEp(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_OK);
         ErknmData errorMessage = FileStoreSteps.checkOneFilesEps(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_NOT_FOUND);
         FileStoreSteps.checkThatTheFileDoesNotHaveTheSpecifiedSignature(errorMessage, getDocumentValue("DELETE_SIGN_FILE"));
+    }
+
+    @Test
+    @AllureId("24332")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Запустить процесс архивирования файлов папки")
+    @Description("Проверить, что запустился процесс архивирования файлов папки")
+    void startTheProcessOfArchivingFolderFiles() {
+        Response response = FileStoreSteps.startTheProcessOfArchivingFolderFiles("AUTOTEST", SC_OK);
+        FileStoreSteps.checkThatTheProcessOfArchivingTheFolderFilesHasStarted(response);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2282")
+    @AllureId("24071")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить информацию о запущенном процессе архивирования")
+    @Description("Проверить, что получаем информацию о запущенном процессе архивирования")
+    void getInformationAboutTheRunningArchivingProcess() {
+        FileStoreSteps.getInformationAboutTheRunningArchivingProcess("OASI", "1", SC_NOT_FOUND);
     }
 }
 

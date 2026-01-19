@@ -3,7 +3,7 @@ package ru.mos.smart.cdp.jdbc;
 import api.steps.cdp.jdbc.CdpanalyticsSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.*;
 
@@ -14,7 +14,7 @@ public class CdpanalyticsTests {
 
     @Test
     @Comment("Нужно добавить учётки на сервер")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("20676")
     @Owner("Gordienko")
     @Layer("api")

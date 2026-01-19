@@ -211,7 +211,7 @@ public class DocumentValueProvider {
         stageValues.put("ETP_CRUD_UPDATE_ID_REQUEST_CHANGE", "filesForTests/etp/etp_crud_update/request_change/stage/request.json");
         stageValues.put("ETP_CRUD_UPDATE_ID_RESPONSE_CHANGE", "filesForTests/etp/etp_crud_update/response_change/stage/response.json");
         stageValues.put("USERPROFILE_CRUD_UPDATE_ID_REQUEST", "filesForTests/userprofile/crud_update_id/request/stage/request.json");
-        stageValues.put("USERPROFILE_CRUD_UPDATE_ID", "8ea8ae20-e02e-4787-9819-c773f8b29f3d");
+        stageValues.put("USERPROFILE_CRUD_UPDATE_ID", "b7c5b96e-0406-421b-8d53-91e5d30a0e28");
         stageValues.put("USERPROFILE_CRUD_UPDATE_ID_RESPONSE", "filesForTests/userprofile/crud_update_id/response/stage/response.json");
         stageValues.put("USERPROFILE_CRUD_UPDATE_ID_REQUEST_CODE", "filesForTests/userprofile/crud_update_id/request_code/stage/request.json");
         stageValues.put("USERPROFILE_CRUD_UPDATE_ID_RESPONSE_CODE", "filesForTests/userprofile/crud_update_id/response_code/stage/response.json");
@@ -586,9 +586,21 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "c99b4709-5390-4796-a4b9-3c36778d51e7");
         stageValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/stage/response.json");
+        stageValues.put("FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC_REQUEST", "filesForTests/filestore/filestore_v2_zip_zip_folder/request/stage/request.json");
+        stageValues.put("CATALOGS_ODOPM_STATUS_CODE", "337");
+        stageValues.put("CATALOGS_ODOPM_STATUS_SOURCE_CODE", "MKA");
+        stageValues.put("CATALOGS_ODOPM_ODGECT_ID", "6eb4872e-7fd2-48d0-869a-1bb369531cd3");
+        stageValues.put("CATALOGS_ODOPM_RESPONSE", "");
+        stageValues.put("CATALOGS_ODOPM_MESSAGE_RESPONSE", "filesForTests/catalogs/catalogs_odopm_response/stage/response.json");
         stageValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
         stageValues.put("RNIP_SERVICE_CREATE_REQUEST", "filesForTests/rnip/rnip_service_create/request.json");
         stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
+        stageValues.put("CATALOGS_NOEMPTY_EHD_ID", "8028b136-e422-4bc8-937f-e11403a1d6f1");
+        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "4afa29e6-1941-477e-b0d8-b9b0799362fe");
+        stageValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
+        stageValues.put("CATALOGS_NOEMPTY_ID", "63fd7283-9312-4aba-8469-99733af0cbbc");
+        stageValues.put("CATALOGS_LOG_DOC", "75a19366-8eef-419b-8114-aeaa48ca8f5f");
+        stageValues.put("ETP_CRUD_FIND_SERVICE", "065303");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1156,6 +1168,11 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "b04de2b3-3a29-49f0-9c8b-3031e941a9bd");
         preProdValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/preprod/response.json");
+        preProdValues.put("FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC_REQUEST", "filesForTests/filestore/filestore_v2_zip_zip_folder/request/preprod/request.json");
+        preProdValues.put("CATALOGS_ODOPM_STATUS_CODE", "340");
+        preProdValues.put("CATALOGS_ODOPM_STATUS_SOURCE_CODE", "MKA");
+        preProdValues.put("CATALOGS_ODOPM_ODGECT_ID", "20a5705f-588a-4bde-aca3-11cd8ce58465");
+        preProdValues.put("CATALOGS_ODOPM_MESSAGE_RESPONSE", "filesForTests/catalogs/catalogs_odopm_response/preprod/response.json");
         preProdValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
         preProdValues.put("RNIP_SERVICE_CREATE_REQUEST", "filesForTests/rnip/rnip_service_create/request.json");
         preProdValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
@@ -1671,6 +1688,11 @@ public class DocumentValueProvider {
         prodValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "03eec17b-177d-4143-befb-cd218a7f48e5");
         prodValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/prod/response.json");
+        prodValues.put("FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC_REQUEST", "filesForTests/filestore/filestore_v2_zip_zip_folder/request/prod/request.json");
+        prodValues.put("CATALOGS_ODOPM_STATUS_CODE", "116945");
+        prodValues.put("CATALOGS_ODOPM_STATUS_SOURCE_CODE", "UGD_EHD");
+        prodValues.put("CATALOGS_ODOPM_ODGECT_ID", "07ef7052-9345-455b-bc1a-be94fa1801a9");
+        prodValues.put("CATALOGS_ODOPM_MESSAGE_RESPONSE", "filesForTests/catalogs/catalogs_odopm_response/prod/response.json");
         prodValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
         prodValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         documentValuesMap.put("STAGE", stageValues);

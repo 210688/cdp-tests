@@ -2,8 +2,9 @@ package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.etp.EtpSteps;
 import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
@@ -45,7 +46,7 @@ public class EtpTests {
     }
     @Test
     @Comment("Отправка статуса ПГУ отправка post запроса, запрещено на продуктивной среде")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("20951")
     @Owner("Soldatov")
     @Layer("api")
@@ -81,10 +82,12 @@ public class EtpTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2284")
     @AllureId("24244")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive")})
+    @Tags({@Tag("etp"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"), @Tag("positive"),
+    @Tag("defect")})
     @DisplayName("Частично обновить документ типа \"STATUS-FOR-PGU-V61\" методом Patch")
     @Description("Проверить, что частично обновляется документ типа \"STATUS-FOR-PGU-V61\" методом Patch с" +
             " изменённым значением ResponseDate \"2024-03-27T03:23:21.213\"")
@@ -272,7 +275,7 @@ public class EtpTests {
 
     @Test
     @Comment("Нельзя создвать документы на проде для etp")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("24079")
     @Owner("Gordienko")
     @Layer("api")

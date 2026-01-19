@@ -1,6 +1,6 @@
 package helpers.junit.annotations;
 
-import helpers.junit.DefectExtension;
+import helpers.junit.extension.DefectExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.lang.annotation.ElementType;

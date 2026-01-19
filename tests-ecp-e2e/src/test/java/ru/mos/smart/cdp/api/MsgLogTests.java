@@ -3,7 +3,7 @@ package ru.mos.smart.cdp.api;
 import api.steps.cdp.msglog.MsgLogSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.msglog.MsgLogMessageRoot;
@@ -55,7 +55,7 @@ public class MsgLogTests {
 
     @Test
     @Comment("На проде нельзя создвать события в MSGLOG")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25345")
     @Owner("Gordienko")
     @Layer("api")
