@@ -322,7 +322,7 @@ public class UserPage {
 
     @Step("Нажать на кнопку \"Сгенерировать пароль\"")
     public UserPage clickOnTheGeneratePasswordButton() {
-        generatePasswordButton.should(visible, Duration.ofSeconds(120)).click();
+        generatePasswordButton.should(visible, longestTimeout()).click();
         return this;
     }
 

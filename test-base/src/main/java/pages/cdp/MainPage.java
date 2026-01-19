@@ -216,7 +216,7 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Закрыть\"")
     public MainPage clickTheCloseButton() {
-        closeButton.click();
+        closeButton.shouldBe(visible, defaultTimeout()).click();
 
         return this;
     }
