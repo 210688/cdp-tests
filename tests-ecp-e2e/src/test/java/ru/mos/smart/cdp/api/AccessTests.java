@@ -60,12 +60,7 @@ public class AccessTests {
     @Description("Проверить, что в ответе не находит пользователя с логином \"test_generate\"")
     void getListOfUsersToGrantAccessRightsWithNonExistentFullName() {
         UserProfileItem[] userProfiles = getListOfUsersToGrantAccessRightsWithNonExistentFullNames("Тестовая!", SC_OK);
-        checkUserInList(userProfiles,
-                "test_generate",
-                "897AS@krlb.ru",
-                "Кронверк Лаб",
-                "Тестовая для автотестов генерации пароля");
-        assertAll();
+        checkEmptyArrayFromServer(userProfiles);
     }
 
     @Test
