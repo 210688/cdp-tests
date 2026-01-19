@@ -58,6 +58,7 @@ public enum CatalogsEndpoint {
     CATALOGS_DATA_BUFF_PROCESS_MODEL("catalogs/databuff/processModel/"),
     CATALOGS_DATA_BUFF_CATALOG_COUNT("catalogs/databuff/catalogCount/"),
     CATALOGS_ODOPM_STATUS("catalogs/odopm/status/"),
+    CATALOGS_ODOPM_MESSAGE("catalogs/odopm/message/"),
     CATALOGS_DATA_CATALOG_DATA("catalogs/data/catalogData/"),
     CATALOGS_DATA_CATALOG_COUNTS("catalogs/data/catalog/counts/"),
     CATALOGS_DATA_BUFF_PUBLISH("catalogs/databuff/publishProcesses/"),
