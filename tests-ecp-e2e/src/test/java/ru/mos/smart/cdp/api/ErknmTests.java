@@ -3,7 +3,7 @@ package ru.mos.smart.cdp.api;
 import api.steps.cdp.erknm.ErknmApiSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
@@ -32,7 +32,7 @@ public class ErknmTests {
 
     @Test
     @Comment("Создание паспорта проверки, запрещены любые действия с созданием на продуктивной среде")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("20659")
     @Owner("Soldatov")
     @Layer("api")
@@ -122,7 +122,7 @@ public class ErknmTests {
 
     @Test
     @Comment("На проде нельзя создвать документы для ERKNM")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("23838")
     @Owner("Gordienko")
     @Layer("api")

@@ -20,7 +20,7 @@ public class FeedbackTests extends CdpTestBase {
     @AllureId("17114")
     @Owner("Gordienko")
     @Component("FEEDBACK")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("onlyStageAndPreprod"), @Tag("feedback"), @Tag("platform")})
     @DisplayName("Возможность инициировать обращение в техническую поддержку.")
     @Description("Проверить, что отправляется письмо в тех поддержку")

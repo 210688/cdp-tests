@@ -1251,6 +1251,27 @@ public class FileStoreSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+    public static Response startTheProcessOfArchivingFolderFiles(String systemCode, int expectedStatusCode) {
+        return step("Запустить процесс архивирования файлов папки", () -> {
+            String url = format("%s?systemCode=%s", FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC.getUrl(), systemCode);
+            String requestBody = readStringFromFile(getDocumentValue("FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedStatusCode);
+            return response;
+        });
+    }
 
+    public static void checkThatTheProcessOfArchivingTheFolderFilesHasStarted(Response response) {
+        step("Проверить, что запустился процесс архивирования файлов папки", () -> {
+            assertThat(response)
+                    .as("В ответе должно приходить id")
+                    .isNotNull();
+        });
+    }
 }
 

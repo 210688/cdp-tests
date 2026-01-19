@@ -5,7 +5,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
@@ -77,7 +77,7 @@ public class MdmTests {
     @AllureId("24447")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"), @Tag("access"), @Tag("platform")})
     @DisplayName("Сохранить и удалить элемент по коду")
     @Description("Проверить, что происходит сохранение и удаление элемента по коду")
@@ -1037,7 +1037,7 @@ public class MdmTests {
 
     @Test
     @AllureId("23979")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("На проде нелязя создавать справояники для улиц в bti")
     @Owner("Gordienko")
     @Layer("api")

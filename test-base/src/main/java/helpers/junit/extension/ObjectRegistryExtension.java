@@ -1,4 +1,4 @@
-package helpers.junit;
+package helpers.junit.extension;
 
 import api.steps.constructor_form.FormRegistry;
 import api.steps.constructor_form.ObjectSteps;
@@ -13,7 +13,6 @@ import org.junit.jupiter.api.extension.ParameterResolver;
 
 import java.util.List;
 
-import static api.steps.constructor_form.ObjectSteps.*;
 import static io.qameta.allure.Allure.step;
 
 public class ObjectRegistryExtension implements AfterEachCallback, ParameterResolver {

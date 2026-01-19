@@ -2,7 +2,7 @@ package ru.mos.smart.cdp.ui;
 
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import helpers.junit.annotations.UserParameter;
 import io.qameta.allure.*;
 import models.cdp.profileUser.UserData;
@@ -36,7 +36,7 @@ public class RegistrationTest extends CdpTestBase {
 
     @Test
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("20518")
     @Owner("Soldatov")
     @Layer("ui")
@@ -65,7 +65,7 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22593")
     @Owner("Soldatov")
@@ -91,7 +91,7 @@ public class RegistrationTest extends CdpTestBase {
 
     @Test
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("21172")
     @Owner("Soldatov")
     @Layer("ui")
@@ -115,7 +115,7 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22591")
     @Owner("Soldatov")
@@ -144,7 +144,7 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22592")
     @Owner("Soldatov")
@@ -169,7 +169,7 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("21545")
     @Owner("Soldatov")
@@ -194,7 +194,7 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("21520")
     @Owner("Soldatov")
@@ -221,7 +221,7 @@ public class RegistrationTest extends CdpTestBase {
 
     @Test
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("21148")
     @Owner("Soldatov")
     @Layer("ui")
@@ -245,7 +245,7 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22059")
     @Owner("Soldatov")
@@ -272,7 +272,7 @@ public class RegistrationTest extends CdpTestBase {
 
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22060")
     @Owner("Soldatov")
@@ -298,7 +298,7 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("21546")
     @Owner("Soldatov")
@@ -324,7 +324,7 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @AllureId("22208")
     @Owner("Soldatov")

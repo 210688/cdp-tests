@@ -4,7 +4,7 @@ import api.steps.cdp.bpm.BpmApiSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.filestore.FilestoreData;
@@ -14,13 +14,11 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.util.List;
 
 import static api.steps.cdp.bpm.BpmApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
-import static org.junit.jupiter.api.Assertions.*;
 import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.FileUtils.readStringFromFile;
 
@@ -51,7 +49,7 @@ public class BpmTests {
     @Comment("На проде нельзя брать задачи в работу")
     @AllureId("23915")
     @Owner("Gordienko")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("onlyStageAndPreprod"), @Tag("cdp"),
             @Tag("platform")})

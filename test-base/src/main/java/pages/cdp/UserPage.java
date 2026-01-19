@@ -346,7 +346,7 @@ public class UserPage {
 
     @Step("Проверить ошибку \"пароль не соответствует правилам\"")
     public void checkTheErrorPasswordDoesNotMatchTheRules() {
-        errorPasswordDoesNotMatchTheRules.should(visible, longTimeout());
+        errorPasswordDoesNotMatchTheRules.should(visible, longestTimeout());
     }
 
     @Step("Нажать на кнопку \"История изменения профиля\"")

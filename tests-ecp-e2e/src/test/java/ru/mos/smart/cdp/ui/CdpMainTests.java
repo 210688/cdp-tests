@@ -4,7 +4,7 @@ import com.codeborne.selenide.FileDownloadMode;
 import data.enums.HeaderTableCdp;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import helpers.junit.annotations.UserParameter;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
@@ -87,7 +87,7 @@ public class CdpMainTests extends CdpTestBase {
 
     @Test
     @Comment("Создание любых документов, справочников запрещено на продуктивной среде")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("21488")
     @Owner("Soldatov")
     @Layer("ui")

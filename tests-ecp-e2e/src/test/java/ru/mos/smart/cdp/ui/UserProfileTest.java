@@ -61,7 +61,7 @@ public class UserProfileTest extends CdpTestBase {
     @UserParameter(58)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("ldap"), @Tag("userprofile"), @Tag("onlyStageAndPreprod"),
             @Tag("platform"), @Tag("flaky")})
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @DisplayName("Переместить пользователя в другую организацию через редактирование")
     @Description("Проверить, что происходит осуществление перевода пользователя в другую организацию, " +
             "новая организация отображается в карточке пользователя")
@@ -204,7 +204,7 @@ public class UserProfileTest extends CdpTestBase {
     @Test
     @Defect({"https://itpm.mos.ru/browse/CDP-1437"})
     @Comment("На проде нельзя создавать бп")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("21518")
     @Owner("Gordienko")
     @Layer("ui")
@@ -269,7 +269,7 @@ public class UserProfileTest extends CdpTestBase {
     }
 
     @Test
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Defect({
             "https://itpm.mos.ru/browse/CDP-1442",
             "https://itpm.mos.ru/browse/CDP-1443",
@@ -330,7 +330,7 @@ public class UserProfileTest extends CdpTestBase {
 
     @Test
     @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("21521")
     @Owner("Gordienko")
     @Layer("ui")

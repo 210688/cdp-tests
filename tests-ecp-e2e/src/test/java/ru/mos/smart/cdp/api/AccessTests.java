@@ -3,7 +3,7 @@ package ru.mos.smart.cdp.api;
 import api.steps.cdp.access.AccessSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import helpers.junit.annotations.ResourceValidation;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -53,7 +53,7 @@ public class AccessTests {
 
     @Test
     @Comment("Получение списка пользователей")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("21192")
     @Owner("Soldatov")
     @Layer("api")
@@ -333,7 +333,7 @@ public class AccessTests {
 
     @Test
     @Comment("Нельзя создавать документы на проде для access")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("24579")
     @Owner("Gordienko")
     @Layer("api")

@@ -2,7 +2,7 @@ package ru.mos.smart.cdp.api;
 
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageOnly;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import models.cdp.eventmanager.CreateSubscription;
 import models.cdp.eventmanager.EventmanagerCrud;
@@ -25,7 +25,7 @@ public class CreateSubscriptionTest {
     @AllureId("25153")
     @Owner("Gordienko")
     @Layer("api")
-    @OnPreprodAndStageOnly
+    @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("positive"), @Tag("eventmanager"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
             @Tag("onlyStageAndPreprod")})
     @DisplayName("Создать объект подписки по json-объекту")

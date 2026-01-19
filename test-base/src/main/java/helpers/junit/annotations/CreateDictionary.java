@@ -1,6 +1,6 @@
 package helpers.junit.annotations;
 
-import helpers.junit.DictionaryExtension;
+import helpers.junit.extension.DictionaryExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.lang.annotation.ElementType;
