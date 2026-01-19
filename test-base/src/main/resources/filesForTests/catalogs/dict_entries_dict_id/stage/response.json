@@ -1,42 +1,8 @@
-[
-  {
+{
     "id": "4afa29e6-1941-477e-b0d8-b9b0799362fe",
     "code": "645608230",
     "name": "комната",
     "dictId": "002ebfe0-02cb-4c5e-9a29-4c5e63e49d46",
-    "dateEdit": "2022-10-04T14:04:50.499",
-    "deleted": false
-  },
-  {
-    "id": "82cc25eb-ec04-44c8-8e31-d31aba1b0bae",
-    "code": "645612246",
-    "name": "помещение",
-    "dictId": "002ebfe0-02cb-4c5e-9a29-4c5e63e49d46",
-    "dateEdit": "2022-10-04T14:04:50.501",
-    "deleted": false
-  },
-  {
-    "id": "6ac40488-cde0-402f-adbb-da117b381a5d",
-    "code": "645615515",
-    "name": "квартира",
-    "dictId": "002ebfe0-02cb-4c5e-9a29-4c5e63e49d46",
-    "dateEdit": "2022-10-04T14:04:50.503",
-    "deleted": false
-  },
-  {
-    "id": "d9f71c08-2cb8-4b46-8aa6-62312cc54c96",
-    "code": "645618666",
-    "name": "офис",
-    "dictId": "002ebfe0-02cb-4c5e-9a29-4c5e63e49d46",
-    "dateEdit": "2022-10-04T14:04:50.505",
-    "deleted": false
-  },
-  {
-    "id": "6cb0a83d-6d93-49de-9a5e-7d4015c9faca",
-    "code": "1076758441",
-    "name": "машино-место",
-    "dictId": "002ebfe0-02cb-4c5e-9a29-4c5e63e49d46",
-    "dateEdit": "2022-10-04T14:04:50.508",
+    "dateEdit": "2026-01-14T06:37:37.688",
     "deleted": false
   }
-]

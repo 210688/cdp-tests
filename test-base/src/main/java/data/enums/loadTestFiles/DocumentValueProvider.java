@@ -211,7 +211,7 @@ public class DocumentValueProvider {
         stageValues.put("ETP_CRUD_UPDATE_ID_REQUEST_CHANGE", "filesForTests/etp/etp_crud_update/request_change/stage/request.json");
         stageValues.put("ETP_CRUD_UPDATE_ID_RESPONSE_CHANGE", "filesForTests/etp/etp_crud_update/response_change/stage/response.json");
         stageValues.put("USERPROFILE_CRUD_UPDATE_ID_REQUEST", "filesForTests/userprofile/crud_update_id/request/stage/request.json");
-        stageValues.put("USERPROFILE_CRUD_UPDATE_ID", "8ea8ae20-e02e-4787-9819-c773f8b29f3d");
+        stageValues.put("USERPROFILE_CRUD_UPDATE_ID", "b7c5b96e-0406-421b-8d53-91e5d30a0e28");
         stageValues.put("USERPROFILE_CRUD_UPDATE_ID_RESPONSE", "filesForTests/userprofile/crud_update_id/response/stage/response.json");
         stageValues.put("USERPROFILE_CRUD_UPDATE_ID_REQUEST_CODE", "filesForTests/userprofile/crud_update_id/request_code/stage/request.json");
         stageValues.put("USERPROFILE_CRUD_UPDATE_ID_RESPONSE_CODE", "filesForTests/userprofile/crud_update_id/response_code/stage/response.json");
@@ -595,6 +595,12 @@ public class DocumentValueProvider {
         stageValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
         stageValues.put("RNIP_SERVICE_CREATE_REQUEST", "filesForTests/rnip/rnip_service_create/request.json");
         stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
+        stageValues.put("CATALOGS_NOEMPTY_EHD_ID", "8028b136-e422-4bc8-937f-e11403a1d6f1");
+        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "4afa29e6-1941-477e-b0d8-b9b0799362fe");
+        stageValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
+        stageValues.put("CATALOGS_NOEMPTY_ID", "63fd7283-9312-4aba-8469-99733af0cbbc");
+        stageValues.put("CATALOGS_LOG_DOC", "75a19366-8eef-419b-8114-aeaa48ca8f5f");
+        stageValues.put("ETP_CRUD_FIND_SERVICE", "065303");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
