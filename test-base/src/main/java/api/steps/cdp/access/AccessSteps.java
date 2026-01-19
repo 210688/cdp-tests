@@ -55,6 +55,18 @@ public class AccessSteps {
         });
     }
 
+    public static UserProfileItem[] getListOfUsersToGrantAccessRightsWithNonExistentFullNames(String fio, int httpStatusCode) {
+        return step("Получить список пользователей для предоставления прав доступа с несуществующем fio", () -> {
+            Response response = givenAuthUser()
+                    .get(USER_LIST.getUrl() + fio)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(UserProfileItem[].class);
+        });
+    }
+
     public static RolesListItem[] getListsOfRoles(String roleName, int httpStatusCode) {
         return step("Получить списки ролей для предоставления прав доступа", () -> {
             Response response = givenAuthUser()

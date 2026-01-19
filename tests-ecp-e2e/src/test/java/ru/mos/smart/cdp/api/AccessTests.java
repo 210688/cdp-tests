@@ -52,6 +52,23 @@ public class AccessTests {
     }
 
     @Test
+    @AllureId("20197")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform")})
+    @DisplayName("Получить список пользователей для предоставления прав доступа с несуществующем fio")
+    @Description("Проверить, что в ответе не находит пользователя с логином \"test_generate\"")
+    void getListOfUsersToGrantAccessRightsWithNonExistentFullName() {
+        UserProfileItem[] userProfiles = getListOfUsersToGrantAccessRightsWithNonExistentFullNames("Тестовая!", SC_OK);
+        checkUserInList(userProfiles,
+                "test_generate",
+                "897AS@krlb.ru",
+                "Кронверк Лаб",
+                "Тестовая для автотестов генерации пароля");
+        assertAll();
+    }
+
+    @Test
     @Comment("Получение списка пользователей")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("21192")
