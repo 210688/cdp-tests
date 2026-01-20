@@ -21,8 +21,7 @@ import java.io.IOException;
 import static api.steps.cdp.access.AccessSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
-import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
@@ -71,10 +70,9 @@ public class AccessTests {
     @DisplayName("Получить список пользователей для предоставления прав доступа с пустым полем")
     @Description("Проверить, что в ответе не находит пользователя с пустым полем")
     void getListOfUsersToGrantAccessRightsWithAnEmptyField() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("USER_LIST_FIELD"));
+        String expectedHtml = readStringFromFile(getDocumentValue("USER_LIST_FIELD"));
         Response response = getListOfUsersToGrantAccessRightsWithAnEmptyFields(SC_NOT_FOUND);
-        checkJsonEquality("Проверить, что в ответе не находит пользователя с пустым полем",
-                expectedResponse, response);
+        AccessSteps.checkHtml404Response(expectedHtml, response);
     }
 
     @Test

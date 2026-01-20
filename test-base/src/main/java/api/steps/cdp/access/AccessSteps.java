@@ -8,7 +8,6 @@ import models.cdp.access.AccessFolderRequestRoot;
 import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
 import models.cdp.erknm.ErknmData;
-import models.cdp.etp.EtpStatusForPguRoot;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -16,7 +15,6 @@ import java.util.List;
 
 import static authorization.spec.AuthSpec.*;
 import static data.endpoints.AccessEndpoint.*;
-import static data.endpoints.EtpEndpoint.ETP_CRUD_CREATE;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -75,6 +73,18 @@ public class AccessSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static void checkHtml404Response(String expectedHtml, Response response) {
+        step("Проверить, что ответ содержит HTTP 404 и ожидаемый HTML-шаблон", () -> {
+            assertThat(response.getStatusCode())
+                    .as("Ожидается HTTP 404")
+                    .isEqualTo(404);
+            String actualHtml = response.getBody().asString();
+            assertThat(actualHtml)
+                    .as("Ожидаемый HTML-ответ не совпадает")
+                    .isEqualToIgnoringWhitespace(expectedHtml);
         });
     }
 
