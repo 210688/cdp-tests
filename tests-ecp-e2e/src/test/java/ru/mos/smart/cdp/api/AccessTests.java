@@ -53,7 +53,7 @@ public class AccessTests {
 
     @Test
     @AllureId("32829")
-    @Owner("Soldatov")
+    @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform")})
     @DisplayName("Получить список пользователей для предоставления прав доступа с несуществующем fio")
