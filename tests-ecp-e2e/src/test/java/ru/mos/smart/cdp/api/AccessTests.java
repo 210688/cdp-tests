@@ -141,11 +141,15 @@ public class AccessTests {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_TRUE"));
         Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutTrue("REQUEST",
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
-        checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchPartialViaPut(expectedResponse, response);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа со значением true с" +
+                        " JSON Patch (частичное) через PUT",
+                expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_FALSE"));
         Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutFalse("REQUEST",
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
-        checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaFalseJsonPatchPartialViaPut(expectedResponses, responses);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа со значением false с" +
+                        " JSON Patch (частичное) через PUT",
+                expectedResponses, responses);
     }
 
     @Test
