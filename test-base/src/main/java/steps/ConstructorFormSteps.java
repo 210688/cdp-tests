@@ -60,7 +60,7 @@ public class ConstructorFormSteps {
 
     public static UserInfo userInfo() {
         return step("Получить данные о пользователе", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenServiceUser()
                     .get(USER_INFO_ENDPOINT.getUrl())
                     .then()
                     .extract().response();

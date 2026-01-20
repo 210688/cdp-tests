@@ -1,4 +1,5 @@
 import data.enums.UserDataEnvironmentConfig;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import models.constructorForm.UserInfo;
 import models.constructorForm.UserInfoByUserId;
@@ -15,6 +16,7 @@ import static steps.AssertionService.checkUserDataByIdentificator;
 import static steps.ConstructorFormSteps.getUserInfoById;
 import static steps.ConstructorFormSteps.userInfo;
 
+@ServiceUser
 public class AuthorizationTests {
 
     @Test

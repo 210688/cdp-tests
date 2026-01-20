@@ -4,7 +4,7 @@ import io.restassured.response.Response;
 
 import java.util.List;
 
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.spec.cdp_2.AuthorizationSpec.givenServiceUser;
 import static data.endpoints.ConstructorFormEndpoint.SEARCH_USERS_FOR_USER_NAME;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -17,7 +17,7 @@ public class PermissionsSteps {
             String url = SEARCH_USERS_FOR_USER_NAME.getUrlWithParams(userName); // TODO: API bug — Swagger описывает object, фактически возвращается array.
             // После фикса бэка заменить на response.as(ExtendedUserDto.class)
 
-            Response response = givenServiceUserCdpV2()
+            Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .log().all()
@@ -32,4 +32,6 @@ public class PermissionsSteps {
             return ids.get(0);
         });
     }
+
+
 }

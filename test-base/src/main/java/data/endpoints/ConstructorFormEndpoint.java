@@ -5,6 +5,7 @@ import helpers.EnvironmentHelper.Environment;
 import lombok.Getter;
 
 import java.util.Map;
+import java.util.Optional;
 
 import static helpers.EnvironmentHelper.Environment.*;
 
@@ -408,6 +409,15 @@ public enum ConstructorFormEndpoint {
                     PROD, "app/cdpmain/navigator/#/home",
                     PREPRODCDPV2, "subjects/api/Users/GetUserByUserName?userName=%s",
                     PRODCDPV2, "subjects/api/Users/GetUserByUserName?userName=%s"
+            )),
+
+    DELETE_ROLES_FROM_USER
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "subjects/api/RoleMappings/DeleteRolesFromUser?userId=%s",
+                    PRODCDPV2, "subjects/api/RoleMappings/DeleteRolesFromUser?userId==%s"
             ));
 
     private final Map<Environment, String> urlsByEnv;
@@ -421,17 +431,22 @@ public enum ConstructorFormEndpoint {
      */
     public String getUrl() {
         Environment env = EnvironmentHelper.getCurrentEnvironment();
-        String url = urlsByEnv.get(env);
-        if (url == null) {
-            throw new IllegalStateException("URL не определён для окружения: " + env);
-        }
-        return url;
+
+        return Optional.ofNullable(urlsByEnv.get(env))
+                .orElseThrow(() ->
+                        new IllegalStateException(
+                                "URL не определён для окружения: " + env +
+                                        " (endpoint: " + name() + ")"
+                        )
+                );
     }
 
     /**
      * Возвращает URL с подстановкой параметров (0, 1, 2 или больше)
      */
     public String getUrlWithParams(Object... params) {
-        return String.format(getUrl(), params); //TODO заменить все вызовы на новый метод в рефакторинг
+        return params.length == 0
+                ? getUrl()
+                : String.format(getUrl(), params);
     }
 }

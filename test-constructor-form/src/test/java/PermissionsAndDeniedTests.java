@@ -2,6 +2,7 @@ import api.steps.constructor_form.FormRegistry;
 import api.steps.constructor_form.PermissionsSteps;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FormSetupResult;
@@ -23,9 +24,10 @@ import static org.apache.http.HttpStatus.SC_OK;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 
+@ServiceUser
 @DeleteObjectFromCreate
 public class PermissionsAndDeniedTests {
-    private PermissionsSteps permissionsSteps = new PermissionsSteps();
+    private final PermissionsSteps permissionsSteps = new PermissionsSteps();
 
 
     @Test
@@ -116,6 +118,6 @@ public class PermissionsAndDeniedTests {
     void checkUserAccessGroupRemoval() {
 
         String userId = permissionsSteps.searchUserForConstructorForm("test_user_02", SC_OK);
-
+        System.out.println("User ID: " + userId);
     }
 }
