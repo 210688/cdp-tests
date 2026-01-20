@@ -101,6 +101,18 @@ public class AccessTests {
         RolesListItem[] listRoles = getListsOfRoles("Район", SC_OK);
         checkRolesInList(listRoles, "Мой район - Гость по планам работ", "MYDISTRICT_GUEST_MP");
     }
+    @Test
+    @AllureId("22212")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа с несуществующей ролью")
+    @Description("Проверить, что в ответе приходит пустой массив")
+    void getListsOfRolesToGrantAccessRightsToNonExistentRoles() {
+        Response listRoles = getListsOfRolesToGrantAccessRightsToNonExistentRole("Район!", SC_OK);
+        checkThatTheResponseContainsAnEmptyArray(listRoles);
+    }
 
     @Test
     @AllureId("24583")
