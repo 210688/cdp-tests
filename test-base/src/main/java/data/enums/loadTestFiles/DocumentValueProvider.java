@@ -590,6 +590,7 @@ public class DocumentValueProvider {
         stageValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
         stageValues.put("RNIP_SERVICE_CREATE_REQUEST", "filesForTests/rnip/rnip_service_create/request.json");
         stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
+        stageValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1162,6 +1163,7 @@ public class DocumentValueProvider {
         preProdValues.put("RNIP_SERVICE_CREATE_REQUEST", "filesForTests/rnip/rnip_service_create/request.json");
         preProdValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "QSUNR");
+        preProdValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1678,6 +1680,7 @@ public class DocumentValueProvider {
         prodValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         prodValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "3d9b5474-5dd7-4702-86b3-58a388dd3f77");
         prodValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "VPRWS");
+        prodValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

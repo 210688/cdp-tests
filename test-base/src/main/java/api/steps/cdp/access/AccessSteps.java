@@ -14,8 +14,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
-import static authorization.spec.AuthSpec.givenAuthUser;
-import static authorization.spec.AuthSpec.givenServiceUser;
+import static authorization.spec.AuthSpec.*;
 import static data.endpoints.AccessEndpoint.*;
 import static data.endpoints.EtpEndpoint.ETP_CRUD_CREATE;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -64,6 +63,18 @@ public class AccessSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(UserProfileItem[].class);
+        });
+    }
+
+    public static Response getListOfUsersToGrantAccessRightsWithAnEmptyFields(int httpStatusCode) {
+        return step("Получить список пользователей для предоставления прав доступа с пустым полем", () -> {
+            Response response = givenAuthUser()
+                    .get(USER_LIST.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 

@@ -64,6 +64,20 @@ public class AccessTests {
     }
 
     @Test
+    @AllureId("32829")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform")})
+    @DisplayName("Получить список пользователей для предоставления прав доступа с пустым полем")
+    @Description("Проверить, что в ответе не находит пользователя с пустым полем")
+    void getListOfUsersToGrantAccessRightsWithAnEmptyField() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("USER_LIST_FIELD"));
+        Response response = getListOfUsersToGrantAccessRightsWithAnEmptyFields(SC_NOT_FOUND);
+        checkJsonEquality("Проверить, что в ответе не находит пользователя с пустым полем",
+                expectedResponse, response);
+    }
+
+    @Test
     @Comment("Получение списка пользователей")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("21192")
