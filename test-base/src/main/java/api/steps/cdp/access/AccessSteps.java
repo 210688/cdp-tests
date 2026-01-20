@@ -42,7 +42,7 @@ public class AccessSteps {
 
     public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
         return step("Получить список пользователей по части ФИО", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(USER_LIST.getUrl() + fio)
                     .then()
                     .extract()
@@ -90,7 +90,7 @@ public class AccessSteps {
 
     public static RolesListItem[] getListsOfRoles(String roleName, int httpStatusCode) {
         return step("Получить списки ролей для предоставления прав доступа", () -> {
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(ROLES_LIST.getUrl() + roleName)
                     .then()
                     .extract()
