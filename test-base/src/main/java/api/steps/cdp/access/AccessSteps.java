@@ -117,7 +117,6 @@ public class AccessSteps {
             Response response = givenAuthUser()
                     .get(ROLES_LIST.getUrl())
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
