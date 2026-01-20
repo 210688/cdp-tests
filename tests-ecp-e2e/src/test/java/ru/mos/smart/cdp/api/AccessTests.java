@@ -102,7 +102,7 @@ public class AccessTests {
         checkRolesInList(listRoles, "Мой район - Гость по планам работ", "MYDISTRICT_GUEST_MP");
     }
     @Test
-    @AllureId("22212")
+    @AllureId("32840")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -114,6 +114,20 @@ public class AccessTests {
         checkThatTheResponseContainsAnEmptyArray(listRoles);
     }
 
+    @Test
+    @AllureId("32840")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа с пустым полем")
+    @Description("Проверить, что в ответе не находит роль с пустым полем")
+    void getListsOfRolesToGrantAccessRightsWithAnEmptyField() throws IOException {
+        String expectedHtml = readStringFromFile(getDocumentValue("USER_LIST_FIELD"));
+        Response listRoles = AccessSteps.getListsOfRolesToGrantAccessRightsWithAnEmptyField(SC_NOT_FOUND);
+        AccessSteps.checkHtml404Response(expectedHtml, listRoles);
+
+    }
     @Test
     @AllureId("24583")
     @Owner("Gordienko")

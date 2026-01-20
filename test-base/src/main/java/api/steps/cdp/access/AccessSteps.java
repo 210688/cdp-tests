@@ -112,6 +112,19 @@ public class AccessSteps {
         });
     }
 
+    public static Response getListsOfRolesToGrantAccessRightsWithAnEmptyField(int httpStatusCode) {
+        return step("Получить списки ролей для предоставления прав доступа с пустым полем", () -> {
+            Response response = givenAuthUser()
+                    .get(ROLES_LIST.getUrl())
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutTrue(String anyDocumentTypeCode, String id,
                                                                                        int httpStatusCode) {
         return step("Обновить данные документа заданного типа через JSON Patch (частичное) через PUT", () -> {
