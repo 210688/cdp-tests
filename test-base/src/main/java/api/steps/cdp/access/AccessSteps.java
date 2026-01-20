@@ -100,7 +100,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response getListsOfRolesToGrantAccessRightsToNonExistentRole(String roleName, int httpStatusCode) {
+    public static RolesListItem[] getListsOfRolesToGrantAccessRightsToNonExistentRole(String roleName, int httpStatusCode) {
         return step("Получить списки ролей для предоставления прав доступа с несуществующей ролью", () -> {
             Response response = givenAuthUser()
                     .get(ROLES_LIST.getUrl() + roleName)
@@ -108,7 +108,7 @@ public class AccessSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(RolesListItem[].class);
         });
     }
 
@@ -192,7 +192,7 @@ public class AccessSteps {
         step("Проверить, что в ответе на запрос приходит пустой список", () -> assertThat(responseBody).isEmpty());
     }
 
-    public static void checkThatTheResponseContainsAnEmptyArray(Response responseBody) {
+    public static void checkThatTheResponseContainsAnEmptyArray(RolesListItem[] responseBody) {
         step("Проверить, что в ответе на запрос приходит пустой список", () -> assertThat(responseBody).isEmpty());
     }
     public static void checkRolesInList(RolesListItem[] actualRoleList, String expectedName,

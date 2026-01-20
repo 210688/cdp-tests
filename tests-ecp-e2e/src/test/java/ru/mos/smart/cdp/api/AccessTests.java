@@ -110,7 +110,7 @@ public class AccessTests {
     @DisplayName("Получить списки ролей для предоставления прав доступа с несуществующей ролью")
     @Description("Проверить, что в ответе приходит пустой массив")
     void getListsOfRolesToGrantAccessRightsToNonExistentRoles() {
-        Response listRoles = getListsOfRolesToGrantAccessRightsToNonExistentRole("Район!", SC_OK);
+        RolesListItem[] listRoles = getListsOfRolesToGrantAccessRightsToNonExistentRole("Район!", SC_OK);
         checkThatTheResponseContainsAnEmptyArray(listRoles);
     }
 
