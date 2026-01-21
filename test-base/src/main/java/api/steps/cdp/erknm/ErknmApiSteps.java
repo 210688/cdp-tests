@@ -83,7 +83,6 @@ public class ErknmApiSteps {
                     .body("{}")
                     .post(RECEIVING_INCOMING_PSO_MESSAGES.getUrl(), messageId, messageType)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(ErknmData.class);

@@ -1,7 +1,1 @@
-[
-  {
-    "op": "replace",
-    "path": "/catalogSpec/orderIndex",
-    "value": 15
-  }
-]
+[{"op": "replace", "path": "/catalogSpec/dictId", "value": 300}]

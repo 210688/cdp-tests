@@ -16,6 +16,7 @@ public enum FilestoreEndpoint {
     FILESTORE_V2_SIGN_ADD("filestore/v2/sign/add/"),
     FILESTORE_V2_FOLDER_REMOVE_FOLDER("filestore/v2/folder/removeFolder/"),
     FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC("filestore/v2/zip/zipFolder/async"),
+    FILESTORE_V2_ZIP_ZIP_PROCESS_INFO("filestore/v2/zip/zipProcessInfo/"),
     FILESTORE_V2_SIGN_DELETE("filestore/v2/sign/delete"),
     FILESTORE_V2_SIGN_VERIFY("filestore/v2/sign/verify/"),
     FILESTORE_V2_FOLDER_RENAME_FOLDER("filestore/v2/folder/renameFolder/"),
