@@ -7,6 +7,7 @@ import io.restassured.response.Response;
 import models.cdp.access.AccessFolderRequestRoot;
 import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
+import models.cdp.dssign.DssignData;
 import models.cdp.erknm.ErknmData;
 
 import java.io.IOException;
@@ -61,6 +62,18 @@ public class AccessSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(UserProfileItem[].class);
+        });
+    }
+
+    public static DssignData getListOfUsersToGrantAccessRightsToWithThePostMethod(String fio, int httpStatusCode) {
+        return step("Получить список пользователей для предоставления прав доступа с несуществующем fio", () -> {
+            Response response = givenServiceUser()
+                    .post(USER_LIST.getUrl() + fio)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(DssignData.class);
         });
     }
 

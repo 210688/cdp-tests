@@ -10,6 +10,7 @@ import io.restassured.response.Response;
 import models.cdp.access.AccessFolderRequestRoot;
 import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
+import models.cdp.dssign.DssignData;
 import models.cdp.erknm.ErknmData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -19,9 +20,11 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 
 import static api.steps.cdp.access.AccessSteps.*;
+import static api.steps.cdp.dssign.DssSignApiSteps.requestMethodPostNotSupported;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.*;
+import static utils.ErrorMessage.POST_NOT_SUPPORTED;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
@@ -60,6 +63,19 @@ public class AccessTests {
     void getListOfUsersToGrantAccessRightsWithNonExistentFullName() {
         UserProfileItem[] userProfiles = getListOfUsersToGrantAccessRightsWithNonExistentFullNames("Тестовая!", SC_OK);
         checkEmptyArrayFromServer(userProfiles);
+    }
+
+    @Test
+    @AllureId("32842")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform")})
+    @DisplayName("Получить список пользователей для предоставления прав доступа с методом post")
+    @Description("Проверить, что в ответе с методом post приходит 500 статус кода")
+    void getListOfUsersToGrantAccessRightsToWithThePostMethod() {
+        DssignData errorMessage = AccessSteps.getListOfUsersToGrantAccessRightsToWithThePostMethod("Тестовая", SC_INTERNAL_SERVER_ERROR);
+        requestMethodPostNotSupported(errorMessage, POST_NOT_SUPPORTED.content);
+
     }
 
     @Test
