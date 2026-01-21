@@ -25,6 +25,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.ErrorMessage.POST_NOT_SUPPORTED;
+import static utils.ErrorMessage.PUT_NOT_SUPPORTED;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
@@ -131,7 +132,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("32840")
+    @AllureId("32843")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -139,7 +140,8 @@ public class AccessTests {
     @DisplayName("Получить списки ролей для предоставления прав доступа с методом put")
     @Description("Проверить, что в ответе c методом put приходит 500 статус кода")
     void getListsOfRolesToGrantAccessRightsWithThePutMethod() {
-        DssignData listRoles = AccessSteps.getListsOfRolesToGrantAccessRightsWithThePutMethod("Район", SC_INTERNAL_SERVER_ERROR);
+        DssignData errorMessage = AccessSteps.getListsOfRolesToGrantAccessRightsWithThePutMethod("Район", SC_INTERNAL_SERVER_ERROR);
+        requestMethodPostNotSupported(errorMessage, PUT_NOT_SUPPORTED.content);
 
     }
 

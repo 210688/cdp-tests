@@ -130,7 +130,6 @@ public class AccessSteps {
             Response response = givenServiceUser()
                     .put(ROLES_LIST.getUrl() + roleName)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
