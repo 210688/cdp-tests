@@ -125,6 +125,19 @@ public class AccessSteps {
         });
     }
 
+    public static DssignData getListsOfRolesToGrantAccessRightsWithThePutMethod(String roleName, int httpStatusCode) {
+        return step("Получить списки ролей для предоставления прав доступа с методом put", () -> {
+            Response response = givenServiceUser()
+                    .put(ROLES_LIST.getUrl() + roleName)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(DssignData.class);
+        });
+    }
+
     public static Response getListsOfRolesToGrantAccessRightsWithAnEmptyField(int httpStatusCode) {
         return step("Получить списки ролей для предоставления прав доступа с пустым полем", () -> {
             Response response = givenServiceUser()

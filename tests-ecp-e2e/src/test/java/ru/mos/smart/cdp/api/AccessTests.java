@@ -131,6 +131,19 @@ public class AccessTests {
     }
 
     @Test
+    @AllureId("32840")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа с методом put")
+    @Description("Проверить, что в ответе c методом put приходит 500 статус кода")
+    void getListsOfRolesToGrantAccessRightsWithThePutMethod() {
+        DssignData listRoles = AccessSteps.getListsOfRolesToGrantAccessRightsWithThePutMethod("Район", SC_INTERNAL_SERVER_ERROR);
+
+    }
+
+    @Test
     @AllureId("32841")
     @Owner("Gordienko")
     @Layer("api")
