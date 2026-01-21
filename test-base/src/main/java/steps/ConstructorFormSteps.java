@@ -227,7 +227,6 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(REVOKE_SUBJECT_PERMISSIONS.getUrl())
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;

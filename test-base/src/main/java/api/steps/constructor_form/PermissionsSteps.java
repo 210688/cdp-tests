@@ -32,6 +32,4 @@ public class PermissionsSteps {
             return ids.get(0);
         });
     }
-
-
 }

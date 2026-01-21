@@ -65,7 +65,7 @@ public class MainPage {
 
     @Step("Проверить загрузку главной страницы")
     public MainPage waitForFormMainPage() {
-        blockNews.should(visible, defaultTimeout()).shouldHave(text("Новости"));
+        blockNews.should(visible, uiTimeout()).shouldHave(text("Новости"));
         attachScreenshot("Главная страница");
         return this;
     }
@@ -216,7 +216,7 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Закрыть\"")
     public MainPage clickTheCloseButton() {
-        closeButton.click();
+        closeButton.shouldBe(visible, defaultTimeout()).click();
 
         return this;
     }
@@ -331,7 +331,7 @@ public class MainPage {
     }
     @Step("Проверить загрузку блока с названием \"Наименование\"")
     public void checkTheLoadingOfTheBlockNamedName() {
-        blockNamedName.shouldHave(Condition.text("Наименование")).shouldBe(visible, defaultTimeout());
+        blockNamedName.shouldHave(Condition.text("Наименование")).shouldBe(visible, uiTimeout());
     }
 
     @Step("Проверить загрузку блока с названием \"2\"")

@@ -247,7 +247,6 @@ public class SolrSteps {
                     .accept("application/zip")
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

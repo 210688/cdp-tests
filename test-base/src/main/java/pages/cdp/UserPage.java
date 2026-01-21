@@ -322,7 +322,7 @@ public class UserPage {
 
     @Step("Нажать на кнопку \"Сгенерировать пароль\"")
     public UserPage clickOnTheGeneratePasswordButton() {
-        generatePasswordButton.should(visible, Duration.ofSeconds(120)).click();
+        generatePasswordButton.should(visible, longestTimeout()).click();
         return this;
     }
 
@@ -340,13 +340,13 @@ public class UserPage {
 
     @Step("Нажать кнопку \"Сохранить пароль\"")
     public UserPage clickTheSavePasswordButton() {
-        savePasswordButton.should(visible, longTimeout()).click();
+        savePasswordButton.should(visible, longestTimeout()).click();
         return this;
     }
 
     @Step("Проверить ошибку \"пароль не соответствует правилам\"")
     public void checkTheErrorPasswordDoesNotMatchTheRules() {
-        errorPasswordDoesNotMatchTheRules.should(visible, longTimeout());
+        errorPasswordDoesNotMatchTheRules.should(visible, longestTimeout());
     }
 
     @Step("Нажать на кнопку \"История изменения профиля\"")

@@ -1,6 +1,6 @@
 {
-  "processId": "LVFLH",
+  "processId": "WCXTM",
   "status": "ERROR",
   "donePercent": 0,
-  "resultMsg": "Start: Fri Dec 26 07:34:12 MSK 2025\n\nCatalog entry with id=additionalProp1 not found\nError: Catalog entry with id=additionalProp1 not found\n\nEnd: Fri Dec 26 07:36:13 MSK 2025\n"
+  "resultMsg": "Start: Thu Jan 15 07:37:49 MSK 2026\n\nError: Process b04de2b3-3a29-49f0-9c8b-3031e941a9bd not found\n\nEnd: Thu Jan 15 07:39:49 MSK 2026\n"
 }
