@@ -9,11 +9,14 @@ public final class PasswordUtils {
 
     private static final int MIN_LEN = 9;
     private static final int MAX_LEN = 12;
-
     private static final String LOWER = "abcdefghijklmnopqrstuvwxyz";
     private static final String UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     private static final String DIGIT = "0123456789";
     private static final String SPECIAL = "!@#$%^&*()_+-=[]{},.?:";
+
+    // Для негативных паролей (укороченные наборы)
+    private static final String SIMPLE_LETTERS = "abcdefghijklmnopqrstuvwxyz";
+    private static final String SIMPLE_DIGITS = "0123456789";
 
     public static String generateValidPassword() {
         int length = randomBetween();

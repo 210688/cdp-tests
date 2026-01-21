@@ -39,7 +39,6 @@ public class DataUtils {
     }
 
     // ---------- Password ----------
-    @Nonnull
     public static String generateRandomNegativePassword(Locale locale) {
         // пример: abc123
         return faker(locale).bothify("???###");

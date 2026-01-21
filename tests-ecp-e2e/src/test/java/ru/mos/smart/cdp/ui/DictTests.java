@@ -15,7 +15,7 @@ import static com.codeborne.selenide.Configuration.fileDownload;
 import static data.enums.Dicts.*;
 import static data.enums.Sidebar.REFERENCE_BOOKS;
 import static data.enums.Sidebar.SETTINGS;
-import static utils.DataUtils.generateRandomFullname;
+import static utils.DataUtils.*;
 import static utils.ErrorMessage.*;
 import static utils.RandomUtils.getRandomStringText;
 
@@ -25,7 +25,7 @@ import static utils.RandomUtils.getRandomStringText;
 @Story("CATALOGS")
 public class DictTests extends CdpTestBase {
     private final String nickDict = getRandomStringText(5);
-    private final String dictionaryName = generateRandomFullname();
+    private final String dictionaryName = generateRandomFullName(LOCALE_RU);
     private final String nickDictionary = getRandomStringText(6);
 
 /*    @BeforeEach

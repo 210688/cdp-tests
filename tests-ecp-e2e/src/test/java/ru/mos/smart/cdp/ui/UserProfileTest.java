@@ -27,8 +27,8 @@ public class UserProfileTest extends CdpTestBase {
     private final String snils = userData.getSnils();
     private final String mail$ = userData.getMail$();
     private final String telephone = userData.getTelephone();
-    private final String processCode = generateRandomProcessCode();
-    private final String processCodes = generateRandomProcessCodes();
+    private final String processCode = generateRandomProcessCode(LOCALE_EN);
+    private final String processCodes = generateRandomProcessCodes(LOCALE_EN);
 
     @Test
     @AllureId("20340")
@@ -187,7 +187,7 @@ public class UserProfileTest extends CdpTestBase {
     @DisplayName("Сгенерировать новый пароль пользователю")
     @Description("Проверить, что назначается новый пароль пользователю и пользователь успешно под ним регистрируется")
     void generateUserPassword() {
-        String newPassword = generateRandomPositivePassword();
+        String newPassword = generateRandomPositivePassword(LOCALE_EN);
         sidebarPage.clickSidebarMenu(SETTINGS)
                 .goToSubMenu(SETTINGS, USER);
         userPage.checkLoadUserPage()
