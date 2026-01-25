@@ -5,8 +5,8 @@ import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp_2.UserDto;
 import models.constructorForm.FormSetupResult;
-import models.constructorForm.UserInfoByUserId;
 import models.constructorForm.permissions.PermissionObject;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import org.junit.jupiter.api.DisplayName;
@@ -17,6 +17,8 @@ import org.junit.jupiter.api.Test;
 import java.util.Collections;
 import java.util.List;
 
+import static api.steps.cdp_2.UserSteps.getUserById;
+import static api.steps.constructor_form.PermissionsSteps.*;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
@@ -116,8 +118,20 @@ public class PermissionsAndDeniedTests {
     @DisplayName("Снятие группы доступа с пользователя")
     @Description("Проверить, что у тестового пользователя удаляется группа доступа")
     void checkUserAccessGroupRemoval() {
+        String groupToRemove = "Внешний пользователь";
+        String groupShouldRemain = "NEW_USER";
+        List<String> roles = List.of("Внешний пользователь");
 
-        String userId = permissionsSteps.searchUserForConstructorForm("test_user_02", SC_OK);
-        System.out.println("User ID: " + userId);
+        String userId = permissionsSteps.searchUserForConstructorForm("autotest_test_user_add_group", SC_OK);
+        UserDto userAccessGroupAdd = getUserById(userId, 200);
+        checkGroupExistsForUser(userAccessGroupAdd, groupToRemove, groupShouldRemain);
+        Response response = deleteAccessGroupToUser(userId, roles, 200);
+        checkSuccessfulRemoveAccessGroup(response);
+        UserDto userDeleteAccessGroup = getUserById(userId, 200);
+        checkAccessGroupRemovedForUserName(userDeleteAccessGroup, groupToRemove, groupShouldRemain);
+        addAccessGroupToUser(userId, roles, 200);
+        checkSuccessfulRemoveAccessGroup(response);
+        UserDto userAddAccessGroup = getUserById(userId, 200);
+        checkGroupExistsForUser(userAddAccessGroup, groupToRemove, groupShouldRemain);
     }
 }

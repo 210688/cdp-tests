@@ -411,13 +411,23 @@ public enum ConstructorFormEndpoint {
                     PRODCDPV2, "subjects/api/Users/GetUserByUserName?userName=%s"
             )),
 
+    GET_USER_BY_ID
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "subjects/api/Users/GetUserById?userId=%s",
+                    PRODCDPV2, "subjects/api/Users/GetUserById?userId=%s"
+            )),
+
+
     DELETE_ROLES_FROM_USER
             (Map.of(
                     STAGE, "app/cdpmain/navigator/#/home",
                     PREPROD, "app/cdpmain/navigator/#/home",
                     PROD, "app/cdpmain/navigator/#/home",
                     PREPRODCDPV2, "subjects/api/RoleMappings/DeleteRolesFromUser?userId=%s",
-                    PRODCDPV2, "subjects/api/RoleMappings/DeleteRolesFromUser?userId==%s"
+                    PRODCDPV2, "subjects/api/RoleMappings/DeleteRolesFromUser?userId=%s"
             ));
 
     private final Map<Environment, String> urlsByEnv;

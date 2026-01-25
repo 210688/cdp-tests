@@ -30,6 +30,11 @@ public class UserDto {
     @JsonProperty("roles")
     private List<String> roles;
 
+    public UserDto setRoles(List<String> roles) {
+        this.roles = roles;
+        return this;
+    }
+
     @JsonProperty("isEnabled")
     private Boolean isEnabled;
 
