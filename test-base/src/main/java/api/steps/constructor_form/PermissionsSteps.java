@@ -122,4 +122,15 @@ public class PermissionsSteps {
                     .hasSize(2);
         });
     }
+
+    public static void checkGroupAddForUser(UserDto userDto) {
+
+        String userName = userDto.getUserName();
+        List<String> currentGroups = userDto.getRoles();
+        step(String.format("Проверить группы доступа пользователя %s", userName), () -> {
+            assertThat(currentGroups)
+                    .as("У пользователя %s должно быть ровно 0 групп", userName)
+                    .hasSize(0);
+        });
+    }
 }

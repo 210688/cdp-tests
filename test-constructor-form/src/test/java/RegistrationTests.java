@@ -36,7 +36,7 @@ public class RegistrationTests {
     @Story("Регистрация")
     @Owner("Soldatov")
     @Layer("api")
-    //@AllureId("31117")
+    @AllureId("32689")
     @Tags({@Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Регистрация пользователя в системе 'ЕЦП 2.0' ")
     @Description("Проверить, что пользователь успешно зарегистрирован в системе 'ЕЦП 2.0' ")

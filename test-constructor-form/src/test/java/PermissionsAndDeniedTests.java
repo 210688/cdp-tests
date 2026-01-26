@@ -134,4 +134,25 @@ public class PermissionsAndDeniedTests {
         UserDto userAddAccessGroup = getUserById(userId, 200);
         checkGroupExistsForUser(userAddAccessGroup, groupToRemove, groupShouldRemain);
     }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Права и доступы")
+    @Component("Отзыв группы")
+    @AllureId("32685")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавить группу доступа пользователю")
+    @Description("Проверить, что тестовому пользователя назначается группа доступа")
+    void checkUserAccessAddGroup() {
+        List<String> roles = List.of("Внешний пользователь");
+
+        String userId = permissionsSteps.searchUserForConstructorForm("autotest_test_user_addd_group", SC_OK);
+        Response response = addAccessGroupToUser(userId, roles, 200);
+        checkSuccessfulRemoveAccessGroup(response);
+        deleteAccessGroupToUser(userId, roles, 200);
+        UserDto userAddAccessGroup = getUserById(userId, 200);
+        checkGroupAddForUser(userAddAccessGroup);
+    }
 }
