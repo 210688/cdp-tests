@@ -5,6 +5,7 @@ import helpers.filter.cdp_2.AuthFilter;
 import helpers.junit.annotations.cdp_2.AuthorizedAs;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.restassured.RestAssured;
+import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 
@@ -17,15 +18,17 @@ public class AuthExtension implements BeforeAllCallback {
         ServiceUser serviceUser = context.getTestClass()
                 .map(c -> c.getAnnotation(ServiceUser.class))
                 .orElseThrow(() ->
-                        new IllegalStateException(
-                                "Отсутствует аннотация @ServiceUser на классе"));
+                        new RuntimeException(
+                                "ОШИБКА 401: На тестовом классе нет @ServiceUser\n" +
+                                        "Добавь аннотацию: @ServiceUser над классом"));
 
         AuthorizedAs auth = serviceUser.annotationType()
                 .getAnnotation(AuthorizedAs.class);
 
         if (auth == null) {
-            throw new IllegalStateException(
-                    "Аннотация @ServiceUser должна содержать внутри себя @AuthorizedAs");
+            throw new RuntimeException(
+                    "ОШИБКА: У @ServiceUser нет @AuthorizedAs внутри"
+            );
         }
 
         TestUser user = auth.user();

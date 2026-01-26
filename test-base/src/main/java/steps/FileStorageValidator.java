@@ -21,7 +21,7 @@ public class FileStorageValidator {
 
     public static FileUploadResult loadFileInDictionaryCell(String storageType, String fileName,
                                                             FileUploadDto request, int expectedHttpStatusCode) {
-        String url = ADD_FILE_FOR_DICTIONARY_ENDPOINT.getUrlTwoWithValue(storageType, fileName);
+        String url = ADD_FILE_FOR_DICTIONARY_ENDPOINT.getUrlWithParams(storageType, fileName);
 
         return step("Загрузить файл в ячейку словаря", () -> {
             Response response = givenServiceUserCdpV2()

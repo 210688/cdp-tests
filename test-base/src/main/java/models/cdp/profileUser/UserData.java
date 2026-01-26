@@ -25,13 +25,13 @@ public class UserData {
     public UserData() {
         this.login = getRandomStringText(5);
         this.loginUi = getRandomStringTextUi(5);
-        this.displayName = generateRandomFullname();
+        this.displayName = generateRandomFullName(LOCALE_RU);
         this.job = "Тестовый пользователь для проверки регистрации";
         this.organization = "ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
         this.snils = generateRandomSnils();
-        this.mail = generateRandomEmailAddress();
+        this.mail = generateRandomEmailAddressEn();
         this.mail$ = "#$$##";
-        this.telephone = generateRandomPhoneNumber();
+        this.telephone = generateRuPhoneNumber();
         this.dn = "uid=test_register_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
     }
 }
