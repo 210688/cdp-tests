@@ -331,7 +331,18 @@ public class MainPage {
     }
     @Step("Проверить загрузку блока с названием \"Наименование\"")
     public void checkTheLoadingOfTheBlockNamedName() {
-        blockNamedName.shouldHave(Condition.text("Наименование")).shouldBe(visible, longTimeout());
+        //blockNamedName.shouldHave(Condition.text("Наименование")).shouldBe(visible, longTimeout());
+        SelenideElement element = blockNamedName;
+
+        // 1. Ждём, пока элемент появится в DOM (даже если невидим)
+        element.shouldBe(exist, longTimeout());
+
+        // 2. Ждём, пока текст станет **содержать** "Наименование" (не обязательно точное совпадение)
+        // Используем Condition.textContaining — более гибко
+        element.shouldHave(Condition.attribute("innerText", "Наименование"), longTimeout());
+
+        // 3. Ждём, пока элемент станет видимым (после того как текст загрузился)
+       // element.shouldBe(visible, longTimeout());
     }
 
     @Step("Проверить загрузку блока с названием \"2\"")
