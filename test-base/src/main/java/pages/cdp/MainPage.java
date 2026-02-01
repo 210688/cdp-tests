@@ -37,7 +37,7 @@ public class MainPage {
     private final SelenideElement systemLinks = $$("trv-container").get(12);
     private final SelenideElement blockNews = $$("trv-container").get(20);
     private final SelenideElement linkFromTheBlock = $$(".syslink_name").get(7);
-    private final SelenideElement blockNamedName = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
+    private final SelenideElement blockNamedName = $(byText("Редактировать быстрые ссылки"));
     private final SelenideElement blockNamedTwo = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
     private final SelenideElement deleteElementButton = $$(byText("clear")).last();
 
@@ -331,18 +331,7 @@ public class MainPage {
     }
     @Step("Проверить загрузку блока с названием \"Наименование\"")
     public void checkTheLoadingOfTheBlockNamedName() {
-        //blockNamedName.shouldHave(Condition.text("Наименование")).shouldBe(visible, longTimeout());
-        SelenideElement element = blockNamedName;
-
-        // 1. Ждём, пока элемент появится в DOM (даже если невидим)
-        element.shouldBe(exist, longTimeout());
-
-        // 2. Ждём, пока текст станет **содержать** "Наименование" (не обязательно точное совпадение)
-        // Используем Condition.textContaining — более гибко
-        element.shouldHave(Condition.attribute("innerText", "Наименование"), longTimeout());
-
-        // 3. Ждём, пока элемент станет видимым (после того как текст загрузился)
-       // element.shouldBe(visible, longTimeout());
+        blockNamedName.shouldHave(Condition.text("Редактировать быстрые ссылки")).shouldBe(visible, uiTimeout());
     }
 
     @Step("Проверить загрузку блока с названием \"2\"")
