@@ -37,7 +37,7 @@ public class MainPage {
     private final SelenideElement systemLinks = $$("trv-container").get(12);
     private final SelenideElement blockNews = $$("trv-container").get(20);
     private final SelenideElement linkFromTheBlock = $$(".syslink_name").get(7);
-    private final SelenideElement blockNamedName = $$("h4.bs-text-ex__h4").get(6);
+    private final SelenideElement blockNamedName = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(5);
     private final SelenideElement blockNamedTwo = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
     private final SelenideElement deleteElementButton = $$(byText("clear")).last();
 
@@ -329,10 +329,12 @@ public class MainPage {
         cancelButton.click();
         return this;
     }
+
     @Step("Проверить загрузку блока с названием \"Наименование\"")
     public void checkTheLoadingOfTheBlockNamedName() {
-        blockNamedName.shouldHave(Condition.exactText("Редактировать быстрые ссылки")).shouldBe(visible, longestTimeout());
+        blockNamedName.shouldHave(Condition.text("Наименование")).shouldBe(visible, uiTimeout());
     }
+
 
     @Step("Проверить загрузку блока с названием \"2\"")
     public void checkLoadingOfBlockNamedTwo() {
