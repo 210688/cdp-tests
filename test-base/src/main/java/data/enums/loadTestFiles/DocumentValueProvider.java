@@ -1180,7 +1180,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "QSUNR");
         preProdValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         preProdValues.put("CATALOGS_LOG_DOC", "fa99444c-da45-44fe-87f4-681454f16f68");
-        preProdValues.put("CATALOGS_NOEMPTY_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");
+        preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();

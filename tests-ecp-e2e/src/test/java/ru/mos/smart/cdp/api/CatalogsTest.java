@@ -691,13 +691,13 @@ public class CatalogsTest {
     @DisplayName("Получить информацию о непустых каталогах по коду источника")
     @Description("Проверить, что получаем информацию обо всех непустых каталогах по коду источника")
     void getInformationAboutNonEmptyDirectoriesBySourceCode() throws IOException {
-     //   String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_EHD_RESPONSE"));
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_EHD_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutNonEmptyDirectoriesBySourceCode("EHD", SC_OK);
-//        checkJsonBlockEquality("Проверить, что получаем информацию обо всех непустых каталогах по коду источника",
-//                expectedResponse,
-//                response,
-//                "id",
-//                getDocumentValue("CATALOGS_NOEMPTY_EHD_ID"));
+        checkJsonBlockEquality("Проверить, что получаем информацию обо всех непустых каталогах по коду источника",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_NOEMPTY_EHD_ID"));
     }
 
     @Test
@@ -915,7 +915,7 @@ public class CatalogsTest {
                 ("CATALOGS_DATA_BUFF_PUBLISH_CODE"), "0", "16", getDocumentValue
                 ("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE"), SC_OK);
         checkJsonBlockEquality("Проверить, что получаем данные процессов публикации и результатов публикации" +
-                " каталога по его коду и источнику данных",
+                        " каталога по его коду и источнику данных",
                 expectedResponse,
                 response,
                 "processId",
