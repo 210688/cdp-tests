@@ -18,6 +18,8 @@ import java.util.Collections;
 import java.util.List;
 
 import static api.steps.cdp_2.UserSteps.getUserById;
+import static api.steps.constructor_form.AccessGroupSteps.checkAccessGroupAdded;
+import static api.steps.constructor_form.AccessGroupSteps.checkAccessGroupRemoved;
 import static api.steps.constructor_form.PermissionsSteps.*;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
@@ -116,7 +118,7 @@ public class PermissionsAndDeniedTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Снятие группы доступа с пользователя")
-    @Description("Проверить, что у тестового пользователя удаляется группа доступа")
+    @Description("Проверить, что у пользователя 'autotest_test_user_add_group 'удаляется группа доступа 'Внешний пользователь' ")
     void checkUserAccessGroupRemoval() {
         String groupToRemove = "Внешний пользователь";
         String groupShouldRemain = "NEW_USER";
@@ -126,11 +128,11 @@ public class PermissionsAndDeniedTests {
         UserDto userAccessGroupAdd = getUserById(userId, 200);
         checkGroupExistsForUser(userAccessGroupAdd, groupToRemove, groupShouldRemain);
         Response response = deleteAccessGroupToUser(userId, roles, 200);
-        checkSuccessfulRemoveAccessGroup(response);
+        checkAccessGroupRemoved("autotest_test_user_add_group", "Внешний пользователь",  response);
         UserDto userDeleteAccessGroup = getUserById(userId, 200);
         checkAccessGroupRemovedForUserName(userDeleteAccessGroup, groupToRemove, groupShouldRemain);
         addAccessGroupToUser(userId, roles, 200);
-        checkSuccessfulRemoveAccessGroup(response);
+        checkAccessGroupAdded("autotest_test_user_add_group", "Внешний пользователь",  response);
         UserDto userAddAccessGroup = getUserById(userId, 200);
         checkGroupExistsForUser(userAddAccessGroup, groupToRemove, groupShouldRemain);
     }
@@ -144,13 +146,13 @@ public class PermissionsAndDeniedTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить группу доступа пользователю")
-    @Description("Проверить, что тестовому пользователя назначается группа доступа")
+    @Description("Проверить, что тестовому пользователя назначается группа доступа 'Внешний пользователь' ")
     void checkUserAccessAddGroup() {
         List<String> roles = List.of("Внешний пользователь");
 
         String userId = permissionsSteps.searchUserForConstructorForm("autotest_test_user_addd_group", SC_OK);
         Response response = addAccessGroupToUser(userId, roles, 200);
-        checkSuccessfulRemoveAccessGroup(response);
+        checkAccessGroupAdded("autotest_test_user_addd_group", "Внешний пользователь",  response);
         deleteAccessGroupToUser(userId, roles, 200);
         UserDto userAddAccessGroup = getUserById(userId, 200);
         checkGroupAddForUser(userAddAccessGroup);
