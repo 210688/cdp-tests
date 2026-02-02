@@ -239,6 +239,7 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2328")
     @AllureId("24702")
     @Owner("Gordienko")
     @Layer("api")
