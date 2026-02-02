@@ -1709,6 +1709,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_NOEMPTY_ID", "6d929d54-7db1-4da5-815a-12c3673f2e7c");
         prodValues.put("CATALOGS_NOEMPTY_EHD_ID", "6d929d54-7db1-4da5-815a-12c3673f2e7c");
         prodValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
+        prodValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "6ac40488-cde0-402f-adbb-da117b381a5d");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
