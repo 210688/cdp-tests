@@ -143,6 +143,7 @@ public class EtpTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2329")
     @AllureId("24261")
     @Owner("Gordienko")
     @Layer("api")
