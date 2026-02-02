@@ -7,17 +7,15 @@ import io.restassured.response.Response;
 import models.cdp.access.AccessFolderRequestRoot;
 import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
+import models.cdp.dssign.DssignData;
 import models.cdp.erknm.ErknmData;
-import models.cdp.etp.EtpStatusForPguRoot;
 
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
-import static authorization.spec.AuthSpec.givenAuthUser;
-import static authorization.spec.AuthSpec.givenServiceUser;
+import static authorization.spec.AuthSpec.*;
 import static data.endpoints.AccessEndpoint.*;
-import static data.endpoints.EtpEndpoint.ETP_CRUD_CREATE;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -32,7 +30,7 @@ public class AccessSteps {
 
     public static Response sendRequest(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
         return step(stepName, () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .body(requestBody)
                     .request(method, url)
                     .then()
@@ -55,6 +53,54 @@ public class AccessSteps {
         });
     }
 
+    public static UserProfileItem[] getListOfUsersToGrantAccessRightsWithNonExistentFullNames(String fio, int httpStatusCode) {
+        return step("Получить список пользователей для предоставления прав доступа с несуществующем fio", () -> {
+            Response response = givenServiceUser()
+                    .get(USER_LIST.getUrl() + fio)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(UserProfileItem[].class);
+        });
+    }
+
+    public static DssignData getListOfUsersToGrantAccessRightsToWithThePostMethod(String fio, int httpStatusCode) {
+        return step("Получить список пользователей для предоставления прав доступа с несуществующем fio", () -> {
+            Response response = givenServiceUser()
+                    .post(USER_LIST.getUrl() + fio)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(DssignData.class);
+        });
+    }
+
+    public static Response getListOfUsersToGrantAccessRightsWithAnEmptyFields(int httpStatusCode) {
+        return step("Получить список пользователей для предоставления прав доступа с пустым полем", () -> {
+            Response response = givenServiceUser()
+                    .get(USER_LIST.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkHtml404Response(String expectedHtml, Response response) {
+        step("Проверить, что ответ содержит HTTP 404 и ожидаемый HTML-шаблон", () -> {
+            assertThat(response.getStatusCode())
+                    .as("Ожидается HTTP 404")
+                    .isEqualTo(404);
+            String actualHtml = response.getBody().asString();
+            assertThat(actualHtml)
+                    .as("Ожидаемый HTML-ответ не совпадает")
+                    .isEqualToIgnoringWhitespace(expectedHtml);
+        });
+    }
+
     public static RolesListItem[] getListsOfRoles(String roleName, int httpStatusCode) {
         return step("Получить списки ролей для предоставления прав доступа", () -> {
             Response response = givenAuthUser()
@@ -64,6 +110,42 @@ public class AccessSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(RolesListItem[].class);
+        });
+    }
+
+    public static RolesListItem[] getListsOfRolesToGrantAccessRightsToNonExistentRole(String roleName, int httpStatusCode) {
+        return step("Получить списки ролей для предоставления прав доступа с несуществующей ролью", () -> {
+            Response response = givenServiceUser()
+                    .get(ROLES_LIST.getUrl() + roleName)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RolesListItem[].class);
+        });
+    }
+
+    public static DssignData getListsOfRolesToGrantAccessRightsWithThePutMethod(String roleName, int httpStatusCode) {
+        return step("Получить списки ролей для предоставления прав доступа с методом put", () -> {
+            Response response = givenServiceUser()
+                    .put(ROLES_LIST.getUrl() + roleName)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(DssignData.class);
+        });
+    }
+
+    public static Response getListsOfRolesToGrantAccessRightsWithAnEmptyField(int httpStatusCode) {
+        return step("Получить списки ролей для предоставления прав доступа с пустым полем", () -> {
+            Response response = givenServiceUser()
+                    .get(ROLES_LIST.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 
@@ -147,15 +229,16 @@ public class AccessSteps {
         step("Проверить, что в ответе на запрос приходит пустой список", () -> assertThat(responseBody).isEmpty());
     }
 
+    public static void checkThatTheResponseContainsAnEmptyArray(RolesListItem[] responseBody) {
+        step("Проверить, что в ответе на запрос приходит пустой список", () -> assertThat(responseBody).isEmpty());
+    }
     public static void checkRolesInList(RolesListItem[] actualRoleList, String expectedName,
                                         String expectedCode) {
         step("Проверить, что тело ответа содержит роль " + expectedName + ", код роли " + expectedCode, () -> {
-
             RolesListItem foundRoles = Arrays.stream(actualRoleList)
                     .filter(roles -> roles.name().equals(expectedName))
                     .findFirst()
                     .orElseThrow(() -> new AssertionError("Роль доступа '" + expectedName + "' не найдена в списке"));
-
             softAssertions()
                     .assertThat(foundRoles.code())
                     .as("Ожидаемое имя роли для кода %s - %s, фактическая роль - %s", expectedCode, expectedName,
@@ -164,55 +247,30 @@ public class AccessSteps {
 
         });
     }
-
-    public static void checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaFalseJsonPatchPartialViaPut(String expectedResponse, Response response) {
-        step("Проверить, что обновляются данные документа заданного типа со значением false с JSON Patch (частичное) через PUT", () -> {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode expectedJson = mapper.readTree(expectedResponse);
-            JsonNode actualJson = mapper.readTree(response.asString());
-            assertEquals(expectedJson, actualJson);
-        });
-    }
-
-    public static void checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchPartialViaPut(String expectedResponse, Response response) {
-        step("Проверить, что обновляются данные документа заданного типа со значением true с JSON Patch (частичное) через PUT", () -> {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode expectedJson = mapper.readTree(expectedResponse);
-            JsonNode actualJson = mapper.readTree(response.asString());
-            assertEquals(expectedJson, actualJson);
-        });
-    }
-
     public static void checkUserInList(UserProfileItem[] actualUserList, String expectedLogin,
                                        String expectedMail, String expectedOrganization, String expectedFio) {
         step("Проверить, что тело ответа содержит пользователя с логином " + expectedLogin + ", почтой " + expectedMail + ", " +
                 "организацией " + expectedOrganization + " и ФИО " + expectedFio, () -> {
-
             UserProfileItem foundUser = Arrays.stream(actualUserList)
                     .filter(user -> user.login().equals(expectedLogin))
                     .findFirst()
                     .orElseThrow(() -> new AssertionError("Пользователь с логином '" + expectedLogin + "' не найден"));
-
             softAssertions()
                     .assertThat(foundUser.mail())
                     .as("Ожидаемая почта для логина %s - %s, фактическая почта - %s", expectedLogin, expectedMail, foundUser.mail())
                     .isEqualTo(expectedMail);
-
             softAssertions()
                     .assertThat(foundUser.organization())
                     .as("Ожидаемая организация для логина %s - %s, фактическая организация - %s", expectedLogin, expectedOrganization,
                             foundUser.organization())
                     .isEqualTo(expectedOrganization);
-
             softAssertions()
                     .assertThat(foundUser.fio())
                     .as("Ожидаемое ФИО для логина %s - %s, фактическое ФИО - %s", expectedLogin, expectedFio, foundUser.fio())
                     .isEqualTo(expectedFio);
-
             long mailCount = Arrays.stream(actualUserList)
                     .filter(user -> user.mail().equals(expectedMail))
                     .count();
-
             softAssertions()
                     .assertThat(mailCount)
                     .as("Почта %s должна быть уникальной среди всех пользователей, но она встречается %d раз", expectedMail, mailCount)
@@ -246,7 +304,7 @@ public class AccessSteps {
 
     public static Response getListsOfUsersToGrantAccessRightsTo(String fio, int httpStatusCode) {
         return step("Получить списки пользователей для предоставления прав доступа", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST.getUrl() + fio)
                     .then()
                     .extract()

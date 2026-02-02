@@ -42,6 +42,8 @@ public enum ErrorMessage {
     ERKNM_ERROR_RECEIVING_DOCUMENT("Первичная передача паспорта проверки: ресурс не найден, Ошибка получения документа Решение о проверке., " +
             "Документ не найден."),
     POST_NOT_SUPPORTED("Request method 'POST' not supported"),
+
+    PUT_NOT_SUPPORTED("Request method 'PUT' not supported"),
     REPORTER_WORD_ERROR("Вставка документа Word (Html, Rtf) в исходный документ Word (Html, Rtf) " +
             "и запись результата в хранилище: внутренняя ошибка сервера"),
     UNSUPPORTED_BUS_MESSAGE_TYPE("java.lang.UnsupportedOperationException: Unsupported bus message type: 1"),
