@@ -1700,6 +1700,7 @@ public class DocumentValueProvider {
         prodValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "3d9b5474-5dd7-4702-86b3-58a388dd3f77");
         prodValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "VPRWS");
         prodValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
+        prodValues.put("CATALOGS_LOG_DOC", "755eb74c-1fd9-4b00-b828-27edb6dcf8ca");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
