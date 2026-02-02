@@ -1183,6 +1183,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_NOEMPTY_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");
         preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");
         preProdValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
+        preProdValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "82cc25eb-ec04-44c8-8e31-d31aba1b0bae");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
