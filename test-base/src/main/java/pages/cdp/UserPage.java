@@ -7,7 +7,6 @@ import io.qameta.allure.Step;
 import models.cdp.profileUser.ProfileData;
 import models.cdp.profileUser.UserAttributes;
 
-import java.time.Duration;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static com.codeborne.selenide.CollectionCondition.*;
@@ -369,11 +368,11 @@ public class UserPage {
 
     @Step("Ввести в поле пароль  латинские буквы")
     public UserPage enterLatinLettersInThePasswordField() {
-        lettersInThePasswordField.setValue("qwertyTyIup").should(visible, longTimeout());;
+        lettersInThePasswordField.setValue("qwertyTyIup").should(visible, longTimeout());
         return this;
     }
 
-    @Step("Ввести в поле пароль меньше  9 букв")
+    @Step("Ввести в поле пароль меньше 9 букв")
     public UserPage enter9LettersInThePasswordField() {
         lettersInThePasswordField.setValue("Qwerty12").shouldBe(visible, defaultTimeout());
         return this;

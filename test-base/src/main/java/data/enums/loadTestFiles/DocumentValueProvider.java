@@ -960,7 +960,7 @@ public class DocumentValueProvider {
         preProdValues.put("ACCESS_LOG_ID", "da5dbba3-3c01-4768-adda-92635e47101f");
         preProdValues.put("CATALOGS_DATA_BUFF_ID", "f55dd34b-602e-4179-b845-4c83f109839e");
         preProdValues.put("CATALOGS_DATA_BUFF_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff/preprod/response.json");
-        preProdValues.put("CATALOGS_LOG_DOC_ID", "417a9442-d598-46dc-a91b-903b9f457e9e");
+        preProdValues.put("CATALOGS_LOG_DOC_ID", "0541f0d3-58a2-4955-b6fb-ce6fddc57c10");
         preProdValues.put("CATALOGS_LOG_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_log_id/preprod/response.json");
         preProdValues.put("ETP_CRUD_FETCH_REQUEST", "filesForTests/etp/etp_crud_fetch/request/preprod/request.json");
         preProdValues.put("ETP_CRUD_FETCH_RESPONSE", "filesForTests/etp/etp_crud_fetch/response/preprod/response.json");
