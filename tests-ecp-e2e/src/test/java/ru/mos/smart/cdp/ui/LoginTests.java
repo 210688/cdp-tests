@@ -184,8 +184,9 @@ public class LoginTests extends CdpTestBase {
                 .clickTheYesDeleteButton()
                 .clickTheSaveButton()
                 .clickTheCloseButton()
-                .waitForFormMainPage()
-                .checkTheLoadingOfTheBlockNamedName();
+                .checkTheLoadingOfTheBlockNamedName()
+                .waitForFormMainPage();
+
 
 
     }
