@@ -501,7 +501,7 @@ public class CatalogsTest {
     }
 
     @Test
-    @Defect("https://itpm.mos.ru/browse/CDP-2147")
+    @Defect("https://itpm.mos.ru/browse/CDP-2147, Баг с разным ответом от сервера")
     @AllureId("24862")
     @Owner("Gordienko")
     @Layer("api")
