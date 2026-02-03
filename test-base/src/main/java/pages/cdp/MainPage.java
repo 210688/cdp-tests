@@ -331,8 +331,9 @@ public class MainPage {
     }
 
     @Step("Проверить загрузку блока с названием \"Наименование\"")
-    public void checkTheLoadingOfTheBlockNamedName() {
+    public MainPage checkTheLoadingOfTheBlockNamedName() {
         blockNamedName.shouldHave(Condition.text("Наименование")).shouldBe(visible, uiTimeout());
+        return this;
     }
 
 
