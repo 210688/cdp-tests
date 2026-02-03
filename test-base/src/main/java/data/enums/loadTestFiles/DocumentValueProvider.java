@@ -602,6 +602,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_NOEMPTY_ID", "63fd7283-9312-4aba-8469-99733af0cbbc");
         stageValues.put("CATALOGS_LOG_DOC", "75a19366-8eef-419b-8114-aeaa48ca8f5f");
         stageValues.put("ETP_CRUD_FIND_SERVICE", "065303");
+        stageValues.put("UNIFED_ACCESS_SYSTEM", "Единая Цифровая Платформа SMART (тест)");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1184,6 +1185,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");
         preProdValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
         preProdValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "82cc25eb-ec04-44c8-8e31-d31aba1b0bae");
+        preProdValues.put("UNIFED_ACCESS_SYSTEM", "Единая Цифровая Платформа SMART (Предпрод)");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1710,6 +1712,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_NOEMPTY_EHD_ID", "6d929d54-7db1-4da5-815a-12c3673f2e7c");
         prodValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
         prodValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "6ac40488-cde0-402f-adbb-da117b381a5d");
+        prodValues.put("UNIFED_ACCESS_SYSTEM", "Единую Цифровую Платформу");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

@@ -42,7 +42,7 @@ public class LoginTests extends CdpTestBase {
         String username = generateRandomUsernameEn();
         String password = generateRandomNegativePassword(LOCALE_EN);
         loginPage.openAutorizationPageWithGosSudir()
-                .mainAuthInSudirGos(username, password)
+                .logInUsingOtherLoginMethods(username, password)
                 .checkMessageWrongPasswordOrName(WRONG_NAME_OR_PASSWORD_SUDIR.content);
     }
 

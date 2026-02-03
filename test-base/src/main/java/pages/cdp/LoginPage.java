@@ -17,6 +17,7 @@ import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 import static config.ConfigHelper.getWebSecureUrl;
 import static config.ConfigHelper.getWebUrl;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
@@ -79,7 +80,7 @@ public class LoginPage {
 
     @Step("Проверить сообщение на странице авторизации другие способы входа")
     public static void checkTheMessageOnTheLoginPageForOtherLoginMethods() {
-        systemHeaderLoginMethods.shouldHave(text("Единая Цифровая Платформа SMART"));
+        systemHeaderLoginMethods.shouldHave(text(getDocumentValue("UNIFED_ACCESS_SYSTEM")));
         submitButtonSudir.shouldHave(text("Войти"));
     }
 
@@ -252,7 +253,7 @@ public class LoginPage {
     public LoginPage logInUsingOtherLoginMethods(String login, String password) {
         step("Авторизоваться через другие способы входа: ", () -> {
             loginGosSudir();
-            checkLoginPageGosSudir();
+            checkTheMessageOnTheLoginPageForOtherLoginMethods();
             enterLoginSudir(login);
             enterPassword(password);
             clickEnterSudir();
