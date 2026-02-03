@@ -369,7 +369,7 @@ public class UserPage {
 
     @Step("Ввести в поле пароль  латинские буквы")
     public UserPage enterLatinLettersInThePasswordField() {
-        lettersInThePasswordField.setValue("qwertyTyIup");
+        lettersInThePasswordField.setValue("qwertyTyIup").should(visible, longTimeout());;
         return this;
     }
 
