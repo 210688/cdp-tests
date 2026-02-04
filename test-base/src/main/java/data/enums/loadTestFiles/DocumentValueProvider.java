@@ -320,7 +320,7 @@ public class DocumentValueProvider {
         stageValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
         stageValues.put("CATALOGS_DICT_RESPONSE", "filesForTests/catalogs/catalogs_dict/response.json");
         stageValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/stage/response.json");
-        stageValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
+        stageValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc/stage/catalogDoc.json");
         stageValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         stageValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
         stageValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/catalogs/catalog_document_types_all/response.json");
@@ -606,7 +606,7 @@ public class DocumentValueProvider {
 
         Map<String, String> preProdValues = new HashMap<>();
         preProdValues.put("ADDRESSES_ID_DOCUMENT", "0616e874-7bb2-4fa8-80f7-fae6f52a99c1");
-        preProdValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
+        preProdValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc/preprod/catalogDoc.json");
         preProdValues.put("DICTIONARY_JSON_ID", "e51871b1-8fe4-4f2e-85ec-ac361cbba0db");
         preProdValues.put("ERKNM_ID_DOCUMENT", "0d7bde2c-0262-440e-b415-1b173f7ff1a8");
         preProdValues.put("RNIP_REQUEST_POOL", "filesForTests/rnip/preprod/responseBody.json");
@@ -960,7 +960,7 @@ public class DocumentValueProvider {
         preProdValues.put("ACCESS_LOG_ID", "da5dbba3-3c01-4768-adda-92635e47101f");
         preProdValues.put("CATALOGS_DATA_BUFF_ID", "f55dd34b-602e-4179-b845-4c83f109839e");
         preProdValues.put("CATALOGS_DATA_BUFF_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff/preprod/response.json");
-        preProdValues.put("CATALOGS_LOG_DOC_ID", "417a9442-d598-46dc-a91b-903b9f457e9e");
+        preProdValues.put("CATALOGS_LOG_DOC_ID", "0541f0d3-58a2-4955-b6fb-ce6fddc57c10");
         preProdValues.put("CATALOGS_LOG_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_log_id/preprod/response.json");
         preProdValues.put("ETP_CRUD_FETCH_REQUEST", "filesForTests/etp/etp_crud_fetch/request/preprod/request.json");
         preProdValues.put("ETP_CRUD_FETCH_RESPONSE", "filesForTests/etp/etp_crud_fetch/response/preprod/response.json");
@@ -1182,6 +1182,11 @@ public class DocumentValueProvider {
         preProdValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         preProdValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/resp.json");
         preProdValues.put("CATALOGS_NOEMPTY_ID", "b59c13cb-bc57-4df1-8576-3b898a2f12db");
+        preProdValues.put("CATALOGS_LOG_DOC", "1c225c88-5ae6-427f-9ddc-dc0617eac8e3");
+        preProdValues.put("CATALOGS_NOEMPTY_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");
+        preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");
+        preProdValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
+        preProdValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "82cc25eb-ec04-44c8-8e31-d31aba1b0bae");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1442,7 +1447,7 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_RESPONSE", "filesForTests/filestore/v2_files_parent/response/prod/response.json");
         prodValues.put("FILESTORE_V2_SIGN_ALL_ID", "3aeb81c4-c36d-4bbf-bf05-63f2602bfb87");
         prodValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/prod/response.json");
-        prodValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc.json");
+        prodValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc/prod/catalogDoc.json");
         prodValues.put("REPORTER_V1_MORPHER_GET_SEX_RESPONSE", "filesForTests/reporter/v1_morpher_get_sex/response.json");
         prodValues.put("CATALOGS_DICT_RESPONSE", "filesForTests/catalogs/catalogs_dict/response.json");
         prodValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/prod/response.json");
@@ -1703,6 +1708,11 @@ public class DocumentValueProvider {
         prodValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "3d9b5474-5dd7-4702-86b3-58a388dd3f77");
         prodValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "VPRWS");
         prodValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
+        prodValues.put("CATALOGS_LOG_DOC", "755eb74c-1fd9-4b00-b828-27edb6dcf8ca");
+        prodValues.put("CATALOGS_NOEMPTY_ID", "6d929d54-7db1-4da5-815a-12c3673f2e7c");
+        prodValues.put("CATALOGS_NOEMPTY_EHD_ID", "6d929d54-7db1-4da5-815a-12c3673f2e7c");
+        prodValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
+        prodValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "6ac40488-cde0-402f-adbb-da117b381a5d");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

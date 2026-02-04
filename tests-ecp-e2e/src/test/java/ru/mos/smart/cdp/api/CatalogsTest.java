@@ -241,6 +241,7 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2328")
     @AllureId("24702")
     @Owner("Gordienko")
     @Layer("api")
@@ -453,6 +454,7 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2328")
     @AllureId("24722")
     @Owner("Gordienko")
     @Layer("api")
@@ -501,7 +503,7 @@ public class CatalogsTest {
     }
 
     @Test
-    @Defect("https://itpm.mos.ru/browse/CDP-2147")
+    @Defect("https://itpm.mos.ru/browse/CDP-2147, Баг с разным ответом от сервера")
     @AllureId("24862")
     @Owner("Gordienko")
     @Layer("api")
@@ -903,7 +905,7 @@ public class CatalogsTest {
                 ("CATALOGS_DATA_BUFF_PUBLISH_CODE"), "0", "16", getDocumentValue
                 ("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE"), SC_OK);
         checkJsonBlockEquality("Проверить, что получаем данные процессов публикации и результатов публикации" +
-                " каталога по его коду и источнику данных",
+                        " каталога по его коду и источнику данных",
                 expectedResponse,
                 response,
                 "processId",
@@ -1175,11 +1177,12 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2330")
     @AllureId("24673")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-            @Tag("positive"), @Tag("platform"), @Tag("prod")})
+            @Tag("positive"), @Tag("platform"), @Tag("prod"), @Tag("defect")})
     @DisplayName("Получить данные текущего процесса публикации")
     @Description("Проверить, что получаем данные текущего процесса публикации")
     void getDataFromTheCurrentPublishingProcess() throws IOException {
