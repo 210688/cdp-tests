@@ -1,23 +1,24 @@
 {
-  "id": "4515e94e-3be9-4d70-8be6-4e2217cf648c",
+  "id": "0bcf77b0-53da-41c1-afe0-e2ac343ff8e1",
   "catalogSpec": {
-    "id": "4515e94e-3be9-4d70-8be6-4e2217cf648c",
-    "code": "-4",
-    "typeId": "1",
-    "name": "Состояние подписи",
-    "type": "STRING",
+    "id": "0bcf77b0-53da-41c1-afe0-e2ac343ff8e1",
+    "code": "1235515",
+    "typeId": "4",
+    "name": "Функциональное назначение объекта",
+    "type": "DICT",
     "isPrimaryKey": false,
-    "isEdit": false,
-    "isReq": false,
-    "tehName": "signature",
-    "solrTehName": "f_signature",
+    "isEdit": true,
+    "isReq": true,
+    "tehName": "FunctionalPurpose",
+    "solrTehName": "f_FunctionalPurpose",
     "maxLength": "4000",
+    "dictId": 3008,
     "isDeleted": false,
     "isDeletedTmp": false,
     "isMulti": false,
     "isManual": false,
     "isManualInputGeo": false,
-    "catalogId": "6e1f777b-238c-4e13-b0a3-7e4175e4eb7f",
-    "orderIndex": 20
+    "catalogId": "d82700c0-1088-4a0d-aaf6-ca21ee89e4b8",
+    "orderIndex": 9
   }
 }

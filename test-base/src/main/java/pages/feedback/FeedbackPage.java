@@ -101,7 +101,7 @@ public class FeedbackPage {
 
     @Step("Проверить, что открылся справочник \"Обращения\"")
     public FeedbackPage checkThatTheAppealsDirectoryHasOpened() {
-        $("[title='Обращения']").shouldBe(visible);
+        $("[title='Обращения']").shouldBe(visible, defaultTimeout());
         return this;
     }
 

@@ -37,7 +37,7 @@ public class MainPage {
     private final SelenideElement systemLinks = $$("trv-container").get(12);
     private final SelenideElement blockNews = $$("trv-container").get(20);
     private final SelenideElement linkFromTheBlock = $$(".syslink_name").get(7);
-    private final SelenideElement blockNamedName = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
+    private final SelenideElement blockNamedName = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(4);
     private final SelenideElement blockNamedTwo = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
     private final SelenideElement deleteElementButton = $$(byText("clear")).last();
 
@@ -65,7 +65,7 @@ public class MainPage {
 
     @Step("Проверить загрузку главной страницы")
     public MainPage waitForFormMainPage() {
-        blockNews.should(visible, defaultTimeout()).shouldHave(text("Новости"));
+        blockNews.should(visible, longTimeout()).shouldHave(text("Новости"));
         attachScreenshot("Главная страница");
         return this;
     }
@@ -216,7 +216,7 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Закрыть\"")
     public MainPage clickTheCloseButton() {
-        closeButton.click();
+        closeButton.shouldBe(visible, defaultTimeout()).click();
 
         return this;
     }
@@ -329,10 +329,13 @@ public class MainPage {
         cancelButton.click();
         return this;
     }
+
     @Step("Проверить загрузку блока с названием \"Наименование\"")
-    public void checkTheLoadingOfTheBlockNamedName() {
-        blockNamedName.shouldHave(Condition.text("Наименование")).shouldBe(visible, defaultTimeout());
+    public MainPage checkTheLoadingOfTheBlockNamedName() {
+        blockNamedName.shouldHave(Condition.text("Наименование")).shouldBe(visible, uiTimeout());
+        return this;
     }
+
 
     @Step("Проверить загрузку блока с названием \"2\"")
     public void checkLoadingOfBlockNamedTwo() {

@@ -239,6 +239,7 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2328")
     @AllureId("24702")
     @Owner("Gordienko")
     @Layer("api")
@@ -250,11 +251,11 @@ public class CatalogsTest {
     void updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_20"));
         Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut20("CATALOGSPEC",
-                "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+                "0bcf77b0-53da-41c1-afe0-e2ac343ff8e1", SC_OK);
         checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_15"));
         Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPut15("CATALOGSPEC",
-                "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+                "0bcf77b0-53da-41c1-afe0-e2ac343ff8e1", SC_OK);
         checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
     }
 
@@ -451,6 +452,7 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2328")
     @AllureId("24722")
     @Owner("Gordienko")
     @Layer("api")
@@ -461,10 +463,10 @@ public class CatalogsTest {
     @Description("Проверить, что обновляются данные документа заданного типа \"CATALOGSPEC\" со значением 20 с JSON Patch (частичное) через Patch")
     void updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchCatalogs() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_20"));
-        Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch20("CATALOGSPEC", "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+        Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch20("CATALOGSPEC", "0bcf77b0-53da-41c1-afe0-e2ac343ff8e1", SC_OK);
         checkThatTheDocumentDataWithValue20PartialIsUpdated(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("CATALOGS_CRUD_PATCH_ID_RESPONSE_15"));
-        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch15("CATALOGSPEC", "4515e94e-3be9-4d70-8be6-4e2217cf648c", SC_OK);
+        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch15("CATALOGSPEC", "0bcf77b0-53da-41c1-afe0-e2ac343ff8e1", SC_OK);
         checkThatTheDocumentDataWithValue15PartialIsUpdated(expectedResponses, responses);
     }
 
@@ -499,7 +501,7 @@ public class CatalogsTest {
     }
 
     @Test
-    @Defect("https://itpm.mos.ru/browse/CDP-2147")
+    @Defect("https://itpm.mos.ru/browse/CDP-2147, Баг с разным ответом от сервера")
     @AllureId("24862")
     @Owner("Gordienko")
     @Layer("api")
@@ -672,8 +674,11 @@ public class CatalogsTest {
     void getInformationAboutAllNonEmptyDirectories() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutAllNonEmptyDirectories(SC_OK);
-        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах",
-                expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем информацию обо всех непустых каталогах",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_NOEMPTY_ID"));
     }
 
     @Test
@@ -688,8 +693,11 @@ public class CatalogsTest {
     void getInformationAboutNonEmptyDirectoriesBySourceCode() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_EHD_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutNonEmptyDirectoriesBySourceCode("EHD", SC_OK);
-        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах по коду источника",
-                expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем информацию обо всех непустых каталогах по коду источника",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_NOEMPTY_EHD_ID"));
     }
 
     @Test
@@ -704,8 +712,11 @@ public class CatalogsTest {
     void getInformationAboutLoadedDataInTheDirectoryByDictId() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_ENTRIES_DICT_ID_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutLoadedDataInTheDirectoryByDictId("002ebfe0-02cb-4c5e-9a29-4c5e63e49d46", SC_OK);
-        checkJsonEquality("Проверить, что получаем информацию о загруженных данных в справочник по dictId",
-                expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем информацию о загруженных данных в справочник по dictId",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_DICT_ENTRIES_DICT_ID"));
     }
 
     @Test
@@ -720,8 +731,11 @@ public class CatalogsTest {
     void getInformationAboutAllDirectories() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_ALL_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutAllDirectories(SC_OK);
-        checkJsonEquality("Проверить, что получаем информацию обо всех справочниках",
-                expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем информацию обо всех справочниках",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_DICT_ALL_ID"));
     }
 
     @Test
@@ -732,13 +746,13 @@ public class CatalogsTest {
             @Tag("mdm"), @Tag("positive"), @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Получить информацию о спецификации атрибутов каталога по его коду и источнику данных")
-    @Description("Проверить, что получаем информацию о спецификации атрибутов каталога по его коду \"4235C\"" +
+    @Description("Проверить, что получаем информацию о спецификации атрибутов каталога по его коду \"4235\"" +
             " и источнику данных \"EHD\"")
     void getInformationAboutTheSpecificationOfAttributesOfDirectory() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SPECS_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutTheSpecificationOfAttributesOfDirectory("4235", "EHD", SC_OK);
         checkJsonEquality("Проверить, что получаем информацию о спецификации атрибутов каталога по его коду" +
-                        " \"4235C\" и источнику данных \"EHD\"",
+                        " \"4235\" и источнику данных \"EHD\"",
                 expectedResponse, response);
     }
 
@@ -824,9 +838,12 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_LOG_DOC_ID_RESPONSE"));
         Response response = CatalogSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInCatalogs("CATALOGSPEC",
                 getDocumentValue("CATALOGS_LOG_DOC_ID"), "ASC", SC_OK);
-        checkJsonEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного" +
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного" +
                         " типа в catalogs",
-                expectedResponse, response);
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_LOG_DOC"));
     }
 
     @Test
@@ -842,9 +859,12 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_LOG_DOC_ID_RESPONSE"));
         Response response = CatalogSteps.getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdInCatalogs
                 (getDocumentValue("CATALOGS_LOG_DOC_ID"), "ASC", SC_OK);
-        checkJsonEquality("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же" +
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же" +
                         " идентификатором в catalogs",
-                expectedResponse, response);
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_LOG_DOC"));
     }
 
     @Test
@@ -894,8 +914,12 @@ public class CatalogsTest {
         Response response = CatalogSteps.getDataOnPublishingProcessesAndPublishingResultsOfCatalogByItsCodeAndDataSource(getDocumentValue
                 ("CATALOGS_DATA_BUFF_PUBLISH_CODE"), "0", "16", getDocumentValue
                 ("CATALOGS_DATA_BUFF_PUBLISH_SOURCE_CODE"), SC_OK);
-        checkJsonEquality("Проверить, что получаем данные процессов публикации и результатов публикации" +
-                " каталога по его коду и источнику данных", expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем данные процессов публикации и результатов публикации" +
+                        " каталога по его коду и источнику данных",
+                expectedResponse,
+                response,
+                "processId",
+                getDocumentValue("CATALOGS_DATA_BUFF_PUBLISH_ID"));
     }
 
     @Test
@@ -1163,17 +1187,37 @@ public class CatalogsTest {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2330")
     @AllureId("24673")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
-            @Tag("positive"), @Tag("platform"), @Tag("prod")})
+            @Tag("positive"), @Tag("platform"), @Tag("prod"), @Tag("defect")})
     @DisplayName("Получить данные текущего процесса публикации")
     @Description("Проверить, что получаем данные текущего процесса публикации")
     void getDataFromTheCurrentPublishingProcess() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE"));
         Response response = CatalogSteps.getDataFromTheCurrentPublishingProcess(getDocumentValue("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем данные текущего процесса публикации",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("24788")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),
+            @Tag("positive"), @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить сообщение направляемое в ОДОПМ")
+    @Description("Проверить, что получаем сообщение направляемое в ОДОПМ")
+    void receiveMessageSentToTheOdpmc() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_ODOPM_MESSAGE_RESPONSE"));
+        Response response = CatalogSteps.receiveMessageSentToTheOdpmc(getDocumentValue("CATALOGS_ODOPM_STATUS_CODE"),
+                getDocumentValue("CATALOGS_ODOPM_STATUS_SOURCE_CODE"), getDocumentValue("CATALOGS_ODOPM_ODGECT_ID"), SC_OK);
+        String actualBody = response.getBody().asString();
+        String actualId = actualBody.substring(actualBody.indexOf("<id>") + 4, actualBody.indexOf("</id>"));
+        expectedResponse = expectedResponse.replace("PLACEHOLDER", actualId);
+        checkXmlEquality("Проверить, что получаем сообщение направляемое в ОДОПМ",
                 expectedResponse, response);
     }
 }

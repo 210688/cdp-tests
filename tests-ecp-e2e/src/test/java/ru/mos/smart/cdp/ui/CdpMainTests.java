@@ -45,7 +45,6 @@ public class CdpMainTests extends CdpTestBase {
         sidebarPage
                 .clickSidebarMenu(SERVICES_AND_FUNCTION)
                 .goToSubMenu(SERVICES_AND_FUNCTION, TASK);
-
         cdpMainPage
                 .enterSpecialInTheFieldSymbols(values)
                 .checkThatTheTableIsEmpty();

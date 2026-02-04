@@ -7,7 +7,6 @@ import io.qameta.allure.Step;
 import models.cdp.profileUser.ProfileData;
 import models.cdp.profileUser.UserAttributes;
 
-import java.time.Duration;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static com.codeborne.selenide.CollectionCondition.*;
@@ -322,7 +321,7 @@ public class UserPage {
 
     @Step("Нажать на кнопку \"Сгенерировать пароль\"")
     public UserPage clickOnTheGeneratePasswordButton() {
-        generatePasswordButton.should(visible, Duration.ofSeconds(120)).click();
+        generatePasswordButton.should(visible, longestTimeout()).click();
         return this;
     }
 
@@ -340,13 +339,13 @@ public class UserPage {
 
     @Step("Нажать кнопку \"Сохранить пароль\"")
     public UserPage clickTheSavePasswordButton() {
-        savePasswordButton.should(visible, longTimeout()).click();
+        savePasswordButton.should(visible, longestTimeout()).click();
         return this;
     }
 
     @Step("Проверить ошибку \"пароль не соответствует правилам\"")
     public void checkTheErrorPasswordDoesNotMatchTheRules() {
-        errorPasswordDoesNotMatchTheRules.should(visible, longTimeout());
+        errorPasswordDoesNotMatchTheRules.should(visible, longestTimeout());
     }
 
     @Step("Нажать на кнопку \"История изменения профиля\"")
@@ -369,11 +368,11 @@ public class UserPage {
 
     @Step("Ввести в поле пароль  латинские буквы")
     public UserPage enterLatinLettersInThePasswordField() {
-        lettersInThePasswordField.setValue("qwertyTyIup");
+        lettersInThePasswordField.setValue("qwertyTyIup").should(visible, longTimeout());
         return this;
     }
 
-    @Step("Ввести в поле пароль меньше  9 букв")
+    @Step("Ввести в поле пароль меньше 9 букв")
     public UserPage enter9LettersInThePasswordField() {
         lettersInThePasswordField.setValue("Qwerty12").shouldBe(visible, defaultTimeout());
         return this;

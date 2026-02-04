@@ -13,8 +13,7 @@ import org.junit.jupiter.api.Test;
 import static api.steps.cdp.userProfile.UserProfileSteps.checkRegisterWithRequiredField;
 import static api.steps.cdp.userProfile.UserProfileSteps.errorMessageCreateUser;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
-import static utils.DataUtils.generateRandomEmailAddress;
-import static utils.DataUtils.generateRandomPhoneNumber;
+import static utils.DataUtils.*;
 import static utils.ErrorMessageApi.*;
 import static utils.RandomSnils.generateRandomSnils;
 
@@ -44,8 +43,8 @@ public class RegistrationUserTests {
                 .setGivenName(displayName)
                 .setTitle(job)
                 .setSnils(generateRandomSnils())
-                .setMail(generateRandomEmailAddress())
-                .setTelephoneNumber(generateRandomPhoneNumber())
+                .setMail(generateRandomEmailAddressEn())
+                .setTelephoneNumber(generateRuPhoneNumber())
                 .setOrgDn(organization);
         MessageErrorUserRegistration fioList = errorMessageCreateUser(registrationAttributes, SC_BAD_REQUEST);
         checkRegisterWithRequiredField(fioList, CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_FIO.content);
@@ -65,8 +64,8 @@ public class RegistrationUserTests {
                 .setGivenName(displayName)
                 .setTitle(job)
                 .setSnils(generateRandomSnils())
-                .setMail(generateRandomEmailAddress())
-                .setTelephoneNumber(generateRandomPhoneNumber())
+                .setMail(generateRandomEmailAddressEn())
+                .setTelephoneNumber(generateRuPhoneNumber())
                 .setOrgDn(organization);
         MessageErrorUserRegistration uidList = errorMessageCreateUser(registrationAttributes, SC_BAD_REQUEST);
         checkRegisterWithRequiredField(uidList, CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_UID.content);
@@ -87,8 +86,8 @@ public class RegistrationUserTests {
                 .setGivenName(displayName)
                 .setSn(displayName)
                 .setTitle(job)
-                .setMail(generateRandomEmailAddress())
-                .setTelephoneNumber(generateRandomPhoneNumber())
+                .setMail(generateRandomEmailAddressEn())
+                .setTelephoneNumber(generateRuPhoneNumber())
                 .setOrgDn(organization);
 
         MessageErrorUserRegistration snils = errorMessageCreateUser(registrationAttributes, SC_BAD_REQUEST);
@@ -110,8 +109,8 @@ public class RegistrationUserTests {
                 .setGivenName("Тестовый")
                 .setSn("Пользователь")
                 .setSnils(generateRandomSnils())
-                .setMail(generateRandomEmailAddress())
-                .setTelephoneNumber(generateRandomPhoneNumber())
+                .setMail(generateRandomEmailAddressEn())
+                .setTelephoneNumber(generateRuPhoneNumber())
                 .setOrgDn(organization);
         MessageErrorUserRegistration job = errorMessageCreateUser(registrationAttributes, SC_BAD_REQUEST);
         checkRegisterWithRequiredField(job, CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_TITLE.content);
@@ -133,7 +132,7 @@ public class RegistrationUserTests {
                 .setSn(displayName)
                 .setTitle(job)
                 .setSnils(generateRandomSnils())
-                .setTelephoneNumber(generateRandomPhoneNumber())
+                .setTelephoneNumber(generateRuPhoneNumber())
                 .setOrgDn(organization);
         MessageErrorUserRegistration emailList = errorMessageCreateUser(registrationAttributes, SC_BAD_REQUEST);
         checkRegisterWithRequiredField(emailList, CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_EMAIL.content);
@@ -156,7 +155,7 @@ public class RegistrationUserTests {
                 .setSn(displayName)
                 .setTitle(job)
                 .setSnils(generateRandomSnils())
-                .setMail(generateRandomEmailAddress())
+                .setMail(generateRandomEmailAddressEn())
                 .setOrgDn(organization);
         MessageErrorUserRegistration phone = errorMessageCreateUser(registrationAttributes, SC_BAD_REQUEST);
         checkRegisterWithRequiredField(phone, CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_PHONE.content);

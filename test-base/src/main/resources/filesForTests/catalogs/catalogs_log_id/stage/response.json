@@ -1,32 +1,9 @@
-[
-  {
-    "id": "84d6ca6d-6cc5-4817-ad0d-708508888107",
+{
+    "id": "75a19366-8eef-419b-8114-aeaa48ca8f5f",
     "idDoc": "d8c8e020-9ec7-4ff3-b633-4ebd419f97c4",
     "docType": "CATALOGSPEC",
-    "dateEdit": "2025-08-04T10:51:49.603",
-    "userName": "gordienko_os",
-    "jsonOnInsert": {
-      "id": "d8c8e020-9ec7-4ff3-b633-4ebd419f97c4",
-      "catalogSpec": {
-        "id": "d8c8e020-9ec7-4ff3-b633-4ebd419f97c4",
-        "code": "-4",
-        "name": "Состояние подписи",
-        "type": "STRING",
-        "isReq": false,
-        "isEdit": false,
-        "typeId": "1",
-        "isMulti": false,
-        "tehName": "signature",
-        "isManual": false,
-        "catalogId": "6e1f777b-238c-4e13-b0a3-7e4175e4eb7f",
-        "isDeleted": false,
-        "maxLength": "4000",
-        "orderIndex": 20,
-        "solrTehName": "f_signature",
-        "isDeletedTmp": false,
-        "isPrimaryKey": false,
-        "isManualInputGeo": false
-      }
-    }
+    "dateEdit": "2026-01-13T17:24:53.972",
+    "userName": "auth_test",
+    "jsonPatch": [],
+    "notes": "Загрузка документов типа Спецификация атрибутов каталога ЕХД"
   }
-]

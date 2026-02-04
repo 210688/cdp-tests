@@ -19,8 +19,7 @@ import java.util.Optional;
 
 import static data.enums.QuickLinksBlock.LINKS;
 import static data.enums.QuickLinksBlock.NAME;
-import static utils.DataUtils.generateRandomNegativePassword;
-import static utils.DataUtils.generateRandomUsername;
+import static utils.DataUtils.*;
 import static utils.ErrorMessage.*;
 
 @Epic("OASI")
@@ -40,8 +39,8 @@ public class LoginTests extends CdpTestBase {
     @Description("Проверить, что при вводе неправильного логина приходит сообщение \"Введен некорректный логин или" +
             " пароль или ваша учетная запись заблокирована\"")
     void checkAuthorizationWrongLogin() {
-        String username = generateRandomUsername();
-        String password = generateRandomNegativePassword();
+        String username = generateRandomUsernameEn();
+        String password = generateRandomNegativePassword(LOCALE_EN);
         loginPage.openAutorizationPageWithGosSudir()
                 .mainAuthInSudirGos(username, password)
                 .checkMessageWrongPasswordOrName(WRONG_NAME_OR_PASSWORD_SUDIR.content);
@@ -58,7 +57,7 @@ public class LoginTests extends CdpTestBase {
             " учетная запись заблокирована\"")
     void checkAuthorizationWrongPassword() {
         String username = "79449440513";
-        String password = generateRandomNegativePassword();
+        String password = generateRandomNegativePassword(LOCALE_EN);
         loginPage.openAutorizationPageWithGosSudir()
                 .mainAuthInSudirGos(username, password)
                 .checkMessageWrongPasswordOrName(WRONG_NAME_OR_PASSWORD_SUDIR.content);
@@ -90,11 +89,10 @@ public class LoginTests extends CdpTestBase {
     @Description("Проверить, что при авторизации, если нажимаем кнопку \"Войти\" с пустым полем пароля возникает ошибка" +
             " \"Введите пароль\"")
     void checkAuthorizationWithEmptyPassword() {
-        String username = generateRandomUsername();
+        String username = generateRandomUsernameEn();
         loginPage.openAutorizationPageWithGosSudir()
                 .mainAuthSudirWithoutPassword(username)
                 .checkMessageEnterPassword(ENTER_PASSWORD.content);
-
     }
 
     @Test
@@ -186,8 +184,9 @@ public class LoginTests extends CdpTestBase {
                 .clickTheYesDeleteButton()
                 .clickTheSaveButton()
                 .clickTheCloseButton()
-                .waitForFormMainPage()
-                .checkTheLoadingOfTheBlockNamedName();
+                .checkTheLoadingOfTheBlockNamedName()
+                .waitForFormMainPage();
+
 
 
     }

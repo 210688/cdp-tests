@@ -34,7 +34,6 @@ public class AssertionUtils {
                 assertThat(actualJson.toString()).isEqualToIgnoringWhitespace(expectedJson.toString());
             });
         }
-
         public static <T> void checkJsonBlockEqualityArray(
                 String stepDescription, T expectedBlock, T actualResponse, String filterKey, String filterValue) {
             step(stepDescription, () -> {

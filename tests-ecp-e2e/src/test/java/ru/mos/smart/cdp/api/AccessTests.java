@@ -10,6 +10,7 @@ import io.restassured.response.Response;
 import models.cdp.access.AccessFolderRequestRoot;
 import models.cdp.access.RolesList.RolesListItem;
 import models.cdp.access.UserProfile.UserProfileItem;
+import models.cdp.dssign.DssignData;
 import models.cdp.erknm.ErknmData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -19,10 +20,12 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 
 import static api.steps.cdp.access.AccessSteps.*;
+import static api.steps.cdp.dssign.DssSignApiSteps.requestMethodPostNotSupported;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
-import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.AssertionUtils.JsonAssertions.*;
+import static utils.ErrorMessage.POST_NOT_SUPPORTED;
+import static utils.ErrorMessage.PUT_NOT_SUPPORTED;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
@@ -52,6 +55,44 @@ public class AccessTests {
     }
 
     @Test
+    @AllureId("32829")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform")})
+    @DisplayName("Получить список пользователей для предоставления прав доступа с несуществующем fio")
+    @Description("Проверить, что в ответе не находит пользователя с логином \"test_generate\"")
+    void getListOfUsersToGrantAccessRightsWithNonExistentFullName() {
+        UserProfileItem[] userProfiles = getListOfUsersToGrantAccessRightsWithNonExistentFullNames("Тестовая!", SC_OK);
+        checkEmptyArrayFromServer(userProfiles);
+    }
+
+    @Test
+    @AllureId("32842")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform")})
+    @DisplayName("Получить список пользователей для предоставления прав доступа с методом post")
+    @Description("Проверить, что в ответе с методом post приходит 500 статус кода")
+    void getListOfUsersToGrantAccessRightsToWithThePostMethod() {
+        DssignData errorMessage = AccessSteps.getListOfUsersToGrantAccessRightsToWithThePostMethod("Тестовая", SC_INTERNAL_SERVER_ERROR);
+        requestMethodPostNotSupported(errorMessage, POST_NOT_SUPPORTED.content);
+
+    }
+
+    @Test
+    @AllureId("32830")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform")})
+    @DisplayName("Получить список пользователей для предоставления прав доступа с пустым полем")
+    @Description("Проверить, что в ответе не находит пользователя с пустым полем")
+    void getListOfUsersToGrantAccessRightsWithAnEmptyField() throws IOException {
+        String expectedHtml = readStringFromFile(getDocumentValue("USER_LIST_FIELD"));
+        Response response = getListOfUsersToGrantAccessRightsWithAnEmptyFields(SC_NOT_FOUND);
+        AccessSteps.checkHtml404Response(expectedHtml, response);
+    }
+
+    @Test
     @Comment("Получение списка пользователей")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("21192")
@@ -77,7 +118,47 @@ public class AccessTests {
         RolesListItem[] listRoles = getListsOfRoles("Район", SC_OK);
         checkRolesInList(listRoles, "Мой район - Гость по планам работ", "MYDISTRICT_GUEST_MP");
     }
+    @Test
+    @AllureId("32840")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа с несуществующей ролью")
+    @Description("Проверить, что в ответе приходит пустой массив")
+    void getListsOfRolesToGrantAccessRightsToNonExistentRoles() {
+        RolesListItem[] listRoles = getListsOfRolesToGrantAccessRightsToNonExistentRole("Район!", SC_OK);
+        checkThatTheResponseContainsAnEmptyArray(listRoles);
+    }
 
+    @Test
+    @AllureId("32843")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа с методом put")
+    @Description("Проверить, что в ответе c методом put приходит 500 статус кода")
+    void getListsOfRolesToGrantAccessRightsWithThePutMethod() {
+        DssignData errorMessage = AccessSteps.getListsOfRolesToGrantAccessRightsWithThePutMethod("Район", SC_INTERNAL_SERVER_ERROR);
+        requestMethodPostNotSupported(errorMessage, PUT_NOT_SUPPORTED.content);
+
+    }
+
+    @Test
+    @AllureId("32841")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа с пустым полем")
+    @Description("Проверить, что в ответе не находит роль с пустым полем")
+    void getListsOfRolesToGrantAccessRightsWithAnEmptyField() throws IOException {
+        String expectedHtml = readStringFromFile(getDocumentValue("USER_LIST_FIELD"));
+        Response listRoles = AccessSteps.getListsOfRolesToGrantAccessRightsWithAnEmptyField(SC_NOT_FOUND);
+        AccessSteps.checkHtml404Response(expectedHtml, listRoles);
+
+    }
     @Test
     @AllureId("24583")
     @Owner("Gordienko")
@@ -91,11 +172,15 @@ public class AccessTests {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_TRUE"));
         Response response = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutTrue("REQUEST",
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
-        checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchPartialViaPut(expectedResponse, response);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа со значением true с" +
+                        " JSON Patch (частичное) через PUT",
+                expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_FALSE"));
         Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutFalse("REQUEST",
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
-        checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaFalseJsonPatchPartialViaPut(expectedResponses, responses);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа со значением false с" +
+                        " JSON Patch (частичное) через PUT",
+                expectedResponses, responses);
     }
 
     @Test

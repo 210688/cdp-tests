@@ -53,6 +53,7 @@ public class LoginPage {
             loginButton = $("#bind"),
             theErrorMessage = $(".blockquote-danger"),
             systemHeaderSudir = $(".system-name"),
+            systemHeaderLoginMethods = $(".system-header__desc"),
             systemHeader = $(".login-page__title"),
             gosSudir = $(byText("Войти как госслужащий")),
             logoutButton = $(".fa-sign-out"),
@@ -74,6 +75,12 @@ public class LoginPage {
         systemHeader.shouldHave(text("Правительство Москвы"));
         loginUsernameAndPassword.shouldHave(text("Войти по логину и паролю"));
         return this;
+    }
+
+    @Step("Проверить сообщение на странице авторизации другие способы входа")
+    public static void checkTheMessageOnTheLoginPageForOtherLoginMethods() {
+        systemHeaderLoginMethods.shouldHave(text("Единая Цифровая Платформа SMART"));
+        submitButtonSudir.shouldHave(text("Войти"));
     }
 
     @Step("Проверить сообщение на странице авторизации войти как госслужащий")
@@ -242,14 +249,15 @@ public class LoginPage {
         return this;
     }
 
-    public static void mainAuthInSudirGoss(String login, String password) {
-        step("Авторизоваться как государственный служащий: ", () -> {
+    public LoginPage logInUsingOtherLoginMethods(String login, String password) {
+        step("Авторизоваться через другие способы входа: ", () -> {
             loginGosSudir();
             checkLoginPageGosSudir();
             enterLoginSudir(login);
             enterPassword(password);
             clickEnterSudir();
         });
+        return this;
     }
 
     public LoginPage mainAuthSudirWithoutPassword(String login) {

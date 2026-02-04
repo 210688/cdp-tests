@@ -27,7 +27,7 @@ public class ShablonObjectSteps {
                                                        Attribute... additionalAttributes) {
         step(format("Создать модель тестового справочника c dictId=%s и аттрибутами", dictId), () -> {
             try {
-                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
+                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithParams(dictId);
                 String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON_ADD_ATTRIBUTES"));
 
                 String filledJson = template
@@ -61,7 +61,7 @@ public class ShablonObjectSteps {
         step(format("Создать модель тестового внешнего справочника c dictId=%s", externalDictId),
                 () -> {
                     try {
-                        String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(externalDictId);
+                        String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithParams(externalDictId);
                         String template = readStringFromFile(getDocumentValueCF("MODEL_EXTERNAL_DICTIONARY_SHABLON"));
                         String filledJson = template
                                 .replace("{{dictId}}", externalDictId);
@@ -84,7 +84,7 @@ public class ShablonObjectSteps {
        return step(format("Создать модель показателя c indicatorId=%s", indicatorId),
                 () -> {
                     try {
-                        String url = SAVE_OBJECT_INDICATOR.getUrlWithValue(indicatorId);
+                        String url = SAVE_OBJECT_INDICATOR.getUrlWithParams(indicatorId);
                         String template = readStringFromFile(getDocumentValueCF("VALIDATE_SCHEMA_INDICATOR"));
                         String filledJson = template
                                 .replace("{{indicatorId}}", indicatorId)
@@ -108,7 +108,7 @@ public class ShablonObjectSteps {
                                                        Attribute... additionalAttributes) {
         step(format("Создать модель тестового справочника c dictId=%s и аттрибутами", dictId), () -> {
             try {
-                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
+                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithParams(dictId);
                 String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON_ADD_ATTRIBUTES"));
 
                 String filledJson = template
@@ -143,7 +143,7 @@ public class ShablonObjectSteps {
         return step(format("Создать модель тестового справочника c dictId=%s, добавленными атрибутами", dictId),
                 () -> {
                     try {
-                        String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
+                        String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithParams(dictId);
                         String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON_ATTRIBUTE"));
 
                         String filledJson = template
@@ -171,7 +171,7 @@ public class ShablonObjectSteps {
     public static void createModelReportFromFilter(String reportId, String code, int dictionaryId,  int httpStatusCode) {
         step(format("Создать модель тестового отчета c фильтром и reportId=%s", reportId), () -> {
             try {
-                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithValue(reportId);
+                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithParams(reportId);
                 String template = readStringFromFile(getDocumentValueCF("MODEL_REPORT_SHABLON_FROM_FILTER"));
 
                 String filledJson = template
@@ -209,7 +209,7 @@ public class ShablonObjectSteps {
     public static void createModelReport(String reportId, String code, int dictionaryId,  int httpStatusCode) {
         step(format("Создать модель тестового отчета c reportId=%s", reportId), () -> {
             try {
-                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithValue(reportId);
+                String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithParams(reportId);
                 String template = readStringFromFile(getDocumentValueCF("MODEL_REPORT_SHABLON"));
 
                 String filledJson = template
@@ -238,7 +238,7 @@ public class ShablonObjectSteps {
     public static void saveModelForm(String formId, String code, String objectVersion, int httpStatusCode) {
         step("Сохранить модель тестовой формы", () -> {
             try {
-                String url = SAVE_OBJECT_MODEL_FORM.getUrlWithValue(formId);
+                String url = SAVE_OBJECT_MODEL_FORM.getUrlWithParams(formId);
                 String template = readStringFromFile(getDocumentValueCF("MODEL_FORM_SHABLON"));
                 String filledJson = template
                         .replace("{{code}}", code)
@@ -288,7 +288,7 @@ public class ShablonObjectSteps {
     public static void createModelDictionary(String dictId, String code, int httpStatusCode) {
         step(format("Создать модель тестового справочника c dictId=%s", dictId), () -> {
             try {
-                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithValue(dictId);
+                String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithParams(dictId);
                 String template = readStringFromFile(getDocumentValueCF("MODEL_DICTIONARY_SHABLON"));
 
                 String filledJson = template

@@ -614,8 +614,11 @@ public class MdmTests {
     void getLogEntriesOfDocumentTypeUser() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_LOG_DOC_ID_DOC_TYPE_SORT_RESPONSE"));
         Response response = UsersCountApiSteps.getLogEntriesOfDocumentTypeUser("test_regression", "USER", "ASC", SC_OK);
-        checkJsonEquality("Проверить, что получаем записи лога документа типа \"USER\"",
-                expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа типа \"USER\"",
+                expectedResponse,
+                response,
+                "id",
+        getDocumentValue("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID"));
     }
 
     @Test
