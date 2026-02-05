@@ -603,6 +603,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_LOG_DOC", "75a19366-8eef-419b-8114-aeaa48ca8f5f");
         stageValues.put("ETP_CRUD_FIND_SERVICE", "065303");
         stageValues.put("UNIFED_ACCESS_SYSTEM", "Единая Цифровая Платформа SMART (тест)");
+        stageValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "ZHOQI");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
