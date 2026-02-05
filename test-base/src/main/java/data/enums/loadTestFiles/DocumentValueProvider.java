@@ -597,7 +597,7 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         stageValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         stageValues.put("CATALOGS_NOEMPTY_EHD_ID", "8028b136-e422-4bc8-937f-e11403a1d6f1");
-        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "4afa29e6-1941-477e-b0d8-b9b0799362fe");
+        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "d9f71c08-2cb8-4b46-8aa6-62312cc54c96");
         stageValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
         stageValues.put("CATALOGS_NOEMPTY_ID", "63fd7283-9312-4aba-8469-99733af0cbbc");
         stageValues.put("CATALOGS_LOG_DOC", "75a19366-8eef-419b-8114-aeaa48ca8f5f");

@@ -152,7 +152,8 @@ public class LoginPage {
 
     @Step("Проверить отображение логотипа 'Правительство Москвы' на главной странице")
     public static void logoMainPageShouldVisible() {
-        sidebarSystemName.should(visible, defaultTimeout());
+        SelenideElement logo = sidebarSystemName;
+        logo.shouldBe(visible, defaultTimeout());
 
     }
 
