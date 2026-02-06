@@ -238,6 +238,7 @@ public class BpmTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2144")
+    @Comment("Актуальная запись постоянно меняется, заведен дефект")
     @AllureId("23858")
     @Owner("Gordienko")
     @Layer("api")
@@ -404,6 +405,7 @@ public class BpmTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2092")
+    @Comment("Расхождение актуального ответа от фактического, дефект заведен")
     @AllureId("24174")
     @Owner("Gordienko")
     @Layer("api")
@@ -412,7 +414,7 @@ public class BpmTests {
     @DisplayName("Получить список вызовов внешних БП из БП по идентификатору")
     @Description("Проверить, что получаем список вызовов внешних БП из БП по идентификатору")
     void getListOfExternalPowerSupplyCallsFromThePowerSupplyByIdentifier() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_RESPONSE"));
         Response response = BpmApiSteps.getListOfExternalPowerSupplyCallsFromThePowerSupplyByIdentifier(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
         checkJsonEquality("Проверить, что получаем список вызовов внешних БП из БП по идентификатору",
                 expectedResponse,

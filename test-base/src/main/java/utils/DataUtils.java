@@ -98,7 +98,7 @@ public class DataUtils {
 
     @Nonnull
     public static String generateRandomProcessCode(Locale locale) {
-        long n = faker(locale).number().randomNumber(2, false);
+        long n = faker(locale).number().randomNumber(3, false);
         return "autotest_" + n + "_test_system!";
     }
 

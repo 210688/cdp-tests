@@ -345,6 +345,7 @@ public class CatalogSteps {
                     .body(requestMessage)
                     .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -686,7 +687,7 @@ public class CatalogSteps {
 
     public static Response getInformationAboutAllDirectories(int httpStatusCode) {
         return step("Получить информацию обо всех справочниках", () -> {
-            String url = String.format("%s/", CATALOGS_DICT_ALL.getUrl());
+            String url = (CATALOGS_DICT_ALL.getUrl());
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -985,6 +986,7 @@ public class CatalogSteps {
             Response response = givenAuthUser()
                     .get(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -1008,7 +1010,12 @@ public class CatalogSteps {
     public static Response getTypedDirectoryDataByGlobalObjectIdentifier(String catalogCode, String globalIds,
                                                                          String sourceCode, int httpStatusCode) {
         return step("Получить типизированные данные каталога по ид глобальных идентификаторов объектов", () -> {
-            String url = String.format("%s/%s/%s?globalIds=%s", CATALOGS_DATA_CATALOG_DATA.getUrl(), sourceCode, catalogCode, globalIds);
+            String url = String.format("%s/findByGlobalIds/%s/%s?globalIds=%s",
+                    CATALOGS_DATA_CATALOG_DATA.getUrl(),
+                    sourceCode,
+                    catalogCode,
+                    globalIds);
+
             Response response = givenServiceUser()
                     .get(url)
                     .then()

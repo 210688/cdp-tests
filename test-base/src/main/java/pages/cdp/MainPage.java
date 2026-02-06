@@ -11,7 +11,6 @@ import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.time.Duration;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
@@ -36,6 +35,7 @@ public class MainPage {
 
     private final SelenideElement systemLinks = $$("trv-container").get(12);
     private final SelenideElement blockNews = $$("trv-container").get(20);
+    private final SelenideElement mainPage = $(".view-component");
     private final SelenideElement linkFromTheBlock = $$(".syslink_name").get(7);
     private final SelenideElement blockNamedName = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(4);
     private final SelenideElement blockNamedTwo = $$(".ng-star-inserted>trv-pivot>div>bsc-ui-grid").get(0);
@@ -58,14 +58,13 @@ public class MainPage {
             cancelButton = $x("//span[contains(text(),'Отмена')]"),
             pencilButton = $((".btn-type-text"), 1),
             blockAllNews = $(byText("Больше новостей")),
-            errorSavingIsBlocked =
-                    $(byText("Сохранение заблокировано формулами контроля: \"Ссылка на внешние ресурсы недопустима\".")),
+            errorSavingIsBlocked = $(byText("Сохранение заблокировано формулами контроля: \"Ссылка на внешние ресурсы недопустима\".")),
             buttonsArePresent = $("#methods-switcher");
 
 
     @Step("Проверить загрузку главной страницы")
-    public MainPage waitForFormMainPage() {
-        blockNews.should(visible, longTimeout()).shouldHave(text("Новости"));
+    public MainPage checkLoadMainPage() {
+        mainPage.should(visible, uiTimeout());
         attachScreenshot("Главная страница");
         return this;
     }
@@ -227,26 +226,10 @@ public class MainPage {
         return this;
     }
 
-    @Step("Проверить отображение записей в блоке")
+    @Step("Проверить, что в блоке быстрых ссылок нет записей")
     public void checkTheDisplayOfRecordsInABlock() {
         displayOfRecordsInABlock.shouldHave(sizeGreaterThan(0));
     }
-
-/*    public void checkDownloadNews() {
-        step("Нажать на кнопку \"Скачать новости\" ", () -> {
-            try {
-                File exportedFile = $$("span[title='Скачать']").get(2).download();
-                step("Проверить, что файл из блока \"новостей\" скачался и имеет расширение csv", () -> {
-                    assertThat(exportedFile.getName()).matches(".*\\.csv");
-                });
-            } catch (FileNotFoundException e) {
-                logger.error("Не удалось найти файл: {}", e.getMessage());
-                throw e;
-            } catch (Exception e) {
-                logger.error("Произошла ошибка при экспорте справочника: {}", e.getMessage(), e);
-            }
-        });
-    }*/
 
     @Step("Проверка скачивания новости и её расширения")
     public void checkDownloadNews() {

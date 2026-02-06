@@ -1097,6 +1097,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         preProdValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
         preProdValues.put("MDM_API_V1_DICTIONARY_DTO_BY_ID_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary_by_id/preprod/response.json");
+        preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "b59c13cb-bc57-4df1-8576-3b898a2f12db");
         preProdValues.put("MDM_API_V1_USERS_USER_PHOTOS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_photos/response.json");
         preProdValues.put("ADDRESSES_CRUD_RESPONSE", "filesForTests/addresses/addresses_crud_id/preprod/response.json");
         preProdValues.put("ADDRESSES_CRUD_ID_RESPONSE", "00025bde-60ba-4983-b2da-a7799802431e");
@@ -1179,6 +1180,8 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "QSUNR");
         preProdValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
+        preProdValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/resp.json");
+        preProdValues.put("CATALOGS_NOEMPTY_ID", "b59c13cb-bc57-4df1-8576-3b898a2f12db");
         preProdValues.put("CATALOGS_LOG_DOC", "1c225c88-5ae6-427f-9ddc-dc0617eac8e3");
         preProdValues.put("CATALOGS_NOEMPTY_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");
         preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");

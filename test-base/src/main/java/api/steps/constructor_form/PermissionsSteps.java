@@ -67,16 +67,6 @@ public class PermissionsSteps {
         });
     }
 
-
-
-    @Step("Проверить, что у тестового пользователя удалилась группа доступа 'Внешние пользователи' ")
-    public static void checkSuccessfulRemoveAccessGroup(Response response) {
-        Boolean result = Boolean.valueOf(response.asString().trim());
-        assertThat(result)
-                .as("Удаление группы доступа у тестового пользователя должно вернуть true")
-                .isTrue();
-    }
-
     public static void checkAccessGroupRemovedForUserName(UserDto userDto, String removedGroup, String remainingGroup) {
         String userName = userDto.getUserName();
 
