@@ -1,8 +1,8 @@
- {
-                "id": "9b8ab797-7aca-4134-8728-1f68cf18c689",
-                "code": "61221",
-                "type": "INTEGER",
-                "value": "233185841",
-                "deletedTmp": false,
-                "deleted": false
-            }
+{
+  "id": "9b8ab797-7aca-4134-8728-1f68cf18c689",
+  "code": "61221",
+  "type": "INTEGER",
+  "value": "233185841",
+  "deletedTmp": false,
+  "deleted": false
+}
