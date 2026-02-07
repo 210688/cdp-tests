@@ -710,9 +710,11 @@ public class CatalogsTest {
     void getInformationAboutLoadedDataInTheDirectoryByDictId() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_ENTRIES_DICT_ID_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutLoadedDataInTheDirectoryByDictId("002ebfe0-02cb-4c5e-9a29-4c5e63e49d46", SC_OK);
-        checkJsonEquality("Проверить, что получаем информацию о загруженных данных в справочник по dictId",
+        checkJsonBlockEquality("Проверить, что получаем информацию о загруженных данных в справочник по dictId",
                 expectedResponse,
-                response);
+                response,
+                "id",
+                getDocumentValue("CATALOGS_DICT_ENTRIES_DICT_ID"));
     }
 
     @Test
