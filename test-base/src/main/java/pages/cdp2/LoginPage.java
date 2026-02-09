@@ -62,6 +62,7 @@ public class LoginPage {
         catch (AssertionError e) {
             executeJavaScript("window.stop();");
             refresh();
+            submitButton.shouldHave(text("Войти"));
         }
     }
 
