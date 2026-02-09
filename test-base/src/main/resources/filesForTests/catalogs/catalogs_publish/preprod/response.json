@@ -1,1 +1,16 @@
-{"id":"c1466682-ae24-4ea4-a99f-c40c19939ad9","publish":{"documentID":"c1466682-ae24-4ea4-a99f-c40c19939ad9","catalogSupplier":"MKA","catalogRecipient":"EHD","catalogCode":340,"catalogName":"ПКР","userGroup":"KRLB","entryIds":["3c167d5b-3b94-4de2-9ac7-ead1c171cdda"],"publishProcessId":"6db7f539-c09c-41e4-9919-bdd2ee80dc4c","completed":true}}
+{
+  "id": "9e36e797-d427-4185-be7e-bfd105b938f7",
+  "publish": {
+    "documentID": "9e36e797-d427-4185-be7e-bfd105b938f7",
+    "catalogSupplier": "UGD_EHD",
+    "catalogRecipient": "odopm",
+    "catalogCode": 116945,
+    "catalogName": "Разрешения на ввод в эксплуатацию",
+    "userGroup": "KRLB",
+    "entryIds": [
+      "9bcf5c96-d630-4a40-b1c5-5e0026dbf5b6"
+    ],
+    "publishProcessId": "6d70b49f-6629-4532-a740-90bef4bbe71d",
+    "completed": true
+  }
+}

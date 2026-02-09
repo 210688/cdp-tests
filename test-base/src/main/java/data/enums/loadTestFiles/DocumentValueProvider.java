@@ -1050,7 +1050,7 @@ public class DocumentValueProvider {
         preProdValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_sign/preprod/response.json");
         preProdValues.put("MSGLOG_EVENT_EVENT_ID", "ca7e39fd-3156-4a94-98cb-d2ce4531463d");
         preProdValues.put("MSGLOG_EVENT_EVENT_RESPONSE", "filesForTests/msglog/msglog_event_event_id/preprod/response.json");
-        preProdValues.put("CATALOGS_PUBLISH_ID", "c1466682-ae24-4ea4-a99f-c40c19939ad9");
+        preProdValues.put("CATALOGS_PUBLISH_ID", "9e36e797-d427-4185-be7e-bfd105b938f7");
         preProdValues.put("CATALOGS_PUBLISH_RESPONSE", "filesForTests/catalogs/catalogs_publish/preprod/response.json");
         preProdValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:1:135008");
         preProdValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/response.json");
