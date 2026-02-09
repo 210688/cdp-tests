@@ -291,7 +291,7 @@ public class CdpMainTests extends CdpTestBase {
                 .renameTheNameField(NAME1)
                 .clickTheSaveButton()
                 .clickTheCancelButton()
-                .waitForFormMainPage()
+                .checkLoadMainPage()
                 .checkLoadingOfBlockNamedTwo();
     }
 

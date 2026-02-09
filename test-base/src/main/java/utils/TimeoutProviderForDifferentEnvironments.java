@@ -4,6 +4,8 @@ import helpers.EnvironmentHelper;
 
 import java.time.Duration;
 
+import static java.time.Duration.ofSeconds;
+
 /**
  * Класс для получения таймаута в зависимости от среды выполнения.
  * <p>
@@ -26,7 +28,7 @@ public class TimeoutProviderForDifferentEnvironments {
      * @return 60 сек для PROD, 30 сек для остальных.
      */
     public static Duration defaultTimeout() {
-        return Duration.ofSeconds((IS_STAGE || IS_PREPROD || IS_PREPROD_CDP2) ? 30 : 60);
+        return ofSeconds((IS_STAGE || IS_PREPROD || IS_PREPROD_CDP2) ? 30 : 60);
     }
 
     /**
@@ -35,7 +37,7 @@ public class TimeoutProviderForDifferentEnvironments {
      * @return 90 сек для PROD, 60 сек для остальных.
      */
     public static Duration uiTimeout() {
-        return Duration.ofSeconds((IS_PROD || IS_PROD_CDP2) ? 90 : 60);
+        return ofSeconds((IS_PROD || IS_PROD_CDP2) ? 90 : 60);
     }
 
     /**
@@ -44,11 +46,11 @@ public class TimeoutProviderForDifferentEnvironments {
      * @return 120 сек для PROD, 90 сек для остальных.
      */
     public static Duration longTimeout() {
-        return Duration.ofSeconds((IS_PROD || IS_PROD_CDP2) ? 120 : 90);
+        return ofSeconds((IS_PROD || IS_PROD_CDP2) ? 120 : 90);
     }
 
 
     public static Duration  longestTimeout() {
-        return Duration.ofSeconds((IS_PROD || IS_PROD_CDP2) ? 280 : 60);
+        return ofSeconds((IS_PROD || IS_PROD_CDP2) ? 280 : 60);
     }
 }

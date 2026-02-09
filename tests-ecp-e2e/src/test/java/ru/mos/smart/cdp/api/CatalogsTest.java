@@ -22,6 +22,7 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.*;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.DELETE_DOCUMENT_PUBLISH;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
@@ -43,7 +44,8 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOG_DOCUMENT"));
         CatalogDoc document = getCatalogDocument("EHD", 147, SC_OK);
         checkCatalogModelJson(document, expectedResponse);
-        checkCatalogData(document, 147, "EHD", "Органы записи актов гражданского состояния " +
+        checkCatalogData(document, 147, "EHD",
+                "Органы записи актов гражданского состояния " +
                 "(структурные подразделения Управления ЗАГС Москвы)");
         assertAll();
     }
@@ -674,11 +676,7 @@ public class CatalogsTest {
     void getInformationAboutAllNonEmptyDirectories() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutAllNonEmptyDirectories(SC_OK);
-        checkJsonBlockEquality("Проверить, что получаем информацию обо всех непустых каталогах",
-                expectedResponse,
-                response,
-                "id",
-                getDocumentValue("CATALOGS_NOEMPTY_ID"));
+        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах", expectedResponse, response);
     }
 
     @Test
@@ -712,11 +710,9 @@ public class CatalogsTest {
     void getInformationAboutLoadedDataInTheDirectoryByDictId() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_ENTRIES_DICT_ID_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutLoadedDataInTheDirectoryByDictId("002ebfe0-02cb-4c5e-9a29-4c5e63e49d46", SC_OK);
-        checkJsonBlockEquality("Проверить, что получаем информацию о загруженных данных в справочник по dictId",
+        checkJsonEquality("Проверить, что получаем информацию о загруженных данных в справочник по dictId",
                 expectedResponse,
-                response,
-                "id",
-                getDocumentValue("CATALOGS_DICT_ENTRIES_DICT_ID"));
+                response);
     }
 
     @Test
@@ -731,11 +727,9 @@ public class CatalogsTest {
     void getInformationAboutAllDirectories() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_DICT_ALL_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutAllDirectories(SC_OK);
-        checkJsonBlockEquality("Проверить, что получаем информацию обо всех справочниках",
+        checkJsonEquality("Проверить, что получаем информацию обо всех справочниках",
                 expectedResponse,
-                response,
-                "id",
-                getDocumentValue("CATALOGS_DICT_ALL_ID"));
+                response);
     }
 
     @Test
@@ -838,12 +832,10 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_LOG_DOC_ID_RESPONSE"));
         Response response = CatalogSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInCatalogs("CATALOGSPEC",
                 getDocumentValue("CATALOGS_LOG_DOC_ID"), "ASC", SC_OK);
-        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного" +
+        checkJsonEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного" +
                         " типа в catalogs",
                 expectedResponse,
-                response,
-                "id",
-                getDocumentValue("CATALOGS_LOG_DOC"));
+                response);
     }
 
     @Test
@@ -859,12 +851,10 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_LOG_DOC_ID_RESPONSE"));
         Response response = CatalogSteps.getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdInCatalogs
                 (getDocumentValue("CATALOGS_LOG_DOC_ID"), "ASC", SC_OK);
-        checkJsonBlockEquality("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же" +
+        checkJsonEquality("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же" +
                         " идентификатором в catalogs",
                 expectedResponse,
-                response,
-                "id",
-                getDocumentValue("CATALOGS_LOG_DOC"));
+                response);
     }
 
     @Test
@@ -1000,7 +990,7 @@ public class CatalogsTest {
     @DisplayName("Получить геометрию документа \"catalogEntryId\"")
     @Description("Проверить, что получаем геометрию документа \"catalogEntryId\"")
     void getGeometriesByDocument() {
-        CatalogSteps.getGeometriesByDocument("!", SC_NOT_FOUND);
+        CatalogSteps.getGeometriesByDocument("fa35e57e-e2b1-4daa-8f50-57f8ab38efe8", 200);
     }
 
     @Test

@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.ui;
 
-import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.UserParameter;
 import helpers.junit.annotations.UserParameterFromVault;
@@ -184,10 +183,7 @@ public class LoginTests extends CdpTestBase {
                 .clickTheYesDeleteButton()
                 .clickTheSaveButton()
                 .clickTheCloseButton()
-                .checkTheLoadingOfTheBlockNamedName()
-                .waitForFormMainPage();
-
-
+                .checkLoadMainPage();
 
     }
 
@@ -199,11 +195,13 @@ public class LoginTests extends CdpTestBase {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
             @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
     @DisplayName("Удалить ссылку в блоке \"Быстрые ссылки\"")
-    @Description("Проверить, что удаляется ранее созданная ссылка и наименование ссылки")
+    @Description("Проверить, что удаляется созданная ссылка")
     void deleteALinkInTheQuickLinksBlock() {
         mainPage
                 .checkLoadBlockFormQuickLinks()
                 .clickOnThePencilButtonInTheQuickLinksBlock()
+                .fillInTheLinkField(LINKS)
+                .fillInTheNameField(NAME)
                 .clickTheDeleteElementButton()
                 .clickTheYesDeleteButton()
                 .clickTheSaveButton()
