@@ -41,7 +41,7 @@ public class AccessTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform"),
-            @Tag("miss")})
+            @Tag("miss"), @Tag("ci")})
     @DisplayName("Получить список пользователей для предоставления прав доступа")
     @Description("Проверить, что в ответе приходит JSON cо списком данных пользователей, содержащих часть фамилии которая была отправлена в запросе")
     void getListUsersToGrantAccess() {
@@ -70,7 +70,7 @@ public class AccessTests {
     @AllureId("32842")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform")})
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform"), @Tag("ci")})
     @DisplayName("Получить список пользователей для предоставления прав доступа с методом post")
     @Description("Проверить, что в ответе с методом post приходит 500 статус кода")
     void getListOfUsersToGrantAccessRightsToWithThePostMethod() {

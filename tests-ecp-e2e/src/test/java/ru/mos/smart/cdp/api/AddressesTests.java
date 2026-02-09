@@ -73,7 +73,7 @@ public class AddressesTests {
     @AllureId("22308")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("onlyStageAndPreprod"), @Tag("ci")})
     @DisplayName("Получить документ")
     @Description("Проверить, что при отправке документа в ответе id документа")
     void getDocument() {
@@ -117,7 +117,7 @@ public class AddressesTests {
     @AllureId("24947")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"), @Tag("ci")})
     @DisplayName("Обновить данные документа \"1262964122\"")
     @Description("Проверить, что обновляются данные документы \"1262964122\" с value \"Тест\"")
     void updateDocumentData() throws IOException {
