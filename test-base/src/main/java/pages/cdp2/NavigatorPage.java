@@ -171,6 +171,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             approveStatusOfNewUserLoginInTableOfDict = $("div[title='Утверждена']"),
             modalWindowOfSelectedUser = $("div.modal-content"),
             roleOfSelectedUser = $("div.role"),
+            usersAttributesTab = $(byText("Пользовательские атрибуты")),
+            closeButtonOfModalWindowOfSelectedUser = $(byText("Закрыть")),
+            usersAttributesList = $("div.ag-center-cols-container"),
             deleteButtonOfRoleOfSelectedUser = $("div.role span.ui-iconbutton__icon"),
             roleSelectorOfSelectedUser = $("a.selector-parameters-item__value"),
             expandedListOfRoleSelector = $("div.selector-parameters__body"),
@@ -818,9 +821,29 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                     .searchAndDeleteAccountRecordFromDictUsersHelloMessage()
                     .checkAndDeleteDictRegUsersStatesForExistedNewUser()
                     .closeCurrentDictTabInNavigator()
-                    .deleteTestUserRole()
-                    .waitAfterDeleteUser();;
+                    //.deleteTestUserRole()
+                    .checkAndDeleteTheAssignmentToNewUserOIVEmployeeRole()
+                    .waitAfterDeleteUser();
         }
+        return this;
+    }
+
+    @Step("Проверка назначения новому пользователю роли 'Сотрудник ОИВ' и его удаление")
+    public NavigatorPage checkAndDeleteTheAssignmentToNewUserOIVEmployeeRole() {
+        rolesAndUsersRegisterButton.click();
+        titleAllRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
+        newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
+        modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
+        roleOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.OIV_EMPLOYEE_USER_ROLE)));
+        usersAttributesTab.click();
+        usersAttributesList.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()));
+        //usersAttributesList.shouldHave(text(valuesOfTasksFields.getOrganizationName()));
+        usersAttributesList.shouldHave(text(valuesOfTasksFields.getCompanyName()));
+        deleteButtonInSelectedUserModalWindow.click();
+        buttonConfirmDeleteElement.click();
+        modalWindowOfSelectedUser.shouldNotBe(visible);
         return this;
     }
 

@@ -1,5 +1,6 @@
 package pages.cdp2;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
@@ -19,20 +20,33 @@ import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MainPage extends Cdp2TestBaseForPages {
 
     private static final SelenideElement
             welcomeMessage = $(".bs-text-ex"),
+            welcomeMessageModalWindow = $("div.modal-content"),
+            headerOfWelcomeMessageModalWindow = $("div.modal-content h1.bs-text-ex__h1"),
+            textMessageOfWelcomeMessageModalWindow = $("div.modal-content label.bs-text-ex__descr"),
+            sudirDataModalWindow = $("div.modal-dynamic-form"),
+            sudirPostLinkDataModalWindow = $("div.modal-dynamic-form h4.bs-text-ex__h4 a"),
+            modalWindowCloseButton = $("formly-field.btnClose-modal"),
             welcomeUserMessage = $("formly-field.surname"),
-            informationPlateForFirstEntrance = $("h4.bs-text-ex__h4"),
+            notificationScreenForFirstEntrance = $("formly-field.FirstLog_text_ex"),
             informationPlate = $("h1.bs-text-ex__h1"),
-            updateButton = $("button.btn-type-basic"),
+            returnToTrainingButton = $("button.btn-type-basic"),
+            updateButton = $("button.btn-type-main"),
             currentDateOnMainPage = $(".align-items-end"),
             systemLinkBlock = $("trv-collection-manager.align-items-center"),
             mainPageCard = $("div.card-page-view__card"),
             notificationButton = $("button.notifications-button"),
             notificationModalWindow = $("div.modal-body"),
+            organizationFullNameField = $("a.selector-parameters-item__value"),
+            searchOrganizationFullNameList = $("input.selector-parameters__search"),
+            chooseOrganizationFullName = $("div[title='ООО \"Кронверк Лаб\"']"),
+            uploadFileName = $("div.trv-file-upload__file-name"),
+            confirmButton = $("button.btn-type-main"),
             seeAllNotificationButton = $(byText("Посмотреть все")),
             markAllButton = $(byText("Отметить все")),
             newsAndNotificationHeader = $("bs-text-ex__h1"),
@@ -66,12 +80,26 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить приветственное сообщение после успешной авторизации для нового пользователя")
     public MainPage checkVisibleMessageForNewTestUser() {
-        welcomeMessage.shouldHave(text("Добро пожаловать"), ofSeconds(15));
+        headerOfWelcomeMessageModalWindow.shouldHave(text(WELCOME_MESSAGE.toString()), ofSeconds(15));
+        textMessageOfWelcomeMessageModalWindow.shouldHave(text(DESCRIPTION_WELCOME_MESSAGE.toString()), ofSeconds(15));
         return this;
     }
 
-    @Step("Проверить приветственное сообщение по истечению минуты")
-    public MainPage checkVisibleMessageAfterOneMinute() {
+    @Step("Проверить наличие файла с обучением ЕЦП ГД в приветственном модальном окне")
+    public MainPage checkForPresenceTrainingFile() {
+        uploadFileName.shouldHave(text(TRAINING_FILE_NAME.toString()));
+        return this;
+    }
+
+    @Step("Закрыть модальное окно")
+    public MainPage closeModalWindow() {
+        modalWindowCloseButton.shouldBe(visible).click();
+        welcomeMessageModalWindow.shouldNotBe(visible, ofSeconds(2));
+        return this;
+    }
+
+    @Step("Проверить приветственное сообщение на главной странице")
+    public MainPage checkWelcomeMessageOnMainPage() {
         welcomeUserMessage.shouldHave(text("Добро пожаловать, Сорокпять"), ofSeconds(15));
         return this;
     }
@@ -82,64 +110,70 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Проверить наличие информационной плашки с сообщением 'Формирование заявки на регистрацию займет не более 1 минуты'")
-    public MainPage checkPresenceOfInformationPlateForNewTestUser() {
-        informationPlateForFirstEntrance.shouldHave(text("Формирование заявки на регистрацию займет не более 1 минуты"), ofSeconds(15));
+    @Step("Проверить отображение экранной формы системного оповещения о процессе регистрации")
+    public MainPage checkTheDisplayNotificationScreenAboutRegistryProcess() {
+        notificationScreenForFirstEntrance.shouldHave(text("Регистрация в системе будет завершена в течение минуты."), ofSeconds(5));
+        notificationScreenForFirstEntrance.shouldHave(text("После этого нажмите кнопку \"Обновить\"."), ofSeconds(5));
         return this;
     }
 
-    @Step("Проверить наличие информационной плашки с сообщением о необходимости оформления заявки на регистрацию")
-    public MainPage checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage() {
-        informationPlate.shouldHave(text("Заполните заявку на регистрацию"), ofSeconds(15));
+    @Step("Проверить появление модального окна с данными из судир")
+    public MainPage checkAppearanceOfModalWindowWithDataFromSudir() {
+        sudirDataModalWindow.shouldHave(text(" Подтвердите данные  "), ofSeconds(5));
+        sudirDataModalWindow.shouldHave(text("При наличии ошибок в данных обратитесь в поддержку СУДИР по адресу   "));
+        sudirDataModalWindow.shouldHave(text("sudir_support@mos.ru  "));
+        sudirDataModalWindow.shouldHave(text(" После получения уведомления об обновлении данных потребуется повторная авторизация"));
+        sudirPostLinkDataModalWindow.shouldHave(href("mailto:sudir_support@mos.ru"));
         return this;
     }
 
-    @Step("Проверить наличие информационной плашки с сообщением об успешной отправке")
-    public MainPage checkPresenceOfInformationPlateWithMessageOfSuccessfulSending() {
-        informationPlate.shouldHave(text("Заявка на регистрацию отправлена на проверку"), ofSeconds(15));
+    @Step("Проверка автоматического заполнения полей в модальном окне данными из судир")
+    public MainPage checkAutofillFieldsInUserRegistrationTask() {
+        sudirDataModalWindow.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()));
+        sudirDataModalWindow.shouldHave(text(valuesOfTasksFields.getNameOfNewUser()));
+        sudirDataModalWindow.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()));
+        sudirDataModalWindow.shouldHave(text(valuesOfTasksFields.getEmailOfNewUser()));
         return this;
     }
 
-    @Step("Проверить наличие информационной плашки с сообщением о необходимости доработки заявки на регистрацию")
-    public MainPage checkPresenceOfInformationPlateWithNeedToReviseMessage() {
-        informationPlate.shouldHave(text("Заявка на регистрацию требует доработки"), ofSeconds(15));
+    @Step("Выбор организации из списка")
+    public MainPage chooseOrganizationFromList() {
+        organizationFullNameField.click();
+        searchOrganizationFullNameList.setValue(valuesOfTasksFields.getOrganizationName()).pressEnter();
+        chooseOrganizationFullName.shouldBe(visible).click();
+        organizationFullNameField.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()));
         return this;
     }
 
-    @Step("Проверить наличие информационной плашки с сообщением об успешном завершении регистрации")
-    public MainPage checkPresenceOfInformationPlateWithSuccessfulCompleteOfRegistration() {
-        informationPlate.shouldHave(text("Регистрация успешно завершена"), ofSeconds(15));
+    @Step("Нажать на кнопку 'Подтвердить'")
+    public MainPage clickOnConfirmButton() {
+        confirmButton.click();
+        sudirDataModalWindow.shouldNotBe(visible,ofSeconds(2));
         return this;
     }
 
-    @Step("Проверить наличие информационной плашки с сообщением об отклонении заявки на регистрацию")
-    public MainPage checkPresenceOfInformationPlateWithRejectionOfRegistration() {
-        informationPlate.shouldHave(text("Заявка на регистрацию отклонена"), ofSeconds(15));
-        return this;
-    }
-
-    @Step("Проверка появления уведомления о необходимости заполнения задачи на регистрацию по истечении минуты и нажатия на кнопку 'Обновить'")
+/*    @Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения о процессе регистрации по истечении минуты")
     public MainPage checkNotificationAfterRefreshButton() {
-        boolean isTextPresent = informationPlateForFirstEntrance
-                .has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
+        boolean isTextPresent = notificationScreenForFirstEntrance
+                .has(text("Регистрация в системе будет завершена в течение минуты."));
         if (isTextPresent) {
             try {
-                checkPresenceOfInformationPlateForNewTestUser();
-                informationPlateForFirstEntrance.shouldNotHave(text("Формирование заявки на регистрацию займет не более 1 минуты"),
+                checkTheDisplayNotificationScreenAboutRegistryProcess();
+                notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
                         ofSeconds(70));
             } catch (AssertionError e) {
-                updateButton.shouldBe(visible).click();
+                updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
                 sleep(2000);
-                boolean isTextStillPresent = informationPlateForFirstEntrance
-                        .has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
+                boolean isTextStillPresent = notificationScreenForFirstEntrance
+                        .has(text("Регистрация в системе будет завершена в течение минуты."));
                 if (isTextStillPresent) {
                     try {
                         refresh();
                         sleep(2000);
-                        informationPlateForFirstEntrance.shouldNotHave(text("Формирование заявки на регистрацию займет не более 1 минуты"),
+                        notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
                                 ofSeconds(10));
                     } catch (AssertionError error) {
-                        updateButton.shouldBe(visible).click();
+                        updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
                     }
                 }
             }
@@ -148,7 +182,7 @@ public class MainPage extends Cdp2TestBaseForPages {
             checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
         }
         return this;
-    }
+    }*/
         /*while (true) {
             boolean isTextPresent = informationPlate.has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
 
@@ -182,6 +216,23 @@ public class MainPage extends Cdp2TestBaseForPages {
                 throw new RuntimeException("Превышено количество попыток ожидания исчезновения уведомления");
             }
         }*/
+@Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения о процессе регистрации по истечении минуты")
+public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
+    boolean isTextPresent = notificationScreenForFirstEntrance
+            .has(text("Регистрация в системе будет завершена в течение минуты."));
+    if (isTextPresent) {
+        try {
+            checkTheDisplayNotificationScreenAboutRegistryProcess();
+            notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
+                    ofSeconds(70));
+        } catch (AssertionError e) {
+            updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
+        }
+    } else {
+        checkWelcomeMessageOnMainPage();
+    }
+    return this;
+}
 
     @Step("Проверить присутствие на главной странице бокового сайдбара содержащего в себе 'Главная, Госуслуги и функции, Информация и аналитика' ")
     public void checkVisibleSidebar() {
@@ -196,13 +247,6 @@ public class MainPage extends Cdp2TestBaseForPages {
         List<String> actualTexts = elements.texts();
         List<String> expectedTexts = List.of("Главная", "Госуслуги и функции", "Информация и аналитика");
         assertThat(actualTexts).containsExactlyInAnyOrderElementsOf(expectedTexts);
-    }
-
-    @Step("Проверка появления уведомления 'Статус вашей заявки изменился на \"На рассмотрении\"'")
-    public MainPage checkAlertMessage() {
-        alertMessage.shouldHave(text("Статус вашей заявки изменился на "))
-                .shouldHave(text(" \"На рассмотрении\" "));
-        return this;
     }
 
     @Step("Проверить отображение на главной странице актуальной даты")

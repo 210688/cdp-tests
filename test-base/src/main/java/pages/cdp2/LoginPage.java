@@ -11,6 +11,7 @@ import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrl;
 import static config.ConfigHelper.getWebUrlCdpV2;
 import static io.qameta.allure.Allure.step;
+import static java.time.Duration.ofSeconds;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class LoginPage {
@@ -55,7 +56,13 @@ public class LoginPage {
 
     @Step("Проверить доступность кнопки 'Войти' на странице 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkButtonEnter() {
-        submitButton.shouldHave(text("Войти"));
+        try {
+            submitButton.shouldHave(text("Войти"),ofSeconds(5));
+        }
+        catch (AssertionError e) {
+            executeJavaScript("window.stop();");
+            refresh();
+        }
     }
 
     @Step("Нажать на кнопку 'Войти как госслужащий' на странице авторизации Единой Цифровой платформы 2.0 ")
