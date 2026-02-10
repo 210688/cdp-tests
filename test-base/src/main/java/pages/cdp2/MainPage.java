@@ -227,6 +227,19 @@ public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
                     ofSeconds(70));
         } catch (AssertionError e) {
             updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
+            sleep(2000);
+            boolean isTextStillPresent = notificationScreenForFirstEntrance
+                    .has(text("Регистрация в системе будет завершена в течение минуты."));
+            if (isTextStillPresent) {
+                try {
+                    refresh();
+                    sleep(2000);
+                    notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
+                            ofSeconds(10));
+                } catch (AssertionError error) {
+                    updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
+                }
+            }
         }
     } else {
         checkWelcomeMessageOnMainPage();

@@ -516,6 +516,7 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
+                .checkAndDeleteTestUserFromRolesAndUsersList()
                 .checkAndDeleteDictRegUsersStatesForExistedNewUser();
         loginPage
                 .closeBrowser()

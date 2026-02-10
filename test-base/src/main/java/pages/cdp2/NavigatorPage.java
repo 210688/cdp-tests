@@ -27,6 +27,7 @@ import static pages.cdp2.ModellerPage.deployId;
 public class NavigatorPage extends Cdp2TestBaseForPages {
     private static final SelenideElement
             enterToNavigatorSearch = $(".home__main__item__icon.home__icon__navigator"),
+            enterToNavigatorSearchSidebar = $("div.sidebar__controls__item button[tab-controls='navigator']"),
             searchField = $("input[placeholder='Найти объекты']"),
             rolesAndUsersRegisterButton = $("button.sidebar__roles"),
             titleAllRoles = $("label[title='roleManagement.allUsers']"),
@@ -285,6 +286,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Открыть Менеджер объектов платформы на боковой панели")
+    public NavigatorPage openNavigatorSearchOnSidebar() {
+        enterToNavigatorSearchSidebar.click();
+        searchField.should(exist);
+        return this;
+    }
+
     @Step("Проверка роли пользователя (ЭО)")
     public NavigatorPage checkUserRole() {
         rolesAndUsersRegisterButton.click();
@@ -324,6 +332,23 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         //deleteButtonInRolesAndUsers.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
         buttonConfirmDeleteElement.click();
         modalWindowOfSelectedUser.shouldNotBe(visible);
+        return this;
+    }
+
+    @Step("Проверка наличия нового пользователя в разделе 'Роли и пользователи' и его удаление")
+    public NavigatorPage checkAndDeleteTestUserFromRolesAndUsersList() {
+        rolesAndUsersRegisterButton.click();
+        titleAllRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        boolean isNewUserPresent = tableOfUsers.has(text(valuesOfProcess.getNewUserLogin()));
+        if(isNewUserPresent){
+            tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
+            newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
+            modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
+            deleteButtonInSelectedUserModalWindow.click();
+            buttonConfirmDeleteElement.click();
+            modalWindowOfSelectedUser.shouldNotBe(visible);
+        }
         return this;
     }
 
@@ -850,13 +875,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Проверка справочника \"Dict_users_helloMessage\" на наличие учетной записи нового пользователя и его удаление")
     public NavigatorPage checkAndDeleteDictRegUsersStatesForExistedNewUser() {
         if (navigatorCdp2Steps.checkNewUserLoginInDictionary(SC_OK)) {
-            openNavigatorSearch()
+            openNavigatorSearchOnSidebar()
                     .searchInNavigatorTree(String.valueOf(DICTIONARY_USERS_HELLOMESSAGE))
                     .openDictInSearchResult(String.valueOf(DICT_USERS_HELLOMESSAGE))
                     .searchAndDeleteAccountRecordFromDictUsersHelloMessage()
                     .checkAndDeleteDictRegUsersStatesForExistedNewUser()
                     .closeCurrentDictTabInNavigator()
-                    .deleteTestUserRole()
+                    //.deleteTestUserRole()
                     .waitAfterDeleteUser();
         }
         return this;
