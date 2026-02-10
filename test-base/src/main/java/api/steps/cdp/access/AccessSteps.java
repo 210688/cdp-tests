@@ -43,7 +43,7 @@ public class AccessSteps {
 
     public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
         return step("Получить список пользователей по части ФИО", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(USER_LIST.getUrl() + fio)
                     .then()
                     .extract()
@@ -103,7 +103,7 @@ public class AccessSteps {
 
     public static RolesListItem[] getListsOfRoles(String roleName, int httpStatusCode) {
         return step("Получить списки ролей для предоставления прав доступа", () -> {
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(ROLES_LIST.getUrl() + roleName)
                     .then()
                     .extract()
@@ -361,7 +361,7 @@ public class AccessSteps {
     public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeRequest(String anyDocumentTypeCode,int httpStatusCode) {
         return step("Получить количество документов заданного типа \"REQUEST\"", () -> {
             String url = String.format("%s%s/", ACCESS_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .extract()
