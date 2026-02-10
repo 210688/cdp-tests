@@ -361,7 +361,7 @@ public class AccessSteps {
     public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeRequest(String anyDocumentTypeCode,int httpStatusCode) {
         return step("Получить количество документов заданного типа \"REQUEST\"", () -> {
             String url = String.format("%s%s/", ACCESS_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
-            Response response = givenServiceUser()
+            Response response = givenAuthUser()
                     .get(url)
                     .then()
                     .extract()
