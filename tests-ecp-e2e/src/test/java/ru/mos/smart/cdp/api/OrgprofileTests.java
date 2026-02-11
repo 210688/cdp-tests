@@ -114,10 +114,12 @@ public class OrgprofileTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2335")
     @AllureId("24867")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform")})
+    @Tags({@Tag("positive"), @Tag("orgprofile"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),
+    @Tag("defect")})
     @DisplayName("Получить данные профиля организации по имени схемы \"orgprofile\"")
     @Description("Проверить, что получаем данные профиля организации по имени схемы \"orgprofile\"")
     void getOrGenerateJsonExampleBySchemaName() throws IOException {

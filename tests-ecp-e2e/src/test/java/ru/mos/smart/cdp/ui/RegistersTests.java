@@ -7,6 +7,7 @@ import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
+
 import org.junit.jupiter.api.Test;
 import utils.testBase.CdpTestBase;
 
@@ -50,7 +51,7 @@ public class RegistersTests extends CdpTestBase {
             @Tag("mdm"), @Tag("dicts"), @Tag("catalogs")})
     @DisplayName("Поиск реестров по обладатель информации")
     @Description("Проверить, что в результатах поиска по обладатель информации отображается нужный реестр указанный в поиске")
-    void checkSearchRegistersByInformation() {
+    void searchRegistriesByInformationHolder() {
         sidebarPage
                 .clickSidebarMenu(INFORMATION)
                 .goToSubMenu(INFORMATION, REGISTERS);
@@ -60,3 +61,4 @@ public class RegistersTests extends CdpTestBase {
                 .checkRegistersInListInfo(DIT);
     }
 }
+

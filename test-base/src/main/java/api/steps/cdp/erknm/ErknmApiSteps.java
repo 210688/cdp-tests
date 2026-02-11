@@ -95,6 +95,7 @@ public class ErknmApiSteps {
             Response response = givenServiceUser()
                     .post(ERKNM_ENDPOINT.getUrl() + documentId + "/inspectionDecisionCreateRequest")
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(ErknmData.class);

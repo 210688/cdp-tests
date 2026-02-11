@@ -1,11 +1,1 @@
-{
-  "fileVerifyInfos": [
-    {
-      "signId": "32222a17-b2d8-490f-acec-b26eb8f37f84",
-      "success": false,
-      "errorMessage": "IOException reading content."
-    }
-  ],
-  "success": false,
-  "errorMessage": "IOException reading content."
-}
+{"fileVerifyInfos":[{"signId":"32222a17-b2d8-490f-acec-b26eb8f37f84","success":false,"errorMessage":"IOException reading content."}],"errorMessage":"IOException reading content.","success":false}
