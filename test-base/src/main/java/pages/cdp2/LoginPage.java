@@ -50,7 +50,14 @@ public class LoginPage {
 
     @Step("Проверить доступность страницы авторизации 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkNewAuthorizationPageSudir() {
-        newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"));
+        try {
+            newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"),ofSeconds(5));
+        }
+        catch (AssertionError e) {
+            executeJavaScript("window.stop();");
+            open(getWebUrlSudirCdpV2());
+            newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"));
+        }
     }
 
     @Step("Проверить доступность кнопки 'Войти' на странице 'Вход в Единую Цифровую Платформу 2.0' ")
