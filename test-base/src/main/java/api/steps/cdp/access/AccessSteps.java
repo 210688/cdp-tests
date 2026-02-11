@@ -46,6 +46,7 @@ public class AccessSteps {
             Response response = givenServiceUser()
                     .get(USER_LIST.getUrl() + fio)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
