@@ -30,7 +30,10 @@ public class ConfigHelper {
 
     public static String getWebUrlCdpV2() {
         return webConfig().authorizationUrlCdpV2();
+    }
 
+    public static String getWebUrlSudirCdpV2() {
+        return webConfig().authorizationUrlSudirCdpV2();
     }
 
     public static String getMainPageUrlCdpV2() {
