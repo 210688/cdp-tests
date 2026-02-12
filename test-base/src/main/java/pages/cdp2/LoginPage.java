@@ -54,7 +54,6 @@ public class LoginPage {
             newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"),ofSeconds(5));
         }
         catch (AssertionError e) {
-            executeJavaScript("window.stop();");
             open("https://sudir-test.mos.ru/blitz/login/methods/password");
             newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"));
         }
@@ -66,7 +65,6 @@ public class LoginPage {
             submitButton.shouldHave(text("Войти"),ofSeconds(5));
         }
         catch (AssertionError e) {
-            executeJavaScript("window.stop();");
             open("https://sudir-test.mos.ru/blitz/login/methods/password");
             submitButton.shouldHave(text("Войти"));
         }
