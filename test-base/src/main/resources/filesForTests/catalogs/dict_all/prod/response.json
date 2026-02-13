@@ -1,10 +1,1 @@
-[{
-    "id": "00111e41-64b7-4c2d-b2b3-33f56d5165cc",
-    "dictionary": {
-      "id": "00111e41-64b7-4c2d-b2b3-33f56d5165cc",
-      "code": 1961,
-      "name": "Категории стран",
-      "total": 3,
-      "sourceId": "EHD"
-    }
-  }]
+[{"id":"00111e41-64b7-4c2d-b2b3-33f56d5165cc","dictionary":{"id":"00111e41-64b7-4c2d-b2b3-33f56d5165cc","code":1961,"name":"Категории стран","total":3,"sourceId":"EHD"}}]
