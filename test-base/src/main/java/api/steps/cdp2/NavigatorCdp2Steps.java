@@ -68,10 +68,20 @@ public class NavigatorCdp2Steps {
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
         return allValues.contains("Госфункция для автотестов");
     }
+
     @Step("Проверка на наличие в списке логина нового пользователя в справочнике 'Dict_users_helloMessage'")
-    public boolean checkNewUserLoginInDictionary(int httpStatusCode) {
+    public boolean checkNewUserLoginInDictionaryUsersHelloMessage(int httpStatusCode) {
         Response response = givenServiceUser()
                 .get(DICT_USERS_HELLOMESSAGE.getUrl());
+        checkStatusCode(response.statusCode(), httpStatusCode);
+        List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
+        return allValues.contains("sudir-test45");
+    }
+
+    @Step("Проверка на наличие в списке логина нового пользователя в справочнике 'Dict_users_helloMessage'")
+    public boolean checkNewUserLoginInDictionaryNewUsers(int httpStatusCode) {
+        Response response = givenServiceUser()
+                .get(DICT_NEW_USERS.getUrl());
         checkStatusCode(response.statusCode(), httpStatusCode);
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
         return allValues.contains("sudir-test45");

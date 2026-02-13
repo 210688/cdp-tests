@@ -93,7 +93,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Закрыть модальное окно")
     public MainPage closeModalWindow() {
-        modalWindowCloseButton.shouldBe(visible).click();
+        modalWindowCloseButton.shouldBe(visible, ofSeconds(6)).click();
         welcomeMessageModalWindow.shouldNotBe(visible, ofSeconds(2));
         return this;
     }
