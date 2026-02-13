@@ -78,7 +78,7 @@ public class NavigatorCdp2Steps {
         return allValues.contains("sudir-test45");
     }
 
-    @Step("Проверка на наличие в списке логина нового пользователя в справочнике 'Dict_users_helloMessage'")
+    @Step("Проверка на наличие в списке логина нового пользователя в справочнике 'dict_new_users'")
     public boolean checkNewUserLoginInDictionaryNewUsers(int httpStatusCode) {
         Response response = givenServiceUser()
                 .get(DICT_NEW_USERS.getUrl());
