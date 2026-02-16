@@ -169,6 +169,12 @@ task debug(type: Test) {
     }
 }
 
+task ci(type: Test) {
+    useJUnitPlatform {
+        includeTags 'ci'
+    }
+}
+
 task map2D(type: Test) {
     useJUnitPlatform {
         includeTags 'map2D'

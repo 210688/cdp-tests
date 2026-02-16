@@ -247,7 +247,7 @@ public class BpmTests {
     @Description("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору")
     void getKeysBpUserTaskFormsById() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
-        Response response = BpmApiSteps.getKeysfBpUserTaskFormsById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        Response response = BpmApiSteps.getKeysBpUserTaskFormsById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
         checkJsonEquality("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору",
                 expectedResponse,
                 response);

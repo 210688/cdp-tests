@@ -72,6 +72,10 @@ public class ConfigHelper {
         return webConfig().applicationUrl();
     }
 
+    public static String getSelenoidUrl() {
+        return webConfig().selenoidUrl();
+    }
+
     public static String getClientSecret() {
         return appconfig().clientSecret();
     }

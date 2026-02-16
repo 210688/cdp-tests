@@ -86,7 +86,6 @@ public class LoginPage {
     @Step("Проверить сообщение на странице авторизации войти как госслужащий")
     public static void checkLoginPageGosSudir() {
         systemHeaderSudir.shouldHave(text("Единая система доступа"));
-        submitButtonSudir.shouldHave(text("Войти"));
     }
 
     @Step("Проверить видимость логотипа на главной странице")

@@ -1,6 +1,7 @@
 package helpers;
 
 import com.codeborne.selenide.Configuration;
+import config.ConfigHelper;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
@@ -17,10 +18,11 @@ public class DriverSelenoidConfig {
     private static final String DEFAULT_USER_AGENT = "Selenoid";
 
 
-    public static void configureSelenide() {
+    public static void configureSelenoid() {
         try {
             LOG.info("Инициализация конфигурации:");
             LOG.info("Окружение: {}", projectConfig().environment());
+            LOG.info("IP Selenoid: {}", ConfigHelper.getSelenoidUrl());
             LOG.info("Количество потоков: {}", projectConfig().threads());
             LOG.info("URL удалённого драйвера: {}", projectConfig().remoteDriverUrl());
             LOG.info("Базовый URL: {}", getWebUrl());
