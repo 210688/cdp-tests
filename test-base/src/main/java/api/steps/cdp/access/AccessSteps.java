@@ -490,6 +490,19 @@ public class AccessSteps {
         });
     }
 
+    public static AccessFolderRequestRoot deleteDocumentOfTheSpecifiedTypeRequestTheFlagEmpty(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"REQUEST\" c флагом \"--\"", () -> {
+            String url = String.format("%s/%s/%s", ACCESS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AccessFolderRequestRoot.class);
+        });
+    }
+
     public static AccessFolderRequestRoot deleteDocumentOfTheSpecifiedTypeRequestWithTheFlagFalse(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Удалить документ заданного типа \"REQUEST\" c флагом \"false\"", () -> {
             String url = String.format("%s/%s/%s?flagReindex=false", ACCESS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
@@ -513,6 +526,19 @@ public class AccessSteps {
     public static ErknmData deleteAgainDocumentOfTheSpecifiedTypeRequest(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Удалить повторно документ заданного типа \"REQUEST\"", () -> {
             String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static ErknmData deleteAgainDocumentOfTheSpecifiedTypeRequestTheFlagEmptyAgain(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить повторно документ заданного типа \"REQUEST\" c флагом \"--\"", () -> {
+            String url = String.format("%s/%s/%s", ACCESS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
             Response response = givenServiceUser()
                     .delete(url)
                     .then()
