@@ -26,8 +26,7 @@ import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.ErrorMessage.POST_NOT_SUPPORTED;
 import static utils.ErrorMessage.PUT_NOT_SUPPORTED;
-import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
-import static utils.ErrorMessageApi.INVALID_DOCUMENT_TYPE_REQUEST;
+import static utils.ErrorMessageApi.*;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -459,10 +458,11 @@ public class AccessTests {
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
-    @DisplayName("Создать документ заданного типа \"REQUEST\" со всеми пустыми полями")
-    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" со всеми пустыми полями")
-    void createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty() {
-        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty("{}", SC_NOT_FOUND);
+    @DisplayName("Создать документ заданного типа \"REQUEST\" с одним пустым полем \"json\"")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"json\"")
+    void createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldJson() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldJson("REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithOneEmptyJsonField(errorMessage, ERROR_CREATING_DOCUMENT.content);
     }
 }
 

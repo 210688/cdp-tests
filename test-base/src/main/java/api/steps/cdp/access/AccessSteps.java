@@ -546,21 +546,34 @@ public class AccessSteps {
         });
     }
 
-    public static ErknmData createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty(String anyDocumentTypeCode, int httpStatusCode) {
-        return step("Создать документ заданного типа \"REQUEST\" со всеми пустыми полями", () -> {
-            String url = String.format("%s/%s/?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
-            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_EMPTY_REQUEST"));
+    public static ErknmData createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldJson(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"REQUEST\" с одним пустым полем \"json\"", () -> {
+            String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = "{}";
             Response response = givenServiceUser()
                     .body(requestBody)
                     .post(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(ErknmData.class);
         });
     }
+
+    public static void checkThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithOneEmptyJsonField(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"json\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
+
 
 
 
