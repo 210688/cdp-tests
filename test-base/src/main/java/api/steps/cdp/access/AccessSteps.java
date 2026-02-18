@@ -571,6 +571,22 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"REQUEST\" со всеми пустыми полями", () -> {
+            String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = "{}";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 

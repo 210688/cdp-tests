@@ -464,6 +464,18 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldJson("REQUEST", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithOneEmptyJsonField(errorMessage, ERROR_CREATING_DOCUMENT.content);
     }
+
+    @Test
+    @AllureId("33020")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" со всеми пустыми полями")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" со всеми пустыми полями")
+    void createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty("NULL", SC_NOT_FOUND);
+    }
 }
 
 
