@@ -1191,6 +1191,7 @@ public class DocumentValueProvider {
         preProdValues.put("UNIFED_ACCESS_SYSTEM", "Единая Цифровая Платформа SMART Предпрод");
         preProdValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "100dfc26-5b68-4016-ae1e-4669547c1694");
         preProdValues.put("MDM_API_V1_NSI_NICK_NAME", "name");
+        preProdValues.put("ACCESS_CRUD_FIND_EMPTY_REQUEST", "filesForTests/access/crud_find/request_empty/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();

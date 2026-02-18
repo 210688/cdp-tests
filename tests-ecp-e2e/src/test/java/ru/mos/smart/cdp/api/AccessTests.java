@@ -452,6 +452,19 @@ public class AccessTests {
                 ("REQUEST","REQUEST", SC_BAD_REQUEST);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithTwoDocumentTypes(errorMessage, INVALID_DOCUMENT_TYPE_REQUEST.content);
     }
+
+    @Test
+    @AllureId("33020")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" со всеми пустыми полями")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" со всеми пустыми полями")
+    void createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty
+                ("", SC_BAD_REQUEST);
+    }
 }
 
 
