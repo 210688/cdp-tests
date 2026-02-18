@@ -27,6 +27,7 @@ import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.ErrorMessage.POST_NOT_SUPPORTED;
 import static utils.ErrorMessage.PUT_NOT_SUPPORTED;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
+import static utils.ErrorMessageApi.INVALID_DOCUMENT_TYPE_REQUEST;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -448,7 +449,8 @@ public class AccessTests {
     @Description("Проверить, что создаётся документ документ заданного типа \"REQUEST\" с двумя типами документа")
     void createDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes
-                ( "REQUEST", "REQUEST", SC_BAD_REQUEST);
+                ("REQUEST", "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithTwoDocumentTypes(errorMessage, INVALID_DOCUMENT_TYPE_REQUEST.content);
     }
 }
 
