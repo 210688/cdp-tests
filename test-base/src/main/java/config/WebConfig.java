@@ -34,6 +34,6 @@ public interface WebConfig extends Config {
     String mainPageUrlCdpV2();
     @Key("application.url")
     String applicationUrl();
-    @Key("selenoid.url")
-    String selenoidUrl();
+    @Key("remote.driver.url")
+    String remoteDriverUrl();
 }

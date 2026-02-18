@@ -29,11 +29,9 @@ public class AuthFilter implements Filter {
             return ctx.next(req, res);
         }
 
-        // перезаписываем Authorization
         req.header(AUTH_HEADER, getTokenForServiceUser(userId));
         Response response = ctx.next(req, res);
 
-        // 401 -> сбрасываем access -> повторяем 1 раз
         if (response.statusCode() == 401) {
             TokenProvider.invalidateAccess(userId);
 

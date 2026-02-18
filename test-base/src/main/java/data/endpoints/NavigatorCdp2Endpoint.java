@@ -2,6 +2,8 @@ package data.endpoints;
 
 import lombok.Getter;
 
+import java.util.Map;
+
 @Getter
 public enum NavigatorCdp2Endpoint {
     DICT_GU("/dictionaries/v1/163/values?attributes=NAME"),

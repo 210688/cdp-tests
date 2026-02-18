@@ -31,7 +31,11 @@ public class AuthorizationTests {
     public void userInfoTest() {
         UserDataEnvironmentConfig userData = UserDataEnvironmentConfig.getConfig();
         UserInfo actualUser = userInfo();
-        checkUserData(actualUser, userData.username, userData.email, userData.displayName);
+        checkUserData(actualUser,
+                userData.username,
+                userData.email,
+                userData.displayName
+        );
     }
 
     @Test

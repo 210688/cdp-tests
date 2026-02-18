@@ -2,14 +2,14 @@ package helpers;
 
 import com.codeborne.selenide.Configuration;
 import config.ConfigHelper;
+import config.ProjectConfig;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import static config.ConfigHelper.getWebUrl;
-import static config.ConfigHelper.projectConfig;
+import static config.ConfigHelper.*;
 
 
 public class DriverSelenoidConfig {
@@ -22,7 +22,7 @@ public class DriverSelenoidConfig {
         try {
             LOG.info("Инициализация конфигурации:");
             LOG.info("Окружение: {}", projectConfig().environment());
-            LOG.info("IP Selenoid: {}", ConfigHelper.getSelenoidUrl());
+            LOG.info("IP Selenoid: {}", ConfigHelper.getRemoteDriverUrl());
             LOG.info("Количество потоков: {}", projectConfig().threads());
             LOG.info("URL удалённого драйвера: {}", projectConfig().remoteDriverUrl());
             LOG.info("Базовый URL: {}", getWebUrl());

@@ -1,5 +1,5 @@
 {
-  "active": "prod",
+  "active": "preprodCdpV2",
   "available": [
     "stage",
     "preprod",
