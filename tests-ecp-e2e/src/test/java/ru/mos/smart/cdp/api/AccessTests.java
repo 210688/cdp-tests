@@ -475,6 +475,7 @@ public class AccessTests {
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" со всеми пустыми полями")
     void createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
 }
 

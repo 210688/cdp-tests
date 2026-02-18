@@ -50,7 +50,8 @@ public enum ErrorMessageApi {
             " Документ не найден."),
 
     INVALID_DOCUMENT_TYPE_REQUEST("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
-    ERROR_CREATING_DOCUMENT("Ошибка создания документа Заявка на предоставление прав доступа.");
+    ERROR_CREATING_DOCUMENT("Ошибка создания документа Заявка на предоставление прав доступа."),
+    DOCUMENT_TYPE_IS_NOT_SUPPORTED("Тип документа не поддерживается.");
 
     public final String content;
 
