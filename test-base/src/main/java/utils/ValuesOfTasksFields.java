@@ -24,6 +24,7 @@ public class ValuesOfTasksFields {
     private final String newJobPositionOfNewUser;
     private final String organizationName = "Кронверк";
     private final String organizationFullName = "ООО \"Кронверк Лаб\"";
+    private final String companyName = "ГКУ Инфогород";
     private final String organizationINN = "7728351818";
     private final String organizationOGRN = "5167746242021";
 

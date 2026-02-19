@@ -28,6 +28,8 @@ public interface WebConfig extends Config {
     String navigatorCdp2();
     @Key("authorization.url.cdpV2")
     String authorizationUrlCdpV2();
+    @Key("authorization.sudir.cdpV2")
+    String authorizationUrlSudirCdpV2();
     @Key("modeller.url.cdpV2")
     String modellerUrlCdpV2();
     @Key("main.page.url.cdpV2")
