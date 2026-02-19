@@ -442,7 +442,7 @@ public class AccessTests {
     @AllureId("33019")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" с двумя типами документа")
     @Description("Проверить, что создаётся документ документ заданного типа \"REQUEST\" с двумя типами документа")
@@ -456,7 +456,7 @@ public class AccessTests {
     @AllureId("33022")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" с одним пустым полем \"json\"")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"json\"")
@@ -469,7 +469,7 @@ public class AccessTests {
     @AllureId("33020")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" со всеми пустыми полями")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" со всеми пустыми полями")
@@ -482,7 +482,7 @@ public class AccessTests {
     @AllureId("33021")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
