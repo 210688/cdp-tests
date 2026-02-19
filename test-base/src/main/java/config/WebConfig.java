@@ -34,7 +34,8 @@ public interface WebConfig extends Config {
     String modellerUrlCdpV2();
     @Key("main.page.url.cdpV2")
     String mainPageUrlCdpV2();
-
     @Key("application.url")
     String applicationUrl();
+    @Key("remote.driver.url")
+    String remoteDriverUrl();
 }

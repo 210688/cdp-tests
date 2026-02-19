@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
-
 import static api.steps.cdp.mqetpv.MqetpmvSteps.checkMessageFromServer;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -25,7 +24,7 @@ import static utils.ErrorMessage.REQUIRED_REQUEST_BODY_IS_EMPTY;
 public class MqetpmvTests {
 
     @Test
-    @Comment("Отправка сообщения в очередь, отправка запрещена на продуктивной среде")
+    @Comment(description = "Отправка сообщения в очередь, отправка запрещена на продуктивной среде")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("19904")
     @Owner("Soldatov")

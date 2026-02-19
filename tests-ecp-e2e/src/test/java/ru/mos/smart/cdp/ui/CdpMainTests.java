@@ -86,7 +86,7 @@ public class CdpMainTests extends CdpTestBase {
     }*/
 
     @Test
-    @Comment("Создание любых документов, справочников запрещено на продуктивной среде")
+    @Comment(description = "Создание любых документов, справочников запрещено на продуктивной среде")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("21488")
     @Owner("Soldatov")
@@ -134,7 +134,7 @@ public class CdpMainTests extends CdpTestBase {
     }
 
     @Test
-    @Comment("Нестабильные локаторы, поиск более стабильных локаторов")
+    @Comment(description = "Нестабильные локаторы, поиск более стабильных локаторов")
     @AllureId("22038")
     @Owner("Gordienko")
     @Layer("ui")

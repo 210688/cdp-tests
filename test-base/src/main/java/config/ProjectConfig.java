@@ -11,7 +11,6 @@ public interface ProjectConfig extends Config {
     String environment();
 
     @Key("remote.driver.url")
-    @DefaultValue("")
     String remoteDriverUrl();
 
     @Key("browser.name")

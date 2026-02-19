@@ -31,7 +31,7 @@ import static utils.FileUtils.readStringFromFile;
 public class ErknmTests {
 
     @Test
-    @Comment("Создание паспорта проверки, запрещены любые действия с созданием на продуктивной среде")
+    @Comment(description = "Создание паспорта проверки, запрещены любые действия с созданием на продуктивной среде")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("20659")
     @Owner("Soldatov")
@@ -121,7 +121,7 @@ public class ErknmTests {
     }
 
     @Test
-    @Comment("На проде нельзя создвать документы для ERKNM")
+    @Comment(description = "На проде нельзя создвать документы для ERKNM")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("23838")
     @Owner("Gordienko")

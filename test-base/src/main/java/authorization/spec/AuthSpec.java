@@ -1,7 +1,7 @@
 package authorization.spec;
 
 import authorization.CdpV2TokenProviderbuk;
-import authorization.CookieAuthorization;
+import authorization.constructorForm2.CookieAuthorization;
 import io.qameta.allure.Step;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.specification.RequestSpecification;
@@ -120,9 +120,6 @@ public class AuthSpec {
                 .build();
         return baseSpec(spec);
     }
-
-
-
 
     private static RequestSpecification createSpecForUser(int userId) {
         RequestSpecification spec = new RequestSpecBuilder()
