@@ -35,7 +35,6 @@ import static utils.SoftAssertUtils.assertAll;
 @Feature("CDP")
 @Story("ACCESS")
 public class AccessTests {
-
     @Test
     @AllureId("20197")
     @Owner("Soldatov")
@@ -436,6 +435,18 @@ public class AccessTests {
                 getDocumentValue("ACCESS_CRUD_CODE"), getDocumentValue("ACCESS_CRUD_NAME"));
         ErknmData errorMessage = AccessSteps.deleteAgainDocumentOfTheSpecifiedTypeRequest(eventId, "REQUEST", SC_NOT_FOUND);
         AccessSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(errorMessage, DELETE_DOCUMENT_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("33023")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" с спецсимволом")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\"с спецсимволом")
+    void createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
+
     }
 }
 
