@@ -27,6 +27,7 @@ import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.ErrorMessage.POST_NOT_SUPPORTED;
 import static utils.ErrorMessage.PUT_NOT_SUPPORTED;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
+import static utils.ErrorMessageApi.ERROR_CALCULATING_SHORT_CODE;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -446,6 +447,8 @@ public class AccessTests {
     @DisplayName("Создать документ заданного типа \"REQUEST\" с спецсимволом")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\"с спецсимволом")
     void createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter("!", SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestWithSpecialCharacterIsBeingCreated(errorMessage, ERROR_CALCULATING_SHORT_CODE.content);
 
     }
 }
