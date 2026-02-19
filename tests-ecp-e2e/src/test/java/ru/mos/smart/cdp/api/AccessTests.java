@@ -461,7 +461,19 @@ public class AccessTests {
     void createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights("REQUEST", SC_FORBIDDEN);
         AccessSteps.verifyThatDocumentOfTheSpecifiedRequesTypeIsBeingCreatedWithTheMissingRights(errorMessage, CURRENT_USER_DOES_NOT_HAVE_ACCESS.content);
+    }
 
+    @Test
+    @AllureId("33025")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" на неподдерживаемый документ")
+    void createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument("REQ", SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsBeingCreatedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTES.content);
     }
 }
 
