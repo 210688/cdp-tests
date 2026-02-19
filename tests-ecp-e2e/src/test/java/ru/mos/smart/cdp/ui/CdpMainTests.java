@@ -74,7 +74,8 @@ public class CdpMainTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(15)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
+     @Tag("flaky")})
     @DisplayName("Найти задачи")
     @Description("Проверить поиска задач доступных пользователю")
     void checkSearchTasks() {
