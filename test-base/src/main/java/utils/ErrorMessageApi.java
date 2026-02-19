@@ -55,7 +55,9 @@ public enum ErrorMessageApi {
                     "Ошибка получения данных, " +
                     "Получение следующего значения последовательности: отказ в доступе => Ошибка генерации нового элемента" +
                     " последовательности. => У текущего пользователя нет доступа к данному действию"),
-    DOCUMENT_TYPE_IS_NOT_SUPPORTES("Тип документа не поддерживается.");
+    DOCUMENT_TYPE_IS_NOT_SUPPORTES("Тип документа не поддерживается."),
+    REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported");
+
 
 
     public final String content;
