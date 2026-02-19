@@ -26,8 +26,7 @@ import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.*;
 import static utils.ErrorMessage.POST_NOT_SUPPORTED;
 import static utils.ErrorMessage.PUT_NOT_SUPPORTED;
-import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
-import static utils.ErrorMessageApi.ERROR_CALCULATING_SHORT_CODE;
+import static utils.ErrorMessageApi.*;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -445,10 +444,23 @@ public class AccessTests {
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("prod")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" с спецсимволом")
-    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\"с спецсимволом")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с спецсимволом")
     void createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter("!", SC_BAD_REQUEST);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestWithSpecialCharacterIsBeingCreated(errorMessage, ERROR_CALCULATING_SHORT_CODE.content);
+    }
+
+    @Test
+    @AllureId("33024")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с недостающими правами")
+    void createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights("REQUEST", SC_FORBIDDEN);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedRequesTypeIsBeingCreatedWithTheMissingRights(errorMessage, CURRENT_USER_DOES_NOT_HAVE_ACCESS.content);
 
     }
 }
