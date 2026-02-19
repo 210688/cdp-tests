@@ -1,4 +1,4 @@
-package authorization.cdp_2;
+package authorization.constructorForm2;
 
 import io.restassured.http.ContentType;
 import models.auth.TokenResponse;
@@ -64,7 +64,7 @@ public class TokenProvider {
      * @param userId идентификатор тестового пользователя для получения токенов
      * @return получаем строку вида {"Bearer <access_token>"}
      */
-    public static String getTokenForServiceUser(int userId) {
+    public static String getConstructorForm2ServiceUser(int userId) {
         long now = System.currentTimeMillis();
         TokenState state = tokenCache.get(userId);
 
@@ -129,7 +129,7 @@ public class TokenProvider {
 
         LoadTestUser user = optionalUser.get();
 
-        String clientSecret = getClientSecretCdpV2();
+        String clientSecret = getConstructorForm2ClientSecret();
         requireNonNull(clientSecret, "Отсутствует client secret");
         requireNonNull(user.login(), "Отсутствует логин пользователя");
         requireNonNull(user.password(), "Отсутствует пароль пользователя");
@@ -150,7 +150,7 @@ public class TokenProvider {
      * @return ответ token endpoint с обновлёнными токенами
      */
     private static TokenResponse refresh(String refreshToken) {
-        String clientSecret = getClientSecretCdpV2();
+        String clientSecret = getConstructorForm2ClientSecret();
         requireNonNull(clientSecret, "Отсутствует client secret");
         requireNonNull(refreshToken, "Отсутствует refresh token");
 

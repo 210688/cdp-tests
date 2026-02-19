@@ -43,7 +43,7 @@ public class ChedTests {
     }
 
     @Test
-    @Comment("На проде нет в бд документа с type UPLOAD")
+    @Comment(description = "На проде нет в бд документа с type UPLOAD")
     @AllureId("24683")
     @Owner("Gordienko")
     @Layer("api")
@@ -87,7 +87,7 @@ public class ChedTests {
     }
 
     @Test
-    @Comment("На проде нет в бд документа с type UPLOAD")
+    @Comment(description = "На проде нет в бд документа с type UPLOAD")
     @AllureId("24684")
     @Owner("Gordienko")
     @Layer("api")
@@ -189,7 +189,7 @@ public class ChedTests {
     }
 
     @Test
-    @Comment("Нельзя создавать документы на проде по ched")
+    @Comment(description = "Нельзя создавать документы на проде по ched")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("24751")
     @Owner("Gordienko")

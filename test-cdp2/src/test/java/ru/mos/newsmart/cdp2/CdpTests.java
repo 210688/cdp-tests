@@ -213,7 +213,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @Comment("В данный момент отсутствует проверка актуального количества задач в блоке 'Задачи', реализовать на данном этапе почти невозможно")
+    @Comment(description = "В данный момент отсутствует проверка актуального количества задач в блоке 'Задачи', реализовать на данном этапе почти невозможно")
     @DisplayName("Проверка работоспособности Главной страницы")
     @Description("Проверка функциональности Главной страницы")
     void checkingTheFunctionalityOfTheMainPage() {
@@ -240,7 +240,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("28747")
     @Disabled
     @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
-    @Comment("Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
+    @Comment(description = "Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})

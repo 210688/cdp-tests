@@ -1,13 +1,12 @@
 package pages.cdp;
 
-import authorization.CookieAuthorization;
+import authorization.constructorForm2.CookieAuthorization;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Cookie;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.time.Duration;
 import java.util.Map;
 
 import static com.codeborne.selenide.Condition.text;
@@ -17,10 +16,10 @@ import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 import static config.ConfigHelper.getWebSecureUrl;
 import static config.ConfigHelper.getWebUrl;
+import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
-import static java.time.Duration.ofSeconds;
 import static org.junit.jupiter.api.Assertions.fail;
 import static utils.TimeoutProviderForDifferentEnvironments.*;
 
@@ -79,7 +78,7 @@ public class LoginPage {
 
     @Step("Проверить сообщение на странице авторизации другие способы входа")
     public static void checkTheMessageOnTheLoginPageForOtherLoginMethods() {
-        systemHeaderLoginMethods.shouldHave(text("Единая Цифровая Платформа SMART"));
+        systemHeaderLoginMethods.shouldHave(text(getDocumentValue("UNIFED_ACCESS_SYSTEM")));
         submitButtonSudir.shouldHave(text("Войти"));
     }
 
@@ -150,7 +149,8 @@ public class LoginPage {
 
     @Step("Проверить отображение логотипа 'Правительство Москвы' на главной странице")
     public static void logoMainPageShouldVisible() {
-        sidebarSystemName.should(visible, defaultTimeout());
+        SelenideElement logo = sidebarSystemName;
+        logo.shouldBe(visible, defaultTimeout());
 
     }
 
@@ -251,7 +251,7 @@ public class LoginPage {
     public LoginPage logInUsingOtherLoginMethods(String login, String password) {
         step("Авторизоваться через другие способы входа: ", () -> {
             loginGosSudir();
-            checkLoginPageGosSudir();
+            checkTheMessageOnTheLoginPageForOtherLoginMethods();
             enterLoginSudir(login);
             enterPassword(password);
             clickEnterSudir();

@@ -411,7 +411,7 @@ public class RnipTest {
 
     @Test
     @OnPreprodAndStageAndLcsOnly
-    @Comment("На проде нельзя создавать новые квитанции. Здесь проверяется ещё тест 25210")
+    @Comment(description = "На проде нельзя создавать новые квитанции. Здесь проверяется ещё тест 25210")
     @AllureId("25213")
     @Owner("Gordienko")
     @Layer("api")
@@ -430,7 +430,7 @@ public class RnipTest {
 
     @Test
     @OnPreprodAndStageAndLcsOnly
-    @Comment("На проде нельзя создавать новые начисления")
+    @Comment(description = "На проде нельзя создавать новые начисления")
     @AllureId("25125")
     @Owner("Gordienko")
     @Layer("api")
@@ -446,7 +446,7 @@ public class RnipTest {
 
     @Test
     @OnPreprodAndStageAndLcsOnly
-    @Comment("На проде нельзя создавать новые платежи")
+    @Comment(description = "На проде нельзя создавать новые платежи")
     @AllureId("25205")
     @Owner("Gordienko")
     @Layer("api")
@@ -462,7 +462,7 @@ public class RnipTest {
 
     @Test
     @OnPreprodAndStageAndLcsOnly
-    @Comment("На проде нельзя формировать запросы в ИС РНИП")
+    @Comment(description = "На проде нельзя формировать запросы в ИС РНИП")
     @AllureId("25123")
     @Owner("Gordienko")
     @Layer("api")
@@ -594,7 +594,7 @@ public class RnipTest {
     }
 
     @Test
-    @Comment("На проде нельзя создавать услуги для рнип")
+    @Comment(description = "На проде нельзя создавать услуги для рнип")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("25229")
     @Owner("Gordienko")

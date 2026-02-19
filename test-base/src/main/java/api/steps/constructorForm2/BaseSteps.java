@@ -1,24 +1,21 @@
-package api.steps.constructor_form;
+package api.steps.constructorForm2;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import models.constructorForm.SuccessObjectDto;
 import models.constructorForm.RequestBodyModel;
+import models.constructorForm.SuccessObjectDto;
 
 import java.util.List;
 
+import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
-import static io.restassured.RestAssured.given;
 
 public abstract class BaseSteps {
 
     protected static Response postWithCheck(String url, int httpStatusCode) {
-        Response response = givenServiceUserCdpV2()
+        Response response = getConstructorForm2ServiceUser()
                 .body(new RequestBodyModel())
                 .post(url)
                 .then()

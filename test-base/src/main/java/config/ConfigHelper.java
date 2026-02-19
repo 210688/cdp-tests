@@ -84,7 +84,7 @@ public class ConfigHelper {
         return appconfig().environment();
     }
 
-    public static String getClientSecretCdpV2() {
+    public static String getConstructorForm2ClientSecret() {
         return appConfigCdpV2().clientSecretCdpV2();
     }
 

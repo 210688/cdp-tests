@@ -1,8 +1,7 @@
-package authorization.spec.cdp_2;
+package authorization.constructorForm2.spec;
 
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.specification.RequestSpecification;
-import io.restassured.filter.log.LogDetail;
 
 import static authorization.spec.AuthSpec.WEB_URL_CDP_V2;
 import static authorization.spec.RestAssuredBaseSpec.baseSpec;
@@ -14,7 +13,7 @@ public class AuthorizationSpec {
 
     private static RequestSpecification serviceUserSpec;
 
-    public static RequestSpecification givenServiceUser() {
+    public static RequestSpecification getConstructorForm2ServiceUser() {
         if (serviceUserSpec == null) {
             serviceUserSpec = buildServiceUserSpec();
         }

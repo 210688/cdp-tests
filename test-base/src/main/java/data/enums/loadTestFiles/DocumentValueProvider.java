@@ -597,11 +597,14 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         stageValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         stageValues.put("CATALOGS_NOEMPTY_EHD_ID", "8028b136-e422-4bc8-937f-e11403a1d6f1");
-        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "4afa29e6-1941-477e-b0d8-b9b0799362fe");
+        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "d9f71c08-2cb8-4b46-8aa6-62312cc54c96");
         stageValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
         stageValues.put("CATALOGS_NOEMPTY_ID", "63fd7283-9312-4aba-8469-99733af0cbbc");
         stageValues.put("CATALOGS_LOG_DOC", "75a19366-8eef-419b-8114-aeaa48ca8f5f");
         stageValues.put("ETP_CRUD_FIND_SERVICE", "065303");
+        stageValues.put("UNIFED_ACCESS_SYSTEM", "Единая Цифровая Платформа SMART (тест)");
+        stageValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "ZHOQI");
+        stageValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "d4fb4623-317c-4247-aac1-8796e6faca84");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1049,7 +1052,7 @@ public class DocumentValueProvider {
         preProdValues.put("DSSSIGN_API_V1_ADMIN_SIGN_TRANSACTION_RESPONSE", "filesForTests/dssign/dssign_api_v1_admin_sign/preprod/response.json");
         preProdValues.put("MSGLOG_EVENT_EVENT_ID", "ca7e39fd-3156-4a94-98cb-d2ce4531463d");
         preProdValues.put("MSGLOG_EVENT_EVENT_RESPONSE", "filesForTests/msglog/msglog_event_event_id/preprod/response.json");
-        preProdValues.put("CATALOGS_PUBLISH_ID", "c1466682-ae24-4ea4-a99f-c40c19939ad9");
+        preProdValues.put("CATALOGS_PUBLISH_ID", "9e36e797-d427-4185-be7e-bfd105b938f7");
         preProdValues.put("CATALOGS_PUBLISH_RESPONSE", "filesForTests/catalogs/catalogs_publish/preprod/response.json");
         preProdValues.put("BPM_DEFINITIONS_FORM_KEYS", "sysaccess_SetUsersPermission:1:135008");
         preProdValues.put("BPM_DEFINITIONS_FORM_KEYS_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/response.json");
@@ -1097,7 +1100,6 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_CODE", "340");
         preProdValues.put("CATALOGS_DATA_BUFF_SOURCE_CODE", "MKA");
         preProdValues.put("MDM_API_V1_DICTIONARY_DTO_BY_ID_RESPONSE", "filesForTests/mdm/mdm_api_v1_dictionary_by_id/preprod/response.json");
-        preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "b59c13cb-bc57-4df1-8576-3b898a2f12db");
         preProdValues.put("MDM_API_V1_USERS_USER_PHOTOS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_photos/response.json");
         preProdValues.put("ADDRESSES_CRUD_RESPONSE", "filesForTests/addresses/addresses_crud_id/preprod/response.json");
         preProdValues.put("ADDRESSES_CRUD_ID_RESPONSE", "00025bde-60ba-4983-b2da-a7799802431e");
@@ -1181,12 +1183,14 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "QSUNR");
         preProdValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         preProdValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/resp.json");
-        preProdValues.put("CATALOGS_NOEMPTY_ID", "b59c13cb-bc57-4df1-8576-3b898a2f12db");
         preProdValues.put("CATALOGS_LOG_DOC", "1c225c88-5ae6-427f-9ddc-dc0617eac8e3");
         preProdValues.put("CATALOGS_NOEMPTY_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");
-        preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");
+        preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "b59c13cb-bc57-4df1-8576-3b898a2f12db");
         preProdValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
         preProdValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "82cc25eb-ec04-44c8-8e31-d31aba1b0bae");
+        preProdValues.put("UNIFED_ACCESS_SYSTEM", "Единая Цифровая Платформа SMART Предпрод");
+        preProdValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "100dfc26-5b68-4016-ae1e-4669547c1694");
+        preProdValues.put("MDM_API_V1_NSI_NICK_NAME", "name");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();

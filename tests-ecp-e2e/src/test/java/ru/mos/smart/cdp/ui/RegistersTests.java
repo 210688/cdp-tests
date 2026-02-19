@@ -50,7 +50,7 @@ public class RegistersTests extends CdpTestBase {
             @Tag("mdm"), @Tag("dicts"), @Tag("catalogs")})
     @DisplayName("Поиск реестров по обладатель информации")
     @Description("Проверить, что в результатах поиска по обладатель информации отображается нужный реестр указанный в поиске")
-    void checkSearchRegistersByInformation() {
+    void searchRegistriesByInformationHolder() {
         sidebarPage
                 .clickSidebarMenu(INFORMATION)
                 .goToSubMenu(INFORMATION, REGISTERS);
@@ -60,3 +60,4 @@ public class RegistersTests extends CdpTestBase {
                 .checkRegistersInListInfo(DIT);
     }
 }
+

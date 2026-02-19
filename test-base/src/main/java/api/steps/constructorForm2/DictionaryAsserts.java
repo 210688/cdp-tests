@@ -1,4 +1,4 @@
-package api.steps.constructor_form;
+package api.steps.constructorForm2;
 
 import io.qameta.allure.Param;
 import models.constructorForm.SuccessObjectDto;
@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-import static api.steps.constructor_form.DictionarySteps.getElements;
+import static api.steps.constructorForm2.DictionarySteps.getElements;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static java.lang.String.format;

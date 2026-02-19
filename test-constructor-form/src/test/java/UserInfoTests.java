@@ -8,16 +8,19 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
+import java.util.List;
+import java.util.Map;
 
+import static api.steps.constructorForm2.userInfo.UserInfoSteps.*;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
+import static data.enums.UserDataEnvironmentConfig.getEnvironmentUser;
 import static steps.AssertionService.checkUserData;
 import static steps.AssertionService.checkUserDataByIdentificator;
 import static steps.ConstructorFormSteps.getUserInfoById;
 import static steps.ConstructorFormSteps.userInfo;
 
 @ServiceUser
-public class AuthorizationTests {
+public class UserInfoTests {
 
     @Test
     @Epic("SMART")
@@ -29,7 +32,7 @@ public class AuthorizationTests {
     @DisplayName("Получить данные о пользователе")
     @Description("Получить фио, логин, почту, УЗ под которой ведутся работы")
     public void userInfoTest() {
-        UserDataEnvironmentConfig userData = UserDataEnvironmentConfig.getConfig();
+        UserDataEnvironmentConfig userData = getEnvironmentUser();
         UserInfo actualUser = userInfo();
         checkUserData(actualUser,
                 userData.username,
@@ -49,7 +52,7 @@ public class AuthorizationTests {
     @Description("Проверить, что в ответе приходят данные о пользователе ('userName, email, displayName, firstName, lastName),")
     public void userInfoByIdentificatorTest() {
         String userIdentificator = getStringValue("USER_IDENTIFICATOR");
-        UserDataEnvironmentConfig userData = UserDataEnvironmentConfig.getByIdConfig();
+        UserDataEnvironmentConfig userData = getEnvironmentUser();
         UserInfoByUserId expectedUserInfo = getUserInfoById((userIdentificator));
         checkUserDataByIdentificator(expectedUserInfo,
                 userData.roles,
@@ -58,5 +61,35 @@ public class AuthorizationTests {
                 userData.displayName,
                 userData.firstName,
                 userData.lastName);
+
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Запросы к ecp-subjects")
+    @Owner("Soldatov")
+    @AllureId("20741")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Получить данные пользователей Конструктор Форм")
+    @Description("Проверить, что в ответе приходит список всех пользователей Конструктор Форм")
+    public void getInfoAllUserFromConstructorFormTest() {
+        List<Map<String, Object>> users = getAllUsersListFromConstructorForm();
+        verifyUsersResponse(users);
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Запросы к ecp-subjects")
+    @Owner("Soldatov")
+    @AllureId("32691")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Фильтрация пользователей по ролям")
+    @Description("Проверить, что в ответе корректно возвращается список пользователей с ролью 'Administrator' ")
+    public void filterUsersByAdministratorRoleTest() {
+        String roleName = "NotRole";
+        List<Map<String, Object>> users = getListUserFromRolesAdministrator(roleName);
+        verifyUsersHaveRoleAdministrator(users, roleName);
     }
 }

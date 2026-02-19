@@ -11,7 +11,7 @@ import java.util.List;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.Endpoints.*;
+import static data.endpoints.Endpoints.RECEIVING_INCOMING_PSO_MESSAGES;
 import static data.endpoints.ErknmEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -95,6 +95,7 @@ public class ErknmApiSteps {
             Response response = givenServiceUser()
                     .post(ERKNM_ENDPOINT.getUrl() + documentId + "/inspectionDecisionCreateRequest")
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(ErknmData.class);

@@ -12,16 +12,16 @@ import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.update.ObjectFormResponse;
 import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.FileStructura.PivotInstanceDataDto;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-
+import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
-import static authorization.spec.cdp_2.AuthorizationSpec.givenServiceUser;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -31,9 +31,6 @@ import static java.lang.String.format;
 import static utils.FileUtils.readStringFromFile;
 
 public class ConstructorFormSteps {
-
-    private static final Logger logger = LoggerFactory.getLogger(ConstructorFormSteps.class);
-    private static final int HTTP_OK = 200;
 
     private SuccessObjectDto createFormData(String stepName, SuccessObjectDto formData) {
         return step(stepName, () -> {
@@ -49,7 +46,7 @@ public class ConstructorFormSteps {
 
     public static UserInfoByUserId getUserInfoById(String userIdentificator) {
         return step("Получить данные о пользователе по идентификатору", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = getConstructorForm2ServiceUser()
                     .get(USER_INFO_BY_ID.getUrlWithParams(userIdentificator))
                     .then()
                     .log().all()
@@ -59,9 +56,11 @@ public class ConstructorFormSteps {
         });
     }
 
+
+
     public static UserInfo userInfo() {
         return step("Получить данные о пользователе", () -> {
-            Response response = givenServiceUser()
+            Response response = getConstructorForm2ServiceUser()
                     .get(USER_INFO_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
@@ -188,7 +187,7 @@ public class ConstructorFormSteps {
 
     public static Response getDownloadImage(int httpStatusCode) {
         return step("Скачать изображение", () -> {
-            Response response = givenServiceUser()
+            Response response = getConstructorForm2ServiceUser()
                     .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "ea055f97-82f2-467d-a51c-0eca09aefa39")
                     .then()
                     .extract().response();
