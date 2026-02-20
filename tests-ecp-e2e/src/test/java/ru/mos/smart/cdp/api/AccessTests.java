@@ -464,7 +464,7 @@ public class AccessTests {
     void deleteDocumentOfTheSpecifiedTypeRequestWithAllEmptyFields() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithAllEmptyFields
                 ("NULL","NULL", SC_NOT_FOUND);
-        AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeIsDeletedWithAllEmptyFields(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTES.content);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeIsDeletedWithAllEmptyFields(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTES_DELETE.content);
 
     }
 }
