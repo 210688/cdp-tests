@@ -27,8 +27,7 @@ import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.POST_NOT_SUPPORTED;
 import static utils.ErrorMessage.PUT_NOT_SUPPORTED;
-import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
-import static utils.ErrorMessageApi.INVALID_DOCUMENT_TYPE_REQUEST;
+import static utils.ErrorMessageApi.*;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -451,7 +450,7 @@ public class AccessTests {
     void deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes
                 ("REQUEST", "REQUEST", "cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
-        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypesIsDeleted(errorMessage, INVALID_DOCUMENT_TYPE_REQUEST.content);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypesIsDeleted(errorMessage, DELETING_DOCUMENT_OF_SPECIFIED_TYPE.content);
     }
 }
 
