@@ -492,7 +492,7 @@ public class AccessTests {
     void deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdField() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdField
                 ("REQUEST","NULL", SC_NOT_FOUND);
-        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdFieldIsDeleted(errorMessage, DOCUMENT_NOT_FOUND_DELETE.content);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdFieldIsDeleted(errorMessage, DELETE_DOCUMENT_ACCESS.content);
 
     }
 }
