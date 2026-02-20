@@ -520,9 +520,9 @@ public class AccessSteps {
         });
     }
 
-    public static ErknmData deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String id, String request, int httpStatusCode) {
+    public static ErknmData deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String request, String id, int httpStatusCode) {
         return step("Удалить документ заданного типа \"REQUEST\" с двумя типами документа", () -> {
-            String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode + "," + anyDocumentTypeCode);
+            String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), anyDocumentTypeCode + ", " + anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .delete(url)
                     .then()

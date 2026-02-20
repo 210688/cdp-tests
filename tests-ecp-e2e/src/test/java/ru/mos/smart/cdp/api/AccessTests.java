@@ -450,7 +450,7 @@ public class AccessTests {
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с двумя типами документа")
     void deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes
-                ("REQUEST", "cf7128d6-1fa4-4652-8bdb-1a6788756b5b", "REQUEST", SC_BAD_REQUEST);
+                ("REQUEST", "REQUEST", "cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
         AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypesIsDeleted(errorMessage, INVALID_DOCUMENT_TYPE_REQUEST.content);
     }
 }
