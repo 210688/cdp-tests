@@ -438,6 +438,18 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.deleteAgainDocumentOfTheSpecifiedTypeRequest(eventId, "REQUEST", SC_NOT_FOUND);
         AccessSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(errorMessage, DELETE_DOCUMENT_REQUEST.content);
     }
+
+    @Test
+    @AllureId("33029")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с двумя типами документа")
+    void deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes() {
+
+    }
 }
 
 
