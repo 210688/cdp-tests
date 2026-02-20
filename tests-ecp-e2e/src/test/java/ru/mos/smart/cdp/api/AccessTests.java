@@ -452,6 +452,21 @@ public class AccessTests {
                 ("REQUEST", "REQUEST", "cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
         AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypesIsDeleted(errorMessage, DELETING_DOCUMENT_OF_SPECIFIED_TYPE.content);
     }
+
+    @Test
+    @AllureId("33030")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" со всеми пустыми полями")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" со всеми пустыми полями")
+    void deleteDocumentOfTheSpecifiedTypeRequestWithAllEmptyFields() {
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithAllEmptyFields
+                ("NULL","NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeIsDeletedWithAllEmptyFields(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTES.content);
+
+    }
 }
 
 
