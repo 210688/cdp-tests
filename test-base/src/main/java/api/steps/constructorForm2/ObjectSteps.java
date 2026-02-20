@@ -1,19 +1,12 @@
-package api.steps.constructor_form;
+package api.steps.constructorForm2;
 
-import helpers.constructorForm.ObjectDtoFactory;
-import helpers.constructorForm.ObjectType;
 import io.restassured.response.Response;
-import models.constructorForm.SuccessObjectDto;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.function.Predicate;
 
-import static api.steps.constructor_form.BaseSteps.createObjectData;
-import static api.steps.constructor_form.BaseSteps.deleteObjects;
+import static api.steps.constructorForm2.BaseSteps.deleteObjects;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static utils.SoftAssertUtils.assertAll;

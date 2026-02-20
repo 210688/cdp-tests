@@ -1,7 +1,5 @@
-import api.steps.constructor_form.FormRegistry;
-import api.steps.constructor_form.ObjectApi;
-import api.steps.constructor_form.ObjectSteps;
-import api.steps.constructor_form.PivotInstanceSteps;
+import api.steps.constructorForm2.FormRegistry;
+import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
@@ -27,8 +25,8 @@ import java.io.IOException;
 import java.util.List;
 import java.util.stream.Stream;
 
-import static api.steps.constructor_form.DictionarySteps.addElement;
-import static api.steps.constructor_form.ObjectApi.*;
+import static api.steps.constructorForm2.DictionarySteps.addElement;
+import static api.steps.constructorForm2.ObjectApi.createObject;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
@@ -252,7 +250,7 @@ public class ConstructorFormTests {
     @Feature("LCS")
     @Story("FileStorage")
     @Component("Загрузка файлов")
-    @Comment("Не актуально")
+    @Comment(description = "Не актуально")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавление файла в хранилище 'Nginx' ")

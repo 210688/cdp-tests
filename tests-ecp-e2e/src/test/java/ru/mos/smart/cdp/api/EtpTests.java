@@ -45,7 +45,7 @@ public class EtpTests {
         checkErrorMessagePgu(errorMessage, ERKNM_ERROR.content);
     }
     @Test
-    @Comment("Отправка статуса ПГУ отправка post запроса, запрещено на продуктивной среде")
+    @Comment(description = "Отправка статуса ПГУ отправка post запроса, запрещено на продуктивной среде")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("20951")
     @Owner("Soldatov")
@@ -276,7 +276,7 @@ public class EtpTests {
     }
 
     @Test
-    @Comment("Нельзя создвать документы на проде для etp")
+    @Comment(description = "Нельзя создвать документы на проде для etp")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("24079")
     @Owner("Gordienko")

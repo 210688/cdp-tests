@@ -51,7 +51,7 @@ public class CdpV2TokenProviderbuk {
     }
 
     private static String buildAuthorizationData(LoadTestUser user) {
-        String clientSecret = getClientSecretCdpV2();
+        String clientSecret = getConstructorForm2ClientSecret();
         requireNonNull(clientSecret, "Отсутствует client secret");
         requireNonNull(user.login(), "Отсутствует логин пользователя");
         requireNonNull(user.password(), "Отсутствует пароль пользователя");
@@ -60,7 +60,7 @@ public class CdpV2TokenProviderbuk {
                 "&username=" + user.login() +
                 "&password=" + user.password() +
                 "&client_id=" + CLIENT_ID +
-                "&client_secret=" + getClientSecretCdpV2();
+                "&client_secret=" + getConstructorForm2ClientSecret();
     }
 
     private static String performAuthorizationRequest(String data) {

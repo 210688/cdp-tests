@@ -75,6 +75,10 @@ public class ConfigHelper {
         return webConfig().applicationUrl();
     }
 
+    public static String getRemoteDriverUrl() {
+        return webConfig().remoteDriverUrl();
+    }
+
     public static String getClientSecret() {
         return appconfig().clientSecret();
     }
@@ -83,7 +87,7 @@ public class ConfigHelper {
         return appconfig().environment();
     }
 
-    public static String getClientSecretCdpV2() {
+    public static String getConstructorForm2ClientSecret() {
         return appConfigCdpV2().clientSecretCdpV2();
     }
 

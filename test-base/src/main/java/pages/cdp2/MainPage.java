@@ -1,6 +1,5 @@
 package pages.cdp2;
 
-import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
@@ -20,7 +19,6 @@ import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MainPage extends Cdp2TestBaseForPages {
 

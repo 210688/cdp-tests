@@ -5,10 +5,9 @@ import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.open;
 import static com.codeborne.selenide.Selenide.*;
-import static config.ConfigHelper.*;
+import static config.ConfigHelper.getWebUrl;
+import static config.ConfigHelper.getWebUrlCdpV2;
 import static io.qameta.allure.Allure.step;
 import static java.time.Duration.ofSeconds;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;

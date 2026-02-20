@@ -81,7 +81,7 @@ public class ServiceGatewayTest {
     }
 
     @Test
-    @Comment("Нужно переделать метод авторизации по base64")
+    @Comment(description = "Нужно переделать метод авторизации по base64")
     @AllureId("20241")
     @Owner("Gordienko")
     @Layer("api")

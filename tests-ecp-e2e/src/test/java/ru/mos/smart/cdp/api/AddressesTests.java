@@ -6,9 +6,9 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.addresses.AddressRoot;
 import models.cdp.addresses.AddressesBuildingRoot;
 import models.cdp.addresses.AddressesLandRoot;
-import models.cdp.addresses.AddressRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.addressesUpdate.BuildingUpdate;
@@ -25,14 +25,11 @@ import java.io.IOException;
 
 import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
-import static utils.ErrorMessageApi.DELETE_DOCUMENT_BUILDING;
-import static utils.ErrorMessageApi.DELETE_DOCUMENT_BUILDING_TYPE;
-import static utils.ErrorMessageApi.DELETE_DOCUMENT_LAND;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.ErrorMessageApi.DELETE_DOCUMENT_ADDRESS;
+import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessageApi.*;
 import static utils.FileUtils.readStringFromFile;
 
 @Epic("OASI")
@@ -69,11 +66,11 @@ public class AddressesTests {
 
     @Test
     @OnPreprodAndStageAndLcsOnly
-    @Comment("Запрещено создание документов на продуктивной среде")
+    @Comment(description = "Запрещено создание документов на продуктивной среде")
     @AllureId("22308")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("onlyStageAndPreprod")})
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("onlyStageAndPreprod"), @Tag("ci")})
     @DisplayName("Получить документ")
     @Description("Проверить, что при отправке документа в ответе id документа")
     void getDocument() {
@@ -117,7 +114,7 @@ public class AddressesTests {
     @AllureId("24947")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"), @Tag("ci")})
     @DisplayName("Обновить данные документа \"1262964122\"")
     @Description("Проверить, что обновляются данные документы \"1262964122\" с value \"Тест\"")
     void updateDocumentData() throws IOException {
@@ -303,7 +300,7 @@ public class AddressesTests {
     }
 
     @Test
-    @Comment("Нужен рестарт сервиса, долго отрабатывает запрос, завели задачу в пф")
+    @Comment(description = "Нужен рестарт сервиса, долго отрабатывает запрос, завели задачу в пф")
     @AllureId("24979")
     @Owner("Gordienko")
     @Layer("api")
@@ -320,7 +317,7 @@ public class AddressesTests {
     }
 
     @Test
-    @Comment("Нужен рестарт сервиса, долго отрабатывает запрос, завели задачу в пф - https://mosdit.planfix.ru/task/112252")
+    @Comment(description = "Нужен рестарт сервиса, долго отрабатывает запрос, завели задачу в пф - https://mosdit.planfix.ru/task/112252")
     @AllureId("24988")
     @Owner("Gordienko")
     @Layer("api")
@@ -434,7 +431,7 @@ public class AddressesTests {
     }
 
     @Test
-    @Comment("На проде нельзя создавать документы для addresses")
+    @Comment(description = "На проде нельзя создавать документы для addresses")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("24966")
     @Owner("Gordienko")
@@ -456,7 +453,7 @@ public class AddressesTests {
     }
 
     @Test
-    @Comment("На проде нельзя создавать документы для addresses")
+    @Comment(description = "На проде нельзя создавать документы для addresses")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("24976")
     @Owner("Gordienko")
@@ -478,7 +475,7 @@ public class AddressesTests {
     }
 
     @Test
-    @Comment("На проде нельзя создавать документы для addresses")
+    @Comment(description = "На проде нельзя создавать документы для addresses")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("25013")
     @Owner("Gordienko")
@@ -500,7 +497,7 @@ public class AddressesTests {
     }
 
     @Test
-    @Comment("На проде нельзя создавать документы для address")
+    @Comment(description = "На проде нельзя создавать документы для address")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("24948")
     @Owner("Gordienko")

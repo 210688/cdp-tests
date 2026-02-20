@@ -1,23 +1,19 @@
-package api.steps.constructor_form;
+package api.steps.constructorForm2;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import helpers.constructorForm.ObjectDtoFactory;
 import helpers.constructorForm.ObjectType;
-import io.restassured.http.ContentType;
-import io.restassured.response.Response;
 import models.constructorForm.ErrorResponseDto;
 import models.constructorForm.SuccessObjectDto;
 
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import java.util.function.Consumer;
 
-import static api.steps.constructor_form.BaseSteps.createObjectData;
+import static api.steps.constructorForm2.BaseSteps.createObjectData;
 import static helpers.constructorForm.ObjectDtoFactory.buildFormData;
 import static io.qameta.allure.Allure.step;
-import static io.restassured.RestAssured.given;
 
 public class ObjectApi {
 

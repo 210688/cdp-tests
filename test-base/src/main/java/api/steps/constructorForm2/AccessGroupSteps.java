@@ -1,4 +1,4 @@
-package api.steps.constructor_form;
+package api.steps.constructorForm2;
 
 import io.qameta.allure.Step;
 import io.restassured.response.Response;

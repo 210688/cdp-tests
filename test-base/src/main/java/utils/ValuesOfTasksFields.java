@@ -2,7 +2,8 @@ package utils;
 
 import lombok.Getter;
 
-import static utils.RandomUtils.*;
+import static utils.RandomUtils.getRandomMessage;
+import static utils.RandomUtils.randomDigits;
 
 @Getter
 public class ValuesOfTasksFields {

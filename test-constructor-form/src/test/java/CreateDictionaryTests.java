@@ -1,4 +1,4 @@
-import api.steps.constructor_form.FormRegistry;
+import api.steps.constructorForm2.FormRegistry;
 import helpers.constructorForm.DataFactory;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
@@ -17,12 +17,12 @@ import utils.FileDownloadManager;
 
 import java.util.List;
 
-import static api.steps.constructor_form.BaseSteps.deleteObjects;
-import static api.steps.constructor_form.DictionaryAsserts.*;
-import static api.steps.constructor_form.DictionaryRowsSteps.deleteRowsByPivot;
-import static api.steps.constructor_form.DictionarySteps.*;
-import static api.steps.constructor_form.ObjectApi.createObject;
-import static api.steps.constructor_form.PivotInstanceSteps.getPivotInstanceId;
+import static api.steps.constructorForm2.BaseSteps.deleteObjects;
+import static api.steps.constructorForm2.DictionaryAsserts.*;
+import static api.steps.constructorForm2.DictionaryRowsSteps.deleteRowsByPivot;
+import static api.steps.constructorForm2.DictionarySteps.*;
+import static api.steps.constructorForm2.ObjectApi.createObject;
+import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithoutCleanup;
