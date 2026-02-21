@@ -493,6 +493,17 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdField
                 ("REQUEST","NULL", SC_NOT_FOUND);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdFieldIsDeleted(errorMessage, DELETE_DOCUMENT_ACCESS.content);
+    }
+
+    @Test
+    @AllureId("33033")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" с спецсимволом")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с спецсимволом")
+    void deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
 
     }
 }
