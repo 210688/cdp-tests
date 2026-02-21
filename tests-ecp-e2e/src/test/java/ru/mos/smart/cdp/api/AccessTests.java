@@ -506,7 +506,7 @@ public class AccessTests {
     void deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter
                 ("!","cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
-
+        AccessSteps.checkThatTheDocumentBeingDeletedIsOfTheSpecifiedRequestTypeWithSpecialCharacter(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE.content);
     }
 }
 
