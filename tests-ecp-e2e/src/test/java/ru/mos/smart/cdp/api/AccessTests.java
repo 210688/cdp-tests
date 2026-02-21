@@ -504,6 +504,8 @@ public class AccessTests {
     @DisplayName("Удалить документ заданного типа \"REQUEST\" с спецсимволом")
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с спецсимволом")
     void deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter
+                ("!","cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_NOT_FOUND);
 
     }
 }
