@@ -518,8 +518,8 @@ public class AccessTests {
     @DisplayName("Удалить документ заданного типа \"REQUEST\" с недостающими правами")
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с недостающими правами")
     void deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions() {
-        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter
-                ("REQUEST","cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_FORBIDDEN);
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions
+                ("REQUEST","ebc47635-3a29-4a6b-b3b5-227a14306016", SC_FORBIDDEN);
     }
 }
 
