@@ -508,6 +508,19 @@ public class AccessTests {
                 ("!","cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
         AccessSteps.checkThatTheDocumentBeingDeletedIsOfTheSpecifiedRequestTypeWithSpecialCharacter(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE.content);
     }
+
+    @Test
+    @AllureId("33034")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с недостающими правами")
+    void deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter
+                ("REQUEST","cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_FORBIDDEN);
+    }
 }
 
 
