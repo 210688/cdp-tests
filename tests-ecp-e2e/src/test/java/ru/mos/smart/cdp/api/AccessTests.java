@@ -534,7 +534,7 @@ public class AccessTests {
     void deleteDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions
                 ("REQ","ebc47635-3a29-4a6b-b3b5-227a14306016", SC_NOT_FOUND);
-        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDeletedForAnUnsupportedDocument(errorMessage, CURRENT_USER_DOES_NOT_HAVE_DELETE_ACCESS.content);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDeletedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_DELETE_SUPPORTES.content);
 
     }
 }
