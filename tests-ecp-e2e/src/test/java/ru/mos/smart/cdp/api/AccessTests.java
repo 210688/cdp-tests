@@ -520,7 +520,7 @@ public class AccessTests {
     void deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions
                 ("REQUEST","ebc47635-3a29-4a6b-b3b5-227a14306016", SC_FORBIDDEN);
-        AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeWithMissingRightsIsBeingDeleted(errorMessage, CURRENT_USER_DOES_NOT_HAVE_ACCESS.content);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeWithMissingRightsIsBeingDeleted(errorMessage, CURRENT_USER_DOES_NOT_HAVE_DELETE_ACCESS.content);
 
     }
 }
