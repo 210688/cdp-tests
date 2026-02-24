@@ -7,35 +7,46 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
-public class LoginConfig {
+public final class LoginConfig {
+
+    private static final Logger LOG = LoggerFactory.getLogger(LoginConfig.class);
     private static final String PROPERTIES_FILE = "config/login.properties";
-    private static final Properties properties;
-    private static final Logger logger = LoggerFactory.getLogger(LoginConfig.class);
+    private static final Properties PROPERTIES;
 
     static {
         try {
-            properties = loadProperties();
+            PROPERTIES = loadProperties();
         } catch (IOException e) {
-            logger.error("Ошибка при загрузке файла настроек", e);
+            LOG.error("Ошибка при загрузке файла настроек", e);
             throw new RuntimeException("Ошибка при загрузке файла настроек", e);
         }
     }
 
+    private LoginConfig() {
+    }
+
     private static Properties loadProperties() throws IOException {
         Properties props = new Properties();
-        InputStream inputStream = LoginConfig.class.getClassLoader().getResourceAsStream(PROPERTIES_FILE);
-        if (inputStream == null) {
-            throw new IOException("Файл не найден: " + PROPERTIES_FILE);
+
+        try (InputStream inputStream = LoginConfig.class
+                .getClassLoader()
+                .getResourceAsStream(PROPERTIES_FILE)) {
+
+            if (inputStream == null) {
+                throw new IOException("Файл не найден: " + PROPERTIES_FILE);
+            }
+
+            props.load(inputStream);
         }
-        props.load(inputStream);
+
         return props;
     }
 
     public static String getLoginEdit() {
-        return properties.getProperty("loginEdit");
+        return PROPERTIES.getProperty("loginEdit");
     }
 
     public static String getLoginDn() {
-        return properties.getProperty("loginDn");
+        return PROPERTIES.getProperty("loginDn");
     }
 }
