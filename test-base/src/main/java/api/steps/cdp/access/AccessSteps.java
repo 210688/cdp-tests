@@ -690,7 +690,7 @@ public class AccessSteps {
     public static ErknmData deleteDocumentOfTheSpecifiedTypeRequestWithTheGetMethod(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Удалить документ заданного типа \"REQUEST\" с методом GET", () -> {
             String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), anyDocumentTypeCode, id);
-            Response response = givenAuthUser()
+            Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .extract()
