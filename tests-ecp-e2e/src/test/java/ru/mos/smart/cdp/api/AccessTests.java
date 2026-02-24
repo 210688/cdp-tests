@@ -535,6 +535,17 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions
                 ("REQ","ebc47635-3a29-4a6b-b3b5-227a14306016", SC_NOT_FOUND);
         AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDeletedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_DELETE_SUPPORTES.content);
+    }
+
+    @Test
+    @AllureId("33036")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" с методом GET")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с методом GET")
+    void deleteDocumentOfTheSpecifiedTypeRequestWithTheGetMethod() {
 
     }
 }
