@@ -12,34 +12,15 @@ import java.net.URI;
 import static config.ConfigHelper.*;
 
 /**
- * Конфигурационный класс для настройки Selenide WebDriver.
+ * Конфигурация Selenide WebDriver для локального и удалённого запуска.
  *
- * <p>Поддерживает два режима запуска:</p>
+ * <p>Режим запуска задаётся через параметр:</p>
+ * <pre>-DrunMode=remote</pre>
  *
- * <ul>
- *     <li><b>LOCAL</b> — используется локальный браузер (по умолчанию)</li>
- *     <li><b>REMOTE</b> — используется удалённый Selenoid</li>
- * </ul>
+ * <p>URL удалённого драйвера задаётся через:</p>
+ * <pre>-DremoteDriverUrl=<a href="http://host:4444/wd/hub">...</a></pre>
  *
- * <p>Переключение режима осуществляется через JVM-параметр:</p>
- *
- * <pre>
- * -DrunMode=remote
- * </pre>
- *
- * <p>URL удалённого драйвера передаётся через:</p>
- *
- * <pre>
- * -DremoteDriverUrl=http://host:4444/wd/hub
- * </pre>
- *
- * <p>Приоритет источников remoteDriverUrl:</p>
- * <ol>
- *     <li>System property (-DremoteDriverUrl)</li>
- *     <li>Значение из webConfig().remoteDriverUrl()</li>
- * </ol>
- *
- * <p>Если runMode=remote, но URL не передан — выбрасываем исключение.</p>
+ * <p>Если {@code runMode=remote}, но URL не передан/некорректен — конфигурация упадает fail-fast.</p>
  */
 public class DriverSelenoidConfig {
 
@@ -52,26 +33,30 @@ public class DriverSelenoidConfig {
      *
      * <p>Настраиваем:</p>
      * <ul>
-     *     <li>baseUrl</li>
-     *     <li>таймауты</li>
-     *     <li>режим remote/local</li>
-     *     <li>браузер и его capabilities</li>
+     *   <li>baseUrl</li>
+     *   <li>таймауты</li>
+     *   <li>режим remote/local</li>
+     *   <li>браузер и capabilities</li>
      * </ul>
      *
-     * <p>Должны вызвать перед стартом тестов.</p>
+     * <p>Должны вызвать до старта тестов.</p>
      *
      * @throws RuntimeException если конфигурация не может быть выполнена
      */
     public static void configureSelenoid() {
         try {
-            String runMode = System.getProperty("runMode", "local");
+            final String runMode = System.getProperty("runMode", "local");
+            final boolean isRemote = RUN_MODE_REMOTE.equalsIgnoreCase(runMode);
 
-            String remoteUrl = System.getProperty(
-                    "remoteDriverUrl",
-                    webConfig().remoteDriverUrl()
-            );
+            Configuration.baseUrl = getWebUrl();
+            Configuration.browserSize = projectConfig().browserSize();
+            Configuration.pageLoadTimeout = 60_000;
+            Configuration.timeout = 10_000;
 
-            boolean isRemote = "remote".equalsIgnoreCase(runMode);
+            final String remoteUrl = isRemote
+                    ? System.getProperty("remoteDriverUrl", webConfig().remoteDriverUrl())
+                    : null;
+
 
             LOG.info("============================================================");
             LOG.info("Инициализация WebDriver");
@@ -93,24 +78,15 @@ public class DriverSelenoidConfig {
                     System.getProperty("os.version"));
             LOG.info("============================================================");
 
-            Configuration.baseUrl = getWebUrl();
-            Configuration.browserSize = projectConfig().browserSize();
-            Configuration.pageLoadTimeout = 60000;
-            Configuration.timeout = 10000;
-
-            if (RUN_MODE_REMOTE.equalsIgnoreCase(runMode)) {
-
+            if (isRemote) {
                 if (remoteUrl == null || remoteUrl.isBlank()) {
-                    throw new IllegalStateException(
-                            "runMode=remote, но remoteDriverUrl не передали"
-                    );
+                    throw new IllegalStateException("runMode=remote, но remoteDriverUrl не передали");
                 }
 
                 validateRemoteUrl(remoteUrl);
                 Configuration.remote = remoteUrl;
 
                 LOG.info("Запуск в REMOTE режиме: {}", remoteUrl);
-
             } else {
                 Configuration.remote = null;
                 LOG.info("Запуск в LOCAL режиме");
@@ -129,7 +105,7 @@ public class DriverSelenoidConfig {
                     configureChrome();
             }
 
-            LOG.info("=== Конфигурация WebDriver завершена ===");
+            LOG.info("Конфигурация WebDriver завершена");
 
         } catch (Exception e) {
             LOG.error("Ошибка конфигурации WebDriver", e);
@@ -138,13 +114,13 @@ public class DriverSelenoidConfig {
     }
 
     /**
-     * Валидируем корректность remote URL.
+     * Валидация корректности remote URL.
      *
      * <p>Проверяем:</p>
      * <ul>
-     *     <li>наличие схемы (http/https)</li>
-     *     <li>наличие host</li>
-     *     <li>наличие порта</li>
+     *   <li>схему (http/https)</li>
+     *   <li>host</li>
+     *   <li>порт</li>
      * </ul>
      *
      * @param remoteUrl URL удалённого WebDriver
@@ -153,35 +129,24 @@ public class DriverSelenoidConfig {
     private static void validateRemoteUrl(String remoteUrl) {
         URI uri = URI.create(remoteUrl);
 
-        if (uri.getScheme() == null ||
-                (!uri.getScheme().equals("http") && !uri.getScheme().equals("https"))) {
+        String scheme = uri.getScheme();
+        if ((!"http".equals(scheme) && !"https".equals(scheme))) {
             throw new IllegalArgumentException(
                     "remoteDriverUrl должен начинаться с http:// или https:// : " + remoteUrl
             );
         }
 
         if (uri.getHost() == null || uri.getHost().isBlank()) {
-            throw new IllegalArgumentException(
-                    "remoteDriverUrl без host: " + remoteUrl
-            );
+            throw new IllegalArgumentException("remoteDriverUrl без host: " + remoteUrl);
         }
 
         if (uri.getPort() == -1) {
-            throw new IllegalArgumentException(
-                    "remoteDriverUrl без порта (например :4444): " + remoteUrl
-            );
+            throw new IllegalArgumentException("remoteDriverUrl без порта: " + remoteUrl);
         }
     }
 
     /**
      * Настройка Chrome WebDriver.
-     *
-     * <p>Устанавливаем:</p>
-     * <ul>
-     *     <li>PageLoadStrategy.EAGER</li>
-     *     <li>User-Agent</li>
-     *     <li>Базовые аргументы запуска</li>
-     * </ul>
      */
     private static void configureChrome() {
         Configuration.browser = projectConfig().browserName();
@@ -200,13 +165,7 @@ public class DriverSelenoidConfig {
     }
 
     /**
-     * Firefox WebDriver.
-     *
-     * <p>Устанавливаем:</p>
-     * <ul>
-     *     <li>PageLoadStrategy.EAGER</li>
-     *     <li>User-Agent</li>
-     * </ul>
+     * Настройка Firefox WebDriver.
      */
     private static void configureFirefox() {
         Configuration.browser = projectConfig().browserName();
