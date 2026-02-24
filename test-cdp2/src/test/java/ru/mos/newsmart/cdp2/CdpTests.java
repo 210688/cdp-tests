@@ -213,7 +213,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @Comment("В данный момент отсутствует проверка актуального количества задач в блоке 'Задачи', реализовать на данном этапе почти невозможно")
+    @Comment(description = "В данный момент отсутствует проверка актуального количества задач в блоке 'Задачи', реализовать на данном этапе почти невозможно")
     @DisplayName("Проверка работоспособности Главной страницы")
     @Description("Проверка функциональности Главной страницы")
     void checkingTheFunctionalityOfTheMainPage() {
@@ -240,7 +240,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("28747")
     @Disabled
     @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
-    @Comment("Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
+    @Comment(description = "Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -614,14 +614,12 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
     @AllureId("32708")
-    @Disabled
-    @Comment("Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка регистрации пользователя c отправкой заявки на доработку без заполнения комментария")
-    @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, отправка задачи на доработку без заполнения комментария")
-    void checkingUserRegistrationWithRevisionRequestWithoutFillCommentField() {
+    @DisplayName("Проверка регистрации пользователя c отметкой всех уведомлений как прочитанных")
+    @Description("Проверить возможность регистрации нового пользователя, переход в раздел 'Новости и уведомления' и отметкой всех уведомлений как прочитанных")
+    void checkingUserRegistrationWithMarkingAllNotificationsAsRead() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
                 .checkBasicButtonsAndLinksOnLoginPage()
@@ -631,52 +629,25 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser();
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkWelcomeMessageOnMainPage();
-        formTasksPage
-                .openFormTasksPage()
-                .checkExistRegistrationTaskInTasksRegister()
-                .checkExistRegistrationTaskInTasksRegister()
-                .openRegistrationTask()
-                .checkExistingModalWindowUserRegistrationTask()
-                .takeTaskToWork()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .checkAppearanceOfModalWindowWithDataFromSudir()
                 .checkAutofillFieldsInUserRegistrationTask()
-                .fillRequiredFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
-                .clickSendButton();
-        mainPage
-                .checkVisibleMessageForNewTestUser();
-        formTasksPage
-                .openFormTasksPage()
-                .checkNotExistRegistrationTaskInNewTasksTab()
-                .openCompletedTasksTab()
-                .checkExistRegistrationTaskInCompletedTasksTab();
-        loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
-                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
-        mainPage
-                .checkVisibleMessageForTestUser();
-        formTasksPage
-                .openFormTasksPage()
-                .checkExistCheckingRegistrationTaskInTasksRegister()
-                .openCheckingRegistrationTask()
-                .checkExistingModalWindowCheckingRegistrationTask()
-                .checkFilledFieldsInCheckingRegistrationTask()
-                .takeTaskToWork()
-                .checkFilledFieldsInCheckingRegistrationTask()
-                .clickReturnForRevisionButton()
-                .clickConfirmButtonWithoutFillCommentField()
-                .fillCommentField()
-                .clickConfirmButton()
-                .shouldVisibleTitleOfTasksSection();
+                .clickOnConfirmButton()
+                .checkWelcomeMessageOnMainPage()
+                .markAllNotification();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -687,6 +658,7 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
                 .deleteNewUserAccount();
     }
 
@@ -698,7 +670,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("32709")
     @Disabled
-    @Comment("Необходим рефакторинг в связи с изменением бизнес процесса")
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -787,7 +759,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("32710")
     @Disabled
-    @Comment("Необходим рефакторинг в связи с изменением бизнес процесса")
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -865,7 +837,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("32711")
     @Disabled
-    @Comment("Необходим рефакторинг в связи с изменением бизнес процесса")
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -921,7 +893,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("32712")
     @Disabled
-    @Comment("Необходим рефакторинг в связи с изменением бизнес процесса")
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -978,7 +950,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("32713")
     @Disabled
-    @Comment("Необходим рефакторинг в связи с изменением бизнес процесса")
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1036,7 +1008,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("32714")
     @Disabled
-    @Comment("Необходим рефакторинг в связи с изменением бизнес процесса")
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})

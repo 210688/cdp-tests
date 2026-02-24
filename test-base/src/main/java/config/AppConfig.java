@@ -17,9 +17,6 @@ public interface AppConfig extends Config {
     @Key("web.url.cdp2")
     String webUrlCdp2();
 
-    @Key("application.url")
-    String applicationUrl();
-
     @Key("web.url")
     String webUrl();
 

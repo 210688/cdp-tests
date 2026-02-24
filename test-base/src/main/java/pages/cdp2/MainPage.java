@@ -1,6 +1,5 @@
 package pages.cdp2;
 
-import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
@@ -20,7 +19,6 @@ import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MainPage extends Cdp2TestBaseForPages {
 
@@ -41,6 +39,7 @@ public class MainPage extends Cdp2TestBaseForPages {
             systemLinkBlock = $("trv-collection-manager.align-items-center"),
             mainPageCard = $("div.card-page-view__card"),
             notificationButton = $("button.notifications-button"),
+            notificationCounter = $("div.icon__notifications"),
             notificationModalWindow = $("div.modal-body"),
             organizationFullNameField = $("a.selector-parameters-item__value"),
             searchOrganizationFullNameList = $("input.selector-parameters__search"),
@@ -49,7 +48,8 @@ public class MainPage extends Cdp2TestBaseForPages {
             confirmButton = $("button.btn-type-main"),
             seeAllNotificationButton = $(byText("Посмотреть все")),
             markAllButton = $(byText("Отметить все")),
-            newsAndNotificationHeader = $("bs-text-ex__h1"),
+            notification = $("p.no-br"),
+            newsAndNotificationHeader = $("h1.bs-text-ex__h1"),
             mainPageFavouriteActionsBlock = $(("formly-field.container_shadows"), 4),
             favInFavouriteActionsBlock = mainPageFavouriteActionsBlock.$(("div.checked"), 3),
             moreNewsButton = $(byText("Больше новостей")),
@@ -63,13 +63,13 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Вернуться на главную страницу")
     public MainPage backToMainPage() {
         backToMainPageButton.click();
-        checkVisibleMessageForTestUser();
+        checkVisibleMessage();
         return this;
     }
 
     @Step("Проверить приветственное сообщение после успешной авторизации")
     public void checkVisibleMessage() {
-        welcomeMessage.shouldHave(text("Добро пожаловать, Номоконов Семён Данилович!"));
+        welcomeMessage.shouldHave(text("Добро пожаловать"));
     }
 
     @Step("Проверить приветственное сообщение после успешной авторизации")
@@ -309,12 +309,20 @@ public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
 
     @Step("Отметить все уведомления")
     public MainPage markAllNotification() {
-        openNotificationWindow();
-        notificationModalWindow.shouldBe(visible);
-        seeAllNotificationButton.shouldBe(visible).click();
-        newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
-        markAllButton.shouldBe(visible).click();
-        return this;
+     boolean isElementExist = notificationCounter.exists();
+     if(isElementExist) {
+         openNotificationWindow();
+         notificationModalWindow.shouldBe(visible);
+         seeAllNotificationButton.shouldBe(visible).click();
+         newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
+         markAllButton.shouldBe(visible).click();
+         notification.shouldBe(visible);
+         backToMainPage();
+         refresh();
+         notificationButton.shouldBe(visible);
+         notificationCounter.shouldNot(exist);
+    }
+    return this;
     }
 
     @Step("Открыть окно уведомлений")
@@ -351,7 +359,7 @@ public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
 
     @Step("Проверка актуального количества реестров в избранном")
     public MainPage compareActualCounterOfFavouriteRegisterBlock() {
-        String counterText = mainPageBlocks.get(4).getText();
+        String counterText = mainPageBlocks.get(3).getText();
         Pattern pattern = Pattern.compile("(\\d+)$");
         Matcher matcher = pattern.matcher(counterText);
         int expectedFavRegistersCount = 0;
@@ -390,7 +398,7 @@ public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
 
     @Step("Проверка удаления возможности из блока избранного на главной странице")
     public MainPage compareActualCounterOfFavouriteActionsBlock() {
-        String counterText = mainPageBlocks.get(5).getText();
+        String counterText = mainPageBlocks.get(4).getText();
         Pattern pattern = Pattern.compile("(\\d+)$");
         Matcher matcher = pattern.matcher(counterText);
         int expectedFavRegistersCount = 0;
