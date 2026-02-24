@@ -519,7 +519,7 @@ public class AccessTests {
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с недостающими правами")
     void deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions
-                ("REQUEST","6872970e-345d-4b59-82e2-301a97528d66", SC_FORBIDDEN);
+                ("REQUEST",getDocumentValue("ACCESS_DELETE_ID"), SC_FORBIDDEN);
         AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeWithMissingRightsIsBeingDeleted(errorMessage, CURRENT_USER_DOES_NOT_HAVE_DELETE_ACCESS.content);
     }
 
