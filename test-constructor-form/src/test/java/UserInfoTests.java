@@ -29,7 +29,7 @@ public class UserInfoTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
-    @AllureId("32350")
+    @AllureId("20728")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Получить данные о пользователе")
