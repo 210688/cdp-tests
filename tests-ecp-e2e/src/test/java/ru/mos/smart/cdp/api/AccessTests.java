@@ -546,7 +546,8 @@ public class AccessTests {
     @DisplayName("Удалить документ заданного типа \"REQUEST\" с методом GET")
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с методом GET")
     void deleteDocumentOfTheSpecifiedTypeRequestWithTheGetMethod() {
-
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithTheGetMethod
+                ("REQUEST","ebc47635-3a29-4a6b-b3b5-227a14306016", SC_INTERNAL_SERVER_ERROR);
     }
 }
 

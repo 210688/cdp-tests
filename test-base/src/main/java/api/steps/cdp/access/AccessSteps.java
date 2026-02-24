@@ -687,6 +687,19 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+    public static ErknmData deleteDocumentOfTheSpecifiedTypeRequestWithTheGetMethod(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"REQUEST\" с методом GET", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 
