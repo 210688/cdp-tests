@@ -548,6 +548,7 @@ public class AccessTests {
     void deleteDocumentOfTheSpecifiedTypeRequestWithTheGetMethod() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithTheGetMethod
                 ("REQUEST","ebc47635-3a29-4a6b-b3b5-227a14306016", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatDocumentOfTheSpecifiedRequestTypeWithTheGetMethodIsDeleted(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
 }
 

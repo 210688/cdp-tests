@@ -58,7 +58,10 @@ public enum ErrorMessageApi {
             "Удаление документов по идентификатору: отказ в доступе => Ошибка подготовки данных для удаления документов" +
             " заданного типа с заданными идентификаторами => У текущего пользователя нет доступа к данному действию"),
 
-    DOCUMENT_TYPE_IS_NOT_DELETE_SUPPORTES("Удаление документа заданного типа: ресурс не найден, Тип документа не поддерживается.");
+    DOCUMENT_TYPE_IS_NOT_DELETE_SUPPORTES("Удаление документа заданного типа: ресурс не найден, Тип документа не поддерживается."),
+
+    REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported");
+
 
 
     public final String content;
