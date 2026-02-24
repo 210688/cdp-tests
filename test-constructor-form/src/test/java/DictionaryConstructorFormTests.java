@@ -1,7 +1,10 @@
+import api.model.request.dictionary.AttributesOptions;
+import api.model.request.dictionary.DictionaryRequest;
 import api.steps.constructorForm2.FormRegistry;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FormSetupResult;
@@ -15,6 +18,8 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import static api.steps.constructorForm2.ObjectApi.createObject;
+import static api.steps.constructorForm2.dictionary.DictionaryAsserts.checkDefaultDictionaryStructureRegression;
+import static api.steps.constructorForm2.dictionary.DictionarySteps.getDictionaryStructure;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.*;
 import static steps.AssertionService.*;
@@ -24,38 +29,8 @@ import static utils.constructorFormUtils.AttributeUtils.BOOLEAN;
 import static utils.constructorFormUtils.AttributeUtils.FILE;
 
 @DeleteObjectFromCreate
+@ServiceUser
 public class DictionaryConstructorFormTests {
-
-
-/*    @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("Изменения справочника")
-    @Component("Добавить соединение и сохранение справочника")
-    @AllureId("21761")
-    @Owner("Soldatov")
-    @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить предельное кол-во символов в справочник")
-    @Description("Проверить, что при добавлении в справочник предельного кол-во символов(4001) выдает ошибку")
-    void checkAddCharacterLimitInDictionary() {
-        SuccessObjectDto dto = createObject(DICTIONARY);
-        int dictionaryId = dto.getId();
-        String code = dto.getCode();
-        createModelDictionary(
-                String.valueOf(dictionaryId),
-                code,
-                200
-        );
-
-        Element element1 = new Element(Arrays.asList(1, generateRandomString(4001), 1));
-        DictionaryModel invalidData = new DictionaryModel(
-                Arrays.asList("ID", "NAME", "ORD"),
-                List.of(element1)
-        );
-        BackendErrorResponse error = addElement(dictionaryId, invalidData, 200);
-        checkErrorMessage(error, "value too long for type character varying(4000)");
-    }*/
 
     @Test
     @Epic("SMART")
@@ -153,6 +128,33 @@ public class DictionaryConstructorFormTests {
         Response response = getStructurDictionary(dictionaryId, 200);
         checkAddFileAttributeFromDictionary(response, 20, "Файл", "FILE");
         checkAddBooleanAttributeFromDictionary(response, 21, "Логический флаг", "BOOLEAN");
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("История изменений/Добавление атрибута")
+    @AllureId("20816")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Получение справочника")
+    @Description("Проверить, что в ответе получаем структуру справочника после создания")
+    void getDictionaryInstanceByRequest() {
+        DictionaryRequest request =
+                DictionaryRequest.builder()
+                        .dictionaryId(7955)
+                        .limit(1001)
+                        .attributesOptions(
+                                AttributesOptions.builder()
+                                        .loadAllAttributes(true)
+                                        .build()
+                        )
+                        .build();
+
+        Response response = getDictionaryStructure(request, 200);
+        checkDefaultDictionaryStructureRegression(response, 7955);
     }
 }
 

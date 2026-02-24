@@ -2,6 +2,7 @@ package steps;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import data.enums.constructorForm2.DataKey;
 import io.restassured.response.Response;
 import models.constructorForm.*;
 import models.constructorForm.filter.ApplyFilterResponse;
@@ -12,6 +13,7 @@ import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.update.ObjectFormResponse;
 import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.FileStructura.PivotInstanceDataDto;
+import org.assertj.core.api.SoftAssertions;
 
 import java.io.File;
 import java.io.IOException;
@@ -25,6 +27,7 @@ import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
+import static helpers.constructorForm.DataValueProviderConstructorForm2.json;
 import static io.qameta.allure.Allure.step;
 import static io.restassured.http.ContentType.MULTIPART;
 import static java.lang.String.format;
@@ -146,7 +149,7 @@ public class ConstructorFormSteps {
                         .replace("{{reportId}}", reportId)
                         .replace("{{objectVersion}}", objectVersion);
 
-                Response response = givenServiceUserCdpV2()
+                Response response = getConstructorForm2ServiceUser()
                         .body(filledJson)
                         .put(url)
                         .then()
@@ -162,7 +165,7 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response getUserRoles(String userId, int httpStatusCode) {
+    public static Response getRolesForUser(String userId, int httpStatusCode) {
         return step("Получить список групп доступа у пользователя", () -> {
             Response response = givenServiceUserCdpV2()
                     .get(GET_ROLES_FOR_USER_ENDPOINT.getUrlWithParams(userId))
@@ -479,7 +482,7 @@ public class ConstructorFormSteps {
     public static ValidateSchema getSchemaValidate(String fileName, int expectedHttpStatusCode) {
         return step("Отправить запрос на валидацию схемы", () -> {
             String jsonValidate = readStringFromFile(getDocumentValueCF(fileName));
-            Response response = givenServiceUserCdpV2()
+            Response response = getConstructorForm2ServiceUser()
                     .body(jsonValidate)
                     .post(VALIDATE_REQUEST.getUrl())
                     .then()
@@ -552,7 +555,7 @@ public class ConstructorFormSteps {
 
     public static void filterApplication(String reportId, ApplyFilterResponse applyFilterResponse, int httpStatusCode) {
         step("Применить фильтр", () -> {
-            String url = GET_INSTANCE_ID_ENDPOINT.getUrlWithParams(reportId);
+            String url = GET_INSTANCE_ID.getUrlWithParams(reportId);
             Response response = givenServiceUserCdpV2()
                     .body(applyFilterResponse)
                     .post(url)
@@ -589,6 +592,43 @@ public class ConstructorFormSteps {
             return response;
         });
     }
+
+    public static Response sendCreateModel(int expectedHttpStatusCode) {
+        String body = json(DataKey.USER_ROLES);
+       return step("Отправить запрос на валидацию схемы", () -> {
+            Response response = getConstructorForm2ServiceUser()
+                    .body(body)
+                    .post(GET_MODEL_PARAMETRS.getUrl())
+                    .then()
+                    .log().all()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkTypedValueParameterRegression(Response response) {
+        step("Проверить параметры модели которую получили", () -> {
+            SoftAssertions softly = new SoftAssertions();
+
+            List<Map<String, ?>> params = response.jsonPath().getList("$");
+            softly.assertThat(params).as("Массив параметров").isNotNull().isNotEmpty();
+            softly.assertThat(params.size()).as("Ожидаем 1 параметр").isEqualTo(1);
+
+            Map<String, ?> p = params.get(0);
+
+            softly.assertThat(p.get("type")).as("type").isEqualTo("TypedValue");
+            softly.assertThat(p.get("dataType")).as("dataType").isEqualTo("String");
+            softly.assertThat(p.get("id")).as("id").isEqualTo(1);
+            softly.assertThat(p.get("name")).as("name").isEqualTo("Наименование");
+
+            softly.assertThat(p.get("isMultiselect")).as("isMultiselect").isEqualTo(false);
+            softly.assertThat(p.get("isEmptyValuePossible")).as("isEmptyValuePossible").isEqualTo(true);
+
+            softly.assertAll();
+        });
+    }
+
 
 
     public SuccessObjectDto createExternalDictionary(SuccessObjectDto externalDictionaryData) {

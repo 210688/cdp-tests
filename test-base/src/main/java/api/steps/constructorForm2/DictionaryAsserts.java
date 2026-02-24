@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-import static api.steps.constructorForm2.DictionarySteps.getElements;
+import static api.steps.constructorForm2.dictionary.DictionarySteps.getElements;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static java.lang.String.format;

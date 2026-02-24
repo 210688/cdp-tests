@@ -21,7 +21,7 @@ import utils.FileDownloadManager;
 import java.io.File;
 import java.util.List;
 
-import static api.steps.constructorForm2.DictionarySteps.addElement;
+import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;

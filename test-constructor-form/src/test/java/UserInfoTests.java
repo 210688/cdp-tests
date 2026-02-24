@@ -1,6 +1,7 @@
 import data.enums.UserDataEnvironmentConfig;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
+import io.restassured.response.Response;
 import models.constructorForm.UserInfo;
 import models.constructorForm.UserInfoByUserId;
 import org.junit.jupiter.api.DisplayName;
@@ -8,9 +9,11 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
+import static api.steps.constructorForm2.userInfo.UserInfoAssertions.verifyUsersResponse;
 import static api.steps.constructorForm2.userInfo.UserInfoSteps.*;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.UserDataEnvironmentConfig.getEnvironmentUser;
@@ -26,7 +29,7 @@ public class UserInfoTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
-    @AllureId("20728")
+    @AllureId("32350")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Получить данные о пользователе")
@@ -71,8 +74,8 @@ public class UserInfoTests {
     @Owner("Soldatov")
     @AllureId("20741")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Получить данные пользователей Конструктор Форм")
-    @Description("Проверить, что в ответе приходит список всех пользователей Конструктор Форм")
+    @DisplayName("Корректность пользователей Конструктор Форм")
+    @Description("Проверить, что в ответе список не пустой, уникальность id и username, соответствие контракту ExtendedUserDto")
     public void getInfoAllUserFromConstructorFormTest() {
         List<Map<String, Object>> users = getAllUsersListFromConstructorForm();
         verifyUsersResponse(users);
@@ -86,10 +89,24 @@ public class UserInfoTests {
     @AllureId("32691")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Фильтрация пользователей по ролям")
-    @Description("Проверить, что в ответе корректно возвращается список пользователей с ролью 'Administrator' ")
-    public void filterUsersByAdministratorRoleTest() {
+    @Description("Проверить, что в ответе корректно возвращается список пользователей с отсутствующей ролью")
+    public void filterUsersNotRoleInConstructorFormTest() {
         String roleName = "NotRole";
-        List<Map<String, Object>> users = getListUserFromRolesAdministrator(roleName);
+        List<Map<String, Object>> users = getUsersForRole(roleName);
         verifyUsersHaveRoleAdministrator(users, roleName);
     }
-}
+
+        @Test
+        @Epic("SMART")
+        @Feature("LCS")
+        @Story("Запросы к ecp-subjects")
+        @Owner("Soldatov")
+        @AllureId("32686")
+        @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+        @DisplayName("Фильтрация пользователей по ролям")
+        @Description("Проверить, что в ответе корректно возвращается список пользователей с отсутствующей ролью")
+        public void validateSchemaUserTest () throws IOException {
+            Response resp = getAllUsersListWithSchema();
+            assertUsersSchema(resp);
+        }
+    }

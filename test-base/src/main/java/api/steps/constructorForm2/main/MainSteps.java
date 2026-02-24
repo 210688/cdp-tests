@@ -1,9 +1,8 @@
 package api.steps.constructorForm2.main;
 
+import api.model.response.formActions.FormActionsResponse;
 import io.restassured.response.Response;
 import org.assertj.core.api.SoftAssertions;
-
-import java.util.Map;
 
 import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
 import static data.endpoints.ConstructorFormEndpoint.GET_OBJECT_FORM;
@@ -24,25 +23,34 @@ public class MainSteps {
         });
     }
 
-    public static void checkStructureFormActions(Response response, String expectedGuid, String expectedCode, int expectedId, String expectedName) {
+    public static void checkStructureFormActions(Response response,
+                                                 String expectedGuid,
+                                                 String expectedCode,
+                                                 int expectedId,
+                                                 String expectedName) {
+
         step("Проверить структуру формы возможностей с guid " + expectedGuid, () -> {
-            Map<String, Object> object = response.as(Map.class);
+
+            FormActionsResponse obj = response.as(FormActionsResponse.class);
+
             SoftAssertions softly = new SoftAssertions();
-            softly.assertThat(object.get("guid"))
+
+            softly.assertThat(obj.getGuid())
                     .as("Проверить уникальность guid")
                     .isEqualTo(expectedGuid);
 
-            softly.assertThat(object.get("code"))
+            softly.assertThat(obj.getCode())
                     .as("Проверить уникальность code")
                     .isEqualTo(expectedCode);
 
-            softly.assertThat(object.get("id"))
+            softly.assertThat(obj.getId())
                     .as("Проверить уникальность id")
                     .isEqualTo(expectedId);
 
-            softly.assertThat(object.get("name"))
+            softly.assertThat(obj.getName())
                     .as("Проверить уникальность name")
                     .isEqualTo(expectedName);
+
             softly.assertAll();
         });
     }

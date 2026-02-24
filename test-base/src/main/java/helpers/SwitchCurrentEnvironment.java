@@ -5,19 +5,29 @@ import config.ConfigHelper;
 public class SwitchCurrentEnvironment {
 
     public enum Environment {
-        STAGE, PREPROD, PROD, PREPRODCDP2, PRODCDP2
+        STAGE("stage"),
+        PREPROD("preprod"),
+        PROD("prod"),
+        PREPROD_CDP2("preprodcdpv2"),
+        PROD_CDP2("prodcdpv2");
+
+        private final String value;
+
+        Environment(String value) {
+            this.value = value;
+        }
+
+        public static Environment from(String env) {
+            for (Environment e : values()) {
+                if (e.value.equalsIgnoreCase(env)) {
+                    return e;
+                }
+            }
+            throw new IllegalArgumentException("Неизвестное окружение: " + env);
+        }
     }
 
     public static Environment getCurrentEnvironment() {
-        String environment = ConfigHelper.getEnvironment();
-
-        return switch (environment.toLowerCase()) {
-            case "stage" -> Environment.STAGE;
-            case "preprod" -> Environment.PREPROD;
-            case "prod" -> Environment.PROD;
-            case "preprodCdpV2" -> Environment.PREPRODCDP2;
-            case "prodCdpV2" -> Environment.PRODCDP2;
-            default -> throw new IllegalArgumentException("Неизвестное окружение: " + environment);
-        };
+        return Environment.from(ConfigHelper.getEnvironment());
     }
 }

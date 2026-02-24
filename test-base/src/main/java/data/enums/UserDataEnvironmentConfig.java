@@ -7,9 +7,9 @@ import static helpers.EnvironmentHelper.isPreprodCdpV2;
 public enum UserDataEnvironmentConfig {
 
     USER_DATA_PREPROD_CDP_2_0(
-            "cdp_autotest",
-            "autotest@krlb.ru",
-            "Пользователь Автотест",
+            "ecp_autotests",
+            "test@krlb.ru",
+            "ecp_autotests",
             "Пользователь",
             "Автотест",
             List.of("Эксплуатирующая организация (ЭО)")

@@ -3,6 +3,7 @@ import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
@@ -25,8 +26,8 @@ import java.io.IOException;
 import java.util.List;
 import java.util.stream.Stream;
 
-import static api.steps.constructorForm2.DictionarySteps.addElement;
 import static api.steps.constructorForm2.ObjectApi.createObject;
+import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
@@ -44,6 +45,7 @@ import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
 
+@ServiceUser
 public class ConstructorFormTests {
 
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
@@ -64,7 +66,7 @@ public class ConstructorFormTests {
     public void checkGetUserAccessGroupList() throws IOException {
         String userIdentificator = getStringValue("USER_IDENTIFICATOR");
         String expectedResult = readStringFromFile(getDocumentValueCF("USER_ROLES"));
-        Response response = getUserRoles(userIdentificator, 200);
+        Response response = getRolesForUser(userIdentificator, 200);
         checkFixJsonResponseFromServer("Проверить получение групп доступа пользователя из под которого выполняется запрос",
                 expectedResult, response);
     }
@@ -373,5 +375,20 @@ public class ConstructorFormTests {
         System.out.println("Размер: " + (file.length() / (1024 * 1024)) + " MB");
 
         file.delete();
+    }
+
+    @Test
+    @AllureId("20812")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения отчета")
+    @Component("Составные фильтры")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Получение модели")
+    @Description("Проверить получение параметров модели")
+    void getModelParametrsTest() {
+        Response response = sendCreateModel(200);
+        checkTypedValueParameterRegression(response);
     }
 }

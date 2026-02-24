@@ -14,7 +14,7 @@ public class ConfigHelper {
                 .create(AppConfigCdpV2.class, System.getProperties());
     }
 
-    private static WebConfig webConfig() {
+    public static WebConfig webConfig() {
         return ConfigFactory.newInstance()
                 .create(WebConfig.class, System.getProperties());
     }
