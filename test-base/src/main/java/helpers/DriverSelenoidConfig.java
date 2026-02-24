@@ -1,8 +1,6 @@
 package helpers;
 
 import com.codeborne.selenide.Configuration;
-import config.ConfigHelper;
-import config.ProjectConfig;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
@@ -22,9 +20,8 @@ public class DriverSelenoidConfig {
         try {
             LOG.info("Инициализация конфигурации:");
             LOG.info("Окружение: {}", projectConfig().environment());
-            LOG.info("IP Selenoid: {}", ConfigHelper.getRemoteDriverUrl());
+            LOG.info("IP Selenoid: {}", webConfig().remoteDriverUrl());
             LOG.info("Количество потоков: {}", projectConfig().threads());
-            LOG.info("URL удалённого драйвера: {}", projectConfig().remoteDriverUrl());
             LOG.info("Базовый URL: {}", getWebUrl());
             LOG.info("Имя браузера: {}", projectConfig().browserName());
             LOG.info("Версия браузера: {}", projectConfig().browserVersion());
@@ -36,8 +33,8 @@ public class DriverSelenoidConfig {
             Configuration.pageLoadTimeout = 60000;
             Configuration.timeout = 10000;
 
-            if (!projectConfig().remoteDriverUrl().isEmpty()) {
-                Configuration.remote = projectConfig().remoteDriverUrl();
+            if (!webConfig().remoteDriverUrl().isEmpty()) {
+                Configuration.remote = webConfig().remoteDriverUrl();
                 LOG.info("Используем удалённый драйвер: {}", Configuration.remote);
             } else {
                 LOG.info("Используем локальный драйвер");
