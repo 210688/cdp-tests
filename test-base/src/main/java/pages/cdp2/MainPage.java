@@ -49,6 +49,8 @@ public class MainPage extends Cdp2TestBaseForPages {
             seeAllNotificationButton = $(byText("Посмотреть все")),
             markAllButton = $(byText("Отметить все")),
             notification = $("p.no-br"),
+            headerOfNotificationOfSuccessfulRegistrationCard = $("h1.bs-text-ex__h1"),
+            descriptionOfNotificationOfSuccessfulRegistrationCard = $("trv-container.ng-star-inserted div.align-items-start p.bs-text-ex__text"),
             newsAndNotificationHeader = $("h1.bs-text-ex__h1"),
             mainPageFavouriteActionsBlock = $(("formly-field.container_shadows"), 4),
             favInFavouriteActionsBlock = mainPageFavouriteActionsBlock.$(("div.checked"), 3),
@@ -58,7 +60,8 @@ public class MainPage extends Cdp2TestBaseForPages {
             alertMessage = $("div[role='alert']"),
             allNewsTitle = $("h3.bs-text-ex__h3");
     private static final ElementsCollection
-            mainPageBlocks = $$("h3.bs-text-ex__h3");
+            mainPageBlocks = $$("h3.bs-text-ex__h3"),
+            notificationList = $$("p.no-br");
 
     @Step("Вернуться на главную страницу")
     public MainPage backToMainPage() {
@@ -311,10 +314,7 @@ public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
     public MainPage markAllNotification() {
      boolean isElementExist = notificationCounter.exists();
      if(isElementExist) {
-         openNotificationWindow();
-         notificationModalWindow.shouldBe(visible);
-         seeAllNotificationButton.shouldBe(visible).click();
-         newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
+         openNewsAndNotificationRegistry();
          markAllButton.shouldBe(visible).click();
          notification.shouldBe(visible);
          backToMainPage();
@@ -330,6 +330,40 @@ public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
         notificationButton.shouldBe(visible).click();
         return this;
     }
+
+    @Step("Открыть реестр 'Новости и уведомления'")
+    public MainPage openNewsAndNotificationRegistry() {
+        openNotificationWindow();
+        notificationModalWindow.shouldBe(visible);
+        seeAllNotificationButton.shouldBe(visible).click();
+        newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
+        return this;
+    }
+
+    @Step("Проверка появления уведомления об успешной регистрации")
+    public MainPage checkAppearsNotificationOfSuccessfulRegistration() {
+        openNewsAndNotificationRegistry();
+        notificationList.get(0).shouldHave(text(SUCCESSFULLY.toString())).shouldHave(text(REGISTERED.toString()));
+        return this;
+    }
+
+    @Step("Открыть уведомление об успешной регистрации")
+    public MainPage openNotificationOfSuccessfulRegistration() {
+        openNewsAndNotificationRegistry();
+        notificationList.get(0).shouldHave(text(SUCCESSFULLY.toString())).shouldHave(text(REGISTERED.toString())).click();
+        headerOfNotificationOfSuccessfulRegistrationCard.shouldHave(text(HEADER_OF_SUCCESSFUL_REGISTRATION_CARD.toString()));
+        return this;
+    }
+
+    @Step("Проверить наличие в карточке уведомления об успешной регистрации описания и файла обучения")
+    public MainPage checkTheCompletionOfNotificationCard() {
+        openNotificationOfSuccessfulRegistration();
+        descriptionOfNotificationOfSuccessfulRegistrationCard.shouldHave(text(DESCRIPTION_OF_SUCCESSFUL_REGISTRATION_CARD.toString()));
+        checkForPresenceTrainingFile();
+        return this;
+    }
+
+
 
     @Step("Проверка отображения на главной странице блока 'Задачи'")
     public MainPage checkTasksBlockExist() {
