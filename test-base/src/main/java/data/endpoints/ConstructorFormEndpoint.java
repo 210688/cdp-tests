@@ -4,6 +4,7 @@ import helpers.EnvironmentHelper;
 import helpers.EnvironmentHelper.Environment;
 import lombok.Getter;
 
+import java.util.IllegalFormatException;
 import java.util.Map;
 import java.util.Optional;
 
@@ -51,6 +52,15 @@ public enum ConstructorFormEndpoint {
             PROD, "app/cdpmain/repository/api/MetaObjects/",
             PREPRODCDPV2, "repository/api/MetaObjects/",
             PRODCDPV2, "repository/api/MetaObjects/"
+    )),
+
+
+    GET_OBJECT_FORM(Map.of(
+            STAGE, "app/cdpmain/repository/api/MetaObjects/",
+            PREPROD, "app/cdpmain/repository/api/MetaObjects/",
+            PROD, "app/cdpmain/repository/api/MetaObjects/",
+            PREPRODCDPV2, "repository/api/MetaObjects/%s",
+            PRODCDPV2, "repository/api/MetaObjects/%s"
     )),
 
     SAVE_OBJECT_INDICATOR(Map.of(
@@ -294,6 +304,24 @@ public enum ConstructorFormEndpoint {
                     PRODCDPV2, "subjects/api/Users/GetUserById?userId=%s"
             )),
 
+    GET_ALL_USERS
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "subjects/api/Subjects/GetUsers",
+                    PRODCDPV2, "subjects/api/Subjects/GetUsers"
+            )),
+
+    GET_USERS_FOR_ROLE
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "subjects/api/RoleMappings/GetUsersForRole?roleName=%s",
+                    PRODCDPV2, "subjects/api/RoleMappings/GetUsersForRole?roleName=%s"
+            )),
+
     DELETE_OBJECTS_ENDPOINT
             (Map.of(
                     STAGE, "app/cdpmain/navigator/#/home",
@@ -452,11 +480,24 @@ public enum ConstructorFormEndpoint {
     }
 
     /**
-     * Возвращает URL с подстановкой параметров (0, 1, 2 или больше)
+     * Возвращает URL с подстановкой параметров
+     *
+     * @param params Позиционные параметры для String.format
      */
     public String getUrlWithParams(Object... params) {
-        return params.length == 0
-                ? getUrl()
-                : String.format(getUrl(), params);
+        String urlTemplate = getUrl();
+        if (params == null || params.length == 0) {
+            return urlTemplate;
+        }
+
+        try {
+            return String.format(urlTemplate, params);
+        } catch (IllegalFormatException e) {
+            throw new IllegalArgumentException(
+                    "Ошибка форматирования URL для endpoint " + name() +
+                            ". Проверьте количество параметров: " + urlTemplate,
+                    e
+            );
+        }
     }
 }

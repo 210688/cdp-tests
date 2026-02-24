@@ -5,8 +5,8 @@ import models.constructorForm.FolderDto;
 import steps.AssertionService;
 import steps.ConstructorFormSteps;
 
-import static api.steps.constructor_form.ObjectSteps.verifyDeletionSuccess;
-import static api.steps.constructor_form.ObjectSteps.deleteObject;
+import static api.steps.constructorForm2.ObjectSteps.deleteObject;
+import static api.steps.constructorForm2.ObjectSteps.verifyDeletionSuccess;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Fail.fail;
 
