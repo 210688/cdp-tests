@@ -1182,7 +1182,7 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "QSUNR");
         preProdValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
-        preProdValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/resp.json");
+        preProdValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/response.json");
         preProdValues.put("CATALOGS_LOG_DOC", "1c225c88-5ae6-427f-9ddc-dc0617eac8e3");
         preProdValues.put("CATALOGS_NOEMPTY_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");
         preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "b59c13cb-bc57-4df1-8576-3b898a2f12db");
