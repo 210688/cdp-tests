@@ -581,7 +581,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String id,
+    public static ErknmData updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String id,
                                                                                                    String access_crud_patch_id, int httpStatusCode) {
         return step("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с двумя типами документа", () -> {
 
@@ -591,11 +591,10 @@ public class AccessSteps {
                     .body(requestMessage)
                     .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "," + anyDocumentTypeCode + "/" + id + "?skipUnchanged=false")
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(ErknmData.class);
         });
     }
 
