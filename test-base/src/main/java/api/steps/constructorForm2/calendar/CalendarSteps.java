@@ -21,7 +21,6 @@ public class CalendarSteps {
                     .log().body()
                     .put(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
 

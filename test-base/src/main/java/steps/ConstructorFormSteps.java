@@ -52,7 +52,6 @@ public class ConstructorFormSteps {
             Response response = getConstructorForm2ServiceUser()
                     .get(USER_INFO_BY_ID.getUrlWithParams(userIdentificator))
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(UserInfoByUserId.class);

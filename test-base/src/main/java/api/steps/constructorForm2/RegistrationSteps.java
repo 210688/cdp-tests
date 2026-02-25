@@ -21,7 +21,6 @@ public class RegistrationSteps {
                     .log().body()
                     .put(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
 

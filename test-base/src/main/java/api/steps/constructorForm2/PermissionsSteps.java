@@ -23,7 +23,6 @@ public class PermissionsSteps {
             Response response = getConstructorForm2ServiceUser()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedStatusCode);

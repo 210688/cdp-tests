@@ -16,7 +16,6 @@ public class MainSteps {
             Response response = getConstructorForm2ServiceUser()
                     .get(GET_OBJECT_FORM.getUrlWithParams(formObject))
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response;
