@@ -541,7 +541,7 @@ public class AccessSteps {
             String requestMessage = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_FALSE"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=false&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
