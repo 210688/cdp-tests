@@ -28,6 +28,7 @@ import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.POST_NOT_SUPPORTED;
 import static utils.ErrorMessage.PUT_NOT_SUPPORTED;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
+import static utils.ErrorMessageApi.INVALID_DOCUMENT_TYPE_SHORT_CODE;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -495,7 +496,7 @@ public class AccessTests {
     void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTwoDocumentTypes() {
         AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTwoDocumentTypes("REQUEST", "REQUEST",
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_BAD_REQUEST);
-        AccessSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithTwoDocumentTypes()
+        AccessSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithTwoDocumentTypes(INVALID_DOCUMENT_TYPE_SHORT_CODE.content);
 
     }
 }
