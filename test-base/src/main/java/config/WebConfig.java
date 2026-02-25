@@ -48,7 +48,4 @@ public interface WebConfig extends Config {
 
     @Key("application.url")
     String applicationUrl();
-
-    @Key("remote.driver.url")
-    String remoteDriverUrl();
 }

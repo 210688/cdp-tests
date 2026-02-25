@@ -9,7 +9,8 @@ import org.slf4j.LoggerFactory;
 
 import java.net.URI;
 
-import static config.ConfigHelper.*;
+import static config.ConfigHelper.getWebUrl;
+import static config.ConfigHelper.projectConfig;
 
 /**
  * Конфигурация Selenide WebDriver для локального и удалённого запуска.
@@ -53,10 +54,7 @@ public class DriverSelenoidConfig {
             Configuration.pageLoadTimeout = 60_000;
             Configuration.timeout = 10_000;
 
-            final String remoteUrl = isRemote
-                    ? System.getProperty("remoteDriverUrl", webConfig().remoteDriverUrl())
-                    : null;
-
+            final String remoteUrl = isRemote ? System.getProperty("remoteDriverUrl") : null;
 
             LOG.info("============================================================");
             LOG.info("Инициализация WebDriver");
@@ -80,12 +78,13 @@ public class DriverSelenoidConfig {
 
             if (isRemote) {
                 if (remoteUrl == null || remoteUrl.isBlank()) {
-                    throw new IllegalStateException("runMode=remote, но remoteDriverUrl не передали");
+                    throw new IllegalStateException(
+                            "runMode=remote, но remoteDriverUrl не передали"
+                    );
                 }
 
                 validateRemoteUrl(remoteUrl);
                 Configuration.remote = remoteUrl;
-
                 LOG.info("Запуск в REMOTE режиме: {}", remoteUrl);
             } else {
                 Configuration.remote = null;

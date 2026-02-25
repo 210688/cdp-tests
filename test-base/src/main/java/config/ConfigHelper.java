@@ -106,10 +106,6 @@ public final class ConfigHelper {
         return webConfig().applicationUrl();
     }
 
-    public static String getRemoteDriverUrl() {
-        return webConfig().remoteDriverUrl();
-    }
-
     public static String getClientSecret() {
         return appConfig().clientSecret();
     }
