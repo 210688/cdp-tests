@@ -438,6 +438,30 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.deleteAgainDocumentOfTheSpecifiedTypeRequest(eventId, "REQUEST", SC_NOT_FOUND);
         AccessSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(errorMessage, DELETE_DOCUMENT_REQUEST.content);
     }
+
+    @Test
+    @AllureId("33037")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" c флагом \"false\"")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" c флагом \"false\"")
+    @ResourceValidation
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTheFalseFlag() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_TRUE"));
+        Response response = updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTheFalseFlags("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа через JSON Patch" +
+                        " (частичное) через PUT \"REQUEST\" c флагом \"false\"",
+                expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_FALSE"));
+        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutFalses("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа со значением false с" +
+                        " JSON Patch (частичное) через PUT",
+                expectedResponses, responses);
+    }
 }
 
 
