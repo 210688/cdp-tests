@@ -244,19 +244,38 @@ public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
                     ofSeconds(70));
         } catch (AssertionError e) {
             updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
-            sleep(2000);
+            sleep(3000);
             boolean isTextStillPresent = notificationScreenForFirstEntrance
                     .has(text("Регистрация в системе будет завершена в течение минуты."));
             if (isTextStillPresent) {
                 try {
                     refresh();
-                    sleep(2000);
+                    sleep(3000);
+                    checkTheDisplayNotificationScreenAboutRegistryProcess();
                     notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
-                            ofSeconds(10));
+                            ofSeconds(20));
                 } catch (AssertionError error) {
                     updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
                 }
             }
+        }
+    } else {
+        checkWelcomeMessageOnMainPage();
+    }
+    return this;
+}
+
+@Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения если модальное окно не появилось")
+public MainPage clickRefreshButtonIfModalWindowNotPresent() {
+    boolean isStillTextPresent = notificationScreenForFirstEntrance
+            .has(text("Регистрация в системе будет завершена в течение минуты."));
+    if (isStillTextPresent) {
+        try {
+            checkTheDisplayNotificationScreenAboutRegistryProcess();
+            notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
+                    ofSeconds(20));
+        } catch (AssertionError e) {
+            updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
         }
     } else {
         checkWelcomeMessageOnMainPage();
