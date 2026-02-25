@@ -33,7 +33,6 @@ public class LoginPage {
     @Step("Открыть страницу авторизации Войти как госслужащий")
     public LoginPage openAutorizationPageWithGosSudirCdp2() {
         String url = getWebUrlCdpV2();
-        System.out.println("autho url = [" + url + "]");
         open(getWebUrlCdpV2());
         return this;
     }
