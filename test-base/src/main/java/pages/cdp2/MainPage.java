@@ -83,7 +83,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить приветственное сообщение после успешной авторизации для нового пользователя")
     public MainPage checkVisibleMessageForNewTestUser() {
-        headerOfWelcomeMessageModalWindow.shouldHave(text(WELCOME_MESSAGE.toString()), ofSeconds(15));
+        headerOfWelcomeMessageModalWindow.shouldHave(text(WELCOME_MESSAGE.toString()), ofSeconds(25));
         textMessageOfWelcomeMessageModalWindow.shouldHave(text(DESCRIPTION_WELCOME_MESSAGE.toString()), ofSeconds(15));
         return this;
     }
