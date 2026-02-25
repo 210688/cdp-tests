@@ -581,7 +581,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTwoDocumentsTypes(String anyDocumentTypeCode, String id,
+    public static Response updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String id,
                                                                                                    String access_crud_patch_id, int httpStatusCode) {
         return step("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с двумя типами документа", () -> {
 
@@ -596,6 +596,17 @@ public class AccessSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static void checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithTwoDocumentTypes(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }
