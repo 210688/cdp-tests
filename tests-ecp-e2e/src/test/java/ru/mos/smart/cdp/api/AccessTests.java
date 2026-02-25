@@ -483,6 +483,20 @@ public class AccessTests {
                         " JSON Patch (частичное) через PUT",
                 expectedResponses, responses);
     }
+
+    @Test
+    @AllureId("33039")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с двумя типами документа")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTwoDocumentTypes() {
+        Response response = updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTwoDocumentsTypes("REQUEST", "REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_BAD_REQUEST);
+
+    }
 }
 
 

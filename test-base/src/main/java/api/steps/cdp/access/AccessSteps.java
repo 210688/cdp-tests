@@ -580,6 +580,23 @@ public class AccessSteps {
             return response;
         });
     }
+
+    public static Response updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTwoDocumentsTypes(String anyDocumentTypeCode, String id,
+                                                                                                   String access_crud_patch_id, int httpStatusCode) {
+        return step("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с двумя типами документа", () -> {
+
+            String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE");
+            String requestMessage = readStringFromFile(filePath);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "," + anyDocumentTypeCode + "/" + id + "?skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
