@@ -2,19 +2,16 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.cdp.profileUser.UserData;
 import models.cdp_2.UserDto;
 import models.cdp_2.UserRegistrationRequest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import utils.DataUtils;
-import utils.PasswordUtils;
 
-import static api.steps.cdp_2.RegistrationSteps.checkSuccessfulRegistration;
-import static api.steps.cdp_2.RegistrationSteps.registryUser;
-import static api.steps.cdp_2.UserSteps.getUserByUserName;
+import static api.steps.constructorForm2.RegistrationSteps.checkSuccessfulRegistration;
+import static api.steps.constructorForm2.RegistrationSteps.registryUser;
+import static api.steps.constructorForm2.UserSteps.getUserByUserName;
 import static utils.DataUtils.*;
 import static utils.PasswordUtils.generateValidPassword;
 

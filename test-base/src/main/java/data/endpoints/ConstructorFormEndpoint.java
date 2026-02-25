@@ -469,7 +469,6 @@ public enum ConstructorFormEndpoint {
      */
     public String getUrl() {
         Environment env = EnvironmentHelper.getCurrentEnvironment();
-
         return Optional.ofNullable(urlsByEnv.get(env))
                 .orElseThrow(() ->
                         new IllegalStateException(

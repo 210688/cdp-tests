@@ -1,17 +1,18 @@
 package data.enums;
 
-import helpers.EnvironmentHelper;
-
 import java.util.List;
 
+import static helpers.EnvironmentHelper.isPreprodCdpV2;
+
 public enum UserDataEnvironmentConfig {
+
     USER_DATA_PREPROD_CDP_2_0(
-            "ecp_autotests",
-            "test@krlb.ru",
-            "ecp_autotests",
-            "ecp_autotests",
-            "ecp_autotests",
-            List.of("Эксплуатиsdрующая организация (ЭО)")
+            "cdp_autotest",
+            "autotest@krlb.ru",
+            "Пользователь Автотест",
+            "Пользователь",
+            "Автотест",
+            List.of("Эксплуатирующая организация (ЭО)")
     ),
     USER_DATA_PROD_CDP_2_0(
             "cdp_autotest",
@@ -45,14 +46,11 @@ public enum UserDataEnvironmentConfig {
         this.roles = roles;
     }
 
-    public static UserDataEnvironmentConfig getConfig() {
-        return EnvironmentHelper.isPreprodCdpV2()
-                ? USER_DATA_PREPROD_CDP_2_0
-                : USER_DATA_PROD_CDP_2_0;
-    }
-
-    public static UserDataEnvironmentConfig getByIdConfig() {
-        return EnvironmentHelper.isPreprodCdpV2()
+    /**
+     * Получить конфигурацию для текущей среды (прод или препрод).
+     */
+    public static UserDataEnvironmentConfig getEnvironmentUser() {
+        return isPreprodCdpV2()
                 ? USER_DATA_PREPROD_CDP_2_0
                 : USER_DATA_PROD_CDP_2_0;
     }

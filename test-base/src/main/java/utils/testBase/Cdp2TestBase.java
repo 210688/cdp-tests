@@ -8,7 +8,7 @@ import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import pages.cdp2.*;
 
-import static helpers.DriverSelenoidConfig.configureSelenide;
+import static helpers.DriverSelenoidConfig.configureSelenoid;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
 
 @ExtendWith(CustomListener.class)
@@ -31,7 +31,7 @@ public class Cdp2TestBase {
 
     @BeforeAll
     static void setUp() {
-        configureSelenide();
+        configureSelenoid();
     }
 }
 

@@ -1,4 +1,5 @@
-import api.steps.constructor_form.FormRegistry;
+import api.steps.constructorForm2.FormRegistry;
+import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
@@ -14,11 +15,12 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import steps.ShablonObjectSteps;
-import api.steps.constructor_form.PivotInstanceSteps;
 
 import java.util.List;
 
-import static api.steps.constructor_form.DictionaryAsserts.checkDictionaryContents;
+import static api.steps.constructorForm2.DictionaryAsserts.checkDictionaryContents;
+import static api.steps.constructorForm2.DictionarySteps.addElement;
+import static api.steps.constructorForm2.DictionarySteps.getElements;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.FORM_REPORT;
@@ -28,8 +30,6 @@ import static steps.ConstructorFormSteps.*;
 import static steps.FilterService.createModelReportFromFilter;
 import static steps.ReportSteps.addFiltersAnd;
 import static steps.ShablonObjectSteps.createModelReport;
-import static api.steps.constructor_form.DictionarySteps.addElement;
-import static api.steps.constructor_form.DictionarySteps.getElements;
 
 @DeleteObjectFromCreate
 public class ReportConstructorFormTests {

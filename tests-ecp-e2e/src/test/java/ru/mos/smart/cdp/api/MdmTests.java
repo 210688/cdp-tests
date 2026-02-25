@@ -73,7 +73,7 @@ public class MdmTests {
     }
 
     @Test
-    @Comment("На проде нельзя создавать элементы и удалять")
+    @Comment(description = "На проде нельзя создавать элементы и удалять")
     @AllureId("24447")
     @Owner("Gordienko")
     @Layer("api")
@@ -1038,7 +1038,7 @@ public class MdmTests {
     @Test
     @AllureId("23979")
     @OnPreprodAndStageAndLcsOnly
-    @Comment("На проде нелязя создавать справояники для улиц в bti")
+    @Comment(description = "На проде нелязя создавать справояники для улиц в bti")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),

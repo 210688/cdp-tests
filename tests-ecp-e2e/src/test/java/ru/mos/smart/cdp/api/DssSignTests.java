@@ -179,7 +179,7 @@ public class DssSignTests {
     }
 
     @Test
-    @Comment("На проде нельзя создавать документы для dssign")
+    @Comment(description = "На проде нельзя создавать документы для dssign")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("25021")
     @Owner("Gordienko")

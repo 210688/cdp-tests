@@ -1,5 +1,6 @@
-import api.steps.constructor_form.FormRegistry;
-import api.steps.constructor_form.PermissionsSteps;
+import api.steps.constructorForm2.FormRegistry;
+import api.steps.constructorForm2.PermissionsSteps;
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.cdp_2.ServiceUser;
@@ -17,10 +18,10 @@ import org.junit.jupiter.api.Test;
 import java.util.Collections;
 import java.util.List;
 
-import static api.steps.cdp_2.UserSteps.getUserById;
-import static api.steps.constructor_form.AccessGroupSteps.checkAccessGroupAdded;
-import static api.steps.constructor_form.AccessGroupSteps.checkAccessGroupRemoved;
-import static api.steps.constructor_form.PermissionsSteps.*;
+import static api.steps.constructorForm2.AccessGroupSteps.checkAccessGroupAdded;
+import static api.steps.constructorForm2.AccessGroupSteps.checkAccessGroupRemoved;
+import static api.steps.constructorForm2.PermissionsSteps.*;
+import static api.steps.constructorForm2.UserSteps.getUserById;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
@@ -116,6 +117,7 @@ public class PermissionsAndDeniedTests {
     @Component("Отзыв группы")
     @AllureId("32682")
     @Owner("Soldatov")
+    @Comment(issue = "https://itpm.mos.ru/browse/CDP-2277")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Снятие группы доступа с пользователя")
     @Description("Проверить, что у пользователя 'autotest_test_user_add_group 'удаляется группа доступа 'Внешний пользователь' ")

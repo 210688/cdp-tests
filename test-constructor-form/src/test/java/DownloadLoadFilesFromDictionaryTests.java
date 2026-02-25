@@ -1,4 +1,5 @@
-import api.steps.constructor_form.FormRegistry;
+import api.steps.constructorForm2.FormRegistry;
+import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import io.qameta.allure.*;
@@ -15,12 +16,12 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import api.steps.constructor_form.PivotInstanceSteps;
 import utils.FileDownloadManager;
 
 import java.io.File;
 import java.util.List;
 
+import static api.steps.constructorForm2.DictionarySteps.addElement;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
@@ -30,7 +31,6 @@ import static steps.ConstructorFormSteps.*;
 import static steps.DynamicFileValidator.validateFileUploadResponse;
 import static steps.FileStorageValidator.loadFileInDictionaryCell;
 import static steps.FileStorageValidator.validateUploadResponse;
-import static api.steps.constructor_form.DictionarySteps.addElement;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
 import static utils.constructorFormUtils.AttributeUtils.FILE;

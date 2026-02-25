@@ -54,7 +54,7 @@ public class MsgLogTests {
     }
 
     @Test
-    @Comment("На проде нельзя создвать события в MSGLOG")
+    @Comment(description = "На проде нельзя создвать события в MSGLOG")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("25345")
     @Owner("Gordienko")

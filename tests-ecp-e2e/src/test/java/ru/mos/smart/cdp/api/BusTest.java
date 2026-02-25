@@ -114,7 +114,7 @@ public class BusTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24942")
     @Owner("Gordienko")
     @Layer("api")
@@ -127,7 +127,7 @@ public class BusTest {
     }
 
     @Test
-    @Comment("На проде нельзя запускать такой тест, приходит заявка")
+    @Comment(description = "На проде нельзя запускать такой тест, приходит заявка")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("23894")
     @Owner("Gordienko")
@@ -142,7 +142,7 @@ public class BusTest {
     }
 
     @Test
-    @Comment("На проде нельзя запускать такой тест, приходит заявка")
+    @Comment(description = "На проде нельзя запускать такой тест, приходит заявка")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("24939")
     @Owner("Gordienko")

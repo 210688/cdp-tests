@@ -1,30 +1,25 @@
-import api.steps.constructor_form.FormRegistry;
+import api.steps.constructorForm2.FormRegistry;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.constructorForm.*;
+import models.constructorForm.FormSetupResult;
+import models.constructorForm.ReportSetupResult;
+import models.constructorForm.SourceResponse;
+import models.constructorForm.SuccessObjectDto;
 import models.constructorForm.objectForm.ServerModelResponse;
-import models.dictionary.DictionaryModel;
-import models.dictionary.Element;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
-import java.util.List;
-
-import static api.steps.constructor_form.ObjectApi.createObject;
+import static api.steps.constructorForm2.ObjectApi.createObject;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.*;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
-import static steps.ShablonObjectSteps.createModelDictionary;
 import static steps.ShablonObjectSteps.saveModelForm;
-import static api.steps.constructor_form.DictionarySteps.addElement;
-import static utils.RandomUtils.generateRandomString;
 import static utils.constructorFormUtils.AttributeUtils.BOOLEAN;
 import static utils.constructorFormUtils.AttributeUtils.FILE;
 
