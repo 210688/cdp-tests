@@ -31,6 +31,7 @@ public interface AppConfig extends Config {
 
     @Key("db.url")
     String dbUrl();
+
     @Key("db.url1")
     String db1Url1();
 }
