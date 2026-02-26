@@ -440,7 +440,7 @@ public class AccessTests {
     }
 
     @Test
-    @Comment("Нельзя создавать документы на проде для access")
+    @Comment(issue = "Нельзя создавать документы на проде для access")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("33017")
     @Owner("Gordienko")
@@ -462,7 +462,7 @@ public class AccessTests {
     }
 
     @Test
-    @Comment("Нельзя создавать документы на проде для access")
+    @Comment(issue = "Нельзя создавать документы на проде для access")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("33018")
     @Owner("Gordienko")
