@@ -10,6 +10,7 @@ import models.cdp.erknm.ErknmData;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
@@ -584,11 +585,21 @@ public class AccessSteps {
                     .body(requestBody)
                     .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnyJsonPatch(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"jsonPatch\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

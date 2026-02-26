@@ -50,9 +50,12 @@ public enum ErrorMessageApi {
             " Документ не найден."),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Тип документа не поддерживается."),
     DOCUMENT_NOT_FOUND("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Ошибка патча документа Заявка на предоставление прав доступа.," +
-            " Документ не найден.");
-
-
+            " Документ не найден."),
+    JSON_PARSE_ERROR("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot" +
+            " deserialize instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT" +
+            " token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize" +
+            " instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT token\n" +
+            " at [Source: (PushbackInputStream); line: 1, column: 2]");
     public final String content;
 
     ErrorMessageApi(String content) {
