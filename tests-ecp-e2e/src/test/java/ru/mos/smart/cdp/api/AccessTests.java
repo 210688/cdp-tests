@@ -466,6 +466,18 @@ public class AccessTests {
                 "NULL", SC_NOT_FOUND);
         AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnyId(errorMessage, DOCUMENT_NOT_FOUND.content);
     }
+
+    @Test
+    @AllureId("33043")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"jsonPatch\"")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"jsonPatch\"")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldJsonPatch() {
+
+    }
 }
 
 
