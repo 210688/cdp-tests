@@ -659,6 +659,23 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTheGetMethod(String anyDocumentTypeCode, String id,
+                                                                                                      int httpStatusCode) {
+        return step("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с методом GET", () -> {
+
+            String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE");
+            String requestMessage = readStringFromFile(filePath);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .get(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 
