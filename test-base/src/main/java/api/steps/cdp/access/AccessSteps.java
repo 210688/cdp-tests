@@ -602,6 +602,35 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldSpecialCharacter(String anyDocumentTypeCode, String id,
+                                                                                                  int httpStatusCode) {
+        return step("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с спецсимволом", () -> {
+
+            String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE");
+            String requestMessage = readStringFromFile(filePath);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnySpecialCharacter(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с спецсимволом" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
 }
 
 
