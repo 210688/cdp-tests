@@ -494,6 +494,20 @@ public class AccessTests {
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_BAD_REQUEST);
         AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnySpecialCharacter(errorMessage, INVALID_DOCUMET_TYPE_SHORT_CODE.content);
     }
+
+    @Test
+    @AllureId("33046")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" на неподдерживаемый документ")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestOnAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestOnAnUnsupportedDocument("REQ",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOnAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
 }
 
 
