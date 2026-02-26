@@ -453,6 +453,19 @@ public class AccessTests {
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_NOT_FOUND);
         AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("33042")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"id\"")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"id\"")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyIdField() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyIdField("REQUEST",
+                "NULL", SC_NOT_FOUND);
+    }
 }
 
 
