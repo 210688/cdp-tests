@@ -494,6 +494,19 @@ public class AccessTests {
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_BAD_REQUEST);
         AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnySpecialCharacter(errorMessage, INVALID_DOCUMET_TYPE_SHORT_CODE.content);
     }
+
+    @Test
+    @AllureId("33045")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с недостающими правами")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithMissingPermissions("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_FORBIDDEN);
+    }
 }
 
 

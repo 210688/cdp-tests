@@ -630,7 +630,23 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+    public static ErknmData updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithMissingPermissions(String anyDocumentTypeCode, String id,
+                                                                                                                int httpStatusCode) {
+        return step("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с недостающими правами", () -> {
 
+            String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE");
+            String requestMessage = readStringFromFile(filePath);
+            Response response = givenAuthUser()
+                    .body(requestMessage)
+                    .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 
