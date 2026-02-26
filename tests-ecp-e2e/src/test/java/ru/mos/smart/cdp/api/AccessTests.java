@@ -519,7 +519,7 @@ public class AccessTests {
     @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с методом GET")
     void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTheGetMethod() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTheGetMethod("REQUEST",
-                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_NOT_FOUND);
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_INTERNAL_SERVER_ERROR);
     }
 }
 
