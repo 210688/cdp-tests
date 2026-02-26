@@ -1,6 +1,8 @@
 package api.steps.constructorForm2.dictionary;
 
+import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
+import models.constructorForm.attributes.ExpectedAttribute;
 import org.assertj.core.api.SoftAssertions;
 
 import java.util.HashSet;
@@ -8,8 +10,10 @@ import java.util.List;
 import java.util.Map;
 
 import static io.qameta.allure.Allure.step;
+import static utils.SoftAssertUtils.assertAll;
+import static utils.SoftAssertUtils.softAssertions;
 
-public class DictionaryAsserts {
+public class DictionaryAssertions {
 
     public static void checkDefaultDictionaryStructureRegression(Response response, int expectedDictionaryId) {
         step("Проверить дефолтную структуру справочника id=" + expectedDictionaryId, () -> {
@@ -67,4 +71,35 @@ public class DictionaryAsserts {
         });
     }
 
+    public static void checkAttributes(Response response, List<ExpectedAttribute> expectedAttributes) {
+        JsonPath jp = response.getBody().jsonPath();
+
+        step("Проверить, что атрибуты добавлены в тестовый справочник", () -> {
+            for (ExpectedAttribute expected : expectedAttributes) {
+
+                String foundPath = "attributes.find { it.code == '" + expected.code() + "' }";
+                Map<String, Object> attr = jp.getMap(foundPath);
+
+                softAssertions().assertThat(attr)
+                        .as("Атрибут с code=" + expected.code() + " должен существовать")
+                        .isNotNull();
+
+                if (attr != null) {
+                    softAssertions().assertThat(((Number) attr.get("id")).intValue())
+                            .as("id атрибута " + expected.code())
+                            .isEqualTo(expected.id());
+
+                    softAssertions().assertThat((String) attr.get("name"))
+                            .as("name атрибута " + expected.code())
+                            .isEqualTo(expected.name());
+
+                    softAssertions().assertThat((String) attr.get("code"))
+                            .as("code атрибута " + expected.code())
+                            .isEqualTo(expected.code());
+                }
+            }
+        });
+
+        assertAll();
+    }
 }

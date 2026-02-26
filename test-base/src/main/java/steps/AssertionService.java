@@ -6,19 +6,21 @@ import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import models.cdp.roles.RoleModelItem;
 import models.constructorForm.*;
-import models.constructorForm.getObjectDicitonary.DictionaryStructure;
 import models.constructorForm.getObjectDicitonary.DictionaryItem;
+import models.constructorForm.getObjectDicitonary.DictionaryStructure;
 import models.constructorForm.objectForm.EntryDataSource;
 import models.constructorForm.objectForm.ServerModelResponse;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
-import models.dictionary.DictionaryModel;
 import models.user.LoadTestUser;
 import utils.SchemaUtils;
 
 import java.io.File;
 import java.text.MessageFormat;
-import java.util.*;
+import java.util.Collection;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
@@ -243,25 +245,7 @@ public class AssertionService {
         });
     }
 
-    public static void checkAddFileAttributeFromDictionary(Response response, int id, String name, String code) {
-        String json = response.getBody().asString();
-        JsonPath jsonPath = new JsonPath(json);
 
-        step("Проверить, что атрибут 'FILE' добавлен в тестовый справочник", () -> {
-            softAssertions()
-                    .assertThat(jsonPath.getInt("dictionaryStructure.attributes[3].id"))
-                    .as("id третьего атрибута").isEqualTo(id);
-
-            softAssertions()
-                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[3].name"))
-                    .as("name третьего атрибута").isEqualTo(name);
-
-            softAssertions()
-                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[3].code"))
-                    .as("code третьего атрибута").isEqualTo(code);
-        });
-        assertAll();
-    }
 
     public static void checkAddBooleanAttributeFromDictionary(Response response, int id, String name, String code) {
         String json = response.getBody().asString();

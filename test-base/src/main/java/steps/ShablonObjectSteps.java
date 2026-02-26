@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
@@ -41,7 +42,7 @@ public class ShablonObjectSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                Response response = givenServiceUserCdpV2()
+                Response response = getConstructorForm2ServiceUser()
                         .body(filledJson)
                         .post(url)
                         .then()

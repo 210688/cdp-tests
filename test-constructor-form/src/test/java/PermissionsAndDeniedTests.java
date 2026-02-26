@@ -34,7 +34,6 @@ import static steps.ConstructorFormSteps.*;
 public class PermissionsAndDeniedTests {
     private final PermissionsSteps permissionsSteps = new PermissionsSteps();
 
-
     @Test
     @Epic("SMART")
     @Feature("LCS")

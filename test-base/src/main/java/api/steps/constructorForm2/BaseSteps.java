@@ -37,7 +37,7 @@ public abstract class BaseSteps {
      * Отправка запроса и получение тела ответа
      */
     static String createObjectData(SuccessObjectDto requestBody, int expectedStatus) {
-        Response response = givenServiceUserCdpV2()
+        Response response = getConstructorForm2ServiceUser()
                 .body(requestBody)
                 .post(META_OBJECT_ENDPOINT.getUrl())
                 .then()

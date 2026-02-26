@@ -11,18 +11,23 @@ import models.constructorForm.FormSetupResult;
 import models.constructorForm.ReportSetupResult;
 import models.constructorForm.SourceResponse;
 import models.constructorForm.SuccessObjectDto;
+import models.constructorForm.attributes.ExpectedAttribute;
 import models.constructorForm.objectForm.ServerModelResponse;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static api.steps.constructorForm2.ObjectApi.createObject;
-import static api.steps.constructorForm2.dictionary.DictionaryAsserts.checkDefaultDictionaryStructureRegression;
+import static api.steps.constructorForm2.dictionary.DictionaryAssertions.checkAttributes;
+import static api.steps.constructorForm2.dictionary.DictionaryAssertions.checkDefaultDictionaryStructureRegression;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.getDictionaryStructure;
 import static helpers.constructorForm.ModelHelper.*;
+import static helpers.constructorForm.ModelHelperNew.dictionary;
 import static helpers.constructorForm.ObjectType.*;
-import static steps.AssertionService.*;
+import static steps.AssertionService.checkObjectsExistWithNames;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.saveModelForm;
 import static utils.constructorFormUtils.AttributeUtils.BOOLEAN;
@@ -118,17 +123,20 @@ public class DictionaryConstructorFormTests {
     @DisplayName("Добавить атрибуты 'FILE' и 'BOOLEAN' в тестовый справочник")
     @Description("Проверить, что атрибуты 'FILE' и 'BOOLEAN' добавлены в тестовый справочник")
     void addFileAndBulletAttributes(FormRegistry formRegistry) {
-        FormSetupResult result = setupTestDictionaryWithCleanup(
-                formRegistry,
-                DICTIONARY,
-                DEFAULT_ATTRIBUTES,
-                FILE,
-                BOOLEAN);
+        FormSetupResult result = dictionary(DICTIONARY)
+                //.registerIn(formRegistry)
+                .withDefaultElements()
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .withAdditionalAttributes(FILE, BOOLEAN)
+                .create();
         int dictionaryId = result.getDictionaryId();
         Response response = getStructurDictionary(dictionaryId, 200);
-        checkAddFileAttributeFromDictionary(response, 20, "Файл", "FILE");
-        checkAddBooleanAttributeFromDictionary(response, 21, "Логический флаг", "BOOLEAN");
+        checkAttributes(response, List.of(
+                new ExpectedAttribute("FILE", 20, "Файл"),
+                new ExpectedAttribute("BOOLEAN", 21, "Логический флаг")
+        ));
     }
+
 
     @Test
     @Epic("SMART")

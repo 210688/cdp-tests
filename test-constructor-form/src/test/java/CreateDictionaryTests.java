@@ -7,6 +7,7 @@ import models.constructorForm.ErrorResponseDto;
 import models.constructorForm.FormSetupResult;
 import models.constructorForm.SuccessObjectDto;
 import models.constructorForm.TestElementData;
+import models.constructorForm.attributes.ExpectedAttribute;
 import models.constructorForm.update.ObjectFormResponse;
 import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.DisplayName;
@@ -22,6 +23,7 @@ import static api.steps.constructorForm2.DictionaryAsserts.*;
 import static api.steps.constructorForm2.DictionaryRowsSteps.deleteRowsByPivot;
 import static api.steps.constructorForm2.ObjectApi.createObject;
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
+import static api.steps.constructorForm2.dictionary.DictionaryAssertions.checkAttributes;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.*;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithCleanup;
@@ -32,7 +34,7 @@ import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
-import static steps.AssertionService.*;
+import static steps.AssertionService.checkCutRows;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
 import static utils.RandomUtils.generateEnglishStringMixed;
@@ -241,8 +243,10 @@ public class CreateDictionaryTests {
         formRegistry.register(dictionaryId);
         String code = dto.getCode();
         Response response = createModelDictionaryFromAttribute(String.valueOf(dictionaryId), code, 200);
-        checkAddFileAttributeFromDictionary(response, 20, "Файл", "FILE");
-        checkAddBooleanAttributeFromDictionary(response, 21, "Логический флаг", "BOOLEAN");
+        checkAttributes(response, List.of(
+                new ExpectedAttribute("FILE", 20, "Файл"),
+                new ExpectedAttribute("BOOLEAN", 21, "Логический флаг")
+        ));
     }
 
     @Test

@@ -178,7 +178,7 @@ public class ConstructorFormSteps {
 
     public static Response getListObjectPlatform(int httpStatusCode) {
         return step("Получить список объектов платформы", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = getConstructorForm2ServiceUser()
                     .get(CDP_V2_ENDPOINT.getUrl() + "/GetAll")
                     .then()
                     .extract().response();
@@ -286,10 +286,12 @@ public class ConstructorFormSteps {
 
     public static Response getStructurDictionary(int dictionaryId, int httpStatusCode) {
         return step("Получить структуру справочника", () -> {
-            String url = GET_DICTIONARY_STRUCTURE.getUrlWithParams(dictionaryId);
-            Response response = givenServiceUserCdpV2()
+            String url = GET_DICTIONARY_STRUCTUREE.getUrlWithParams(dictionaryId);
+            Response response = getConstructorForm2ServiceUser()
+                    .log().all()
                     .get(url)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
