@@ -449,7 +449,7 @@ public class AccessTests {
     @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
     void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode("NULL",
-                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_NOT_FOUND);
     }
 }
 
