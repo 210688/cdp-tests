@@ -579,10 +579,9 @@ public class AccessSteps {
     public static ErknmData updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldJsonPatch(String anyDocumentTypeCode, String id,
                                                                                                   int httpStatusCode) {
         return step("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"jsonPatch\"", () -> {
-            String filePath =  "{}";
-            String requestMessage = readStringFromFile(filePath);
+            String requestBody =  "{}";
             Response response = givenServiceUser()
-                    .body(requestMessage)
+                    .body(requestBody)
                     .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .log().all()
