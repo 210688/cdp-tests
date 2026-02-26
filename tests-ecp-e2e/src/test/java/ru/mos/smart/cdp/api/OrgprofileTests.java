@@ -386,7 +386,7 @@ public class OrgprofileTests {
 
     @Test
     @OnPreprodAndStageAndLcsOnly
-    @Comment("Нельзя создавать документы на проде для orgprofile")
+    @Comment(description = "Нельзя создавать документы на проде для orgprofile")
     @AllureId("24826")
     @Owner("Gordienko")
     @Layer("api")

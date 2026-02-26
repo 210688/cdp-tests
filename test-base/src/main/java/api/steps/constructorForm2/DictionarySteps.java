@@ -1,4 +1,4 @@
-package api.steps.constructor_form;
+package api.steps.constructorForm2;
 
 import io.restassured.response.Response;
 import models.constructorForm.ErrorResponseDto;

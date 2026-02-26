@@ -23,7 +23,8 @@ import static api.steps.cdp.access.AccessSteps.*;
 import static api.steps.cdp.dssign.DssSignApiSteps.requestMethodPostNotSupported;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
-import static utils.AssertionUtils.JsonAssertions.*;
+import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
+import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.POST_NOT_SUPPORTED;
 import static utils.ErrorMessage.PUT_NOT_SUPPORTED;
 import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
@@ -41,7 +42,7 @@ public class AccessTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform"),
-            @Tag("miss")})
+            @Tag("miss"), @Tag("ci")})
     @DisplayName("Получить список пользователей для предоставления прав доступа")
     @Description("Проверить, что в ответе приходит JSON cо списком данных пользователей, содержащих часть фамилии которая была отправлена в запросе")
     void getListUsersToGrantAccess() {
@@ -70,7 +71,7 @@ public class AccessTests {
     @AllureId("32842")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform")})
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"), @Tag("platform"), @Tag("ci")})
     @DisplayName("Получить список пользователей для предоставления прав доступа с методом post")
     @Description("Проверить, что в ответе с методом post приходит 500 статус кода")
     void getListOfUsersToGrantAccessRightsToWithThePostMethod() {
@@ -93,7 +94,7 @@ public class AccessTests {
     }
 
     @Test
-    @Comment("Получение списка пользователей")
+    @Comment(description = "Получение списка пользователей")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("21192")
     @Owner("Soldatov")
@@ -417,7 +418,7 @@ public class AccessTests {
     }
 
     @Test
-    @Comment("Нельзя создавать документы на проде для access")
+    @Comment(description = "Нельзя создавать документы на проде для access")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("24579")
     @Owner("Gordienko")

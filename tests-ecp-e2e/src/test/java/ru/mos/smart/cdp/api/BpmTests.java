@@ -46,7 +46,7 @@ public class BpmTests {
     }
 
     @Test
-    @Comment("На проде нельзя брать задачи в работу")
+    @Comment(description = "На проде нельзя брать задачи в работу")
     @AllureId("23915")
     @Owner("Gordienko")
     @OnPreprodAndStageAndLcsOnly
@@ -238,7 +238,7 @@ public class BpmTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2144")
-    @Comment("Актуальная запись постоянно меняется, заведен дефект")
+    @Comment(description = "Актуальная запись постоянно меняется, заведен дефект")
     @AllureId("23858")
     @Owner("Gordienko")
     @Layer("api")
@@ -247,7 +247,7 @@ public class BpmTests {
     @Description("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору")
     void getKeysBpUserTaskFormsById() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS_RESPONSE"));
-        Response response = BpmApiSteps.getKeysfBpUserTaskFormsById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
+        Response response = BpmApiSteps.getKeysBpUserTaskFormsById(getDocumentValue("BPM_DEFINITIONS_FORM_KEYS"), SC_OK);
         checkJsonEquality("Проверить, что получаем ключи форм пользовательских задач БП по идентификатору",
                 expectedResponse,
                 response);
@@ -405,7 +405,7 @@ public class BpmTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2092")
-    @Comment("Расхождение актуального ответа от фактического, дефект заведен")
+    @Comment(description = "Расхождение актуального ответа от фактического, дефект заведен")
     @AllureId("24174")
     @Owner("Gordienko")
     @Layer("api")

@@ -213,7 +213,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @Comment("В данный момент отсутствует проверка актуального количества задач в блоке 'Задачи', реализовать на данном этапе почти невозможно")
+    @Comment(description = "В данный момент отсутствует проверка актуального количества задач в блоке 'Задачи', реализовать на данном этапе почти невозможно")
     @DisplayName("Проверка работоспособности Главной страницы")
     @Description("Проверка функциональности Главной страницы")
     void checkingTheFunctionalityOfTheMainPage() {
@@ -240,7 +240,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("28747")
     @Disabled
     @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
-    @Comment("Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
+    @Comment(description = "Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -504,8 +504,8 @@ public class CdpTests extends Cdp2TestBase {
     @Layer("UI")
     @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка регистрации пользователя")
-    @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, утверждение заявки, проверка утверждения заявки.")
+    @DisplayName("Первичная регистрация пользователя")
+    @Description("Проверить возможность регистрации нового пользователя как госслужащего на платформе ЕЦП2 с помощью учетной записи Судир")
     void checkingUserRegistration() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
@@ -516,81 +516,24 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkNotificationAfterRefreshButton()
-                .checkVisibleMessageAfterOneMinute()
-                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
-        formTasksPage
-                .openFormTasksPage()
-                .checkExistRegistrationTaskInTasksRegister()
-                .checkExistRegistrationTaskInTasksRegister()
-                .openRegistrationTask()
-                .checkExistingModalWindowUserRegistrationTask()
-                .takeTaskToWork()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .checkAppearanceOfModalWindowWithDataFromSudir()
                 .checkAutofillFieldsInUserRegistrationTask()
-                .fillRequiredFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
-                .clickSendButton();
-        mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
-        formTasksPage
-                .openFormTasksPage()
-                .checkNotExistRegistrationTaskInNewTasksTab()
-                .openCompletedTasksTab()
-                .checkExistRegistrationTaskInCompletedTasksTab();
-        loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
-                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
-        mainPage
-                .checkVisibleMessageForTestUser();
-        formTasksPage
-                .openFormTasksPage()
-                .checkExistCheckingRegistrationTaskInTasksRegister()
-                .openCheckingRegistrationTask()
-                .checkExistingModalWindowCheckingRegistrationTask()
-                .checkFilledFieldsInCheckingRegistrationTask()
-                .takeTaskToWork()
-                .checkFilledFieldsInCheckingRegistrationTask()
-                .clickApproveButton()
-                .shouldVisibleTitleOfTasksSection();
-        loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
-        mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateWithSuccessfulCompleteOfRegistration();
-        loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
-                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
-        mainPage
-                .checkVisibleMessageForTestUser();
-        mainPage
-                .clickEditAppButton();
-        navigatorPage
-                .checkVisibleMessageOnNavigatorHomePage()
-                .checkDictRegUsersStatesForExistedNewUserAndRoleAssignment();
-        loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
-        mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkActualDateOfMainPage()
-                .checkSystemLinkBlockOfMainPage()
-                .checkTasksBlockExist()
-                .checkNewsBlockExist();
+                .clickOnConfirmButton()
+                .checkWelcomeMessageOnMainPage();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -601,6 +544,7 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
                 .deleteNewUserAccount();
     }
 
@@ -611,6 +555,8 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
     @AllureId("32707")
+    @Disabled
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -626,16 +572,14 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkNotificationAfterRefreshButton()
-                .checkVisibleMessageAfterOneMinute()
-                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+                .checkWelcomeMessageOnMainPage();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
@@ -647,9 +591,6 @@ public class CdpTests extends Cdp2TestBase {
                 .fillRequiredFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
                 .clickSendButton();
-        mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
         formTasksPage
                 .openFormTasksPage()
                 .checkNotExistRegistrationTaskInNewTasksTab()
@@ -679,8 +620,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateWithNeedToReviseMessage();
+                .checkVisibleMessageForNewTestUser();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
@@ -692,8 +632,7 @@ public class CdpTests extends Cdp2TestBase {
                 .makeChangesToEmployeeInformationInRegistrationTask()
                 .clickSendButton();
         mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
+                .checkVisibleMessageForNewTestUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -716,8 +655,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateWithSuccessfulCompleteOfRegistration();
+                .checkVisibleMessageForNewTestUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -760,6 +698,8 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
     @AllureId("32708")
+    @Disabled
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -775,16 +715,14 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkNotificationAfterRefreshButton()
-                .checkVisibleMessageAfterOneMinute()
-                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+                .checkWelcomeMessageOnMainPage();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
@@ -797,8 +735,7 @@ public class CdpTests extends Cdp2TestBase {
                 .chooseOrganizationFromList()
                 .clickSendButton();
         mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
+                .checkVisibleMessageForNewTestUser();
         formTasksPage
                 .openFormTasksPage()
                 .checkNotExistRegistrationTaskInNewTasksTab()
@@ -844,6 +781,8 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
     @AllureId("32709")
+    @Disabled
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -859,16 +798,14 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkNotificationAfterRefreshButton()
-                .checkVisibleMessageAfterOneMinute()
-                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+                .checkWelcomeMessageOnMainPage();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
@@ -881,8 +818,7 @@ public class CdpTests extends Cdp2TestBase {
                 .chooseOrganizationFromList()
                 .clickSendButton();
         mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();;
+                .checkVisibleMessageForNewTestUser();
 
         formTasksPage
                 .openFormTasksPage()
@@ -913,8 +849,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateWithRejectionOfRegistration();
+                .checkVisibleMessageForNewTestUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -935,6 +870,8 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
     @AllureId("32710")
+    @Disabled
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -950,16 +887,14 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkNotificationAfterRefreshButton()
-                .checkVisibleMessageAfterOneMinute()
-                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+                .checkWelcomeMessageOnMainPage();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
@@ -972,8 +907,7 @@ public class CdpTests extends Cdp2TestBase {
                 .chooseOrganizationFromList()
                 .clickSendButton();
         mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();;
+                .checkVisibleMessageForNewTestUser();
 
         formTasksPage
                 .openFormTasksPage()
@@ -1014,6 +948,8 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
     @AllureId("32711")
+    @Disabled
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1029,16 +965,14 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkNotificationAfterRefreshButton()
-                .checkVisibleMessageAfterOneMinute()
-                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+                .checkWelcomeMessageOnMainPage();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
@@ -1070,6 +1004,8 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
     @AllureId("32712")
+    @Disabled
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1085,16 +1021,14 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkNotificationAfterRefreshButton()
-                .checkVisibleMessageAfterOneMinute()
-                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+                .checkWelcomeMessageOnMainPage();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
@@ -1127,6 +1061,8 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
     @AllureId("32713")
+    @Disabled
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1142,16 +1078,14 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkNotificationAfterRefreshButton()
-                .checkVisibleMessageAfterOneMinute()
-                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+                .checkWelcomeMessageOnMainPage();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
@@ -1185,6 +1119,8 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
     @AllureId("32714")
+    @Disabled
+    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1200,16 +1136,14 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictRegUsersStatesForExistedNewUser();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkNotificationAfterRefreshButton()
-                .checkVisibleMessageAfterOneMinute()
-                .checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+                .checkWelcomeMessageOnMainPage();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()
@@ -1222,8 +1156,7 @@ public class CdpTests extends Cdp2TestBase {
                 .chooseOrganizationFromList()
                 .clickSendButton();
         mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateWithMessageOfSuccessfulSending();
+                .checkVisibleMessageForNewTestUser();
         formTasksPage
                 .openFormTasksPage()
                 .checkNotExistRegistrationTaskInNewTasksTab()
@@ -1253,8 +1186,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkPresenceOfInformationPlateWithNeedToReviseMessage();
+                .checkVisibleMessageForNewTestUser();
         formTasksPage
                 .openFormTasksPage()
                 .checkExistRegistrationTaskInTasksRegister()

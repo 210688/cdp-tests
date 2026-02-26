@@ -1,4 +1,4 @@
-package authorization.cdp_2;
+package authorization.constructorForm2;
 
 import io.restassured.http.ContentType;
 import models.auth.TokenResponse;
@@ -20,7 +20,7 @@ import static org.slf4j.LoggerFactory.getLogger;
  * Провайдер получения токенов для API-автотестов реализованных в рамках Конструктора Форм.
  * Обеспечивает получение и обновление токенов.
  * Автоматически продлевает access-token и реализует повторную авторизацию при истечении срока действия токенов.
- * Реализовам вместе с RestAssured Filter для авторизации HTTP-запросов без участия тестов.
+ * Реализован вместе с RestAssured Filter для авторизации HTTP-запросов без участия тестов.
  */
 public class TokenProvider {
 
@@ -38,16 +38,15 @@ public class TokenProvider {
     private static final String CLIENT_ID = getClientId();
     private static final String REALM = getRealm();
 
-    /** endpoint для получения токенов. */
+    /** Endpoint для получения токенов. */
     private static final String TOKEN_ENDPOINT =
             "/auth/realms/" + REALM + "/protocol/openid-connect/token";
 
     /**
      * Временной буфер при проверке срока действия токена (в миллисекундах).
-     *
      * Вычитаем значение из времени до истечения токена, чтобы мы могли считать токен
      * недействительным чуть раньше чем наступит момент его истечения.
-     * Таким образом избегаем ошибки авторизации,которые могут быть вызванны:
+     * Таким образом избегаем ошибки авторизации, которые могут быть вызваны:
      * - рассинхронизацией времени между клиентом и сервером;
      * - сетевыми задержками;
      * - задержками обработки запроса на стороне сервера.
@@ -56,18 +55,16 @@ public class TokenProvider {
 
     /**
      * Возвращаем актуальный Bearer-токен для указанного пользователя.
-     *
      * Алгоритм работы:
      * Если access-token валиден — возвращается access-token.
      * Если access-token истёк, но refresh-token валиден — выполняем refresh.
      * Если refresh-token истёк или refresh не прошел — выполняем повторную авторизацию.
-     *
      * Метод сделан потокобезопасным и синхронизируем его с userID.
      *
      * @param userId идентификатор тестового пользователя для получения токенов
      * @return получаем строку вида {"Bearer <access_token>"}
      */
-    public static String getTokenForServiceUser(int userId) {
+    public static String getConstructorForm2ServiceUser(int userId) {
         long now = System.currentTimeMillis();
         TokenState state = tokenCache.get(userId);
 
@@ -76,7 +73,7 @@ public class TokenProvider {
         }
 
         //Блокируем обновление токена для конкретного пользователя,
-        //Избегаем лишних запросов к сервису авторизации если есть параллельные тесты.
+        //избегаем лишних запросов к сервису авторизации если есть параллельные тесты.
         Object lock = userLocks.computeIfAbsent(userId, k -> new Object());
         synchronized (lock) {
             now = System.currentTimeMillis();
@@ -100,7 +97,6 @@ public class TokenProvider {
                 }
             }
 
-            // Если refresh невозможен по какой-то причине — логин заново
             logger.info("userId={} токен отсутствует/refresh истёк → выполняем login", userId);
             TokenResponse fresh = login(userId);
             TokenState newState = TokenState.from(fresh, now);
@@ -133,7 +129,7 @@ public class TokenProvider {
 
         LoadTestUser user = optionalUser.get();
 
-        String clientSecret = getClientSecretCdpV2();
+        String clientSecret = getConstructorForm2ClientSecret();
         requireNonNull(clientSecret, "Отсутствует client secret");
         requireNonNull(user.login(), "Отсутствует логин пользователя");
         requireNonNull(user.password(), "Отсутствует пароль пользователя");
@@ -154,7 +150,7 @@ public class TokenProvider {
      * @return ответ token endpoint с обновлёнными токенами
      */
     private static TokenResponse refresh(String refreshToken) {
-        String clientSecret = getClientSecretCdpV2();
+        String clientSecret = getConstructorForm2ClientSecret();
         requireNonNull(clientSecret, "Отсутствует client secret");
         requireNonNull(refreshToken, "Отсутствует refresh token");
 
@@ -198,7 +194,7 @@ public class TokenProvider {
     }
 
     /**
-     * Исключение, выбрасываем при ошибках авторизации или неможем получить токены.
+     * Исключение, выбрасываем при ошибках авторизации или когда не получили токен авторизации.
      */
     public static class AuthorizationException extends RuntimeException {
         public AuthorizationException(String message, Throwable cause, String additionalInfo) {

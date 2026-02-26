@@ -1,36 +1,69 @@
 package config;
 
 import org.aeonbits.owner.ConfigFactory;
+import org.aeonbits.owner.Factory;
 
-public class ConfigHelper {
 
-    private static AppConfig appconfig() {
-        return ConfigFactory.newInstance()
-                .create(AppConfig.class, System.getProperties());
+/**
+ * Централизованный доступ к конфигурации.
+ *
+ * <p>Конфиги кешируются и создаются один раз на JVM, чтобы:</p>
+ * <ul>
+ *   <li>не создавать новые инстансы на каждый вызов</li>
+ *   <li>облегчаем отладку и стабильность</li>
+ * </ul>
+ */
+public final class ConfigHelper {
+
+    private ConfigHelper() {
     }
 
-    private static AppConfigCdpV2 appConfigCdpV2() {
-        return ConfigFactory.newInstance()
-                .create(AppConfigCdpV2.class, System.getProperties());
+    /**
+     * Кешируем конфиги.
+     */
+    private static final class Holder {
+
+        private static final Factory FACTORY = ConfigFactory.newInstance();
+
+        private static final AppConfig APP =
+                FACTORY.create(AppConfig.class, System.getProperties());
+
+        private static final AppConfigCdpV2 APP_CDP_V2 =
+                FACTORY.create(AppConfigCdpV2.class, System.getProperties());
+
+        private static final WebConfig WEB =
+                FACTORY.create(WebConfig.class, System.getProperties());
+
+        private static final ProjectConfig PROJECT =
+                FACTORY.create(ProjectConfig.class, System.getProperties());
     }
 
-    private static WebConfig webConfig() {
-        return ConfigFactory.newInstance()
-                .create(WebConfig.class, System.getProperties());
+    public static WebConfig webConfig() {
+        return Holder.WEB;
     }
 
     public static ProjectConfig projectConfig() {
-        return ConfigFactory.newInstance()
-                .create(ProjectConfig.class, System.getProperties());
+        return Holder.PROJECT;
+    }
+
+    private static AppConfig appConfig() {
+        return Holder.APP;
+    }
+
+    private static AppConfigCdpV2 appConfigCdpV2() {
+        return Holder.APP_CDP_V2;
     }
 
     public static String getWebUrl() {
-        return appconfig().webUrl();
+        return appConfig().webUrl();
     }
 
     public static String getWebUrlCdpV2() {
         return webConfig().authorizationUrlCdpV2();
+    }
 
+    public static String getWebUrlSudirCdpV2() {
+        return webConfig().authorizationUrlSudirCdpV2();
     }
 
     public static String getMainPageUrlCdpV2() {
@@ -52,6 +85,7 @@ public class ConfigHelper {
     public static String getFormGuRegisterUrlCdp2() {
         return webConfig().formGuRegisterUrlCdp2();
     }
+
     public static String getModellerUrlCdpV2() {
         return webConfig().modellerUrlCdpV2();
     }
@@ -61,11 +95,11 @@ public class ConfigHelper {
     }
 
     public static String getWebSecureUrl() {
-        return appconfig().webSecureUrl();
+        return appConfig().webSecureUrl();
     }
 
     public static String getAuthorizationURL() {
-        return appconfig().authorizationUrl();
+        return appConfig().authorizationUrl();
     }
 
     public static String getApplicationUrl() {
@@ -73,14 +107,14 @@ public class ConfigHelper {
     }
 
     public static String getClientSecret() {
-        return appconfig().clientSecret();
+        return appConfig().clientSecret();
     }
 
     public static String getEnvironment() {
-        return appconfig().environment();
+        return appConfig().environment();
     }
 
-    public static String getClientSecretCdpV2() {
+    public static String getConstructorForm2ClientSecret() {
         return appConfigCdpV2().clientSecretCdpV2();
     }
 
@@ -93,7 +127,6 @@ public class ConfigHelper {
     }
 
     public static String getDbUrl() {
-        return appconfig().dbUrl();
+        return appConfig().dbUrl();
     }
 }
-

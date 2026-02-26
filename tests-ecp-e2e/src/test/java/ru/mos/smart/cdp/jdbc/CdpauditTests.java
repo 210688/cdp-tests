@@ -4,7 +4,10 @@ import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 
 import static api.steps.cdp.jdbc.CdpauditSteps.testAuditTrail;
 import static api.steps.cdp.jdbc.CdpauditSteps.testAuditTrailCdpMain;
@@ -15,7 +18,7 @@ import static api.steps.cdp.jdbc.CdpauditSteps.testAuditTrailCdpMain;
 @Story("CDPAUDIT")
 public class CdpauditTests {
     @Test
-    @Comment("Нужно переписывать метод на авторизацию")
+    @Comment(description = "Нужно переписывать метод на авторизацию")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("20514")
     @Owner("Gordienko")
