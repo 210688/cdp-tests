@@ -27,8 +27,7 @@ import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.POST_NOT_SUPPORTED;
 import static utils.ErrorMessage.PUT_NOT_SUPPORTED;
-import static utils.ErrorMessageApi.DELETE_DOCUMENT_REQUEST;
-import static utils.ErrorMessageApi.DOCUMENT_TYPE_IS_NOT_SUPPORTED;
+import static utils.ErrorMessageApi.*;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
@@ -465,6 +464,7 @@ public class AccessTests {
     void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyIdField() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyIdField("REQUEST",
                 "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnyId(errorMessage, DOCUMENT_NOT_FOUND.content);
     }
 }
 
