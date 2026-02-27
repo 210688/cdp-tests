@@ -840,8 +840,6 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
     @AllureId("32712")
-    @Disabled
-    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
