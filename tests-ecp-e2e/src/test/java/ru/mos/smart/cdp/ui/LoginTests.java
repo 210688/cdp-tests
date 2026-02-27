@@ -1,6 +1,7 @@
 package ru.mos.smart.cdp.ui;
 
 import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import helpers.junit.annotations.UserParameter;
 import helpers.junit.annotations.UserParameterFromVault;
 import io.qameta.allure.*;
@@ -47,10 +48,11 @@ public class LoginTests extends CdpTestBase {
 
     @Test
     @AllureId("21227")
+    @OnPreprodAndStageAndLcsOnly
     @Owner("Soldatov")
     @Layer("ui")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
-            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
+            @Tag("cdp-gateway"), @Tag("keyckloack"), @Tag("auth"), @Tag("platform"), @Tag("onPreprodAndStageAndLcsOnly")})
     @DisplayName("Авторизоваться как госслужащий c неверным паролем")
     @Description("Проверить, что с неверным паролем приходит сообщение \"Введен некорректный логин или пароль или ваша" +
             " учетная запись заблокирована\"")

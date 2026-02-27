@@ -6,6 +6,7 @@ import lombok.Getter;
 public enum ChedEndpoint {
     CHED_ASYNC_ID_UPLOAD("app/sys/ched/async/"),
     CHED_ASYNC_ID_DOWNLOAD("app/sys/ched/async/"),
+
     CHED_ENDPOINT("app/sys/ched"),
     CHED_ASYNC_STATUS_ID_DOWNLOAD("app/sys/ched/async/status/"),
     CHED_ASYNC_STATUS_ID_UPLOAD("app/sys/ched/async/status/"),
