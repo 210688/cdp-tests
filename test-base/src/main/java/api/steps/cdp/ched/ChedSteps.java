@@ -203,18 +203,6 @@ public class ChedSteps {
         });
     }
 
-    public static Response getDocumentWithTheTypeDownloadForAsynchronousFileDownloading(String id, int httpStatusCode) {
-        return step("Получить документ с типом \"DOWNLOAD\" для асинхронной загрузки файлов", () -> {
-            String url = String.format("%s/%s/", CHED_CRUD_UPDATE.getUrl(), id);
-            Response response = givenServiceUser()
-                    .get(url)
-                    .then()
-                    .extract().response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
-
     public static DownloadAsyncRoot createDocumentOfTheSpecifiedTypeDownload(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"DOWNLOAD\"", () -> {
             String requestBody = readStringFromFile(getDocumentValue("CHED_CRUD_UPDATE_REQUEST"));
