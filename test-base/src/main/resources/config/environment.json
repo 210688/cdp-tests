@@ -1,5 +1,5 @@
 {
-  "active": "prod",
+  "active": "stage",
   "available": [
     "stage",
     "preprod",
