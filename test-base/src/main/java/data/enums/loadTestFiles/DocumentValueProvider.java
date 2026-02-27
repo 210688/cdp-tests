@@ -605,6 +605,7 @@ public class DocumentValueProvider {
         stageValues.put("UNIFED_ACCESS_SYSTEM", "Единая Цифровая Платформа SMART (тест)");
         stageValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "ZHOQI");
         stageValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "d4fb4623-317c-4247-aac1-8796e6faca84");
+        stageValues.put("ACCESS_DELETE_ID", "6b3bf77c-27a7-4fb5-9bf8-1cd8ab61107f");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1191,6 +1192,7 @@ public class DocumentValueProvider {
         preProdValues.put("UNIFED_ACCESS_SYSTEM", "Единая Цифровая Платформа SMART Предпрод");
         preProdValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "100dfc26-5b68-4016-ae1e-4669547c1694");
         preProdValues.put("MDM_API_V1_NSI_NICK_NAME", "name");
+        preProdValues.put("ACCESS_DELETE_ID", "923cd258-4ee5-4189-bad8-4d90d8086c83");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1717,6 +1719,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_NOEMPTY_EHD_ID", "6d929d54-7db1-4da5-815a-12c3673f2e7c");
         prodValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
         prodValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "6ac40488-cde0-402f-adbb-da117b381a5d");
+        prodValues.put("ACCESS_DELETE_ID", "c84cc4ce-44c4-432e-a0ae-927a9af2c224");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

@@ -1,6 +1,10 @@
 package ru.mos.smart.cdp.ui;
 
 import helpers.junit.annotations.*;
+import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
+import helpers.junit.annotations.UserParameter;
+import helpers.junit.annotations.UserParameterFromVault;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
 import models.user.LoadUserFromVault;
@@ -44,9 +48,9 @@ public class LoginTests extends CdpTestBase {
     }
 
     @Test
-    @Comment(issue = "Ждём правок от судир, когда задача выйдет в прод на конец марта")
-    @OnPreprodAndStageAndLcsOnly
     @AllureId("21227")
+    @OnPreprodAndStageAndLcsOnly
+    @Comment(issue = "Ждём правок от судир, когда задача выйдет в прод на конец марта")
     @Owner("Soldatov")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
