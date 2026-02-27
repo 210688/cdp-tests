@@ -441,7 +441,6 @@ public class AccessTests {
     }
 
     @Test
-<<<<<<< HEAD
     @AllureId("33023")
     @Owner("Gordienko")
     @Layer("api")
@@ -491,7 +490,8 @@ public class AccessTests {
     void createDocumentOfTheSpecifiedTypeRequestWithThePostMethod() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithTheGetMethod("REQUEST", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
-=======
+    }
+    @Test
     @AllureId("33019")
     @Owner("Gordienko")
     @Layer("api")
@@ -587,7 +587,6 @@ public class AccessTests {
                 getDocumentValue("ACCESS_CRUD_CODE"), getDocumentValue("ACCESS_CRUD_NAME"));
         ErknmData errorMessage = AccessSteps.deleteAgainDocumentOfTheSpecifiedTypeRequestTheFlagEmptyAgain(eventId, "REQUEST", SC_NOT_FOUND);
         AccessSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(errorMessage, DELETE_DOCUMENT_REQUEST.content);
->>>>>>> 72c75b3f81a03542d8fc49dfe1587602540af044
     }
 }
 
