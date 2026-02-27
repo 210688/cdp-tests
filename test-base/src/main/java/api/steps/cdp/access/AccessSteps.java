@@ -965,7 +965,7 @@ public class AccessSteps {
         return step("Удалить документ заданного типа \"REQUEST\" с методом GET", () -> {
             String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
-                    .delete(url)
+                    .get(url)
                     .then()
                     .extract()
                     .response();
