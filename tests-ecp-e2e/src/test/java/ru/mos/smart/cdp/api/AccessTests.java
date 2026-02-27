@@ -441,7 +441,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33041")
+    @AllureId("33052")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
@@ -455,7 +455,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33042")
+    @AllureId("33029")
     @DisplayName("Удалить документ заданного типа \"REQUEST\" с двумя типами документа")
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с двумя типами документа")
     void deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes() {
