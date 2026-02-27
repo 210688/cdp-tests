@@ -5,7 +5,10 @@ import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 
 @Epic("OASI")
 @Feature("CDP")
@@ -13,7 +16,7 @@ import org.junit.jupiter.api.*;
 public class CdpanalyticsTests {
 
     @Test
-    @Comment("Нужно добавить учётки на сервер")
+    @Comment(description = "Нужно добавить учётки на сервер")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("20676")
     @Owner("Gordienko")

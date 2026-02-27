@@ -17,9 +17,6 @@ public interface AppConfig extends Config {
     @Key("web.url.cdp2")
     String webUrlCdp2();
 
-    @Key("application.url")
-    String applicationUrl();
-
     @Key("web.url")
     String webUrl();
 
@@ -34,6 +31,7 @@ public interface AppConfig extends Config {
 
     @Key("db.url")
     String dbUrl();
+
     @Key("db.url1")
     String db1Url1();
 }

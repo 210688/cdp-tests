@@ -48,6 +48,7 @@ public enum ErrorMessageApi {
             " Документ не найден."),
     VERIFY_DOCUMENT_ACCESS("Установить права доступа в соответствии с заявкой: ресурс не найден, Ошибка получения документа Заявка на предоставление прав доступа.," +
             " Документ не найден."),
+<<<<<<< HEAD
     ERROR_CALCULATING_SHORT_CODE("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
 
     CURRENT_USER_DOES_NOT_HAVE_ACCESS("Ошибка создания документа Заявка на предоставление прав доступа., " +
@@ -59,6 +60,12 @@ public enum ErrorMessageApi {
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported");
 
 
+=======
+
+    INVALID_DOCUMENT_TYPE_REQUEST("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
+    ERROR_CREATING_DOCUMENT("Ошибка создания документа Заявка на предоставление прав доступа."),
+    DOCUMENT_TYPE_IS_NOT_SUPPORTED("Тип документа не поддерживается.");
+>>>>>>> 72c75b3f81a03542d8fc49dfe1587602540af044
 
     public final String content;
 
