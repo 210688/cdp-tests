@@ -150,6 +150,14 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Нажать на кнопку 'Вернуться к обучению'")
+    public MainPage clickOnReturnToTrainingButton() {
+        returnToTrainingButton.shouldBe(visible).click();
+        return this;
+    }
+
+
+
 /*    @Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения о процессе регистрации по истечении минуты")
     public MainPage checkNotificationAfterRefreshButton() {
         boolean isTextPresent = notificationScreenForFirstEntrance
@@ -214,6 +222,12 @@ public class MainPage extends Cdp2TestBaseForPages {
                 throw new RuntimeException("Превышено количество попыток ожидания исчезновения уведомления");
             }
         }*/
+@Step("Проверка появления формы системного оповещения о процессе регистрации")
+public MainPage checkAppearanceOfTheSystemNotificationForm() {
+    notificationScreenForFirstEntrance.shouldHave(text("Регистрация в системе будет завершена в течение минуты."));
+    return this;
+}
+
 @Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения о процессе регистрации по истечении минуты")
 public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
     boolean isTextPresent = notificationScreenForFirstEntrance
