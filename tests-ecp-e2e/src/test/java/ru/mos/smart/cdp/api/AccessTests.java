@@ -441,11 +441,21 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33023")
+    @AllureId("33019")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с двумя типами документа")
+    void deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", "cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypesIsDeleted(errorMessage, DELETING_DOCUMENT_OF_SPECIFIED_TYPE.content);
+    }
+
+    @Test
+    @AllureId("33023")
     @DisplayName("Создать документ заданного типа \"REQUEST\" с спецсимволом")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с спецсимволом")
     void createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
@@ -454,11 +464,21 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33024")
+    @AllureId("33030")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" со всеми пустыми полями")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" со всеми пустыми полями")
+    void deleteDocumentOfTheSpecifiedTypeRequestWithAllEmptyFields() {
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithAllEmptyFields
+                ("NULL","NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeIsDeletedWithAllEmptyFields(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTES_DELETE.content);
+    }
+
+    @Test
+    @AllureId("33024")
     @DisplayName("Создать документ заданного типа \"REQUEST\" с недостающими правами")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с недостающими правами")
     void createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights() {
@@ -467,11 +487,21 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33025")
+    @AllureId("33031")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
+                ("NULL","cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_NOT_FOUND);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeWithOneEmptyAnyDocumentTypeCodeFieldIsDeleted(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTES_DELETE.content);
+    }
+
+    @Test
+    @AllureId("33021")
     @DisplayName("Создать документ заданного типа \"REQUEST\" на неподдерживаемый документ")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" на неподдерживаемый документ")
     void createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument() {
@@ -479,6 +509,20 @@ public class AccessTests {
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsBeingCreatedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTES.content);
     }
 
+    @Test
+    @AllureId("33032")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" с одним пустым полем \"id\"")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с одним пустым полем \"id\"")
+    void deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdField() {
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdField
+                ("REQUEST","NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdFieldIsDeleted(errorMessage, DELETE_DOCUMENT_ACCESS.content);
+
+    }
     @Test
     @AllureId("33026")
     @Owner("Gordienko")
@@ -568,10 +612,9 @@ public class AccessTests {
     }
 
     @Test
-    @Comment(issue = "Нельзя создавать документы на проде для access")
-    @OnPreprodAndStageAndLcsOnly
     @AllureId("33018")
-    @Owner("Gordienko")
+    @Comment(issue = "Нельзя создавать документы на проде для access")
+    @OnPreprodAndStageAndLcsOnly    @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("onPreprodAndStageOnly")})

@@ -575,6 +575,18 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+    public static ErknmData deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String request, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"REQUEST\" с двумя типами документа", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), anyDocumentTypeCode + "," + anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
     public static ErknmData createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"REQUEST\" с спецсимволом", () -> {
@@ -591,6 +603,17 @@ public class AccessSteps {
         });
     }
 
+
+    public static void verifyThatDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypesIsDeleted(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static ErknmData createDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String request, int httpStatusCode) {
         return step("Создать документ заданного типа \"REQUEST\" с двумя типами документа", () -> {
             String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode + "," + anyDocumentTypeCode);
@@ -632,6 +655,19 @@ public class AccessSteps {
         });
     }
 
+
+    public static ErknmData deleteDocumentOfTheSpecifiedTypeRequestWithAllEmptyFields(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"REQUEST\" со всеми пустыми полями", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
     public static ErknmData createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldJson(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"REQUEST\" с одним пустым полем \"json\"", () -> {
             String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
@@ -646,7 +682,16 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
-
+    public static void verifyThatDocumentOfTheSpecifiedRequestTypeIsDeletedWithAllEmptyFields(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static void checkThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithOneEmptyJsonField(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"json\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -658,6 +703,19 @@ public class AccessSteps {
         });
     }
 
+
+    public static ErknmData deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
     public static ErknmData createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"REQUEST\" со всеми пустыми полями", () -> {
             String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
@@ -672,7 +730,16 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
-
+    public static void verifyThatDocumentOfTheSpecifiedRequestTypeWithOneEmptyAnyDocumentTypeCodeFieldIsDeleted(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static void verifyThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithAllFieldsEmpty(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что создаётся документ заданного типа \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -684,6 +751,19 @@ public class AccessSteps {
         });
     }
 
+
+    public static ErknmData deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdField(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"REQUEST\" с одним пустым полем \"id\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
     public static ErknmData createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"", () -> {
             String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
@@ -699,6 +779,16 @@ public class AccessSteps {
         });
     }
 
+    public static void checkThatDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdFieldIsDeleted(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static void checkThatDocumentOfTheSpecifiedTypeRequestWithSpecialCharacterIsBeingCreated(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что создаётся документ заданного типа \"REQUEST\" с спецсимволом" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -709,7 +799,6 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
-
     public static ErknmData createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"REQUEST\" с недостающими правами", () -> {
             String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
