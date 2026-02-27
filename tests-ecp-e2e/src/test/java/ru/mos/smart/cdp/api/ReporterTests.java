@@ -342,7 +342,7 @@ public class ReporterTests {
     @AllureId("20273")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Превью результата конвертации текста")
     @Description("Проверить, что создаётся файл для превью результата конвертации текста")
     void previewResultConverterFromText() {

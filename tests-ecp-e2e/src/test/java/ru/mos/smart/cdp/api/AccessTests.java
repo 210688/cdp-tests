@@ -36,7 +36,6 @@ import static utils.SoftAssertUtils.assertAll;
 @Feature("CDP")
 @Story("ACCESS")
 public class AccessTests {
-
     @Test
     @AllureId("20197")
     @Owner("Soldatov")
@@ -119,6 +118,7 @@ public class AccessTests {
         RolesListItem[] listRoles = getListsOfRoles("Район", SC_OK);
         checkRolesInList(listRoles, "Мой район - Гость по планам работ", "MYDISTRICT_GUEST_MP");
     }
+
     @Test
     @AllureId("32840")
     @Owner("Gordienko")
@@ -160,6 +160,7 @@ public class AccessTests {
         AccessSteps.checkHtml404Response(expectedHtml, listRoles);
 
     }
+
     @Test
     @AllureId("24583")
     @Owner("Gordienko")
@@ -440,7 +441,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33029")
+    @AllureId("33019")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
@@ -451,6 +452,15 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes
                 ("REQUEST", "REQUEST", "cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
         AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypesIsDeleted(errorMessage, DELETING_DOCUMENT_OF_SPECIFIED_TYPE.content);
+    }
+
+    @Test
+    @AllureId("33023")
+    @DisplayName("Создать документ заданного типа \"REQUEST\" с спецсимволом")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с спецсимволом")
+    void createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter("!", SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestWithSpecialCharacterIsBeingCreated(errorMessage, ERROR_CALCULATING_SHORT_CODE.content);
     }
 
     @Test
@@ -468,6 +478,15 @@ public class AccessTests {
     }
 
     @Test
+    @AllureId("33024")
+    @DisplayName("Создать документ заданного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с недостающими правами")
+    void createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights("REQUEST", SC_FORBIDDEN);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedRequesTypeIsBeingCreatedWithTheMissingRights(errorMessage, CURRENT_USER_DOES_NOT_HAVE_ACCESS.content);
+    }
+
+    @Test
     @AllureId("33031")
     @Owner("Gordienko")
     @Layer("api")
@@ -479,6 +498,15 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
                 ("NULL","cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_NOT_FOUND);
         AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeWithOneEmptyAnyDocumentTypeCodeFieldIsDeleted(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTES_DELETE.content);
+    }
+
+    @Test
+    @AllureId("33021")
+    @DisplayName("Создать документ заданного типа \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" на неподдерживаемый документ")
+    void createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument("REQ", SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsBeingCreatedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
 
     @Test
@@ -549,6 +577,114 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithTheGetMethod
                 ("REQUEST","ebc47635-3a29-4a6b-b3b5-227a14306016", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatDocumentOfTheSpecifiedRequestTypeWithTheGetMethodIsDeleted(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+    @Test
+    @AllureId("33026")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" с методом GET")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с методом GET")
+    void createDocumentOfTheSpecifiedTypeRequestWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithTheGetMethod("REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+    @Test
+    @AllureId("33019")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что создаётся документ документ заданного типа \"REQUEST\" с двумя типами документа")
+    void createDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithTwoDocumentTypes(errorMessage, INVALID_DOCUMENT_TYPE_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("33022")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" с одним пустым полем \"json\"")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"json\"")
+    void createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldJson() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldJson("REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithOneEmptyJsonField(errorMessage, ERROR_CREATING_DOCUMENT.content);
+    }
+
+    @Test
+    @AllureId("33020")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" со всеми пустыми полями")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" со всеми пустыми полями")
+    void createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("33021")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode("NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+
+    }
+
+    @Test
+    @AllureId("33017")
+    @Comment(issue = "Нельзя создавать документы на проде для access")
+    @OnPreprodAndStageAndLcsOnly
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" c флагом \"false\"")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" c флагом \"false\"")
+    void createDocumentOfTheSpecifiedTypeRequestWithTheFlagFalse() {
+        AccessFolderRequestRoot actualDocumentSend = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithTheFlagFalse("REQUEST", SC_OK);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingCreated(actualDocumentSend,
+                getDocumentValue("ACCESS_CRUD_CODE"), getDocumentValue("ACCESS_CRUD_NAME"));
+        String eventId = actualDocumentSend.getId();
+        AccessFolderRequestRoot documentDelete = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithTheFlagFalse(eventId, "REQUEST", SC_OK);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDelete(documentDelete,
+                getDocumentValue("ACCESS_CRUD_CODE"), getDocumentValue("ACCESS_CRUD_NAME"));
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithTheFlagFalseAgain(eventId, "REQUEST", SC_NOT_FOUND);
+        AccessSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(errorMessage, DELETE_DOCUMENT_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("33018")
+    @Comment(issue = "Нельзя создавать документы на проде для access")
+    @OnPreprodAndStageAndLcsOnly    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" c флагом \"--\"")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" c флагом \"--\"")
+    void createDocumentOfTheSpecifiedTypeRequestWithTheFlagEmpty() {
+        AccessFolderRequestRoot actualDocumentSend = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithTheFlagEmpty("REQUEST", SC_OK);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingCreated(actualDocumentSend,
+                getDocumentValue("ACCESS_CRUD_CODE"), getDocumentValue("ACCESS_CRUD_NAME"));
+        String eventId = actualDocumentSend.getId();
+        AccessFolderRequestRoot documentDelete = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestTheFlagEmpty(eventId, "REQUEST", SC_OK);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDelete(documentDelete,
+                getDocumentValue("ACCESS_CRUD_CODE"), getDocumentValue("ACCESS_CRUD_NAME"));
+        ErknmData errorMessage = AccessSteps.deleteAgainDocumentOfTheSpecifiedTypeRequestTheFlagEmptyAgain(eventId, "REQUEST", SC_NOT_FOUND);
+        AccessSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(errorMessage, DELETE_DOCUMENT_REQUEST.content);
     }
 }
 
