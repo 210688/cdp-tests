@@ -1,7 +1,5 @@
 package api.steps.cdp.access;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.http.Method;
 import io.restassured.response.Response;
 import models.cdp.access.AccessFolderRequestRoot;
@@ -14,14 +12,14 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
-import static authorization.spec.AuthSpec.*;
+import static authorization.spec.AuthSpec.givenAuthUser;
+import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.AccessEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static io.restassured.http.Method.*;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.softAssertions;
 
@@ -490,6 +488,32 @@ public class AccessSteps {
             return response.as(AccessFolderRequestRoot.class);
         });
     }
+
+    public static AccessFolderRequestRoot deleteDocumentOfTheSpecifiedTypeRequestTheFlagEmpty(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"REQUEST\" c флагом \"--\"", () -> {
+            String url = String.format("%s/%s/%s", ACCESS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AccessFolderRequestRoot.class);
+        });
+    }
+
+    public static AccessFolderRequestRoot deleteDocumentOfTheSpecifiedTypeRequestWithTheFlagFalse(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить документ заданного типа \"REQUEST\" c флагом \"false\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=false", ACCESS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AccessFolderRequestRoot.class);
+        });
+    }
     public static void verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDelete(AccessFolderRequestRoot actualDocumentSend, String
             expectedSubscriptionTypeCodeSendCode, String expectedSubscriptionTypeCodeSendName) {
         step("Проверить, что удаляется документ заданного типа \"REQUEST\"", () -> {
@@ -511,6 +535,32 @@ public class AccessSteps {
         });
     }
 
+    public static ErknmData deleteAgainDocumentOfTheSpecifiedTypeRequestTheFlagEmptyAgain(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить повторно документ заданного типа \"REQUEST\" c флагом \"--\"", () -> {
+            String url = String.format("%s/%s/%s", ACCESS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static ErknmData deleteDocumentOfTheSpecifiedTypeRequestWithTheFlagFalseAgain(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Удалить повторно документ заданного типа \"REQUEST\" c флагом \"false\"", () -> {
+            String url = String.format("%s/%s/%s?flagReindex=false", ACCESS_CRUD_DELETE.getUrl(), id, anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что документ действительно удалился для заданного типа \"REQUEST\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -519,6 +569,36 @@ public class AccessSteps {
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static AccessFolderRequestRoot createDocumentOfTheSpecifiedTypeRequestWithTheFlagFalse(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"REQUEST\" c флагом \"false\"", () -> {
+            String url = String.format("%s/%s?flagReindex=false", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AccessFolderRequestRoot.class);
+        });
+    }
+
+    public static AccessFolderRequestRoot createDocumentOfTheSpecifiedTypeRequestWithTheFlagEmpty(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"REQUEST\" c флагом \"--\"", () -> {
+            String url = String.format("%s/%s", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AccessFolderRequestRoot.class);
         });
     }
 }

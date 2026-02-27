@@ -47,7 +47,7 @@ public class UserProfileTests {
 
 
     @Test
-    @Comment("Слетели права на стейдже, в работе")
+    @Comment(description = "Слетели права на стейдже, в работе")
     @AllureId("21154")
     @Owner("Soldatov")
     @Layer("api")
@@ -89,7 +89,7 @@ public class UserProfileTests {
     }
 
     @Test
-    @Comment("Слетели права на стейдже, в работе")
+    @Comment(description = "Слетели права на стейдже, в работе")
     @AllureId("21653")
     @Owner("Soldatov")
     @Layer("api")

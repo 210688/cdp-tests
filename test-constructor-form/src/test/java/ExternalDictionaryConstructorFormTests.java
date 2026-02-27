@@ -1,4 +1,4 @@
-import api.steps.constructor_form.FormRegistry;
+import api.steps.constructorForm2.FormRegistry;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import io.qameta.allure.*;
@@ -13,11 +13,10 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import static api.steps.constructor_form.ObjectApi.createObject;
+import static api.steps.constructorForm2.ObjectApi.createObject;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
-import static helpers.constructorForm.ModelHelper.*;
+import static helpers.constructorForm.ModelHelper.setupTestExternalDictionaryWithCleanup;
 import static helpers.constructorForm.ObjectType.EXTERNAL_DICTIONARY;
-import static io.qameta.allure.Allure.step;
 import static steps.AssertionService.checkDictionaryStructure;
 import static steps.AssertionService.checkMainExternalDictionaryFields;
 import static steps.ConstructorFormSteps.addConnectionAndSaveDictionary;

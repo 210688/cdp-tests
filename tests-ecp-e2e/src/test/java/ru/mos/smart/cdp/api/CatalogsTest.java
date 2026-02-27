@@ -22,7 +22,6 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.*;
-import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.DELETE_DOCUMENT_PUBLISH;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
@@ -51,7 +50,7 @@ public class CatalogsTest {
     }
 
     @Test
-    @Comment("На проде нельзя запускать автоматические процессы")
+    @Comment(description = "На проде нельзя запускать автоматические процессы")
     @AllureId("24792")
     @Owner("Gordienko")
     @Layer("api")
@@ -68,7 +67,7 @@ public class CatalogsTest {
     }
 
     @Test
-    @Comment("На проде нельзя запускать бизнес-процесс")
+    @Comment(description = "На проде нельзя запускать бизнес-процесс")
     @AllureId("24793")
     @Owner("Gordienko")
     @Layer("api")
@@ -86,7 +85,7 @@ public class CatalogsTest {
     }
 
     @Test
-    @Comment("На проде нельзя запускать генерацию csv файлов")
+    @Comment(description = "На проде нельзя запускать генерацию csv файлов")
     @AllureId("24141")
     @Owner("Gordienko")
     @Layer("api")
@@ -107,7 +106,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку каталогов. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку каталогов. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24778")
     @Owner("Gordienko")
     @Layer("api")
@@ -128,7 +127,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку каталогов. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку каталогов. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24689")
     @Owner("Gordienko")
     @Layer("api")
@@ -148,7 +147,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку каталогов. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку каталогов. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24780")
     @Owner("Gordienko")
     @Layer("api")
@@ -164,7 +163,7 @@ public class CatalogsTest {
     }
 
     @Test
-    @Comment("На проде нельзя запускать загрузку каталога из архива")
+    @Comment(description = "На проде нельзя запускать загрузку каталога из архива")
     @AllureId("24775")
     @Owner("Gordienko")
     @Layer("api")
@@ -183,7 +182,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку каталогов. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку каталогов. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24785")
     @Owner("Gordienko")
     @Layer("api")
@@ -203,7 +202,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку данных геометрий. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку данных геометрий. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24786")
     @Owner("Gordienko")
     @Layer("api")
@@ -224,7 +223,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку обо всех каталогах. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку обо всех каталогах. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24806")
     @Owner("Gordienko")
     @Layer("api")
@@ -266,7 +265,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку обо всех справочниках. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку обо всех справочниках. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24783")
     @Owner("Soldatov")
     @Layer("api")
@@ -287,7 +286,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24690")
     @Owner("Soldatov")
     @Layer("api")
@@ -308,7 +307,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24148")
     @Owner("Soldatov")
     @Layer("api")
@@ -329,7 +328,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24779")
     @Owner("Soldatov")
     @Layer("api")
@@ -350,7 +349,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24781")
     @Owner("Soldatov")
     @Layer("api")
@@ -372,7 +371,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24776")
     @Owner("Soldatov")
     @Layer("api")
@@ -394,7 +393,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24777")
     @Owner("Soldatov")
     @Layer("api")
@@ -416,7 +415,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку. Заведены дефекты на отсутствие правильных ответов от сервера")
     @AllureId("24782")
     @Owner("Soldatov")
     @Layer("api")
@@ -437,7 +436,7 @@ public class CatalogsTest {
             "https://itpm.mos.ru/browse/CDP-1532",
             "https://itpm.mos.ru/browse/CDP-1533"
     })
-    @Comment("На проде нельзя запускать загрузку, Заведены дефекты мы не знаем правильный ответ от сервера")
+    @Comment(description = "На проде нельзя запускать загрузку, Заведены дефекты мы не знаем правильный ответ от сервера")
     @AllureId("24805")
     @Owner("Soldatov")
     @Layer("api")
@@ -1161,7 +1160,7 @@ public class CatalogsTest {
     @Test
     @AllureId("24701")
     @OnPreprodAndStageAndLcsOnly
-    @Comment("Нельзя создавать документы на проде для catalogs")
+    @Comment(description = "Нельзя создавать документы на проде для catalogs")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("ehd"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("dicts"), @Tag("mdm"),

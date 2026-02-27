@@ -135,7 +135,7 @@ public class ManagementTests {
 
     @Test
     @OnPreprodAndStageAndLcsOnly
-    @Comment("Нельзя создавать документы на проде для management")
+    @Comment(description = "Нельзя создавать документы на проде для management")
     @AllureId("25360")
     @Owner("Gordienko")
     @Layer("api")
@@ -157,7 +157,7 @@ public class ManagementTests {
 
     @Test
     @OnPreprodAndStageAndLcsOnly
-    @Comment("Нельзя создавать документы на проде для management")
+    @Comment(description = "Нельзя создавать документы на проде для management")
     @AllureId("25354")
     @Owner("Gordienko")
     @Layer("api")

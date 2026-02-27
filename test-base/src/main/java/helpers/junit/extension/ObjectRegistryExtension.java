@@ -1,7 +1,7 @@
 package helpers.junit.extension;
 
-import api.steps.constructor_form.FormRegistry;
-import api.steps.constructor_form.ObjectSteps;
+import api.steps.constructorForm2.FormRegistry;
+import api.steps.constructorForm2.ObjectSteps;
 import io.restassured.response.Response;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

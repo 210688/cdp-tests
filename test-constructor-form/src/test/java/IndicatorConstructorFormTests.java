@@ -1,4 +1,5 @@
-import api.steps.constructor_form.FormRegistry;
+import api.steps.constructorForm2.FormRegistry;
+import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
@@ -11,11 +12,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import api.steps.constructor_form.PivotInstanceSteps;
 
 import java.util.List;
 
-import static api.steps.constructor_form.ObjectApi.createObject;
+import static api.steps.constructorForm2.DictionarySteps.addElement;
+import static api.steps.constructorForm2.ObjectApi.createObject;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.INDICATOR;
@@ -25,7 +26,6 @@ import static steps.AssertionService.verifyVirtualTableAndIndicatorDictionaries;
 import static steps.ConstructorFormSteps.addFillFact;
 import static steps.ConstructorFormSteps.savePivotChanges;
 import static steps.ShablonObjectSteps.createObjectIndicator;
-import static api.steps.constructor_form.DictionarySteps.addElement;
 
 @DeleteObjectFromCreate
 public class IndicatorConstructorFormTests {
