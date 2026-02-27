@@ -521,7 +521,7 @@ public class AccessTests {
     }
 
     @Test
-    @Defect("")
+    @Defect("https://itpm.mos.ru/browse/CDP-2382")
     @AllureId("33045")
     @Owner("Gordienko")
     @Layer("api")

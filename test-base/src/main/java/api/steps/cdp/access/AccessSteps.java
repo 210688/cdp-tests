@@ -696,7 +696,7 @@ public class AccessSteps {
             String requestMessage = readStringFromFile(filePath);
             Response response = givenAuthUser()
                     .body(requestMessage)
-                    .get(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
+                    .put(ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
