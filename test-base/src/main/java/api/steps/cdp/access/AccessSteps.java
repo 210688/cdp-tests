@@ -887,7 +887,7 @@ public class AccessSteps {
     public static void checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithTheGetMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1107,7 +1107,7 @@ public class AccessSteps {
         return step("Удалить документ заданного типа \"REQUEST\" с методом GET", () -> {
             String url = String.format("%s/%s/%s?flagReindex=true", ACCESS_CRUD_DELETE.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
-                    .delete(url)
+                    .get(url)
                     .then()
                     .extract()
                     .response();
@@ -1203,7 +1203,7 @@ public class AccessSteps {
 
     public static void checkThatDocumentOfTheSpecifiedRequestTypeWithTheGetMethodIsDeleted
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с методом GETT" + expectedErrorUserMessage, () -> {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();

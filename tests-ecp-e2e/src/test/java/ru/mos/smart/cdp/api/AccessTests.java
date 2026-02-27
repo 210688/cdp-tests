@@ -534,7 +534,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33044")
+    @AllureId("33031")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
@@ -548,7 +548,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33021")
+    @AllureId("33025")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
@@ -561,7 +561,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33032")
+    @AllureId("33044")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
@@ -575,7 +575,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33046")
+    @AllureId("33032")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
@@ -589,7 +589,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33033")
+    @AllureId("33046")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
@@ -599,11 +599,11 @@ public class AccessTests {
     void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestOnAnUnsupportedDocument() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestOnAnUnsupportedDocument("REQ",
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_NOT_FOUND);
-        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOnAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOnAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
     }
 
     @Test
-    @AllureId("33047")
+    @AllureId("33033")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
@@ -617,7 +617,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33034")
+    @AllureId("33047")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
