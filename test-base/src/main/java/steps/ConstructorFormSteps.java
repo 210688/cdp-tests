@@ -594,7 +594,6 @@ public class ConstructorFormSteps {
         String body = json(DataKey.MODEL_REQUEST);
         return step("Отправить запрос на валидацию схемы", () -> {
             Response response = getConstructorForm2ServiceUser()
-                    //.log().body()
                     .body(body)
                     .post(GET_MODEL_PARAMETRS.getUrl())
                     .then()

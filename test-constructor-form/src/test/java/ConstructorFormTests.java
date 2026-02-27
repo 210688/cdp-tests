@@ -385,8 +385,8 @@ public class ConstructorFormTests {
     @Component("Составные фильтры")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Получение модели")
-    @Description("Проверить получение параметров модели")
+    @DisplayName("Получение параметров модели формы")
+    @Description("Проверить, что параметры модели успешно возвращаются в ответе")
     void getModelParametrsTest() {
         Response response = sendCreateModel(200);
         checkTypedValueParameterRegression(response);

@@ -74,8 +74,8 @@ public class UserInfoTests {
     @Owner("Soldatov")
     @AllureId("20741")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Корректность пользователей Конструктор Форм")
-    @Description("Проверить, что в ответе список не пустой, уникальность id и username, соответствие контракту ExtendedUserDto")
+    @DisplayName("Валидация списка пользователей Конструктора форм")
+    @Description("Проверить, что в ответе список не пустой, уникальность id и username и соответствие модели ExtendedUserDto")
     public void getInfoAllUserFromConstructorFormTest() {
         List<Map<String, Object>> users = getAllUsersListFromConstructorForm();
         verifyUsersResponse(users);
@@ -88,8 +88,8 @@ public class UserInfoTests {
     @Owner("Soldatov")
     @AllureId("32691")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Фильтрация пользователей по ролям")
-    @Description("Проверить, что в ответе корректно возвращается список пользователей с отсутствующей ролью")
+    @DisplayName("Фильтрация пользователей по отсутствующей роли")
+    @Description("Проверить, что фильтр корректно возвращает пользователей с пустым значением роли")
     public void filterUsersNotRoleInConstructorFormTest() {
         String roleName = "NotRole";
         List<Map<String, Object>> users = getUsersForRole(roleName);
