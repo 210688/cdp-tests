@@ -710,8 +710,7 @@ public class AccessTests {
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
     void createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode("NULL", SC_NOT_FOUND);
-        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
-
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDET.content);
     }
 
     @Test
