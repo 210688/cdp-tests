@@ -1,6 +1,6 @@
 package helpers.constructorForm;
 
-import api.steps.constructor_form.FormRegistry;
+import api.steps.constructorForm2.FormRegistry;
 import models.constructorForm.*;
 import models.constructorForm.attributes.Attribute;
 import models.dictionary.DictionaryModel;
@@ -9,7 +9,7 @@ import models.dictionary.Element;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static api.steps.constructor_form.ObjectApi.createObject;
+import static api.steps.constructorForm2.ObjectApi.createObject;
 import static steps.ShablonObjectSteps.*;
 
 /**

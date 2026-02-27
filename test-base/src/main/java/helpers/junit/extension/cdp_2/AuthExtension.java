@@ -5,7 +5,6 @@ import helpers.filter.cdp_2.AuthFilter;
 import helpers.junit.annotations.cdp_2.AuthorizedAs;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.restassured.RestAssured;
-import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 

@@ -6,7 +6,10 @@ import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
@@ -24,7 +27,7 @@ public class ElkTests {
     @Test
     @AllureId("21318")
     @Defect({"https://itpm.mos.ru/browse/CDP-1476"})
-    @Comment("Не работает на stage и preprod, заведен дефект")
+    @Comment(description = "Не работает на stage и preprod, заведен дефект")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("elk"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod"), @Tag("platform"),

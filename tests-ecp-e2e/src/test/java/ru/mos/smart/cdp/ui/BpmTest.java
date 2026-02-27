@@ -23,7 +23,7 @@ import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 public class BpmTest extends CdpTestBase {
 
     @Test
-    @Comment("Создание БП запрещено на продуктивной среде, дроны отключены на всех площадках по поручению ДИТ")
+    @Comment(description = "Создание БП запрещено на продуктивной среде, дроны отключены на всех площадках по поручению ДИТ")
     @AllureId("21193")
     @Owner("Gordienko")
     @Layer("ui")

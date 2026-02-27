@@ -14,7 +14,7 @@ import pages.cdp.*;
 import pages.eventmanager.EventmanagerPage;
 import pages.feedback.FeedbackPage;
 
-import static helpers.DriverSelenoidConfig.configureSelenide;
+import static helpers.DriverSelenoidConfig.configureSelenoid;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
 
 @ExtendWith(CustomListener.class)
@@ -50,7 +50,7 @@ public class CdpTestBase {
             LOG.info("║       ИНИЦИАЛИЗАЦИЯ ТЕСТОВОГО ОКРУЖЕНИЯ       ║");
             LOG.info("╚════════════════════════════════════════════════╝");
 
-            configureSelenide();
+            configureSelenoid();
             isConfigured = true;
 
             LOG.info("┌────────────────────────────────────────────────┐");

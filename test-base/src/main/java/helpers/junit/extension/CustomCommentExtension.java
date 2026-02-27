@@ -30,11 +30,31 @@ public class CustomCommentExtension implements TestWatcher {
             Optional<Comment> annotation = context.getElement()
                     .flatMap(element -> Optional.ofNullable(element.getAnnotation(Comment.class)));
 
-            annotation.ifPresent(comment ->
-                    addAttachment("Комментарий к тесту", comment.value())
+            annotation.ifPresent(comment -> {
+                        String text = String.format(
+                                "Описание: %s%nСсылка: %s",
+                                comment.description(),
+                                comment.issue()
+                        );
+
+                        addAttachment("Комментарий к тесту", text);
+                    }
             );
         } catch (Exception e) {
             System.err.println("Ошибка при обработке аннотации @Comment: " + e.getMessage());
         }
     }
+
+/*    private void customComment(ExtensionContext context) {
+        try {
+            Optional<Comment> annotation = context.getElement()
+                    .flatMap(element -> Optional.ofNullable(element.getAnnotation(Comment.class)));
+
+            annotation.ifPresent(comment ->
+                    addAttachment("Комментарий к тесту", comment.description())
+            );
+        } catch (Exception e) {
+            System.err.println("Ошибка при обработке аннотации @Comment: " + e.getMessage());
+        }
+    }*/
 }

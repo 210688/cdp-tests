@@ -5,7 +5,10 @@ import com.github.javafaker.Faker;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import models.cdp.dicts.DictionaryData;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 import utils.testBase.CdpTestBase;
 
 import java.time.Instant;
@@ -15,7 +18,8 @@ import static com.codeborne.selenide.Configuration.fileDownload;
 import static data.enums.Dicts.*;
 import static data.enums.Sidebar.REFERENCE_BOOKS;
 import static data.enums.Sidebar.SETTINGS;
-import static utils.DataUtils.*;
+import static utils.DataUtils.LOCALE_RU;
+import static utils.DataUtils.generateRandomFullName;
 import static utils.ErrorMessage.*;
 import static utils.RandomUtils.getRandomStringText;
 
@@ -109,7 +113,7 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
-    @Comment("Создание любых документов, справочников запрещено на продуктивной среде")
+    @Comment(description = "Создание любых документов, справочников запрещено на продуктивной среде")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("19922")
     @Owner("Soldatov")

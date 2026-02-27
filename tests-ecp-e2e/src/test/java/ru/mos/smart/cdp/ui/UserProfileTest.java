@@ -55,7 +55,7 @@ public class UserProfileTest extends CdpTestBase {
 
     @Test
     @AllureId("19946")
-    @Comment("Посмотреть в сторону апи, не стабильный тест")
+    @Comment(description = "Посмотреть в сторону апи, не стабильный тест")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(58)
@@ -203,7 +203,7 @@ public class UserProfileTest extends CdpTestBase {
 
     @Test
     @Defect({"https://itpm.mos.ru/browse/CDP-1437"})
-    @Comment("На проде нельзя создавать бп")
+    @Comment(description = "На проде нельзя создавать бп")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("21518")
     @Owner("Gordienko")
@@ -329,7 +329,7 @@ public class UserProfileTest extends CdpTestBase {
     }
 
     @Test
-    @Comment("Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
+    @Comment(description = "Долгая загрузка страницы пользователя на продуктивной среде, не хватает 3 минут")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("21521")
     @Owner("Gordienko")
@@ -409,6 +409,7 @@ public class UserProfileTest extends CdpTestBase {
 
     @Test
     @Defect({"https://itpm.mos.ru/browse/CDP-1473"})
+    @Comment(description = "Поиск не работает")
     @AllureId("20195")
     @Owner("Kozlov")
     @Layer("ui")
@@ -427,4 +428,24 @@ public class UserProfileTest extends CdpTestBase {
                 .clickOnTheFindButton()
                 .checkTheGrantingAccessRightsByRequestIsDisplayed();
     }
+
+    @Test
+    @Owner("Soldatov")
+    @Layer("ui")
+    @UserParameter(70)
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"),
+            @Tag("platform")})
+    @DisplayName("Открыть схему бизнес-процесса \"Предоставление прав доступа по заявке\"")
+    @Description("Проверить, что открывается схема бизнес-процесса \"Предоставление прав доступа по заявке\" через расширенный поиск")
+    void searchTheBusinessProcessDiagramProvidingAccessRightsUponRequest() {
+        sidebarPage
+                .clickSidebarMenu(SETTINGS)
+                .goToSubMenu(SETTINGS, BUSINESS_PROCESS_CONFIGURATION);
+        userPage
+                .checkTheRegistryDownloadPage()
+                .inTheSearchFieldEnterTheNameGrantingAccessRightsByRequestByName()
+                .clickOnTheAdvancedSearchButton()
+                .checkTheGrantingAccessRightsByRequestIsDisplayed();
+    }
+
 }

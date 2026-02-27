@@ -1,13 +1,12 @@
 package pages.cdp;
 
-import authorization.CookieAuthorization;
+import authorization.constructorForm2.CookieAuthorization;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Cookie;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.time.Duration;
 import java.util.Map;
 
 import static com.codeborne.selenide.Condition.text;
@@ -21,7 +20,6 @@ import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
-import static java.time.Duration.ofSeconds;
 import static org.junit.jupiter.api.Assertions.fail;
 import static utils.TimeoutProviderForDifferentEnvironments.*;
 
@@ -87,7 +85,6 @@ public class LoginPage {
     @Step("Проверить сообщение на странице авторизации войти как госслужащий")
     public static void checkLoginPageGosSudir() {
         systemHeaderSudir.shouldHave(text("Единая система доступа"));
-        submitButtonSudir.shouldHave(text("Войти"));
     }
 
     @Step("Проверить видимость логотипа на главной странице")

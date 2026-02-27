@@ -1,13 +1,13 @@
 package helpers.filter.cdp_2;
 
-import authorization.cdp_2.TokenProvider;
+import authorization.constructorForm2.TokenProvider;
 import io.restassured.filter.Filter;
 import io.restassured.filter.FilterContext;
 import io.restassured.response.Response;
 import io.restassured.specification.FilterableRequestSpecification;
 import io.restassured.specification.FilterableResponseSpecification;
 
-import static authorization.cdp_2.TokenProvider.getTokenForServiceUser;
+import static authorization.constructorForm2.TokenProvider.getConstructorForm2ServiceUser;
 
 public class AuthFilter implements Filter {
 
@@ -29,15 +29,13 @@ public class AuthFilter implements Filter {
             return ctx.next(req, res);
         }
 
-        // перезаписываем Authorization
-        req.header(AUTH_HEADER, getTokenForServiceUser(userId));
+        req.header(AUTH_HEADER, getConstructorForm2ServiceUser(userId));
         Response response = ctx.next(req, res);
 
-        // 401 -> сбрасываем access -> повторяем 1 раз
         if (response.statusCode() == 401) {
             TokenProvider.invalidateAccess(userId);
 
-            req.header(AUTH_HEADER, getTokenForServiceUser(userId));
+            req.header(AUTH_HEADER, getConstructorForm2ServiceUser(userId));
             response = ctx.next(req, res);
         }
 
