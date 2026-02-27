@@ -12,8 +12,10 @@ import static api.steps.constructorForm2.ObjectApi.createObject;
 import static steps.ShablonObjectSteps.*;
 
 /**
- * Вспомогательный класс для создания тестовых форм в конструкторе форм с различными настройками.
- * Реализован через Builder, чтобы не плодить overload-методы.
+ * Вспомогательный класс для создания тестовых форм/объектов (словари, внешние словари, отчеты, показатели)
+ * в конструкторе форм с различными настройками.
+ * Builder-подход: вместо множества перегруженных-методов — читаемая цепочка вызовов.
+ * !!! Важно: registry.register(...) вызывается ТОЛЬКО после успешного создания модели, чтобы в cleanup не попадали "полу созданные" объекты.
  */
 public final class ModelHelperNew {
 
@@ -37,7 +39,7 @@ public final class ModelHelperNew {
     );
 
     // =========================================================================
-    // ENTRY POINTS (Builder API)
+    // ENTRY
     // =========================================================================
 
     public static DictionaryBuilder dictionary(ObjectType objectType) {
@@ -63,11 +65,11 @@ public final class ModelHelperNew {
     public static final class DictionaryBuilder {
         private final ObjectType objectType;
 
-        private FormRegistry registry;                  // если задан — register для очистки
-        private List<TestElementData> elementsData;     // null -> default
-        private List<String> attributes;                // null -> default
-        private String dictionaryName;                  // null -> имя из dto
-        private Attribute[] additionalAttributes;       // null -> пусто
+        private FormRegistry registry;
+        private List<TestElementData> elementsData;
+        private List<String> attributes;
+        private String dictionaryName;
+        private Attribute[] additionalAttributes;
         private int timeout = 200;
 
         private DictionaryBuilder(ObjectType objectType) {
@@ -141,14 +143,16 @@ public final class ModelHelperNew {
             SuccessObjectDto dto = createObject(objectType);
             int dictionaryId = dto.getId();
 
-            if (registry != null) {
-                registry.register(dictionaryId);
-            }
-
             String code = dto.getCode();
             String name = (dictionaryName != null) ? dictionaryName : dto.getName();
 
+            // Создаем модель важно: если упадет — не регистрируем id в cleanup
             createModelDictionaryAttributes(String.valueOf(dictionaryId), code, name, timeout, finalAdditionalAttrs);
+
+            // Регистрируем только после успешного создания модели
+            if (registry != null) {
+                registry.register(dictionaryId);
+            }
 
             List<Element> elements = finalElements.stream()
                     .map(TestElementData::toElement)
@@ -169,6 +173,7 @@ public final class ModelHelperNew {
             this.objectType = requireNonNull(objectType, "objectType");
         }
 
+        /** Зарегистрировать созданный объект в FormRegistry (для последующей очистки) */
         public ExternalDictionaryBuilder registerIn(FormRegistry formRegistry) {
             this.registry = requireNonNull(formRegistry, "formRegistry");
             return this;
@@ -184,12 +189,14 @@ public final class ModelHelperNew {
             SuccessObjectDto dto = createObject(objectType);
             int dictionaryId = dto.getId();
 
+            // Создаем внешний словарь
+            createExternalDictionary(String.valueOf(dictionaryId), timeout);
+
+            // Регистрируем только после успешного создания
             if (registry != null) {
                 registry.register(dictionaryId);
             }
 
-            // твой существующий шаг
-            createExternalDictionary(String.valueOf(dictionaryId), timeout);
             return new ExternalDictionarySetupResult(dictionaryId);
         }
     }
@@ -205,6 +212,7 @@ public final class ModelHelperNew {
             this.reportType = requireNonNull(reportType, "reportType");
         }
 
+        /** Зарегистрировать созданный объект в FormRegistry (для последующей очистки) */
         public ReportBuilder registerIn(FormRegistry formRegistry) {
             this.registry = requireNonNull(formRegistry, "formRegistry");
             return this;
@@ -230,15 +238,17 @@ public final class ModelHelperNew {
 
             SuccessObjectDto dto = createObject(reportType);
             int reportId = dto.getId();
+            String code = dto.getCode();
 
+            // Создаем модель отчета важно: если упадет — не регистрируем id в cleanup
+            createModelReport(String.valueOf(reportId), code, dictionaryId, timeout);
+
+            // Регистрируем только после успешного создания модели
             if (registry != null) {
                 registry.register(reportId);
             }
 
-            // твой существующий шаг
-            createModelReport(String.valueOf(reportId), dto.getCode(), dictionaryId, timeout);
-
-            return new ReportSetupResult(reportId, dto.getCode());
+            return new ReportSetupResult(reportId, code);
         }
     }
 
@@ -251,17 +261,21 @@ public final class ModelHelperNew {
             this.indicatorType = requireNonNull(indicatorType, "indicatorType");
         }
 
+        /** Зарегистрировать созданный объект в FormRegistry (для последующей очистки) */
         public IndicatorBuilder registerIn(FormRegistry formRegistry) {
             this.registry = requireNonNull(formRegistry, "formRegistry");
             return this;
         }
 
-        /** Возвращаю dto, чтобы можно было использовать id/code при необходимости */
+        /** Возвращаем dto, чтобы можно было использовать id/code при необходимости */
         public SuccessObjectDto create() {
             SuccessObjectDto dto = createObject(indicatorType);
+
+            // Тут нет второго шага модели, поэтому можно регистрировать сразу
             if (registry != null) {
                 registry.register(dto.getId());
             }
+
             return dto;
         }
     }

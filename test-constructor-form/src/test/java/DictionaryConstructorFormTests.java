@@ -21,17 +21,19 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static api.steps.constructorForm2.ObjectApi.createObject;
-import static api.steps.constructorForm2.dictionary.DictionaryAssertions.checkAttributes;
+import static api.steps.constructorForm2.dictionary.DictionaryAssertions.checkAttributesAddedToDictionary;
 import static api.steps.constructorForm2.dictionary.DictionaryAssertions.checkDefaultDictionaryStructureRegression;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.getDictionaryStructure;
+import static data.enums.constructorForm2.DataKey.DICTIONARY_ID;
+import static helpers.constructorForm.DataValueProviderConstructorForm2.intValue;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ModelHelperNew.dictionary;
 import static helpers.constructorForm.ObjectType.*;
 import static steps.AssertionService.checkObjectsExistWithNames;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.saveModelForm;
-import static utils.constructorFormUtils.AttributeUtils.BOOLEAN;
-import static utils.constructorFormUtils.AttributeUtils.FILE;
+import static utils.constructorFormUtils.AttributeFixtures.*;
+
 
 @DeleteObjectFromCreate
 @ServiceUser
@@ -116,7 +118,7 @@ public class DictionaryConstructorFormTests {
     @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений/Добавление атрибута")
-    @AllureId("31829")
+    @AllureId("32688")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -124,19 +126,49 @@ public class DictionaryConstructorFormTests {
     @Description("Проверить, что атрибуты 'FILE' и 'BOOLEAN' добавлены в тестовый справочник")
     void addFileAndBulletAttributes(FormRegistry formRegistry) {
         FormSetupResult result = dictionary(DICTIONARY)
-                //.registerIn(formRegistry)
+                .registerIn(formRegistry)
                 .withDefaultElements()
                 .withAttributes(DEFAULT_ATTRIBUTES)
-                .withAdditionalAttributes(FILE, BOOLEAN)
+                .withAdditionalAttributes(file(), bool())
                 .create();
         int dictionaryId = result.getDictionaryId();
         Response response = getStructurDictionary(dictionaryId, 200);
-        checkAttributes(response, List.of(
-                new ExpectedAttribute("FILE", 20, "Файл"),
-                new ExpectedAttribute("BOOLEAN", 21, "Логический флаг")
-        ));
+        checkAttributesAddedToDictionary(
+                response,
+                dictionaryId,
+                List.of(
+                        new ExpectedAttribute("FILE", 20, "Файл", "FileLink", "Custom"),
+                        new ExpectedAttribute("BOOLEAN", 21, "Логический флаг", "Boolean", "Custom")
+                )
+        );
     }
 
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("История изменений/Добавление атрибута")
+    @AllureId("32690")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавить атрибут 'Автор добавленных данных' в тестовый справочник")
+    @Description("Проверить, что атрибут 'Автор добавленных данных' добавлен в тестовый справочник")
+    void addAttributeAuthorInDictionary(FormRegistry formRegistry) {
+        FormSetupResult result = dictionary(DICTIONARY)
+                .registerIn(formRegistry)
+                .withDefaultElements()
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .withAdditionalAttributes(author())
+                .create();
+        int dictionaryId = result.getDictionaryId();
+        Response response = getStructurDictionary(dictionaryId, 200);
+        checkAttributesAddedToDictionary(response, dictionaryId,
+                List.of(
+                        new ExpectedAttribute("AUTHOR", 22, "Автор элемента", "String", "Author")
+                )
+        );
+    }
 
     @Test
     @Epic("SMART")
@@ -150,9 +182,10 @@ public class DictionaryConstructorFormTests {
     @DisplayName("Получение справочника")
     @Description("Проверить, что в ответе получаем структуру справочника после создания")
     void getDictionaryInstanceByRequest() {
+        int dictionaryId = intValue(DICTIONARY_ID);
         DictionaryRequest request =
                 DictionaryRequest.builder()
-                        .dictionaryId(7955)
+                        .dictionaryId(dictionaryId)
                         .limit(1001)
                         .attributesOptions(
                                 AttributesOptions.builder()
@@ -162,7 +195,7 @@ public class DictionaryConstructorFormTests {
                         .build();
 
         Response response = getDictionaryStructure(request, 200);
-        checkDefaultDictionaryStructureRegression(response, 7955);
+        checkDefaultDictionaryStructureRegression(response, dictionaryId);
     }
 }
 

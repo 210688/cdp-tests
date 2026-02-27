@@ -36,7 +36,6 @@ public class UserInfoSteps {
             Response response = getConstructorForm2ServiceUser()
                     .get(GET_ALL_USERS.getUrl())
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), 200);

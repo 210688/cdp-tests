@@ -8,10 +8,10 @@ import org.assertj.core.api.SoftAssertions;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import static io.qameta.allure.Allure.step;
-import static utils.SoftAssertUtils.assertAll;
-import static utils.SoftAssertUtils.softAssertions;
 
 public class DictionaryAssertions {
 
@@ -71,35 +71,73 @@ public class DictionaryAssertions {
         });
     }
 
-    public static void checkAttributes(Response response, List<ExpectedAttribute> expectedAttributes) {
-        JsonPath jp = response.getBody().jsonPath();
+    public static void checkAttributesAddedToDictionary(Response response,
+                                                        int dictionaryId,
+                                                        List<ExpectedAttribute> expectedAttributes) {
 
-        step("Проверить, что атрибуты добавлены в тестовый справочник", () -> {
+        step(String.format(
+                "Проверить добавление %d атрибутов в справочник dictionaryId=%d",
+                expectedAttributes.size(),
+                dictionaryId
+        ), () -> {
+
+            JsonPath jp = response.getBody().jsonPath();
+            List<Map<String, Object>> attrs = jp.getList("attributes");
+
+            SoftAssertions softly = new SoftAssertions();
+
+            softly.assertThat(attrs)
+                    .as("Поле attributes должно присутствовать")
+                    .isNotNull();
+
+            if (attrs == null) {
+                softly.assertAll();
+                return;
+            }
+
+            Map<String, Map<String, Object>> byCode = attrs.stream()
+                    .filter(a -> a.get("code") != null)
+                    .collect(Collectors.toMap(
+                            a -> String.valueOf(a.get("code")),
+                            Function.identity(),
+                            (a, b) -> a
+                    ));
+
             for (ExpectedAttribute expected : expectedAttributes) {
 
-                String foundPath = "attributes.find { it.code == '" + expected.code() + "' }";
-                Map<String, Object> attr = jp.getMap(foundPath);
+                step("Проверка атрибута " + expected.code(), () -> {
 
-                softAssertions().assertThat(attr)
-                        .as("Атрибут с code=" + expected.code() + " должен существовать")
-                        .isNotNull();
+                    Map<String, Object> actual = byCode.get(expected.code());
 
-                if (attr != null) {
-                    softAssertions().assertThat(((Number) attr.get("id")).intValue())
-                            .as("id атрибута " + expected.code())
+                    softly.assertThat(actual)
+                            .as("Атрибут должен существовать")
+                            .isNotNull();
+
+                    if (actual == null) return;
+
+                    softly.assertThat(((Number) actual.get("id")).intValue())
+                            .as("id")
                             .isEqualTo(expected.id());
 
-                    softAssertions().assertThat((String) attr.get("name"))
-                            .as("name атрибута " + expected.code())
+                    softly.assertThat(actual.get("name"))
+                            .as("name")
                             .isEqualTo(expected.name());
 
-                    softAssertions().assertThat((String) attr.get("code"))
-                            .as("code атрибута " + expected.code())
+                    softly.assertThat(actual.get("code"))
+                            .as("code")
                             .isEqualTo(expected.code());
-                }
-            }
-        });
 
-        assertAll();
+                    softly.assertThat(actual.get("dataType"))
+                            .as("dataType")
+                            .isEqualTo(expected.dataType());
+
+                    softly.assertThat(actual.get("type"))
+                            .as("type")
+                            .isEqualTo(expected.type());
+                });
+            }
+
+            softly.assertAll();
+        });
     }
 }

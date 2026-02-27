@@ -16,8 +16,11 @@ public class DataValueProviderConstructorForm2 {
     private static final EnumMap<DataKey, String> PROD_VALUES = new EnumMap<>(DataKey.class);
 
     static {
-        PREPROD_VALUES.put(DataKey.USER_ROLES, "filesForTests/constructor_form/constructorForm2/preprod/modelRequest.json");
-        PROD_VALUES.put(DataKey.USER_ROLES, "filesForTests/userForRoles/prod/userRoles.json");
+        PREPROD_VALUES.put(DataKey.MODEL_REQUEST, "filesForTests/constructor_form/constructorForm2/preprod/modelRequest.json");
+        PREPROD_VALUES.put(DataKey.DICTIONARY_ID, "7955");
+
+        PROD_VALUES.put(DataKey.MODEL_REQUEST, "filesForTests/constructor_form/constructorForm2/prod/modelRequest.json");
+        PROD_VALUES.put(DataKey.DICTIONARY_ID, "4055");
 
         validateCoverage(Environment.PREPROD_CDP2, PREPROD_VALUES);
         validateCoverage(Environment.PROD_CDP2, PROD_VALUES);
@@ -31,20 +34,41 @@ public class DataValueProviderConstructorForm2 {
             Environment.PROD_CDP2, PROD_VALUES
     );
 
+    /**
+     * Возвращаем содержимое json/resource по ключу, где значение в map — путь (String).
+     */
     public static String json(DataKey key) {
         Environment env = getCurrentEnvironment();
-
         EnumMap<DataKey, String> values = ENV_VALUES.get(env);
         if (values == null) {
             throw new IllegalStateException("Поддерживаются только PREPROD_CDP2 и PROD_CDP2. Текущее: " + env);
         }
-
         String path = values.get(key);
         if (path == null) {
             throw new IllegalStateException("Не задан путь для ключа " + key + " в окружении " + env);
         }
 
         return Resources.read(path);
+    }
+
+    public static int intValue(DataKey key) {
+        Environment env = getCurrentEnvironment();
+        EnumMap<DataKey, String> values = ENV_VALUES.get(env);
+        if (values == null) {
+            throw new IllegalStateException("Поддерживаются только PR и PRO. Текущее: " + env);
+        }
+
+        String v = values.get(key);
+        if (v == null) {
+            throw new IllegalStateException("Не задано значение для ключа " + key + " в окружении " + env);
+        }
+
+        try {
+            return Integer.parseInt(v);
+        } catch (NumberFormatException e) {
+            throw new IllegalStateException("Для ключа " + key + " ожидалось число, но лежит: '" + v
+                    + "' (env=" + env + ")", e);
+        }
     }
 
     private static void validateCoverage(Environment env, EnumMap<DataKey, String> values) {
@@ -57,9 +81,15 @@ public class DataValueProviderConstructorForm2 {
 
     private static void validateAllFilesExist(Environment env, EnumMap<DataKey, String> values) {
         for (Map.Entry<DataKey, String> e : values.entrySet()) {
-            if (!Resources.exists(e.getValue())) {
-                throw new IllegalStateException("Файл не найден в resources для " + env + ", key=" + e.getKey()
-                        + ", path=" + e.getValue());
+            String value = e.getValue();
+            if (value == null) continue;
+
+            //Проверяем только если файл содержит расширение json-файлы
+            if (value.endsWith(".json")) {
+                if (!Resources.exists(value)) {
+                    throw new IllegalStateException("Файл не найден в resources для " + env
+                            + ", key=" + e.getKey() + ", path=" + value);
+                }
             }
         }
     }

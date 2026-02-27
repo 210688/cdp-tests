@@ -40,8 +40,7 @@ public class DictionarySteps {
     public static void addElement(int dictionaryId, DictionaryModel body, int expectedStatus) {
         step(format("Добавить элементы в справочник %d", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
-
-            Response response = givenServiceUserCdpV2()
+            Response response = getConstructorForm2ServiceUser()
                     .body(body)
                     .post(url)
                     .then()
@@ -55,8 +54,7 @@ public class DictionarySteps {
     public static DictionaryModel getElements(int dictionaryId, int expectedStatus) {
         return step(format("Получить элементы справочника %d", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
-
-            Response response = givenServiceUserCdpV2()
+            Response response = getConstructorForm2ServiceUser()
                     .get(url)
                     .then()
                     .extract()
@@ -109,7 +107,6 @@ public class DictionarySteps {
                     .body(request)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedStatus);

@@ -59,7 +59,6 @@ public class ConstructorFormSteps {
     }
 
 
-
     public static UserInfo userInfo() {
         return step("Получить данные о пользователе", () -> {
             Response response = getConstructorForm2ServiceUser()
@@ -288,10 +287,8 @@ public class ConstructorFormSteps {
         return step("Получить структуру справочника", () -> {
             String url = GET_DICTIONARY_STRUCTUREE.getUrlWithParams(dictionaryId);
             Response response = getConstructorForm2ServiceUser()
-                    .log().all()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
@@ -322,7 +319,6 @@ public class ConstructorFormSteps {
             return response;
         });
     }
-
 
 
     public static Response addFillFact(List<ColumnData> payload, String indicatorId, int httpStatusCode) {
@@ -542,7 +538,7 @@ public class ConstructorFormSteps {
     public static Response createUpdate(ObjectFormResponse objectFormResponse, int httpStatusCode) {
         return step("Создать файл обновления", () -> {
             String url = CREATE_UPDATES.getUrl();
-            Response response = givenServiceUserCdpV2()
+            Response response = getConstructorForm2ServiceUser()
                     .body(objectFormResponse)
                     .post(url)
                     .then()
@@ -595,9 +591,10 @@ public class ConstructorFormSteps {
     }
 
     public static Response sendCreateModel(int expectedHttpStatusCode) {
-        String body = json(DataKey.USER_ROLES);
-       return step("Отправить запрос на валидацию схемы", () -> {
+        String body = json(DataKey.MODEL_REQUEST);
+        return step("Отправить запрос на валидацию схемы", () -> {
             Response response = getConstructorForm2ServiceUser()
+                    //.log().body()
                     .body(body)
                     .post(GET_MODEL_PARAMETRS.getUrl())
                     .then()
@@ -629,7 +626,6 @@ public class ConstructorFormSteps {
             softly.assertAll();
         });
     }
-
 
 
     public SuccessObjectDto createExternalDictionary(SuccessObjectDto externalDictionaryData) {

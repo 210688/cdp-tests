@@ -33,7 +33,7 @@ import static steps.FileStorageValidator.loadFileInDictionaryCell;
 import static steps.FileStorageValidator.validateUploadResponse;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
-import static utils.constructorFormUtils.AttributeUtils.FILE;
+import static utils.constructorFormUtils.AttributeFixtures.file;
 
 @DeleteObjectFromCreate
 public class DownloadLoadFilesFromDictionaryTests {
@@ -62,7 +62,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 DICTIONARY,
                 testData,
                 DEFAULT_ATTRIBUTES,
-                FILE);
+                file());
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -112,7 +112,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 DICTIONARY,
                 testData,
                 DEFAULT_ATTRIBUTES,
-                FILE);
+                file());
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -163,7 +163,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 DICTIONARY,
                 testData,
                 DEFAULT_ATTRIBUTES,
-                FILE);
+                file());
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 

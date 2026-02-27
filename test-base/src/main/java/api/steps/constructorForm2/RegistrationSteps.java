@@ -18,7 +18,6 @@ public class RegistrationSteps {
 
             Response response = getConstructorForm2ServiceUser()
                     .body(userDto)
-                    .log().body()
                     .put(url)
                     .then()
                     .extract()

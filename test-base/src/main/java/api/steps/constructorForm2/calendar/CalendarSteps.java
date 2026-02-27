@@ -18,7 +18,6 @@ public class CalendarSteps {
 
             Response response = getConstructorForm2ServiceUser()
                     .body(userDto)
-                    .log().body()
                     .put(url)
                     .then()
                     .extract()

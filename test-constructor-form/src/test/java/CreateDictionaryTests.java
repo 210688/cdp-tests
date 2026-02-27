@@ -1,6 +1,7 @@
 import api.steps.constructorForm2.FormRegistry;
 import helpers.constructorForm.DataFactory;
 import helpers.junit.annotations.*;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.ErrorResponseDto;
@@ -23,7 +24,7 @@ import static api.steps.constructorForm2.DictionaryAsserts.*;
 import static api.steps.constructorForm2.DictionaryRowsSteps.deleteRowsByPivot;
 import static api.steps.constructorForm2.ObjectApi.createObject;
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
-import static api.steps.constructorForm2.dictionary.DictionaryAssertions.checkAttributes;
+import static api.steps.constructorForm2.dictionary.DictionaryAssertions.checkAttributesAddedToDictionary;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.*;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithCleanup;
@@ -39,6 +40,8 @@ import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
 import static utils.RandomUtils.generateEnglishStringMixed;
 
+
+@ServiceUser
 @DeleteObjectFromCreate
 public class CreateDictionaryTests {
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
@@ -243,10 +246,19 @@ public class CreateDictionaryTests {
         formRegistry.register(dictionaryId);
         String code = dto.getCode();
         Response response = createModelDictionaryFromAttribute(String.valueOf(dictionaryId), code, 200);
-        checkAttributes(response, List.of(
-                new ExpectedAttribute("FILE", 20, "Файл"),
-                new ExpectedAttribute("BOOLEAN", 21, "Логический флаг")
-        ));
+        checkAttributesAddedToDictionary(response, dictionaryId,
+                List.of(
+                        new ExpectedAttribute("AUTHOR", 20, "Файл", "FileLink", "Custom")
+                )
+        );
+        checkAttributesAddedToDictionary(
+                response,
+                dictionaryId,
+                List.of(
+                        new ExpectedAttribute("FILE", 20, "Файл", "FileLink", "Custom"),
+                        new ExpectedAttribute("BOOLEAN", 21, "Логический флаг", "Boolean", "Custom")
+                )
+        );
     }
 
     @Test
@@ -288,8 +300,8 @@ public class CreateDictionaryTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создать файл обновления")
-    @Description("Проверить, что создается корректный файл обновления без данных")
+    @DisplayName("Создание файла обновления без содержимого")
+    @Description("Проверить, что файл обновления создается корректно и не содержит элементов")
     void checkCreateUpdateNotData(FormRegistry formRegistry) {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
         FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);

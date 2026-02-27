@@ -7,7 +7,6 @@ import models.constructorForm.SuccessObjectDto;
 import java.util.List;
 
 import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -50,7 +49,7 @@ public abstract class BaseSteps {
 
 
     public static Response deleteObjects(List<Integer> objectIds) {
-        return givenServiceUserCdpV2()
+        return getConstructorForm2ServiceUser()
                 .body(objectIds)
                 .delete(DELETE_OBJECTS_ENDPOINT.getUrl())
                 .then()
