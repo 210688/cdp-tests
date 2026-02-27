@@ -505,7 +505,7 @@ public class AccessTests {
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" со всеми пустыми полями")
     void deleteDocumentOfTheSpecifiedTypeRequestWithAllEmptyFields() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithAllEmptyFields
-                ("NULL","NULL", SC_NOT_FOUND);
+                ("NULL", "NULL", SC_NOT_FOUND);
         AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeIsDeletedWithAllEmptyFields(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTES_DELETE.content);
     }
 
@@ -546,7 +546,7 @@ public class AccessTests {
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
     void deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
-                ("NULL","cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_NOT_FOUND);
+                ("NULL", "cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_NOT_FOUND);
         AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeWithOneEmptyAnyDocumentTypeCodeFieldIsDeleted(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTES_DELETE.content);
     }
 
@@ -576,17 +576,18 @@ public class AccessTests {
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_BAD_REQUEST);
         AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnySpecialCharacter(errorMessage, INVALID_DOCUMET_TYPE_SHORT_CODE.content);
     }
-        @Test
-        @AllureId("33032")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
-                @Tag("platform"), @Tag("prod")})
+
+    @Test
+    @AllureId("33032")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
     @DisplayName("Удалить документ заданного типа \"REQUEST\" с одним пустым полем \"id\"")
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с одним пустым полем \"id\"")
     void deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdField() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdField
-                ("REQUEST","NULL", SC_NOT_FOUND);
+                ("REQUEST", "NULL", SC_NOT_FOUND);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdFieldIsDeleted(errorMessage, DELETE_DOCUMENT_ACCESS.content);
     }
 
@@ -600,7 +601,7 @@ public class AccessTests {
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с спецсимволом")
     void deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter
-                ("!","cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
+                ("!", "cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
         AccessSteps.checkThatTheDocumentBeingDeletedIsOfTheSpecifiedRequestTypeWithSpecialCharacter(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE.content);
     }
 
@@ -614,7 +615,7 @@ public class AccessTests {
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с недостающими правами")
     void deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions
-                ("REQUEST",getDocumentValue("ACCESS_DELETE_ID"), SC_FORBIDDEN);
+                ("REQUEST", getDocumentValue("ACCESS_DELETE_ID"), SC_FORBIDDEN);
         AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeWithMissingRightsIsBeingDeleted(errorMessage, CURRENT_USER_DOES_NOT_HAVE_DELETE_ACCESS.content);
     }
 
@@ -628,7 +629,7 @@ public class AccessTests {
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" на неподдерживаемый документ")
     void deleteDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions
-                ("REQ","ebc47635-3a29-4a6b-b3b5-227a14306016", SC_NOT_FOUND);
+                ("REQ", "ebc47635-3a29-4a6b-b3b5-227a14306016", SC_NOT_FOUND);
         AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDeletedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_DELETE_SUPPORTES.content);
     }
 
@@ -642,9 +643,10 @@ public class AccessTests {
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с методом GET")
     void deleteDocumentOfTheSpecifiedTypeRequestWithTheGetMethod() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithTheGetMethod
-                ("REQUEST","ebc47635-3a29-4a6b-b3b5-227a14306016", SC_INTERNAL_SERVER_ERROR);
+                ("REQUEST", "ebc47635-3a29-4a6b-b3b5-227a14306016", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatDocumentOfTheSpecifiedRequestTypeWithTheGetMethodIsDeleted(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
+
     @Test
     @AllureId("33026")
     @Owner("Gordienko")
@@ -657,6 +659,7 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithTheGetMethod("REQUEST", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
+
     @Test
     @AllureId("33019")
     @Owner("Gordienko")
@@ -736,7 +739,8 @@ public class AccessTests {
     @Test
     @AllureId("33018")
     @Comment(issue = "Нельзя создавать документы на проде для access")
-    @OnPreprodAndStageAndLcsOnly    @Owner("Gordienko")
+    @OnPreprodAndStageAndLcsOnly
+    @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("onPreprodAndStageOnly")})
