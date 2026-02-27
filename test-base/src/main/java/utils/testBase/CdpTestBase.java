@@ -50,7 +50,7 @@ public class CdpTestBase {
             LOG.info("║       ИНИЦИАЛИЗАЦИЯ ТЕСТОВОГО ОКРУЖЕНИЯ       ║");
             LOG.info("╚════════════════════════════════════════════════╝");
 
-            configureSelenoid();
+
             isConfigured = true;
 
             LOG.info("┌────────────────────────────────────────────────┐");

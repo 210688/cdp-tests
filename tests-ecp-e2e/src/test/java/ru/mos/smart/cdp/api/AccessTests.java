@@ -506,7 +506,7 @@ public class AccessTests {
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" на неподдерживаемый документ")
     void createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument("REQ", SC_NOT_FOUND);
-        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsBeingCreatedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTES.content);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsBeingCreatedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
 
     @Test
@@ -521,7 +521,62 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdField
                 ("REQUEST","NULL", SC_NOT_FOUND);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdFieldIsDeleted(errorMessage, DELETE_DOCUMENT_ACCESS.content);
+    }
 
+    @Test
+    @AllureId("33033")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" с спецсимволом")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с спецсимволом")
+    void deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter
+                ("!","cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
+        AccessSteps.checkThatTheDocumentBeingDeletedIsOfTheSpecifiedRequestTypeWithSpecialCharacter(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE.content);
+    }
+
+    @Test
+    @AllureId("33034")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с недостающими правами")
+    void deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions
+                ("REQUEST",getDocumentValue("ACCESS_DELETE_ID"), SC_FORBIDDEN);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeWithMissingRightsIsBeingDeleted(errorMessage, CURRENT_USER_DOES_NOT_HAVE_DELETE_ACCESS.content);
+    }
+
+    @Test
+    @AllureId("33035")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" на неподдерживаемый документ")
+    void deleteDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions
+                ("REQ","ebc47635-3a29-4a6b-b3b5-227a14306016", SC_NOT_FOUND);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDeletedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_DELETE_SUPPORTES.content);
+    }
+
+    @Test
+    @AllureId("33036")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Удалить документ заданного типа \"REQUEST\" с методом GET")
+    @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с методом GET")
+    void deleteDocumentOfTheSpecifiedTypeRequestWithTheGetMethod() {
+        ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithTheGetMethod
+                ("REQUEST","ebc47635-3a29-4a6b-b3b5-227a14306016", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatDocumentOfTheSpecifiedRequestTypeWithTheGetMethodIsDeleted(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
     @Test
     @AllureId("33026")
