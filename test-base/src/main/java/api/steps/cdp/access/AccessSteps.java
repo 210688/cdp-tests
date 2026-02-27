@@ -10,6 +10,7 @@ import models.cdp.erknm.ErknmData;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
@@ -231,6 +232,7 @@ public class AccessSteps {
     public static void checkThatTheResponseContainsAnEmptyArray(RolesListItem[] responseBody) {
         step("Проверить, что в ответе на запрос приходит пустой список", () -> assertThat(responseBody).isEmpty());
     }
+
     public static void checkRolesInList(RolesListItem[] actualRoleList, String expectedName,
                                         String expectedCode) {
         step("Проверить, что тело ответа содержит роль " + expectedName + ", код роли " + expectedCode, () -> {
@@ -246,6 +248,7 @@ public class AccessSteps {
 
         });
     }
+
     public static void checkUserInList(UserProfileItem[] actualUserList, String expectedLogin,
                                        String expectedMail, String expectedOrganization, String expectedFio) {
         step("Проверить, что тело ответа содержит пользователя с логином " + expectedLogin + ", почтой " + expectedMail + ", " +
@@ -357,7 +360,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeRequest(String anyDocumentTypeCode,int httpStatusCode) {
+    public static Response getTheNumberOfDocumentsOfTheSpecifiedTypeRequest(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить количество документов заданного типа \"REQUEST\"", () -> {
             String url = String.format("%s%s/", ACCESS_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
             Response response = givenServiceUser()
@@ -514,6 +517,7 @@ public class AccessSteps {
             return response.as(AccessFolderRequestRoot.class);
         });
     }
+
     public static void verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDelete(AccessFolderRequestRoot actualDocumentSend, String
             expectedSubscriptionTypeCodeSendCode, String expectedSubscriptionTypeCodeSendName) {
         step("Проверить, что удаляется документ заданного типа \"REQUEST\"", () -> {
@@ -572,6 +576,20 @@ public class AccessSteps {
         });
     }
 
+    public static ErknmData createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"REQUEST\" с спецсимволом", () -> {
+            String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode + "," + anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
     public static ErknmData createDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String request, int httpStatusCode) {
         return step("Создать документ заданного типа \"REQUEST\" с двумя типами документа", () -> {
@@ -587,6 +605,7 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static AccessFolderRequestRoot createDocumentOfTheSpecifiedTypeRequestWithTheFlagFalse(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"REQUEST\" c флагом \"false\"", () -> {
             String url = String.format("%s/%s?flagReindex=false", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
@@ -680,6 +699,32 @@ public class AccessSteps {
         });
     }
 
+    public static void checkThatDocumentOfTheSpecifiedTypeRequestWithSpecialCharacterIsBeingCreated(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с спецсимволом" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"REQUEST\" с недостающими правами", () -> {
+            String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
     public static AccessFolderRequestRoot createDocumentOfTheSpecifiedTypeRequestWithTheFlagEmpty(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Создать документ заданного типа \"REQUEST\" c флагом \"--\"", () -> {
             String url = String.format("%s/%s", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
@@ -695,9 +740,73 @@ public class AccessSteps {
         });
     }
 
+    public static void verifyThatDocumentOfTheSpecifiedRequesTypeIsBeingCreatedWithTheMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static void checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithOneEmptyFieldAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+
+    public static ErknmData createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"REQUEST\" на неподдерживаемый документ", () -> {
+            String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatDocumentOfTheSpecifiedTypeRequestIsBeingCreatedForAnUnsupportedDocument(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData createDocumentOfTheSpecifiedTypeRequestWithTheGetMethod(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ заданного типа \"REQUEST\" с методом GET", () -> {
+            String url = String.format("%s/%s?flagReindex=true", ACCESS_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)

@@ -36,7 +36,6 @@ import static utils.SoftAssertUtils.assertAll;
 @Feature("CDP")
 @Story("ACCESS")
 public class AccessTests {
-
     @Test
     @AllureId("20197")
     @Owner("Soldatov")
@@ -441,6 +440,57 @@ public class AccessTests {
         AccessSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(errorMessage, DELETE_DOCUMENT_REQUEST.content);
     }
 
+    @Test
+    @AllureId("33023")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" с спецсимволом")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с спецсимволом")
+    void createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter("!", SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestWithSpecialCharacterIsBeingCreated(errorMessage, ERROR_CALCULATING_SHORT_CODE.content);
+    }
+
+    @Test
+    @AllureId("33024")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с недостающими правами")
+    void createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights("REQUEST", SC_FORBIDDEN);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedRequesTypeIsBeingCreatedWithTheMissingRights(errorMessage, CURRENT_USER_DOES_NOT_HAVE_ACCESS.content);
+    }
+
+    @Test
+    @AllureId("33025")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" на неподдерживаемый документ")
+    void createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument("REQ", SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsBeingCreatedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTES.content);
+    }
+
+    @Test
+    @AllureId("33026")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Создать документ заданного типа \"REQUEST\" с методом GET")
+    @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с методом GET")
+    void createDocumentOfTheSpecifiedTypeRequestWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithTheGetMethod("REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
     @Test
     @AllureId("33019")
     @Owner("Gordienko")
