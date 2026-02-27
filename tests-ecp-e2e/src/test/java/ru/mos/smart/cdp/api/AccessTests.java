@@ -456,6 +456,10 @@ public class AccessTests {
 
     @Test
     @AllureId("33029")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
     @DisplayName("Удалить документ заданного типа \"REQUEST\" с двумя типами документа")
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с двумя типами документа")
     void deleteDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes() {
@@ -466,6 +470,10 @@ public class AccessTests {
 
     @Test
     @AllureId("33023")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" с спецсимволом")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с спецсимволом")
     void createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
@@ -488,7 +496,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33043")
+    @AllureId("33030")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
@@ -503,6 +511,10 @@ public class AccessTests {
 
     @Test
     @AllureId("33024")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" с недостающими правами")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с недостающими правами")
     void createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights() {
@@ -511,7 +523,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33031")
+    @AllureId("33043")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
