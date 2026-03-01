@@ -58,7 +58,7 @@ public class DictTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(14)
     @Component("Справочники")
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("miss")})
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("debug"), @Tag("cdp"), @Tag("positive"), @Tag("miss")})
     @DisplayName("Скачать и сохранить справочник в формате JSON")
     @Description("Проверить успешное скачивание и сохранение справочника в формате JSON")
     void checkExportSystemDictionary() {
@@ -80,7 +80,7 @@ public class DictTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(15)
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("debug"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
             @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Поиск системного справочника по \"Коду\"")
@@ -99,7 +99,7 @@ public class DictTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(16)
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive")})
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("debug"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive")})
     @Component("Справочники")
     @DisplayName("Поиск системного справочника по \"Наименованию\"")
     @Description("Проверить поиск системного справочника по наименованию с отображением результатов")
