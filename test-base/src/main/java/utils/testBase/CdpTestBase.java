@@ -1,10 +1,9 @@
 package utils.testBase;
 
 import com.codeborne.selenide.Configuration;
+import helpers.DriverSelenoidConfig;
 import helpers.junit.extension.CustomListener;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.TestInfo;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.slf4j.Logger;
@@ -14,15 +13,16 @@ import pages.cdp.*;
 import pages.eventmanager.EventmanagerPage;
 import pages.feedback.FeedbackPage;
 
-import static helpers.DriverSelenoidConfig.configureSelenoid;
+import java.util.concurrent.atomic.AtomicBoolean;
+
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
 
 @ExtendWith(CustomListener.class)
 @TestInstance(PER_METHOD)
-public class CdpTestBase {
-    private static final Logger LOG = LoggerFactory.getLogger(CdpTestBase.class);
-    private static boolean isConfigured = false;
+public abstract class CdpTestBase {
 
+    private static final AtomicBoolean configured = new AtomicBoolean(false);
+    private static final Logger LOG = LoggerFactory.getLogger(CdpTestBase.class);
 
     public BpmPage bpmPage = new BpmPage();
     public RegistersPage registersPage = new RegistersPage();
@@ -43,32 +43,16 @@ public class CdpTestBase {
     public LoginSmsVerificationPage loginSmsVerificationPage = new LoginSmsVerificationPage();
     public TrustBrowserPage trustBrowserPage = new TrustBrowserPage();
 
-    @BeforeAll
-    static void setupAll() {
-        if (!isConfigured) {
-            LOG.info("╔════════════════════════════════════════════════╗");
-            LOG.info("║       ИНИЦИАЛИЗАЦИЯ ТЕСТОВОГО ОКРУЖЕНИЯ       ║");
-            LOG.info("╚════════════════════════════════════════════════╝");
+        @BeforeAll
+        static void setupAll() {
+            if (configured.compareAndSet(false, true)) {
+                DriverSelenoidConfig.configureSelenoid();
 
-
-            isConfigured = true;
-
-            LOG.info("┌────────────────────────────────────────────────┐");
-            LOG.info("│    Тестовое окружение успешно настроено       │");
-            LOG.info("└────────────────────────────────────────────────┘");
+                LOG.info("Конфигурируем Selenoid: remote={}, browser={}, version={}, baseUrl={}",
+                        Configuration.remote,
+                        Configuration.browser,
+                        Configuration.browserVersion,
+                        Configuration.baseUrl);
+            }
         }
     }
-
-    @BeforeEach
-    public void setupEach(TestInfo testInfo) {
-
-        if (LOG.isDebugEnabled()) {
-            LOG.debug("Детали конфигурации:");
-            LOG.debug("Браузер: {}", Configuration.browser);
-            LOG.debug("Версия: {}", Configuration.browserVersion);
-            LOG.debug("Base URL: {}", Configuration.baseUrl);
-            LOG.debug("Размер окна: {}", Configuration.browserSize);
-            LOG.debug("Таймаут: {}", Configuration.timeout);
-        }
-    }
-}
