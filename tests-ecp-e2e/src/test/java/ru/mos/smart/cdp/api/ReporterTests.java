@@ -23,9 +23,6 @@ import utils.MorpherDataUtils;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -342,7 +339,7 @@ public class ReporterTests {
     @AllureId("20273")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("positive"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Превью результата конвертации текста")
     @Description("Проверить, что создаётся файл для превью результата конвертации текста")
     void previewResultConverterFromText() {
