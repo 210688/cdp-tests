@@ -54,6 +54,15 @@ public class DriverSelenoidConfig {
             Configuration.pageLoadTimeout = 60_000;
             Configuration.timeout = 10_000;
 
+            LOG.info("=== SYSTEM PROPERTIES DEBUG ===");
+            LOG.info("runMode               = {}", System.getProperty("runMode"));
+            LOG.info("remoteDriverUrl       = {}", System.getProperty("remoteDriverUrl"));
+            LOG.info("selenide.remote       = {}", System.getProperty("selenide.remote"));
+            LOG.info("baseUrl  = {}", System.getProperty("selenide.baseUrl"));
+            LOG.info("ENV RUN_MODE          = {}", System.getenv("RUN_MODE"));
+            LOG.info("ENV REMOTE_DRIVER_URL = {}", System.getenv("REMOTE_DRIVER_URL"));
+            LOG.info("================================");
+
             final String remoteUrl = isRemote ? System.getProperty("remoteDriverUrl") : null;
 
             LOG.info("============================================================");
@@ -67,13 +76,7 @@ public class DriverSelenoidConfig {
                     projectConfig().browserVersion());
             LOG.info("Window Size : {}", projectConfig().browserSize());
             LOG.info("Remote URL  : {}", isRemote ? remoteUrl : "N/A (LOCAL)");
-            LOG.info("Timeouts    : pageLoad={}ms, default={}ms",
-                    Configuration.pageLoadTimeout,
-                    Configuration.timeout);
-            LOG.info("Java        : {}", System.getProperty("java.version"));
-            LOG.info("OS          : {} {}",
-                    System.getProperty("os.name"),
-                    System.getProperty("os.version"));
+            LOG.info("remoteUrl (computed)  = {}", remoteUrl);
             LOG.info("============================================================");
 
             if (isRemote) {
