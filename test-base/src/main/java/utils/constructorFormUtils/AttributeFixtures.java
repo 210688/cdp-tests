@@ -30,13 +30,44 @@ public final class AttributeFixtures {
 
     public static Attribute author() {
         return base()
-                .id(22)
+                .id(23)
                 .name("Автор элемента")
                 .code("AUTHOR")
                 .dataType("String")
                 .type(AUTHOR)
                 .build();
     }
+
+    public static Attribute changeAuthor() {
+        return base()
+                .id(24)
+                .name("Автор последнего изменения")
+                .code("CHANGE_AUTHOR")
+                .dataType("String")
+                .type("ChangeAuthor")
+                .build();
+    }
+
+    public static Attribute createdDate() {
+        return base()
+                .id(25)
+                .name("Дата создания элемента")
+                .code("CREATED_DATE")
+                .dataType("DateTime")
+                .type("CreatedDate")
+                .build();
+    }
+
+    public static Attribute changedData() {
+        return base()
+                .id(26)
+                .name("Дата последнего изменения")
+                .code("CHANGED_DATA")
+                .dataType("DateTime")
+                .type("ChangedDate")
+                .build();
+    }
+
 
     public static Attribute link(Integer dictId) {
         Attribute linkMeta = Attribute.builder()

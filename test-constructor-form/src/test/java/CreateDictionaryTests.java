@@ -8,7 +8,6 @@ import models.constructorForm.ErrorResponseDto;
 import models.constructorForm.FormSetupResult;
 import models.constructorForm.SuccessObjectDto;
 import models.constructorForm.TestElementData;
-import models.constructorForm.attributes.ExpectedAttribute;
 import models.constructorForm.update.ObjectFormResponse;
 import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.DisplayName;
@@ -24,7 +23,6 @@ import static api.steps.constructorForm2.DictionaryAsserts.*;
 import static api.steps.constructorForm2.DictionaryRowsSteps.deleteRowsByPivot;
 import static api.steps.constructorForm2.ObjectApi.createObject;
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
-import static api.steps.constructorForm2.dictionary.DictionaryAssertions.checkAttributesAddedToDictionary;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.*;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithCleanup;
@@ -37,7 +35,6 @@ import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static steps.AssertionService.checkCutRows;
 import static steps.ConstructorFormSteps.*;
-import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
 import static utils.RandomUtils.generateEnglishStringMixed;
 
 
@@ -226,39 +223,6 @@ public class CreateDictionaryTests {
         String pivotInstanceGuid = getPivotInstanceId(String.valueOf(dictionaryId));
         Response response = cutRowsInDictionary(pivotInstanceGuid, new int[]{0}, 200);
         checkCutRows(response);
-    }
-
-
-    @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
-    @AllureId("21758")
-    @Owner("Soldatov")
-    @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить столбцы/строки в справочник")
-    @Description("Проверить, что добавляются столбцы и строки в справочник, а также есть записи этих изменений")
-    void checkAddAttributesInDictionaryTest(FormRegistry formRegistry) {
-        SuccessObjectDto dto = createObject(DICTIONARY);
-        int dictionaryId = dto.getId();
-        formRegistry.register(dictionaryId);
-        String code = dto.getCode();
-        Response response = createModelDictionaryFromAttribute(String.valueOf(dictionaryId), code, 200);
-        checkAttributesAddedToDictionary(response, dictionaryId,
-                List.of(
-                        new ExpectedAttribute("AUTHOR", 20, "Файл", "FileLink", "Custom")
-                )
-        );
-        checkAttributesAddedToDictionary(
-                response,
-                dictionaryId,
-                List.of(
-                        new ExpectedAttribute("FILE", 20, "Файл", "FileLink", "Custom"),
-                        new ExpectedAttribute("BOOLEAN", 21, "Логический флаг", "Boolean", "Custom")
-                )
-        );
     }
 
     @Test

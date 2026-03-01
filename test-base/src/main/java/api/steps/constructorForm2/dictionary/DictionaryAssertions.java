@@ -8,10 +8,12 @@ import org.assertj.core.api.SoftAssertions;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static io.qameta.allure.Allure.step;
+import static java.lang.String.format;
 
 public class DictionaryAssertions {
 
@@ -71,23 +73,52 @@ public class DictionaryAssertions {
         });
     }
 
+    private static void assertIfNotNull(SoftAssertions softly,
+                                        Map<String, Object> actual,
+                                        String field,
+                                        Object expected) {
+        if (expected == null) return;
+
+        softly.assertThat(actual.containsKey(field))
+                .as("Поле " + field + " должно присутствовать (если мы его проверяем)")
+                .isTrue();
+
+        softly.assertThat(actual.get(field))
+                .as(field)
+                .isEqualTo(expected);
+    }
+
     public static void checkAttributesAddedToDictionary(Response response,
                                                         int dictionaryId,
                                                         List<ExpectedAttribute> expectedAttributes) {
 
-        step(String.format(
+        step(format(
                 "Проверить добавление %d атрибутов в справочник dictionaryId=%d",
                 expectedAttributes.size(),
                 dictionaryId
         ), () -> {
 
             JsonPath jp = response.getBody().jsonPath();
-            List<Map<String, Object>> attrs = jp.getList("attributes");
-
             SoftAssertions softly = new SoftAssertions();
 
+            Object dictId = jp.get("dictionaryStructure.id");
+            softly.assertThat(dictId)
+                    .as("Поле dictionaryStructure.id должен присутствовать")
+                    .isNotNull();
+
+            softly.assertThat(dictId)
+                    .as("Поле dictionaryStructure.id должно быть числом")
+                    .isInstanceOf(Number.class);
+
+            if (dictId instanceof Number) {
+                softly.assertThat(((Number) dictId).intValue())
+                        .as("dictionaryStructure.id")
+                        .isEqualTo(dictionaryId);
+            }
+
+            List<Map<String, Object>> attrs = jp.getList("dictionaryStructure.attributes");
             softly.assertThat(attrs)
-                    .as("Поле attributes должно присутствовать")
+                    .as("Поле dictionaryStructure.attributes должно присутствовать")
                     .isNotNull();
 
             if (attrs == null) {
@@ -103,37 +134,61 @@ public class DictionaryAssertions {
                             (a, b) -> a
                     ));
 
+            Set<String> expectedCodes = expectedAttributes.stream()
+                    .map(ExpectedAttribute::getCode)
+                    .collect(Collectors.toSet());
+
+            Set<String> actualCodes = byCode.keySet();
+
+            Set<String> missingCodes = new HashSet<>(expectedCodes);
+            missingCodes.removeAll(actualCodes);
+
+            softly.assertThat(missingCodes)
+                    .as("Отсутствуют ожидаемые атрибуты (по code): " + missingCodes)
+                    .isEmpty();
+
             for (ExpectedAttribute expected : expectedAttributes) {
 
-                step("Проверка атрибута " + expected.code(), () -> {
+                step("Проверить атрибут " + expected.getCode(), () -> {
 
-                    Map<String, Object> actual = byCode.get(expected.code());
+                    Map<String, Object> actual = byCode.get(expected.getCode());
 
                     softly.assertThat(actual)
-                            .as("Атрибут должен существовать")
+                            .as("Атрибут должен существовать (code=" + expected.getCode() + ")")
                             .isNotNull();
 
                     if (actual == null) return;
 
-                    softly.assertThat(((Number) actual.get("id")).intValue())
-                            .as("id")
-                            .isEqualTo(expected.id());
+                    softly.assertThat(actual.get("id"))
+                            .as("id должен быть числом (code=" + expected.getCode() + ")")
+                            .isInstanceOf(Number.class);
+
+                    if (actual.get("id") instanceof Number) {
+                        softly.assertThat(((Number) actual.get("id")).intValue())
+                                .as("id")
+                                .isEqualTo(expected.getId());
+                    }
 
                     softly.assertThat(actual.get("name"))
                             .as("name")
-                            .isEqualTo(expected.name());
+                            .isEqualTo(expected.getName());
 
                     softly.assertThat(actual.get("code"))
                             .as("code")
-                            .isEqualTo(expected.code());
+                            .isEqualTo(expected.getCode());
 
                     softly.assertThat(actual.get("dataType"))
                             .as("dataType")
-                            .isEqualTo(expected.dataType());
+                            .isEqualTo(expected.getDataType());
 
                     softly.assertThat(actual.get("type"))
                             .as("type")
-                            .isEqualTo(expected.type());
+                            .isEqualTo(expected.getType());
+
+                    assertIfNotNull(softly, actual, "isNullable", expected.getIsNullable());
+                    assertIfNotNull(softly, actual, "isVisible", expected.getIsVisible());
+                    assertIfNotNull(softly, actual, "isReadOnly", expected.getIsReadOnly());
+                    assertIfNotNull(softly, actual, "isUnique", expected.getIsUnique());
                 });
             }
 

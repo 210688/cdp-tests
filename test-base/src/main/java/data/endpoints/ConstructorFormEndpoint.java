@@ -127,12 +127,12 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "dictionaries/api/DictionaryInstance/GetDictionaryInstanceByRequest?dictionaryId=%d"
     )),
 
-    GET_DICTIONARY_STRUCTUREE(Map.of(
+    GET_OBJECT_DICTIONARY(Map.of(
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
             PROD, "prod/values/%s",
-            PREPRODCDPV2, "dictionaries/api/DictionaryInstance/GetDictionaryInstance?dictionaryId==%d",
-            PRODCDPV2, "dictionaries/api/DictionaryInstance/GetDictionaryInstance?dictionaryId=%d"
+            PREPRODCDPV2, "dictionaries/api/DictionaryModel/GetObject?dictionaryId=%d",
+            PRODCDPV2, "dictionaries/api/DictionaryModel/GetObject?dictionaryId==%d"
     )),
 
     GET_INSTANCE_ID(Map.of(

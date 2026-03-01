@@ -283,12 +283,13 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response getStructurDictionary(int dictionaryId, int httpStatusCode) {
-        return step("Получить структуру справочника", () -> {
-            String url = GET_DICTIONARY_STRUCTUREE.getUrlWithParams(dictionaryId);
+    public static Response getObjectsDictionary(int dictionaryId, int httpStatusCode) {
+        return step("Получить структуру созданного справочника", () -> {
+            String url = GET_OBJECT_DICTIONARY.getUrlWithParams(dictionaryId);
             Response response = getConstructorForm2ServiceUser()
                     .get(url)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;

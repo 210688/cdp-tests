@@ -1,10 +1,20 @@
 package models.constructorForm.attributes;
 
-public record ExpectedAttribute(
-        String code,
-        Integer id,
-        String name,
-        String dataType,
-        String type
-) {
+import lombok.Builder;
+import lombok.Value;
+
+@Value
+@Builder
+public class ExpectedAttribute {
+
+    int id;
+    String name;
+    String code;
+    String dataType;
+    String type;
+
+    Boolean isNullable;
+    Boolean isVisible;
+    Boolean isReadOnly;
+    Boolean isUnique;
 }
