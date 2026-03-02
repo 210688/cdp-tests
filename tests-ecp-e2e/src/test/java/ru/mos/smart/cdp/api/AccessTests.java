@@ -708,8 +708,8 @@ public class AccessTests {
             @Tag("platform"), @Tag("prod")})
     @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" с двумя типами документа")
     @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с двумя типами документа")
-    void updateDocumentOfGivenTypeViaPatchRequestWithTwoDocumentTypes() throws IOException {
-        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithTwoDocumentTypes("REQUEST", "REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_BAD_REQUEST);
+    void updateDocumentOfGivenTypeViaPatchRequestWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithTwoDocumentTypes("REQUEST,REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_BAD_REQUEST);
 
     }
 }
