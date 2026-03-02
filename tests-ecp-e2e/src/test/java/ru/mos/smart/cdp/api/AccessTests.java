@@ -686,6 +686,29 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.deleteAgainDocumentOfTheSpecifiedTypeRequestTheFlagEmptyAgain(eventId, "REQUEST", SC_NOT_FOUND);
         AccessSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(errorMessage, DELETE_DOCUMENT_REQUEST.content);
     }
+
+    @Test
+    @AllureId("33048")
+    @Comment(issue = "Нельзя создавать документы на проде для access")
+    @OnPreprodAndStageAndLcsOnly    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"false\"")
+    @Description("Проверить, что обновдяется документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"false\"")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPatchRequestWithTheFalseFlag() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE"));
+        Response response = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPatchRequestWithTheFalseFlag
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
+        checkJsonEquality("Проверить, что обновдяется документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"false\"",
+                expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_TRUE_RESPONSE"));
+        Response responses = updateDocumentDataOfTheGivenTypeRequestViaJsonPatchTruePartialPatchs
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"REQUEST\" через JSON" +
+                        " Patch со значением true PATCH",
+                expectedResponses, responses);
+    }
 }
 
 
