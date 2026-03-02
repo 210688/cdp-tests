@@ -933,14 +933,23 @@ public class UsersCountApiSteps {
 
     public static Response checkThatWeReceiveTheUsersPhoto(Response response) {
         step("Проверить, что получаем фотографию пользователя", () -> {
-            if (response.getBody() != null && !response.getBody().asString().isEmpty()) {
-                System.out.println("Тело ответа не пустое");
-            } else {
-                throw new AssertionError("Тело ответа пустое");
-            }
+            assertThat(response.getStatusCode())
+                    .as("Статус код ответа")
+                    .isEqualTo(200);
+
+            assertThat(response.getContentType())
+                    .as("Content-Type должен быть изображением")
+                    .contains("image");
+
+            assertThat(response.getBody().asByteArray())
+                    .as("Фото пользователя")
+                    .isNotNull()
+                    .isNotEmpty();
         });
+
         return response;
     }
+
 
     public static Response checkByDateOfWorkingDayOrWeekend(String localDate, int httpStatusCode) {
         return step("Проверка по дате рабочего или выходного дня", () -> {
