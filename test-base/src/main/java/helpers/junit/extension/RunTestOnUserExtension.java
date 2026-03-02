@@ -1,5 +1,6 @@
 package helpers.junit.extension;
 
+import helpers.junit.annotations.NoAuth;
 import helpers.junit.annotations.UserParameter;
 import models.user.User;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
@@ -24,6 +25,12 @@ public class RunTestOnUserExtension implements BeforeEachCallback {
 
     @Override
     public void beforeEach(ExtensionContext context) {
+        // Если есть аннотация @NoAuth - авторизация пропускается
+        if (isNoAuth(context)) {
+            log.info("Авторизация пропущена (@NoAuth)");
+            return;
+        }
+
         int userNumber = getUserNumber(context);
         Optional<User> optionalUser = User.loadUser(userNumber);
         User user = optionalUser.orElseThrow(() -> new NoSuchElementException("Пользователь не найден"));
@@ -54,6 +61,14 @@ public class RunTestOnUserExtension implements BeforeEachCallback {
     private int getUserNumber(ExtensionContext context) {
         UserParameter annotation = findUserParameterAnnotation(context, UserParameter.class);
         return annotation.value();
+    }
+
+    private boolean isNoAuth(ExtensionContext context) {
+        return context.getTestMethod()
+                .map(method -> method.isAnnotationPresent(NoAuth.class))
+                .orElse(false)
+                || context.getRequiredTestClass()
+                .isAnnotationPresent(NoAuth.class);
     }
 
     private <A extends Annotation> A findUserParameterAnnotation(ExtensionContext context, Class<A> annotationType) {

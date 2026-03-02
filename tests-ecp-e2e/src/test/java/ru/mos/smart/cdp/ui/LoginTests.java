@@ -1,9 +1,6 @@
 package ru.mos.smart.cdp.ui;
 
-import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
-import helpers.junit.annotations.UserParameter;
-import helpers.junit.annotations.UserParameterFromVault;
+import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
 import models.user.LoadUserFromVault;
@@ -116,6 +113,7 @@ public class LoginTests extends CdpTestBase {
                 .checkTheErrorMessage(USER_IS_NOT_FOUND.content);
     }
 
+    @NoAuth
     @Test
     @AllureId("21174")
     @Owner("Gordienko")
