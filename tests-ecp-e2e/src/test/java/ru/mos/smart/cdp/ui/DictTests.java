@@ -15,6 +15,8 @@ import java.time.Instant;
 import java.util.Random;
 
 import static com.codeborne.selenide.Configuration.fileDownload;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
 import static data.enums.Dicts.*;
 import static data.enums.Sidebar.REFERENCE_BOOKS;
 import static data.enums.Sidebar.SETTINGS;
@@ -48,8 +50,6 @@ public class DictTests extends CdpTestBase {
                 .saveButton()
                 .checkDictsPageLoad();
     }*/
-
-
 
 
     @Test
@@ -169,7 +169,7 @@ public class DictTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(18)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
-    @Tag("platform")})
+            @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Установить флаг удаления системному справочнику")
     @Description("Проверить, что системному справочнику устанавливается статус 'Удален'. Сам справочник не удаляется")
@@ -520,6 +520,15 @@ public class DictTests extends CdpTestBase {
                 .saveButton()
                 .checkError();
 
+    }
+
+    @Test
+    @Tags({@Tag("debug"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"),
+            @Tag("onlyStageAndPreprod"), @Tag("defect")})
+    @Component("Справочники")
+    void shouldFailToCheckScreenshot() {
+        open("https://exdsda.ru/");
+        $("not-existing-element").click();
     }
 }
 
