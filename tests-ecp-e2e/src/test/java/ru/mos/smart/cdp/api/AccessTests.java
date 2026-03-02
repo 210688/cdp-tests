@@ -689,11 +689,10 @@ public class AccessTests {
 
     @Test
     @AllureId("33048")
-    @Comment(issue = "Нельзя создавать документы на проде для access")
-    @OnPreprodAndStageAndLcsOnly    @Owner("Gordienko")
+    @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("onPreprodAndStageOnly")})
+            @Tag("platform"), @Tag("prod")})
     @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"false\"")
     @Description("Проверить, что обновдяется документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"false\"")
     void updateDocumentOfGivenTypeViaJsonPatchViaPatchRequestWithTheFalseFlag() throws IOException {
