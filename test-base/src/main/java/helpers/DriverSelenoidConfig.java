@@ -84,17 +84,9 @@ public class DriverSelenoidConfig {
             // Remote/Local режим
             if (isRemote) {
                 if (isBlank(remoteUrl)) {
-                    throw new IllegalStateException("""
-                runMode=remote,
-                но не задан -DremoteDriverUrl.
-                
-                Ожидалось:
-                  -DremoteDriverUrl=http://<host>:<port>/wd/hub
-                
-                Пример:
-                  -DrunMode=remote
-                  -DremoteDriverUrl=http://10.15.4.113:4444/wd/hub
-                """);
+                    throw new IllegalStateException(
+                            "runMode=remote требует обязательный параметр -DremoteDriverUrl=http://10.15.4.113:4444/wd/hub"
+                    );
                 }
 
                 validateRemoteUrl(remoteUrl);
