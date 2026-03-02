@@ -456,6 +456,10 @@ public class AccessTests {
 
     @Test
     @AllureId("33023")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" с спецсимволом")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с спецсимволом")
     void createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
@@ -479,6 +483,10 @@ public class AccessTests {
 
     @Test
     @AllureId("33024")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" с недостающими правами")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с недостающими правами")
     void createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights() {
@@ -502,6 +510,10 @@ public class AccessTests {
 
     @Test
     @AllureId("33021")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" на неподдерживаемый документ")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" на неподдерживаемый документ")
     void createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument() {
@@ -669,7 +681,8 @@ public class AccessTests {
     @Test
     @AllureId("33018")
     @Comment(issue = "Нельзя создавать документы на проде для access")
-    @OnPreprodAndStageAndLcsOnly    @Owner("Gordienko")
+    @OnPreprodAndStageAndLcsOnly
+    @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("onPreprodAndStageOnly")})
@@ -685,6 +698,18 @@ public class AccessTests {
                 getDocumentValue("ACCESS_CRUD_CODE"), getDocumentValue("ACCESS_CRUD_NAME"));
         ErknmData errorMessage = AccessSteps.deleteAgainDocumentOfTheSpecifiedTypeRequestTheFlagEmptyAgain(eventId, "REQUEST", SC_NOT_FOUND);
         AccessSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(errorMessage, DELETE_DOCUMENT_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("33050")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с двумя типами документа")
+    void updateDocumentOfGivenTypeViaPatchRequestWithTwoDocumentTypes() {
+
     }
 }
 
