@@ -1012,13 +1012,13 @@ public class AccessSteps {
     }
 
     public static ErknmData updateDocumentOfGivenTypeViaPatchRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String id,
-                                                                                         int httpStatusCode) {
+                                                                                         String access_crud_patch_id_patch, int httpStatusCode) {
         return step("Обновить документ заданного типа через PATCH \"REQUEST\" с двумя типами документа", () -> {
-            String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+            String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + anyDocumentTypeCode + id + "?flagReindex=true&skipUnchanged=false";
             String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(filePath)
-                    .request(url)
+                    .patch(url)
                     .then()
                     .log().all()
                     .extract()
