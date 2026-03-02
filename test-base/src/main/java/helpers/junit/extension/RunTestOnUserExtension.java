@@ -15,6 +15,7 @@ import java.util.Optional;
 
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.WebDriverRunner.hasWebDriverStarted;
 import static config.ConfigHelper.getWebSecureUrl;
 
 public class RunTestOnUserExtension implements BeforeEachCallback {
@@ -29,17 +30,17 @@ public class RunTestOnUserExtension implements BeforeEachCallback {
 
         log.info("Начинаем авторизацию за пользователя: {}", user.login());
 
+        // Закрываем предыдущую сессию WebDriver, если она была запущена
         try {
-            // Закрываем браузер, если что-то осталось от предыдущих запусков
-            log.info("Закрываем старый WebDriver, если он остался");
-            closeWebDriver();
+            if (hasWebDriverStarted()) {
+                log.info("Закрываем старый WebDriver, если он остался");
+                closeWebDriver();
+            }
 
-            //Открытие login-страницы
             String url = getWebSecureUrl();
             LoginPage loginPage = open(url, LoginPage.class);
 
             log.info("Страница входа открыта. Выполняем логин в систему...");
-
             loginPage.mainAuthWithLoginAndPassword(user.login(), user.password());
 
             log.info("Авторизация за пользователя {} прошла успешно", user.login());

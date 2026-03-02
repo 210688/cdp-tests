@@ -1,32 +1,16 @@
 package utils.testBase;
 
-import com.codeborne.selenide.Configuration;
-import helpers.junit.extension.CustomListener;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.TestInfo;
-import org.junit.jupiter.api.TestInstance;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import helpers.junit.annotations.GuardUi;
 import pages.autorization.TrustBrowserPage;
 import pages.cdp.*;
 import pages.eventmanager.EventmanagerPage;
 import pages.feedback.FeedbackPage;
 
-import static helpers.DriverSelenoidConfig.configureSelenoid;
-import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_METHOD;
-
-@ExtendWith(CustomListener.class)
-@TestInstance(PER_METHOD)
-public class CdpTestBase {
-    private static final Logger LOG = LoggerFactory.getLogger(CdpTestBase.class);
-    private static boolean isConfigured = false;
-
+@GuardUi
+public abstract class CdpTestBase {
 
     public BpmPage bpmPage = new BpmPage();
     public RegistersPage registersPage = new RegistersPage();
-    public TaskPage taskPage = new TaskPage();
     public SidebarPage sidebarPage = new SidebarPage();
     public ActionsPage actionsPage = new ActionsPage();
     public FeedbackPage feedbackPage = new FeedbackPage();
@@ -42,33 +26,4 @@ public class CdpTestBase {
     public SolrPage solrPage = new SolrPage();
     public LoginSmsVerificationPage loginSmsVerificationPage = new LoginSmsVerificationPage();
     public TrustBrowserPage trustBrowserPage = new TrustBrowserPage();
-
-    @BeforeAll
-    static void setupAll() {
-        if (!isConfigured) {
-            LOG.info("╔════════════════════════════════════════════════╗");
-            LOG.info("║       ИНИЦИАЛИЗАЦИЯ ТЕСТОВОГО ОКРУЖЕНИЯ       ║");
-            LOG.info("╚════════════════════════════════════════════════╝");
-
-
-            isConfigured = true;
-
-            LOG.info("┌────────────────────────────────────────────────┐");
-            LOG.info("│    Тестовое окружение успешно настроено       │");
-            LOG.info("└────────────────────────────────────────────────┘");
-        }
-    }
-
-    @BeforeEach
-    public void setupEach(TestInfo testInfo) {
-
-        if (LOG.isDebugEnabled()) {
-            LOG.debug("Детали конфигурации:");
-            LOG.debug("Браузер: {}", Configuration.browser);
-            LOG.debug("Версия: {}", Configuration.browserVersion);
-            LOG.debug("Base URL: {}", Configuration.baseUrl);
-            LOG.debug("Размер окна: {}", Configuration.browserSize);
-            LOG.debug("Таймаут: {}", Configuration.timeout);
-        }
-    }
 }
