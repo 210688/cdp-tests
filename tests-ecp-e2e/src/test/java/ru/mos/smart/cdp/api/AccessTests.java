@@ -448,7 +448,7 @@ public class AccessTests {
     void updateDocumentOfGivenTypeViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode("NULL",
                 getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_NOT_FOUND);
-        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeIsUpdatedViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
     }
 
     @Test
