@@ -67,10 +67,10 @@ public class DriverSelenoidConfig {
             LOG.info("runMode               = {}", System.getProperty("runMode"));
             LOG.info("remoteDriverUrl       = {}", System.getProperty("remoteDriverUrl"));
             LOG.info("Configuration.baseUrl      = {}", Configuration.baseUrl);
-            LOG.info("================================");
+            LOG.info("==================");
 
             //Лог итоговой конфигурации
-            LOG.info("============================================================");
+            LOG.info("==================");
             LOG.info("Инициализация WebDriver");
             LOG.info("------------------------------------------------------------");
             LOG.info("Mode        : {}", runMode);
