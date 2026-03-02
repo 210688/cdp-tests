@@ -843,8 +843,8 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка отправки заявки на регистрацию пользователя без сведений о сотруднике и организации")
-    @Description("Проверить невозможность отправки заявки на регистрацию нового пользователя при удалении информации в полях раздела 'Сведения о сотруднике' и не заполненной информацией в разделе 'Сведения об организации'")
+    @DisplayName("Проверка маппинга атрибутов в справочник 'Пользователи'")
+    @Description("Проверить заполнение атрибутов зарегистрированного пользователя в справочник 'Пользователи' после успешной регистрации")
     void checkingUserRegistrationWithoutEmployeeAndOrganizationInformation() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
