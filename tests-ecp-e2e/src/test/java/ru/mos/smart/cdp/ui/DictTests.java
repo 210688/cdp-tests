@@ -523,12 +523,22 @@ public class DictTests extends CdpTestBase {
     }
 
     @Test
-    @Tags({@Tag("debug"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("positive"),
-            @Tag("onlyStageAndPreprod"), @Tag("defect")})
+    @Tag("debug")
     @Component("Справочники")
+    @DisplayName("Проверка создания диагностической карты при падении теста")
+    @Description("В Аллюр приходит диагностическая карта, в которой показываются скрины если тест упал и конфигурация Selenoid, " +
+            "что-бы не искать логи в сборке")
     void shouldFailToCheckScreenshot() {
         open("https://exdsda.ru/");
         $("not-existing-element").click();
+    }
+
+    @Test
+    @Tag("debug")
+    @Component("Справочники")
+    @DisplayName("Падение до открытия браузера")
+    void failedBeforeBrowser() {
+        throw new RuntimeException("fail before open");
     }
 }
 

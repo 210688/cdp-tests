@@ -104,7 +104,7 @@ public class CustomListener implements TestWatcher {
                 "=== SYSTEM PROPERTIES ===\n" +
                         "runMode                = " + System.getProperty("runMode", "local") + "\n" +
                         "remoteDriverUrl        = " + System.getProperty("remoteDriverUrl") + "\n" +
-                        "\n==== SELENIDE CONFIG ====\n" +
+                        "\n==== SELENOID CONFIG ====\n" +
                         "Configuration.remote   = " + Configuration.remote + "\n" +
                         "Configuration.baseUrl  = " + Configuration.baseUrl + "\n" +
                         "Configuration.browser  = " + Configuration.browser + "\n" +
@@ -113,7 +113,7 @@ public class CustomListener implements TestWatcher {
                         "timeout(ms)            = " + Configuration.timeout + "\n" +
                         "pageLoadTimeout(ms)    = " + Configuration.pageLoadTimeout + "\n";
 
-        attachText("Диагностика Environment", diagnostics);
+        attachText("Диагностика окружения", diagnostics);
     }
 
     private static void attachBrowserConsoleLogs() {
