@@ -148,6 +148,7 @@ public class LoginTests extends CdpTestBase {
 
     @Test
     @AllureId("21175")
+    @NoAuth
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
