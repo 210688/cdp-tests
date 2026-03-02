@@ -489,7 +489,7 @@ public class AccessTests {
     void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyIdField() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyIdField("REQUEST",
                 "NULL", SC_NOT_FOUND);
-        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnyId(errorMessage, DOCUMENT_NOT_FOUND.content);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeIsUpdatedViaPutRequestWithOneEmptyIdField(errorMessage, DOCUMENT_NOT_FOUND.content);
     }
 
     @Test
