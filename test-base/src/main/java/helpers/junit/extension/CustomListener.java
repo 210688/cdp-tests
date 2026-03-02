@@ -104,11 +104,6 @@ public class CustomListener implements TestWatcher {
                 "=== SYSTEM PROPERTIES ===\n" +
                         "runMode                = " + System.getProperty("runMode", "local") + "\n" +
                         "remoteDriverUrl        = " + System.getProperty("remoteDriverUrl") + "\n" +
-                        "selenide.remote        = " + System.getProperty("selenide.remote") + "\n" +
-                        "selenide.baseUrl       = " + System.getProperty("selenide.baseUrl") + "\n" +
-                        "\n==== ENVIRONMENT ====\n" +
-                        "RUN_MODE               = " + System.getenv("RUN_MODE") + "\n" +
-                        "REMOTE_DRIVER_URL      = " + System.getenv("REMOTE_DRIVER_URL") + "\n" +
                         "\n==== SELENIDE CONFIG ====\n" +
                         "Configuration.remote   = " + Configuration.remote + "\n" +
                         "Configuration.baseUrl  = " + Configuration.baseUrl + "\n" +

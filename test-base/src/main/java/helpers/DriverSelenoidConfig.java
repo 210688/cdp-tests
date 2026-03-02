@@ -58,17 +58,14 @@ public class DriverSelenoidConfig {
             Configuration.pageLoadTimeout = 60_000;
             Configuration.timeout = 10_000;
 
-            // remote url: sysprop > env
             final String remoteUrl = isRemote
-                    ? nonBlank(System.getProperty("remoteDriverUrl"), System.getenv("REMOTE_DRIVER_URL"))
+                    ? System.getProperty("remoteDriverUrl")
                     : null;
 
             // Диагностируем входные параметры
             LOG.info("==== SYSTEM PROPERTIES DEBUG ====");
             LOG.info("runMode               = {}", System.getProperty("runMode"));
             LOG.info("remoteDriverUrl       = {}", System.getProperty("remoteDriverUrl"));
-            LOG.info("selenide.remote       = {}", System.getProperty("selenide.remote"));
-            LOG.info("selenide.baseUrl  = {}", System.getProperty("selenide.baseUrl"));
             LOG.info("Configuration.baseUrl      = {}", Configuration.baseUrl);
             LOG.info("================================");
 
@@ -87,23 +84,28 @@ public class DriverSelenoidConfig {
             // Remote/Local режим
             if (isRemote) {
                 if (isBlank(remoteUrl)) {
-                    throw new IllegalStateException(
-                            """
-                                    runMode=remote, но remote URL ЗАБЫЛИ ПЕРЕДАТЬ.
-                                    Ожидали:
-                                     -DremoteDriverUrl=http://host:port/wd/hub
-                                    или
-                                     ENV REMOTE_DRIVER_URL=http://host:port/wd/hub"""
-                    );
+                    throw new IllegalStateException("""
+                runMode=remote,
+                но не задан -DremoteDriverUrl.
+                
+                Ожидалось:
+                  -DremoteDriverUrl=http://<host>:<port>/wd/hub
+                
+                Пример:
+                  -DrunMode=remote
+                  -DremoteDriverUrl=http://10.15.4.113:4444/wd/hub
+                """);
                 }
 
                 validateRemoteUrl(remoteUrl);
                 Configuration.remote = remoteUrl;
-                LOG.info("Запуск в REMOTE режиме: {}", remoteUrl);
             } else {
                 Configuration.remote = null;
-                LOG.info("Запуск в LOCAL режиме");
             }
+
+            LOG.info("WebDriver режим: {}, remote={}",
+                    isRemote ? "REMOTE" : "LOCAL",
+                    Configuration.remote);
 
             String browserName = projectConfig().browserName();
             String browserVersion = projectConfig().browserVersion();
