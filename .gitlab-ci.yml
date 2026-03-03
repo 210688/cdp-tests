@@ -1,0 +1,17 @@
+stages:
+  - test
+
+default:
+  tags:
+    - windows
+
+run_tests:
+  stage: test
+  script:
+    - gradle tests-ecp-e2e:debug \
+      -Denvironment=preprod \
+      -Dbrowser.name=chrome \
+      -Dbrowser.version=143.0 \
+      -DremoteDriverUrl=http://10.15.4.113:4444/wd/hub
+  rules:
+    - when: manual
