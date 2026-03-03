@@ -706,7 +706,7 @@ public class AccessTests {
     @AllureId("33050")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("prod")})
     @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" с двумя типами документа")
     @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с двумя типами документа")
@@ -719,7 +719,7 @@ public class AccessTests {
     @AllureId("33051")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("prod")})
     @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" со всеми пустыми полями")
     @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" со всеми пустыми полями")
@@ -732,7 +732,7 @@ public class AccessTests {
     @AllureId("33052")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("prod")})
     @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
     @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
@@ -740,6 +740,20 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithOneEmptyFieldAnyDocumentTypeCode
                 ("NULL", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_NOT_FOUND);
         AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_PATCH.content);
+    }
+
+    @Test
+    @AllureId("33053")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"id\"")
+    @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"id\"")
+    void updateDocumentOfGivenTypeViaPatchRequestWithOneEmptyFieldId() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithOneEmptyFieldId
+                ("REQUEST", "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithOneEmptyFieldId(errorMessage, DOCUMENT_PATCH_ERROR.content);
     }
 }
 
