@@ -765,7 +765,8 @@ public class AccessTests {
     @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"jsonPatch\"")
     @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"jsonPatch\"")
     void updateDocumentOfGivenTypeViaPatchRequestWithOneEmptyFieldJsonPatch() {
-
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithOneEmptyFieldJsonPatch
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_BAD_REQUEST);
     }
 }
 
