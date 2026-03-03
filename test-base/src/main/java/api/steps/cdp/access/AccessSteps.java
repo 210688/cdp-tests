@@ -1114,6 +1114,21 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData updateDocumentOfGivenTypeViaPatchRequestWithOneEmptyFieldJsonPatch(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"jsonPatch\"", () -> {
+            String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+            String request = {};
+            Response response = givenServiceUser()
+                    .body(request)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 
