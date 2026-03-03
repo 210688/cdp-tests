@@ -205,7 +205,7 @@ public class DictionaryConstructorFormTests {
     @AllureId("33259")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("debug")})
     @DisplayName("Добавление атрибута CREATED_DATE в справочник")
     @Description("Проверить, что при добавлении атрибута CREATED_DATE он корректно создаётся и дефолтные атрибуты остаются без изменений")
     void shouldAddCreatedDateAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
@@ -235,7 +235,7 @@ public class DictionaryConstructorFormTests {
     @AllureId("33257")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("debug")})
     @DisplayName("Добавление атрибута CHANGED_DATA в справочник")
     @Description("Проверить, что при добавлении атрибута CHANGED_DATA он корректно создаётся и дефолтные атрибуты остаются без изменений")
     void shouldAddChangeDataAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
@@ -265,7 +265,7 @@ public class DictionaryConstructorFormTests {
     @AllureId("32688")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("debug")})
     @DisplayName("Добавить атрибуты 'FILE' и 'BOOLEAN' в тестовый справочник")
     @Description("Проверить, что атрибуты 'FILE' и 'BOOLEAN' добавляются в созданный тестовый справочник")
     void shouldAddFileAndBooleanAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
@@ -289,7 +289,7 @@ public class DictionaryConstructorFormTests {
     @AllureId("20816")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("debug")})
     @DisplayName("Получение справочника")
     @Description("Проверить, что в ответе получаем структуру справочника после создания")
     void getDictionaryInstanceByRequest() {

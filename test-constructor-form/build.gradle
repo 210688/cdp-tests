@@ -86,62 +86,20 @@ tasks.withType(Test).configureEach {
     }
 }
 
-tasks.register('stage', Test) {
-    useJUnitPlatform {
-        includeTags 'stage'
-    }
-}
+def testTags = [
+        'prodCdpV2',
+        'preprodCdpV2',
+        'lcs',
+        'mydistrict',
+        'debug',
+        'onlyStageAndPreprod',
+        'regres',
+]
 
-tasks.register('preprod', Test) {
-    useJUnitPlatform {
-        includeTags 'preprod'
-    }
-}
-
-tasks.register('prod', Test) {
-    useJUnitPlatform {
-        includeTags 'prod'
-    }
-}
-
-tasks.register('onlyStageAndPreprod', Test) {
-    useJUnitPlatform {
-        includeTags 'onlyStageAndPreprod'
-    }
-}
-
-tasks.register('regres', Test) {
-    useJUnitPlatform {
-        includeTags 'regres'
-    }
-}
-
-task debug(type: Test) {
-    useJUnitPlatform {
-        includeTags 'debug'
-    }
-}
-
-task mydistrict(type: Test) {
-    useJUnitPlatform {
-        includeTags 'mydistrict'
-    }
-}
-
-task lcs(type: Test) {
-    useJUnitPlatform {
-        includeTags 'lcs'
-    }
-}
-
-tasks.register('preprodCdpV2', Test) {
-    useJUnitPlatform {
-        includeTags 'preprodCdpV2'
-    }
-}
-
-tasks.register('prodCdpV2', Test) {
-    useJUnitPlatform {
-        includeTags 'prodCdpV2'
+testTags.each { tagName ->
+    tasks.register(tagName, Test) {
+        useJUnitPlatform {
+            includeTags tagName
+        }
     }
 }
