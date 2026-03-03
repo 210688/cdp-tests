@@ -14,6 +14,7 @@ run_tests:
       '-Denvironment=preprod'
       '-Dbrowser.name=chrome'
       '-Dbrowser.version=143.0'
+      '-Dweb.url=https://smart-predprod.mos.ru'
       '-DrunMode=remote'
       '-DremoteDriverUrl=http://10.15.4.113:4444/wd/hub'
   rules:
