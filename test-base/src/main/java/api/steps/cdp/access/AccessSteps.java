@@ -1122,11 +1122,21 @@ public class AccessSteps {
                     .body(requestBody)
                     .patch(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithOneEmptyFieldJsonPatch(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"jsonPatch\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

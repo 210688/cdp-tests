@@ -767,6 +767,7 @@ public class AccessTests {
     void updateDocumentOfGivenTypeViaPatchRequestWithOneEmptyFieldJsonPatch() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithOneEmptyFieldJsonPatch
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_BAD_REQUEST);
+        AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithOneEmptyFieldJsonPatch(errorMessage, JSON_PARSE_ERROR.content);
     }
 }
 
