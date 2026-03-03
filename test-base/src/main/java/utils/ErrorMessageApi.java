@@ -69,7 +69,9 @@ public enum ErrorMessageApi {
     DOCUMENT_TYPE_IS_NOT_SUPPORTED("Тип документа не поддерживается."),
     ERROR_CALCULATING_SHORT_CODE_REQUEST("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, " +
-            "Некорректный краткий код типа документа: REQUEST,REQUEST");
+            "Некорректный краткий код типа документа: REQUEST,REQUEST"),
+    DOCUMENT_TYPE_IS_NOT_SUPPORTED_PATCH("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, " +
+            "Тип документа не поддерживается.");
 
 
     public final String content;

@@ -723,7 +723,7 @@ public class AccessTests {
     @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" со всеми пустыми полями")
     void updateDocumentOfGivenTypeViaPatchRequestWithAllFieldsEmpty() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithAllFieldsEmpty("NULL", "NULL", SC_NOT_FOUND);
-
+        AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_PATCH.content);
     }
 }
 
