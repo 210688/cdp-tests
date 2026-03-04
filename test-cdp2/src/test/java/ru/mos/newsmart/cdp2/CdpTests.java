@@ -238,7 +238,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("Возможности")
     @AllureId("28747")
-    @Disabled
+    //@Disabled
     @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
     @Comment(description = "Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
     @Owner("Kozlov")
@@ -383,9 +383,9 @@ public class CdpTests extends Cdp2TestBase {
                 .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS))
                 .openDictInSearchResult(String.valueOf(DICT_BP))
                 .checkAndDeleteAddedProcessInTableOfDictBusinessProcess(); //5
-        /*modellerPage
+        modellerPage
                 .openModellerPage()
-                .checkAndDeleteOfUploadedDeploy();*/// 3
+                .checkAndDeleteOfUploadedDeploy();// 3
     }
 
     @Test
