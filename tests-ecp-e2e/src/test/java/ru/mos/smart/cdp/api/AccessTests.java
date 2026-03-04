@@ -791,10 +791,11 @@ public class AccessTests {
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("prod")})
     @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" на неподдерживаемый документ")
-    @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с спецсимволом")
+    @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" на неподдерживаемый документ")
     void updateDocumentOfGivenTypeViaPatchRequestToAnUnsupportedDocument() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestToAnUnsupportedDocument
                 ("REQ", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_NOT_FOUND);
+        AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestOnAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_PATCH.content);
     }
 }
 
