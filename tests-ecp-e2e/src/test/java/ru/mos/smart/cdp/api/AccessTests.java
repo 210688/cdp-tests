@@ -807,7 +807,9 @@ public class AccessTests {
     @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" с методом GET")
     @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с методом GET")
     void updateDocumentOfGivenTypeViaPatchRequestWithTheGetMethod() {
-
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithTheGetMethod
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
 }
 
