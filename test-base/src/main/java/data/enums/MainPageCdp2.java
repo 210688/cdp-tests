@@ -22,6 +22,10 @@ public enum MainPageCdp2 {
     CHANGE_NEWS("Изменить новость"),
     REGISTERS("Реестры"),
     NEWS_AND_NOTIFICATIONS("Новости и уведомления"),
+    SUCCESSFULLY("  Вы успешно "),
+    REGISTERED(" зарегистрировались "),
+    HEADER_OF_SUCCESSFUL_REGISTRATION_CARD(" Вы успешно прошли регистрацию на платформе  "),
+    DESCRIPTION_OF_SUCCESSFUL_REGISTRATION_CARD("Ниже приложен файл, если вы захотите вернуться к обучению по работе с платформой"),
     ALL_NEWS("Все новости");
 
     private final String value;
