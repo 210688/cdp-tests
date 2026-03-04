@@ -3,6 +3,7 @@ package steps;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import data.enums.constructorForm2.DataKey;
+import helpers.junit.annotations.cdp_2.AsServiceUser;
 import io.restassured.response.Response;
 import models.constructorForm.*;
 import models.constructorForm.filter.ApplyFilterResponse;
@@ -15,7 +16,6 @@ import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.FileStructura.PivotInstanceDataDto;
 import org.assertj.core.api.SoftAssertions;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -29,15 +29,15 @@ import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueC
 import static helpers.BaseApiSteps.checkStatusCode;
 import static helpers.constructorForm.DataValueProviderConstructorForm2.json;
 import static io.qameta.allure.Allure.step;
-import static io.restassured.http.ContentType.MULTIPART;
 import static java.lang.String.format;
 import static utils.FileUtils.readStringFromFile;
 
+@AsServiceUser
 public class ConstructorFormSteps {
 
     private SuccessObjectDto createFormData(String stepName, SuccessObjectDto formData) {
         return step(stepName, () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = getConstructorForm2ServiceUser()
                     .body(formData)
                     .post(META_OBJECT_ENDPOINT.getUrl())
                     .then()
@@ -186,16 +186,17 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response getDownloadImage(int httpStatusCode) {
+/*    public static Response getDownloadImage(int httpStatusCode) {
         return step("Скачать изображение", () -> {
             Response response = getConstructorForm2ServiceUser()
-                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "ea055f97-82f2-467d-a51c-0eca09aefa39")
+                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "83104f6c-a8e6-4bac-a8d0-a16edc4ec21a")
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
         });
-    }
+    }*/
 
     public static List<PermissionsDtoItem> getUserAccessRightToTheObject(String formId, int httpStatusCode) {
         return step("Получить права доступа пользователя по идентификатору объекта.", () -> {
@@ -311,7 +312,7 @@ public class ConstructorFormSteps {
     public static Response savePivotChanges(String pivotInstanceGuid, int httpStatusCode) {
         String url = SAVE_PIVOT_INSTANCE.getUrlWithParams(pivotInstanceGuid);
         return step("Сохранить изменения объекта после внесения изменений", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = getConstructorForm2ServiceUser()
                     .post(url)
                     .then()
                     .extract()
@@ -320,7 +321,6 @@ public class ConstructorFormSteps {
             return response;
         });
     }
-
 
     public static Response addFillFact(List<ColumnData> payload, String indicatorId, int httpStatusCode) {
         String url = CHANGES_CELLS.getUrlWithParams(indicatorId);
@@ -333,22 +333,6 @@ public class ConstructorFormSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
-        });
-    }
-
-    public static FileUploadResult loadFileInStorage(String storage, File fileToUpload, int httpStatusCode) {
-        String url = LOAD_FILE_IN_STORAGE_TYPE_ENDPOINT.getUrlWithParams(storage) + fileToUpload.getName();
-
-        return step("Загрузить файл в хранилище", () -> {
-            Response response = givenServiceUserCdpV2()
-                    .contentType(MULTIPART)
-                    .multiPart("formFile", fileToUpload, "text/plain")
-                    .post(url)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(FileUploadResult.class);
         });
     }
 
@@ -510,7 +494,7 @@ public class ConstructorFormSteps {
     public static PivotInstanceDataDto writeFileToCell(String pivotId, Object payload, int httpStatusCode) {
         String url = CHANGES_CELLS.getUrlWithParams(pivotId);
         return step("Отправить запрос на запись ссылки на файл в ячейку", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = getConstructorForm2ServiceUser()
                     .body(payload)
                     .post(url)
                     .then()

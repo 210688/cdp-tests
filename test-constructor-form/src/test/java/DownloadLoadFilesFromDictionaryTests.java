@@ -1,7 +1,9 @@
 import api.steps.constructorForm2.FormRegistry;
-import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
+import helpers.junit.annotations.cdp_2.ServiceUser;
+import helpers.junit.annotations.cdp_2.TestDir;
+import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.builders.CellPayloadBuilder;
@@ -17,25 +19,32 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
+import utils.constructorFormUtils.TestFileFactory;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 
+import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
+import static api.steps.constructorForm2.filestorage.FilestorageSteps.validateUploadResponse;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
-import static steps.ConstructorFormSteps.*;
+import static steps.ConstructorFormSteps.savePivotChanges;
+import static steps.ConstructorFormSteps.writeFileToCell;
 import static steps.DynamicFileValidator.validateFileUploadResponse;
 import static steps.FileStorageValidator.loadFileInDictionaryCell;
-import static steps.FileStorageValidator.validateUploadResponse;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
 import static utils.constructorFormUtils.AttributeFixtures.file;
 
+@UseTestFiles
 @DeleteObjectFromCreate
+@ServiceUser
 public class DownloadLoadFilesFromDictionaryTests {
 
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
@@ -67,7 +76,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         DictionaryModel model = result.getDictionaryModel();
 
         addElement(dictionaryId, model, 200);
-        String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(String.valueOf(dictionaryId));
+        String pivotInstanceGuid = getPivotInstanceId(String.valueOf(dictionaryId));
 
         FileUploadDto request = FileUploadDto.builder()
                 .elementId(1)
@@ -117,7 +126,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         DictionaryModel model = result.getDictionaryModel();
 
         addElement(dictionaryId, model, 200);
-        String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(String.valueOf(dictionaryId));
+        String pivotInstanceGuid = getPivotInstanceId(String.valueOf(dictionaryId));
 
         FileUploadDto request = FileUploadDto.builder()
                 .elementId(1)
@@ -153,10 +162,13 @@ public class DownloadLoadFilesFromDictionaryTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Скачать файл из тестового справочника")
     @Description("Проверить, что тестовый файл успешно скачивается после загрузки в справочник")
-    void createAndDownloadFileToCellDictionary(FormRegistry formRegistry) {
-        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_TXT, EXPECTED_FILE_SIZE, "xml");
-        String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.xml";
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "testFile.txt");
+    void createAndDownloadFileToCellDictionary(FormRegistry formRegistry, @TestDir Path dir) throws IOException {
+        Path tmp = TestFileFactory.fileMb(dir, 1, "tmp");
+        File file = tmp.toFile();
+
+        String expectedPattern = "upload_test_\\d+\\.tmp";
+
+        FileDownloadManager fdm = new FileDownloadManager(dir);
 
         FormSetupResult result = setupTestDictionaryWithCleanup(
                 formRegistry,
@@ -168,7 +180,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         DictionaryModel model = result.getDictionaryModel();
 
         addElement(dictionaryId, model, 200);
-        String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(String.valueOf(dictionaryId));
+        String pivotInstanceGuid = getPivotInstanceId(String.valueOf(dictionaryId));
 
         FileUploadDto request = FileUploadDto.builder()
                 .elementId(1)
@@ -179,7 +191,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 .discriminator("DictionaryFileLinkInfoDto")
                 .build();
 
-        FileUploadResult uploadResponse = loadFileInDictionaryCell("Local", "testFile.txt", request, 200);
+        FileUploadResult uploadResponse = loadFileInDictionaryCell("Local", ".tmp", request, 200);
         validateUploadResponse(uploadResponse);
         String fileId = uploadResponse.getFileId();
 
@@ -191,9 +203,10 @@ public class DownloadLoadFilesFromDictionaryTests {
 
         PivotInstanceDataDto response = writeFileToCell(pivotInstanceGuid, payload, 200);
         savePivotChanges(pivotInstanceGuid, 200);
+
         validateFileUploadResponse(response, expectedPattern);
-        Response resp = getDownloadFileById(fileId, 200);
-        fileDownloadManager.downloadAndValidateFile(resp);
-        clearTempDirectory(TEMP_PATH);
+
+        Response download = fdm.downloadById(fileId);
+        fdm.downloadSaveAndValidate(download, ".tmp");
     }
 }

@@ -9,6 +9,6 @@ import static java.lang.annotation.ElementType.TYPE;
 
 @Retention(RetentionPolicy.RUNTIME)
 @Target(TYPE)
-@AuthorizedAs(user = SERVICE_USER_CDP_V2)
+@AuthorizedAs(SERVICE_USER_CDP_V2)
 public @interface ServiceUser {
 }

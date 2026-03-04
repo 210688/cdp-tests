@@ -255,6 +255,13 @@ public class RandomUtils {
         return format("autotest_%s_%s", uuidPart, timestamp);
     }
 
+    public static File createUploadFile(String extension) throws IOException {
+        Path dir = Paths.get("build/uploads");
+        Files.createDirectories(dir);
+
+        return Files.createTempFile(dir, "autotest_", extension).toFile();
+    }
+
     public static File createTextFileWithContent(String directoryPath, String fileName, String content, String fileExtension) {
         if (!FILE_NAME_REGEX.matcher(fileName).matches()) {
             throw new IllegalArgumentException("В имени файла содержатся недопустимые символы, создание файла невозможно: " + fileName);
