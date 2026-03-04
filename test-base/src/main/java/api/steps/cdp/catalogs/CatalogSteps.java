@@ -345,7 +345,6 @@ public class CatalogSteps {
                     .body(requestMessage)
                     .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -652,7 +651,6 @@ public class CatalogSteps {
             Response response = givenServiceUser()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -888,7 +886,6 @@ public class CatalogSteps {
             Response response = givenServiceUser()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -988,7 +985,6 @@ public class CatalogSteps {
             Response response = givenAuthUser()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

@@ -45,7 +45,6 @@ public class AccessSteps {
             Response response = givenServiceUser()
                     .get(USER_LIST.getUrl() + fio)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -1118,11 +1117,11 @@ public class AccessSteps {
     public static ErknmData updateDocumentOfGivenTypeViaPatchRequestWithOneEmptyFieldJsonPatch(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"jsonPatch\"", () -> {
             String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
-            String requestBody = "{}";            Response response = givenServiceUser()
+            String requestBody = "{}";
+            Response response = givenServiceUser()
                     .body(requestBody)
                     .patch(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -1164,6 +1163,22 @@ public class AccessSteps {
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData updateDocumentOfGivenTypeViaPatchRequestToAnUnsupportedDocument(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа через PATCH \"REQUEST\" на неподдерживаемый документ", () -> {
+            String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+            String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(filePath)
+                    .patch(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
         });
     }
 }
