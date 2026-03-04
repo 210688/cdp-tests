@@ -797,6 +797,18 @@ public class AccessTests {
                 ("REQ", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_NOT_FOUND);
         AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestOnAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_PATCH.content);
     }
+
+    @Test
+    @AllureId("33058")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" с методом GET")
+    @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с методом GET")
+    void updateDocumentOfGivenTypeViaPatchRequestWithTheGetMethod() {
+
+    }
 }
 
 
