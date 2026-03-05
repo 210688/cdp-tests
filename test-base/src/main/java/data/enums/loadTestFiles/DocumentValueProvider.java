@@ -1194,6 +1194,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "100dfc26-5b68-4016-ae1e-4669547c1694");
         preProdValues.put("MDM_API_V1_NSI_NICK_NAME", "name");
         preProdValues.put("ACCESS_DELETE_ID", "923cd258-4ee5-4189-bad8-4d90d8086c83");
+        preProdValues.put("CATALOGS_LOG_DOCS_ID", "1c225c88-5ae6-427f-9ddc-dc0617eac8e3");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
