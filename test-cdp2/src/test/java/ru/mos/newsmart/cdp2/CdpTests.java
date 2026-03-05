@@ -208,7 +208,6 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("Главная страница")
-    @Defect({"https://itpm.mos.ru/browse/CDP-1932"})
     @AllureId("28225")
     @Owner("Kozlov")
     @Layer("UI")
@@ -238,7 +237,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("Возможности")
     @AllureId("28747")
-    //@Disabled
+    @Disabled
     @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
     @Comment(description = "Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
     @Owner("Kozlov")
