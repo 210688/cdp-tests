@@ -32,7 +32,6 @@ import static utils.SoftAssertUtils.softAssertions;
 
 public class AssertionService {
     private static final LoadTestUser LCS_AUTOTESTS = new LoadTestUser(12);
-    private static final int NAME_COLUMN_INDEX = 1;
 
     public void checkCreateFolder(FolderDto actualFolderId) {
         step(MessageFormat.format("Проверить, что папка c ID {0} создана", actualFolderId.getId()), () -> {

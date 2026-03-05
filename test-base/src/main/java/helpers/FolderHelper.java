@@ -29,12 +29,11 @@ public class FolderHelper {
     }
 
     public static void deleteFolderWithCreatedElements(int folderId) {
-        if (folderId != -1) {
-            Response response = deleteOne(folderId);
-            assertDeletedSuccessfully(response);
-        } else {
-            fail("Нет действительного folderId. Убедитесь, что папка для создания элементов формы создана");
+        if (folderId <= 0) {
+            fail("Нет действительного folderId (<=0). Убедитесь, что папка создана");
         }
+        Response response = deleteOne(folderId);
+        assertDeletedSuccessfully(response);
     }
 }
 

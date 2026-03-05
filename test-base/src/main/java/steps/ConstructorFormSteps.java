@@ -41,6 +41,7 @@ public class ConstructorFormSteps {
                     .body(formData)
                     .post(META_OBJECT_ENDPOINT.getUrl())
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(SuccessObjectDto.class);
@@ -73,7 +74,7 @@ public class ConstructorFormSteps {
 
     public FolderDto createFolder(FolderDto expectedData) {
         return step("Создать папку", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = getConstructorForm2ServiceUser()
                     .body(expectedData)
                     .post(META_OBJECT_ENDPOINT.getUrl())
                     .then()

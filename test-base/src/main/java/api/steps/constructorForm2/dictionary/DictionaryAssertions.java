@@ -93,7 +93,7 @@ public class DictionaryAssertions {
                                                         List<ExpectedAttribute> expectedAttributes) {
 
         step(format(
-                "Проверить добавление %d атрибутов в справочник dictionaryId=%d",
+                "Проверить добавление %d атрибута в справочник dictionaryId=%d",
                 expectedAttributes.size(),
                 dictionaryId
         ), () -> {
