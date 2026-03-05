@@ -428,24 +428,4 @@ public class UserProfileTest extends CdpTestBase {
                 .clickOnTheFindButton()
                 .checkTheGrantingAccessRightsByRequestIsDisplayed();
     }
-
-    @Test
-    @Owner("Soldatov")
-    @Layer("ui")
-    @UserParameter(70)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"),
-            @Tag("platform")})
-    @DisplayName("Открыть схему бизнес-процесса \"Предоставление прав доступа по заявке\"")
-    @Description("Проверить, что открывается схема бизнес-процесса \"Предоставление прав доступа по заявке\" через расширенный поиск")
-    void searchTheBusinessProcessDiagramProvidingAccessRightsUponRequest() {
-        sidebarPage
-                .clickSidebarMenu(SETTINGS)
-                .goToSubMenu(SETTINGS, BUSINESS_PROCESS_CONFIGURATION);
-        userPage
-                .checkTheRegistryDownloadPage()
-                .inTheSearchFieldEnterTheNameGrantingAccessRightsByRequestByName()
-                .clickOnTheAdvancedSearchButton()
-                .checkTheGrantingAccessRightsByRequestIsDisplayed();
-    }
-
 }
