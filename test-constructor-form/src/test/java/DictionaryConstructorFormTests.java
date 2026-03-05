@@ -142,7 +142,7 @@ public class DictionaryConstructorFormTests {
     @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений/Добавление атрибута")
-    @AllureId("33258")
+    @AllureId("32690")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
