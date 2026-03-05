@@ -781,7 +781,7 @@ public class AccessTests {
     void updateDocumentOfGivenTypeUsingPatchRequestWithSpecialCharacter() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeUsingPatchRequestWithSpecialCharacter
                 ("!", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_BAD_REQUEST);
-        AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithSpecialCharacter(errorMessage, JSON_PARSE_ERROR.content);
+        AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithSpecialCharacter(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_PATCH.content);
     }
 
     @Test

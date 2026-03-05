@@ -80,7 +80,11 @@ public enum ErrorMessageApi {
             " deserialize instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT" +
             " token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize" +
             " instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT token\n" +
-            " at [Source: (PushbackInputStream); line: 1, column: 2]");
+            " at [Source: (PushbackInputStream); line: 1, column: 2]"),
+
+    INVALID_DOCUMENT_TYPE_SHORT_CODE_PATCH("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
+            " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !");
+
 
     public final String content;
 
