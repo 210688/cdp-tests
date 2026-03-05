@@ -751,7 +751,7 @@ public class CatalogsTest {
             " и источнику данных \"EHD\"")
     void getInformationAboutTheSpecificationOfAttributesOfDirectory() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SPECS_RESPONSE"));
-        Response response = CatalogSteps.getInformationAboutTheSpecificationOfAttributesOfDirectory("4235", "EHD", SC_OK);
+        Response response = CatalogSteps.getInformationAboutTheSpecificationOfAttributesOfDirectory(getDocumentValue("CATALOGS_SPECS_ID"), "EHD", SC_OK);
         checkJsonEquality("Проверить, что получаем информацию о спецификации атрибутов каталога по его коду" +
                         " \"4235\" и источнику данных \"EHD\"",
                 expectedResponse, response);

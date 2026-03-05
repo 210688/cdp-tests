@@ -359,6 +359,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID_RESPONSE", "filesForTests/catalogs/dict_entries_dict_id/stage/response.json");
         stageValues.put("CATALOGS_DICT_ALL_RESPONSE", "filesForTests/catalogs/dict_all/stage/response.json");
         stageValues.put("CATALOGS_SPECS_RESPONSE", "filesForTests/catalogs/catalog_specs/stage/response.json");
+        stageValues.put("CATALOGS_SPECS_ID", "147");
         stageValues.put("CATALOGS_ALL_ID", "filesForTests/catalogs/catalogs_all_id/response.json");
         stageValues.put("MDM_API_V1_TIME_TABLE_RESPONSE", "filesForTests/mdm/mdm_api_v1_time_table/response.json");
         stageValues.put("CATALOGS_SCHEMA_JSON_REPRESENTATION_RESPONSE", "filesForTests/catalogs/shema_json/response.json");
@@ -691,6 +692,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_DICT_DELETE_RESPONSE", "filesForTests/mdm/mdm_delete_response/preprod/response.json");
         preProdValues.put("BPM_RUNTIME_TASKS_TASK_ID_REQUEST", "filesForTests/bpm/bpm_runtime_task_request/request.json");
         preProdValues.put("BPM_TASK_ID", "387816");
+        preProdValues.put("CATALOGS_SPECS_ID", "4235");
         preProdValues.put("BPM_TASK_ID_TAKEON", "387816");
         preProdValues.put("IDP_REG_FIRST_LOGIN_FLOW_RESPONSE", "filesForTests/idp-reg/response.json");
         preProdValues.put("BPM_TASK_ID_TAKEON_RESPONSE", "filesForTests/bpm/bpm_task_takeoff/preprod/response.json");
@@ -1369,6 +1371,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_BP_DEFINITIONS_PREFIXES_RELOAD_RESPONSE", "filesForTests/bpm/bpm_definitions_prefixes/prod/response.json");
         prodValues.put("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID", "8d6c7601-86c8-443d-88ab-8ad1f8482498");
         prodValues.put("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM", "AUTOTEST");
+        prodValues.put("CATALOGS_SPECS_ID", "4235");
         prodValues.put("FILESTORE_V2_FILES_SYSTEM_CODE_ID", "34b19ea0-5c98-4504-ab33-a45ee2b8a4f9");
         prodValues.put("MDM_API_V1_USERS_GROUPS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_groups/response.json");
         prodValues.put("MDM_API_V1_USERS_GROUP_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_group/response.json");
