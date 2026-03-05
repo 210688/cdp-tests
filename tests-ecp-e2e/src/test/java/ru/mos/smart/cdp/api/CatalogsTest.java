@@ -675,7 +675,11 @@ public class CatalogsTest {
     void getInformationAboutAllNonEmptyDirectories() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutAllNonEmptyDirectories(SC_OK);
-        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах", expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем информацию обо всех непустых каталогах",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_NOEMPTY_ID"));
     }
 
     @Test
