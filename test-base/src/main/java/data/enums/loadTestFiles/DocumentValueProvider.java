@@ -378,6 +378,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DATA_BUFF_ID", "92b1a283-80b5-4e3f-8ab6-5e3dddd391b0");
         stageValues.put("CATALOGS_DATA_BUFF_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff/stage/response.json");
         stageValues.put("CATALOGS_LOG_DOC_ID", "d8c8e020-9ec7-4ff3-b633-4ebd419f97c4");
+        stageValues.put("CATALOGS_LOG_DOCS_ID", "751c6377-9a31-4f35-b51c-901c0b482a26");
         stageValues.put("CATALOGS_LOG_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_log_id/stage/response.json");
         stageValues.put("ETP_CRUD_FETCH_REQUEST", "filesForTests/etp/etp_crud_fetch/request/stage/request.json");
         stageValues.put("ETP_CRUD_FETCH_RESPONSE", "filesForTests/etp/etp_crud_fetch/response/stage/response.json");

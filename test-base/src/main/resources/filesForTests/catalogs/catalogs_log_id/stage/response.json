@@ -1,9 +1,11 @@
 {
-    "id": "75a19366-8eef-419b-8114-aeaa48ca8f5f",
-    "idDoc": "d8c8e020-9ec7-4ff3-b633-4ebd419f97c4",
-    "docType": "CATALOGSPEC",
-    "dateEdit": "2026-01-13T17:24:53.972",
-    "userName": "auth_test",
-    "jsonPatch": [],
-    "notes": "Загрузка документов типа Спецификация атрибутов каталога ЕХД"
-  }
+        "id": "751c6377-9a31-4f35-b51c-901c0b482a26",
+        "idDoc": "d8c8e020-9ec7-4ff3-b633-4ebd419f97c4",
+        "docType": "CATALOGSPEC",
+        "dateEdit": "2026-02-25T10:41:56.266",
+        "userName": "auth_test",
+        "jsonPatch": [
+            
+        ],
+        "notes": "Загрузка документов типа Спецификация атрибутов каталога ЕХД"
+    }
