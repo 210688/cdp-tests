@@ -779,7 +779,7 @@ public class AccessTests {
     @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" с спецсимволом")
     @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с спецсимволом")
     void updateDocumentOfGivenTypeUsingPatchRequestWithSpecialCharacter() {
-        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithOneEmptyFieldJsonPatch
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeUsingPatchRequestWithSpecialCharacter
                 ("!", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_BAD_REQUEST);
         AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithSpecialCharacter(errorMessage, JSON_PARSE_ERROR.content);
     }
