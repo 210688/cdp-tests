@@ -170,7 +170,7 @@ public class DocumentValueProvider {
         stageValues.put("ETP_CRUD_PATCH_ID_REQUEST_XML", "filesForTests/etp/request_xml/request.json");
         stageValues.put("ETP_CRUD_PATCH_ID_RESPONSE_XML", "filesForTests/etp/response_xml/stage/response.json");
         stageValues.put("BPM_USER_TASKS_ID_RESPONSE", "filesForTests/bpm/bpm_user_id/stage/response.json");
-        stageValues.put("BPM_USER_TASKS_ID", "465806");
+        stageValues.put("BPM_USER_TASKS_ID", "464054");
         stageValues.put("RNIP_PAYMENT_CONTROLLER_ID_RESPONSE", "filesForTests/rnip/payment-controller/id_response/stage/response.json");
         stageValues.put("RNIP_PAYMENT_CONTROLLER_ID", "0108c37b-f764-418b-8a93-c579cdc057e4");
         stageValues.put("BPM_BP_DEFINITIONS_VERSIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_definitions_info/stage/response.json");
