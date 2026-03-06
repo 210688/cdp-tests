@@ -1,5 +1,7 @@
+import api.model.response.file.ErrorResponse;
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
-import helpers.junit.annotations.cdp_2.ServiceUser;
+import helpers.junit.annotations.cdp_2.AsServiceUser;
 import helpers.junit.annotations.cdp_2.TestDir;
 import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.*;
@@ -13,22 +15,20 @@ import utils.FileDownloadManager;
 import java.io.IOException;
 import java.nio.file.Path;
 
-import static api.steps.constructorForm2.filestorage.FilestorageSteps.loadFileInStorage;
-import static api.steps.constructorForm2.filestorage.FilestorageSteps.validateUploadResponse;
-import static java.lang.System.getProperty;
-import static java.nio.file.Paths.get;
+import static api.steps.constructorForm2.filestorage.FilestorageSteps.*;
+import static api.steps.constructorForm2.filestorage.UploadAssertions.assertThat;
+import static java.util.UUID.randomUUID;
 import static utils.constructorFormUtils.TestFileFactory.fileMb;
 
-@ServiceUser
+@AsServiceUser
 @UseTestFiles
+@Epic("SMART")
+@Feature("LCS")
+@Story("FileStorage")
 public class UploadFileInFilestorageFromConstructorFormTests {
-    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
 
     @Test
     @AllureId("31124")
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("FileStorage")
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -37,14 +37,35 @@ public class UploadFileInFilestorageFromConstructorFormTests {
     void checkLoadFileInDbStorageTest(@TestDir Path dir) throws IOException {
         Path tmp = fileMb(dir, 1, "tmp");
         FileUploadResult uploadResponse = loadFileInStorage("Db", tmp, 200);
-        validateUploadResponse(uploadResponse);
+
+        assertThat(uploadResponse)
+                .isValid()
+                .all();
+    }
+
+    @Test
+    @AllureId("33332")
+    @Component("Загрузка файлов")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление файла с заданием его идентификатора")
+    @Description("Проверить, что файл c заданным id загружается в хранилище")
+    void checkAddFileWithId(@TestDir Path dir) throws IOException {
+        String uuid = randomUUID().toString();
+        Path tmp = fileMb(dir, 1, "tmp");
+        FileUploadResult uploadResult = addFileWithId("S3",
+                uuid,
+                tmp,
+                200
+        );
+
+        assertThat(uploadResult)
+                .isValid()
+                .all();
     }
 
     @Test
     @AllureId("31121")
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("FileStorage")
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -53,29 +74,29 @@ public class UploadFileInFilestorageFromConstructorFormTests {
     void checkLoadFileInLocalStorageTest(@TestDir Path dir) throws IOException {
         Path tmp = fileMb(dir, 1, "tmp");
         FileUploadResult uploadResponse = loadFileInStorage("local", tmp, 200);
-        validateUploadResponse(uploadResponse);
+
+        assertThat(uploadResponse)
+                .isValid()
+                .all();
     }
 
     @Test
     @AllureId("31123")
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("FileStorage")
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Загрузка файла в хранилище 'S3' ")
-    @Description("Проверить, что файл загружается в хранилище 'S3' ")
+    @DisplayName("Добавление файла используя в качестве хранилища файлов S3")
+    @Description("Проверить, что файл добавляется в хранилище 'S3' ")
     void checkLoadFileInS3StorageTest(@TestDir Path dir) throws IOException {
         Path tmp = fileMb(dir, 1, "tmp");
-        FileUploadResult uploadResponse = loadFileInStorage("local", tmp, 200);
-        validateUploadResponse(uploadResponse);
+        FileUploadResult uploadResponse = loadFileInStorage("S3", tmp, 200);
+
+        assertThat(uploadResponse)
+                .isValid()
+                .all();
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("FileStorage")
     @Component("Скачивание файла")
     @AllureId("21854")
     @Owner("Soldatov")
@@ -86,16 +107,13 @@ public class UploadFileInFilestorageFromConstructorFormTests {
         Path tmp = fileMb(dir, 1, ".jpg");
 
         FileUploadResult upload = loadFileInStorage("local", tmp, 200);
-        validateUploadResponse(upload);
+        assertFileUploaded(upload);
 
         FileDownloadManager fdm = new FileDownloadManager(dir);
         fdm.downloadSaveAndValidate(fdm.downloadById(upload.getFileId()), ".jpg");
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("FileStorage")
     @Component("Скачивание файла")
     @AllureId("21847")
     @Owner("Soldatov")
@@ -106,18 +124,44 @@ public class UploadFileInFilestorageFromConstructorFormTests {
         Path tmp = fileMb(dir, 1, ".pdf");
 
         FileUploadResult upload = loadFileInStorage("local", tmp, 200);
-        validateUploadResponse(upload);
+        assertFileUploaded(upload);
 
         FileDownloadManager fdm = new FileDownloadManager(dir);
         fdm.downloadSaveAndValidate(fdm.downloadById(upload.getFileId()), ".pdf");
     }
 
+    @Test
+    @AllureId("33330")
+    @Component("Загрузка файлов")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Ошибка при добавлении файла с невалидным storageType")
+    @Description("Проверить, что при передаче некорректного storageType сервис возвращает ошибку валидации")
+    void uploadFileInvalidStorageType(@TestDir Path dir) throws IOException {
+        Path tmp = fileMb(dir, 1, "tmp");
+        ErrorResponse errorResponse = loadFileInStorageInvalid("INVALID", tmp, 400);
+        assertInvalidStorageType(errorResponse);
+    }
+
+    @Test
+    @Comment(description = "Фактическое поведение: сервис возвращает 500 Internal Server Error из-за NullReferenceException в AddFileAsync.",
+            issue = "   https://itpm.mos.ru/browse/CDP-2418, https://itpm.mos.ru/browse/CDP-2419, "
+    )
+    @AllureId("33331")
+    @Component("Загрузка файлов")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("AddFileWithId без formFile должен возвращать 400 Bad Request")
+    @Description("Проверить, что без multipart-поля formFile сервис возвращает 400 Bad Request.")
+    void addFileWithIdWithoutFormFileShouldReturnBadRequest() {
+        String fileId = randomUUID().toString();
+        ErrorResponse error = loadFileWithIdWithoutFile("S3",
+                fileId,
+                "test.txt",
+                400
+        );
+
+        assertValidationError(error, "formFile");
+    }
 }
-
-
-
-
-
-
-
 

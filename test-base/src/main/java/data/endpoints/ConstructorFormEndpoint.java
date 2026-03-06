@@ -187,8 +187,16 @@ public enum ConstructorFormEndpoint {
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
             PROD, "prod/values/%s",
-            PREPRODCDPV2, "filestorage/api/File/AddFile/%s/",
-            PRODCDPV2, "filestorage/api/File/AddFile/%s/"
+            PREPRODCDPV2, "filestorage/api/File/AddFile/%s",
+            PRODCDPV2, "filestorage/api/File/AddFile/%s"
+    )),
+
+    ADD_FILE_WITH_ID(Map.of(
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "filestorage/api/File/AddFileWithId/%s/%s",
+            PRODCDPV2, "filestorage/api/File/AddFileWithId/%s/%s"
     )),
 
     FILES_STORAGE_ENDPOINT(Map.of(

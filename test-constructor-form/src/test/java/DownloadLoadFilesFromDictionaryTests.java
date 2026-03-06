@@ -28,7 +28,7 @@ import java.util.List;
 
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
-import static api.steps.constructorForm2.filestorage.FilestorageSteps.validateUploadResponse;
+import static api.steps.constructorForm2.filestorage.FilestorageSteps.assertFileUploaded;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
@@ -88,7 +88,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 .build();
 
         FileUploadResult uploadResponse = loadFileInDictionaryCell("Local", "testFile.txt", request, 200);
-        validateUploadResponse(uploadResponse);
+        assertFileUploaded(uploadResponse);
 
         List<CellPayload> payload = CellPayloadBuilder.newPayload()
                 .withColumn(3)
@@ -138,7 +138,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 .build();
 
         FileUploadResult uploadResponse = loadFileInDictionaryCell("Local", "testFile.xml", request, 200);
-        validateUploadResponse(uploadResponse);
+        assertFileUploaded(uploadResponse);
 
         List<CellPayload> payload = CellPayloadBuilder.newPayload()
                 .withColumn(3)
@@ -192,7 +192,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 .build();
 
         FileUploadResult uploadResponse = loadFileInDictionaryCell("Local", ".tmp", request, 200);
-        validateUploadResponse(uploadResponse);
+        assertFileUploaded(uploadResponse);
         String fileId = uploadResponse.getFileId();
 
         List<CellPayload> payload = CellPayloadBuilder.newPayload()
