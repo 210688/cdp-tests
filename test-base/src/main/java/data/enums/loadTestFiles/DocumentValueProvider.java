@@ -1270,6 +1270,7 @@ public class DocumentValueProvider {
         prodValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/prod/response.json");
         prodValues.put("USERPROFILE_ID_REQUEST", "filesForTests/userprofile/userprofile_id/prod/request.json");
         prodValues.put("USERPROFILE_ID", "01869f71-ee40-4236-bf61-8f49c3390c6b");
+        prodValues.put("CATALOGS_SPEC_ID", "a3d243a3-0b6d-436e-a461-8e08955d8796");
         prodValues.put("USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_id/response/prod/response.json");
         prodValues.put("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE", "filesForTests/access/access_crud_patch/request/true/request.json");
         prodValues.put("ACCESS_CRUD_PATCH_ID_REQUEST_FALSE", "filesForTests/access/access_crud_patch/request/request.json");
