@@ -41,7 +41,6 @@ public class ConstructorFormSteps {
                     .body(formData)
                     .post(META_OBJECT_ENDPOINT.getUrl())
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(SuccessObjectDto.class);
@@ -290,7 +289,6 @@ public class ConstructorFormSteps {
             Response response = getConstructorForm2ServiceUser()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
@@ -599,7 +597,6 @@ public class ConstructorFormSteps {
                     .body(body)
                     .post(GET_MODEL_PARAMETRS.getUrl())
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response;
