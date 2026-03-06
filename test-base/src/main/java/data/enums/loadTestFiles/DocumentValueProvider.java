@@ -1725,7 +1725,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_LOG_DOC", "755eb74c-1fd9-4b00-b828-27edb6dcf8ca");
         prodValues.put("CATALOGS_NOEMPTY_ID", "f35f7474-5811-4c33-a5a9-3171d6bddf2f");
         prodValues.put("CATALOGS_NOEMPTY_EHD_ID", "6d929d54-7db1-4da5-815a-12c3673f2e7c");
-        prodValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
+        prodValues.put("CATALOGS_DICT_ALL_ID", "fef7726d-6b4d-405a-99c3-82656384b3c1");
         prodValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "82cc25eb-ec04-44c8-8e31-d31aba1b0bae");
         prodValues.put("ACCESS_DELETE_ID", "c84cc4ce-44c4-432e-a0ae-927a9af2c224");
         prodValues.put("CATALOGS_LOG_DOCS_ID", "755eb74c-1fd9-4b00-b828-27edb6dcf8ca");
