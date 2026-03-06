@@ -360,6 +360,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DICT_ALL_RESPONSE", "filesForTests/catalogs/dict_all/stage/response.json");
         stageValues.put("CATALOGS_SPECS_RESPONSE", "filesForTests/catalogs/catalog_specs/stage/response.json");
         stageValues.put("CATALOGS_SPECS_ID", "147");
+        stageValues.put("CATALOGS_SPEC_ID", "b19517d1-c3b6-4b33-8cc5-08724a772cae");
         stageValues.put("CATALOGS_ALL_ID", "filesForTests/catalogs/catalogs_all_id/response.json");
         stageValues.put("MDM_API_V1_TIME_TABLE_RESPONSE", "filesForTests/mdm/mdm_api_v1_time_table/response.json");
         stageValues.put("CATALOGS_SCHEMA_JSON_REPRESENTATION_RESPONSE", "filesForTests/catalogs/shema_json/response.json");
@@ -680,6 +681,7 @@ public class DocumentValueProvider {
         preProdValues.put("RNIP_PAYMENT_CREATE_CHARGE_ID", "f79f1b13-3be1-48cc-bf50-b6af2a0d9830");
         preProdValues.put("RNIP_PAYMENT_CREATE_PAYMENT_ID", "3303E1D1806202400000137135213159");
         preProdValues.put("RNIP_CHARGE_ID_ACKNOWLEDGMENT", "00d5c57e-2b69-4157-bddb-525cfb5dfbf6");
+        preProdValues.put("CATALOGS_SPEC_ID", "9db787d5-8d07-42f9-9e99-599a63dc20b5");
         preProdValues.put("CHED_ASYNC_ID_UPLOAD", "c79a3061-8f71-4fcf-b08a-08c8629639d1");
         preProdValues.put("CHED_ASYNC_ID_UPLOAD_RESPONSE", "filesForTests/ched/ched-upload/preprod/response.json");
         preProdValues.put("CHED_ASYNC_ID_DOWNLOAD", "47f3be21-7a97-4f74-94dd-3b4411c2726b");
