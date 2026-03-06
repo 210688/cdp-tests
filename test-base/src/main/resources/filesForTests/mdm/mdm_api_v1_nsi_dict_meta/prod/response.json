@@ -1,37 +1,25 @@
 {
-    "nick": "autotests25",
-    "name": "Тестовыйй",
-    "hierarchyDict": 0,
-    "deleted": 0,
-    "sysName": "AUTOTEST",
-    "note": null,
-    "context": "SYSTEM",
-    "transfer": 0,
-    "metaAttributes": [
-        {
-            "nick": "Code",
-            "name": "Код раздела",
-            "typeAttr": "string",
-            "nickDictLink": null,
-            "arrayAttr": 0,
-            "required": 0,
-            "deleted": 0,
-            "note": null,
-            "orders": 0,
-            "unique": 0
-        },
-        {
-            "nick": "attrs",
-            "name": "Код Услуги",
-            "typeAttr": "link",
-            "nickDictLink": "mr_program_BasesInclusion",
-            "arrayAttr": 0,
-            "required": 0,
-            "deleted": 1,
-            "note": null,
-            "orders": 1,
-            "unique": 0
-        }
-    ],
-    "elements": null
-}
+          "nick": "autotests25",
+          "name": "Тестовыйй",
+          "hierarchyDict": 0,
+          "deleted": 1,
+          "sysName": "AUTOTEST",
+          "note": null,
+          "context": "SYSTEM",
+          "transfer": 0,
+          "metaAttributes": [
+              {
+                  "nick": "Code",
+                  "name": "Код раздела",
+                  "typeAttr": "string",
+                  "nickDictLink": null,
+                  "arrayAttr": 0,
+                  "required": 0,
+                  "deleted": 0,
+                  "note": null,
+                  "orders": 0,
+                  "unique": 0
+              }
+          ],
+          "elements": null
+      }
