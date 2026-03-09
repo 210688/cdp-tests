@@ -285,14 +285,14 @@ public class MainPage {
 
     @Step("Заполнить поле \"Наименование\"")
     public MainPage renameTheNameField(QuickLinksBlock quickLinksBlock) {
-        nameInput.shouldBe(visible, defaultTimeout())
+        nameInput.shouldBe(visible, uiTimeout())
                 .doubleClick();
 
-        enterName.shouldBe(editable, defaultTimeout())
+        enterName.shouldBe(editable, uiTimeout())
                 .setValue(quickLinksBlock.getValue())
                 .pressEnter();
 
-        enterName.shouldBe(disappear, defaultTimeout());
+        enterName.shouldBe(disappear, uiTimeout());
 
         return this;
     }
