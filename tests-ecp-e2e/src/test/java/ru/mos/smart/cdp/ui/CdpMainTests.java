@@ -109,7 +109,7 @@ public class CdpMainTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(7)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("main"), @Tag("positive"), @Tag("platform"), @Tag("cdp"),
-    @Tag("positive")})
+            @Tag("positive")})
     @DisplayName("Добавить реестры в блок \"Избранные реестры\"")
     @Description("Проверить добавление реестров в блок избранные реестры")
     void RegistersInFavoritesBlockShouldBeDisplayedAfterSuccessLogin() {
@@ -294,7 +294,12 @@ public class CdpMainTests extends CdpTestBase {
                 .clickTheSaveButton()
                 .clickTheCancelButton()
                 .checkLoadMainPage()
-                .checkLoadingOfBlockNamedTwo();
+                .checkLoadingOfBlockNamedTwo()
+                .clickTheDeleteElementButton()
+                .clickTheYesDeleteButton()
+                .clickTheSaveButton()
+                .clickTheCloseButton()
+                .checkTheDisplayOfRecordsInABlock();
     }
 
     @Test

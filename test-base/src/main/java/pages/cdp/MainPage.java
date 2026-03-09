@@ -288,7 +288,7 @@ public class MainPage {
         nameInput.shouldBe(visible, uiTimeout())
                 .doubleClick();
 
-        enterName.shouldBe(editable, uiTimeout())
+        enterName.shouldBe(editable, defaultTimeout())
                 .setValue(quickLinksBlock.getValue())
                 .pressEnter();
 
@@ -321,8 +321,9 @@ public class MainPage {
 
 
     @Step("Проверить загрузку блока с названием \"2\"")
-    public void checkLoadingOfBlockNamedTwo() {
+    public MainPage checkLoadingOfBlockNamedTwo() {
         blockNamedTwo.shouldHave(Condition.text("2"));
+        return this;
     }
 
 
