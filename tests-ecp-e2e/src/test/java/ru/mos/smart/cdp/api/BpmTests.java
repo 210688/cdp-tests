@@ -38,7 +38,7 @@ public class BpmTests {
         String login = "auth_test";
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_USER_TASKS_ID_RESPONSE"));
         Response response = getUserTasksAreComingTakingIntoAccountDelegation(login, SC_OK);
-        checkJsonBlockEquality("Проверить, что в ответе присутвует задача \"Проверить пользователя\"",
+        checkJsonBlockEquality("Проверить получение конкретной задачи в списке всех задач пользователя (с учётом делегирования)",
                 expectedResponse,
                 response,
                 "id",
