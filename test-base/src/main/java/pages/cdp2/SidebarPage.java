@@ -24,7 +24,7 @@ public class SidebarPage {
             buttonFilter = $("button.btn-type-custom"),
             buttonFavourites = $("button.btn-type-basic");
 
-    private final ElementsCollection sidebarItems = $$(".ng-trigger-expandCollapseSidebar > div").first().$$(":scope > div");
+    private final ElementsCollection sidebarItems = $$(".navi-cmp-navigation > div").first().$$(":scope > div");
 
     @Step("Раскрыть список \"{sidebarMenu}\"")
     public SidebarPage clickSidebarMenu(Sidebar sidebarMenu) {
