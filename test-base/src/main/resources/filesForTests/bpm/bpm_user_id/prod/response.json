@@ -1,13 +1,13 @@
-{
-    "id": "1599244",
-    "url": "http://smart.mos.ru/bpm/runtime/tasks/1599244",
+ {
+    "id": "2101271",
+    "url": "http://smart.mos.ru/bpm/runtime/tasks/2101271",
     "owner": null,
     "assignee": null,
     "delegationState": null,
     "name": "Проверить пользователя",
     "description": null,
-    "createTime": "2024-04-04T13:22:18.152+03:00",
-    "dueDate": "2024-04-05T08:23:00.000+03:00",
+    "createTime": "2025-07-28T15:06:16.218+03:00",
+    "dueDate": "2025-07-29T10:07:00.000+03:00",
     "priority": 50,
     "suspended": false,
     "taskDefinitionKey": "CheckUsers_ID",
@@ -16,10 +16,10 @@
     "formKey": "CheckUsers",
     "parentTaskId": null,
     "parentTaskUrl": null,
-    "executionId": "1599198",
-    "executionUrl": "http://smart.mos.ru/bpm/runtime/executions/1599198",
-    "processInstanceId": "1599198",
-    "processInstanceUrl": "http://smart.mos.ru/bpm/runtime/process-instances/1599198",
+    "executionId": "2101225",
+    "executionUrl": "http://smart.mos.ru/bpm/runtime/executions/2101225",
+    "processInstanceId": "2101225",
+    "processInstanceUrl": "http://smart.mos.ru/bpm/runtime/process-instances/2101225",
     "processDefinitionId": "sysreg_RegisterUsers_prc:10:962508",
     "processDefinitionUrl": "http://smart.mos.ru/bpm/repository/process-definitions/sysreg_RegisterUsers_prc:10:962508",
     "variables": [
@@ -27,7 +27,7 @@
         "name": "regUserLogins",
         "type": "serializable",
         "value": null,
-        "valueUrl": "http://smart.mos.ru/bpm/runtime/tasks/1599244/variables/regUserLogins/data",
+        "valueUrl": "http://smart.mos.ru/bpm/runtime/tasks/2101271/variables/regUserLogins/data",
         "scope": "global"
       },
       {
@@ -39,7 +39,7 @@
       {
         "name": "EntityIdVar",
         "type": "string",
-        "value": "18ed258c-5f7a-4e16-af5b-28320785e852",
+        "value": "07b831ad-19b2-49b0-95c1-e9a41a6e4d5e",
         "scope": "global"
       },
       {
@@ -51,7 +51,7 @@
       {
         "name": "IdpRequestId",
         "type": "long",
-        "value": 15364,
+        "value": 22023,
         "scope": "global"
       },
       {
