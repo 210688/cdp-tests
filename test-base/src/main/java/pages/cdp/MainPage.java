@@ -195,7 +195,7 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Удалить элемент\"")
     public MainPage clickTheDeleteElementButton() {
-        sleep(5000);
+        sleep(7000);
         deleteElementButton.click();
         return this;
     }
@@ -322,7 +322,7 @@ public class MainPage {
 
     @Step("Проверить загрузку блока с названием \"2\"")
     public MainPage checkLoadingOfBlockNamedTwo() {
-        blockNamedTwo.shouldHave(Condition.text("2"));
+        blockNamedTwo.shouldHave(Condition.text("2")).shouldBe(visible, defaultTimeout());
         return this;
     }
 
