@@ -24,6 +24,7 @@ public class BpmApiSteps {
             Response response = givenAuthUser()
                     .get(endpoint)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
