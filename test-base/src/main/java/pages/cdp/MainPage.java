@@ -164,7 +164,6 @@ public class MainPage {
 
     @Step("Нажать на кнопку \"Карандаш\" в блоке \"Быстрые ссылки\"")
     public MainPage clickOnThePencilButtonInTheQuickLinksBlock() {
-        sleep(5000);
         pencilButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
