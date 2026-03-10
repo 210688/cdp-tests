@@ -209,7 +209,7 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Сохранить\"")
     public MainPage clickTheSaveButton() {
-        saveButton.click();
+        saveButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
@@ -309,7 +309,7 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Отмена\"")
     public MainPage clickTheCancelButton() {
-        cancelButton.click();
+        cancelButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
