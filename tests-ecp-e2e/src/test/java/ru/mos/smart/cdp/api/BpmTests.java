@@ -35,9 +35,8 @@ public class BpmTests {
     @DisplayName("Список задач пользователя, учитывая делегирование")
     @Description("Проверить получение конкретной задачи в списке всех задач пользователя (с учётом делегирования)")
     void userTasksConsideringDelegation() throws IOException {
-        String login = "auth_test";
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_USER_TASKS_ID_RESPONSE"));
-        Response response = getUserTasksAreComingTakingIntoAccountDelegation(login, SC_OK);
+        Response response = getUserTasksAreComingTakingIntoAccountDelegation("auth_test", SC_OK);
         checkJsonBlockEquality("Проверить получение конкретной задачи в списке всех задач пользователя (с учётом делегирования)",
                 expectedResponse,
                 response,
