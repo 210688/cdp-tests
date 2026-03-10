@@ -295,6 +295,7 @@ public class CdpMainTests extends CdpTestBase {
                 .clickTheCancelButton()
                 .checkLoadMainPage()
                 .checkLoadingOfBlockNamedTwo()
+                .clickOnThePencilButtonInTheQuickLinksBlock()
                 .clickTheDeleteElementButton()
                 .clickTheYesDeleteButton()
                 .clickTheSaveButton()
