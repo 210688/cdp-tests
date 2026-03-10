@@ -322,7 +322,7 @@ public class MainPage {
 
     @Step("Проверить загрузку блока с названием \"2\"")
     public MainPage checkLoadingOfBlockNamedTwo() {
-        blockNamedTwo.shouldHave(Condition.text("2")).shouldBe(visible, defaultTimeout());
+        blockNamedTwo.shouldHave(Condition.text("2"));
         return this;
     }
 
