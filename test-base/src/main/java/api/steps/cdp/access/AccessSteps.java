@@ -1247,6 +1247,13 @@ public class AccessSteps {
             return response;
         });
     }
+
+    public static Response updateDocumentOfSpecifiedTypeRequestFullCodes(String anyDocumentTypeCode, String id, int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST_CODE"));
+        String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+        return sendRequest("Обновить документ заданного типа \"REQUEST\"(полное) с изменённым параметром code",
+                PUT, url, filePath, httpStatusCode);
+    }
 }
 
 

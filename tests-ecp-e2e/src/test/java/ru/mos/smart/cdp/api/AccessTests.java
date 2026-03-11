@@ -837,6 +837,13 @@ public class AccessTests {
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
         checkJsonEquality("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"true\"",
                 expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_RESPONSE_CODE"));
+        Response responses = AccessSteps.updateDocumentOfSpecifiedTypeRequestFullCodes("REQUEST",
+                getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляется документ заданного типа \"REQUEST\"(полное) с" +
+                        " изменённым параметром code, documentNumber, documentDate, code, name, login, fio, organization, " +
+                        "mail, extNumber",
+                expectedResponses, responses);
     }
 }
 
