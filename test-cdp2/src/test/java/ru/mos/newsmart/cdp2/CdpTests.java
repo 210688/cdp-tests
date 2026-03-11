@@ -93,7 +93,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("28845")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Создание и редактирование госуслуги")
     @Description("Проверить успешное создание госуслуги и возможность ее редактирования")
     void checkCreateAndEditGovernmentService() {
@@ -152,7 +152,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("28834")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("debug")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Создание и редактирование госфункции")
     @Description("Проверить успешное создание госфункции и возможность ее редактирования")
     void checkCreateAndEditGovernmentFunction() {

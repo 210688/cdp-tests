@@ -15,6 +15,8 @@ import java.time.Instant;
 import java.util.Random;
 
 import static com.codeborne.selenide.Configuration.fileDownload;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
 import static data.enums.Dicts.*;
 import static data.enums.Sidebar.REFERENCE_BOOKS;
 import static data.enums.Sidebar.SETTINGS;
@@ -50,15 +52,13 @@ public class DictTests extends CdpTestBase {
     }*/
 
 
-
-
     @Test
     @AllureId("20342")
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(14)
     @Component("Справочники")
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("miss")})
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("debug"), @Tag("cdp"), @Tag("positive"), @Tag("miss")})
     @DisplayName("Скачать и сохранить справочник в формате JSON")
     @Description("Проверить успешное скачивание и сохранение справочника в формате JSON")
     void checkExportSystemDictionary() {
@@ -80,7 +80,7 @@ public class DictTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(15)
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("debug"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
             @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Поиск системного справочника по \"Коду\"")
@@ -99,7 +99,7 @@ public class DictTests extends CdpTestBase {
     @Owner("Soldatov")
     @Layer("ui")
     @UserParameter(16)
-    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive")})
+    @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("debug"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive")})
     @Component("Справочники")
     @DisplayName("Поиск системного справочника по \"Наименованию\"")
     @Description("Проверить поиск системного справочника по наименованию с отображением результатов")
@@ -169,7 +169,7 @@ public class DictTests extends CdpTestBase {
     @Layer("ui")
     @UserParameter(18)
     @Tags({@Tag("catalogs"), @Tag("mdm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"),
-    @Tag("platform")})
+            @Tag("platform")})
     @Component("Справочники")
     @DisplayName("Установить флаг удаления системному справочнику")
     @Description("Проверить, что системному справочнику устанавливается статус 'Удален'. Сам справочник не удаляется")
@@ -520,6 +520,25 @@ public class DictTests extends CdpTestBase {
                 .saveButton()
                 .checkError();
 
+    }
+
+    @Test
+    @Tag("debug")
+    @Component("Справочники")
+    @DisplayName("Проверка создания диагностической карты при падении теста")
+    @Description("В Аллюр приходит диагностическая карта, в которой показываются скрины если тест упал и конфигурация Selenoid, " +
+            "что-бы не искать логи в сборке")
+    void shouldFailToCheckScreenshot() {
+        open("https://exdsda.ru/");
+        $("not-existing-element").click();
+    }
+
+    @Test
+    @Tag("debug")
+    @Component("Справочники")
+    @DisplayName("Падение до открытия браузера")
+    void failedBeforeBrowser() {
+        throw new RuntimeException("fail before open");
     }
 }
 
