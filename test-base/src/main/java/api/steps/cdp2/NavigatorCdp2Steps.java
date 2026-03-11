@@ -13,14 +13,14 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasItem;
 
 public class NavigatorCdp2Steps {
-    public void getListOfNameGuInDictionary(int httpStatusCode) {
-        step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги", () -> {
+    public void getListOfNameGuInDictionary(int httpStatusCode, String gu) {
+        step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на наличие в справочнике созданной госуслуги '{gu}'", () -> {
             Response response = getConstructorForm2ServiceUser()
                     .get(DICT_GU.getUrl());
             checkStatusCode(response.statusCode(), httpStatusCode);
             List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
             assertThat("Ответ содержит 'Госуслуга для автотестов'",
-                    allValues, hasItem("Госуслуга для автотестов"));
+                    allValues, hasItem(gu));
         });
     }
 
@@ -49,14 +49,14 @@ public class NavigatorCdp2Steps {
     }
 
     @Step("Проверка отсутствия в списке наименований созданных госуслуг в справочнике DICT_GU")
-    public boolean checkGuIsAbsentInDictionary(int httpStatusCode) {
+    public boolean checkGuIsAbsentInDictionary(int httpStatusCode, String gu) {
         Response response = getConstructorForm2ServiceUser()
                 .get(DICT_GU.getUrl())
                 .then()
                 .extract().response();
         checkStatusCode(response.statusCode(), httpStatusCode);
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
-        return !allValues.contains("Госуслуга для автотестов");
+        return !allValues.contains(gu);
     }
 
     @Step("Проверка на наличие в списке наименований госфункций в справочнике DICT_GF созданной госфункции")

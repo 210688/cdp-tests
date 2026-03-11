@@ -28,7 +28,10 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
             amountOfFeeChargedToTheApplicantOfGuField = $("textarea[placeholder='Укажите размер платы']"),
             otherRequirementsOfGuField = $("textarea[placeholder='Укажите иные требования']"),
             selectorOfGu = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
-            selectCreateGu = $("div[title='Госуслуга для автотестов']"),
+            buttonOfSelectorOfGu = $("div.parameters__item"),
+            searchFieldOfGu = $("input.selector-parameters__search"),
+            guSelector = $("div.selector-parameters__body"),
+            selectPreCreateGu = $("div[title='Автогосуслуга']"),
             addOrChangeButton = $(byText("Добавить/изменить")),
             listOfGroundsForRefusalAcceptDocumentsOfGuField = $$("textarea[placeholder='Укажите перечень оснований']").first(),
             listOfGroundsForSuspensionOfProvisionOrRefusalPublicServicesOfGuField = $$("textarea[placeholder='Укажите перечень оснований']").last(),
@@ -180,26 +183,37 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверить выбор госуслуги '{guName}' на форме \"Добавление/изменение ГУ\"")
+    public FormAddingGuPage checkSelectionOfCreateGu(String guName) {
+        selectorOfGu
+                .shouldHave(text(guName))
+                .shouldBe(visible);
+        sleep(1000);
+        return this;
+    }
+
     @Step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги")
-    public FormAddingGuPage getListOfNameGuInDictionary(int httpStatusCode) {
+    public FormAddingGuPage getListOfNameGuInDictionary(int httpStatusCode, String gu) {
         navigatorCdp2Steps
-                .getListOfNameGuInDictionary(httpStatusCode);
+                .getListOfNameGuInDictionary(httpStatusCode, gu);
         return this;
     }
 
-    @Step("Выбор в выпадающем списке созданную госуслугу \"Госуслуга для автотестов\" на форме \"Добавление/изменение ГУ\"")
-    public FormAddingGuPage chooseOfCreatedGu() {
-        selectorOfGu.click();
-        selectCreateGu.click();
+    @Step("Выбрать в выпадающем списке созданную госуслугу '{guName}' на форме \"Добавление/изменение ГУ\"")
+    public FormAddingGuPage chooseOfCreatedGu(String guName) {
+        buttonOfSelectorOfGu.click();
+        searchFieldOfGu.setValue(guName);
+        guSelector.$("div[title='"+guName+"']").click();
         return this;
     }
 
-    @Step("Редактирование полей созданной госуслуги \"Госуслуга для автотестов\" на форме \"Добавление/изменение ГУ\"")
-    public FormAddingGuPage changeOfCreatedGuFields() {
+
+    @Step("Редактирование полей созданной госуслуги '{guName}' на форме \"Добавление/изменение ГУ\"")
+    public FormAddingGuPage changeOfCreatedGuFields(String guName) {
         enterLegalBasisOfGuField()
                 .enterCircleOfApplicants()
                 .clickAddingChangeGuButton()
-                .checkOfCreateGu();
+                .checkSelectionOfCreateGu(guName);
         return this;
     }
 
