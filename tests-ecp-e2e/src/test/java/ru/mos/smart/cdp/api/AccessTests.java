@@ -831,9 +831,12 @@ public class AccessTests {
             @Tag("platform"), @Tag("prod")})
     @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"true\"")
     @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"true\"")
-    void updateDocumentOfGivenTypeViaPutRequestWithTheTrueFlag() {
-        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithTheTrueFlag
+    void updateDocumentOfGivenTypeViaPutRequestWithTheTrueFlag() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_RESPONSE"));
+        Response response = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithTheTrueFlag
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"true\"",
+                expectedResponse, response);
     }
 }
 
