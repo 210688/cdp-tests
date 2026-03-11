@@ -1254,6 +1254,20 @@ public class AccessSteps {
         return sendRequest("Обновить документ заданного типа \"REQUEST\"(полное) с изменённым параметром code",
                 PUT, url, filePath, httpStatusCode);
     }
+
+    public static Response updateDocumentOfGivenTypeViaPutRequestWithTheEmptyFlag(String anyDocumentTypeCode, String id, int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST"));
+        String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?skipUnchanged=false";
+        return sendRequest("Обновить документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"--\"",
+                PUT, url, filePath, httpStatusCode);
+    }
+
+    public static Response updateDocumentOfSpecifiedTypeRequestFullsCodes(String anyDocumentTypeCode, String id, int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST_CODE"));
+        String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?skipUnchanged=false";
+        return sendRequest("Обновить документ заданного типа \"REQUEST\"(полное) с изменённым параметром code",
+                PUT, url, filePath, httpStatusCode);
+    }
 }
 
 

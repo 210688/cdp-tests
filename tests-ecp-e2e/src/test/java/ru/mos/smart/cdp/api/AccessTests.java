@@ -845,6 +845,29 @@ public class AccessTests {
                         "mail, extNumber",
                 expectedResponses, responses);
     }
+
+    @Test
+    @AllureId("33060")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"--\"")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"--\"")
+    void updateDocumentOfGivenTypeViaPutRequestWithTheEmptyFlag() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_RESPONSE"));
+        Response response = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithTheEmptyFlag
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"--\"",
+                expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_RESPONSE_CODE"));
+        Response responses = AccessSteps.updateDocumentOfSpecifiedTypeRequestFullsCodes("REQUEST",
+                getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляется документ заданного типа \"REQUEST\"(полное) с" +
+                        " изменённым параметром code, documentNumber, documentDate, code, name, login, fio, organization, " +
+                        "mail, extNumber",
+                expectedResponses, responses);
+    }
 }
 
 
