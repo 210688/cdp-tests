@@ -201,7 +201,7 @@ public class LoginPage {
                 throw e;
             }
 
-            log.info("👤 Вводим логин: {}", login);
+            log.info("Вводим логин: {}", login);
             try {
                 enterLoginCdp(login);
             } catch (Exception e) {

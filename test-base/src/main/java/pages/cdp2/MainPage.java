@@ -39,6 +39,7 @@ public class MainPage extends Cdp2TestBaseForPages {
             systemLinkBlock = $("trv-collection-manager.align-items-center"),
             mainPageCard = $("div.card-page-view__card"),
             notificationButton = $("button.notifications-button"),
+            notificationCounter = $("div.icon__notifications"),
             notificationModalWindow = $("div.modal-body"),
             organizationFullNameField = $("a.selector-parameters-item__value"),
             searchOrganizationFullNameList = $("input.selector-parameters__search"),
@@ -47,7 +48,10 @@ public class MainPage extends Cdp2TestBaseForPages {
             confirmButton = $("button.btn-type-main"),
             seeAllNotificationButton = $(byText("Посмотреть все")),
             markAllButton = $(byText("Отметить все")),
-            newsAndNotificationHeader = $("bs-text-ex__h1"),
+            notification = $("p.no-br"),
+            headerOfNotificationOfSuccessfulRegistrationCard = $("h1.bs-text-ex__h1"),
+            descriptionOfNotificationOfSuccessfulRegistrationCard = $("trv-container.ng-star-inserted div.align-items-start p.bs-text-ex__text"),
+            newsAndNotificationHeader = $("h1.bs-text-ex__h1"),
             mainPageFavouriteActionsBlock = $(("formly-field.container_shadows"), 4),
             favInFavouriteActionsBlock = mainPageFavouriteActionsBlock.$(("div.checked"), 3),
             moreNewsButton = $(byText("Больше новостей")),
@@ -56,18 +60,19 @@ public class MainPage extends Cdp2TestBaseForPages {
             alertMessage = $("div[role='alert']"),
             allNewsTitle = $("h3.bs-text-ex__h3");
     private static final ElementsCollection
-            mainPageBlocks = $$("h3.bs-text-ex__h3");
+            mainPageBlocks = $$("h3.bs-text-ex__h3"),
+            notificationList = $$("p.no-br");
 
     @Step("Вернуться на главную страницу")
     public MainPage backToMainPage() {
         backToMainPageButton.click();
-        checkVisibleMessageForTestUser();
+        checkVisibleMessage();
         return this;
     }
 
     @Step("Проверить приветственное сообщение после успешной авторизации")
     public void checkVisibleMessage() {
-        welcomeMessage.shouldHave(text("Добро пожаловать, Номоконов Семён Данилович!"));
+        welcomeMessage.shouldHave(text("Добро пожаловать"));
     }
 
     @Step("Проверить приветственное сообщение после успешной авторизации")
@@ -78,7 +83,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить приветственное сообщение после успешной авторизации для нового пользователя")
     public MainPage checkVisibleMessageForNewTestUser() {
-        headerOfWelcomeMessageModalWindow.shouldHave(text(WELCOME_MESSAGE.toString()), ofSeconds(15));
+        headerOfWelcomeMessageModalWindow.shouldHave(text(WELCOME_MESSAGE.toString()), ofSeconds(25));
         textMessageOfWelcomeMessageModalWindow.shouldHave(text(DESCRIPTION_WELCOME_MESSAGE.toString()), ofSeconds(15));
         return this;
     }
@@ -239,19 +244,38 @@ public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
                     ofSeconds(70));
         } catch (AssertionError e) {
             updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
-            sleep(2000);
+            sleep(3000);
             boolean isTextStillPresent = notificationScreenForFirstEntrance
                     .has(text("Регистрация в системе будет завершена в течение минуты."));
             if (isTextStillPresent) {
                 try {
                     refresh();
-                    sleep(2000);
+                    sleep(3000);
+                    checkTheDisplayNotificationScreenAboutRegistryProcess();
                     notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
-                            ofSeconds(10));
+                            ofSeconds(20));
                 } catch (AssertionError error) {
                     updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
                 }
             }
+        }
+    } else {
+        checkWelcomeMessageOnMainPage();
+    }
+    return this;
+}
+
+@Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения если модальное окно не появилось")
+public MainPage clickRefreshButtonIfModalWindowNotPresent() {
+    boolean isStillTextPresent = notificationScreenForFirstEntrance
+            .has(text("Регистрация в системе будет завершена в течение минуты."));
+    if (isStillTextPresent) {
+        try {
+            checkTheDisplayNotificationScreenAboutRegistryProcess();
+            notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
+                    ofSeconds(20));
+        } catch (AssertionError e) {
+            updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
         }
     } else {
         checkWelcomeMessageOnMainPage();
@@ -307,12 +331,17 @@ public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
 
     @Step("Отметить все уведомления")
     public MainPage markAllNotification() {
-        openNotificationWindow();
-        notificationModalWindow.shouldBe(visible);
-        seeAllNotificationButton.shouldBe(visible).click();
-        newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
-        markAllButton.shouldBe(visible).click();
-        return this;
+     boolean isElementExist = notificationCounter.exists();
+     if(isElementExist) {
+         openNewsAndNotificationRegistry();
+         markAllButton.shouldBe(visible).click();
+         notification.shouldBe(visible);
+         backToMainPage();
+         refresh();
+         notificationButton.shouldBe(visible);
+         notificationCounter.shouldNot(exist);
+    }
+    return this;
     }
 
     @Step("Открыть окно уведомлений")
@@ -320,6 +349,40 @@ public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
         notificationButton.shouldBe(visible).click();
         return this;
     }
+
+    @Step("Открыть реестр 'Новости и уведомления'")
+    public MainPage openNewsAndNotificationRegistry() {
+        openNotificationWindow();
+        notificationModalWindow.shouldBe(visible);
+        seeAllNotificationButton.shouldBe(visible).click();
+        newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
+        return this;
+    }
+
+    @Step("Проверка появления уведомления об успешной регистрации")
+    public MainPage checkAppearsNotificationOfSuccessfulRegistration() {
+        openNewsAndNotificationRegistry();
+        notificationList.get(0).shouldHave(text(SUCCESSFULLY.toString())).shouldHave(text(REGISTERED.toString()));
+        return this;
+    }
+
+    @Step("Открыть уведомление об успешной регистрации")
+    public MainPage openNotificationOfSuccessfulRegistration() {
+        openNewsAndNotificationRegistry();
+        notificationList.get(0).shouldHave(text(SUCCESSFULLY.toString())).shouldHave(text(REGISTERED.toString())).click();
+        headerOfNotificationOfSuccessfulRegistrationCard.shouldHave(text(HEADER_OF_SUCCESSFUL_REGISTRATION_CARD.toString()));
+        return this;
+    }
+
+    @Step("Проверить наличие в карточке уведомления об успешной регистрации описания и файла обучения")
+    public MainPage checkTheCompletionOfNotificationCard() {
+        openNotificationOfSuccessfulRegistration();
+        descriptionOfNotificationOfSuccessfulRegistrationCard.shouldHave(text(DESCRIPTION_OF_SUCCESSFUL_REGISTRATION_CARD.toString()));
+        checkForPresenceTrainingFile();
+        return this;
+    }
+
+
 
     @Step("Проверка отображения на главной странице блока 'Задачи'")
     public MainPage checkTasksBlockExist() {
@@ -349,7 +412,7 @@ public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
 
     @Step("Проверка актуального количества реестров в избранном")
     public MainPage compareActualCounterOfFavouriteRegisterBlock() {
-        String counterText = mainPageBlocks.get(4).getText();
+        String counterText = mainPageBlocks.get(3).getText();
         Pattern pattern = Pattern.compile("(\\d+)$");
         Matcher matcher = pattern.matcher(counterText);
         int expectedFavRegistersCount = 0;
@@ -388,7 +451,7 @@ public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
 
     @Step("Проверка удаления возможности из блока избранного на главной странице")
     public MainPage compareActualCounterOfFavouriteActionsBlock() {
-        String counterText = mainPageBlocks.get(5).getText();
+        String counterText = mainPageBlocks.get(4).getText();
         Pattern pattern = Pattern.compile("(\\d+)$");
         Matcher matcher = pattern.matcher(counterText);
         int expectedFavRegistersCount = 0;

@@ -606,6 +606,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "ZHOQI");
         stageValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "d4fb4623-317c-4247-aac1-8796e6faca84");
         stageValues.put("ACCESS_DELETE_ID", "6b3bf77c-27a7-4fb5-9bf8-1cd8ab61107f");
+        stageValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1720,6 +1721,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
         prodValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "6ac40488-cde0-402f-adbb-da117b381a5d");
         prodValues.put("ACCESS_DELETE_ID", "c84cc4ce-44c4-432e-a0ae-927a9af2c224");
+        prodValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

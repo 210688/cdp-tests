@@ -404,9 +404,9 @@ public class BpmTests {
     }
 
     @Test
+    @AllureId("24174")
     @Defect("https://itpm.mos.ru/browse/CDP-2092")
     @Comment(description = "Расхождение актуального ответа от фактического, дефект заведен")
-    @AllureId("24174")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),

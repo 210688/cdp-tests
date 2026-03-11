@@ -1,5 +1,6 @@
 package helpers.junit.extension;
 
+import helpers.junit.annotations.NoAuth;
 import helpers.junit.annotations.UserParameter;
 import models.user.User;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
@@ -15,6 +16,7 @@ import java.util.Optional;
 
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.WebDriverRunner.hasWebDriverStarted;
 import static config.ConfigHelper.getWebSecureUrl;
 
 public class RunTestOnUserExtension implements BeforeEachCallback {
@@ -23,23 +25,29 @@ public class RunTestOnUserExtension implements BeforeEachCallback {
 
     @Override
     public void beforeEach(ExtensionContext context) {
+        // Если есть аннотация @NoAuth - авторизация пропускается
+        if (isNoAuth(context)) {
+            log.info("Авторизация пропущена (@NoAuth)");
+            return;
+        }
+
         int userNumber = getUserNumber(context);
         Optional<User> optionalUser = User.loadUser(userNumber);
         User user = optionalUser.orElseThrow(() -> new NoSuchElementException("Пользователь не найден"));
 
         log.info("Начинаем авторизацию за пользователя: {}", user.login());
 
+        // Закрываем предыдущую сессию WebDriver, если она была запущена
         try {
-            // Закрываем браузер, если что-то осталось от предыдущих запусков
-            log.info("Закрываем старый WebDriver, если он остался");
-            closeWebDriver();
+            if (hasWebDriverStarted()) {
+                log.info("Закрываем старый WebDriver, если он остался");
+                closeWebDriver();
+            }
 
-            //Открытие login-страницы
             String url = getWebSecureUrl();
             LoginPage loginPage = open(url, LoginPage.class);
 
             log.info("Страница входа открыта. Выполняем логин в систему...");
-
             loginPage.mainAuthWithLoginAndPassword(user.login(), user.password());
 
             log.info("Авторизация за пользователя {} прошла успешно", user.login());
@@ -53,6 +61,14 @@ public class RunTestOnUserExtension implements BeforeEachCallback {
     private int getUserNumber(ExtensionContext context) {
         UserParameter annotation = findUserParameterAnnotation(context, UserParameter.class);
         return annotation.value();
+    }
+
+    private boolean isNoAuth(ExtensionContext context) {
+        return context.getTestMethod()
+                .map(method -> method.isAnnotationPresent(NoAuth.class))
+                .orElse(false)
+                || context.getRequiredTestClass()
+                .isAnnotationPresent(NoAuth.class);
     }
 
     private <A extends Annotation> A findUserParameterAnnotation(ExtensionContext context, Class<A> annotationType) {
