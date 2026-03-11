@@ -194,9 +194,9 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
     }
 
     @Step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги")
-    public FormAddingGuPage getListOfNameGuInDictionary(int httpStatusCode, String gu) {
+    public FormAddingGuPage getListOfNameGuInDictionary(int httpStatusCode, String guName) {
         navigatorCdp2Steps
-                .getListOfNameGuInDictionary(httpStatusCode, gu);
+                .getListOfNameGuInDictionary(httpStatusCode, guName);
         return this;
     }
 
@@ -207,7 +207,6 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
         guSelector.$("div[title='"+guName+"']").click();
         return this;
     }
-
 
     @Step("Редактирование полей созданной госуслуги '{guName}' на форме \"Добавление/изменение ГУ\"")
     public FormAddingGuPage changeOfCreatedGuFields(String guName) {
