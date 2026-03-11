@@ -827,12 +827,13 @@ public class AccessTests {
     @AllureId("33059")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("prod")})
-    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"false\"")
-    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"false\"")
-    void updateDocumentOfGivenTypeViaPutRequestWithTheFalseFlag() {
-
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"true\"")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"true\"")
+    void updateDocumentOfGivenTypeViaPutRequestWithTheTrueFlag() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithTheTrueFlag
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
     }
 }
 

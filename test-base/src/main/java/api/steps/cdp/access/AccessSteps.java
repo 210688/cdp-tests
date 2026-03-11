@@ -1233,11 +1233,11 @@ public class AccessSteps {
         });
     }
 
-    public static ErknmData updateDocumentOfGivenTypeViaPutRequestWithTheFalseFlag(String anyDocumentTypeCode, String id, int httpStatusCode) {
-        return step("Обновить документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"false\"", () -> {
-            String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
-            String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST"));
-            Response response = givenAuthUser()
+    public static ErknmData updateDocumentOfGivenTypeViaPutRequestWithTheTrueFlag(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"true\"", () -> {
+            String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+            String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST"));
+            Response response = givenServiceUser()
                     .body(filePath)
                     .put(url)
                     .then()
