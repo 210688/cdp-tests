@@ -180,7 +180,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
         selectorOfGu
                 .shouldHave(text("Госуслуга для автотестов"))
                 .shouldBe(visible);
-        sleep(1000);
+        sleep(1500);
         return this;
     }
 
@@ -189,7 +189,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
         selectorOfGu
                 .shouldHave(text(guName))
                 .shouldBe(visible);
-        sleep(1000);
+        sleep(1500);
         return this;
     }
 
