@@ -1,10 +1,7 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.access.AccessSteps;
-import helpers.junit.annotations.Comment;
-import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
-import helpers.junit.annotations.ResourceValidation;
+import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.access.AccessFolderRequestRoot;
@@ -810,6 +807,20 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithTheGetMethod
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2427")
+    @AllureId("33056")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod"), @Tag("defect")})
+    @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с недостающими правами")
+    void updateDocumentOfGivenTypeViaPatchRequestWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithMissingPermissions
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_FORBIDDEN);
     }
 }
 
