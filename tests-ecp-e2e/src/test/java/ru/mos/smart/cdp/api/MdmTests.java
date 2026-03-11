@@ -875,7 +875,8 @@ public class MdmTests {
     @DisplayName("Получить фотографию пользователя")
     @Description("Проверить, что получаем фотографию пользователя")
     void getUserPhoto() {
-        UsersCountApiSteps.getUserPhoto("1", SC_NOT_FOUND);
+        Response response = UsersCountApiSteps.getUserPhoto("1", SC_OK);
+        UsersCountApiSteps.checkThatWeReceiveTheUsersPhoto(response);
     }
 
     @Test

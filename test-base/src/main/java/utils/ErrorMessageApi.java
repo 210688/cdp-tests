@@ -48,7 +48,9 @@ public enum ErrorMessageApi {
             " Документ не найден."),
     VERIFY_DOCUMENT_ACCESS("Установить права доступа в соответствии с заявкой: ресурс не найден, Ошибка получения документа Заявка на предоставление прав доступа.," +
             " Документ не найден."),
-    DOCUMENT_TYPE_IS_NOT_SUPPORTED("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Тип документа не поддерживается."),
+    DOCUMENTS_TYPE_IS_NOT_SUPPORTED_UPDATE("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Тип документа не поддерживается."),
+
+    DOCUMENTS_TYPE_IS_NOT_SUPPORTED("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Тип документа не поддерживается."),
     DOCUMENT_NOT_FOUND("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Ошибка патча документа Заявка на предоставление прав доступа.," +
             " Документ не найден."),
     JSON_PARSE_ERROR("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot" +
@@ -56,6 +58,7 @@ public enum ErrorMessageApi {
             " token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize" +
             " instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 2]"),
+    REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DELETING_DOCUMENT_OF_SPECIFIED_TYPE("Удаление документа заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
@@ -67,7 +70,6 @@ public enum ErrorMessageApi {
             "Удаление документов по идентификатору: отказ в доступе => Ошибка подготовки данных для удаления документов" +
             " заданного типа с заданными идентификаторами => У текущего пользователя нет доступа к данному действию"),
     DOCUMENT_TYPE_IS_NOT_DELETE_SUPPORTES("Удаление документа заданного типа: ресурс не найден, Тип документа не поддерживается."),
-    REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     ERROR_CALCULATING_SHORT_CODE("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     CURRENT_USER_DOES_NOT_HAVE_ACCESS("Ошибка создания документа Заявка на предоставление прав доступа., " +
                     "Ошибка получения номера документа., " +
@@ -75,6 +77,7 @@ public enum ErrorMessageApi {
                     "Получение следующего значения последовательности: отказ в доступе => Ошибка генерации нового элемента" +
                     " последовательности. => У текущего пользователя нет доступа к данному действию"),    INVALID_DOCUMENT_TYPE_REQUEST("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     ERROR_CREATING_DOCUMENT("Ошибка создания документа Заявка на предоставление прав доступа."),
+    DOCUMENT_TYPE_IS_NOT_SUPPORTED("Тип документа не поддерживается."),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE("Тип документа не поддерживается."),
     INVALID_DOCUMET_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
             " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !");
