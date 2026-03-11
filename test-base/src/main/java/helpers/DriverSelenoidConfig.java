@@ -4,10 +4,13 @@ import com.codeborne.selenide.Configuration;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.logging.LogType;
+import org.openqa.selenium.logging.LoggingPreferences;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.net.URI;
+import java.util.logging.Level;
 
 import static config.ConfigHelper.getWebUrl;
 import static config.ConfigHelper.projectConfig;
@@ -49,62 +52,74 @@ public class DriverSelenoidConfig {
             final String runMode = System.getProperty("runMode", "local");
             final boolean isRemote = RUN_MODE_REMOTE.equalsIgnoreCase(runMode);
 
+            // Базовые настройки
             Configuration.baseUrl = getWebUrl();
             Configuration.browserSize = projectConfig().browserSize();
             Configuration.pageLoadTimeout = 60_000;
             Configuration.timeout = 10_000;
 
-            final String remoteUrl = isRemote ? System.getProperty("remoteDriverUrl") : null;
+            final String remoteUrl = isRemote
+                    ? System.getProperty("remoteDriverUrl")
+                    : null;
 
-            LOG.info("============================================================");
+            // Диагностируем входные параметры
+            LOG.info("==== SYSTEM PROPERTIES DEBUG ====");
+            LOG.info("runMode               = {}", System.getProperty("runMode"));
+            LOG.info("remoteDriverUrl       = {}", System.getProperty("remoteDriverUrl"));
+            LOG.info("Configuration.baseUrl      = {}", Configuration.baseUrl);
+            LOG.info("==================");
+
+            //Лог итоговой конфигурации
+            LOG.info("==================");
             LOG.info("Инициализация WebDriver");
             LOG.info("------------------------------------------------------------");
             LOG.info("Mode        : {}", runMode);
             LOG.info("Environment : {}", projectConfig().environment());
             LOG.info("Base URL    : {}", Configuration.baseUrl);
-            LOG.info("Browser     : {} {}",
-                    projectConfig().browserName(),
-                    projectConfig().browserVersion());
-            LOG.info("Window Size : {}", projectConfig().browserSize());
+            LOG.info("Browser     : {} {}", projectConfig().browserName(), projectConfig().browserVersion());
+            LOG.info("Window Size : {}", Configuration.browserSize);
             LOG.info("Remote URL  : {}", isRemote ? remoteUrl : "N/A (LOCAL)");
-            LOG.info("Timeouts    : pageLoad={}ms, default={}ms",
-                    Configuration.pageLoadTimeout,
-                    Configuration.timeout);
-            LOG.info("Java        : {}", System.getProperty("java.version"));
-            LOG.info("OS          : {} {}",
-                    System.getProperty("os.name"),
-                    System.getProperty("os.version"));
             LOG.info("============================================================");
 
+            // Remote/Local режим
             if (isRemote) {
-                if (remoteUrl == null || remoteUrl.isBlank()) {
+                if (isBlank(remoteUrl)) {
                     throw new IllegalStateException(
-                            "runMode=remote, но remoteDriverUrl не передали"
+                            "runMode=remote требует обязательный параметр -DremoteDriverUrl=http://10.15.4.113:4444/wd/hub"
                     );
                 }
 
                 validateRemoteUrl(remoteUrl);
                 Configuration.remote = remoteUrl;
-                LOG.info("Запуск в REMOTE режиме: {}", remoteUrl);
             } else {
                 Configuration.remote = null;
-                LOG.info("Запуск в LOCAL режиме");
             }
 
-            switch (projectConfig().browserName().toLowerCase()) {
+            LOG.info("WebDriver режим: {}, remote={}",
+                    isRemote ? "REMOTE" : "LOCAL",
+                    Configuration.remote);
+
+            String browserName = projectConfig().browserName();
+            String browserVersion = projectConfig().browserVersion();
+            if (browserName == null) browserName = "chrome";
+
+            switch (browserName.toLowerCase()) {
                 case "chrome":
-                    configureChrome();
+                    configureChrome(browserName, browserVersion);
                     break;
                 case "firefox":
-                    configureFirefox();
+                    configureFirefox(browserName, browserVersion);
                     break;
                 default:
-                    LOG.warn("Неизвестный браузер: {}. Используем Chrome.",
-                            projectConfig().browserName());
-                    configureChrome();
+                    LOG.warn("Неизвестный браузер: {}. Используем Chrome.", browserName);
+                    configureChrome("chrome", browserVersion);
             }
 
-            LOG.info("Конфигурация WebDriver завершена");
+            LOG.info("Конфигурация WebDriver завершена: remote={}, browser={}, version={}, baseUrl={}",
+                    Configuration.remote,
+                    Configuration.browser,
+                    Configuration.browserVersion,
+                    Configuration.baseUrl);
 
         } catch (Exception e) {
             LOG.error("Ошибка конфигурации WebDriver", e);
@@ -147,9 +162,9 @@ public class DriverSelenoidConfig {
     /**
      * Настройка Chrome WebDriver.
      */
-    private static void configureChrome() {
-        Configuration.browser = projectConfig().browserName();
-        Configuration.browserVersion = projectConfig().browserVersion();
+    private static void configureChrome(String browserName, String browserVersion) {
+        Configuration.browser = browserName;
+        Configuration.browserVersion = browserVersion;
 
         ChromeOptions options = new ChromeOptions();
         options.setPageLoadStrategy(PageLoadStrategy.EAGER);
@@ -160,20 +175,35 @@ public class DriverSelenoidConfig {
                 "--user-agent=" + DEFAULT_USER_AGENT
         );
 
+        LoggingPreferences logs = new LoggingPreferences();
+        logs.enable(LogType.BROWSER, Level.ALL);
+        options.setCapability("goog:loggingPrefs", logs);
         Configuration.browserCapabilities = options;
     }
 
     /**
      * Настройка Firefox WebDriver.
      */
-    private static void configureFirefox() {
-        Configuration.browser = projectConfig().browserName();
-        Configuration.browserVersion = projectConfig().browserVersion();
+    private static void configureFirefox(String browserName, String browserVersion) {
+        Configuration.browser = browserName;
+        Configuration.browserVersion = browserVersion;
 
         FirefoxOptions options = new FirefoxOptions();
         options.setPageLoadStrategy(PageLoadStrategy.EAGER);
         options.addPreference("general.user agent.override", DEFAULT_USER_AGENT);
 
         Configuration.browserCapabilities = options;
+    }
+
+
+    private static String nonBlank(String... values) {
+        for (String v : values) {
+            if (!isBlank(v)) return v;
+        }
+        return null;
+    }
+
+    private static boolean isBlank(String s) {
+        return s == null || s.trim().isEmpty();
     }
 }
