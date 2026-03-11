@@ -1104,6 +1104,40 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static Response updateDocumentOfGivenTypeViaJsonPatchViaPatchRequestWithTheFalseFlag(String anyDocumentTypeCode, String id,
+                                                                                           int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST"));
+        String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=false&skipUnchanged=false";
+        return sendRequest("Обновить документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"false\"",
+                PATCH, url, filePath, httpStatusCode);
+    }
+
+    public static Response updateDocumentDataOfTheGivenTypeRequestViaJsonPatchTruePartialPatchs(String anyDocumentTypeCode, String id,
+                                                                                               int httpStatusCode) throws IOException {
+        String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_TRUE_REQUEST");
+        String requestBody = readStringFromFile(filePath);
+        String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=false&skipUnchanged=false";
+        return sendRequest("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch со значением true PATCH",
+                PATCH, url, requestBody, httpStatusCode);
+    }
+
+    public static Response updateDocumentOfGivenTypeViaJsonPatchViaPatchRequestWithTheEmptyFlag(String anyDocumentTypeCode, String id,
+                                                                                                int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST"));
+        String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?skipUnchanged=false";
+        return sendRequest("Обновить документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"false\"",
+                PATCH, url, filePath, httpStatusCode);
+    }
+
+    public static Response updateDocumentDataOfTheGivenTypeRequestViaJsonPatchEmptyPartialPatchs(String anyDocumentTypeCode, String id,
+                                                                                                int httpStatusCode) throws IOException {
+        String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_TRUE_REQUEST");
+        String requestBody = readStringFromFile(filePath);
+        String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?skipUnchanged=false";
+        return sendRequest("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch со значением true PATCH",
+                PATCH, url, requestBody, httpStatusCode);
+    }
 }
 
 
