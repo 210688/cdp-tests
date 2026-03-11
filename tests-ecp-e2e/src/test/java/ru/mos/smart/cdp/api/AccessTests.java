@@ -822,6 +822,18 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithMissingPermissions
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_FORBIDDEN);
     }
+
+    @Test
+    @AllureId("33059")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"false\"")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"false\"")
+    void updateDocumentOfGivenTypeViaPutRequestWithTheFalseFlag() {
+
+    }
 }
 
 
