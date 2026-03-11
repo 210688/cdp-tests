@@ -1,10 +1,7 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.access.AccessSteps;
-import helpers.junit.annotations.Comment;
-import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
-import helpers.junit.annotations.ResourceValidation;
+import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.access.AccessFolderRequestRoot;
@@ -441,6 +438,65 @@ public class AccessTests {
     }
 
     @Test
+    @AllureId("33041")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void updateDocumentOfGivenTypeViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode("NULL",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_NOT_FOUND);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedTypeIsUpdatedViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
+    }
+
+    @Test
+    @AllureId("33037")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" c флагом \"false\"")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" c флагом \"false\"")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTheFalseFlag() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_TRUE"));
+        Response response = updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTheFalseFlags("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа через JSON Patch" +
+                        " (частичное) через PUT \"REQUEST\" c флагом \"false\"",
+                expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_FALSE"));
+        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutFalses("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа со значением false с" +
+                        " JSON Patch (частичное) через PUT",
+                expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("33038")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" c флагом \"--\"")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" c флагом \"--\"")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTheEmptyFlag() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_TRUE"));
+        Response response = updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTheEmptyFlags("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" c флагом \"--\"",
+                expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE_FALSE"));
+        Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialViaPutEmptes("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа заданного типа со значением false с" +
+                        " JSON Patch (частичное) через PUT",
+                expectedResponses, responses);
+    }
+
+    @Test
     @AllureId("33019")
     @Owner("Gordienko")
     @Layer("api")
@@ -465,6 +521,20 @@ public class AccessTests {
     void createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter("!", SC_BAD_REQUEST);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestWithSpecialCharacterIsBeingCreated(errorMessage, ERROR_CALCULATING_SHORT_CODE.content);
+    }
+
+    @Test
+    @AllureId("33042")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"id\"")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"id\"")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyIdField() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyIdField("REQUEST",
+                "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeIsUpdatedViaPutRequestWithOneEmptyIdField(errorMessage, DOCUMENT_NOT_FOUND.content);
     }
 
     @Test
@@ -495,6 +565,20 @@ public class AccessTests {
     }
 
     @Test
+    @AllureId("33043")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"jsonPatch\"")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"jsonPatch\"")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldJsonPatch() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldJsonPatch("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnyJsonPatch(errorMessage, JSON_PARSE_ERROR.content);
+    }
+
+    @Test
     @AllureId("33031")
     @Owner("Gordienko")
     @Layer("api")
@@ -509,7 +593,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33021")
+    @AllureId("33025")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
@@ -519,6 +603,21 @@ public class AccessTests {
     void createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument("REQ", SC_NOT_FOUND);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsBeingCreatedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("33044")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с спецсимволом")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с спецсимволом")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldSpecialCharacter() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldSpecialCharacter("!",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnySpecialCharacter(errorMessage, INVALID_DOCUMET_TYPE_SHORT_CODE.content);
+
     }
 
     @Test
@@ -536,6 +635,20 @@ public class AccessTests {
     }
 
     @Test
+    @AllureId("33046")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" на неподдерживаемый документ")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestOnAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestOnAnUnsupportedDocument("REQ",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOnAnUnsupportedDocument(errorMessage, DOCUMENTS_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
+    }
+
+    @Test
     @AllureId("33033")
     @Owner("Gordienko")
     @Layer("api")
@@ -547,6 +660,36 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter
                 ("!", "cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
         AccessSteps.checkThatTheDocumentBeingDeletedIsOfTheSpecifiedRequestTypeWithSpecialCharacter(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE.content);
+
+
+    }
+
+    @Test
+    @AllureId("33047")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с методом GET")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с методом GET")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTheGetMethod() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTheGetMethod("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2382")
+    @AllureId("33045")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod"), @Tag("defect")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с недостающими правами")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithMissingPermissions("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_FORBIDDEN);
     }
 
     @Test
@@ -554,7 +697,7 @@ public class AccessTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("prod")})
+            @Tag("platform"), @Tag("prod"), @Tag("defect")})
     @DisplayName("Удалить документ заданного типа \"REQUEST\" с недостающими правами")
     @Description("Проверить, что удаляется документ заданного типа \"REQUEST\" с недостающими правами")
     void deleteDocumentOfTheSpecifiedTypeRequestWithMissingPermissions() {
@@ -610,12 +753,36 @@ public class AccessTests {
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с двумя типами документа")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithTwoDocumentTypes("REQUEST", "REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_BAD_REQUEST);
+        AccessSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithTwoDocumentTypes(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE.content);
+    }
+
+    @Test
+    @AllureId("33040")
     @DisplayName("Создать документ заданного типа \"REQUEST\" с двумя типами документа")
     @Description("Проверить, что создаётся документ документ заданного типа \"REQUEST\" с двумя типами документа")
     void createDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes
                 ("REQUEST", "REQUEST", SC_BAD_REQUEST);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithTwoDocumentTypes(errorMessage, INVALID_DOCUMENT_TYPE_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("33040")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" со всеми пустыми полями")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" со всеми пустыми полями")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithAllFieldsEmpty() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithAllFieldsEmpty("NULL",
+                "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithAllFieldsEmpty(errorMessage, DOCUMENTS_TYPE_IS_NOT_SUPPORTED.content);
     }
 
     @Test
@@ -641,7 +808,7 @@ public class AccessTests {
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" со всеми пустыми полями")
     void createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithAllFieldsEmpty("NULL", SC_NOT_FOUND);
-        AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+        AccessSteps.verifyThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
     }
 
     @Test
@@ -654,8 +821,7 @@ public class AccessTests {
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
     void createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode("NULL", SC_NOT_FOUND);
-        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
-
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
     }
 
     @Test
@@ -755,7 +921,49 @@ public class AccessTests {
                 ("REQUEST", "NULL", SC_NOT_FOUND);
         AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithOneEmptyFieldId(errorMessage, DOCUMENT_PATCH_ERROR.content);
     }
-}
+        @Test
+        @AllureId("33048")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+                @Tag("platform"), @Tag("prod")})
+        @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"false\"")
+        @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"false\"")
+        void updateDocumentOfGivenTypeViaJsonPatchViaPatchRequestWithTheFalseFlag () throws IOException {
+            String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE"));
+            Response response = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPatchRequestWithTheEmptyFlag
+                    ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
+            checkJsonEquality("Проверить, что обновдяется документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"false\"",
+                    expectedResponse, response);
+            String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_TRUE_RESPONSE"));
+            Response responses = updateDocumentDataOfTheGivenTypeRequestViaJsonPatchTruePartialPatchs
+                    ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
+            checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"REQUEST\" через JSON" +
+                            " Patch со значением true PATCH",
+                    expectedResponses, responses);
+        }
+
+        @Test
+        @AllureId("33049")
+        @Owner("Gordienko")
+        @Layer("api")
+        @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+                @Tag("platform"), @Tag("prod")})
+        @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"--\"")
+        @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"--\"")
+        void updateDocumentOfGivenTypeViaJsonPatchViaPatchRequestWithTheEmptyFlag () throws IOException {
+            String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_RESPONSE"));
+            Response response = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPatchRequestWithTheEmptyFlag
+                    ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
+            checkJsonEquality("Проверить, что обновдяется документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"false\"",
+                    expectedResponse, response);
+            String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_TRUE_RESPONSE"));
+            Response responses = updateDocumentDataOfTheGivenTypeRequestViaJsonPatchEmptyPartialPatchs
+                    ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
+            checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"REQUEST\" через JSON" +
+                            " Patch со значением true PATCH",
+                    expectedResponses, responses);        }
+    }
 
 
 
