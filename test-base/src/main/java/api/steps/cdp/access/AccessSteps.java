@@ -1268,6 +1268,32 @@ public class AccessSteps {
         return sendRequest("Обновить документ заданного типа \"REQUEST\"(полное) с изменённым параметром code",
                 PUT, url, filePath, httpStatusCode);
     }
+
+    public static ErknmData updateDocumentOfGivenTypeViaPutRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String id, String access_crud_patch_id_patch, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с двумя типами документа", () -> {
+            String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "," + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+            String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(filePath)
+                    .put(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatDocumentOfGivenTypeIsUpdatedViaPutRequestWithTwoDocumentTypes(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

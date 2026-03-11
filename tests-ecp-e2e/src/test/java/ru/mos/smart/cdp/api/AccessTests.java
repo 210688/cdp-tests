@@ -868,6 +868,20 @@ public class AccessTests {
                         "mail, extNumber",
                 expectedResponses, responses);
     }
+
+    @Test
+    @AllureId("33061")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с двумя типами документа")
+    void updateDocumentOfGivenTypeViaPutRequestWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaPutRequestWithTwoDocumentTypes(errorMessage, ERROE_CALCULATING_SHORT_DOCUMENT_TYPE_CODE.content);
+    }
 }
 
 
