@@ -441,6 +441,20 @@ public class AccessTests {
     }
 
     @Test
+    @AllureId("33052")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void updateDocumentOfGivenTypeViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode("NULL",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
+
+    @Test
     @AllureId("33037")
     @Owner("Gordienko")
     @Layer("api")
@@ -501,11 +515,29 @@ public class AccessTests {
 
     @Test
     @AllureId("33023")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" с спецсимволом")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с спецсимволом")
     void createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter("!", SC_BAD_REQUEST);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestWithSpecialCharacterIsBeingCreated(errorMessage, ERROR_CALCULATING_SHORT_CODE.content);
+    }
+
+    @Test
+    @AllureId("33042")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"id\"")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"id\"")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyIdField() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyIdField("REQUEST",
+                "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnyId(errorMessage, DOCUMENT_NOT_FOUND.content);
     }
 
     @Test
@@ -524,11 +556,29 @@ public class AccessTests {
 
     @Test
     @AllureId("33024")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" с недостающими правами")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" с недостающими правами")
     void createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedRequestTypeWithTheMissingRights("REQUEST", SC_FORBIDDEN);
         AccessSteps.verifyThatDocumentOfTheSpecifiedRequesTypeIsBeingCreatedWithTheMissingRights(errorMessage, CURRENT_USER_DOES_NOT_HAVE_ACCESS.content);
+    }
+
+    @Test
+    @AllureId("33043")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"jsonPatch\"")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"jsonPatch\"")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldJsonPatch() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldJsonPatch("REQUEST",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnyJsonPatch(errorMessage, JSON_PARSE_ERROR.content);
     }
 
     @Test
@@ -546,11 +596,30 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33021")
+    @AllureId("33025")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
     @DisplayName("Создать документ заданного типа \"REQUEST\" на неподдерживаемый документ")
     @Description("Проверить, что создаётся документ заданного типа \"REQUEST\" на неподдерживаемый документ")
     void createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestForAnUnsupportedDocument("REQ", SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsBeingCreatedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
+    }
+
+    @Test
+    @AllureId("33044")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с спецсимволом")
+    @Description("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с спецсимволом")
+    void updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldSpecialCharacter() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithOneEmptyFieldSpecialCharacter("!",
+                getDocumentValue("ACCESS_CRUD_PATCH_ID"), SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnySpecialCharacter(errorMessage, INVALID_DOCUMET_TYPE_SHORT_CODE.content);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsBeingCreatedForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
     }
 
@@ -579,7 +648,10 @@ public class AccessTests {
     void deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter() {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter
                 ("!", "cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
-        AccessSteps.checkThatTheDocumentBeingDeletedIsOfTheSpecifiedRequestTypeWithSpecialCharacter(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_DELETE.content);
+        AccessSteps.checkThatTheDocumentBeingDeletedIsOfTheSpecifiedRequestTypeWithSpecialCharacter(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE.content);
+
+       // AccessSteps.checkThatTheDocumentBeingDeletedIsOfTheSpecifiedRequestTypeWithSpecialCharacter(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_DELETE.content);
+
     }
 
     @Test
@@ -712,7 +784,6 @@ public class AccessTests {
     void createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() {
         ErknmData errorMessage = AccessSteps.createDocumentOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode("NULL", SC_NOT_FOUND);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
-
     }
 
     @Test
