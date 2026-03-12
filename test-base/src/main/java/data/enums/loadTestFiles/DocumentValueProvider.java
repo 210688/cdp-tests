@@ -609,6 +609,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "d4fb4623-317c-4247-aac1-8796e6faca84");
         stageValues.put("ACCESS_DELETE_ID", "6b3bf77c-27a7-4fb5-9bf8-1cd8ab61107f");
         stageValues.put("CATALOGS_NOEMPTY_ID", "33ae833e-c0b0-45cd-860e-bcbde81939f5");
+        stageValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1188,7 +1189,7 @@ public class DocumentValueProvider {
         preProdValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "QSUNR");
         preProdValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
-        preProdValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/resp.json");
+        preProdValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/response.json");
         preProdValues.put("CATALOGS_LOG_DOC", "1c225c88-5ae6-427f-9ddc-dc0617eac8e3");
         preProdValues.put("CATALOGS_NOEMPTY_ID", "6e1b6e6b-c9b0-4dd5-9e6d-c317c196226f");
         preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "b59c13cb-bc57-4df1-8576-3b898a2f12db");
@@ -1729,6 +1730,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "82cc25eb-ec04-44c8-8e31-d31aba1b0bae");
         prodValues.put("ACCESS_DELETE_ID", "c84cc4ce-44c4-432e-a0ae-927a9af2c224");
         prodValues.put("CATALOGS_LOG_DOCS_ID", "755eb74c-1fd9-4b00-b828-27edb6dcf8ca");
+        prodValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
