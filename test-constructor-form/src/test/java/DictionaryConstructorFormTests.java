@@ -290,7 +290,7 @@ public class DictionaryConstructorFormTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("debug")})
-    @DisplayName("Получение справочника")
+    @DisplayName("Получение структуры справочника после создания")
     @Description("Проверить корректное получение структуры справочника после его создания")
     void getDictionaryInstanceByRequest() {
         int dictionaryId = intValue(DICTIONARY_ID);

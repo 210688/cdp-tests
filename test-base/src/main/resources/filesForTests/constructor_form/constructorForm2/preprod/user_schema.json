@@ -1,7 +1,5 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "array",
-  "minItems": 1,
   "items": {
     "type": "object",
     "required": [
@@ -11,39 +9,52 @@
       "displayName",
       "firstName",
       "lastName",
+      "phoneNumber",
+      "locale",
       "isEnabled",
-      "id"
+      "id",
+      "discriminator"
     ],
     "properties": {
       "roles": {
         "type": "array",
-        "minItems": 0,
-        "items": { "type": "string" }
+        "items": {
+          "type": "string"
+        }
       },
-      "userName": { "type": "string", "minLength": 1 },
-
+      "userName": {
+        "type": ["string", "null"]
+      },
       "email": {
-        "type": "string",
-        "minLength": 1,
-        "format": "email"
+        "type": ["string", "null"]
       },
-
-      "displayName": { "type": ["string", "null"] },
-      "firstName": { "type": ["string", "null"] },
-      "lastName": { "type": ["string", "null"] },
-
-      "phoneNumber": { "type": ["string", "null"] },
-      "locale": { "type": ["string", "null"] },
-
-      "isEnabled": { "type": "boolean" },
-
+      "displayName": {
+        "type": ["string", "null"]
+      },
+      "firstName": {
+        "type": ["string", "null"]
+      },
+      "lastName": {
+        "type": ["string", "null"]
+      },
+      "phoneNumber": {
+        "type": ["string", "null"]
+      },
+      "locale": {
+        "type": ["string", "null"]
+      },
+      "isEnabled": {
+        "type": "boolean"
+      },
       "id": {
         "type": "string",
         "format": "uuid"
       },
-
-      "discriminator": { "type": "string" }
+      "discriminator": {
+        "type": "string",
+        "enum": ["ExtendedUserDto"]
+      }
     },
-    "additionalProperties": true
+    "additionalProperties": false
   }
 }

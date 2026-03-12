@@ -3,19 +3,18 @@ package api.steps.constructorForm2.userInfo;
 import io.restassured.common.mapper.TypeRef;
 import io.restassured.response.Response;
 
-import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
 import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
 import static data.endpoints.ConstructorFormEndpoint.GET_ALL_USERS;
 import static data.endpoints.ConstructorFormEndpoint.GET_USERS_FOR_ROLE;
-import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
+import static data.enums.constructorForm2.DataKey.USER_SCHEMA;
 import static helpers.BaseApiSteps.checkStatusCode;
+import static helpers.constructorForm.DataValueProviderConstructorForm2.path;
 import static io.qameta.allure.Allure.step;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.assertj.core.api.Assertions.assertThat;
-import static utils.FileUtils.readStringFromFile;
 
 public class UserInfoSteps {
 
@@ -56,19 +55,16 @@ public class UserInfoSteps {
     }
 
     public static void verifyUsersHaveRoleAdministrator(List<Map<String, Object>> users, String roleName) {
-        step("Проверить, что с несуществующей ролью возвращается пустой список пользователей " + roleName, () -> {
-            assertThat(users)
-                    .as("Список пользователей для роли " + roleName + " должен быть пустым")
-                    .isEmpty();
-        });
+        step("Проверить, что с несуществующей ролью возвращается пустой список пользователей " + roleName, () -> assertThat(users)
+                .as("Список пользователей для роли " + roleName + " должен быть пустым")
+                .isEmpty());
     }
 
-    public static void assertUserListSchema(Response response) throws IOException {
-        String schema = readStringFromFile(getDocumentValueCF("USER_SCHEMA"));
+    public static void assertUserListSchema(Response response) {
         step("Проверить соответствие ответа схемe пользователей", () ->
                 response.then()
                         .assertThat()
-                        .body(matchesJsonSchemaInClasspath(schema))
+                        .body(matchesJsonSchemaInClasspath(path(USER_SCHEMA)))
         );
     }
 }

@@ -1,0 +1,60 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "roles",
+      "userName",
+      "email",
+      "displayName",
+      "firstName",
+      "lastName",
+      "phoneNumber",
+      "locale",
+      "isEnabled",
+      "id",
+      "discriminator"
+    ],
+    "properties": {
+      "roles": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "userName": {
+        "type": ["string", "null"]
+      },
+      "email": {
+        "type": ["string", "null"]
+      },
+      "displayName": {
+        "type": ["string", "null"]
+      },
+      "firstName": {
+        "type": ["string", "null"]
+      },
+      "lastName": {
+        "type": ["string", "null"]
+      },
+      "phoneNumber": {
+        "type": ["string", "null"]
+      },
+      "locale": {
+        "type": ["string", "null"]
+      },
+      "isEnabled": {
+        "type": "boolean"
+      },
+      "id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "discriminator": {
+        "type": "string",
+        "enum": ["ExtendedUserDto"]
+      }
+    },
+    "additionalProperties": false
+  }
+}

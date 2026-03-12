@@ -2,5 +2,6 @@ package data.enums.constructorForm2;
 
 public enum DataKey {
     MODEL_REQUEST,
-    DICTIONARY_ID
+    DICTIONARY_ID,
+    USER_SCHEMA
 }
