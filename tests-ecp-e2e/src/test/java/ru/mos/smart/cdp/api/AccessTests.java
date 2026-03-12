@@ -973,7 +973,9 @@ public class AccessTests {
     @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" со всеми пустыми полями")
     @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" со всеми пустыми полями")
     void updateDocumentOfGivenTypeViaPutRequestWithAllFieldsEmpty() {
-
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithAllFieldsEmpty
+                ("NULL", "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeIsUpdatedViaPutRequestWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
     }
 }
 
