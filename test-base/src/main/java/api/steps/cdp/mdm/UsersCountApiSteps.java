@@ -931,6 +931,17 @@ public class UsersCountApiSteps {
         });
     }
 
+    public static Response checkThatWeReceiveTheUsersPhoto(Response response) {
+        step("Проверить, что получаем фотографию пользователя", () -> {
+            if (response.getBody() != null && !response.getBody().asString().isEmpty()) {
+                System.out.println("Тело ответа не пустое");
+            } else {
+                throw new AssertionError("Тело ответа пустое");
+            }
+        });
+        return response;
+    }
+
     public static Response checkByDateOfWorkingDayOrWeekend(String localDate, int httpStatusCode) {
         return step("Проверка по дате рабочего или выходного дня", () -> {
             String url = String.format("%s/%s/", MDM_API_V1_BUSINESS_CALENDAR_DAY.getUrl(), localDate);
