@@ -1002,7 +1002,8 @@ public class AccessTests {
     @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"id\"")
     void updateDocumentOfGivenTypeFullViaPutRequestWithOneEmptyFieldId() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeFullViaPutRequestWithOneEmptyFieldId
-                ("REQUEST", "NULL", SC_NOT_FOUND);
+                ("REQUEST", "NULL", SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldId(errorMessage, ERROR_UPDATING_DOCUMENT.content);
     }
 }
 
