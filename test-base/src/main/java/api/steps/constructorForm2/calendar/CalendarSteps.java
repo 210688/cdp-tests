@@ -15,16 +15,12 @@ public class CalendarSteps {
     public static Response registryUser(UserRegistrationRequest userDto, int expectedStatus) {
        return step("Регистрация пользователя в Конструктор Форм", () -> {
             String url = CREATE_USER.getUrlWithParams();
-
             Response response = getConstructorForm2ServiceUser()
                     .body(userDto)
-                    .log().body()
                     .put(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
-
             checkStatusCode(response.statusCode(), expectedStatus);
            return response;
         });

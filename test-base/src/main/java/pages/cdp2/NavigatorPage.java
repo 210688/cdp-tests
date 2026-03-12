@@ -3,6 +3,7 @@ package pages.cdp2;
 import com.codeborne.selenide.*;
 import data.enums.NavigatorPageCdp2;
 import io.qameta.allure.Step;
+import org.openqa.selenium.Keys;
 import utils.testBase.Cdp2TestBaseForPages;
 
 import java.time.ZoneId;
@@ -242,6 +243,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             areaFieldToDropInColumns = $("div#columns div.pivot-treeview"),
             processInSearchField = $("div.selector-parameters-item__item[title='Процесс для автотестов']"),
             procFieldInAddedElement = $("div.ag-cell-range-selected[unselectable='on'][col-id='column_1']"),
+            loginCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_1']"),
+            surnameCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_2']"),
+            nameCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
+            patronymicCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_4']"),
+            organizationCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_6']"),
+            dateOfRegistrationCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_7']"),
+            lastSessionCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_8']"),
+            roleCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_8']"),
             filtrationModalWindow = $("bsc-ui-column-context-menu.columnContextMenu"),
             loadingIndicator = $("div.edit__main div.loading-indicator"),
             newUserLoginInDict = $x("//div[text()='sudir-test45']"),
@@ -841,15 +850,17 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Удаление учетной записи нового пользователя")
     public NavigatorPage deleteNewUserAccount() {
         if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK)) {
-            searchInNavigatorTree(String.valueOf(DICTIONARY_USERS_HELLOMESSAGE))
-                    .openDictInSearchResult(String.valueOf(DICT_USERS_HELLOMESSAGE))
-                    .searchAndDeleteAccountRecordFromDictUsersHelloMessage()
-                    .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                    .closeCurrentDictTabInNavigator()
+            checkAndDeleteDictUsersHelloMessageForExistedNewUser()
                     .checkAndDeleteDictNewUsersForExistedNewUser()
                     .checkAndDeleteTheAssignmentToNewUserOIVEmployeeRole()
                     .waitAfterDeleteUser();
         }
+        return this;
+    }
+
+    @Step("Проверка заполнения атрибутов и удаление учетной записи нового пользователя из справочника dict_new_users")
+    public NavigatorPage checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers() {
+            checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes();
         return this;
     }
 
@@ -891,6 +902,18 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                     .openDictInSearchResult(String.valueOf(DICT_NEW_USERS))
                     .searchAndDeleteAccountRecordFromDictNewUsers()
                     .checkAndDeleteDictNewUsersForExistedNewUser()
+                    .closeCurrentDictTabInNavigator();
+        }
+        return this;
+    }
+
+    @Step("Проверка справочника \"dict_new_users\" на наличие учетной записи нового пользователя, наличие атрибутов и его удаление")
+    public NavigatorPage checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes() {
+        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK)) {
+            searchInNavigatorTree(String.valueOf(DICTIONARY_NEW_USERS))
+                    .openDictInSearchResult(String.valueOf(DICT_NEW_USERS))
+                    .checkFilledAttributesOfNewUserAndDelete()
+                    .checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes()
                     .closeCurrentDictTabInNavigator();
         }
         return this;
@@ -1446,6 +1469,34 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         applyFoundButtonInSearchMenu.click();
         emptySpaceOnLines.click();
         newUserLoginInTableOfDict.should(exist, ofSeconds(5)).click();
+        buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        buttonConfirmDeleteElement.click();
+        buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        return this;
+    }
+
+    @Step("Проверить заполнение атрибутов учетной записи нового пользователя и его удаление")
+    public NavigatorPage checkFilledAttributesOfNewUserAndDelete() {
+        headerHoverOf2Column.shouldBe(visible).hover().click();
+        sortByLoginButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNewUserLogin());
+        newUserLoginInDict.shouldBe(visible);
+        applyFoundButtonInSearchMenu.click();
+        emptySpaceOnLines.click();
+        newUserLoginInTableOfDict.should(exist, ofSeconds(5));
+        loginCellOfDictNewUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
+        surnameCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()));
+        nameCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getNameOfNewUser()));
+        patronymicCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()));
+        patronymicCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser())).click();
+        patronymicCellOfDictNewUsers.sendKeys(Keys.ARROW_RIGHT,Keys.ARROW_RIGHT,Keys.ARROW_RIGHT,Keys.ARROW_RIGHT,Keys.ARROW_RIGHT);
+        organizationCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()));
+        //dateOfRegistrationCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getNewUserLogin()));
+        //lastSessionCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getNewUserLogin()));
+        roleCellOfDictNewUsers.shouldHave(text(String.valueOf(NavigatorPageCdp2.OIV_EMPLOYEE_USER_ROLE)));
         buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
         buttonConfirmDeleteElement.click();
         buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
