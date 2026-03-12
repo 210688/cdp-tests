@@ -987,9 +987,22 @@ public class AccessTests {
     @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
     @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
     void updateDocumentOfGivenTypeFullViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode() {
-        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithAllFieldsEmpty
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeFullViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode
                 ("NULL", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_NOT_FOUND);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
+    }
+
+    @Test
+    @AllureId("33064")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"id\"")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"id\"")
+    void updateDocumentOfGivenTypeFullViaPutRequestWithOneEmptyFieldId() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeFullViaPutRequestWithOneEmptyFieldId
+                ("REQUEST", "NULL", SC_NOT_FOUND);
     }
 }
 
