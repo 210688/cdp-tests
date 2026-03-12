@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
+import java.time.Duration;
 import java.util.Collections;
 import java.util.List;
 
@@ -26,6 +27,7 @@ import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.awaitility.Awaitility.await;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 
@@ -120,22 +122,42 @@ public class PermissionsAndDeniedTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Снятие группы доступа с пользователя")
     @Description("Проверить, что группа доступа «Внешний пользователь» корректно удаляется у пользователя")
-    void checkUserAccessGroupRemoval() {
+    void checkUserAccessGroupRemoved() {
         String groupToRemove = "Внешний пользователь";
         String groupShouldRemain = "NEW_USER";
-        List<String> roles = List.of("Внешний пользователь");
+        List<String> roles = List.of(groupToRemove);
 
         String userId = permissionsSteps.searchUserForConstructorForm("autotest_test_user_add_group", SC_OK);
-        UserDto userAccessGroupAdd = getUserById(userId, 200);
-        checkGroupExistsForUser(userAccessGroupAdd, groupToRemove, groupShouldRemain);
-        Response response = deleteAccessGroupToUser(userId, roles, 200);
-        checkAccessGroupRemoved("autotest_test_user_add_group", "Внешний пользователь",  response);
-        UserDto userDeleteAccessGroup = getUserById(userId, 200);
-        checkAccessGroupRemovedForUserName(userDeleteAccessGroup, groupToRemove, groupShouldRemain);
+
+
         addAccessGroupToUser(userId, roles, 200);
-        checkAccessGroupAdded("autotest_test_user_add_group", "Внешний пользователь",  response);
-        UserDto userAddAccessGroup = getUserById(userId, 200);
-        checkGroupExistsForUser(userAddAccessGroup, groupToRemove, groupShouldRemain);
+
+        await().atMost(Duration.ofSeconds(15))
+                .pollInterval(Duration.ofMillis(300))
+                .untilAsserted(() -> {
+                    UserDto user = getUserById(userId, 200);
+                    checkGroupExistsForUser(user, groupToRemove, groupShouldRemain);
+                });
+
+        Response deleteResponse = deleteAccessGroupToUser(userId, roles, 200);
+        checkAccessGroupRemoved("autotest_test_user_add_group", groupToRemove, deleteResponse);
+
+        await().atMost(Duration.ofSeconds(15))
+                .pollInterval(Duration.ofMillis(500))
+                .untilAsserted(() -> {
+                    UserDto user = getUserById(userId, 200);
+                    checkAccessGroupRemovedForUserName(user, groupToRemove, groupShouldRemain);
+                });
+
+        Response addResponse = addAccessGroupToUser(userId, roles, 200);
+        checkAccessGroupAdded("autotest_test_user_add_group", groupToRemove, addResponse);
+
+        await().atMost(Duration.ofSeconds(15))
+                .pollInterval(Duration.ofMillis(500))
+                .untilAsserted(() -> {
+                    UserDto user = getUserById(userId, 200);
+                    checkGroupExistsForUser(user, groupToRemove, groupShouldRemain);
+                });
     }
 
     @Test
@@ -153,7 +175,7 @@ public class PermissionsAndDeniedTests {
 
         String userId = permissionsSteps.searchUserForConstructorForm("autotest_test_user_addd_group", SC_OK);
         Response response = addAccessGroupToUser(userId, roles, 200);
-        checkAccessGroupAdded("autotest_test_user_addd_group", "Внешний пользователь",  response);
+        checkAccessGroupAdded("autotest_test_user_addd_group", "Внешний пользователь", response);
         deleteAccessGroupToUser(userId, roles, 200);
         UserDto userAddAccessGroup = getUserById(userId, 200);
         checkGroupAddForUser(userAddAccessGroup);

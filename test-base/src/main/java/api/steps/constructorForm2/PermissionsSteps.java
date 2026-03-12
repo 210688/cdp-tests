@@ -19,7 +19,6 @@ public class PermissionsSteps {
         return step(format("Поиск пользователя %s в Конструкторе Форм", userName), () -> {
             String url = SEARCH_USERS_FOR_USER_NAME.getUrlWithParams(userName); // TODO: API bug — Swagger описывает object, фактически возвращается array.
             // После фикса бэка заменить на response.as(ExtendedUserDto.class)
-
             Response response = getConstructorForm2ServiceUser()
                     .get(url)
                     .then()
