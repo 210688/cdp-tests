@@ -1067,8 +1067,7 @@ public class AccessSteps {
     }
 
     public static ErknmData updateDocumentOfGivenTypeViaJsonPatchViaPutRequestWithMissingPermissions
-            (String anyDocumentTypeCode, String id,
-             int httpStatusCode) {
+            (String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с недостающими правами", () -> {
             String filePath = getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE");
             String requestMessage = readStringFromFile(filePath);
