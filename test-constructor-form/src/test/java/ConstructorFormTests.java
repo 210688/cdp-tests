@@ -78,8 +78,8 @@ public class ConstructorFormTests {
     @AllureId("20843")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("prodCdpV2")})
-    @DisplayName("Список объектов платформы")
-    @Description("Проверить получение в ответе списка объектов платформы")
+    @DisplayName("Получить список объектов платформы Конструктор форм")
+    @Description("Проверить, что возвращается список объектов платформы Конструктор форм")
     public void checkGetListObjectPlatform() {
         Response response = getListObjectPlatform(200);
         validateResponseSchema(response, "getAllObjectPlatform.json");
@@ -385,8 +385,8 @@ public class ConstructorFormTests {
     @Component("Составные фильтры")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Получение параметров модели формы")
-    @Description("Проверить, что параметры модели успешно возвращаются в ответе")
+    @DisplayName("Получить параметры модели формы")
+    @Description("Проверить успешное получение параметров модели формы")
     void getModelParametrsTest() {
         Response response = sendCreateModel(200);
         checkTypedValueParameterRegression(response);

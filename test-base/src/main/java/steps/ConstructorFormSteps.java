@@ -2,7 +2,6 @@ package steps;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import data.enums.constructorForm2.DataKey;
 import io.restassured.response.Response;
 import models.constructorForm.*;
 import models.constructorForm.filter.ApplyFilterResponse;
@@ -25,6 +24,7 @@ import java.util.Map;
 import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
 import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
 import static data.endpoints.ConstructorFormEndpoint.*;
+import static data.enums.constructorForm2.DataKey.MODEL_REQUEST;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static helpers.constructorForm.DataValueProviderConstructorForm2.json;
@@ -591,7 +591,7 @@ public class ConstructorFormSteps {
     }
 
     public static Response sendCreateModel(int expectedHttpStatusCode) {
-        String body = json(DataKey.MODEL_REQUEST);
+        String body = json(MODEL_REQUEST);
         return step("Отправить запрос на валидацию схемы", () -> {
             Response response = getConstructorForm2ServiceUser()
                     .body(body)

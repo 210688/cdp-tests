@@ -264,8 +264,8 @@ public class CreateDictionaryTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создание файла обновления без содержимого")
-    @Description("Проверить, что файл обновления создается корректно и не содержит элементов")
+    @DisplayName("Создание пустого файла обновления")
+    @Description("Проверить, что файл обновления создаётся корректно и не содержит элементов")
     void checkCreateUpdateNotData(FormRegistry formRegistry) {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
         FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);

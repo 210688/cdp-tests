@@ -74,8 +74,13 @@ public class UserInfoTests {
     @Owner("Soldatov")
     @AllureId("20741")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация списка пользователей Конструктора форм")
-    @Description("Проверить, что в ответе список не пустой, уникальность id и username и соответствие модели ExtendedUserDto")
+    @DisplayName("Проверить список пользователей Конструктора форм")
+    @Description("""
+            Проверить, что:
+            - список пользователей не пустой
+            - значения id и username уникальны
+            - элементы соответствуют модели ExtendedUserDto
+            """)
     public void getInfoAllUserFromConstructorFormTest() {
         List<Map<String, Object>> users = getAllUsersListFromConstructorForm();
         verifyUsersResponse(users);
@@ -86,27 +91,27 @@ public class UserInfoTests {
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
     @Owner("Soldatov")
-    @AllureId("32691")
+    @AllureId("32686")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Фильтрация пользователей по отсутствующей роли")
-    @Description("Проверить, что фильтр корректно возвращает пользователей с пустым значением роли")
+    @DisplayName("Фильтрация пользователей по ролям")
+    @Description("Проверить, что возвращается список пользователей, не имеющих указанной роли")
     public void filterUsersNotRoleInConstructorFormTest() {
         String roleName = "NotRole";
         List<Map<String, Object>> users = getUsersForRole(roleName);
         verifyUsersHaveRoleAdministrator(users, roleName);
     }
 
-        @Test
-        @Epic("SMART")
-        @Feature("LCS")
-        @Story("Запросы к ecp-subjects")
-        @Owner("Soldatov")
-        @AllureId("32686")
-        @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-        @DisplayName("Фильтрация пользователей по ролям")
-        @Description("Проверить, что в ответе корректно возвращается список пользователей с отсутствующей ролью")
-        public void validateSchemaUserTest () throws IOException {
-            Response resp = getAllUsersListWithSchema();
-            assertUsersSchema(resp);
-        }
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Запросы к ecp-subjects")
+    @Owner("Soldatov")
+    @AllureId("32691")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Проверить соответствие ответа схеме пользователей")
+    @Description("Проверить, что структура ответа списка пользователей соответствует JSON Schema")
+    public void validateSchemaUserTest() throws IOException {
+        Response resp = getAllUsersListWithSchema();
+        assertUserListSchema(resp);
     }
+}
