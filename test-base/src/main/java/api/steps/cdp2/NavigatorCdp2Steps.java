@@ -13,26 +13,26 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasItem;
 
 public class NavigatorCdp2Steps {
-    public void getListOfNameGuInDictionary(int httpStatusCode) {
-        step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги", () -> {
+    public void getListOfNameGuInDictionary(int httpStatusCode, String guName) {
+        step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на наличие в справочнике созданной госуслуги '{guName}'", () -> {
             Response response = getConstructorForm2ServiceUser()
                     .get(DICT_GU.getUrl());
             checkStatusCode(response.statusCode(), httpStatusCode);
             List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
             assertThat("Ответ содержит 'Госуслуга для автотестов'",
-                    allValues, hasItem("Госуслуга для автотестов"));
+                    allValues, hasItem(guName));
         });
     }
 
-    @Step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции")
-    public void getListOfNameGfInDictionary(int httpStatusCode) {
-        step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции", () -> {
+    @Step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции '{gfName}'")
+    public void getListOfNameGfInDictionary(int httpStatusCode, String gfName) {
+        step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции '{gfName}'", () -> {
             Response response = getConstructorForm2ServiceUser()
                     .get(DICT_GF.getUrl());
             checkStatusCode(response.statusCode(), httpStatusCode);
             List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
             assertThat("Ответ содержит 'Госфункция для автотестов'",
-                    allValues, hasItem("Госфункция для автотестов"));
+                    allValues, hasItem(gfName));
         });
     }
 
@@ -49,14 +49,14 @@ public class NavigatorCdp2Steps {
     }
 
     @Step("Проверка отсутствия в списке наименований созданных госуслуг в справочнике DICT_GU")
-    public boolean checkGuIsAbsentInDictionary(int httpStatusCode) {
+    public boolean checkGuIsAbsentInDictionary(int httpStatusCode, String gu) {
         Response response = getConstructorForm2ServiceUser()
                 .get(DICT_GU.getUrl())
                 .then()
                 .extract().response();
         checkStatusCode(response.statusCode(), httpStatusCode);
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
-        return !allValues.contains("Госуслуга для автотестов");
+        return !allValues.contains(gu);
     }
 
     @Step("Проверка на наличие в списке наименований госфункций в справочнике DICT_GF созданной госфункции")
@@ -96,14 +96,14 @@ public class NavigatorCdp2Steps {
         return allValues.contains("sudir-test45");
     }
 
-    @Step("Проверка отсутствия в списке наименований созданных госфункций в справочнике DICT_GU")
-    public boolean checkGfIsAbsentInDictionary(int httpStatusCode) {
+    @Step("Проверка отсутствия в списке наименований созданных госфункций в справочнике DICT_GU '{gfName}'")
+    public boolean checkGfIsAbsentInDictionary(int httpStatusCode, String gfName) {
         Response response = getConstructorForm2ServiceUser()
                 .get(DICT_GF.getUrl())
                 .then()
                 .extract().response();
         checkStatusCode(response.statusCode(), httpStatusCode);
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
-        return !allValues.contains("Госфункция для автотестов");
+        return !allValues.contains(gfName);
     }
 }
