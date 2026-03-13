@@ -109,29 +109,29 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldVisibleFormAddingGu()
                 .createTestGu()
                 .checkOfCreateGu()
-                .getListOfNameGuInDictionary(SC_OK);
+                .getListOfNameGuInDictionary(SC_OK, String.valueOf(NEW_CREATED_GU));
         formGuRegisterPage
                 .openFormGuRegisterPage()
                 .shouldVisibleFormGuRegister()
-                .shouldExistCreatedGu()
-                .openCreatedGu()
+                .shouldExistCreatedGu(String.valueOf(NEW_CREATED_GU))
+                .openCreatedGu(String.valueOf(NEW_CREATED_GU))
                 .shouldVisibleTitleOfCreatedGu()
                 .checkOfCreatedGuFields();
         formAddingGuPage
                 .openFormAddingGuPage()
                 .shouldVisibleFormAddingGu()
-                .chooseOfCreatedGu()
-                .checkOfCreateGu()
-                .changeOfCreatedGuFields();
+                .chooseOfCreatedGu(String.valueOf(NEW_CREATED_GU))
+                .checkSelectionOfCreateGu(String.valueOf(NEW_CREATED_GU))
+                .changeOfCreatedGuFields(String.valueOf(NEW_CREATED_GU));
         formGuRegisterPage
                 .openFormGuRegisterPage()
                 .shouldVisibleFormGuRegister()
-                .shouldExistCreatedGu()
-                .openCreatedGu()
-                .shouldVisibleTitleOfCreatedGu()
+                .shouldExistCreatedGu(String.valueOf(NEW_CREATED_GU))
+                .openCreatedGu(String.valueOf(NEW_CREATED_GU))
+                .checkTitleOfGuCard(String.valueOf(NEW_CREATED_GU))
                 .checkOfCreatedGuFields();
         navigatorCdp2Steps
-                .getListOfNameGuInDictionary(SC_OK);
+                .getListOfNameGuInDictionary(SC_OK, String.valueOf(NEW_CREATED_GU));
         navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
@@ -140,7 +140,96 @@ public class CdpTests extends Cdp2TestBase {
                 .openDictInSearchResult(String.valueOf(DICT_GU))
                 .checkAndDeleteDictGuInForCreatedGu();
         navigatorCdp2Steps
-                .checkGuIsAbsentInDictionary(SC_OK);
+                .checkGuIsAbsentInDictionary(SC_OK, String.valueOf(NEW_CREATED_GU));
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Госуслуги и госфункции")
+    @AllureId("33348")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Редактирование госуслуги")
+    @Description("Проверить возможность редактирования госуслуги")
+    void checkThatGovernmentServiceEditable() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formAddingGuPage
+                .getListOfNameGuInDictionary(SC_OK, String.valueOf(EXISTED_GU))
+                .openFormAddingGuPage()
+                .shouldVisibleFormAddingGu()
+                .chooseOfCreatedGu(String.valueOf(EXISTED_GU))
+                .checkSelectionOfCreateGu(String.valueOf(EXISTED_GU))
+                .changeOfCreatedGuFields(String.valueOf(EXISTED_GU));
+        formGuRegisterPage
+                .openFormGuRegisterPage()
+                .shouldVisibleFormGuRegister()
+                .shouldExistCreatedGu(String.valueOf(EXISTED_GU))
+                .openCreatedGu(String.valueOf(EXISTED_GU))
+                .checkTitleOfGuCard(String.valueOf(EXISTED_GU))
+                .checkChangesToTheFieldsAfterEditingGuFields();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Госуслуги и госфункции")
+    @AllureId("33349")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Поиск госуслуги")
+    @Description("Проверить возможность поиска госуслуги в реестре государственных услуг")
+    void checkSearchingOfGovernmentService() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formAddingGuPage
+                .getListOfNameGuInDictionary(SC_OK, String.valueOf(EXISTED_GU));
+        formGuRegisterPage
+                .openFormGuRegisterPage()
+                .shouldVisibleFormGuRegister()
+                .shouldExistCreatedGu(String.valueOf(EXISTED_GU));
+    }
+
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Госуслуги и госфункции")
+    @AllureId("33350")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Открытие карточки госуслуги")
+    @Description("Проверить возможность открытия карточки госуслуги в реестре")
+    void checkThatGovernmentServiceCardPossibleToOpenInRegister() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formAddingGuPage
+                .getListOfNameGuInDictionary(SC_OK, String.valueOf(EXISTED_GU));
+        formGuRegisterPage
+                .openFormGuRegisterPage()
+                .shouldVisibleFormGuRegister()
+                .shouldExistCreatedGu(String.valueOf(EXISTED_GU))
+                .openCreatedGu(String.valueOf(EXISTED_GU))
+                .checkTitleOfGuCard(String.valueOf(EXISTED_GU));
     }
 
     @Test

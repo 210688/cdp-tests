@@ -15,6 +15,8 @@ public enum NavigatorPageCdp2 {
     FORM_ADDING_OPP("FORM_ADDIDNG_OPP"),
     FORM_ADDING_OPP_NAME("Добавление/изменение процесса"),
     DICT_GU("Реестр ГУ"),
+    NEW_CREATED_GU("Госуслуга для автотестов"),
+    EXISTED_GU("Автогосуслуга"),
     DICT_GF("Реестр ГФ"),
     EXTDICT_DEFINITIONS("Definitions"),
     DICT_OPPORTUNITY_AUTORUN_TRIGGER("Справочник-триггер"),
