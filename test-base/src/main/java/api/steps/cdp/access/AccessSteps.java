@@ -1675,6 +1675,17 @@ public class AccessSteps {
         return sendRequest("Обновить данные документа заданного типа \"REQUEST\" через JSON Patch со значением true PATCH",
                 PATCH, url, requestBody, httpStatusCode);
     }
+
+    public static void verifyThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithTheMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

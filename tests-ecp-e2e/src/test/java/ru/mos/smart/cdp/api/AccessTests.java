@@ -990,6 +990,7 @@ public class AccessTests {
             void updateDocumentOfGivenTypeViaPatchRequestWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithMissingPermissions
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_FORBIDDEN);
+        AccessSteps.verifyThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithTheMissingRights(errorMessage, ACCESS_DENIES_UPDATE.content);
     }
 
     @Test
