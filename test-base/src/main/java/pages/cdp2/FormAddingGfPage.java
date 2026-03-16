@@ -7,8 +7,7 @@ import utils.testBase.Cdp2TestBaseForPages;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getFormAddingGfUrlCdp2;
 
 public class FormAddingGfPage extends Cdp2TestBaseForPages {
@@ -23,8 +22,11 @@ public class FormAddingGfPage extends Cdp2TestBaseForPages {
             chooseAgencyOfGfField = $(byText("Правительство Москвы")),
             listOfRegulatoryLegalActsOfGfField = $("textarea[placeholder='Укажите перечень']"),
             resultExecutionOfGfField = $("textarea[placeholder='Укажите результат']"),
+            buttonOfSelectorOfGf = $("div.parameters__item bsc-ui-tree-combo"),
             objectsInRelationToWhichStateFunctionsOfGfField = $("textarea[placeholder='Укажите объекты']"),
             subjectOfStateFunction = $("textarea[placeholder='Укажите предмет']"),
+            searchFieldOfGf = $("input.selector-parameters__search"),
+            gfSelector = $("div.selector-parameters__body"),
             selectorOfGf = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
             selectCreateGf = $("div[title='Госфункция для автотестов']"),
             addOrChangeButton = $(byText("Добавить/изменить"));
@@ -118,29 +120,40 @@ public class FormAddingGfPage extends Cdp2TestBaseForPages {
         selectorOfGf
                 .shouldHave(text("Госфункция для автотестов"))
                 .shouldBe(visible);
+        sleep(1500);
+        return this;
+    }
+
+    @Step("Проверить выбор госуслуги '{gfName}' на форме \"Добавление/изменение ГУ\"")
+    public FormAddingGfPage checkSelectionOfCreateGf(String gfName) {
+        selectorOfGf
+                .shouldHave(text(gfName))
+                .shouldBe(visible);
+        sleep(1500);
         return this;
     }
 
     @Step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции")
-    public FormAddingGfPage getListOfNameGfInDictionary(int httpStatusCode) {
+    public FormAddingGfPage getListOfNameGfInDictionary(int httpStatusCode, String gfName) {
         navigatorCdp2Steps
-                .getListOfNameGfInDictionary(httpStatusCode);
+                .getListOfNameGfInDictionary(httpStatusCode, gfName);
         return this;
     }
 
-    @Step("Выбор в выпадающем списке созданную госфункции \"Госфункция для автотестов\" на форме \"Добавление/изменение ГФ\"")
-    public FormAddingGfPage chooseOfCreatedGf() {
-        selectorOfGf.click();
-        selectCreateGf.click();
+    @Step("Выбрать в выпадающем списке созданную госфункции '{gfName}' на форме \"Добавление/изменение ГФ\"")
+    public FormAddingGfPage chooseOfCreatedGf(String gfName) {
+        buttonOfSelectorOfGf.click();
+        searchFieldOfGf.setValue(gfName);
+        gfSelector.$("div[title='"+gfName+"']").click();
         return this;
     }
 
-    @Step("Редактирование полей созданной госфункции \"Госфункция для автотестов\" на форме \"Добавление/изменение ГУ\"")
-    public FormAddingGfPage changeOfCreatedGfFields() {
+    @Step("Редактирование полей созданной госфункции '{gfName}' на форме \"Добавление/изменение ГУ\"")
+    public FormAddingGfPage changeOfCreatedGfFields(String gfName) {
         enterListOfRegulatoryLegalActsOfGfField()
                 .enterObjectsInRelationToWhichStateFunctions()
                 .clickAddingChangeGfButton()
-                .checkOfCreateGf();
+                .checkSelectionOfCreateGf(gfName);
         return this;
     }
 }

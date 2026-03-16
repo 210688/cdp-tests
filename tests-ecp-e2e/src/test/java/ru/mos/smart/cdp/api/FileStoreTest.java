@@ -14,10 +14,13 @@ import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
 import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
 import models.cdp.zip.ZipRequest;
 import models.cdp.zip.ZipRequest.ZipDestination;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import utils.FileDownloadManager;
+import utils.FileDownloadManagerr;
 
 import java.io.File;
 import java.io.IOException;
@@ -253,7 +256,7 @@ public class FileStoreTest {
     @Description("Проверить, что файл доступен и скачивается")
     void getLinkToDownloadFileIfFilePresentFolder() {
         FileFolderData fileFolderDataInfoData = setFileIdRequestData(getIdValue("FILES_ID_INFO"), SYSTEM_CODE);
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, FILE_NAME);
 
         Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
         fileDownloadManager.downloadAndValidateFile(response);
@@ -646,7 +649,7 @@ public class FileStoreTest {
     @Description("Проверить, что в ответе получаем все ЭП файла в одном контейнере")
     void getAllEpOfFileInOneContainer() {
         final String FILE_NAME = "9F80BE82BEBABEBBD1D1D0D0D1D0D0D0D0D0D1D0D0D0D02082B58182B880BEB2B0BDB8.pdf.sig";
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, FILE_NAME);
         Response response = FileStoreSteps.getAllEpOfFileInOneContainer(getDocumentValue("FILESTORE_V2_SIGN_ALL_ID"), "AUTOTEST", SC_OK);
         fileDownloadManager.downloadAndValidateFile(response);
         clearTempDirectory(TEMP_PATH);
@@ -737,7 +740,7 @@ public class FileStoreTest {
     @DisplayName("Получить файл")
     @Description("Проверить, что в получаем файл")
     void getFile() {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, FILE_NAME);
         Response response = FileStoreSteps.getFile(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
         fileDownloadManager.downloadAndValidateFile(response);
         clearTempDirectory(TEMP_PATH);
@@ -751,7 +754,7 @@ public class FileStoreTest {
     @DisplayName("Получить ЭП файла")
     @Description("Проверить, что в получаем ЭП файла")
     void getFilesEp() {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, FILE_NAME);
         Response response = FileStoreSteps.getFilesEp(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
                 getDocumentValue("FILESTORE_V2_SIGN_ID"), "AUTOTEST", SC_OK);
         fileDownloadManager.downloadAndValidateFile(response);

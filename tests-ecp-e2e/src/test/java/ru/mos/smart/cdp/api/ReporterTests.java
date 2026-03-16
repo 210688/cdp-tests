@@ -18,7 +18,7 @@ import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
 import org.junit.jupiter.api.*;
 import pages.cdp.RequestReporter;
-import utils.FileDownloadManager;
+import utils.FileDownloadManagerr;
 import utils.MorpherDataUtils;
 
 import java.io.File;
@@ -169,7 +169,7 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "html_converter.pdf");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "html_converter.pdf");
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("pdf")
                 .setDstFileName("html_converter.pdf")
@@ -200,7 +200,7 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "saveHtmlResult.pdf");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "saveHtmlResult.pdf");
         FilenetDestination filenetDestination = FilenetDestination.builder()
                 .fileName("saveHtmlResult.pdf")
                 .fileType("string")
@@ -244,7 +244,7 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "saveWordResult.pdf");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "saveWordResult.pdf");
         FilenetDestination filenetDestination = FilenetDestination.builder()
                 .fileName("saveWordResult.pdf")
                 .fileType("string")
@@ -287,7 +287,7 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "addPdfPageNumber.pdf");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "addPdfPageNumber.pdf");
         AddPdfPageNumberOrLabel addPdfPageNumberOrLabel = AddPdfPageNumberOrLabel.builder()
                 .filenetDestination(AddPdfPageNumberOrLabel.FilenetDestination.builder()
                         .fileAttrs(Collections.singletonList(
@@ -353,7 +353,7 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "Для текста.docx");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "Для текста.docx");
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("docx")
                 .setDstFileName("Для текста.docx")
@@ -383,7 +383,7 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "Для теста.pdf");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "Для теста.pdf");
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("pdf")
                 .setDstFileName("converter.pdf")
@@ -414,7 +414,7 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "addPdfPageNumber.pdf");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "addPdfPageNumber.pdf");
         PdfPageResponse pdfPageResponse = PdfPageResponse.builder()
                 .fontDefinition(FontDefinition.builder()
                         .color("#3713e8")
@@ -463,7 +463,7 @@ public class ReporterTests {
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", basePdfId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", appendPdfId);
 
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "combined.pdf");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "combined.pdf");
 
         AppendedPdfPageResponse appendRequest = AppendedPdfPageResponse.builder()
                 .appendedVersionSeriesGuid(basePdfId)
@@ -501,7 +501,7 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "blank_document.docx");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "blank_document.docx");
         WordText insertHtmlText = WordText.builder()
                 .substitution(WordText.Substitution.builder()
                         .html("<b>Проверка добавления записи в документ</b>")
@@ -536,7 +536,7 @@ public class ReporterTests {
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "document.docx");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "document.docx");
         Documents documents = Documents.builder()
                 .filenetDestination(Documents.FilenetDestination.builder()
                         .fileAttrs(Collections.singletonList(
@@ -593,7 +593,7 @@ public class ReporterTests {
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", basePdfId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", appendPdfId);
 
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "appendedPagesToFile.pdf");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "appendedPagesToFile.pdf");
 
         Documents appendRequest = Documents.builder()
                 .appendedVersionSeriesGuid(basePdfId)
@@ -649,7 +649,7 @@ public class ReporterTests {
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", basePdfId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", appendPdfId);
 
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "combinedFiles.pdf");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "combinedFiles.pdf");
 
         PdfPageRequest pdfPageResponse = PdfPageRequest.builder()
                 .appendedVersionSeriesGuid(basePdfId)
@@ -692,7 +692,7 @@ public class ReporterTests {
         String trimmedFileId = getTrimmedFileId(fullFileId);
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
 
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, "saveTxtResult.pdf");
+        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "saveTxtResult.pdf");
         FilenetDestination filenetDestination = FilenetDestination.builder()
                 .fileName("saveTxtResult.pdf")
                 .fileType("default")

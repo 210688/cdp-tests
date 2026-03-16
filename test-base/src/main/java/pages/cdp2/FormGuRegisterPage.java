@@ -17,8 +17,10 @@ public class FormGuRegisterPage {
             createdGuInRegister = $$("span.hyperlinkText")
                     .findBy(Condition.exactText("Госуслуга для автотестов")),
             titleOfCreatedGu = $("h3.bs-text-ex__h3"),
+            searchFieldInRegisterOfGu = $("input.formly-input-text__control"),
             filledGuCard = $("div.card-page-view__card");
     private static final ElementsCollection
+            listOfGuInRegister = $$("span.hyperlinkText"),
             allCreatedGuInRegister = $$("span.hyperlinkText")
             .filter(Condition.exactText("Госуслуга для автотестов"));
 
@@ -37,21 +39,34 @@ public class FormGuRegisterPage {
         return this;
     }
 
-    @Step("Проверить наличие созданной ГУ в реестре 'Реестр государственных услуг'")
-    public FormGuRegisterPage shouldExistCreatedGu() {
-        createdGuInRegister.shouldBe(Condition.exist);
+    @Step("Проверить наличие созданной ГУ '{guName}' в реестре 'Реестр государственных услуг'")
+    public FormGuRegisterPage shouldExistCreatedGu(String guName) {
+        searchInRegisterCreatedGu(guName);
+        listOfGuInRegister.findBy(Condition.exactText(guName)).shouldBe(Condition.exist);
         return this;
     }
 
-    @Step("Открыть созданную ГУ в реестре 'Реестр государственных услуг'")
-    public FormGuRegisterPage openCreatedGu() {
-        allCreatedGuInRegister.last().click();
+    @Step("Поиск госуслуги '{guName}' в реестре 'Реестр государственных услуг'")
+    public FormGuRegisterPage searchInRegisterCreatedGu(String guName) {
+        searchFieldInRegisterOfGu.setValue(guName);
+        return this;
+    }
+
+    @Step("Открыть созданную ГУ '{guName}' в реестре 'Реестр государственных услуг'")
+    public FormGuRegisterPage openCreatedGu(String guName) {
+        listOfGuInRegister.findBy(Condition.exactText(guName)).click();
         return this;
     }
 
     @Step("Проверить название заголовка карточки созданной госуслуги 'Госуслуга для автотестов'")
     public FormGuRegisterPage shouldVisibleTitleOfCreatedGu() {
         titleOfCreatedGu.shouldHave(text("Госуслуга для автотестов"));
+        return this;
+    }
+
+    @Step("Проверить название заголовка карточки госуслуги '{guName}'")
+    public FormGuRegisterPage checkTitleOfGuCard(String guName) {
+        titleOfCreatedGu.shouldHave(text(guName));
         return this;
     }
 
@@ -68,6 +83,13 @@ public class FormGuRegisterPage {
         filledGuCard.shouldHave(text(valueOfOtherRequirements));
         filledGuCard.shouldHave(text(valueOfServiceProvisionPeriod));
         filledGuCard.shouldHave(text(valueOfRequiredListOfDocuments));
+        return this;
+    }
+
+    @Step("Проверить внесенные изменения в полях после редактирования карточки")
+    public FormGuRegisterPage checkChangesToTheFieldsAfterEditingGuFields() {
+        filledGuCard.shouldHave(text(valueOfbasisOfGuField));
+        filledGuCard.shouldHave(text(valueOfCircleOfApplicants));
         return this;
     }
 

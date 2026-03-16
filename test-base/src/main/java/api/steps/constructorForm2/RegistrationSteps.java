@@ -15,14 +15,12 @@ public class RegistrationSteps {
     public static Response registryUser(UserRegistrationRequest userDto, int expectedStatus) {
        return step("Регистрация пользователя в Конструктор Форм", () -> {
             String url = CREATE_USER.getUrlWithParams();
-
             Response response = getConstructorForm2ServiceUser()
                     .body(userDto)
                     .put(url)
                     .then()
                     .extract()
                     .response();
-
             checkStatusCode(response.statusCode(), expectedStatus);
            return response;
         });

@@ -1,9 +1,6 @@
 package ru.mos.smart.cdp.ui;
 
-import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
-import helpers.junit.annotations.UserParameter;
-import helpers.junit.annotations.UserParameterFromVault;
+import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
 import models.user.LoadUserFromVault;
@@ -31,6 +28,7 @@ public class LoginTests extends CdpTestBase {
 
     @Test
     @AllureId("21204")
+    @NoAuth
     @Owner("Soldatov")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
@@ -48,7 +46,9 @@ public class LoginTests extends CdpTestBase {
 
     @Test
     @AllureId("21227")
+    @NoAuth
     @OnPreprodAndStageAndLcsOnly
+    @Comment(issue = "Ждём правок от судир, когда задача выйдет в прод на конец марта")
     @Owner("Soldatov")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
@@ -82,6 +82,7 @@ public class LoginTests extends CdpTestBase {
 
     @Test
     @AllureId("21179")
+    @NoAuth
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
@@ -98,6 +99,7 @@ public class LoginTests extends CdpTestBase {
 
     @Test
     @AllureId("21177")
+    @NoAuth
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
@@ -115,9 +117,9 @@ public class LoginTests extends CdpTestBase {
                 .clickTheRestoreButton()
                 .checkTheErrorMessage(USER_IS_NOT_FOUND.content);
     }
-
     @Test
     @AllureId("21174")
+    @NoAuth
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
@@ -134,6 +136,7 @@ public class LoginTests extends CdpTestBase {
 
     @Test
     @AllureId("21176")
+    @NoAuth
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
@@ -150,6 +153,7 @@ public class LoginTests extends CdpTestBase {
 
     @Test
     @AllureId("21175")
+    @NoAuth
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("negative"), @Tag("ldap"),
@@ -232,6 +236,7 @@ public class LoginTests extends CdpTestBase {
 
     @Test
     @AllureId("20335")
+    @NoAuth
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),
@@ -249,6 +254,7 @@ public class LoginTests extends CdpTestBase {
 
     @Test
     @AllureId("20346")
+    @NoAuth
     @Owner("Gordienko")
     @Layer("ui")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("positive"), @Tag("ldap"),

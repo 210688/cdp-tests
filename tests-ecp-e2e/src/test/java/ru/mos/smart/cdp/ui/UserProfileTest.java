@@ -430,13 +430,15 @@ public class UserProfileTest extends CdpTestBase {
     }
 
     @Test
-    @Owner("Soldatov")
+    @Defect({"https://itpm.mos.ru/browse/CDP-1473"})
+    @AllureId("20195")
+    @Owner("Kozlov")
     @Layer("ui")
     @UserParameter(70)
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("positive"), @Tag("userprofile"), @Tag("cdp"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Открыть схему бизнес-процесса \"Предоставление прав доступа по заявке\"")
-    @Description("Проверить, что открывается схема бизнес-процесса \"Предоставление прав доступа по заявке\" через расширенный поиск")
+    @Description("Проверить, что открывается схема бизнес-процесса \"Предоставление прав доступа по заявке\"")
     void searchTheBusinessProcessDiagramProvidingAccessRightsUponRequest() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
@@ -444,8 +446,7 @@ public class UserProfileTest extends CdpTestBase {
         userPage
                 .checkTheRegistryDownloadPage()
                 .inTheSearchFieldEnterTheNameGrantingAccessRightsByRequestByName()
-                .clickOnTheAdvancedSearchButton()
+                .clickOnTheFindButton()
                 .checkTheGrantingAccessRightsByRequestIsDisplayed();
     }
-
 }
