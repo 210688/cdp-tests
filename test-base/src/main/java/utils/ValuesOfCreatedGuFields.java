@@ -8,6 +8,9 @@ import static utils.RandomUtils.getRandomStringText;
 @Getter
 public class ValuesOfCreatedGuFields {
     private final String nameGu = "Госуслуга для автотестов";
+
+    private final String nameOfPreCreatedGu = "Автогосуслуга";
+
     private final String basisOfGuField;
 
     private final String resultProvision;

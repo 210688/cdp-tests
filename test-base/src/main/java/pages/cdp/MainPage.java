@@ -164,7 +164,7 @@ public class MainPage {
 
     @Step("Нажать на кнопку \"Карандаш\" в блоке \"Быстрые ссылки\"")
     public MainPage clickOnThePencilButtonInTheQuickLinksBlock() {
-        pencilButton.click();
+        pencilButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
@@ -195,7 +195,7 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Удалить элемент\"")
     public MainPage clickTheDeleteElementButton() {
-        sleep(5000);
+        sleep(7000);
         deleteElementButton.click();
         return this;
     }
@@ -209,7 +209,7 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Сохранить\"")
     public MainPage clickTheSaveButton() {
-        saveButton.click();
+        saveButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
@@ -285,14 +285,14 @@ public class MainPage {
 
     @Step("Заполнить поле \"Наименование\"")
     public MainPage renameTheNameField(QuickLinksBlock quickLinksBlock) {
-        nameInput.shouldBe(visible, defaultTimeout())
+        nameInput.shouldBe(visible, uiTimeout())
                 .doubleClick();
 
         enterName.shouldBe(editable, defaultTimeout())
                 .setValue(quickLinksBlock.getValue())
                 .pressEnter();
 
-        enterName.shouldBe(disappear, defaultTimeout());
+        enterName.shouldBe(disappear, uiTimeout());
 
         return this;
     }
@@ -309,7 +309,7 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Отмена\"")
     public MainPage clickTheCancelButton() {
-        cancelButton.click();
+        cancelButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
@@ -321,8 +321,9 @@ public class MainPage {
 
 
     @Step("Проверить загрузку блока с названием \"2\"")
-    public void checkLoadingOfBlockNamedTwo() {
-        blockNamedTwo.shouldHave(Condition.text("2"));
+    public MainPage checkLoadingOfBlockNamedTwo() {
+        blockNamedTwo.shouldHave(Condition.text("2")).shouldBe(visible, uiTimeout());
+        return this;
     }
 
 

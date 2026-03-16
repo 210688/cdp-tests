@@ -21,7 +21,7 @@ public class BpmManagerTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Сервис компиляции скриптов из справочника MyTasksSettings для указанного префикса бизнес процесса")
-    @Description("Проверить, что запрос отправляется и приходи код 200")
+    @Description("Проверить, что запрос отправляется и приходит код 200")
     void serviceForCompilingScriptsFromTheMyTasksSettings() {
         checkThatTheRequestIsBeingSentAndReceiveCode200("apgr", SC_OK);
     }
