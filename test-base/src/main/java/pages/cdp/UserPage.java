@@ -321,13 +321,13 @@ public class UserPage {
 
     @Step("Нажать на кнопку \"Сгенерировать пароль\"")
     public UserPage clickOnTheGeneratePasswordButton() {
-        generatePasswordButton.should(visible, longestTimeout()).click();
+        generatePasswordButton.shouldBe(visible, longestTimeout()).click();
         return this;
     }
 
     @Step("Проверить, что открылся попап \"Сгенерировать пароль\"")
     public UserPage checkThatTheGeneratePasswordPopupHasOpened() {
-        generatePasswordPopupHasOpened.shouldBe(visible, longTimeout());
+        generatePasswordPopupHasOpened.shouldBe(visible, longestTimeout());
         return this;
     }
 

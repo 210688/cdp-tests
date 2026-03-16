@@ -660,8 +660,6 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.deleteDocumentOfTheSpecifiedTypeRequestWithSpecialCharacter
                 ("!", "cf7128d6-1fa4-4652-8bdb-1a6788756b5b", SC_BAD_REQUEST);
         AccessSteps.checkThatTheDocumentBeingDeletedIsOfTheSpecifiedRequestTypeWithSpecialCharacter(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_DELETE.content);
-
-
     }
 
     @Test
@@ -921,7 +919,6 @@ public class AccessTests {
                 ("REQUEST", "NULL", SC_NOT_FOUND);
         AccessSteps.checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithOneEmptyFieldId(errorMessage, DOCUMENT_PATCH_ERROR.content);
     }
-
     @Test
     @AllureId("33054")
     @Owner("Gordienko")
@@ -979,6 +976,44 @@ public class AccessTests {
     }
 
     @Test
+    @AllureId("33056")
+    @Defect("https://itpm.mos.ru/browse/CDP-2427")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod"), @Tag("defect")})
+    @DisplayName("Обновить документ заданного типа через PATCH \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с недостающими правами")
+            void updateDocumentOfGivenTypeViaPatchRequestWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPatchRequestWithMissingPermissions
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_FORBIDDEN);
+        AccessSteps.verifyThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithTheMissingRights(errorMessage, ACCESS_DENIES_UPDATE.content);
+    }
+
+    @Test
+    @AllureId("33059")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"true\"")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"true\"")
+    void updateDocumentOfGivenTypeViaPutRequestWithTheTrueFlag() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_RESPONSE"));
+        Response response = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithTheTrueFlag
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"true\"",
+                expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_RESPONSE_CODE"));
+        Response responses = AccessSteps.updateDocumentOfSpecifiedTypeRequestFullCodes("REQUEST",
+                getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляется документ заданного типа \"REQUEST\"(полное) с" +
+                        " изменённым параметром code, documentNumber, documentDate, code, name, login, fio, organization, " +
+                        "mail, extNumber",
+                expectedResponse, response);
+    }
+
+    @Test
     @AllureId("33048")
     @Owner("Gordienko")
     @Layer("api")
@@ -996,10 +1031,46 @@ public class AccessTests {
         Response responses = updateDocumentDataOfTheGivenTypeRequestViaJsonPatchTruePartialPatchs
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_OK);
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"REQUEST\" через JSON" +
-                        " Patch со значением true PATCH",
+                " Patch со значением true PATCH",
+        expectedResponses, responses);
+    }
+
+    @Test
+    @AllureId("33060")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"--\"")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"--\"")
+            void updateDocumentOfGivenTypeViaPutRequestWithTheEmptyFlag() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_RESPONSE"));
+        Response response = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithTheEmptyFlag
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" c флагом \"--\"",
+                expectedResponse, response);
+        String expectedResponses = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_RESPONSE_CODE"));
+        Response responses = AccessSteps.updateDocumentOfSpecifiedTypeRequestFullsCodes("REQUEST",
+                getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_OK);
+        checkJsonEquality("Проверить, что обновляется документ заданного типа \"REQUEST\"(полное) с" +
+                        " изменённым параметром code, documentNumber, documentDate, code, name, login, fio, organization, " +
+                        "mail, extNumber",
                 expectedResponses, responses);
     }
 
+    @Test
+    @AllureId("33061")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с двумя типами документа")
+    void updateDocumentOfGivenTypeViaPutRequestWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaPutRequestWithTwoDocumentTypes(errorMessage, ERROE_CALCULATING_SHORT_DOCUMENT_TYPE_CODE.content);
+    }
     @Test
     @AllureId("33049")
     @Owner("Gordienko")
@@ -1020,8 +1091,54 @@ public class AccessTests {
         checkJsonEquality("Проверить, что обновляются данные документа заданного типа \"REQUEST\" через JSON" +
                         " Patch со значением true PATCH",
                 expectedResponses, responses);
+
+    }
+
+    @Test
+    @AllureId("33062")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" со всеми пустыми полями")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" со всеми пустыми полями")
+    void updateDocumentOfGivenTypeViaPutRequestWithAllFieldsEmpty() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithAllFieldsEmpty
+                ("NULL", "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeIsUpdatedViaPutRequestWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
+    }
+
+    @Test
+    @AllureId("33063")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void updateDocumentOfGivenTypeFullViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeFullViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode
+                ("NULL", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
+    }
+
+    @Test
+    @AllureId("33064")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"id\"")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"id\"")
+    void updateDocumentOfGivenTypeFullViaPutRequestWithOneEmptyFieldId() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeFullViaPutRequestWithOneEmptyFieldId
+                ("REQUEST", "NULL", SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldId(errorMessage, ERROR_UPDATING_DOCUMENT.content);
     }
 }
+
+
+
 
 
 
