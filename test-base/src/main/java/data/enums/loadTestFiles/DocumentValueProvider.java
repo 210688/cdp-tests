@@ -170,7 +170,7 @@ public class DocumentValueProvider {
         stageValues.put("ETP_CRUD_PATCH_ID_REQUEST_XML", "filesForTests/etp/request_xml/request.json");
         stageValues.put("ETP_CRUD_PATCH_ID_RESPONSE_XML", "filesForTests/etp/response_xml/stage/response.json");
         stageValues.put("BPM_USER_TASKS_ID_RESPONSE", "filesForTests/bpm/bpm_user_id/stage/response.json");
-        stageValues.put("BPM_USER_TASKS_ID", "465806");
+        stageValues.put("BPM_USER_TASKS_ID", "464054");
         stageValues.put("RNIP_PAYMENT_CONTROLLER_ID_RESPONSE", "filesForTests/rnip/payment-controller/id_response/stage/response.json");
         stageValues.put("RNIP_PAYMENT_CONTROLLER_ID", "0108c37b-f764-418b-8a93-c579cdc057e4");
         stageValues.put("BPM_BP_DEFINITIONS_VERSIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_definitions_info/stage/response.json");
@@ -359,6 +359,8 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID_RESPONSE", "filesForTests/catalogs/dict_entries_dict_id/stage/response.json");
         stageValues.put("CATALOGS_DICT_ALL_RESPONSE", "filesForTests/catalogs/dict_all/stage/response.json");
         stageValues.put("CATALOGS_SPECS_RESPONSE", "filesForTests/catalogs/catalog_specs/stage/response.json");
+        stageValues.put("CATALOGS_SPECS_ID", "147");
+        stageValues.put("CATALOGS_SPEC_ID", "b19517d1-c3b6-4b33-8cc5-08724a772cae");
         stageValues.put("CATALOGS_ALL_ID", "filesForTests/catalogs/catalogs_all_id/response.json");
         stageValues.put("MDM_API_V1_TIME_TABLE_RESPONSE", "filesForTests/mdm/mdm_api_v1_time_table/response.json");
         stageValues.put("CATALOGS_SCHEMA_JSON_REPRESENTATION_RESPONSE", "filesForTests/catalogs/shema_json/response.json");
@@ -378,6 +380,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DATA_BUFF_ID", "92b1a283-80b5-4e3f-8ab6-5e3dddd391b0");
         stageValues.put("CATALOGS_DATA_BUFF_ID_RESPONSE", "filesForTests/catalogs/catalogs_data_buff/stage/response.json");
         stageValues.put("CATALOGS_LOG_DOC_ID", "d8c8e020-9ec7-4ff3-b633-4ebd419f97c4");
+        stageValues.put("CATALOGS_LOG_DOCS_ID", "751c6377-9a31-4f35-b51c-901c0b482a26");
         stageValues.put("CATALOGS_LOG_DOC_ID_RESPONSE", "filesForTests/catalogs/catalogs_log_id/stage/response.json");
         stageValues.put("ETP_CRUD_FETCH_REQUEST", "filesForTests/etp/etp_crud_fetch/request/stage/request.json");
         stageValues.put("ETP_CRUD_FETCH_RESPONSE", "filesForTests/etp/etp_crud_fetch/response/stage/response.json");
@@ -476,7 +479,7 @@ public class DocumentValueProvider {
         stageValues.put("BPM_DEFINITIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_defenitions_info/response/stage/response.json");
         stageValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS", "2ebabc4b-c8e2-4ab9-9ba0-76d199165511");
         stageValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE", "filesForTests/filestore/filestore_v1_zip_zip_process/stage/response.json");
-        stageValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/response.json");
+        stageValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/stage/response.json");
         stageValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
         stageValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/response/stage/response.json");
         stageValues.put("MDM_API_V1_NSI_DICT_ID", "f480a988-819e-4433-bbc3-a6f56a09c7dd");
@@ -544,7 +547,7 @@ public class DocumentValueProvider {
         stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/stage/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "4bf638ea-c0d6-40b8-ba08-e49728460aa9");
         stageValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 456.");
-        stageValues.put("VERSION_DATA", "5.0.10");
+        stageValues.put("VERSION_DATA", "5.0.12");
         stageValues.put("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST", "filesForTests/erknm/erknm_crud_create/request/request.json");
         stageValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         stageValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
@@ -597,15 +600,15 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
         stageValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         stageValues.put("CATALOGS_NOEMPTY_EHD_ID", "8028b136-e422-4bc8-937f-e11403a1d6f1");
-        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "d9f71c08-2cb8-4b46-8aa6-62312cc54c96");
+        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "82cc25eb-ec04-44c8-8e31-d31aba1b0bae");
         stageValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
-        stageValues.put("CATALOGS_NOEMPTY_ID", "63fd7283-9312-4aba-8469-99733af0cbbc");
         stageValues.put("CATALOGS_LOG_DOC", "75a19366-8eef-419b-8114-aeaa48ca8f5f");
         stageValues.put("ETP_CRUD_FIND_SERVICE", "065303");
         stageValues.put("UNIFED_ACCESS_SYSTEM", "Единая Цифровая Платформа SMART (тест)");
         stageValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "ZHOQI");
         stageValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "d4fb4623-317c-4247-aac1-8796e6faca84");
         stageValues.put("ACCESS_DELETE_ID", "6b3bf77c-27a7-4fb5-9bf8-1cd8ab61107f");
+        stageValues.put("CATALOGS_NOEMPTY_ID", "33ae833e-c0b0-45cd-860e-bcbde81939f5");
         stageValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/stage/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
@@ -679,6 +682,7 @@ public class DocumentValueProvider {
         preProdValues.put("RNIP_PAYMENT_CREATE_CHARGE_ID", "f79f1b13-3be1-48cc-bf50-b6af2a0d9830");
         preProdValues.put("RNIP_PAYMENT_CREATE_PAYMENT_ID", "3303E1D1806202400000137135213159");
         preProdValues.put("RNIP_CHARGE_ID_ACKNOWLEDGMENT", "00d5c57e-2b69-4157-bddb-525cfb5dfbf6");
+        preProdValues.put("CATALOGS_SPEC_ID", "9db787d5-8d07-42f9-9e99-599a63dc20b5");
         preProdValues.put("CHED_ASYNC_ID_UPLOAD", "c79a3061-8f71-4fcf-b08a-08c8629639d1");
         preProdValues.put("CHED_ASYNC_ID_UPLOAD_RESPONSE", "filesForTests/ched/ched-upload/preprod/response.json");
         preProdValues.put("CHED_ASYNC_ID_DOWNLOAD", "47f3be21-7a97-4f74-94dd-3b4411c2726b");
@@ -691,6 +695,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_DICT_DELETE_RESPONSE", "filesForTests/mdm/mdm_delete_response/preprod/response.json");
         preProdValues.put("BPM_RUNTIME_TASKS_TASK_ID_REQUEST", "filesForTests/bpm/bpm_runtime_task_request/request.json");
         preProdValues.put("BPM_TASK_ID", "387816");
+        preProdValues.put("CATALOGS_SPECS_ID", "4235");
         preProdValues.put("BPM_TASK_ID_TAKEON", "387816");
         preProdValues.put("IDP_REG_FIRST_LOGIN_FLOW_RESPONSE", "filesForTests/idp-reg/response.json");
         preProdValues.put("BPM_TASK_ID_TAKEON_RESPONSE", "filesForTests/bpm/bpm_task_takeoff/preprod/response.json");
@@ -1064,7 +1069,7 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_DEFINITIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_defenitions_info/response/preprod/response.json");
         preProdValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS", "4fcf33d6-665d-4ee0-9838-3d665fcbc765");
         preProdValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE", "filesForTests/filestore/filestore_v1_zip_zip_process/preprod/response.json");
-        preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/response.json");
+        preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/preprod/response.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/response/preprod/response.json");
         preProdValues.put("MDM_API_V1_NSI_DICT_ID", "f190e600-085f-4da4-8ef0-2ae967e148e7");
@@ -1186,7 +1191,7 @@ public class DocumentValueProvider {
         preProdValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         preProdValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/response.json");
         preProdValues.put("CATALOGS_LOG_DOC", "1c225c88-5ae6-427f-9ddc-dc0617eac8e3");
-        preProdValues.put("CATALOGS_NOEMPTY_ID", "cab21b4b-8276-4ded-8507-81fd1c812d9a");
+        preProdValues.put("CATALOGS_NOEMPTY_ID", "6e1b6e6b-c9b0-4dd5-9e6d-c317c196226f");
         preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "b59c13cb-bc57-4df1-8576-3b898a2f12db");
         preProdValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
         preProdValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "82cc25eb-ec04-44c8-8e31-d31aba1b0bae");
@@ -1194,6 +1199,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "100dfc26-5b68-4016-ae1e-4669547c1694");
         preProdValues.put("MDM_API_V1_NSI_NICK_NAME", "name");
         preProdValues.put("ACCESS_DELETE_ID", "923cd258-4ee5-4189-bad8-4d90d8086c83");
+        preProdValues.put("CATALOGS_LOG_DOCS_ID", "1c225c88-5ae6-427f-9ddc-dc0617eac8e3");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1265,6 +1271,7 @@ public class DocumentValueProvider {
         prodValues.put("DSSSIGN_API_V1_PROFILE_RESPONSE", "filesForTests/dssign/profile/prod/response.json");
         prodValues.put("USERPROFILE_ID_REQUEST", "filesForTests/userprofile/userprofile_id/prod/request.json");
         prodValues.put("USERPROFILE_ID", "01869f71-ee40-4236-bf61-8f49c3390c6b");
+        prodValues.put("CATALOGS_SPEC_ID", "a3d243a3-0b6d-436e-a461-8e08955d8796");
         prodValues.put("USERPROFILE_ID_RESPONSE", "filesForTests/userprofile/userprofile_id/response/prod/response.json");
         prodValues.put("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE", "filesForTests/access/access_crud_patch/request/true/request.json");
         prodValues.put("ACCESS_CRUD_PATCH_ID_REQUEST_FALSE", "filesForTests/access/access_crud_patch/request/request.json");
@@ -1368,6 +1375,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_BP_DEFINITIONS_PREFIXES_RELOAD_RESPONSE", "filesForTests/bpm/bpm_definitions_prefixes/prod/response.json");
         prodValues.put("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID", "8d6c7601-86c8-443d-88ab-8ad1f8482498");
         prodValues.put("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM", "AUTOTEST");
+        prodValues.put("CATALOGS_SPECS_ID", "4235");
         prodValues.put("FILESTORE_V2_FILES_SYSTEM_CODE_ID", "34b19ea0-5c98-4504-ab33-a45ee2b8a4f9");
         prodValues.put("MDM_API_V1_USERS_GROUPS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_groups/response.json");
         prodValues.put("MDM_API_V1_USERS_GROUP_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_group/response.json");
@@ -1613,7 +1621,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_DEFINITIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_defenitions_info/response/prod/response.json");
         prodValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS", "f90f0e80-3045-4abc-be4d-2781114ae0b6");
         prodValues.put("FILESTORE_V1_ZIP_ZIP_PROCESS_RESPONSE", "filesForTests/filestore/filestore_v1_zip_zip_process/prod/response.json");
-        prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/response.json");
+        prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE", "filesForTests/mdm/mdm_api_v1_nsi_dict_meta/prod/response.json");
         prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_REQUEST", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/request/request.json");
         prodValues.put("MDM_API_V1_NSI_DICT_META_BY_NICKS_RESPONSE", "filesForTests/mdm/mdm_v1_nsi_meta_dict_by_nicks/response/prod/response.json");
         prodValues.put("MDM_API_V1_NSI_DICT_ID", "99334cae-8e99-4391-b209-0fb790b77ae1");
@@ -1716,11 +1724,12 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "VPRWS");
         prodValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         prodValues.put("CATALOGS_LOG_DOC", "755eb74c-1fd9-4b00-b828-27edb6dcf8ca");
-        prodValues.put("CATALOGS_NOEMPTY_ID", "6d929d54-7db1-4da5-815a-12c3673f2e7c");
+        prodValues.put("CATALOGS_NOEMPTY_ID", "f35f7474-5811-4c33-a5a9-3171d6bddf2f");
         prodValues.put("CATALOGS_NOEMPTY_EHD_ID", "6d929d54-7db1-4da5-815a-12c3673f2e7c");
-        prodValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
-        prodValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "6ac40488-cde0-402f-adbb-da117b381a5d");
+        prodValues.put("CATALOGS_DICT_ALL_ID", "fef7726d-6b4d-405a-99c3-82656384b3c1");
+        prodValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "82cc25eb-ec04-44c8-8e31-d31aba1b0bae");
         prodValues.put("ACCESS_DELETE_ID", "c84cc4ce-44c4-432e-a0ae-927a9af2c224");
+        prodValues.put("CATALOGS_LOG_DOCS_ID", "755eb74c-1fd9-4b00-b828-27edb6dcf8ca");
         prodValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
