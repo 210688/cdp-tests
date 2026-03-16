@@ -101,9 +101,9 @@ public class UploadFileInFilestorageFromConstructorFormTests {
     @AllureId("21854")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Скачать файл с расширение .jpg")
-    @Description("Проверить, что файл с расширением '.jpg' скачивается")
-    public void checkDownloadFileWithExtensionJpg(@TestDir Path dir) throws IOException {
+    @DisplayName("Скачать файл из файлового хранилища")
+    @Description("Проверить, что файл скачивается из файлового хранилища")
+    public void checkDownloadFileWithFilestorage(@TestDir Path dir) throws IOException {
         Path tmp = fileMb(dir, 1, ".jpg");
 
         FileUploadResult upload = loadFileInStorage("local", tmp, 200);
