@@ -1,9 +1,6 @@
 package ru.mos.smart.cdp.ui;
 
-import helpers.junit.annotations.Comment;
-import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
-import helpers.junit.annotations.UserParameter;
+import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import models.cdp.profileUser.UserData;
 import org.junit.jupiter.api.DisplayName;
@@ -354,6 +351,7 @@ public class RegistrationTest extends CdpTestBase {
     }
 
     @Test
+    @NoAuth
     @AllureId("21213")
     @Owner("Gordienko")
     @Layer("ui")
