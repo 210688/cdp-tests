@@ -704,7 +704,7 @@ public class MdmTests {
     @Description("Проверить, что получаем метаданные справочникa по коду")
     void getCodeReferenceMetadata() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE"));
-        Response response = UsersCountApiSteps.getCodeReferenceMetadata("Actions", SC_OK);
+        Response response = UsersCountApiSteps.getCodeReferenceMetadata("autotests25", SC_OK);
         checkJsonEquality("Проверить, что получаем метаданные справочникa по коду",
                 expectedResponse, response);
     }

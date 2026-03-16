@@ -64,9 +64,9 @@ public class FormGuRegisterPage {
         return this;
     }
 
-    @Step("Проверить название заголовка карточки госуслуги '{gu}'")
-    public FormGuRegisterPage checkTitleOfGuCard(String gu) {
-        titleOfCreatedGu.shouldHave(text(gu));
+    @Step("Проверить название заголовка карточки госуслуги '{guName}'")
+    public FormGuRegisterPage checkTitleOfGuCard(String guName) {
+        titleOfCreatedGu.shouldHave(text(guName));
         return this;
     }
 

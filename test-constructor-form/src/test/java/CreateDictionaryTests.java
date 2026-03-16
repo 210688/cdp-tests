@@ -240,7 +240,6 @@ public class CreateDictionaryTests {
         FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
-
         addElement(dictionaryId, model, 200);
         DictionaryModel listElementDictionary = getElements(dictionaryId, 200);
         checkDictionaryContents(listElementDictionary, List.of(
