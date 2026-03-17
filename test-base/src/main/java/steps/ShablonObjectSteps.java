@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -41,7 +41,7 @@ public class ShablonObjectSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                Response response = givenServiceUserCdpV2()
+                 Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -66,7 +66,7 @@ public class ShablonObjectSteps {
                         String filledJson = template
                                 .replace("{{dictId}}", externalDictId);
                         new ObjectMapper().readTree(filledJson);
-                        Response response = givenServiceUserCdpV2()
+                         Response response = givenAs()
                                 .body(filledJson)
                                 .post(url)
                                 .then()
@@ -91,7 +91,7 @@ public class ShablonObjectSteps {
                                 .replace("{{dictId}}", dictId)
                                 .replace("{{linkedAttributeDict}}", linkedAttributeDict);
                         new ObjectMapper().readTree(filledJson);
-                        Response response = givenServiceUserCdpV2()
+                         Response response = givenAs()
                                 .body(filledJson)
                                 .post(url)
                                 .then()
@@ -122,7 +122,7 @@ public class ShablonObjectSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                Response response = givenServiceUserCdpV2()
+                 Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -152,7 +152,7 @@ public class ShablonObjectSteps {
 
                         new ObjectMapper().readTree(filledJson);
 
-                        Response response = givenServiceUserCdpV2()
+                         Response response = givenAs()
                                 .body(filledJson)
                                 .post(url)
                                 .then()
@@ -181,7 +181,7 @@ public class ShablonObjectSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                Response response = givenServiceUserCdpV2()
+                 Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -219,7 +219,7 @@ public class ShablonObjectSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                Response response = givenServiceUserCdpV2()
+                 Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -245,7 +245,7 @@ public class ShablonObjectSteps {
                         .replace("{{formId}}", formId)
                         .replace("{{objectVersion}}", objectVersion);
 
-                Response response = givenServiceUserCdpV2()
+                 Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -297,7 +297,7 @@ public class ShablonObjectSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                Response response = givenServiceUserCdpV2()
+                 Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()

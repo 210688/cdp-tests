@@ -3,6 +3,7 @@ import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
@@ -44,6 +45,7 @@ import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
 
+@ServiceUser
 public class ConstructorFormTests {
 
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();

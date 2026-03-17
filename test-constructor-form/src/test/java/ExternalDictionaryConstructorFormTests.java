@@ -1,6 +1,7 @@
 import api.steps.constructorForm2.FormRegistry;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.ExternalDictionarySetupResult;
@@ -24,6 +25,7 @@ import static steps.ConstructorFormSteps.getStructureDictionary;
 import static utils.FileUtils.readStringFromFile;
 
 @DeleteObjectFromCreate()
+@ServiceUser
 public class ExternalDictionaryConstructorFormTests {
 
     @Test

@@ -2,6 +2,7 @@ import api.steps.constructorForm2.FormRegistry;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FormSetupResult;
@@ -24,6 +25,7 @@ import static utils.constructorFormUtils.AttributeUtils.BOOLEAN;
 import static utils.constructorFormUtils.AttributeUtils.FILE;
 
 @DeleteObjectFromCreate
+@ServiceUser
 public class DictionaryConstructorFormTests {
 
 

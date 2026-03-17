@@ -1,5 +1,8 @@
 package authorization.constructorForm2.spec;
 
+import data.enums.cdp_2.TestUser;
+import helpers.constructorForm.TestUserContext;
+import helpers.filter.cdp_2.AuthFilter;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.specification.RequestSpecification;
 
@@ -11,22 +14,19 @@ import static io.restassured.http.ContentType.JSON;
 
 public class AuthorizationSpec {
 
-    private static RequestSpecification serviceUserSpec;
+    private static final RequestSpecification BASE_SPEC = baseSpec(
+            new RequestSpecBuilder()
+                    .setBaseUri(WEB_URL_CDP_V2)
+                    .setContentType(JSON)
+                    .log(URI)
+                    .build()
+    );
 
-    public static RequestSpecification getConstructorForm2ServiceUser() {
-        if (serviceUserSpec == null) {
-            serviceUserSpec = buildServiceUserSpec();
-        }
-        return given(serviceUserSpec);
-    }
+    public static RequestSpecification givenAs() {
+        TestUser user = TestUserContext.get();
 
-    private static RequestSpecification buildServiceUserSpec() {
-        return baseSpec(
-                new RequestSpecBuilder()
-                        .setBaseUri(WEB_URL_CDP_V2)
-                        .setContentType(JSON)
-                        .log(URI)
-                        .build()
-        );
+        return given()
+                .spec(BASE_SPEC)
+                .filter(new AuthFilter(user.getUserId()));
     }
 }

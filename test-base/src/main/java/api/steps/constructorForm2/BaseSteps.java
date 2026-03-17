@@ -6,8 +6,8 @@ import models.constructorForm.SuccessObjectDto;
 
 import java.util.List;
 
-import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
+import static authorization.spec.AuthSpec.getConstructorForm2ServiceUser;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -15,7 +15,7 @@ import static io.qameta.allure.Allure.step;
 public abstract class BaseSteps {
 
     protected static Response postWithCheck(String url, int httpStatusCode) {
-        Response response = getConstructorForm2ServiceUser()
+        Response response = givenAs()
                 .body(new RequestBodyModel())
                 .post(url)
                 .then()
@@ -37,7 +37,7 @@ public abstract class BaseSteps {
      * Отправка запроса и получение тела ответа
      */
     static String createObjectData(SuccessObjectDto requestBody, int expectedStatus) {
-        Response response = givenServiceUserCdpV2()
+         Response response = givenAs()
                 .body(requestBody)
                 .post(META_OBJECT_ENDPOINT.getUrl())
                 .then()
@@ -50,7 +50,7 @@ public abstract class BaseSteps {
 
 
     public static Response deleteObjects(List<Integer> objectIds) {
-        return givenServiceUserCdpV2()
+        return getConstructorForm2ServiceUser()
                 .body(objectIds)
                 .delete(DELETE_OBJECTS_ENDPOINT.getUrl())
                 .then()

@@ -2,6 +2,7 @@ import api.steps.constructorForm2.FormRegistry;
 import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FormSetupResult;
@@ -28,6 +29,7 @@ import static steps.ConstructorFormSteps.savePivotChanges;
 import static steps.ShablonObjectSteps.createObjectIndicator;
 
 @DeleteObjectFromCreate
+@ServiceUser
 public class IndicatorConstructorFormTests {
 
     @Test

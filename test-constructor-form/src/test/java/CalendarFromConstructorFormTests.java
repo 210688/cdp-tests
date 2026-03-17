@@ -26,13 +26,6 @@ public class CalendarFromConstructorFormTests {
     void CalendarFormShouldBeEditable() {
         String pivotInstanceGuid = getPivotInstanceId(valueOf(7932));
         verifyInstanceIdIsValidUuid(pivotInstanceGuid);
-
-
-
-
-
-
-
         System.out.println(pivotInstanceGuid);
 
     }

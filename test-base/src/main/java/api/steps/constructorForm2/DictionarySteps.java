@@ -6,7 +6,7 @@ import models.dictionary.DictionaryModel;
 
 import java.util.Optional;
 
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.DICTIONARY_ENDPOINT;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -42,7 +42,7 @@ public class DictionarySteps {
         step(format("Добавить элементы в справочник %d", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
 
-            Response response = givenServiceUserCdpV2()
+             Response response = givenAs()
                     .body(body)
                     .post(url)
                     .then()
@@ -57,7 +57,7 @@ public class DictionarySteps {
         return step(format("Получить элементы справочника %d", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
 
-            Response response = givenServiceUserCdpV2()
+             Response response = givenAs()
                     .get(url)
                     .then()
                     .extract()
@@ -71,7 +71,7 @@ public class DictionarySteps {
     public static void deleteAllElements(int dictionaryId, int httpStatusCode) {
         String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
         step(format("Удалить все элементы справочника %d", dictionaryId), () -> {
-            Response response = givenServiceUserCdpV2()
+             Response response = givenAs()
                     .delete(url)
                     .then()
                     .extract()

@@ -5,7 +5,7 @@ import models.cdp_2.UserDto;
 
 import java.util.List;
 
-import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -19,7 +19,7 @@ public class PermissionsSteps {
         return step(format("Поиск пользователя %s в Конструкторе Форм", userName), () -> {
             String url = SEARCH_USERS_FOR_USER_NAME.getUrlWithParams(userName); // TODO: API bug — Swagger описывает object, фактически возвращается array.
             // После фикса бэка заменить на response.as(ExtendedUserDto.class)
-            Response response = getConstructorForm2ServiceUser()
+             Response response = givenAs()
                     .get(url)
                     .then()
                     .extract()
@@ -38,7 +38,7 @@ public class PermissionsSteps {
         return step(format("Снять группу доступа %s c тестового пользователя", userId), () -> {
             String url = DELETE_ROLES_FROM_USER.getUrlWithParams(userId);
 
-            Response response = getConstructorForm2ServiceUser()
+             Response response = givenAs()
                     .body(roles)
                     .delete(url)
                     .then()
@@ -53,7 +53,7 @@ public class PermissionsSteps {
         return step(format("Добавить группу доступа %s пользователю", roles), () -> {
             String url = ADD_ROLES_TO_USER.getUrlWithParams(userId);
 
-            Response response = getConstructorForm2ServiceUser()
+             Response response = givenAs()
                     .body(roles)
                     .put(url)
                     .then()
