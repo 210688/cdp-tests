@@ -27,7 +27,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Soldatov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Авторизация")
+    @DisplayName("Проверить авторизацию")
     @Description("Проверить успешную авторизацию в систему 'ЕЦП2.0' ")
     void successfulLoginTest() {
         loginPage
@@ -47,8 +47,8 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Soldatov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Главная страница")
-    @Description("Проверить отображения элементов Главной страницы")
+    @DisplayName("Проверить элементы Главной страницы")
+    @Description("Проверить отображение элементов Главной страницы")
     void checkElementMainPageTest() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
@@ -67,8 +67,8 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Soldatov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization"),})
-    @DisplayName("Отображение формы Возможности")
-    @Description("Проверить отображения формы Возможности")
+    @DisplayName("Проверить отображение формы Возможности")
+    @Description("Проверить отображение и базовый функционал формы Возможности")
     void checkVisibleTest() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
@@ -94,7 +94,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Создание и редактирование госуслуги")
+    @DisplayName("Создать и редактировать госуслугу")
     @Description("Проверить успешное создание госуслуги и возможность ее редактирования")
     void checkCreateAndEditGovernmentService() {
         loginPage
@@ -153,7 +153,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Редактирование госуслуги")
+    @DisplayName("Редактировать госуслугу")
     @Description("Проверить возможность редактирования госуслуги")
     void checkThatGovernmentServiceEditable() {
         loginPage
@@ -187,7 +187,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Поиск госуслуги")
+    @DisplayName("Найти госуслугу")
     @Description("Проверить возможность поиска госуслуги в реестре государственных услуг")
     void checkSearchingOfGovernmentService() {
         loginPage
@@ -214,7 +214,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Открытие карточки госуслуги")
+    @DisplayName("Открыть карточку госуслуги")
     @Description("Проверить возможность открытия карточки госуслуги в реестре")
     void checkThatGovernmentServiceCardPossibleToOpenInRegister() {
         loginPage
@@ -242,7 +242,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Создание и редактирование госфункции")
+    @DisplayName("Создать и редактировать госфункцию")
     @Description("Проверить успешное создание госфункции и возможность ее редактирования")
     void checkCreateAndEditGovernmentFunction() {
         loginPage
@@ -301,7 +301,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Редактирование госфункции")
+    @DisplayName("Редактировать госфункцию")
     @Description("Проверить возможность редактирования госфункции")
     void checkThatGovernmentFunctionEditable() {
         loginPage
@@ -335,7 +335,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Поиск госфункции")
+    @DisplayName("Найти госфункцию")
     @Description("Проверить возможность поиска госфункции в реестре государственных услуг")
     void checkSearchingOfGovernmentFunction() {
         loginPage
@@ -362,7 +362,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Открытие карточки госфункции")
+    @DisplayName("Открыть карточку госфункции")
     @Description("Проверить возможность открытия карточки госфункции в реестре")
     void checkThatGovernmentFunctionCardPossibleToOpenInRegister() {
         loginPage
@@ -391,7 +391,7 @@ public class CdpTests extends Cdp2TestBase {
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @Comment(description = "В данный момент отсутствует проверка актуального количества задач в блоке 'Задачи', реализовать на данном этапе почти невозможно")
-    @DisplayName("Проверка работоспособности Главной страницы")
+    @DisplayName("Проверить работоспособность Главной страницы")
     @Description("Проверка функциональности Главной страницы")
     void checkingTheFunctionalityOfTheMainPage() {
         loginPage
@@ -421,7 +421,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка функциональности раздела Возможности")
+    @DisplayName("Проверить функциональность раздела Возможности")
     @Description("Проверка отображения элементов интерфейса, работоспособности раздела, создание, запуск и редактирование возможности")
     void checkTheFunctionalityOfActionSection() {
         loginPage
@@ -575,7 +575,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка работоспособности справочника")
+    @DisplayName("Проверить работоспособность справочника")
     @Description("Проверить успешное создание справочника, возможность его поиска и редактирования")
     void checkingTheFunctionalityOfTheDictionary() {
         loginPage
@@ -616,7 +616,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка работоспособности отчета")
+    @DisplayName("Проверить работоспособность отчета")
     @Description("Проверить успешное создание отчета, возможность его поиска и редактирования")
     void checkingTheFunctionalityOfTheReport() {
         loginPage
@@ -681,7 +681,7 @@ public class CdpTests extends Cdp2TestBase {
     @Layer("UI")
     @OnPreprodAndStageAndLcsOnly
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Первичная регистрация пользователя")
+    @DisplayName("Проверить первичную регистрацию пользователя")
     @Description("Проверить возможность регистрации нового пользователя как госслужащего на платформе ЕЦП2 с помощью учетной записи Судир")
     void checkingUserRegistration() {
         loginPage
@@ -711,6 +711,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAutofillFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
                 .clickOnConfirmButton()
+                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
                 .checkWelcomeMessageOnMainPage();
         loginPage
                 .closeBrowser()
@@ -736,7 +737,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка регистрации пользователя c повторным открытием окна обучения")
+    @DisplayName("Проверить регистрацию пользователя c повторным открытием окна обучения")
     @Description("Проверить возможность регистрации пользователя c закрытием модального окна обучения и последующим его повторным открытием.")
     void checkingUserRegistrationByReopeningTheTrainingWindow() {
         loginPage
@@ -771,6 +772,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAutofillFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
                 .clickOnConfirmButton()
+                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
                 .checkWelcomeMessageOnMainPage();
         loginPage
                 .closeBrowser()
@@ -796,7 +798,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка регистрации пользователя c отметкой всех уведомлений как прочитанных")
+    @DisplayName("Проверить регистрацию пользователя c отметкой всех уведомлений как прочитанных")
     @Description("Проверить возможность регистрации нового пользователя, переход в раздел 'Новости и уведомления' и отметкой всех уведомлений как прочитанных")
     void checkingUserRegistrationWithMarkingAllNotificationsAsRead() {
         loginPage
@@ -826,6 +828,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAutofillFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
                 .clickOnConfirmButton()
+                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
                 .checkWelcomeMessageOnMainPage()
                 .markAllNotification();
         loginPage
@@ -852,7 +855,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка появления уведомления об успешной регистрации нового пользователя")
+    @DisplayName("Проверить появление уведомления об успешной регистрации нового пользователя")
     @Description("Проверить появление уведомления об успешной регистрации после успешной регистрации нового пользователя и закрытия всех модальных окон")
     void checkingNotificationAppearOfNewUserRegistration() {
         loginPage
@@ -882,6 +885,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAutofillFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
                 .clickOnConfirmButton()
+                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
                 .checkWelcomeMessageOnMainPage()
                 .checkAppearsNotificationOfSuccessfulRegistration();
         loginPage
@@ -908,7 +912,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка открытия карточки уведомления об успешной регистрации")
+    @DisplayName("Проверить открытие карточки уведомления об успешной регистрации")
     @Description("Проверить открытие карточки уведомления, с помощью нажатия на уведомление об успешной регистрации после успешной регистрации нового пользователя и закрытия всех модальных окон")
     void checkingNotificationCardOfSuccessfulRegistrationIsOpen() {
         loginPage
@@ -938,6 +942,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAutofillFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
                 .clickOnConfirmButton()
+                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
                 .checkWelcomeMessageOnMainPage()
                 .openNotificationOfSuccessfulRegistration();
         loginPage
@@ -964,7 +969,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка заполнения карточки уведомления об успешной регистрации")
+    @DisplayName("Проверить заполнение карточки уведомления об успешной регистрации")
     @Description("Проверить заполнение карточки уведомления об успешной регистрации файлом обучения и описанием")
     void checkingTheCompletionOfNotificationCardOfSuccessfulRegistration() {
         loginPage
@@ -994,6 +999,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAutofillFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
                 .clickOnConfirmButton()
+                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
                 .checkWelcomeMessageOnMainPage()
                 .checkTheCompletionOfNotificationCard();
         loginPage
@@ -1021,7 +1027,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка маппинга атрибутов в справочник 'Пользователи'")
+    @DisplayName("Проверить маппинг атрибутов в справочник 'Пользователи'")
     @Description("Проверить заполнение атрибутов зарегистрированного пользователя в справочник 'Пользователи' после успешной регистрации")
     void checkingAttributeMappingInTheUsersDirectory() {
         loginPage
@@ -1051,6 +1057,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAutofillFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
                 .clickOnConfirmButton()
+                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
                 .checkWelcomeMessageOnMainPage();
         loginPage
                 .closeBrowser()
@@ -1075,54 +1082,19 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("32713")
     @Disabled
-    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка отправки заявки на регистрацию пользователя без сведений о сотруднике")
-    @Description("Проверить невозможность отправки заявки на регистрацию нового пользователя при удалении информации в полях раздела 'Сведения о сотруднике' и заполненной информацией в разделе 'Сведения об организации'")
-    void checkingUserRegistrationWithoutEmployeeInformation() {
-        loginPage
-                .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
-                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
-        mainPage
-                .checkVisibleMessageForTestUser()
-                .clickEditAppButton();
-        navigatorPage
-                .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser();
+    @DisplayName("Проверить первичную регистрацию пользователя под уже зарегистрированной уз")
+    @Description("Проверить возможность пройти первичную регистрацию пользователя под учетной записью, которая ранее использовалась для регистрации")
+    void checkingUserRegistrationOfUserWhoAlreadyHaveRegisteredAccount() {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
-        mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkWelcomeMessageOnMainPage();
-        formTasksPage
-                .openFormTasksPage()
-                .checkExistRegistrationTaskInTasksRegister()
-                .checkExistRegistrationTaskInTasksRegister()
-                .openRegistrationTask()
-                .checkExistingModalWindowUserRegistrationTask()
-                .takeTaskToWork()
-                .checkAutofillFieldsInUserRegistrationTask()
-                .fillRequiredFieldsInUserRegistrationTask()
-                .chooseOrganizationFromList()
-                .deleteRequiredFieldInUserRegistrationTask()
-                .clickSendButton()
-                .checkAppearNeedToFillRequiredFieldError();
-        loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
-                .checkVisibleMessageForTestUser()
-                .clickEditAppButton();
-        navigatorPage
-                .checkVisibleMessageOnNavigatorHomePage()
-                .deleteNewUserAccount();
+                .checkThatHelloMessageNotExistedForAlreadyRegisteredUser();
     }
 
     @Test
@@ -1133,13 +1105,13 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("32714")
     @Disabled
-    @Comment(description = "Необходим рефакторинг в связи с изменением бизнес процесса")
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка регистрации пользователя c отправкой заявки на доработку и удалении сведений о сотруднике")
-    @Description("Проверить создание заявки о регистрации нового пользователя, поступление задачи на проверку регистрации нового пользователя, отправка задачи на доработку, удаление информации в полях раздела 'Сведения о сотруднике' и попытка отправки заявки")
-    void checkingUserRegistrationWithRevisionRequestAndDeleteEmployeeInformation() {
+    @DisplayName("Проверить появление модального окна с приветственным сообщением для нового пользователя")
+    @Description("Проверить появление на главной странице модального окна с приветственным сообщением для нового пользователя")
+    void checkExistingModalWindowWithHelloMessageForNewUser() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
                 .checkBasicButtonsAndLinksOnLoginPage()
@@ -1149,68 +1121,17 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser();
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkWelcomeMessageOnMainPage();
-        formTasksPage
-                .openFormTasksPage()
-                .checkExistRegistrationTaskInTasksRegister()
-                .checkExistRegistrationTaskInTasksRegister()
-                .openRegistrationTask()
-                .checkExistingModalWindowUserRegistrationTask()
-                .takeTaskToWork()
-                .checkAutofillFieldsInUserRegistrationTask()
-                .fillRequiredFieldsInUserRegistrationTask()
-                .chooseOrganizationFromList()
-                .clickSendButton();
-        mainPage
-                .checkVisibleMessageForNewTestUser();
-        formTasksPage
-                .openFormTasksPage()
-                .checkNotExistRegistrationTaskInNewTasksTab()
-                .openCompletedTasksTab()
-                .checkExistRegistrationTaskInCompletedTasksTab();
-        loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
-                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
-        mainPage
-                .checkVisibleMessageForTestUser();
-        formTasksPage
-                .openFormTasksPage()
-                .checkExistCheckingRegistrationTaskInTasksRegister()
-                .openCheckingRegistrationTask()
-                .checkExistingModalWindowCheckingRegistrationTask()
-                .checkFilledFieldsInCheckingRegistrationTask()
-                .takeTaskToWork()
-                .checkFilledFieldsInCheckingRegistrationTask()
-                .clickReturnForRevisionButton()
-                .fillCommentField()
-                .clickConfirmButton()
-                .shouldVisibleTitleOfTasksSection();
-        loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
-        mainPage
-                .checkVisibleMessageForNewTestUser();
-        formTasksPage
-                .openFormTasksPage()
-                .checkExistRegistrationTaskInTasksRegister()
-                .openRegistrationTask()
-                .checkExistingModalWindowUserRegistrationTask()
-                .takeTaskToWork()
-                .checkExistCommentInUserRegistrationTask()
-                .checkFilledFieldsInUserRegistrationTask()
-                .deleteRequiredFieldInUserRegistrationTask()
-                .clickSendButton()
-                .checkAppearNeedToFillRequiredFieldError();
+                .checkForPresenceTrainingFile();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1221,6 +1142,436 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @Disabled
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить отображение системного оповещения для нового пользователя")
+    @Description("Проверить отображение экранной формы системного оповещения о процессе регистрации для нового пользователя")
+    void checkOfTheSystemNotificationIsDisplayedForNewUser() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .checkTheDisplayNotificationScreenAboutRegistryProcess();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @Disabled
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить наличие кнопок 'Обновить' и 'Вернуться к обучению' на форме системного оповещения для нового пользователя")
+    @Description("Проверить наличие кнопок 'Обновить' и 'Вернуться к обучению' на экранной форме системного оповещения о процессе регистрации для нового пользователя")
+    void checkPresenceOfButtonsOnTheSystemNotificationForNewUser() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .checkAppearanceOfTheSystemNotificationForm()
+                .checkPresenceOfRefreshAndReturnToTrainingButtonsOnTheSystemNotificationForm();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @Disabled
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить наличие формы системного оповещения после обновления не дожидаясь истечения 1 минуты")
+    @Description("Проверить наличие экранной формы системного оповещения после нажатия на кнопку 'Обновить' не дожидаясь истечения 1 минуты")
+    void checkPresenceTheSystemNotificationBeforeOneMinutePassed() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonBeforeOneMinutePassed()
+                .checkTheDisplayNotificationScreenAboutRegistryProcess();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @Disabled
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить отсутствие формы системного оповещения после ожидания 1 минуты и последующего обновления")
+    @Description("Проверить отсутствие экранной формы системного оповещения после ожидания 1 минуты и последующего нажатия на кнопку 'Обновить'")
+    void checkDisappearingTheSystemNotificationAfterOneMinutePassedAndRefresh() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .clickRefreshButtonIfModalWindowNotPresent()
+                .checkAbsenceNotificationScreenAboutRegistryProcess();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @Disabled
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить появление модального окна с данными из судир")
+    @Description("Проверить появление на главной странице модального окна с данными из судир для нового пользователя")
+    void checkExistingModalWindowWithSudirData() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .clickRefreshButtonIfModalWindowNotPresent()
+                .checkAppearanceOfModalWindowWithDataFromSudir();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @Disabled
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить соответствие данных в окне с данными пользователя из судир")
+    @Description("Проверить соответствие данных в модальном окне с данными нового пользователя из судир")
+    void checkThatDataInModalWindowMatchesWithUserDataFromSudir() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .clickRefreshButtonIfModalWindowNotPresent()
+                .checkAppearanceOfModalWindowWithDataFromSudir()
+                .checkAutofillFieldsInUserRegistrationTask();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @Disabled
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить выбор организации в окне с данными пользователя из судир")
+    @Description("Проверить выбор организации из выпадающего списка в модальном окне с данными нового пользователя из судир")
+    void checkTheOrganizationSelectionInUserDataWindowFromSudir() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .clickRefreshButtonIfModalWindowNotPresent()
+                .checkAppearanceOfModalWindowWithDataFromSudir()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @Disabled
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить закрытие модального окна с данными из судир")
+    @Description("Проверить закрытие модального окна с данными из судир для нового пользователя")
+    void checkClosingOfModalWindowWithSudirData() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .clickRefreshButtonIfModalWindowNotPresent()
+                .checkAppearanceOfModalWindowWithDataFromSudir()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickOnConfirmButton()
+                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
+                .checkWelcomeMessageOnMainPage();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
                 .deleteNewUserAccount();
     }
 }

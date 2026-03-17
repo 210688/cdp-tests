@@ -88,6 +88,13 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверить отсутствие приветственного сообщения после авторизации для уже зарегистрированного пользователя")
+    public MainPage checkThatHelloMessageNotExistedForAlreadyRegisteredUser() {
+        headerOfWelcomeMessageModalWindow.shouldNotHave(text(WELCOME_MESSAGE.toString()), ofSeconds(25));
+        textMessageOfWelcomeMessageModalWindow.shouldNotHave(text(DESCRIPTION_WELCOME_MESSAGE.toString()), ofSeconds(15));
+        return this;
+    }
+
     @Step("Проверить наличие файла с обучением ЕЦП ГД в приветственном модальном окне")
     public MainPage checkForPresenceTrainingFile() {
         uploadFileName.shouldHave(text(TRAINING_FILE_NAME.toString()));
@@ -120,6 +127,12 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверить отсутствие экранной формы системного оповещения о процессе регистрации")
+    public MainPage checkAbsenceNotificationScreenAboutRegistryProcess() {
+        notificationScreenForFirstEntrance.shouldNot(visible);
+        return this;
+    }
+
     @Step("Проверить появление модального окна с данными из судир")
     public MainPage checkAppearanceOfModalWindowWithDataFromSudir() {
         sudirDataModalWindow.shouldHave(text(" Подтвердите данные  "), ofSeconds(5));
@@ -129,6 +142,7 @@ public class MainPage extends Cdp2TestBaseForPages {
         sudirPostLinkDataModalWindow.shouldHave(href("mailto:sudir_support@mos.ru"));
         return this;
     }
+
 
     @Step("Проверка автоматического заполнения полей в модальном окне данными из судир")
     public MainPage checkAutofillFieldsInUserRegistrationTask() {
@@ -150,7 +164,12 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Подтвердить'")
     public MainPage clickOnConfirmButton() {
-        confirmButton.click();
+        sudirDataModalWindow.shouldNotBe(visible,ofSeconds(2));
+        return this;
+    }
+
+    @Step("Проверить что модальное окно с данными из судир не отображается")
+    public MainPage checkThatModalWindowWithDataFromSudirIsNotDisplayed() {
         sudirDataModalWindow.shouldNotBe(visible,ofSeconds(2));
         return this;
     }
@@ -158,6 +177,13 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Нажать на кнопку 'Вернуться к обучению'")
     public MainPage clickOnReturnToTrainingButton() {
         returnToTrainingButton.shouldBe(visible).click();
+        return this;
+    }
+
+    @Step("Проверить наличие кнопок 'Обновить' и 'Вернуться к обучению' на форме системного оповещения")
+    public MainPage checkPresenceOfRefreshAndReturnToTrainingButtonsOnTheSystemNotificationForm() {
+        returnToTrainingButton.shouldBe(visible);
+        updateButton.shouldBe(visible);
         return this;
     }
 
@@ -232,6 +258,14 @@ public MainPage checkAppearanceOfTheSystemNotificationForm() {
     notificationScreenForFirstEntrance.shouldHave(text("Регистрация в системе будет завершена в течение минуты."));
     return this;
 }
+
+@Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения о процессе регистрации до истечения минуты")
+    public MainPage clickRefreshButtonBeforeOneMinutePassed() {
+                checkTheDisplayNotificationScreenAboutRegistryProcess();
+                updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
+
+        return this;
+    }
 
 @Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения о процессе регистрации по истечении минуты")
 public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
