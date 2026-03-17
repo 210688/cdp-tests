@@ -1,6 +1,8 @@
 import api.steps.constructorForm2.FormRegistry;
 import helpers.junit.annotations.*;
 import helpers.junit.annotations.cdp_2.ServiceUser;
+import helpers.junit.annotations.cdp_2.TestDir;
+import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.ErrorResponseDto;
@@ -29,8 +31,6 @@ import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
-import static java.lang.System.getProperty;
-import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static steps.AssertionService.checkCutRows;
@@ -40,13 +40,13 @@ import static utils.RandomUtils.generateEnglishStringMixed;
 
 @ServiceUser
 @DeleteObjectFromCreate
+@UseTestFiles
+@Epic("SMART")
+@Feature("LCS")
 public class CreateDictionaryTests {
-    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String result = generateEnglishStringMixed(201);
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
     @AllureId("32680")
@@ -79,8 +79,6 @@ public class CreateDictionaryTests {
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
     @AllureId("32681")
@@ -102,8 +100,6 @@ public class CreateDictionaryTests {
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
     @AllureId("21759")
@@ -128,8 +124,6 @@ public class CreateDictionaryTests {
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
     @AllureId("32684")
@@ -156,8 +150,6 @@ public class CreateDictionaryTests {
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения отчета")
     @Component("Строки")
     @Action("Переместить строку")
@@ -192,8 +184,6 @@ public class CreateDictionaryTests {
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения отчёта")
     @Component("Строки")
     @Modules("Вырезать / Вставить строку")
@@ -226,26 +216,25 @@ public class CreateDictionaryTests {
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Обновление")
     @AllureId("21615")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создать файл обновления")
-    @Description("Проверить, что создается корректный файл обновления содержащий данные")
-    void checkCreateUpdateFile(FormRegistry formRegistry, Path dir) {
-        FileDownloadManager fdm = new FileDownloadManager(dir);
+    @DisplayName("Создать файл обновления с данными формы")
+    @Description("Проверить создание файла обновления с данными формы")
+    void createUpdateFileWithFormData(FormRegistry formRegistry, @TestDir Path testDir) {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(testDir);
 
-        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
-        int dictionaryId = result.getDictionaryId();
-        DictionaryModel model = result.getDictionaryModel();
-        addElement(dictionaryId, model, 200);
+        FormSetupResult setupResult = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        int dictionaryId = setupResult.getDictionaryId();
+        DictionaryModel dictionaryModel = setupResult.getDictionaryModel();
 
-        DictionaryModel listElementDictionary = getElements(dictionaryId, 200);
+        addElement(dictionaryId, dictionaryModel, 200);
+
+        DictionaryModel actualDictionary = getElements(dictionaryId, 200);
         checkDictionaryContents(
-                listElementDictionary,
+                actualDictionary,
                 List.of(
                         "Тестовый элемент для проверки заполнения 1",
                         "Тестовый элемент для проверки заполнения 2"
@@ -253,18 +242,16 @@ public class CreateDictionaryTests {
                 2
         );
 
-        ObjectFormResponse dto = defaultMainDto(dictionaryId)
+        ObjectFormResponse request = defaultMainDto(dictionaryId)
                 .name("dataUpdate")
                 .description("Файл обновления с данными")
                 .build();
 
-        Response response = createUpdate(dto, 200);
-        fdm.downloadSaveAndValidate(response, ".3vu");
+        Response response = createUpdate(request, 200);
+        fileDownloadManager.downloadSaveAndValidate(response, ".3vu");
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Обновление")
     @AllureId("32350")
     @Owner("Soldatov")
