@@ -341,7 +341,7 @@ public class ConstructorFormTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Валидация запроса с составными фильтрами")
-    @Description("Проверить получение успешной валидации при отправке схемы с составным фильтром")
+    @Description("Проверить, что запрос с составными фильтрами проходит валидацию")
     void checkValidationQueryCompositeFiltersTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_COMPOSITE_FILTER", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
@@ -355,8 +355,8 @@ public class ConstructorFormTests {
     @Component("Составные фильтры")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация")
-    @Description("Проверить получение успешной валидации при отправке схемы c изменённым отчетом")
+    @DisplayName("Корректная обработка схемы при отправке изменённого отчёта")
+    @Description("Проверить получение схемы при отправке изменённого отчета")
     void checkValidationSchemaChangeReportTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_CHANGE_REPORT", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);

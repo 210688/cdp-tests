@@ -138,7 +138,6 @@ public class ShablonObjectSteps {
         });
     }
 
-
     public static Response createModelDictionaryFromAttribute(String dictId, String code, int httpStatusCode) {
         return step(format("Создать модель тестового справочника c dictId=%s, добавленными атрибутами", dictId),
                 () -> {

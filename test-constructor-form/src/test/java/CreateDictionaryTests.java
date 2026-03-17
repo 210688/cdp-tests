@@ -232,7 +232,7 @@ public class CreateDictionaryTests {
         String code = dto.getCode();
         Response response = createModelDictionaryFromAttribute(String.valueOf(dictionaryId), code, 200);
         checkAddFileAttributeFromDictionary(response, 20, "Файл", "FILE");
-        checkAddBooleanAttributeFromDictionary(response, 21, "Логический флаг", "BOOLEAN");
+        checkAddBooleanAttributeFromDictionary(response, 21, "Булев тип", "BOOLEAN");
     }
 
     @Test
