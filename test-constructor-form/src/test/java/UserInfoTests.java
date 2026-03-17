@@ -93,7 +93,7 @@ public class UserInfoTests {
     @Owner("Soldatov")
     @AllureId("32686")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Фильтрация пользователей по ролям")
+    @DisplayName("Отфильтровать пользователей по ролям")
     @Description("Проверить, что возвращается список пользователей, не имеющих указанной роли")
     public void filterUsersNotRoleInConstructorFormTest() {
         String roleName = "NotRole";
