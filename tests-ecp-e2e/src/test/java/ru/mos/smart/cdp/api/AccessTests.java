@@ -1163,6 +1163,20 @@ public class AccessTests {
                 ("!", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_BAD_REQUEST);
         AccessSteps.checkThatDocumentOfGivenTypeFullIsUpdatedViaPutRequestWithSpecialCharacter(errorMessage, ERROR_CALCULATING_SHORT_CODE.content);
     }
+
+    @Test
+    @AllureId("33067")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с недостающими правами")
+    void updateDocumentOfGivenTypeFullViaPutRequestWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeFullViaPutRequestWithMissingPermissions
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_FORBIDDEN);
+        AccessSteps.checkThatDocumentOfGivenTypeFullIsUpdatedViaPutRequestWithMissingPermissions(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
+    }
 }
 
 
