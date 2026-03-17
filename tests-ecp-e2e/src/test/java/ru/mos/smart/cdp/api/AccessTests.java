@@ -1149,6 +1149,20 @@ public class AccessTests {
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_BAD_REQUEST);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldJson(errorMessage, ERROR_UPDATING_DOCUMENT.content);
     }
+
+    @Test
+    @AllureId("33066")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с спецсимволом")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с спецсимволом")
+    void updateDocumentOfGivenTypeViaPutRequestWithSpecialCharacter() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithSpecialCharacter
+                ("!", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_BAD_REQUEST);
+        AccessSteps.checkThatDocumentOfGivenTypeFullIsUpdatedViaPutRequestWithSpecialCharacter(errorMessage, ERROR_CALCULATING_SHORT_CODE.content);
+    }
 }
 
 
