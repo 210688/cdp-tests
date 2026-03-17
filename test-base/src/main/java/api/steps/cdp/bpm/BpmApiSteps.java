@@ -20,7 +20,7 @@ public class BpmApiSteps {
     
     public static Response getUserTasksAreComingTakingIntoAccountDelegation(String login, int httpStatusCode) {
         return step("Получить все задачи пользователя, учитывая делегирование", () -> {
-            String endpoint = BPM_GET_ALL_TASKS_USER.getUrl().replace("{user}", login);
+            String endpoint = BPM_GET_ALL_TASKS_USER.getUrl() + "login=" + login;
             Response response = givenAuthUser()
                     .get(endpoint)
                     .then()

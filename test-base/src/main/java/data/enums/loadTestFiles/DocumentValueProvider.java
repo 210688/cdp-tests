@@ -1315,7 +1315,7 @@ public class DocumentValueProvider {
         prodValues.put("ETP_CRUD_PATCH_ID_REQUEST_XML", "filesForTests/etp/request_xml/request.json");
         prodValues.put("ETP_CRUD_PATCH_ID_RESPONSE_XML", "filesForTests/etp/response_xml/prod/response.json");
         prodValues.put("BPM_USER_TASKS_ID_RESPONSE", "filesForTests/bpm/bpm_user_id/prod/response.json");
-        prodValues.put("BPM_USER_TASKS_ID", "1599244");
+        prodValues.put("BPM_USER_TASKS_ID", "2101271");
         prodValues.put("RNIP_PAYMENT_CONTROLLER_ID_RESPONSE", "filesForTests/rnip/payment-controller/id_response/prod/response.json");
         prodValues.put("RNIP_PAYMENT_CONTROLLER_ID", "b0b0caf3-ea5e-4ee8-b3bb-0ce79e4cd508");
         prodValues.put("BPM_BP_DEFINITIONS_VERSIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_definitions_info/prod/response.json");
