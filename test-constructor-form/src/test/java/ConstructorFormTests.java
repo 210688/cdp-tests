@@ -108,7 +108,7 @@ public class ConstructorFormTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Скачать файл с расширение .pdf")
-    @Description("Проверить, что файл с расширением '.pdf' скачивается")
+    @Description("Проверить, что файл с расширением .pdf скачивается")
     public void checkDownloadFileWithExtensionPdf() {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "test.pdf");
         Response response = getDownloadPdf(200);

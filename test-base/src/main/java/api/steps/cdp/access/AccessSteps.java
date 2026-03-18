@@ -576,7 +576,6 @@ public class AccessSteps {
     }
 
 
-
     public static ErknmData updateDocumentOfGivenTypeViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode(String anyDocumentTypeCode, String id,
                                                                                                        int httpStatusCode) {
         return step("Обновить документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"", () -> {
@@ -1642,13 +1641,14 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static Response updateDocumentOfGivenTypeViaJsonPatchViaPatchRequestWithTheFalseFlag(String anyDocumentTypeCode, String id,
                                                                                                 int httpStatusCode) throws IOException {
         String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_PATCH_ID_REQUEST"));
         String url = ACCESS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=false&skipUnchanged=false";
         return sendRequest("Обновить документ заданного типа через JSON Patch (частичное) через PATCH \"REQUEST\" c флагом \"false\"",
                 PATCH, url, filePath, httpStatusCode);
-}
+    }
 
     public static Response updateDocumentDataOfTheGivenTypeRequestViaJsonPatchTruePartialPatchs(String anyDocumentTypeCode, String id,
                                                                                                 int httpStatusCode) throws IOException {
@@ -1743,6 +1743,7 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static void checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldId(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -1753,6 +1754,7 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static void verifyThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithTheMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -1763,6 +1765,7 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
 
     public static ErknmData updateDocumentOfGivenTypeFullViaPutRequestToAnUnsupportedDocument(String anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить документ заданного типа (полное) через PUT \"REQUEST\" на неподдерживаемый документ", () -> {
@@ -1779,7 +1782,52 @@ public class AccessSteps {
         });
     }
 
-    public static void checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestToAnUnsupportedDocument(ErknmData errorMessage, String expectedErrorUserMessage) {
+    public static ErknmData updateDocumentOfGivenTypeFullViaPutRequestWithOneEmptyFieldJson(String
+                                                                                                    anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"json\"", () -> {
+            String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+            String filePath = "{}";
+            Response response = givenServiceUser()
+                    .body(filePath)
+                    .put(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldJson
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"json\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData updateDocumentOfGivenTypeViaPutRequestWithSpecialCharacter(String
+                                                                                               anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с спецсимволом", () -> {
+            String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+            String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(filePath)
+                    .put(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestToAnUnsupportedDocument
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -1790,13 +1838,42 @@ public class AccessSteps {
         });
     }
 
-    public static ErknmData updateDocumentOfGivenTypeFullViaPutRequestWithTheGetMethod(String anyDocumentTypeCode, String id, int httpStatusCode) {
+    public static void checkThatDocumentOfGivenTypeFullIsUpdatedViaPutRequestWithSpecialCharacter
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"json\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData updateDocumentOfGivenTypeFullViaPutRequestWithTheGetMethod(String
+                                                                                               anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с методом GET", () -> {
             String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
             String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(filePath)
                     .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static ErknmData updateDocumentOfGivenTypeFullViaPutRequestWithMissingPermissions
+            (String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с недостающими правами", () -> {
+            String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+            String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(filePath)
+                    .put(url)
                     .then()
                     .extract()
                     .response();
@@ -1817,8 +1894,9 @@ public class AccessSteps {
         });
     }
 
-    public static ErknmData getLogRecordsOfDocumentVirtualEntityOfSpecificRequestTypeWithTwoDocumentTypes(String anyDocumentTypeCode,
-                                                                                                          String docId, String sort, String asc, int httpStatusCode) {
+    public static ErknmData getLogRecordsOfDocumentVirtualEntityOfSpecificRequestTypeWithTwoDocumentTypes
+            (String anyDocumentTypeCode,
+             String docId, String sort, String asc, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с двумя типами документа", () -> {
             String url = String.format("%s%s/%s,%s/%s", ACCESS_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, anyDocumentTypeCode, sort);
             Response response = givenServiceUser()
@@ -1831,7 +1909,8 @@ public class AccessSteps {
         });
     }
 
-    public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithTwoDocumentTypes(ErknmData errorMessage, String expectedErrorUserMessage) {
+    public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithTwoDocumentTypes
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -1842,8 +1921,9 @@ public class AccessSteps {
         });
     }
 
-    public static ErknmData getLogRecordsOfDocumentVirtualEntityOfCertainTypeRequestWithAllFieldsEmpty(String anyDocumentTypeCode,
-                                                                                                          String docId, String sort, int httpStatusCode) {
+    public static ErknmData getLogRecordsOfDocumentVirtualEntityOfCertainTypeRequestWithAllFieldsEmpty
+            (String anyDocumentTypeCode,
+             String docId, String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" со всеми пустыми полями", () -> {
             String url = String.format("%s%s/%s/%s", ACCESS_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
             Response response = givenServiceUser()
@@ -1856,8 +1936,21 @@ public class AccessSteps {
         });
     }
 
-    public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestWithAllFieldsEmpty(ErknmData errorMessage, String expectedErrorUserMessage) {
+    public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestWithAllFieldsEmpty
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static void checkThatDocumentOfGivenTypeFullIsUpdatedViaPutRequestWithMissingPermissions
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
