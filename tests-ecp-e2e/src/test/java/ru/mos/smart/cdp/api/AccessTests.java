@@ -761,6 +761,8 @@ public class AccessTests {
 
     @Test
     @AllureId("33040")
+    @Owner("Gordienko")
+    @Layer("api")
     @DisplayName("Создать документ заданного типа \"REQUEST\" с двумя типами документа")
     @Description("Проверить, что создаётся документ документ заданного типа \"REQUEST\" с двумя типами документа")
     void createDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypes() {
@@ -1162,6 +1164,20 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeFullViaPutRequestWithTheGetMethod
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("33488")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с двумя типами документа")
+    void getLogRecordsOfDocumentVirtualEntityOfSpecificRequestTypeWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.getLogRecordsOfDocumentVirtualEntityOfSpecificRequestTypeWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithTwoDocumentTypes(errorMessage, INVALID_DOCUMENT_TYPE_REQUEST.content);
     }
 }
 
