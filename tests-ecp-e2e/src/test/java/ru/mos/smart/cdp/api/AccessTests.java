@@ -1135,6 +1135,20 @@ public class AccessTests {
                 ("REQUEST", "NULL", SC_BAD_REQUEST);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldId(errorMessage, ERROR_UPDATING_DOCUMENT.content);
     }
+
+    @Test
+    @AllureId("33068")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" на неподдерживаемый документ")
+    void updateDocumentOfGivenTypeFullViaPutRequestToAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeFullViaPutRequestToAnUnsupportedDocument
+                ("REQ", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_NOT_FOUND);
+        AccessSteps.checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestToAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
+    }
 }
 
 
