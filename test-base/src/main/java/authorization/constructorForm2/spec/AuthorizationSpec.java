@@ -8,6 +8,7 @@ import io.restassured.specification.RequestSpecification;
 
 import static authorization.spec.AuthSpec.WEB_URL_CDP_V2;
 import static authorization.spec.RestAssuredBaseSpec.baseSpec;
+import static data.enums.cdp_2.TestUser.SERVICE_USER_CDP_V2;
 import static io.restassured.RestAssured.given;
 import static io.restassured.filter.log.LogDetail.URI;
 import static io.restassured.http.ContentType.JSON;
@@ -24,9 +25,17 @@ public class AuthorizationSpec {
 
     public static RequestSpecification givenAs() {
         TestUser user = TestUserContext.get();
+        return givenAs(user);
+    }
 
+    public static RequestSpecification givenAs(TestUser user) {
         return given()
                 .spec(BASE_SPEC)
                 .filter(new AuthFilter(user.getUserId()));
+    }
+
+    // Для удаления объектов
+    public static RequestSpecification givenAsServiceUser() {
+        return givenAs(SERVICE_USER_CDP_V2);
     }
 }

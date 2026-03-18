@@ -94,7 +94,7 @@ public class CreateDictionaryTests {
                         .setName(result)
                         .setAuthor("autotest")
                         .setParentId(2729),
-                SC_INTERNAL_SERVER_ERROR //TODO скорее всего на 400 поменять статус код
+                SC_INTERNAL_SERVER_ERROR
         );
         verifyDictionaryNameValidationError(errorDto, "value too long for type character varying(200)");
     }

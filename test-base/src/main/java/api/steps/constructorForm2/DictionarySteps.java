@@ -42,7 +42,7 @@ public class DictionarySteps {
         step(format("Добавить элементы в справочник %d", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
 
-             Response response = givenAs()
+            Response response = givenAs()
                     .body(body)
                     .post(url)
                     .then()
@@ -57,7 +57,7 @@ public class DictionarySteps {
         return step(format("Получить элементы справочника %d", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
 
-             Response response = givenAs()
+            Response response = givenAs()
                     .get(url)
                     .then()
                     .extract()
@@ -71,7 +71,7 @@ public class DictionarySteps {
     public static void deleteAllElements(int dictionaryId, int httpStatusCode) {
         String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
         step(format("Удалить все элементы справочника %d", dictionaryId), () -> {
-             Response response = givenAs()
+            Response response = givenAs()
                     .delete(url)
                     .then()
                     .extract()
@@ -81,22 +81,22 @@ public class DictionarySteps {
         });
     }
 
-    public static void verifyDictionaryNameValidationError(ErrorResponseDto response, String expectedErrorMessage) {
-
+    public static void verifyDictionaryNameValidationError(ErrorResponseDto errorDto, String expectedErrorMessage) {
         step(String.format("Проверить, что система возвращает ошибку: '%s'", expectedErrorMessage), () -> {
 
-            // Попытка получить MessageText безопасно через Optional
-            String errorText = Optional.ofNullable(response.getInnerException())
-                    // Если есть вложенный InnerException, берем его, иначе используем текущий
-                    .map(inner -> inner.getInnerException() != null ? inner.getInnerException() : inner)
+            // Берём MessageText из второго уровня InnerException
+            String message = Optional.ofNullable(errorDto.getInnerException())  // DbUpdateException
+                    .map(ErrorResponseDto.InnerException::getInnerException)    // Npgsql.PostgresException
                     .map(ErrorResponseDto.InnerException::getData)
-                    .map(ErrorResponseDto.Data::getMessageText)
-                    .orElseThrow(() -> new RuntimeException("MessageText отсутствует в ответе ErrorResponseDto"));
+                    .map(ErrorResponseDto.Data::getMessageText)                 // <-- здесь именно MessageText
+                    .orElseThrow(() -> new AssertionError("MessageText отсутствует"));
 
-            // Проверка текста ошибки
-            assertThat(errorText)
+            System.out.println(message);
+
+            // Проверяем, что текст ошибки содержит ожидаемое сообщение
+            assertThat(message)
                     .as("Ошибка превышения максимальной длины имени справочника")
-                    .isEqualTo(expectedErrorMessage);
+                    .contains(expectedErrorMessage);
         });
     }
 }

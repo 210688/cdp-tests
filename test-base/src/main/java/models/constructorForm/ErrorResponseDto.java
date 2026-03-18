@@ -17,7 +17,7 @@ public class ErrorResponseDto {
     public static class InnerException {
         private String Message;
         private Data Data;
-        private InnerException InnerException; // вложенный InnerException
+        private InnerException InnerException;
     }
 
     @Getter
@@ -25,5 +25,6 @@ public class ErrorResponseDto {
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Data {
         private String MessageText;
+        private String Severity;
     }
 }

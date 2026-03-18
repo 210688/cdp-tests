@@ -7,7 +7,7 @@ import models.constructorForm.SuccessObjectDto;
 import java.util.List;
 
 import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
-import static authorization.spec.AuthSpec.getConstructorForm2ServiceUser;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAsServiceUser;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -26,6 +26,25 @@ public abstract class BaseSteps {
         return response;
     }
 
+    public static Response deleteObjects(List<Integer> objectIds) {
+        return givenAs()
+                .body(objectIds)
+                .delete(DELETE_OBJECTS_ENDPOINT.getUrl())
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response deleteObjectsAsService(List<Integer> objectIds) {
+        return givenAsServiceUser()
+                .body(objectIds)
+                .delete(DELETE_OBJECTS_ENDPOINT.getUrl())
+                .then()
+                .extract()
+                .response();
+    }
+
+
     public static void closeInstance(String instanceId, int httpStatusCode) {
         String url = CLOSE_INSTANCE_ENDPOINT.getUrlWithParams(instanceId);
         step("Закрытие инстанса: " + instanceId, () -> {
@@ -37,7 +56,7 @@ public abstract class BaseSteps {
      * Отправка запроса и получение тела ответа
      */
     static String createObjectData(SuccessObjectDto requestBody, int expectedStatus) {
-         Response response = givenAs()
+        Response response = givenAs()
                 .body(requestBody)
                 .post(META_OBJECT_ENDPOINT.getUrl())
                 .then()
@@ -49,12 +68,4 @@ public abstract class BaseSteps {
     }
 
 
-    public static Response deleteObjects(List<Integer> objectIds) {
-        return getConstructorForm2ServiceUser()
-                .body(objectIds)
-                .delete(DELETE_OBJECTS_ENDPOINT.getUrl())
-                .then()
-                .extract()
-                .response();
-    }
 }

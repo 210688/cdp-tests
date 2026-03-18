@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import io.restassured.response.Response;
+import models.constructorForm.SuccessObjectDto;
 import models.constructorForm.attributes.Attribute;
 
 import java.io.IOException;
@@ -41,7 +42,7 @@ public class ShablonObjectSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                 Response response = givenAs()
+                Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -66,7 +67,7 @@ public class ShablonObjectSteps {
                         String filledJson = template
                                 .replace("{{dictId}}", externalDictId);
                         new ObjectMapper().readTree(filledJson);
-                         Response response = givenAs()
+                        Response response = givenAs()
                                 .body(filledJson)
                                 .post(url)
                                 .then()
@@ -81,7 +82,7 @@ public class ShablonObjectSteps {
     }
 
     public static Response createObjectIndicator(String indicatorId, String dictId, String linkedAttributeDict, int httpStatusCode) {
-       return step(format("Создать модель показателя c indicatorId=%s", indicatorId),
+        return step(format("Создать модель показателя c indicatorId=%s", indicatorId),
                 () -> {
                     try {
                         String url = SAVE_OBJECT_INDICATOR.getUrlWithParams(indicatorId);
@@ -91,7 +92,7 @@ public class ShablonObjectSteps {
                                 .replace("{{dictId}}", dictId)
                                 .replace("{{linkedAttributeDict}}", linkedAttributeDict);
                         new ObjectMapper().readTree(filledJson);
-                         Response response = givenAs()
+                        Response response = givenAs()
                                 .body(filledJson)
                                 .post(url)
                                 .then()
@@ -105,7 +106,7 @@ public class ShablonObjectSteps {
     }
 
     public static void delete(String dictId, String code, String name, int httpStatusCode,
-                                                       Attribute... additionalAttributes) {
+                              Attribute... additionalAttributes) {
         step(format("Создать модель тестового справочника c dictId=%s и аттрибутами", dictId), () -> {
             try {
                 String url = SAVE_OBJECT_MODEL_DICTIONARY.getUrlWithParams(dictId);
@@ -122,7 +123,7 @@ public class ShablonObjectSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                 Response response = givenAs()
+                Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -151,7 +152,7 @@ public class ShablonObjectSteps {
 
                         new ObjectMapper().readTree(filledJson);
 
-                         Response response = givenAs()
+                        Response response = givenAs()
                                 .body(filledJson)
                                 .post(url)
                                 .then()
@@ -167,7 +168,7 @@ public class ShablonObjectSteps {
                 });
     }
 
-    public static void createModelReportFromFilter(String reportId, String code, int dictionaryId,  int httpStatusCode) {
+    public static void createModelReportFromFilter(String reportId, String code, int dictionaryId, int httpStatusCode) {
         step(format("Создать модель тестового отчета c фильтром и reportId=%s", reportId), () -> {
             try {
                 String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithParams(reportId);
@@ -180,7 +181,7 @@ public class ShablonObjectSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                 Response response = givenAs()
+                Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -196,16 +197,7 @@ public class ShablonObjectSteps {
         });
     }
 
-
-
-
-
-
-
-
-
-
-    public static void createModelReport(String reportId, String code, int dictionaryId,  int httpStatusCode) {
+    public static void createModelReport(String reportId, String code, int dictionaryId, int httpStatusCode) {
         step(format("Создать модель тестового отчета c reportId=%s", reportId), () -> {
             try {
                 String url = SAVE_OBJECT_PIVOT_ENDPOINT.getUrlWithParams(reportId);
@@ -218,7 +210,7 @@ public class ShablonObjectSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                 Response response = givenAs()
+                Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -234,8 +226,8 @@ public class ShablonObjectSteps {
         });
     }
 
-    public static void saveModelForm(String formId, String code, String objectVersion, int httpStatusCode) {
-        step("Сохранить модель тестовой формы", () -> {
+    public static SuccessObjectDto saveModelForm(String formId, String code, String objectVersion, int httpStatusCode) {
+        return step("Сохранить модель тестовой формы", () -> {
             try {
                 String url = SAVE_OBJECT_MODEL_FORM.getUrlWithParams(formId);
                 String template = readStringFromFile(getDocumentValueCF("MODEL_FORM_SHABLON"));
@@ -244,7 +236,7 @@ public class ShablonObjectSteps {
                         .replace("{{formId}}", formId)
                         .replace("{{objectVersion}}", objectVersion);
 
-                 Response response = givenAs()
+                Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -252,14 +244,13 @@ public class ShablonObjectSteps {
                         .response();
 
                 checkStatusCode(response.statusCode(), httpStatusCode);
-                return response;
+                return response.as(SuccessObjectDto.class);
 
             } catch (IOException e) {
                 throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
             }
         });
     }
-
 
 
     private static String removeFileAttribute(String json) {
@@ -296,7 +287,7 @@ public class ShablonObjectSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                 Response response = givenAs()
+                Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -316,7 +307,8 @@ public class ShablonObjectSteps {
         ObjectMapper mapper = new ObjectMapper();
         mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
-        Map<String, Object> jsonMap = mapper.readValue(json, new TypeReference<Map<String, Object>>() {});
+        Map<String, Object> jsonMap = mapper.readValue(json, new TypeReference<Map<String, Object>>() {
+        });
 
         @SuppressWarnings("unchecked")
         Map<String, Object> dictionaryStructure = (Map<String, Object>) jsonMap.get("dictionaryStructure");
@@ -344,7 +336,8 @@ public class ShablonObjectSteps {
                     .anyMatch(attr -> newAttrCode.equals(attr.get("code")));
 
             if (!attributeExists) {
-                Map<String, Object> attrMap = mapper.convertValue(newAttr, new TypeReference<Map<String, Object>>() {});
+                Map<String, Object> attrMap = mapper.convertValue(newAttr, new TypeReference<Map<String, Object>>() {
+                });
                 attributes.add(attrMap);
             }
         }

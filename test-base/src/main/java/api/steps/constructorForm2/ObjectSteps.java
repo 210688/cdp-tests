@@ -6,58 +6,38 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-import static api.steps.constructorForm2.BaseSteps.deleteObjects;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static utils.SoftAssertUtils.assertAll;
 import static utils.SoftAssertUtils.softAssertions;
 
+/**
+ * РАБОЧИЕ МЕТОДЫ ДЛЯ УДАЛЕНИЯ ОБЪЕКТОВ
+ */
 public class ObjectSteps {
 
-/*
-    public static SuccessObjectDto createObject(ObjectType type) {
-        return createObject(type, 200);
-    }
-
-    public static SuccessObjectDto createObject(ObjectType type, Consumer<SuccessObjectDto> customizer) {
-        return createObject(type, customizer, 200);
-    }
-
-    public static SuccessObjectDto createObject(ObjectType type, int expectedStatus) {
-        return step("Создание " + type.name().toLowerCase(), () ->
-                createObjectData(ObjectDtoFactory.buildFormData(type), expectedStatus)
-        );
-    }
-
-    public static SuccessObjectDto createObject(ObjectType type, Consumer<SuccessObjectDto> customizer, int expectedStatus) {
-        return step("Создание " + type.name().toLowerCase() + " с кастомными данными (ожидается статус " + expectedStatus + ")", () ->
-                createObjectData(ObjectDtoFactory.buildFormData(type, customizer), expectedStatus)
-        );
-    }*/
-
-
     /**
-     * Массовое удаление объектов
+     * Массовое удаление объектов сервисным пользователем
      */
-    public static Response bulkDeleteObjects(List<Integer> objectIds) {
+    public static Response deleteObjectsAsService(List<Integer> objectIds) {
         return step("Удаление объектов с ID: " + objectIds, () -> {
-            Response response = deleteObjects(objectIds);
-            checkStatusCode(response.statusCode(), 200); //TODO вписать номер дефекта он заведен
+            Response response = BaseSteps.deleteObjectsAsService(objectIds);
+            checkStatusCode(response.statusCode(), 200);
             return response;
         });
     }
 
     /**
-     * Удаление одного объекта
+     * Удаление одного объекта сервисным пользователем
      */
-    public static Response deleteObject(int objectId) {
+    public static Response deleteObjectAsService(int objectId) {
         return step("Удаление объекта с ID: " + objectId,
-                () -> bulkDeleteObjects(Collections.singletonList(objectId))
+                () -> deleteObjectsAsService(Collections.singletonList(objectId))
         );
     }
 
     /**
-     * Проверка успешности операций удаления
+     * Проверить успешность операций удаления
      */
     public static void verifyDeletionSuccess(Response response) {
         step("Проверить успешность удаления созданных форм", () -> {
@@ -69,7 +49,7 @@ public class ObjectSteps {
 
                 softAssertions()
                         .assertThat(status)
-                        .as("После удаления объектов статус должен быть 'Success' для metaObject: " + metaObject)
+                        .as("После удаления объектов статус должен быть 'Success' для формы с ID: " + metaObject)
                         .isEqualTo("Success");
             }
             assertAll();

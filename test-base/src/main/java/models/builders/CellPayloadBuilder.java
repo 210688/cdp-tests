@@ -1,12 +1,11 @@
 package models.builders;
 
 import models.constructorForm.FileUploadResult;
-import models.dictionary.CellDataRow;
 import models.dictionary.CellFileData;
 import models.dictionary.CellPayload;
 
 import java.io.File;
-import java.time.LocalDate;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,7 +38,7 @@ public class CellPayloadBuilder {
                 .fileName(file.getName())
                 .downloadLink("/api/file/" + uploadResponse.getFileId())
                 .fileId(uploadResponse.getFileId())
-                .uploadDate(LocalDate.now().toString())
+                .uploadDate(Instant.now().toString())
                 .size((int) file.length())
                 .build();
 
