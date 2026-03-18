@@ -1763,6 +1763,83 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData updateDocumentOfGivenTypeFullViaPutRequestWithOneEmptyFieldJson(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"json\"", () -> {
+            String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+            String filePath = "{}";
+            Response response = givenServiceUser()
+                    .body(filePath)
+                    .put(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldJson(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"json\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData updateDocumentOfGivenTypeViaPutRequestWithSpecialCharacter(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с спецсимволом", () -> {
+            String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+            String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(filePath)
+                    .put(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatDocumentOfGivenTypeFullIsUpdatedViaPutRequestWithSpecialCharacter(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"json\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData updateDocumentOfGivenTypeFullViaPutRequestWithMissingPermissions(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с недостающими правами", () -> {
+            String url = ACCESS_CRUD_UPDATE_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true&skipUnchanged=false";
+            String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_UPDATE_ID_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(filePath)
+                    .put(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void checkThatDocumentOfGivenTypeFullIsUpdatedViaPutRequestWithMissingPermissions(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
