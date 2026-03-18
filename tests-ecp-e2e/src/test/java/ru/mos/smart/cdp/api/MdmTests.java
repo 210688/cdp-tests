@@ -618,7 +618,7 @@ public class MdmTests {
                 expectedResponse,
                 response,
                 "id",
-        getDocumentValue("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID"));
+                getDocumentValue("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID"));
     }
 
     @Test
@@ -1080,6 +1080,24 @@ public class MdmTests {
     void checkTheCurrentTimeInMsInTheMainSystemSpecification() {
         Response response = UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(SC_OK);
         UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(response);
+    }
+
+    @Test
+    @AllureId("23999")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("prod")})
+    @DisplayName("Получить список всех пользователей. Доступ к сервису ограничен ролью")
+    @Description("Проверить, что получаем список всех пользователей")
+    void getListOfAllUsersAccessToTheServiceIsLimitedByRole() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_USERS_ALL_RESPONSE"));
+        Response response = UsersCountApiSteps.getListOfAllUsersAccessToTheServiceIsLimitedByRole(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем список справочников по части имени справочника",
+                expectedResponse,
+                response,
+                "snils",
+                "112-233-445 95");
     }
 }
 
