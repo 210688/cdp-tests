@@ -1191,6 +1191,20 @@ public class AccessTests {
                 ("NULL", getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithOneEmptyAnyDocumentTypeCodeField(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
     }
+
+    @Test
+    @AllureId("33527")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"docId\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"docId\"")
+    void getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithOneEmptyFieldDocId() {
+        Response response = AccessSteps.getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithOneEmptyFieldDocId
+                ("REQUEST", "ASC", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithOneEmptyDocIdField(response);
+    }
 }
 
 
