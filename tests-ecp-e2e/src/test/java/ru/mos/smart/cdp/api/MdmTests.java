@@ -1097,7 +1097,7 @@ public class MdmTests {
                 expectedResponse,
                 response,
                 "snils",
-                "112-233-445 95");
+                getDocumentValue("MDM_USERS_ALL_SNILS"));
     }
 }
 
