@@ -1205,6 +1205,20 @@ public class AccessTests {
                 ("REQUEST", "ASC", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithOneEmptyDocIdField(response);
     }
+
+    @Test
+    @AllureId("33528")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"sort\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"sort\"")
+    void getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithOneEmptyFieldSort() {
+        ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithOneEmptyFieldSort
+                ("REQUEST", getDocumentValue("ACCESS_LOG_ID_DOC"), "NULL", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithOneEmptySortField(errorMessage, INVALID_VALUE_NULL.content);
+    }
 }
 
 

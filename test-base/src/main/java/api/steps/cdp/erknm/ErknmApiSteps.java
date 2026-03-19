@@ -156,7 +156,6 @@ public class ErknmApiSteps {
             Response response = givenServiceUser()
                     .get(ERKNM_CRUD_FETCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
