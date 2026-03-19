@@ -1736,7 +1736,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_LOG_DOCS_ID", "755eb74c-1fd9-4b00-b828-27edb6dcf8ca");
         prodValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/prod/response.json");
         prodValues.put("MDM_USERS_ALL_RESPONSE", "filesForTests/mdm/mdm_users_all/prod/response.json");
-        prodValues.put("MDM_USERS_ALL_SNILS", "112-233-445 95");
+        prodValues.put("MDM_USERS_ALL_SNILS", "00000075637");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

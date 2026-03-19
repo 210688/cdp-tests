@@ -1,4 +1,4 @@
- {
+{
     "givenName": null,
     "snilsDate": null,
     "telephoneNumber": null,
@@ -13,25 +13,23 @@
     "password": null,
     "fullDn": null,
     "pwdLockDate": null,
-    "dn": "uid=roman.shurer,ou=Фонд реновации,ou=Подведомственные организации,ou=Пользователи",
-    "displayName": "Шурер Роман Иосифович",
-    "uid": "roman.shurer",
-    "title": "Заместитель Генерального директора по архитектурно-строительному контролю",
-    "snils": "112-233-445 95",
-    "changeDate": "2026-03-17T11:02:24",
+    "dn": "uid=zavjhjalov_vb,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи",
+    "displayName": "Завьялов Владислав Борисович",
+    "uid": "zavjhjalov_vb",
+    "title": "Дежурный инжинер",
+    "snils": "00000075637",
+    "changeDate": "2022-07-28T13:18:09",
     "deleted": false,
-    "lock": false,
-    "mail": "Roman.Shurer000@mosfr.ru",
+    "lock": true,
+    "mail": "zvb@krlb.ru",
     "birthDate": null,
     "employmentDate": null,
-    "cn": "Шурер Роман Иосифович",
-    "sn": "Шурер",
-    "lockTime": null,
-    "lockCode": null,
-    "lockDescription": null,
-    "userSessionsNumber": null,
-    "orgDn": "ou=Фонд реновации,ou=Подведомственные организации,ou=Пользователи",
-    "groups": [
-      "cn=SYS_COMMON_ACCESS,ou=Доступ к сервисам ЕЦП,ou=Платформа,ou=Группы безопасности"
-    ]
+    "cn": "Завьялов Владислав Борисович",
+    "sn": "Завьялов",
+    "lockTime": "2022-07-28T13:18:09",
+    "lockCode": "USERORG",
+    "lockDescription": "Учетная запись заблокирована",
+    "userSessionsNumber": "1",
+    "orgDn": "ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи",
+    "groups": null
   }
