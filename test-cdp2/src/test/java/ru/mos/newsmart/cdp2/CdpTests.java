@@ -1143,7 +1143,6 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
                 .deleteNewUserAccount();
     }
 
@@ -1194,7 +1193,6 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
                 .deleteNewUserAccount();
     }
 
@@ -1246,7 +1244,6 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
                 .deleteNewUserAccount();
     }
 
@@ -1298,7 +1295,6 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
                 .deleteNewUserAccount();
     }
 
@@ -1351,7 +1347,6 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
                 .deleteNewUserAccount();
     }
 
@@ -1404,7 +1399,6 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
                 .deleteNewUserAccount();
     }
 
@@ -1458,7 +1452,6 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
                 .deleteNewUserAccount();
     }
 
@@ -1513,7 +1506,6 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
                 .deleteNewUserAccount();
     }
 
@@ -1571,7 +1563,240 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить появление уведомления об успешной регистрации")
+    @Description("Проверить появление уведомления об успешной регистрации для нового пользователя после закрытия модального окна с данными из судир")
+    void checkForNotificationAboutSuccessfulRegistration() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .clickRefreshButtonIfModalWindowNotPresent()
+                .checkAppearanceOfModalWindowWithDataFromSudir()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickOnConfirmButton()
+                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
+                .checkWelcomeMessageOnMainPage()
+                .waitingAppearPopUpNotificationOfSuccessfulRegistration();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить появление нового пользователя в разделе 'Роли и пользователи'")
+    @Description("Проверить появление нового пользователя в разделе 'Роли и пользователи' после успешной регистрации")
+    void checkNewUserAppearsInRolesAndUsersSection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .clickRefreshButtonIfModalWindowNotPresent()
+                .checkAppearanceOfModalWindowWithDataFromSudir()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickOnConfirmButton()
+                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
+                .checkWelcomeMessageOnMainPage()
+                .waitingAppearPopUpNotificationOfSuccessfulRegistration();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkIfUserListedInRolesAndUsersSection()
+                .closeRoleAndUsersTabInNavigator()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить назначение роли 'Сотрудник ОИВ' у нового пользователя")
+    @Description("Проверить назначение роли 'Сотрудник ОИВ' у нового пользователя в разделе 'Роли и пользователи' после успешной регистрации")
+    void checkTheAssignmentTheOIVEmployeeRoleToTheNewUser() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .clickRefreshButtonIfModalWindowNotPresent()
+                .checkAppearanceOfModalWindowWithDataFromSudir()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickOnConfirmButton()
+                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
+                .checkWelcomeMessageOnMainPage()
+                .waitingAppearPopUpNotificationOfSuccessfulRegistration();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkTheAssignmentToNewUserOIVEmployeeRole()
+                .closeRoleAndUsersTabInNavigator()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить соответствие значений атрибутов в карточке нового пользователя")
+    @Description("Проверить соответствие значений атрибутов полученных на этапе первичной регистрации на вкладке 'Пользовательские атрибуты' в карточке нового пользователя")
+    void checkMatchingAttributeValuesInNewUserCard() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .clickRefreshButtonIfModalWindowNotPresent()
+                .checkAppearanceOfModalWindowWithDataFromSudir()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickOnConfirmButton()
+                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
+                .checkWelcomeMessageOnMainPage()
+                .waitingAppearPopUpNotificationOfSuccessfulRegistration();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkBasicButtonsAndLinksOnLoginPage()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkMatchingAttributeValuesInNewUserCard()
+                .closeRoleAndUsersTabInNavigator()
                 .deleteNewUserAccount();
     }
 }

@@ -174,7 +174,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             modalWindowOfSelectedUser = $("div.modal-content"),
             roleOfSelectedUser = $("div.role"),
             usersAttributesTab = $(byText("Пользовательские атрибуты")),
-            closeButtonOfModalWindowOfSelectedUser = $(byText("Закрыть")),
+            closeButtonOfModalWindowOfSelectedUser = modalWindowOfSelectedUser.$(byText("Закрыть")),
             usersAttributesList = $("div.ag-center-cols-container"),
             deleteButtonOfRoleOfSelectedUser = $("div.role span.ui-iconbutton__icon"),
             roleSelectorOfSelectedUser = $("a.selector-parameters-item__value"),
@@ -186,7 +186,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             cellOfDescriptionOfCreatedTasksInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_4']"),
             cellOfNameOfCreatedBPInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
             cellOfProcOfCreatedProcessInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_1']"),
-            closeRoleAndUsersTabButton = $x("//button[@title='Роли и Пользователи']/ancestor::div[contains(@class,'tabs__item')]//button[contains(@class,'tabs__item__cross')]"),
+            closeRoleAndUsersTabButton = $("button[tab-controls='roleManagement'] + button.tabs__item__cross"),
             completeThePublicationProcessButton = $(byText("Завершить публикацию процесса")),
             columnsTab = $(byText("Столбцы")),
             paramsTab = $(byText("Параметры")),
@@ -852,7 +852,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK)) {
             checkAndDeleteDictUsersHelloMessageForExistedNewUser()
                     .checkAndDeleteDictNewUsersForExistedNewUser()
-                    .checkAndDeleteTheAssignmentToNewUserOIVEmployeeRole()
+                    .deleteNewUserFromRolesAndUsersSection()
                     .waitAfterDeleteUser();
         }
         return this;
@@ -864,8 +864,37 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Проверка назначения новому пользователю роли 'Сотрудник ОИВ' и его удаление")
-    public NavigatorPage checkAndDeleteTheAssignmentToNewUserOIVEmployeeRole() {
+    @Step("Удалить нового пользователя из списка раздела 'Роли и пользователи'")
+    public NavigatorPage deleteNewUserFromRolesAndUsersSection() {
+        rolesAndUsersRegisterButton.click();
+        titleAllRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
+        newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
+        modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
+        deleteButtonInSelectedUserModalWindow.click();
+        buttonConfirmDeleteElement.click();
+        modalWindowOfSelectedUser.shouldNotBe(visible);
+        return this;
+    }
+
+    @Step("Проверить соответствие значений атрибутов в карточке нового пользователя")
+    public NavigatorPage checkMatchingAttributeValuesInNewUserCard() {
+        rolesAndUsersRegisterButton.click();
+        titleAllRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
+        newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
+        modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
+        usersAttributesTab.click();
+        usersAttributesList.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()));
+        usersAttributesList.shouldHave(text(valuesOfTasksFields.getCompanyName()));
+        closeButtonOfModalWindowOfSelectedUser.click();
+        return this;
+    }
+
+    @Step("Проверка назначения новому пользователю роли 'Сотрудник ОИВ'")
+    public NavigatorPage checkTheAssignmentToNewUserOIVEmployeeRole() {
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
         searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
@@ -873,13 +902,17 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
         modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
         roleOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.OIV_EMPLOYEE_USER_ROLE)));
-        usersAttributesTab.click();
-        usersAttributesList.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()));
-        //usersAttributesList.shouldHave(text(valuesOfTasksFields.getOrganizationName()));
-        usersAttributesList.shouldHave(text(valuesOfTasksFields.getCompanyName()));
-        deleteButtonInSelectedUserModalWindow.click();
-        buttonConfirmDeleteElement.click();
-        modalWindowOfSelectedUser.shouldNotBe(visible);
+        closeButtonOfModalWindowOfSelectedUser.click();
+        return this;
+    }
+
+    @Step("Проверить наличие пользователя в списке раздела 'Роли и пользователи'")
+    public NavigatorPage checkIfUserListedInRolesAndUsersSection() {
+        rolesAndUsersRegisterButton.click();
+        titleAllRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
+        newUserLoginInTableOfDict.shouldBe(visible);
         return this;
     }
 

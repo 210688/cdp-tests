@@ -49,6 +49,7 @@ public class MainPage extends Cdp2TestBaseForPages {
             seeAllNotificationButton = $(byText("Посмотреть все")),
             markAllButton = $(byText("Отметить все")),
             notification = $("p.no-br"),
+            notificationDescription = $("p.no-br-sub"),
             headerOfNotificationOfSuccessfulRegistrationCard = $("h1.bs-text-ex__h1"),
             descriptionOfNotificationOfSuccessfulRegistrationCard = $("trv-container.ng-star-inserted div.align-items-start p.bs-text-ex__text"),
             newsAndNotificationHeader = $("h1.bs-text-ex__h1"),
@@ -164,13 +165,13 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Подтвердить'")
     public MainPage clickOnConfirmButton() {
-        sudirDataModalWindow.shouldNotBe(visible,ofSeconds(2));
+        sudirDataModalWindow.shouldNotBe(visible, ofSeconds(2));
         return this;
     }
 
     @Step("Проверить что модальное окно с данными из судир не отображается")
     public MainPage checkThatModalWindowWithDataFromSudirIsNotDisplayed() {
-        sudirDataModalWindow.shouldNotBe(visible,ofSeconds(2));
+        sudirDataModalWindow.shouldNotBe(visible, ofSeconds(2));
         return this;
     }
 
@@ -187,10 +188,22 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверка появления формы системного оповещения о процессе регистрации")
+    public MainPage checkAppearanceOfTheSystemNotificationForm() {
+        notificationScreenForFirstEntrance.shouldHave(text("Регистрация в системе будет завершена в течение минуты."));
+        return this;
+    }
 
+    @Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения о процессе регистрации до истечения минуты")
+    public MainPage clickRefreshButtonBeforeOneMinutePassed() {
+        checkTheDisplayNotificationScreenAboutRegistryProcess();
+        updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
 
-/*    @Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения о процессе регистрации по истечении минуты")
-    public MainPage checkNotificationAfterRefreshButton() {
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения о процессе регистрации по истечении минуты")
+    public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
         boolean isTextPresent = notificationScreenForFirstEntrance
                 .has(text("Регистрация в системе будет завершена в течение минуты."));
         if (isTextPresent) {
@@ -200,122 +213,44 @@ public class MainPage extends Cdp2TestBaseForPages {
                         ofSeconds(70));
             } catch (AssertionError e) {
                 updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
-                sleep(2000);
+                sleep(3000);
                 boolean isTextStillPresent = notificationScreenForFirstEntrance
                         .has(text("Регистрация в системе будет завершена в течение минуты."));
                 if (isTextStillPresent) {
                     try {
                         refresh();
-                        sleep(2000);
+                        sleep(3000);
+                        checkTheDisplayNotificationScreenAboutRegistryProcess();
                         notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
-                                ofSeconds(10));
+                                ofSeconds(20));
                     } catch (AssertionError error) {
                         updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
                     }
                 }
             }
         } else {
-            checkVisibleMessageAfterOneMinute();
-            checkPresenceOfInformationPlateWithNeedToSubmitApplicationMessage();
+            checkWelcomeMessageOnMainPage();
         }
         return this;
-    }*/
-        /*while (true) {
-            boolean isTextPresent = informationPlate.has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
+    }
 
-            if (isTextPresent) {
-                // Запоминаем время появления текста
-                Instant startTime = Instant.now();
-
-                // Ждем, пока не пройдет минута или пока текст не исчезнет
-                while (true) {
-                    boolean stillPresent = informationPlate.has(text("Формирование заявки на регистрацию займет не более 1 минуты"));
-                    if (!stillPresent) {
-                        // Текст исчез, можно идти дальше
-                        break;
-                    }
-                    // Проверяем, не прошло ли уже 1 минуту
-                    Duration elapsed = Duration.between(startTime, Instant.now());
-                    if (elapsed.compareTo(Duration.ofMinutes(1)) >= 0) {
-                        // Минуту прошли, пора обновлять
-                        updateButton.click();
-                        break; // выйти из внутреннего цикла, чтобы проверить снова
-                    }
-                }
-            } else {
-                // Текста нет — считаем, что задача выполнена
-                checkVisibleMessageAfterOneMinute();
-                break;
-            }
-
-            restartCount++;
-            if (restartCount > MAX_RESTARTS) {
-                throw new RuntimeException("Превышено количество попыток ожидания исчезновения уведомления");
-            }
-        }*/
-@Step("Проверка появления формы системного оповещения о процессе регистрации")
-public MainPage checkAppearanceOfTheSystemNotificationForm() {
-    notificationScreenForFirstEntrance.shouldHave(text("Регистрация в системе будет завершена в течение минуты."));
-    return this;
-}
-
-@Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения о процессе регистрации до истечения минуты")
-    public MainPage clickRefreshButtonBeforeOneMinutePassed() {
+    @Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения если модальное окно не появилось")
+    public MainPage clickRefreshButtonIfModalWindowNotPresent() {
+        boolean isStillTextPresent = notificationScreenForFirstEntrance
+                .has(text("Регистрация в системе будет завершена в течение минуты."));
+        if (isStillTextPresent) {
+            try {
                 checkTheDisplayNotificationScreenAboutRegistryProcess();
+                notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
+                        ofSeconds(20));
+            } catch (AssertionError e) {
                 updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
-
+            }
+        } else {
+            checkWelcomeMessageOnMainPage();
+        }
         return this;
     }
-
-@Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения о процессе регистрации по истечении минуты")
-public MainPage clickRefreshButtonAfterOneMinuteWaiting() {
-    boolean isTextPresent = notificationScreenForFirstEntrance
-            .has(text("Регистрация в системе будет завершена в течение минуты."));
-    if (isTextPresent) {
-        try {
-            checkTheDisplayNotificationScreenAboutRegistryProcess();
-            notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
-                    ofSeconds(70));
-        } catch (AssertionError e) {
-            updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
-            sleep(3000);
-            boolean isTextStillPresent = notificationScreenForFirstEntrance
-                    .has(text("Регистрация в системе будет завершена в течение минуты."));
-            if (isTextStillPresent) {
-                try {
-                    refresh();
-                    sleep(3000);
-                    checkTheDisplayNotificationScreenAboutRegistryProcess();
-                    notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
-                            ofSeconds(20));
-                } catch (AssertionError error) {
-                    updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
-                }
-            }
-        }
-    } else {
-        checkWelcomeMessageOnMainPage();
-    }
-    return this;
-}
-
-@Step("Нажать на кнопку 'Обновить' в экранной форме системного оповещения если модальное окно не появилось")
-public MainPage clickRefreshButtonIfModalWindowNotPresent() {
-    boolean isStillTextPresent = notificationScreenForFirstEntrance
-            .has(text("Регистрация в системе будет завершена в течение минуты."));
-    if (isStillTextPresent) {
-        try {
-            checkTheDisplayNotificationScreenAboutRegistryProcess();
-            notificationScreenForFirstEntrance.shouldNotHave(text("Регистрация в системе будет завершена в течение минуты."),
-                    ofSeconds(20));
-        } catch (AssertionError e) {
-            updateButton.shouldBe(visible).shouldHave(text("Обновить")).click();
-        }
-    } else {
-        checkWelcomeMessageOnMainPage();
-    }
-    return this;
-}
 
     @Step("Проверить присутствие на главной странице бокового сайдбара содержащего в себе 'Главная, Госуслуги и функции, Информация и аналитика' ")
     public void checkVisibleSidebar() {
@@ -365,17 +300,17 @@ public MainPage clickRefreshButtonIfModalWindowNotPresent() {
 
     @Step("Отметить все уведомления")
     public MainPage markAllNotification() {
-     boolean isElementExist = notificationCounter.exists();
-     if(isElementExist) {
-         openNewsAndNotificationRegistry();
-         markAllButton.shouldBe(visible).click();
-         notification.shouldBe(visible);
-         backToMainPage();
-         refresh();
-         notificationButton.shouldBe(visible);
-         notificationCounter.shouldNot(exist);
-    }
-    return this;
+        boolean isElementExist = notificationCounter.exists();
+        if (isElementExist) {
+            openNewsAndNotificationRegistry();
+            markAllButton.shouldBe(visible).click();
+            notification.shouldBe(visible);
+            backToMainPage();
+            refresh();
+            notificationButton.shouldBe(visible);
+            notificationCounter.shouldNot(exist);
+        }
+        return this;
     }
 
     @Step("Открыть окно уведомлений")
@@ -416,6 +351,12 @@ public MainPage clickRefreshButtonIfModalWindowNotPresent() {
         return this;
     }
 
+    @Step("Ожидание появления всплывающего уведомления об успешной регистрации")
+    public MainPage waitingAppearPopUpNotificationOfSuccessfulRegistration() {
+        notification.shouldHave(text(SUCCESSFULLY.toString()),ofSeconds(60)).shouldHave(text(REGISTERED.toString()));
+        notificationDescription.shouldHave(text(THE_NOTIFICATION_INCLUDES.toString())).shouldHave(text(TRAINING_MATERIALS.toString()));
+        return this;
+    }
 
 
     @Step("Проверка отображения на главной странице блока 'Задачи'")
