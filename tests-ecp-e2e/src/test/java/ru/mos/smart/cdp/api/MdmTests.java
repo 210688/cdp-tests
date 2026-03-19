@@ -1088,8 +1088,8 @@ public class MdmTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("mdm"), @Tag("prod")})
-    @DisplayName("Получить список всех пользователей. Доступ к сервису ограничен ролью")
-    @Description("Проверить, что получаем список всех пользователей")
+    @DisplayName("Получить список всех пользователей с ограниченой ролью")
+    @Description("Проверить, что получаем список всех пользователей с ограниченой ролью")
     void getListOfAllUsersAccessToTheServiceIsLimitedByRole() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_USERS_ALL_RESPONSE"));
         Response response = UsersCountApiSteps.getListOfAllUsersAccessToTheServiceIsLimitedByRole(SC_OK);
