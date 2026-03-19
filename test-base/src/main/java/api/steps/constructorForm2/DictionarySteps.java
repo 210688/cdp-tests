@@ -4,8 +4,6 @@ import io.restassured.response.Response;
 import models.constructorForm.ErrorResponseDto;
 import models.dictionary.DictionaryModel;
 
-import java.util.Optional;
-
 import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.DICTIONARY_ENDPOINT;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -83,20 +81,38 @@ public class DictionarySteps {
 
     public static void verifyDictionaryNameValidationError(ErrorResponseDto errorDto, String expectedErrorMessage) {
         step(String.format("Проверить, что система возвращает ошибку: '%s'", expectedErrorMessage), () -> {
+            String messageText = errorDto
+                    .getInnerException()
+                    .getInnerException()
+                    .getData()
+                    .getMessageText();
 
-            // Берём MessageText из второго уровня InnerException
-            String message = Optional.ofNullable(errorDto.getInnerException())  // DbUpdateException
-                    .map(ErrorResponseDto.InnerException::getInnerException)    // Npgsql.PostgresException
-                    .map(ErrorResponseDto.InnerException::getData)
-                    .map(ErrorResponseDto.Data::getMessageText)                 // <-- здесь именно MessageText
-                    .orElseThrow(() -> new AssertionError("MessageText отсутствует"));
-
-            System.out.println(message);
-
-            // Проверяем, что текст ошибки содержит ожидаемое сообщение
-            assertThat(message)
-                    .as("Ошибка превышения максимальной длины имени справочника")
-                    .contains(expectedErrorMessage);
+            assertThat(messageText)
+                    .as("Превышение максимальной длины имени справочника")
+                    .isEqualTo(expectedErrorMessage);
         });
     }
+
+    private static String extractMessageText(ErrorResponseDto dto) {
+        if (dto == null) {
+            return null;
+        }
+
+        ErrorResponseDto.InnerException level1 = dto.getInnerException();
+        if (level1 == null) {
+            return dto.getMessage(); // fallback
+        }
+
+        ErrorResponseDto.InnerException level2 = level1.getInnerException();
+        if (level2 == null) {
+            return level1.getMessage(); // fallback
+        }
+
+        if (level2.getData() != null && level2.getData().getMessageText() != null) {
+            return level2.getData().getMessageText();
+        }
+
+        return level2.getMessage(); // последний fallback
+    }
 }
+
