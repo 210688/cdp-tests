@@ -1707,7 +1707,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/prod/response.json");
         prodValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
         prodValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (prod)/поменять на название папки английское название");
-        prodValues.put("DELETE_SIGN_FILE", "File does not have a signature");
+        prodValues.put("DELETE_SIGN_FILE", "File does not have given signature");
         prodValues.put("CATALOGS_ODOPM_PUBLISH_REQUEST", "filesForTests/catalogs/catalogs_odopm_puplish/request/request.json");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/request/request.json");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/response/response.json");
