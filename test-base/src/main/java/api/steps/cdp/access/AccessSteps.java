@@ -1999,6 +1999,32 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
+
+    public static ErknmData getLogEntriesOfDocumentVirtualEntityOfSpecificRequestTypeForAnUnsupportedDocument(String anyDocumentTypeCode,
+                                                                                                            String docId, String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с недостающими правами", () -> {
+            String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveLogEntriesOfDocumentVirtualEntityOfCertainTypeRequestTypeForAnUnsupportedDocument
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
