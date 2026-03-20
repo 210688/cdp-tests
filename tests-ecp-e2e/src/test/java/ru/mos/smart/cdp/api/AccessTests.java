@@ -1237,6 +1237,20 @@ public class AccessTests {
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_FORBIDDEN);
         AccessSteps.checkThatDocumentOfGivenTypeFullIsUpdatedViaPutRequestWithMissingPermissions(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
+
+    @Test
+    @AllureId("33067")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с спецсимволом")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с спецсимволом")
+    void getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithSpecialCharacter() {
+        ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithSpecialCharacter
+                ("!", getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_BAD_REQUEST);
+        AccessSteps.checkThatWeReceiveLogEntriesOfDocumentVirtualEntityOfCertainTypeRequestWithSpecialCharacter(errorMessage, ERROR_CALCULATING_SHORT_CODE.content);
+    }
 }
 
 
