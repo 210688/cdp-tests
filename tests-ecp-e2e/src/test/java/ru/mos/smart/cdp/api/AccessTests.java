@@ -1293,6 +1293,25 @@ public class AccessTests {
                 ("REQUEST", getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatWeReceiveLogEntriesOfDocumentVirtualEntityOfCertainTypeRequestTypeWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("33632")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с направлением сортировки \"DESC\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с направлением сортировки \"DESC\"")
+    void getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithSortDirectionDesc() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_LOG_DOC_ID_RESPONSE"));
+        Response response = AccessSteps.getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithSortDirectionDesc
+                ("REQUEST", getDocumentValue("ACCESS_LOG_ID_DOC"), "DESC", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в access",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("ACCESS_LOG_ID"));
+    }
 }
 
 
