@@ -1154,7 +1154,7 @@ public class DocumentValueProvider {
         preProdValues.put("FILESTORE_V1_ZIP_ZIP_SIGNED_FILE_RESPONSE", "filesForTests/filestore/filestore_zip_file/preprod/response.json");
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/preprod/request.json");
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/preprod/response.json");
-        preProdValues.put("DELETE_SIGN_FILE", "File does not have a signature");
+        preProdValues.put("DELETE_SIGN_FILE", "File does not have given signature");
         preProdValues.put("DSSSIGN_API_V1_ADMIN_PROVIDER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_provider/request.json");
         preProdValues.put("MANAGEMENT_CRUD_CREATE_REQUEST", "filesForTests/management/management_crud_create/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/request/request.json");
@@ -1707,7 +1707,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/prod/response.json");
         prodValues.put("FILESTORE_V2_FOLDER_CREATE_REQUEST", "filesForTests/filestore/filestore_v2_folder_create/request/request.json");
         prodValues.put("FILESTORE_PATH", "/ИС АВТОТЕСТ (prod)/поменять на название папки английское название");
-        prodValues.put("DELETE_SIGN_FILE", "File does not have given signature");
+        prodValues.put("DELETE_SIGN_FILE", "File does not have a signature");
         prodValues.put("CATALOGS_ODOPM_PUBLISH_REQUEST", "filesForTests/catalogs/catalogs_odopm_puplish/request/request.json");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/request/request.json");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/response/response.json");
