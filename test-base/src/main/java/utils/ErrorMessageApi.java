@@ -93,6 +93,7 @@ public enum ErrorMessageApi {
     INVALID_DOCUMENT_TYPE_SHORT_CODE_PATCH("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
             " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE("Тип документа не поддерживается."),
+    INVALID_VALUE_NULL("java.lang.IllegalArgumentException: Invalid value 'NULL' for orders given! Has to be either 'desc' or 'asc' (case insensitive)."),
     INVALID_DOCUMET_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
             " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
 
