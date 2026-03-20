@@ -1253,11 +1253,12 @@ public class AccessTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2445")
     @AllureId("33628")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("prod")})
+            @Tag("platform"), @Tag("prod"), @Tag("defect")})
     @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с недостающими правами")
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с недостающими правами")
     void getLogEntriesOfDocumentVirtualEntityOfSpecificRequestTypeWithMissingPermissions() {
