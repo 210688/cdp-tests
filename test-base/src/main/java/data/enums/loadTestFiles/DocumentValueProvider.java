@@ -610,6 +610,8 @@ public class DocumentValueProvider {
         stageValues.put("ACCESS_DELETE_ID", "6b3bf77c-27a7-4fb5-9bf8-1cd8ab61107f");
         stageValues.put("CATALOGS_NOEMPTY_ID", "33ae833e-c0b0-45cd-860e-bcbde81939f5");
         stageValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/stage/response.json");
+        stageValues.put("MDM_USERS_ALL_RESPONSE", "filesForTests/mdm/mdm_users_all/stage/response.json");
+        stageValues.put("MDM_USERS_ALL_SNILS", "112-233-445 95");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1200,6 +1202,8 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_API_V1_NSI_NICK_NAME", "name");
         preProdValues.put("ACCESS_DELETE_ID", "923cd258-4ee5-4189-bad8-4d90d8086c83");
         preProdValues.put("CATALOGS_LOG_DOCS_ID", "1c225c88-5ae6-427f-9ddc-dc0617eac8e3");
+        preProdValues.put("MDM_USERS_ALL_RESPONSE", "filesForTests/mdm/mdm_users_all/preprod/response.json");
+        preProdValues.put("MDM_USERS_ALL_SNILS", "112-233-445 95");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1731,6 +1735,8 @@ public class DocumentValueProvider {
         prodValues.put("ACCESS_DELETE_ID", "c84cc4ce-44c4-432e-a0ae-927a9af2c224");
         prodValues.put("CATALOGS_LOG_DOCS_ID", "755eb74c-1fd9-4b00-b828-27edb6dcf8ca");
         prodValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/prod/response.json");
+        prodValues.put("MDM_USERS_ALL_RESPONSE", "filesForTests/mdm/mdm_users_all/prod/response.json");
+        prodValues.put("MDM_USERS_ALL_SNILS", "00000075637");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
