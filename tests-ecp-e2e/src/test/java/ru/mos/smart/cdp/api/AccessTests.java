@@ -1251,6 +1251,19 @@ public class AccessTests {
                 ("!", getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_BAD_REQUEST);
         AccessSteps.checkThatWeReceiveLogEntriesOfDocumentVirtualEntityOfCertainTypeRequestWithSpecialCharacter(errorMessage, ERROR_CALCULATING_SHORT_CODE.content);
     }
+
+    @Test
+    @AllureId("33628")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с недостающими правами")
+    void getLogEntriesOfDocumentVirtualEntityOfSpecificRequestTypeWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityOfSpecificRequestTypeWithMissingPermissions
+                ("REQUEST", getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_FORBIDDEN);
+    }
 }
 
 
