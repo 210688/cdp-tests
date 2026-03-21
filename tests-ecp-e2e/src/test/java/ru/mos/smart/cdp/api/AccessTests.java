@@ -1329,6 +1329,20 @@ public class AccessTests {
                 ("NULL", "NULL", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatWeReceiveLogEntriesForDocumentVirtualEntityWithTheSameIdentifierAndAllFieldsEmpty(errorMessage, INVALID_VALUE_NULL.content);
     }
+
+    @Test
+    @AllureId("33661")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности с тем же индетификатором с одним пустым полем \"docId\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с одним пустым полем \"docId\"")
+    void getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithOneEmptyDocIdField() {
+        ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithOneEmptyDocIdField
+                ("NULL", getDocumentValue("ACCESS_LOG_ID_DOC"), SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatWeReceiveLogEntriesForDocumentVirtualEntityWithTheSameIdentifierWithOneEmptyDocIdField(errorMessage, INVALID_VALUE_DOC_ID_NULL.content);
+    }
 }
 
 
