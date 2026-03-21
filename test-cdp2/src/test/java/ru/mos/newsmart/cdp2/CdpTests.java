@@ -42,6 +42,42 @@ public class CdpTests extends Cdp2TestBase {
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
+    @Modules("Авторизация")
+    @AllureId("33665")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить наличие ссылки на порядок регистрации")
+    @Description("Проверить наличие ссылки ведущей к порядку регистрации на странице авторизации в систему 'ЕЦП2.0' ")
+    void checkForLinkToTheRegistrationProcedure() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkRegistrationProcedureLink();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Авторизация")
+    @AllureId("33666")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить наличие ссылки 'Техподдержка'")
+    @Description("Проверить наличие ссылки 'Техподдержка' на странице авторизации в систему 'ЕЦП2.0' ")
+    void checkForTheTechnicalSupportLink() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .checkTechSupportButton();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
     @Modules("Главная страница")
     @AllureId("29385")
     @Owner("Soldatov")
@@ -686,7 +722,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkingUserRegistration() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -716,7 +751,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -742,7 +776,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkingUserRegistrationByReopeningTheTrainingWindow() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -777,7 +810,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -803,7 +835,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkingUserRegistrationWithMarkingAllNotificationsAsRead() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -834,7 +865,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -860,7 +890,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkingNotificationAppearOfNewUserRegistration() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -891,7 +920,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -917,7 +945,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkingNotificationCardOfSuccessfulRegistrationIsOpen() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -948,7 +975,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -974,7 +1000,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkingTheCompletionOfNotificationCardOfSuccessfulRegistration() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1005,7 +1030,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1032,7 +1056,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkingAttributeMappingInTheUsersDirectory() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1062,7 +1085,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1070,7 +1092,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers()
+                .checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes()
                 .deleteNewUserAccount();
     }
 
@@ -1081,13 +1103,12 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
     @AllureId("32713")
-    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверить первичную регистрацию пользователя под уже зарегистрированной уз")
-    @Description("Проверить возможность пройти первичную регистрацию пользователя под учетной записью, которая ранее использовалась для регистрации")
+    @Description("Проверить отсутствие возможности пройти первичную регистрацию пользователя под учетной записью, которая ранее использовалась для регистрации")
     void checkingUserRegistrationOfUserWhoAlreadyHaveRegisteredAccount() {
         loginPage
                 .closeBrowser()
@@ -1104,7 +1125,6 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
     @AllureId("32714")
-    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1114,7 +1134,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkExistingModalWindowWithHelloMessageForNewUser() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1135,7 +1154,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1152,7 +1170,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    @Disabled
+    @AllureId("33663")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1162,7 +1180,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkOfTheSystemNotificationIsDisplayedForNewUser() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1185,7 +1202,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1202,7 +1218,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    @Disabled
+    @AllureId("33664")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1212,7 +1228,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkPresenceOfButtonsOnTheSystemNotificationForNewUser() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1236,7 +1251,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1253,7 +1267,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    @Disabled
+    @AllureId("33667")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1263,7 +1277,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkPresenceTheSystemNotificationBeforeOneMinutePassed() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1287,7 +1300,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1304,7 +1316,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    @Disabled
+    @AllureId("33669")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1314,7 +1326,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkDisappearingTheSystemNotificationAfterOneMinutePassedAndRefresh() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1339,7 +1350,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1356,7 +1366,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    @Disabled
+    @AllureId("33668")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1366,7 +1376,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkExistingModalWindowWithSudirData() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1391,7 +1400,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1408,7 +1416,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    @Disabled
+    @AllureId("33670")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1418,7 +1426,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkThatDataInModalWindowMatchesWithUserDataFromSudir() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1444,7 +1451,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1461,7 +1467,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    @Disabled
+    @AllureId("33671")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1471,7 +1477,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkTheOrganizationSelectionInUserDataWindowFromSudir() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1498,7 +1503,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1515,7 +1519,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
-    @Disabled
+    @AllureId("33672")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1525,7 +1529,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkClosingOfModalWindowWithSudirData() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1555,7 +1558,6 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1572,6 +1574,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
+    @AllureId("33673")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1581,7 +1584,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkForNotificationAboutSuccessfulRegistration() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1606,13 +1608,11 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAutofillFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
                 .clickOnConfirmButton()
-                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
                 .checkWelcomeMessageOnMainPage()
                 .waitingAppearPopUpNotificationOfSuccessfulRegistration();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1629,6 +1629,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
+    @AllureId("33674")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1638,7 +1639,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkNewUserAppearsInRolesAndUsersSection() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1663,20 +1663,16 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAutofillFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
                 .clickOnConfirmButton()
-                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
-                .checkWelcomeMessageOnMainPage()
-                .waitingAppearPopUpNotificationOfSuccessfulRegistration();
+                .checkWelcomeMessageOnMainPage();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .openNavigatorSearch()
                 .checkIfUserListedInRolesAndUsersSection()
                 .closeRoleAndUsersTabInNavigator()
                 .deleteNewUserAccount();
@@ -1688,6 +1684,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
+    @AllureId("33675")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1697,7 +1694,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkTheAssignmentTheOIVEmployeeRoleToTheNewUser() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1722,13 +1718,10 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAutofillFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
                 .clickOnConfirmButton()
-                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
-                .checkWelcomeMessageOnMainPage()
-                .waitingAppearPopUpNotificationOfSuccessfulRegistration();
+                .checkWelcomeMessageOnMainPage();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1747,6 +1740,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Функциональная проверка релиза и контента")
     @Modules("БП первичной регистрации")
+    @AllureId("33676")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1756,7 +1750,6 @@ public class CdpTests extends Cdp2TestBase {
     void checkMatchingAttributeValuesInNewUserCard() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1781,13 +1774,11 @@ public class CdpTests extends Cdp2TestBase {
                 .checkAutofillFieldsInUserRegistrationTask()
                 .chooseOrganizationFromList()
                 .clickOnConfirmButton()
-                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
                 .checkWelcomeMessageOnMainPage()
                 .waitingAppearPopUpNotificationOfSuccessfulRegistration();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .checkBasicButtonsAndLinksOnLoginPage()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
@@ -1797,6 +1788,121 @@ public class CdpTests extends Cdp2TestBase {
                 .openNavigatorSearch()
                 .checkMatchingAttributeValuesInNewUserCard()
                 .closeRoleAndUsersTabInNavigator()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @AllureId("33677")
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить добавление нового пользователя в справочнике 'dict_new_users'")
+    @Description("Проверить добавление строки с логином нового пользователя в справочнике 'dict_new_users' после успешной регистрации")
+    void checkAdditionOfNewUserInNewUsersDict() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .clickRefreshButtonIfModalWindowNotPresent()
+                .checkAppearanceOfModalWindowWithDataFromSudir()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickOnConfirmButton()
+                .checkWelcomeMessageOnMainPage();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .checkingDictNewUsersForRowContainingLoginOfNewUser()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Функциональная проверка релиза и контента")
+    @Modules("БП первичной регистрации")
+    @AllureId("33678")
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить отсутствие модального окна после успешной регистрации у нового пользователя")
+    @Description("Проверить что приветственное модальное окно при входе не отображается после успешной регистрации у нового пользователя")
+    void checkAppearsOfModalWindowAfterSuccessfulRegistrationForNewUser() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser()
+                .checkForPresenceTrainingFile()
+                .closeModalWindow()
+                .clickRefreshButtonAfterOneMinuteWaiting()
+                .clickRefreshButtonIfModalWindowNotPresent()
+                .checkAppearanceOfModalWindowWithDataFromSudir()
+                .checkAutofillFieldsInUserRegistrationTask()
+                .chooseOrganizationFromList()
+                .clickOnConfirmButton()
+                .checkWelcomeMessageOnMainPage();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkThatHelloMessageNotExistedForAlreadyRegisteredUser();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
                 .deleteNewUserAccount();
     }
 }

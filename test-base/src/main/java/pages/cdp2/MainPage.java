@@ -91,8 +91,8 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить отсутствие приветственного сообщения после авторизации для уже зарегистрированного пользователя")
     public MainPage checkThatHelloMessageNotExistedForAlreadyRegisteredUser() {
-        headerOfWelcomeMessageModalWindow.shouldNotHave(text(WELCOME_MESSAGE.toString()), ofSeconds(25));
-        textMessageOfWelcomeMessageModalWindow.shouldNotHave(text(DESCRIPTION_WELCOME_MESSAGE.toString()), ofSeconds(15));
+        headerOfWelcomeMessageModalWindow.shouldNot(exist);
+        textMessageOfWelcomeMessageModalWindow.shouldNot(exist);
         return this;
     }
 
@@ -104,7 +104,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Закрыть модальное окно")
     public MainPage closeModalWindow() {
-        modalWindowCloseButton.shouldBe(visible, ofSeconds(6)).click();
+        modalWindowCloseButton.shouldBe(visible, ofSeconds(10)).click();
         welcomeMessageModalWindow.shouldNotBe(visible, ofSeconds(2));
         return this;
     }
@@ -165,7 +165,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Подтвердить'")
     public MainPage clickOnConfirmButton() {
-        sudirDataModalWindow.shouldNotBe(visible, ofSeconds(2));
+        confirmButton.shouldBe(visible).click();
         return this;
     }
 

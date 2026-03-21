@@ -82,17 +82,11 @@ public class LoginPage {
     }
 
     @Step("Проверка наличия ссылки 'Порядок регистрации' на странице авторизации")
-    public LoginPage checkRegistrationProcedureButton() {
+    public LoginPage checkRegistrationProcedureLink() {
         registrationProcedureButton.shouldHave(text("Порядок регистрации")).shouldBe(visible);
         return this;
     }
 
-    @Step("Проверка наличия наличия базовых кнопок и ссылок на странице авторизации")
-    public LoginPage checkBasicButtonsAndLinksOnLoginPage() {
-        checkTechSupportButton()
-                .checkRegistrationProcedureButton();
-        return this;
-    }
 
     @Step("Ввести логин")
     private void enterLogin(String login) {
