@@ -2044,6 +2044,34 @@ public class AccessSteps {
                         .isEqualTo(expectedErrorMessage);
             });
         }
+
+    public static Response getDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithSortDirectionDesc(String docId,
+                                                                                                           String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности с тем же индетификатором  с направлением сортировки \"DESC\"", () -> {
+            String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithSortDirectionAsc(String docId,
+                                                                                                        String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности с тем же индетификатором  с направлением сортировки \"ASC\"", () -> {
+            String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
