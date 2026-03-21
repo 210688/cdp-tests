@@ -2072,6 +2072,31 @@ public class AccessSteps {
             return response;
         });
     }
+
+    public static ErknmData getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithAllFieldsEmpty(String docId,
+                                                                                                       String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности с тем же индетификатором со всеми пустыми полями", () -> {
+            String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveLogEntriesForDocumentVirtualEntityWithTheSameIdentifierAndAllFieldsEmpty(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
