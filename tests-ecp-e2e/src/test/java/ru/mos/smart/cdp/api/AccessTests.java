@@ -1374,7 +1374,7 @@ public class AccessTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2454")
-    @AllureId("33723")
+    @AllureId("33724")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
