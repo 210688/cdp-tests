@@ -1399,6 +1399,19 @@ public class AccessTests {
                 getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.verifyThatWeReceiveLogEntriesOfTheDocumentVirtualEntityWithTheSameIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
+
+    @Test
+    @AllureId("33785")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности с одним пустым полем \"logId\"")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с одним пустым полем \"logId\"")
+    void getTheFullLogEntryInformationOfVirtualEntityDocumentWithOneEmptyLogIdField() {
+        ErknmData errorMessage = AccessSteps.getTheFullLogEntryInformationOfVirtualEntityDocumentWithOneEmptyLogIdField("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithOneEmptyLogIdField(errorMessage, ERROR_RETRIEVING_LOG_ENTRY.content);
+    }
 }
 
 
