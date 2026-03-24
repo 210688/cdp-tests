@@ -1357,6 +1357,20 @@ public class AccessTests {
                 getDocumentValue("ACCESS_LOG_ID_DOC"), "NULL", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatWeReceiveDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithOneEmptySortField(errorMessage, INVALID_VALUE_NULL.content);
     }
+
+    @Test
+    @AllureId("33723")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности с тем же индетификатором по docid из спецсимволов")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором по docid из спецсимволов")
+    void getLogEntriesOfDocumentVirtualEntityWithTheSameDocidIdentifierFromSpecialCharacters() {
+        Response response = AccessSteps.getLogEntriesOfDocumentVirtualEntityWithTheSameDocidIdentifierFromSpecialCharacters(
+                "!", "ASC", SC_OK);
+        AccessSteps.checkThatTheResponseContainsAnEmptyArray(response);
+    }
 }
 
 

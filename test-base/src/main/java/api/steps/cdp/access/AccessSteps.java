@@ -1961,7 +1961,7 @@ public class AccessSteps {
     }
 
     public static ErknmData getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithOneEmptyFieldAnyDocumentTypeCode(String anyDocumentTypeCode,
-                                                                                     String docId, String sort, int httpStatusCode) {
+                                                                                                                          String docId, String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"", () -> {
             String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
             Response response = givenServiceUser()
@@ -1986,7 +1986,7 @@ public class AccessSteps {
     }
 
     public static Response getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithOneEmptyFieldDocId(String anyDocumentTypeCode,
-                                                                                                                          String sort, int httpStatusCode) {
+                                                                                                           String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"docId\"", () -> {
             String url = String.format("%s%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), anyDocumentTypeCode, sort);
             Response response = givenServiceUser()
@@ -2021,7 +2021,7 @@ public class AccessSteps {
     }
 
     public static ErknmData getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithOneEmptyFieldSort(String anyDocumentTypeCode,
-                                                                                                                          String docId, String sort, int httpStatusCode) {
+                                                                                                           String docId, String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"sort\"", () -> {
             String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, anyDocumentTypeCode, sort);
             Response response = givenServiceUser()
@@ -2035,18 +2035,18 @@ public class AccessSteps {
     }
 
     public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithOneEmptySortField(ErknmData errorMessage, String expectedErrorUserMessage) {
-            step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"sort\"" + expectedErrorUserMessage, () -> {
-                List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
-                String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
-                String expectedErrorMessage = expectedErrorUserMessage.trim();
-                assertThat(actualErrorMessage)
-                        .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
-                        .isEqualTo(expectedErrorMessage);
-            });
-        }
+        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"sort\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 
     public static Response getDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithSortDirectionDesc(String docId,
-                                                                                                           String sort, int httpStatusCode) {
+                                                                                                        String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности с тем же индетификатором  с направлением сортировки \"DESC\"", () -> {
             String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
             Response response = givenServiceUser()
@@ -2060,7 +2060,7 @@ public class AccessSteps {
     }
 
     public static Response getDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithSortDirectionAsc(String docId,
-                                                                                                        String sort, int httpStatusCode) {
+                                                                                                       String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности с тем же индетификатором  с направлением сортировки \"ASC\"", () -> {
             String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
             Response response = givenServiceUser()
@@ -2074,7 +2074,7 @@ public class AccessSteps {
     }
 
     public static ErknmData getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithAllFieldsEmpty(String docId,
-                                                                                                       String sort, int httpStatusCode) {
+                                                                                                        String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности с тем же индетификатором со всеми пустыми полями", () -> {
             String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
             Response response = givenServiceUser()
@@ -2099,7 +2099,7 @@ public class AccessSteps {
     }
 
     public static Response getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithOneEmptyDocIdField(String docId,
-                                                                                                        String sort, int httpStatusCode) {
+                                                                                                           String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности с тем же индетификатором с одним пустым полем \"docId\"", () -> {
             String url = String.format("%s%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), "allTypes", sort);
             Response response = givenServiceUser()
@@ -2132,8 +2132,9 @@ public class AccessSteps {
             assertThat(response.header("Content-Language")).isEqualTo("en");
         });
     }
+
     public static ErknmData getDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithOneEmptySortField(String docId,
-                                                                                                           String sort, int httpStatusCode) {
+                                                                                                         String sort, int httpStatusCode) {
         return step("Получить записи лога документа/виртуальной сущности с тем же индетификатором с одним пустым полем \"sort\"", () -> {
             String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
             Response response = givenServiceUser()
@@ -2154,6 +2155,31 @@ public class AccessSteps {
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static Response getLogEntriesOfDocumentVirtualEntityWithTheSameDocidIdentifierFromSpecialCharacters(String docId,
+                                                                                                               String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности с тем же индетификатором по docid из спецсимволов", () -> {
+            String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatTheResponseContainsAnEmptyArray(Response response) {
+        step("Проверить, что в ответе на запрос приходит пустой список", () -> {
+            // Парсим тело ответа как List<Object> (поскольку ответ — [ ])
+            List<?> responseBody = response.as(List.class);
+            // Проверяем, что ответ не null и пустой
+            assertThat(responseBody)
+                    .isNotNull()
+                    .isEmpty();
         });
     }
 }
