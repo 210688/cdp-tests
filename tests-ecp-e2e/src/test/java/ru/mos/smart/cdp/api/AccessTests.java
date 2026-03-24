@@ -1371,6 +1371,20 @@ public class AccessTests {
                 "!", "ASC", SC_OK);
         AccessSteps.checkThatTheResponseContainsAnEmptyArray(response);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2454")
+    @AllureId("33723")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod"), @Tag("defect")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности с тем же индетификатором с недостающими правами")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с недостающими правами")
+    void getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions(
+                getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_FORBIDDEN);
+    }
 }
 
 

@@ -2182,6 +2182,20 @@ public class AccessSteps {
                     .isEmpty();
         });
     }
+
+    public static ErknmData getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions(String docId,
+                                                                                                               String sort, int httpStatusCode) {
+        return step("Получить записи лога документа/виртуальной сущности с тем же индетификатором с недостающими правами", () -> {
+            String url = String.format("%s%s/%s/%s/", ACCESS_LOG_DOC_ID.getUrl(), docId, "allTypes", sort);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 
