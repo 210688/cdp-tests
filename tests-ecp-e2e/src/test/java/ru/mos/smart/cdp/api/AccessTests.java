@@ -1385,6 +1385,20 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions(
                 getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_FORBIDDEN);
     }
+
+    @Test
+    @AllureId("33725")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности с тем же индетификатором с методом POST")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с методом POST")
+    void getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierUsingThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierUsingThePostMethod(
+                getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveLogEntriesOfTheDocumentVirtualEntityWithTheSameIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
 }
 
 
