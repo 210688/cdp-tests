@@ -1423,7 +1423,7 @@ public class AccessTests {
     @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности из спецсимволов")
     void getFullLogEntryInformationOfVirtualEntityDocumentFromSpecialCharacters() {
         ErknmData errorMessage = AccessSteps.getFullLogEntryInformationOfVirtualEntityDocumentFromSpecialCharacters("!", SC_NOT_FOUND);
-
+        AccessSteps.verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentFromSpecialCharacters(errorMessage, ERROR_RETRIEVING_LOG_ENTRY.content);
     }
  }
 
