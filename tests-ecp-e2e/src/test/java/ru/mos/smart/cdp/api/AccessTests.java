@@ -1412,7 +1412,20 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.getTheFullLogEntryInformationOfVirtualEntityDocumentWithOneEmptyLogIdField("NULL", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithOneEmptyLogIdField(errorMessage, ERROR_RETRIEVING_LOG_ENTRY.content);
     }
-}
+
+    @Test
+    @AllureId("33786")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности из спецсимволов")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности из спецсимволов")
+    void getFullLogEntryInformationOfVirtualEntityDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.getFullLogEntryInformationOfVirtualEntityDocumentFromSpecialCharacters("!", SC_NOT_FOUND);
+
+    }
+ }
 
 
 

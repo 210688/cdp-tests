@@ -2245,6 +2245,20 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getFullLogEntryInformationOfVirtualEntityDocumentFromSpecialCharacters(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа виртуальной сущности из спецсимволов", () -> {
+            String url = String.format("%s%s/", ACCESS_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 
