@@ -1438,6 +1438,19 @@ public class AccessTests {
     void getFullLogEntryInformationForVirtualEntityDocumentWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.getFullLogEntryInformationForVirtualEntityDocumentWithMissingPermissions(getDocumentValue("ACCESS_LOG_ID"), SC_FORBIDDEN);
     }
+
+    @Test
+    @AllureId("33787")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности с методом POST")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с методом POST")
+    void getFullLogEntryInformationOfVirtualEntityDocumentWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getFullLogEntryInformationOfVirtualEntityDocumentWithThePostMethod(getDocumentValue("ACCESS_LOG_ID"), SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
  }
 
 
