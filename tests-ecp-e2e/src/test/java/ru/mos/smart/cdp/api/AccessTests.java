@@ -1425,6 +1425,19 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.getFullLogEntryInformationOfVirtualEntityDocumentFromSpecialCharacters("!", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentFromSpecialCharacters(errorMessage, ERROR_RETRIEVING_LOG_ENTRY.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2457")
+    @AllureId("33787")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности с недостающими правами")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с недостающими правами")
+    void getFullLogEntryInformationForVirtualEntityDocumentWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.getFullLogEntryInformationForVirtualEntityDocumentWithMissingPermissions(getDocumentValue("ACCESS_LOG_ID"), SC_FORBIDDEN);
+    }
  }
 
 
