@@ -1418,6 +1418,62 @@ public class AccessTests {
                 ("NULL", "ASC", SC_NOT_FOUND);
         AccessSteps.checkThatWeReceiveLogEntriesForDocumentVirtualEntityWithTheSameIdentifierWithOneEmptyDocIdField(response);
     }
+
+    @Test
+    @AllureId("33722")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности с тем же индетификатором с одним пустым полем \"sort\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с одним пустым полем \"sort\"")
+    void getDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithOneEmptySortField() {
+        ErknmData errorMessage = AccessSteps.getDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithOneEmptySortField(
+                getDocumentValue("ACCESS_LOG_ID_DOC"), "NULL", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatWeReceiveDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithOneEmptySortField(errorMessage, INVALID_VALUE_NULL.content);
+    }
+
+    @Test
+    @AllureId("33723")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности с тем же индетификатором по docid из спецсимволов")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором по docid из спецсимволов")
+    void getLogEntriesOfDocumentVirtualEntityWithTheSameDocidIdentifierFromSpecialCharacters() {
+        Response response = AccessSteps.getLogEntriesOfDocumentVirtualEntityWithTheSameDocidIdentifierFromSpecialCharacters(
+                "!", "ASC", SC_OK);
+        AccessSteps.checkThatTheResponseContainsAnEmptyArray(response);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2454")
+    @AllureId("33724")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod"), @Tag("defect")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности с тем же индетификатором с недостающими правами")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с недостающими правами")
+    void getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions(
+                getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("33725")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности с тем же индетификатором с методом POST")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с методом POST")
+    void getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierUsingThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierUsingThePostMethod(
+                getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveLogEntriesOfTheDocumentVirtualEntityWithTheSameIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
 }
 
 
