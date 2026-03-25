@@ -1354,6 +1354,70 @@ public class AccessTests {
                 ("REQUEST", getDocumentValue("ACCESS_LOG_ID_DOC"), "NULL", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithOneEmptySortField(errorMessage, INVALID_VALUE_NULL.content);
     }
+
+    @Test
+    @AllureId("33660")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности с тем же индетификатором  с направлением сортировки \"DESC\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором  с направлением сортировки \"DESC\"")
+    void getDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithSortDirectionDesc() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_LOG_DOC_ID_RESPONSE"));
+        Response response = AccessSteps.getDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithSortDirectionDesc(getDocumentValue("ACCESS_LOG_ID_DOC"), "DESC", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором  с направлением сортировки \"DESC\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("ACCESS_LOG_ID"));
+    }
+
+    @Test
+    @AllureId("33002")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности с тем же индетификатором  с направлением сортировки \"ASC\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором  с направлением сортировки \"ASC\"")
+    void getDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithSortDirectionAsc() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_LOG_DOC_ID_RESPONSE"));
+        Response response = AccessSteps.getDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithSortDirectionAsc(getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором  с направлением сортировки \"ASC\"",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("ACCESS_LOG_ID"));
+    }
+
+    @Test
+    @AllureId("33661")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности с тем же индетификатором со всеми пустыми полями")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором со всеми пустыми полями")
+    void getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithAllFieldsEmpty() {
+        ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithAllFieldsEmpty
+                ("NULL", "NULL", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatWeReceiveLogEntriesForDocumentVirtualEntityWithTheSameIdentifierAndAllFieldsEmpty(errorMessage, INVALID_VALUE_NULL.content);
+    }
+
+    @Test
+    @AllureId("33662")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности с тем же индетификатором с одним пустым полем \"docId\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с одним пустым полем \"docId\"")
+    void getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithOneEmptyDocIdField() {
+        Response response = AccessSteps.getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithOneEmptyDocIdField
+                ("NULL", "ASC", SC_NOT_FOUND);
+        AccessSteps.checkThatWeReceiveLogEntriesForDocumentVirtualEntityWithTheSameIdentifierWithOneEmptyDocIdField(response);
+    }
 }
 
 
