@@ -1148,7 +1148,7 @@ public class AccessTests {
             @Tag("platform"), @Tag("prod")})
     @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" на неподдерживаемый документ")
     @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" на неподдерживаемый документ")
-            void updateDocumentOfGivenTypeFullViaPutRequestToAnUnsupportedDocument() {
+    void updateDocumentOfGivenTypeFullViaPutRequestToAnUnsupportedDocument() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeFullViaPutRequestToAnUnsupportedDocument
                 ("REQ", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_NOT_FOUND);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestToAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
@@ -1176,7 +1176,7 @@ public class AccessTests {
             @Tag("platform"), @Tag("prod")})
     @DisplayName("Обновить документ заданного типа (полное) через PUT \"REQUEST\" с методом GET")
     @Description("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с методом GET")
-            void updateDocumentOfGivenTypeFullViaPutRequestWithTheGetMethod() {
+    void updateDocumentOfGivenTypeFullViaPutRequestWithTheGetMethod() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeFullViaPutRequestWithTheGetMethod
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_UPDATE_ID"), SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
@@ -1239,11 +1239,39 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33526")
+    @AllureId("33628")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с спецсимволом")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с спецсимволом")
+    void getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithSpecialCharacter() {
+        ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithSpecialCharacter
+                ("!", getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_BAD_REQUEST);
+        AccessSteps.checkThatWeReceiveLogEntriesOfDocumentVirtualEntityOfCertainTypeRequestWithSpecialCharacter(errorMessage, ERROR_CALCULATING_SHORT_CODE.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2445")
+    @AllureId("33629")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod"), @Tag("defect")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с недостающими правами")
+    void getLogEntriesOfDocumentVirtualEntityOfSpecificRequestTypeWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityOfSpecificRequestTypeWithMissingPermissions
+                ("REQUEST", getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("33526")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod"), @Tag("defect")})
     @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
     void getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() {
@@ -1253,11 +1281,25 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33527")
+    @AllureId("33630")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" на неподдерживаемый документ")
+    void getLogEntriesOfDocumentVirtualEntityOfSpecificRequestTypeForAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityOfSpecificRequestTypeForAnUnsupportedDocument
+                ("REQ", getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_NOT_FOUND);
+        AccessSteps.checkThatWeReceiveLogEntriesOfDocumentVirtualEntityOfCertainTypeRequestTypeForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
+    }
+
+    @Test
+    @AllureId("33527")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod"), @Tag("defect")})
     @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"docId\"")
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"docId\"")
     void getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithOneEmptyFieldDocId() {
@@ -1267,10 +1309,43 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33528")
+    @AllureId("33631")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с методом POST")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с методом POST")
+    void getLogRecordsOfDocumentVirtualEntityOfSpecificRequestTypeWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getLogRecordsOfDocumentVirtualEntityOfSpecificRequestTypeWithThePostMethod
+                ("REQUEST", getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatWeReceiveLogEntriesOfDocumentVirtualEntityOfCertainTypeRequestTypeWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("33632")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с направлением сортировки \"DESC\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с направлением сортировки \"DESC\"")
+    void getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithSortDirectionDesc() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_LOG_DOC_ID_RESPONSE"));
+        Response response = AccessSteps.getLogEntriesOfDocumentVirtualEntityOfSpecificTypeRequestWithSortDirectionDesc
+                ("REQUEST", getDocumentValue("ACCESS_LOG_ID_DOC"), "DESC", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в access",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("ACCESS_LOG_ID"));
+    }
+
+    @Test
+    @AllureId("33528")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform"), @Tag("prod")})
     @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"sort\"")
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"sort\"")
