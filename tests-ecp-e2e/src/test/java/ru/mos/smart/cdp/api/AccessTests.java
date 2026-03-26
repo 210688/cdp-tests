@@ -1516,6 +1516,34 @@ public class AccessTests {
                 "!", SC_BAD_REQUEST);
         AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithFromSpecialCharacters(errorMessage, INCCORECT_SHORT_CODE_FOR_DOCUMENT_TYPE_RECEIVED.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2462")
+    @AllureId("33847")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod"), @Tag("defect")})
+    @DisplayName("Получить количество документов заданного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\" с недостающими правами")
+    void getTheNumberOfDocumentsOfTheSpecifiedRequestTypeWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedRequestTypeWithMissingPermissions(
+                "REQUEST", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("33848")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить количество документов заданного типа \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\" на неподдерживаемый документ")
+    void getTheNumberOfDocumentsOfTheSpecifiedRequestTypeForAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedRequestTypeForAnUnsupportedDocument(
+                "REQ", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequestForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT.content);
+    }
 }
 
 

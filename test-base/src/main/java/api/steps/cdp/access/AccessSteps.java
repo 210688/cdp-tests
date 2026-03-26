@@ -2395,6 +2395,43 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getTheNumberOfDocumentsOfTheSpecifiedRequestTypeWithMissingPermissions(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"REQUEST\" с недостающими правами", () -> {
+            String url = String.format("%s%s/", ACCESS_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static ErknmData getTheNumberOfDocumentsOfTheSpecifiedRequestTypeForAnUnsupportedDocument(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"REQUEST\" на неподдерживаемый документ", () -> {
+            String url = String.format("%s%s/", ACCESS_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequestForAnUnsupportedDocument(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
