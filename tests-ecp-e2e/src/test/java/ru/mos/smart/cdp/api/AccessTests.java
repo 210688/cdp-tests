@@ -1502,6 +1502,20 @@ public class AccessTests {
                 "NULL", SC_NOT_FOUND);
         AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT.content);
     }
+
+    @Test
+    @AllureId("33846")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить количество документов заданного типа \"REQUEST\" из спецсимволов")
+    @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\" из спецсимволов")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithFromSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithFromSpecialCharacters(
+                "!", SC_BAD_REQUEST);
+        AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithFromSpecialCharacters(errorMessage, INCCORECT_SHORT_CODE_FOR_DOCUMENT_TYPE_RECEIVED.content);
+    }
 }
 
 
