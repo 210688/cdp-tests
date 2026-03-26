@@ -2432,6 +2432,30 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithThePostMethod(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"REQUEST\" с методом POST", () -> {
+            String url = String.format("%s%s/", ACCESS_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithThePostMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" с методом POST" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
