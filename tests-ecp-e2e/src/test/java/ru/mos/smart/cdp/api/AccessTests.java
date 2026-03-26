@@ -1474,6 +1474,20 @@ public class AccessTests {
                 getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.verifyThatWeReceiveLogEntriesOfTheDocumentVirtualEntityWithTheSameIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
+
+    @Test
+    @AllureId("33844")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить количество документов заданного типа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\" с двумя типами документа")
+    void getTheNumberOfDocumentsOfTheGivenTypeRequestWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheGivenTypeRequestWithTwoDocumentTypes(
+        "REQUEST", "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithTwoDocumentTypes(errorMessage, GETTING_NUMBER_OF_DOCUMENTS.content);
+    }
 }
 
 
