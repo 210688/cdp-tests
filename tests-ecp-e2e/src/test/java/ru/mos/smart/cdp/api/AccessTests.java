@@ -1600,6 +1600,20 @@ public class AccessTests {
                 "NULL", SC_NOT_FOUND);
         AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
     }
+
+    @Test
+    @AllureId("33854")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов с одним пустым полем \"ids\"")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с одним пустым полем \"ids\"")
+    void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithOneEmptyIdsField() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithOneEmptyIdsField(
+                "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByArrayOfIdentifiersWithOneEmptyIdsField(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
 }
 
 
