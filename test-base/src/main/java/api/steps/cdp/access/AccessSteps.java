@@ -2324,6 +2324,91 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getTheFullLogEntryInformationOfVirtualEntityDocumentWithOneEmptyLogIdField(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа виртуальной сущности с одним пустым полем \"logId\"", () -> {
+            String url = String.format("%s%s/", ACCESS_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithOneEmptyLogIdField(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с одним пустым полем \"logId\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getFullLogEntryInformationOfVirtualEntityDocumentFromSpecialCharacters(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа виртуальной сущности из спецсимволов", () -> {
+            String url = String.format("%s%s/", ACCESS_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем полную информацию записи лога документа виртуальной сущности из спецсимволов" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getFullLogEntryInformationForVirtualEntityDocumentWithMissingPermissions(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа виртуальной сущности с недостающими правами", () -> {
+            String url = String.format("%s%s/", ACCESS_LOG_ROW.getUrl(), logId);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static ErknmData getFullLogEntryInformationOfVirtualEntityDocumentWithThePostMethod(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа виртуальной сущности с методом POST", () -> {
+            String url = String.format("%s%s/", ACCESS_LOG_ROW.getUrl(), logId);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithThePostMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с методом POST" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
