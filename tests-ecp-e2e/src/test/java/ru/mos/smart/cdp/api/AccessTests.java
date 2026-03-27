@@ -1558,6 +1558,20 @@ public class AccessTests {
                 "REQUEST", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
+
+    @Test
+    @AllureId("33851")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов с двумя типами документа")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с двумя типами документа")
+    void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithTwoDocumentTypes(
+                "REQUEST", "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithTwoDocumentTypes(errorMessage, IDEENTIFIERS_INVALID_REQUEST.content);
+    }
 }
 
 

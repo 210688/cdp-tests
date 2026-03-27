@@ -97,6 +97,7 @@ public enum ErrorMessageApi {
     INVALID_VALUE_DOC_ID_NULL("java.lang.IllegalArgumentException: Invalid value '99ad0734-1682-4772-9bfb-06feb8ec3281' for orders given! Has to be either 'desc' or 'asc' (case insensitive)."),
     INVALID_DOCUMET_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
             " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
+    IDEENTIFIERS_INVALID_REQUEST("Получение документов заданного типа по массиву идентификаторов: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     ERROR_UPDATING_DOCUMENT("Ошибка обновления документа Заявка на предоставление прав доступа."),
     GETTING_NUMBER_OF_DOCUMENTS("Получение количества документов заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT("Получение количества документов заданного типа: ресурс не найден, Тип документа не поддерживается."),
