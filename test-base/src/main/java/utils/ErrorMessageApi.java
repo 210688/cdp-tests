@@ -106,6 +106,7 @@ public enum ErrorMessageApi {
     ERROR_UPDATING_DOCUMENT("Ошибка обновления документа Заявка на предоставление прав доступа."),
     GETTING_NUMBER_OF_DOCUMENTS("Получение количества документов заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT("Получение количества документов заданного типа: ресурс не найден, Тип документа не поддерживается."),
+    RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE("Получение документов заданного типа по массиву идентификаторов: ресурс не найден, Тип документа не поддерживается."),
     INCCORECT_SHORT_CODE_FOR_DOCUMENT_TYPE_RECEIVED("Получение количества документов заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
 
     REQUEST_METHOD_POST("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported"),
