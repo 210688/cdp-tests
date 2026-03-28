@@ -1542,11 +1542,12 @@ public class AccessTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2475")
     @AllureId("33866")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов с недостающими правами")
     @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с недостающими правами")
     void getDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithMissingRights() {
