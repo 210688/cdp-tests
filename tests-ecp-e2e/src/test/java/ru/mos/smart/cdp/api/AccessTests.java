@@ -1568,6 +1568,20 @@ public class AccessTests {
                 "REQ", SC_NOT_FOUND);
         AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY.content);
     }
+
+    @Test
+    @AllureId("33869")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов с методом GET")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с методом GET")
+    void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithTheGetMethod() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithTheGetMethod(
+                "REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
  }
 
 
