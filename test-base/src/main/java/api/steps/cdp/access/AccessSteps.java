@@ -2409,6 +2409,23 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersContainingSpecialCharacters(String anyDocumentTypeCode, int
+            httpStatusCode) {
+        return step("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов из спецсимволов", () -> {
+            String url = String.format("%s%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FETCH_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 

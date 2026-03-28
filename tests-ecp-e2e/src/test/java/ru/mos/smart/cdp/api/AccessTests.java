@@ -1536,6 +1536,8 @@ public class AccessTests {
     @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов из спецсимволов")
     @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов из спецсимволов")
     void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersContainingSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersContainingSpecialCharacters(
+                "!", SC_BAD_REQUEST);
 
     }
  }
