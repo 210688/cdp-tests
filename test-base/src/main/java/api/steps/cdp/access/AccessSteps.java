@@ -2437,6 +2437,22 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithMissingRights(String anyDocumentTypeCode, int
+            httpStatusCode) {
+        return step("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов с недостающими правами", () -> {
+            String url = String.format("%s%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FETCH_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 

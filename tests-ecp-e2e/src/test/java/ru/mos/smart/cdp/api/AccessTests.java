@@ -1540,6 +1540,19 @@ public class AccessTests {
                 "!", SC_BAD_REQUEST);
         AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersContainingSpecialCharacters(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
     }
+
+    @Test
+    @AllureId("33866")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов с недостающими правами")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с недостающими правами")
+    void getDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithMissingRights() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithMissingRights(
+                "REQUEST", SC_FORBIDDEN);
+    }
  }
 
 
