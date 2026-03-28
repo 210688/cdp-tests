@@ -1485,7 +1485,7 @@ public class AccessTests {
     @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\" с двумя типами документа")
     void getTheNumberOfDocumentsOfTheGivenTypeRequestWithTwoDocumentTypes() {
         ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheGivenTypeRequestWithTwoDocumentTypes(
-        "REQUEST", "REQUEST", SC_BAD_REQUEST);
+                "REQUEST", "REQUEST", SC_BAD_REQUEST);
         AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithTwoDocumentTypes(errorMessage, GETTING_NUMBER_OF_DOCUMENTS.content);
     }
 
@@ -1557,6 +1557,57 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithThePostMethod(
                 "REQUEST", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+    @Test
+    @AllureId("33785")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности с одним пустым полем \"logId\"")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с одним пустым полем \"logId\"")
+    void getTheFullLogEntryInformationOfVirtualEntityDocumentWithOneEmptyLogIdField() {
+        ErknmData errorMessage = AccessSteps.getTheFullLogEntryInformationOfVirtualEntityDocumentWithOneEmptyLogIdField("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithOneEmptyLogIdField(errorMessage, ERROR_RETRIEVING_LOG_ENTRY.content);
+    }
+
+    @Test
+    @AllureId("33786")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности из спецсимволов")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности из спецсимволов")
+    void getFullLogEntryInformationOfVirtualEntityDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.getFullLogEntryInformationOfVirtualEntityDocumentFromSpecialCharacters("!", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentFromSpecialCharacters(errorMessage, ERROR_RETRIEVING_LOG_ENTRY.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2457")
+    @AllureId("33787")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности с недостающими правами")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с недостающими правами")
+    void getFullLogEntryInformationForVirtualEntityDocumentWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.getFullLogEntryInformationForVirtualEntityDocumentWithMissingPermissions(getDocumentValue("ACCESS_LOG_ID"), SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("33788")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа виртуальной сущности с методом POST")
+    @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с методом POST")
+    void getFullLogEntryInformationOfVirtualEntityDocumentWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getFullLogEntryInformationOfVirtualEntityDocumentWithThePostMethod(getDocumentValue("ACCESS_LOG_ID"), SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
 }
 
