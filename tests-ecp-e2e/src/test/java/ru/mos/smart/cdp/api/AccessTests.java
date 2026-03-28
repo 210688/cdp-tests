@@ -1554,6 +1554,20 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithMissingRights(
                 "REQUEST", SC_FORBIDDEN);
     }
+
+    @Test
+    @AllureId("33868")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов на неподдерживаемый документ")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов на неподдерживаемый документ")
+    void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersForAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersForAnUnsupportedDocument(
+                "REQ", SC_NOT_FOUND);
+        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY.content);
+    }
  }
 
 
