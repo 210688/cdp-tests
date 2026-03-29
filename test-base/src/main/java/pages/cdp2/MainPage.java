@@ -3,8 +3,11 @@ package pages.cdp2;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
+import io.restassured.response.Response;
+import utils.FileDownloadManager;
 import utils.testBase.Cdp2TestBaseForPages;
 
+import java.io.IOException;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -17,8 +20,17 @@ import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.*;
+import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
+import static java.time.Duration.of;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.fail;
+import static steps.ConstructorFormSteps.getDownloadFileById;
+import static steps.ConstructorFormSteps.getDownloadPdf;
+import static utils.PdfComparison.pdfCompare;
 
 public class MainPage extends Cdp2TestBaseForPages {
 
@@ -28,6 +40,7 @@ public class MainPage extends Cdp2TestBaseForPages {
             headerOfWelcomeMessageModalWindow = $("div.modal-content h1.bs-text-ex__h1"),
             textMessageOfWelcomeMessageModalWindow = $("div.modal-content label.bs-text-ex__descr"),
             sudirDataModalWindow = $("div.modal-dynamic-form"),
+            fieldIsRequiredNotification = $("div.invalid-feedback"),
             sudirPostLinkDataModalWindow = $("div.modal-dynamic-form h4.bs-text-ex__h4 a"),
             modalWindowCloseButton = $("formly-field.btnClose-modal"),
             welcomeUserMessage = $("formly-field.surname"),
@@ -45,6 +58,11 @@ public class MainPage extends Cdp2TestBaseForPages {
             searchOrganizationFullNameList = $("input.selector-parameters__search"),
             chooseOrganizationFullName = $("div[title='ООО \"Кронверк Лаб\"']"),
             uploadFileName = $("div.trv-file-upload__file-name"),
+            previewTrainingFileButton = $("span[title='Предварительный просмотр']"),
+            loadingIndicator = $("div.loading-indicator"),
+            downloadFileButton = $("span[title='Скачать']"),
+            expandButton = $("button[title='Развернуть/свернуть']"),
+            pdfViewer = $("pdf-viewer.pdf-viewer"),
             confirmButton = $("button.btn-type-main"),
             seeAllNotificationButton = $(byText("Посмотреть все")),
             markAllButton = $(byText("Отметить все")),
@@ -63,6 +81,8 @@ public class MainPage extends Cdp2TestBaseForPages {
     private static final ElementsCollection
             mainPageBlocks = $$("h3.bs-text-ex__h3"),
             notificationList = $$("p.no-br");
+
+    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
 
     @Step("Вернуться на главную страницу")
     public MainPage backToMainPage() {
@@ -99,6 +119,34 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Проверить наличие файла с обучением ЕЦП ГД в приветственном модальном окне")
     public MainPage checkForPresenceTrainingFile() {
         uploadFileName.shouldHave(text(TRAINING_FILE_NAME.toString()));
+        return this;
+    }
+
+    @Step("Открыть предпросмотр обучающего файла")
+    public MainPage openPreviewOfTrainingFile() {
+        previewTrainingFileButton.shouldBe(visible).click();
+        loadingIndicator.shouldNotBe(visible,ofSeconds(20));
+        expandButton.click();
+        sleep(4000);
+        assertDoesNotThrow(() -> pdfCompare(pdfViewer,"pdf_training_screenshot"),
+        "Ошибка при сравнении скриншотов");
+        return this;
+    }
+
+    @Step("Скачать обучающий PDF файл")
+    public MainPage downloadTheTrainingPDFFile() {
+        downloadPDFFile(TRAINING_FILE_NAME.toString(), String.valueOf(TRAINING_PDF_FILE_ID),30, String.valueOf(TRAINING_FILE_HEADER));
+        return this;
+    }
+
+    @Step("Скачать PDF файл")
+    public MainPage downloadPDFFile(String fileName, String fileID, int pageCount, String headerOfContent) {
+        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, fileName);
+        Response response = getDownloadFileById(fileID,200);
+        downloadManager.downloadAndValidateFile(response);
+        downloadManager.checkPdfPageCount(fileName, pageCount);
+        downloadManager.checkPdfFileContentOnPage(fileName, 1, headerOfContent);
+        clearTempDirectory(TEMP_PATH);
         return this;
     }
 
@@ -172,6 +220,12 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Проверить что модальное окно с данными из судир не отображается")
     public MainPage checkThatModalWindowWithDataFromSudirIsNotDisplayed() {
         sudirDataModalWindow.shouldNotBe(visible, ofSeconds(2));
+        return this;
+    }
+
+    @Step("Проверить оповещение о необходимости заполнения поля организации")
+    public MainPage checkThatNotificationAboutNeedToFillOrganizationField() {
+        fieldIsRequiredNotification.shouldBe(visible, ofSeconds(2));
         return this;
     }
 
