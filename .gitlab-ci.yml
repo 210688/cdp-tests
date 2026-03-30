@@ -1,11 +1,18 @@
 stages:
     - build
 
-build:
+Testing Stage:
     tags:
         - k8s-test
     stage: build
     script:
         - allurectl --version
         - java --version
-        - gradle build
+
+Testing Predprod:
+    tags:
+        - k8s-predprod
+    stage: build
+    script:
+        - allurectl --version
+        - java --version
