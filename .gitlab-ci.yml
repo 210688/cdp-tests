@@ -6,5 +6,6 @@ build:
         - k8s-test
     stage: build
     script:
+        - allurectl --version
         - java --version
         - gradle build
