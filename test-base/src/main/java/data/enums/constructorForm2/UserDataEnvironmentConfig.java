@@ -1,4 +1,4 @@
-package data.enums;
+package data.enums.constructorForm2;
 
 import java.util.List;
 
@@ -7,12 +7,12 @@ import static helpers.EnvironmentHelper.isPreprodCdpV2;
 public enum UserDataEnvironmentConfig {
 
     USER_DATA_PREPROD_CDP_2_0(
-            "ecp_autotests",
-            "test@krlb.ru",
-            "ecp_autotests",
-            "Пользователь",
-            "Автотест",
-            List.of("Эксплуатирующая организация (ЭО)")
+            "check_user_from_autotest",
+            "testuser@test.ru",
+            "Иванов Иван",
+            "Иванов",
+            "Иван",
+            List.of("NEW_USER")
     ),
     USER_DATA_PROD_CDP_2_0(
             "cdp_autotest",

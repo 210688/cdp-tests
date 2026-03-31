@@ -18,6 +18,7 @@ import java.util.List;
 
 import static api.steps.constructorForm2.DictionarySteps.addElement;
 import static api.steps.constructorForm2.ObjectApi.createObject;
+import static api.steps.constructorForm2.ObjectSteps.deleteObjectAndVerify;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.INDICATOR;
@@ -46,16 +47,25 @@ public class IndicatorConstructorFormTests {
         SuccessObjectDto successObjectDto = createObject(INDICATOR);
         int indicatorId = successObjectDto.getId();
 
-        FormSetupResult mainDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
-        int mainDictionaryId = mainDictionary.getDictionaryId();
-        addElement(mainDictionaryId, mainDictionary.getDictionaryModel(), 200);
+        try {
+            FormSetupResult mainDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+            int mainDictionaryId = mainDictionary.getDictionaryId();
+            addElement(mainDictionaryId, mainDictionary.getDictionaryModel(), 200);
 
-        FormSetupResult linkedDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
-        int linkedDictionaryId = linkedDictionary.getDictionaryId();
-        addElement(linkedDictionaryId, linkedDictionary.getDictionaryModel(), 200);
+            FormSetupResult linkedDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+            int linkedDictionaryId = linkedDictionary.getDictionaryId();
+            addElement(linkedDictionaryId, linkedDictionary.getDictionaryModel(), 200);
 
-        Response response = createObjectIndicator(valueOf(indicatorId), valueOf(mainDictionaryId), valueOf(linkedDictionaryId), 200);
-        verifyVirtualTableAndIndicatorDictionaries(response, 7, 6, 1);
+            Response response = createObjectIndicator(
+                    valueOf(indicatorId),
+                    valueOf(mainDictionaryId),
+                    valueOf(linkedDictionaryId),
+                    200
+            );
+            verifyVirtualTableAndIndicatorDictionaries(response, 7, 6, 1);
+        } finally {
+            deleteObjectAndVerify(indicatorId);
+        }
     }
 
     @Test

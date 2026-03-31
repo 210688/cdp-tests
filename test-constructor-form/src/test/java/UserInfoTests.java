@@ -1,4 +1,4 @@
-import data.enums.UserDataEnvironmentConfig;
+import data.enums.constructorForm2.UserDataEnvironmentConfig;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import models.constructorForm.UserInfo;
@@ -12,8 +12,9 @@ import java.util.List;
 import java.util.Map;
 
 import static api.steps.constructorForm2.userInfo.UserInfoSteps.*;
-import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
-import static data.enums.UserDataEnvironmentConfig.getEnvironmentUser;
+import static data.enums.constructorForm2.DataKey.USER_IDENTIFICATOR;
+import static data.enums.constructorForm2.UserDataEnvironmentConfig.getEnvironmentUser;
+import static helpers.constructorForm.DataValueProviderConstructorForm.stringValue;
 import static steps.AssertionService.checkUserData;
 import static steps.AssertionService.checkUserDataByIdentificator;
 import static steps.ConstructorFormSteps.getUserInfoById;
@@ -51,7 +52,8 @@ public class UserInfoTests {
     @DisplayName("Получить данные о пользователе по идентификатору")
     @Description("Проверить, что в ответе приходят данные о пользователе ('userName, email, displayName, firstName, lastName),")
     public void userInfoByIdentificatorTest() {
-        String userIdentificator = getStringValue("USER_IDENTIFICATOR");
+        //String userIdentificator = getStringValue("USER_IDENTIFICATOR");
+        String userIdentificator = stringValue(USER_IDENTIFICATOR);
         UserDataEnvironmentConfig userData = getEnvironmentUser();
         UserInfoByUserId expectedUserInfo = getUserInfoById((userIdentificator));
         checkUserDataByIdentificator(expectedUserInfo,
