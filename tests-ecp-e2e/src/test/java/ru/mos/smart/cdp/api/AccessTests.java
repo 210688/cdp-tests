@@ -1476,6 +1476,146 @@ public class AccessTests {
     }
 
     @Test
+    @AllureId("33844")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить количество документов заданного типа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\" с двумя типами документа")
+            void getTheNumberOfDocumentsOfTheGivenTypeRequestWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheGivenTypeRequestWithTwoDocumentTypes(
+                "REQUEST", "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithTwoDocumentTypes(errorMessage, GETTING_NUMBER_OF_DOCUMENTS.content);
+    }
+
+    @Test
+    @AllureId("33845")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить количество документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode(
+                "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT.content);
+    }
+
+    @Test
+    @AllureId("33846")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить количество документов заданного типа \"REQUEST\" из спецсимволов")
+    @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\" из спецсимволов")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithFromSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithFromSpecialCharacters(
+                "!", SC_BAD_REQUEST);
+        AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithFromSpecialCharacters(errorMessage, INCCORECT_SHORT_CODE_FOR_DOCUMENT_TYPE_RECEIVED.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2462")
+    @AllureId("33847")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod"), @Tag("defect")})
+    @DisplayName("Получить количество документов заданного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\" с недостающими правами")
+    void getTheNumberOfDocumentsOfTheSpecifiedRequestTypeWithMissingPermissions() {
+        ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedRequestTypeWithMissingPermissions(
+                "REQUEST", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("33848")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить количество документов заданного типа \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\" на неподдерживаемый документ")
+    void getTheNumberOfDocumentsOfTheSpecifiedRequestTypeForAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedRequestTypeForAnUnsupportedDocument(
+                "REQ", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequestForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT.content);
+    }
+
+    @Test
+    @AllureId("33849")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить количество документов заданного типа \"REQUEST\" с методом POST")
+    @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\" с методом POST")
+    void getTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithThePostMethod(
+                "REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("33851")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов с двумя типами документа")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с двумя типами документа")
+    void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithTwoDocumentTypes(
+                "REQUEST", "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithTwoDocumentTypes(errorMessage, IDEENTIFIERS_INVALID_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("33852")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов со всеми пустыми полями")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов со всеми пустыми полями")
+    void getDocumentsOfTheSpecifiedTypeRequestByArrayOfIdentifiersWithAllFieldsEmpty() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByArrayOfIdentifiersWithAllFieldsEmpty(
+                "NULL", SC_BAD_REQUEST);
+        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByArrayOfIdentifiersWithAllFieldsEmpty(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("33853")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с одним пустым полем \"anyDocumentTypeCode\"")
+    void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithOneEmptyFieldAnyDocumentTypeCode(
+                "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
+    }
+
+    @Test
+    @AllureId("33854")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("prod")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов с одним пустым полем \"ids\"")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с одним пустым полем \"ids\"")
+    void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithOneEmptyIdsField() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithOneEmptyIdsField(
+                "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByArrayOfIdentifiersWithOneEmptyIdsField(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
     @AllureId("33785")
     @Owner("Gordienko")
     @Layer("api")
@@ -1538,7 +1678,7 @@ public class AccessTests {
     void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersContainingSpecialCharacters() {
         ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersContainingSpecialCharacters(
                 "!", SC_BAD_REQUEST);
-        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersContainingSpecialCharacters(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
+        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersContainingSpecialCharacters(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPES.content);
     }
 
     @Test
@@ -1583,6 +1723,7 @@ public class AccessTests {
         AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
  }
+
 
 
 
