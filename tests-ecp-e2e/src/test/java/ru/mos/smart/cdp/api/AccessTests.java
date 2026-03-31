@@ -1528,7 +1528,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("")
+    @AllureId("33881")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -1542,7 +1542,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("")
+    @AllureId("33882")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -1556,7 +1556,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("")
+    @AllureId("33883")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -1570,7 +1570,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("")
+    @AllureId("33884")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
