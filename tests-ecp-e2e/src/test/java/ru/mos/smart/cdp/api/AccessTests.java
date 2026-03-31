@@ -1568,6 +1568,20 @@ public class AccessTests {
                 ("NULL", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_NOT_FOUND);
         AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, RESOURCE_NOT_FOUND_DOCUMENT.content);
     }
+
+    @Test
+    @AllureId("")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору с одним пустым полем \"id\"")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с одним пустым полем \"id\"")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithOneEmptyFieldId() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithOneEmptyFieldId
+                ("REQUEST", "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithOneEmptyFieldId(errorMessage, DOCUMENT_NOT_FOUND_ID.content);
+    }
  }
 
 
