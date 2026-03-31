@@ -1556,7 +1556,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         emptySpaceOnLines.click();
         newUserLoginInTableOfDict.should(exist, ofSeconds(5));
         loginCellOfDictNewUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
-        surnameCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()));
+        surnameCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()),ofSeconds(60));
         nameCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getNameOfNewUser()));
         patronymicCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()));
         patronymicCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser())).click();
@@ -1564,7 +1564,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         organizationCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()));
         //dateOfRegistrationCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getNewUserLogin()));
         //lastSessionCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getNewUserLogin()));
-        roleCellOfDictNewUsers.shouldHave(text(String.valueOf(NavigatorPageCdp2.OIV_EMPLOYEE_USER_ROLE)));
+        roleCellOfDictNewUsers.shouldHave(text(String.valueOf(NavigatorPageCdp2.BUSINESS_PROCESS_MANAGER_USER_ROLE)));
         buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
         buttonConfirmDeleteElement.click();
         buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();

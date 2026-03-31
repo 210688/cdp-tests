@@ -36,6 +36,7 @@ public enum NavigatorPageCdp2 {
     NEW_USER_ROLE("NEW_USER"),
     ADMINISTRATOR_USER_ROLE("Administrator"),
     OPERATING_ORGANIZATION_USER_ROLE("Эксплуатирующая организация (ЭО)"),
+    BUSINESS_PROCESS_MANAGER_USER_ROLE("Ответственный за БП"),
     OIV_EMPLOYEE_USER_ROLE("Сотрудник ОИВ"),
     DRAGGED_ATTRIBUTE_IDENTIFIER("Справочник для авто теста.Идентификатор"),
     ATTRIBUTE_IDENTIFIER("Идентификатор"),
