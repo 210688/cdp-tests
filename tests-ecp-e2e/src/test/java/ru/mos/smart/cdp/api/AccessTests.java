@@ -1528,7 +1528,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33788")
+    @AllureId("")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -1537,7 +1537,8 @@ public class AccessTests {
     @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с двумя типами документа")
     void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithTwoDocumentTypes() {
         ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithTwoDocumentTypes("REQUEST",
-                "REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_OK);
+                "REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_BAD_REQUEST);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithTwoDocumentTypes(errorMessage, INVALID_DOCUMENT_REQUEST.content);
     }
  }
 
