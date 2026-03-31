@@ -93,16 +93,25 @@ public enum ErrorMessageApi {
     INVALID_DOCUMENT_TYPE_SHORT_CODE_PATCH("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
             " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE("Тип документа не поддерживается."),
+    INVALID_VALUE_NULL("java.lang.IllegalArgumentException: Invalid value 'NULL' for orders given! Has to be either 'desc' or 'asc' (case insensitive)."),
+    INVALID_VALUE_DOC_ID_NULL("java.lang.IllegalArgumentException: Invalid value '99ad0734-1682-4772-9bfb-06feb8ec3281' for orders given! Has to be either 'desc' or 'asc' (case insensitive)."),
     INVALID_DOCUMET_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
             " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
 
     ERROR_UPDATING_DOCUMENT("Ошибка обновления документа Заявка на предоставление прав доступа."),
+    REQUEST_METHOD_POST("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported"),
 
     ACCESS_DENIES_UPDATE("Обновление данных документа заданного типа через JSON Patch (частичное): отказ в доступе, " +
             "Ошибка патча документа Заявка на предоставление прав доступа., " +
             "Ошибка обновления документа Заявка на предоставление прав доступа., " +
             "Ошибка переиндексации документов, " +
-            "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию");
+            "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию"),
+    REQUEST_METHOD_POST_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported"),
+
+    ERROR_UPDATING_DOCUMENT_REQUEST("Ошибка обновления документа Заявка на предоставление прав доступа., " +
+            "Ошибка переиндексации документов, " +
+            "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию"),
+    ERROR_RETRIEVING_LOG_ENTRY("Получение полной информации записи лога документа/виртуальной сущности (включая состояние документа до и после внесения изменений): ресурс не найден, Ошибка получения записи лога.");
 
     public final String content;
 

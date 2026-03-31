@@ -1,5 +1,6 @@
 package helpers.filter;
 
+import io.qameta.allure.attachment.DefaultAttachmentProcessor;
 import io.qameta.allure.attachment.FreemarkerAttachmentRenderer;
 import io.qameta.allure.attachment.http.HttpRequestAttachment;
 import io.qameta.allure.attachment.http.HttpResponseAttachment;
@@ -11,7 +12,6 @@ import io.restassured.internal.support.Prettifier;
 import io.restassured.response.Response;
 import io.restassured.specification.FilterableRequestSpecification;
 import io.restassured.specification.FilterableResponseSpecification;
-import io.qameta.allure.attachment.DefaultAttachmentProcessor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,7 +24,6 @@ import static helpers.filter.AttachmentType.TEXT_JSON;
 import static helpers.filter.AttachmentsHelper.attachByType;
 import static java.lang.String.format;
 
-
 public class AllureRequestResponseFilter extends AllureRestAssured {
 
     private static final Logger log = LoggerFactory.getLogger(AllureRequestResponseFilter.class);
@@ -32,6 +31,7 @@ public class AllureRequestResponseFilter extends AllureRestAssured {
     private static final String REQUEST_TEMPLATE_PATH = "request.ftl";
     private static final String RESPONSE_TEMPLATE_PATH = "response.ftl";
     private static final String REQUEST_ATTACHMENT_NAME = "Request data";
+    private static final int MAX_BODY_SIZE = 100_000; // 100 KB — безопасный лимит
 
     private final boolean withoutResponse;
 
@@ -44,13 +44,11 @@ public class AllureRequestResponseFilter extends AllureRestAssured {
     }
 
     @Override
-    public Response filter(FilterableRequestSpecification requestSpec,
-                           FilterableResponseSpecification responseSpec,
-                           FilterContext filterContext) {
-
+    public Response filter(FilterableRequestSpecification requestSpec, FilterableResponseSpecification responseSpec, FilterContext filterContext) {
         Prettifier prettifier = new Prettifier();
-        Map<String, String> headers = headersToMap(requestSpec.getHeaders());
 
+        // --- ЛОГИРУЕМ ЗАПРОС ---
+        Map<String, String> headers = headersToMap(requestSpec.getHeaders());
         String fullUrl = buildFullUrl(requestSpec.getURI(), requestSpec.getQueryParams());
 
         HttpRequestAttachment requestAttachment = HttpRequestAttachment.Builder
@@ -58,30 +56,53 @@ public class AllureRequestResponseFilter extends AllureRestAssured {
                 .setMethod(requestSpec.getMethod())
                 .setHeaders(headers)
                 .build();
-
         new DefaultAttachmentProcessor().addAttachment(requestAttachment, new FreemarkerAttachmentRenderer(REQUEST_TEMPLATE_PATH));
 
+        // Логируем тело запроса — с защитой
         String requestBody = prettifier.getPrettifiedBodyIfPossible(requestSpec);
         if (isNotBlank(requestBody)) {
-            attachByType("Request body", TEXT_JSON, requestBody);
+            if (requestBody.length() > MAX_BODY_SIZE) {
+                attachByType("Request body", TEXT_JSON, "[BODY TOO LARGE - " + requestBody.length() + " bytes]");
+            } else {
+                attachByType("Request body", TEXT_JSON, requestBody);
+            }
         }
 
+        // --- ВЫПОЛНЯЕМ ЗАПРОС ---
         Response response = filterContext.next(requestSpec, responseSpec);
 
+        // --- ЛОГИРУЕМ ОТВЕТ (если не отключено) ---
         if (!withoutResponse) {
             String responseName = "Response data: " + response.getStatusLine();
-
             HttpResponseAttachment responseAttachment = HttpResponseAttachment.Builder
                     .create(responseName)
                     .setResponseCode(response.getStatusCode())
                     .setHeaders(headersToMap(response.getHeaders()))
                     .build();
-
             new DefaultAttachmentProcessor().addAttachment(responseAttachment, new FreemarkerAttachmentRenderer(RESPONSE_TEMPLATE_PATH));
 
-            String responseBody = prettifier.getPrettifiedBodyIfPossible(response, response.getBody());
+            // ПОЛУЧАЕМ ТЕЛО ОТВЕТА — БЕЗ ПРЕТТИФИКАЦИИ ПО УМОЛЧАНИЮ
+            String responseBody = response.getBody().asString();
+
             if (isNotBlank(responseBody)) {
-                attachByType("Response body", TEXT_JSON, responseBody);
+                if (responseBody.length() > MAX_BODY_SIZE) {
+                    // ⚠️ СЛИШКОМ БОЛЬШОЙ ОТВЕТ — НЕ ПРЕТТИФИЦИРУЕМ!
+                    attachByType("Response body", TEXT_JSON,
+                            "[RESPONSE BODY TOO LARGE - " + responseBody.length() + " bytes - TOO BIG TO PRETTIFY]");
+                } else {
+                    try {
+                        // Только если маленький — пытаемся преттифицировать
+                        String prettified = prettifier.getPrettifiedBodyIfPossible(response, response.getBody());
+                        attachByType("Response body", TEXT_JSON, prettified);
+                    } catch (Exception e) {
+                        // Если не получилось — логируем обрезанное тело
+                        String truncated = responseBody.length() > 500 ?
+                                responseBody.substring(0, 500) + "..." :
+                                responseBody;
+                        attachByType("Response body", TEXT_JSON,
+                                "Failed to prettify: " + e.getMessage() + "\nRaw (truncated): " + truncated);
+                    }
+                }
             }
         }
 
@@ -100,18 +121,12 @@ public class AllureRequestResponseFilter extends AllureRestAssured {
         return map;
     }
 
-    private static Map<String, String> copyMap(Map<String, String> original) {
-        return new HashMap<>(original);
-    }
-
     private static String buildFullUrl(String baseUrl, Map<String, ?> queryParams) {
         if (queryParams == null || queryParams.isEmpty()) {
             return baseUrl;
         }
-
         String endpoint = baseUrl.contains("?") ? baseUrl.substring(0, baseUrl.indexOf('?')) : baseUrl;
         List<String> queryPairs = new ArrayList<>();
-
         queryParams.forEach((key, value) -> {
             if (value instanceof List<?>) {
                 for (Object item : (List<?>) value) {
@@ -121,7 +136,6 @@ public class AllureRequestResponseFilter extends AllureRestAssured {
                 queryPairs.add(format("%s=%s", key, String.valueOf(value)));
             }
         });
-
         return endpoint + "?" + String.join("&", queryPairs);
     }
 }

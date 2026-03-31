@@ -17,7 +17,6 @@ public class BpmManagerApiSteps {
                     .body(code)
                     .post(BPM_MANAGER_BPMYTASKS.getUrl())
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
