@@ -1540,6 +1540,20 @@ public class AccessTests {
                 "REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_BAD_REQUEST);
         AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithTwoDocumentTypes(errorMessage, INVALID_DOCUMENT_REQUEST.content);
     }
+
+    @Test
+    @AllureId("")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору со всеми пустыми полями")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору со всеми пустыми полями")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithAllFieldsEmpty() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithAllFieldsEmpty(
+                "NULL", "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithAllFieldsEmpty(errorMessage, RESOURCE_NOT_FOUND_DOCUMENT.content);
+    }
  }
 
 
