@@ -1526,6 +1526,19 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.getFullLogEntryInformationOfVirtualEntityDocumentWithThePostMethod(getDocumentValue("ACCESS_LOG_ID"), SC_INTERNAL_SERVER_ERROR);
         AccessSteps.verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
+
+    @Test
+    @AllureId("33788")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору с двумя типами документа")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с двумя типами документа")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithTwoDocumentTypes("REQUEST",
+                "REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_OK);
+    }
  }
 
 
