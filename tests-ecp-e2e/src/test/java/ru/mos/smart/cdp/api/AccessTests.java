@@ -1558,7 +1558,6 @@ public class AccessTests {
                 "REQUEST", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
-
     @Test
     @AllureId("33851")
     @Owner("Gordienko")
