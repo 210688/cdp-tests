@@ -33,7 +33,6 @@ public class AccessSteps {
                     .body(requestBody)
                     .request(method, url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
