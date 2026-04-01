@@ -1047,7 +1047,6 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32712")
-    @Defect({"https://itpm.mos.ru/browse/CDP-2390"})
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})

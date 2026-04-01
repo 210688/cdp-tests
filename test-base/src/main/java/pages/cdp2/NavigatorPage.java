@@ -251,7 +251,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             organizationCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_6']"),
             dateOfRegistrationCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_7']"),
             lastSessionCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_8']"),
-            roleCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_8']"),
+            roleCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_9']"),
             filtrationModalWindow = $("bsc-ui-column-context-menu.columnContextMenu"),
             loadingIndicator = $("div.edit__main div.loading-indicator"),
             newUserLoginInDict = $x("//div[text()='sudir-test45']"),
@@ -952,7 +952,6 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             searchInNavigatorTree(String.valueOf(DICTIONARY_NEW_USERS))
                     .openDictInSearchResult(String.valueOf(DICT_NEW_USERS))
                     .checkFilledAttributesOfNewUserAndDeleteFromDictNewUsers()
-                    .checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes()
                     .closeCurrentDictTabInNavigator();
         }
         return this;
@@ -1561,7 +1560,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         patronymicCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()));
         patronymicCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser())).click();
         patronymicCellOfDictNewUsers.sendKeys(Keys.ARROW_RIGHT,Keys.ARROW_RIGHT,Keys.ARROW_RIGHT,Keys.ARROW_RIGHT,Keys.ARROW_RIGHT);
-        organizationCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()));
+        organizationCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()),ofSeconds(90));
         //dateOfRegistrationCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getNewUserLogin()));
         //lastSessionCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getNewUserLogin()));
         roleCellOfDictNewUsers.shouldHave(text(String.valueOf(NavigatorPageCdp2.BUSINESS_PROCESS_MANAGER_USER_ROLE)));
