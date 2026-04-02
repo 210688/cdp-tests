@@ -1665,7 +1665,64 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.getFullLogEntryInformationOfVirtualEntityDocumentWithThePostMethod(getDocumentValue("ACCESS_LOG_ID"), SC_INTERNAL_SERVER_ERROR);
         AccessSteps.verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
-}
+
+    @Test
+    @AllureId("33865")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов из спецсимволов")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов из спецсимволов")
+    void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersContainingSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersContainingSpecialCharacters(
+                "!", SC_BAD_REQUEST);
+        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersContainingSpecialCharacters(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPES.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2475")
+    @AllureId("33866")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов с недостающими правами")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с недостающими правами")
+    void getDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithMissingRights() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithMissingRights(
+                "REQUEST", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("33868")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов на неподдерживаемый документ")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов на неподдерживаемый документ")
+    void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersForAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersForAnUnsupportedDocument(
+                "REQ", SC_NOT_FOUND);
+        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersForAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY.content);
+    }
+
+    @Test
+    @AllureId("33869")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов с методом GET")
+    @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с методом GET")
+    void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithTheGetMethod() {
+        ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersWithTheGetMethod(
+                "REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+ }
+
 
 
 
