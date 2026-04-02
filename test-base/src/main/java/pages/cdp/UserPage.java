@@ -37,7 +37,7 @@ public class UserPage {
             editCardUser = $(".form-horizontal"),
             saveButtonProfile = $(".has-spinner"),
             checkOrganization = $$(".dl-horizontal > dd").get(4),
-            generatePasswordButton = $(".fa.fa-key"),
+            generatePasswordButton = $("i[class*='fa-key']"),
             generatePasswordPopupHasOpened = $(".m-b-xs"),
             lettersInThePasswordField = $(byName("one")),
             savePasswordButton = $x("//button[contains(text(),'Сохранить пароль')]"),
