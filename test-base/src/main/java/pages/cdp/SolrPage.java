@@ -37,9 +37,17 @@ public class SolrPage {
         step("Нажать на кнопку \"Выгрузить отчёт\" ", () -> {
             File exportedFile = downloadingReportButton.download(using(FOLDER)
                     .withTimeout(longestTimeout()));
-            step("Дождаться завершения загрузки файла", () -> {
-                assertThat(exportedFile.getName()).matches(".*\\.xlsx");
+
+            // проверить, что файл существует
+            step("Дождаться появления файла", () -> {
+                assertThat(exportedFile.exists()).isTrue();
             });
+
+            // вывести имя файла для дебага
+            System.out.println("Имя скачанного файла: " + exportedFile.getName());
+
+            // проверить шаблон имени файла
+            assertThat(exportedFile.getName()).matches(".*\\.xlsx");
         });
     }
 }
