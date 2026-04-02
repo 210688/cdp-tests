@@ -203,7 +203,7 @@ public class UserPage {
 
     public UserPage blockUser() {
         step("Заблокировать учетную запись", () -> {
-            $("button[title='Заблокировать учетную запись']").should(enabled).click();
+            $("button[title='Заблокировать учетную запись']").should(enabled, longTimeout()).click();
             $("modal-container .ng-arrow-wrapper").should(visible, longTimeout()).click();
             $(byText("Неподтвержденная учетная запись")).should(visible, longTimeout()).click();
             $$(".modal-footer").get(0).$(byText("Сохранить")).should(enabled, longTimeout()).click();

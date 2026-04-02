@@ -9,8 +9,7 @@ import static com.codeborne.selenide.Selectors.byName;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static io.qameta.allure.Allure.step;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 public class RegistrationPage {
 
@@ -165,7 +164,7 @@ public class RegistrationPage {
 
     @Step("Проверить, что \"ФИО\" пользователя отображается в профиле пользователя")
     public void checkFioUserInProfile(String fio) {
-        $(byText(fio)).should(visible, uiTimeout());
+        $(byText(fio)).should(visible,longTimeout());
     }
 
     @Step("Проверить, что \"СНИЛС\" пользователя отображается в профиле пользователя")
