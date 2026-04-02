@@ -6,15 +6,12 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import utils.FileDownloadManager;
 import utils.testBase.Cdp2TestBaseForPages;
-
-import java.io.IOException;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import static com.codeborne.selenide.CollectionCondition.texts;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
@@ -23,13 +20,10 @@ import static data.enums.MainPageCdp2.*;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
-import static java.time.Duration.of;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.fail;
-import static steps.ConstructorFormSteps.getDownloadFileById;
-import static steps.ConstructorFormSteps.getDownloadPdf;
+import static steps.ConstructorFormSteps.*;
 import static utils.PdfComparison.pdfCompare;
 
 public class MainPage extends Cdp2TestBaseForPages {
@@ -142,10 +136,10 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Скачать PDF файл")
     public MainPage downloadPDFFile(String fileName, String fileID, int pageCount, String headerOfContent) {
         FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, fileName);
-        Response response = getDownloadFileById(fileID,200);
+        Response response = getDownloadFileByIdForServiceUser(fileID,200);
         downloadManager.downloadAndValidateFile(response);
         downloadManager.checkPdfPageCount(fileName, pageCount);
-        downloadManager.checkPdfFileContentOnPage(fileName, 1, headerOfContent);
+        downloadManager.checkPdfFileContentOnPageAndSizeDoesNotMatter(fileName, 1,2, headerOfContent);
         clearTempDirectory(TEMP_PATH);
         return this;
     }

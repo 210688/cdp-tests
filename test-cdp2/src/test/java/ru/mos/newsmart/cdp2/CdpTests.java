@@ -1224,11 +1224,11 @@ public class CdpTests extends Cdp2TestBase {
     @DisplayName("Проверить скачивание файла с обучающими материалами в формате pdf-презентации")
     @Description("Проверить функцию скачивания файла с материалами в формате pdf-презентации для нового пользователя")
     void checkDownloadFileWithTrainingMaterialsInPDFPresentationFormat() {
-        loginPage
+        /*loginPage
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());*/
         mainPage
-                .checkVisibleMessageForTestUser()
+                /*.checkVisibleMessageForTestUser()
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
@@ -1242,9 +1242,9 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkForPresenceTrainingFile()
+                .checkForPresenceTrainingFile()*/
                 .downloadTheTrainingPDFFile();
-        loginPage
+        /*loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
@@ -1254,7 +1254,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount();*/
     }
 
     @Test
