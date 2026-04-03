@@ -32,7 +32,7 @@ public class BpmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
-    @DisplayName("Список задач пользователя, учитывая делегирование")
+    @DisplayName("Получить список задач пользователя, учитывая делегирование")
     @Description("Проверить получение конкретной задачи в списке всех задач пользователя (с учётом делегирования)")
     void userTasksConsideringDelegation() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_USER_TASKS_ID_RESPONSE"));
