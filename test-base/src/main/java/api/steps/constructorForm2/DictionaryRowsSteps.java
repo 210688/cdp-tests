@@ -2,7 +2,7 @@ package api.steps.constructorForm2;
 
 import io.restassured.response.Response;
 
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.DELETE_ROWS_IN_DICTIONARY;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -28,7 +28,7 @@ public class DictionaryRowsSteps {
     public static Response deleteRowsByPivot(String pivotInstanceGuid, int[] rows) {
         return step("Удалить строки из справочника (pivot=" + pivotInstanceGuid + ")", () -> {
             String url = DELETE_ROWS_IN_DICTIONARY.getUrlWithParams(pivotInstanceGuid);
-            Response response = givenServiceUserCdpV2()
+             Response response = givenAs()
                     .body(rows)
                     .post(url)
                     .then()

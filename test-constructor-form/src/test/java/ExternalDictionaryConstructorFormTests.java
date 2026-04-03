@@ -1,6 +1,7 @@
 import api.steps.constructorForm2.FormRegistry;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.ExternalDictionarySetupResult;
@@ -11,19 +12,16 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
-
 import static api.steps.constructorForm2.ObjectApi.createObject;
-import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.constructorForm.ModelHelper.setupTestExternalDictionaryWithCleanup;
 import static helpers.constructorForm.ObjectType.EXTERNAL_DICTIONARY;
 import static steps.AssertionService.checkDictionaryStructure;
 import static steps.AssertionService.checkMainExternalDictionaryFields;
 import static steps.ConstructorFormSteps.addConnectionAndSaveDictionary;
 import static steps.ConstructorFormSteps.getStructureDictionary;
-import static utils.FileUtils.readStringFromFile;
 
 @DeleteObjectFromCreate()
+@ServiceUser
 public class ExternalDictionaryConstructorFormTests {
 
     @Test
@@ -36,8 +34,7 @@ public class ExternalDictionaryConstructorFormTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить элементы в тестовый справочник")
     @Description("Проверить добавление соединения и сохранения справочника")
-    void checkAddConnectionAndSaveExternalDictionary(FormRegistry formRegistry) throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValueCF("CONNECTION_RESPONSE"));
+    void checkAddConnectionAndSaveExternalDictionary(FormRegistry formRegistry) {
         SuccessObjectDto dto = createObject(EXTERNAL_DICTIONARY);
         int dictionaryId = dto.getId();
         formRegistry.register(dictionaryId);

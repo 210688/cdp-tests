@@ -11,9 +11,9 @@ public enum FormsEnvironmentConfig {
                 "Возможности"
         ),
         FORM_DATA_PROD_CDP_2_0(
-                "cdp_autotest",
+                "d6e83a94-0730-47b5-bf76-926d4e8b9e18",
                 "FORM_ACTIONS",
-                303,
+                302,
                 "Возможности"
         );
 

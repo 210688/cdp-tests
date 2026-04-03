@@ -2,6 +2,7 @@ import api.steps.constructorForm2.FormRegistry;
 import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.builders.CellPayloadBuilder;
@@ -36,6 +37,7 @@ import static utils.RandomUtils.generateUniqueFileNameForAutotest;
 import static utils.constructorFormUtils.AttributeUtils.FILE;
 
 @DeleteObjectFromCreate
+@ServiceUser
 public class DownloadLoadFilesFromDictionaryTests {
 
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
@@ -52,13 +54,13 @@ public class DownloadLoadFilesFromDictionaryTests {
     @Component("Загрузка файла в справочник")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Загрузить файл с расширением .txt в справочник")
-    @Description("Проверить, что можно загрузить текстовый файл")
+    @DisplayName("Загрузить и скачать тестовый файл с расширением .txt из справочника")
+    @Description("Проверить, что можно загрузить и скачать файл с расширением .txt из справочника")
     void createAndAddFileToCellDictionary(FormRegistry formRegistry) {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_TXT, EXPECTED_FILE_SIZE, "txt");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.txt";
 
-        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry,
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(
                 DICTIONARY,
                 testData,
                 DEFAULT_ATTRIBUTES,
@@ -78,7 +80,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 .discriminator("DictionaryFileLinkInfoDto")
                 .build();
 
-        FileUploadResult uploadResponse = loadFileInDictionaryCell("Local", "testFile.txt", request, 200);
+        FileUploadResult uploadResponse = loadFileInDictionaryCell("S3", "testFile.txt", request, 200);
         validateUploadResponse(uploadResponse);
 
         List<CellPayload> payload = CellPayloadBuilder.newPayload()

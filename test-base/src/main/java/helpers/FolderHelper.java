@@ -1,12 +1,11 @@
 package helpers;
 
+import api.steps.constructorForm2.ObjectSteps;
 import io.restassured.response.Response;
 import models.constructorForm.FolderDto;
 import steps.AssertionService;
 import steps.ConstructorFormSteps;
 
-import static api.steps.constructorForm2.ObjectSteps.deleteObject;
-import static api.steps.constructorForm2.ObjectSteps.verifyDeletionSuccess;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Fail.fail;
 
@@ -29,12 +28,12 @@ public class FolderHelper {
     }
 
     public static void deleteFolderWithCreatedElements(int folderId) {
-        if (folderId != -1) {
-            Response response = deleteObject(folderId);
-            verifyDeletionSuccess(response);
-        } else {
+        if (folderId == -1) {
             fail("Нет действительного folderId. Убедитесь, что папка для создания элементов формы создана");
         }
+
+        Response response = ObjectSteps.deleteObjectAsService(folderId);
+        ObjectSteps.verifyDeletionSuccess(response);
     }
 }
 

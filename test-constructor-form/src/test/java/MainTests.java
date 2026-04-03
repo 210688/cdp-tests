@@ -22,7 +22,7 @@ public class MainTests {
     @AllureId("20708")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Доступность Возможностей")
-    @Description("Проверить, что форма возможностей возвращает уникальный 'guide' , 'code', 'id' ")
+    @Description("Проверить, что форма возможностей возвращает уникальный guide, code, id")
     public void getInfoAllUserFromConstructorFormTest() {
         FormsEnvironmentConfig forms = getEnvironmentForm();
         Response response = getObjectFormAction("FORM_ACTIONS");

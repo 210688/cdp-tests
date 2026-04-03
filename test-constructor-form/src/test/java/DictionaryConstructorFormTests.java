@@ -2,6 +2,7 @@ import api.steps.constructorForm2.FormRegistry;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FormSetupResult;
@@ -24,6 +25,7 @@ import static utils.constructorFormUtils.AttributeUtils.BOOLEAN;
 import static utils.constructorFormUtils.AttributeUtils.FILE;
 
 @DeleteObjectFromCreate
+@ServiceUser
 public class DictionaryConstructorFormTests {
 
 
@@ -66,27 +68,29 @@ public class DictionaryConstructorFormTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить отчет и кнопку")
+    @DisplayName("Добавить отчет и кнопку в форму")
     @Description("Проверить, что в форму добавляется кнопка сохранить и данные из тестового справочника")
-    void checkAddButtonAndElementInForm() {
+    void checkAddButtonAndElementInForm(FormRegistry registry) {
         SuccessObjectDto dto = createObject(FORM);
         int formId = dto.getId();
+        registry.register(formId);
         String code = dto.getCode();
         int objectVersion = dto.getObjectVersion();
-        saveModelForm(
+
+        SuccessObjectDto updatedDto = saveModelForm(
                 String.valueOf(formId),
                 code,
                 String.valueOf(objectVersion),
                 200
         );
-        System.out.println(objectVersion);
+        int newObjectVersion = updatedDto.getObjectVersion();
+
         addButtonAndElementsToForm(
                 String.valueOf(formId),
                 code,
-                String.valueOf(objectVersion),
+                String.valueOf(newObjectVersion),
                 200
         );
-        System.out.println(objectVersion);
     }
 
     @Test

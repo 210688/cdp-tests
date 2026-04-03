@@ -277,56 +277,6 @@
               "dictionaryId": "{{dictId}}",
             "attribute": {
               "discriminator": "OwnAttributeDefinitionDto",
-              "id": 20
-            },
-            "attributeId": 20,
-            "displayAttributeType": "AttributeName",
-            "displayAttributeName": null,
-            "addFirstElementValue": false,
-            "overwriteNotFirstElementValues": true,
-            "delimiter": ", ",
-            "hideAttributeNameInHeader": false,
-            "headerNameDelimiter": " / ",
-            "duplicateValuesForNextDictionaries": true,
-            "duplicateValuesForNextRows": true,
-            "skippedFilterAttributesByLink": []
-            }
-          ],
-          "settings": {
-            "showExpanders": false,
-            "showHierarchyIndent": false,
-            "allowsMultipleValues": false,
-            "useAsOperandName": null,
-            "aggregationType": "None",
-            "recalcAggregationsOnAutoFilter": false,
-            "transformAggregationType": "None"
-          },
-          "hasImage": false,
-          "discriminator": "AttributeHeaderItemDto",
-          "columnOptions": {
-            "width": null,
-            "format": null,
-            "dataControlOptions": {
-              "format": null,
-              "mask": null,
-              "min": null,
-              "max": null,
-              "component": null
-            },
-            "isReadOnly": null,
-            "displayDuplicatedValues": null,
-            "duplicateValueOptions": "Undefined",
-            "allowChangeColumnValue": null,
-            "singleValueColumn": null,
-            "imageType": "None"
-          }
-        },
-        {
-          "dictionaryAttributes": [
-            {
-              "dictionaryId": "{{dictId}}",
-            "attribute": {
-              "discriminator": "OwnAttributeDefinitionDto",
               "id": 21
             },
             "attributeId": 21,

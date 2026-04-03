@@ -5,10 +5,8 @@ import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
 import models.dictionary.FileUploadDto;
-import org.assertj.core.api.SoftAssertions;
-import utils.SoftAssertUtils;
 
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.ADD_FILE_FOR_DICTIONARY_ENDPOINT;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -24,7 +22,7 @@ public class FileStorageValidator {
         String url = ADD_FILE_FOR_DICTIONARY_ENDPOINT.getUrlWithParams(storageType, fileName);
 
         return step("Загрузить файл в ячейку словаря", () -> {
-            Response response = givenServiceUserCdpV2()
+             Response response = givenAs()
                     .contentType(MULTIPART)
                     .multiPart("ElementId", request.getElementId())
                     .multiPart("AttributeId", request.getAttributeId())
