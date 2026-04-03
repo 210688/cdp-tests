@@ -62,7 +62,6 @@ public class ConstructorFormSteps {
             Response response = givenAs()
                     .get(USER_INFO_ENDPOINT.getUrl())
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.as(UserInfo.class);
@@ -99,7 +98,6 @@ public class ConstructorFormSteps {
                         .body(filledJson)
                         .put(formModelUrl)
                         .then()
-                        .log().all()
                         .extract()
                         .response();
 
@@ -328,7 +326,6 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -482,10 +479,8 @@ public class ConstructorFormSteps {
             String jsonValidate = readStringFromFile(getDocumentValueCF(fileName));
             Response response = givenAs()
                     .body(jsonValidate)
-                    .log().body()
                     .post(VALIDATE_REQUEST.getUrl())
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response.as(ValidateSchema.class);

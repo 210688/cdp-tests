@@ -32,7 +32,6 @@ public class UserInfoSteps {
              Response response = givenAs()
                     .get(GET_USERS_FOR_ROLE.getUrlWithParams(userRoles))
                     .then()
-                     .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.jsonPath().getObject("", new TypeRef<>() {

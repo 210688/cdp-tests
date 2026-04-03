@@ -60,7 +60,6 @@ public abstract class BaseSteps {
                 .body(requestBody)
                 .post(META_OBJECT_ENDPOINT.getUrl())
                 .then()
-                .log().all()
                 .extract()
                 .response();
         checkStatusCode(response.statusCode(), expectedStatus);

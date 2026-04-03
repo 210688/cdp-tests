@@ -22,7 +22,6 @@ public class PermissionsSteps {
              Response response = givenAs()
                     .get(url)
                     .then()
-                     .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedStatusCode);
