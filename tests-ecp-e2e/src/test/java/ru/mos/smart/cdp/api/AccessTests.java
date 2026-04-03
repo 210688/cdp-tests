@@ -251,13 +251,13 @@ public class AccessTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
-    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON")
-    @Description("Получить поиск документов заданного типа \"REQUEST\" по узлам JSON")
+    @DisplayName("Получить поиск документов заданного типа \"REQUEST\" по узлам JSON")
+    @Description("Проверить, что получаем по поиску документ заданного типа \"REQUEST\" по узлам JSON")
     @ResourceValidation
     void searchForDocumentsOfTheGivenTypeRequestByJsonNodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_RESPONSE"));
         Response response = AccessSteps.searchForDocumentsOfTheGivenTypeRequestByJsonNodes("REQUEST", SC_OK);
-        checkJsonEquality("Получить поиск документов заданного типа \"REQUEST\" по узлам JSON",
+        checkJsonEquality("Проверить, что получаем по поиску документ заданного типа \"REQUEST\" по узлам JSON",
                 expectedResponse, response);
     }
 
