@@ -4,7 +4,7 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import models.cdp_2.UserRegistrationRequest;
 
-import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.CREATE_USER;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -15,7 +15,7 @@ public class RegistrationSteps {
     public static Response registryUser(UserRegistrationRequest userDto, int expectedStatus) {
        return step("Регистрация пользователя в Конструктор Форм", () -> {
             String url = CREATE_USER.getUrlWithParams();
-            Response response = getConstructorForm2ServiceUser()
+             Response response = givenAs()
                     .body(userDto)
                     .put(url)
                     .then()

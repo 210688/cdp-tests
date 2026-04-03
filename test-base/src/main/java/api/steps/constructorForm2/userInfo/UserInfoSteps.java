@@ -6,7 +6,7 @@ import org.assertj.core.api.SoftAssertions;
 
 import java.util.*;
 
-import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.GET_ALL_USERS;
 import static data.endpoints.ConstructorFormEndpoint.GET_USERS_FOR_ROLE;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -17,7 +17,7 @@ public class UserInfoSteps {
 
     public static List<Map<String, Object>> getAllUsersListFromConstructorForm() {
        return step("Получить список всех пользователей в Конструкторе Форм", () -> {
-            Response response = getConstructorForm2ServiceUser()
+             Response response = givenAs()
                     .get(GET_ALL_USERS.getUrl())
                     .then()
                     .extract().response();
@@ -27,9 +27,9 @@ public class UserInfoSteps {
         });
     }
 
-    public static List<Map<String, Object>> getListUserFromRolesAdministrator(String userRoles) {
-        return step("Получить список пользователей с ролью Администратор", () -> {
-            Response response = getConstructorForm2ServiceUser()
+    public static List<Map<String, Object>> getListUserFromNotRoles(String userRoles) {
+        return step("Получить список пользователей с несуществующей ролью", () -> {
+             Response response = givenAs()
                     .get(GET_USERS_FOR_ROLE.getUrlWithParams(userRoles))
                     .then()
                     .extract().response();
@@ -91,7 +91,7 @@ public class UserInfoSteps {
         });
     }
 
-    public static void verifyUsersHaveRoleAdministrator(List<Map<String, Object>> users, String roleName) {
+    public static void verifyUsersListIsEmptyForRole(List<Map<String, Object>> users, String roleName) {
         step("Проверить, что с несуществующей ролью возвращается пустой список пользователей " + roleName, () -> {
                 assertThat(users)
                         .as("Список пользователей для роли " + roleName + " должен быть пустым")

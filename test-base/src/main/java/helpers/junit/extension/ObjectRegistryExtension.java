@@ -15,6 +15,10 @@ import java.util.List;
 
 import static io.qameta.allure.Allure.step;
 
+/**
+ * РАБОЧИЙ Extension ДЛЯ УДАЛЕНИЯ ОБЪЕКТОВ
+ */
+
 public class ObjectRegistryExtension implements AfterEachCallback, ParameterResolver {
 
     private static final Logger logger = LogManager.getLogger(ObjectRegistryExtension.class);
@@ -25,38 +29,42 @@ public class ObjectRegistryExtension implements AfterEachCallback, ParameterReso
     public void afterEach(ExtensionContext context) {
         FormRegistry registry = getRegistry(context);
 
-        if (registry == null || registry.isEmpty()) { // Проверка на Null и пустоту списка
+        if (registry == null || registry.isEmpty()) {
             logger.debug("Нет объектов для удаления после теста: {}", context.getDisplayName());
             return;
         }
 
         List<Integer> formIds = registry.getAll();
-        step("Очистка созданных объектов после теста: " + context.getDisplayName(), () -> performSafeCleanup(formIds));
+
+        step("Очистка созданных объектов после теста: " + context.getDisplayName(),
+                () -> cleanupObjects(formIds)
+        );
+
         registry.clear();
     }
 
-    private void performSafeCleanup(List<Integer> formIds) {
-        step("Удаляем объекты пачкой: " + formIds, () -> {
+    private void cleanupObjects(List<Integer> formIds) {
+        step("Удаление объектов с ID: " + formIds, () -> {
             try {
-                Response response = ObjectSteps.bulkDeleteObjects(formIds);
+                Response response = ObjectSteps.deleteObjectsAsService(formIds);
                 ObjectSteps.verifyDeletionSuccess(response);
-                logger.info("Массово удалены объекты с ID: {}", formIds);
+                logger.info("Удалены объекты с ID: {}", formIds);
             } catch (Exception e) {
                 logger.error("Ошибка при массовом удалении объектов, пытаемся удалить по одному", e);
-                deleteObjectsIndividually(formIds);
+                cleanupObjectsOneByOne(formIds);
             }
         });
     }
 
-    private void deleteObjectsIndividually(List<Integer> formIds) {
+    private void cleanupObjectsOneByOne(List<Integer> formIds) {
         for (int id : formIds) {
-            step("Удаляем объект с ID: " + id, () -> deleteSingleObject(id));
+            step("Удаление объекта с ID: " + id, () -> cleanupObject(id));
         }
     }
 
-    private void deleteSingleObject(int id) {
+    private void cleanupObject(int id) {
         try {
-            Response response = ObjectSteps.deleteObject(id);
+            Response response = ObjectSteps.deleteObjectAsService(id);
             ObjectSteps.verifyDeletionSuccess(response);
             logger.info("Удален объект с ID: {}", id);
         } catch (Exception e) {
