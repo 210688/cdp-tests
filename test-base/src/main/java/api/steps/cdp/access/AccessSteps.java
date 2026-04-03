@@ -2644,7 +2644,8 @@ public class AccessSteps {
             String url = String.format("%s%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
             String requestBody = readStringFromFile(getDocumentValue("ACCESS_CRUD_FETCH_REQUEST"));
             Response response = givenServiceUser()
-                    .post(url)
+                    .body(requestBody)
+                    .get(url)
                     .then()
                     .extract()
                     .response();
