@@ -313,11 +313,12 @@ public class BpmTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2495")
     @AllureId("24192")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить описание задач последней версии БП по ключу \"sysreg_Libs\"")
     @Description("Проверить, что получаем описание задач последней версии БП по ключу \"sysreg_Libs\"")
     void getTheTaskDescriptionForTheLatestVersionOfTheBpUsing() throws IOException {
