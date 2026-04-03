@@ -8,7 +8,7 @@ public enum ExpectedUserById {
 
     PREPROD(
             "check_user_from_autotest",
-            "testuser@test.ru",
+            "autotest@krlb.ru",
             "Иванов Иван",
             "Иванов",
             "Иван",
