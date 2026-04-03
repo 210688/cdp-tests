@@ -297,8 +297,8 @@ public class ConstructorFormTests {
     @Component("Фильтр выпадающих списков")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация")
-    @Description("Проверить, что валидация успешна")
+    @DisplayName("Базовая JSON-схема")
+    @Description("Проверить, что для базовой JSON-схемы возвращается успешный результат")
     void checkValidateSuccessTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
@@ -312,8 +312,8 @@ public class ConstructorFormTests {
     @Component("Фильтр боковика")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация")
-    @Description("Проверить получение успешной валидации при отправке схемы")
+    @DisplayName("JSON-схема отчёта")
+    @Description("Проверить, что для JSON-схемы отчёта возвращается успешный результат")
     void checkValidateReportSchemaSuccessTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_REPORT", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
@@ -327,8 +327,8 @@ public class ConstructorFormTests {
     @Component("Составные фильтры")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация запроса с составными фильтрами")
-    @Description("Проверить, что запрос с составными фильтрами проходит валидацию")
+    @DisplayName("JSON-схема запроса с составными фильтрами")
+    @Description("Проверить, что для составных фильтров возвращается корректная JSON-схема")
     void checkValidationQueryCompositeFiltersTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_COMPOSITE_FILTER", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
@@ -342,8 +342,8 @@ public class ConstructorFormTests {
     @Component("Составные фильтры")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация запроса с составными фильтрами")
-    @Description("Проверить получение схемы при отправке изменённого отчета")
+    @DisplayName("JSON-схема изменённого отчёта")
+    @Description("Проверить, что для изменённого отчёта возвращается корректная JSON-схема")
     void checkValidationSchemaChangeReportTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_CHANGE_REPORT", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
