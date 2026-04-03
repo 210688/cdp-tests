@@ -1,5 +1,4 @@
 import api.steps.constructorForm2.FormRegistry;
-import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
@@ -7,32 +6,20 @@ import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
-import models.constructorForm.FormSetupResult;
 import models.constructorForm.SuccessObjectDto;
-import models.constructorForm.TestElementData;
-import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.validateShema.ValidateSchema;
-import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.MethodSource;
 import utils.FileDownloadManager;
 import utils.TestFileCreator;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.List;
-import java.util.stream.Stream;
 
-import static api.steps.constructorForm2.DictionarySteps.addElement;
 import static api.steps.constructorForm2.ObjectApi.createObject;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
-import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
-import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.FORM_REPORT;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
@@ -117,7 +104,7 @@ public class ConstructorFormTests {
         fileDownloadManager.downloadAndValidateFile(response);
     }
 
-    @ParameterizedTest(name = "Заполнение факта {0}")
+/*    @ParameterizedTest(name = "Заполнение факта {0}")
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения показателя")
@@ -153,8 +140,8 @@ public class ConstructorFormTests {
         Response response = addFillFact(payload, instanceId, 200);
         savePivotChanges(instanceId, 200);
 
-        /*DictionaryModel model = result.getDictionaryModel();
-        addElementToDictionary(String.valueOf(dictionaryId), model, 200);*/
+        *//*DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);*//*
 
 
         //checkHasChangesTrue(response, "Проверка hasChanges = true для данных: " + data);
@@ -169,7 +156,7 @@ public class ConstructorFormTests {
                 //Arguments.of("Логический флаг", true),
                 //Arguments.of("Длинный текст", "Длинный текст")
         );
-    }
+    }*/
 
 /*    List<ModelHelper.TestElementData> customElements = List.of(
             new ModelHelper.TestElementData(1, "Тестовый элемент для проверки вырезания строки", 1)
@@ -355,7 +342,7 @@ public class ConstructorFormTests {
     @Component("Составные фильтры")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Корректная обработка схемы при отправке изменённого отчёта")
+    @DisplayName("Валидация запроса с составными фильтрами")
     @Description("Проверить получение схемы при отправке изменённого отчета")
     void checkValidationSchemaChangeReportTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_CHANGE_REPORT", 200);

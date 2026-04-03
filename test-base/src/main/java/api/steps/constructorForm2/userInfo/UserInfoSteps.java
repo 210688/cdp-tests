@@ -27,11 +27,12 @@ public class UserInfoSteps {
         });
     }
 
-    public static List<Map<String, Object>> getListUserFromRolesAdministrator(String userRoles) {
-        return step("Получить список пользователей с ролью Администратор", () -> {
+    public static List<Map<String, Object>> getListUserFromNotRoles(String userRoles) {
+        return step("Получить список пользователей с несуществующей ролью", () -> {
              Response response = givenAs()
                     .get(GET_USERS_FOR_ROLE.getUrlWithParams(userRoles))
                     .then()
+                     .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), 200);
             return response.jsonPath().getObject("", new TypeRef<>() {
@@ -91,7 +92,7 @@ public class UserInfoSteps {
         });
     }
 
-    public static void verifyUsersHaveRoleAdministrator(List<Map<String, Object>> users, String roleName) {
+    public static void verifyUsersListIsEmptyForRole(List<Map<String, Object>> users, String roleName) {
         step("Проверить, что с несуществующей ролью возвращается пустой список пользователей " + roleName, () -> {
                 assertThat(users)
                         .as("Список пользователей для роли " + roleName + " должен быть пустым")

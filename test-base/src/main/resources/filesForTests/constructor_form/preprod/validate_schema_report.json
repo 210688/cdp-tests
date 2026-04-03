@@ -10,7 +10,7 @@
           "forceAddVirtualElement": true,
           "groupingMethod": "Default",
           "virtualElements": [],
-          "dictionaryId": 8871,
+          "dictionaryId": 8873,
         "filter": {
           "value": {
             "id": 1
@@ -48,7 +48,7 @@
         {
           "dictionaryAttributes": [
             {
-              "dictionaryId": 8871,
+              "dictionaryId": 8873,
             "attribute": {
               "discriminator": "OwnAttributeDefinitionDto",
               "id": 2
@@ -70,7 +70,7 @@
           "discriminator": "AttributeHeaderItemDto"
         },
         {
-          "name": "показатель для автотеста",
+          "name": "03 Показатель из автотеста",
           "indicatorId": 8872,
         "isVisible": true,
         "dictionaries": [
@@ -80,7 +80,7 @@
             "elementCustomNames": [],
             "groupingMethod": "Default",
             "virtualElements": [],
-            "dictionaryId": 8873,
+            "dictionaryId": 8871,
           "filter": {
             "value": null,
             "skipIfValueNull": true,
@@ -229,8 +229,8 @@
         }
       ]
     },
-    "code": "auto_pivot",
+    "code": "autoPivot",
     "id": 8874,
-"name": "Отчет для автотеста"
+"name": "02 Отчет из автотеста"
 }
 }

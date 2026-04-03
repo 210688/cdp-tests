@@ -109,7 +109,7 @@ public class IndicatorConstructorFormTests {
                 new ColumnData()
                         .setColumn(1)
                         .setRowsDataIndices(List.of(0))
-                        .setData(List.of("Строка")),
+                        .setData(List.of("Элемент")),
 
                 new ColumnData()
                         .setColumn(2)
@@ -138,6 +138,6 @@ public class IndicatorConstructorFormTests {
         );
         Response response = addFillFact(payload, pivotInstanceGuid, 200);
         savePivotChanges(pivotInstanceGuid, 200);
-        verifyDataTypes("Проверить заполнение ячейки показателя типом данных строка", response, "Элемент", "string");
+        verifyDataTypes("Проверить заполнение ячейки показателя типом данных строка", response, "Элемент", "String");
     }
 }

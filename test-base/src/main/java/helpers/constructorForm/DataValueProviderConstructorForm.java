@@ -16,13 +16,15 @@ public class DataValueProviderConstructorForm {
 
     static {
         PREPROD_CDP2_VALUES.put(DataKey.MODEL_REQUEST, "filesForTests/constructor_form/constructorForm2/preprod/modelRequest.json");
+        PREPROD_CDP2_VALUES.put(DataKey.VALIDATE_SCHEMA_CHANGE_REPORT, "filesForTests/constructor_form/preprod/report_change_schema.json");
         PREPROD_CDP2_VALUES.put(DataKey.DICTIONARY_ID, "7955");
         PREPROD_CDP2_VALUES.put(DataKey.USER_IDENTIFICATOR, "2858aead-d23b-4971-83d9-5a30050990df");
 
 
         PROD_CDP2_VALUES.put(DataKey.MODEL_REQUEST, "filesForTests/constructor_form/constructorForm2/prod/modelRequest.json");
+        PROD_CDP2_VALUES.put(DataKey.VALIDATE_SCHEMA_CHANGE_REPORT, "filesForTests/constructor_form/constructorForm2/prod/modelRequest.json");
         PROD_CDP2_VALUES.put(DataKey.DICTIONARY_ID, "4055");
-        PROD_CDP2_VALUES.put(DataKey.USER_IDENTIFICATOR, "2858aead-d23b-4971-83d9-5a30050990df");
+        PROD_CDP2_VALUES.put(DataKey.USER_IDENTIFICATOR, "e896c066-1c70-49c6-95e3-108f3973e291");
 
         validateCoverage(Environment.PREPROD_CDP2, PREPROD_CDP2_VALUES);
         validateCoverage(Environment.PROD_CDP2, PROD_CDP2_VALUES);

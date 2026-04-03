@@ -15,13 +15,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class PermissionsSteps {
 
 
-    public String searchUserForConstructorForm(String userName, int expectedStatusCode) {
-        return step(format("Поиск пользователя %s в Конструкторе Форм", userName), () -> {
-            String url = SEARCH_USERS_FOR_USER_NAME.getUrlWithParams(userName); // TODO: API bug — Swagger описывает object, фактически возвращается array.
+    public static String searchUserForLogin(String userName, int expectedStatusCode) {
+        return step(format("Поиск пользователя %s по логину", userName), () -> {
+            String url = SEARCH_USERS_FOR_LOGIN.getUrlWithParams(userName); // TODO: API bug — Swagger описывает object, фактически возвращается array.
             // После фикса бэка заменить на response.as(ExtendedUserDto.class)
              Response response = givenAs()
                     .get(url)
                     .then()
+                     .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedStatusCode);

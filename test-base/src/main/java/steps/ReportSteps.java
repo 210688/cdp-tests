@@ -26,10 +26,12 @@ public class ReportSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                 Response response = givenAs()
+                Response response = givenAs()
                         .body(filledJson)
+                        .log().body()
                         .post(url)
                         .then()
+                        .log().all()
                         .extract()
                         .response();
 
