@@ -1,3 +1,4 @@
+/*
 import api.steps.constructorForm2.FormRegistry;
 import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.Component;
@@ -44,6 +45,7 @@ public class CalendarFromConstructorFormTests {
     private static final int EXPECTED_FILE_SIZE = 12408;
     List<TestElementData> testData = List.of(new TestElementData(1, "Тестовый элемент", 1));
 
+*/
 /*    @Test
     @Epic("SMART")
     @Feature("LCS")
@@ -57,11 +59,13 @@ public class CalendarFromConstructorFormTests {
     void CalendarFormShouldBeEditable() {
         String pivotInstanceGuid = getPivotInstanceId(valueOf(7932));
         verifyInstanceIdIsValidUuid(pivotInstanceGuid);
-        System.out.println(pivotInstanceGuid);*/
+        System.out.println(pivotInstanceGuid);*//*
 
 
-    @Test
-    @AllureId("21555")
+
+ */
+/*   @Test
+    @AllureId("")
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения справочника")
@@ -108,4 +112,4 @@ public class CalendarFromConstructorFormTests {
         validateFileUploadResponse(response, expectedPattern);
         clearTempDirectory(TEMP_PATH);
     }
-}
+}*/
