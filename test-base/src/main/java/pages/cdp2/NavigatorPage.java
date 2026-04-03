@@ -54,7 +54,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             nameOfAttribute = $("input[title='Новый атрибут 4']"),
             codeOfAttribute = $("input[title='CODE_4']"),
             searchInUsersListField = $("div.edit__top__right input.ui-input"),
-            tableOfUsers = $("div.users-table"),
+            tableOfUsers = $("div.users-table cdk-virtual-scroll-viewport"),
             resultSearchDict = $(".navigator__search_results__item__name"),
             nameOfCreatedGuInDict = $("div[title='Госуслуга для автотестов']"),
             nameOfCreatedGfInDict = $("div[title='Госфункция для автотестов']"),
@@ -65,6 +65,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             buttonSaveChangeOfDict = $(".trvi-save"),
             refreshOfDictButton = $("div.edit__top span.trvi-refresh"),
             refreshOfRootFolderButton = $("button.trvi-refresh"),
+            refreshOfRolesAndUsersSectionButton = $("div.left-panel span.trvi-refresh"),
             headerHoverOf1Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("1")),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
             headerHoverOf3Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("3")),
@@ -872,15 +873,35 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Удалить нового пользователя из списка раздела 'Роли и пользователи'")
     public NavigatorPage deleteNewUserFromRolesAndUsersSection() {
-        rolesAndUsersRegisterButton.click();
+        /*rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
         searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
-        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
+        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()),ofSeconds(30));
         newUserLoginInTableOfRolesAndUsersSection.shouldBe(visible).doubleClick();
         modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
         deleteButtonInSelectedUserModalWindow.click();
         buttonConfirmDeleteElement.click();
-        modalWindowOfSelectedUser.shouldNotBe(visible);
+        modalWindowOfSelectedUser.shouldNotBe(visible);*/
+        rolesAndUsersRegisterButton.click();
+        titleAllRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        boolean isNewUserPresent = tableOfUsers.has(text(valuesOfProcess.getNewUserLogin()));
+        if(isNewUserPresent){
+            tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()),ofSeconds(10));
+            newUserLoginInTableOfRolesAndUsersSection.shouldBe(visible).doubleClick();
+            modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
+            deleteButtonInSelectedUserModalWindow.click();
+            buttonConfirmDeleteElement.click();
+            modalWindowOfSelectedUser.shouldNotBe(visible);
+        }else {
+            refreshOfRolesAndUsersSectionButton.click();
+            tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
+            newUserLoginInTableOfRolesAndUsersSection.shouldBe(visible).doubleClick();
+            modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
+            deleteButtonInSelectedUserModalWindow.click();
+            buttonConfirmDeleteElement.click();
+            modalWindowOfSelectedUser.shouldNotBe(visible);
+        }
         return this;
     }
 

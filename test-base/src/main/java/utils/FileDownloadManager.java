@@ -468,45 +468,18 @@ public class FileDownloadManager {
     }
 
 
-    // Проверить содержимое PDF файла, если необходимо без проверки размера файла
-    private void checkPdfContentInPageRangeAndSizeDoesNotMatter(String fileName, int startPage, int endPage, String expectedContent) {
-        step(String.format("Проверить содержимое PDF файла '%s' с %d по %d страницу", fileName, startPage, endPage), () -> {
+    // Проверить что размер PDF файла не превышает 30 МВ
+    private void checkPdfFileSizeCompliance(String fileName, long maxFileSizeInMB) {
+        step(String.format("Проверить что размер PDF файла '%s' не превышает %d МВ", fileName, maxFileSizeInMB), () -> {
             Path filePath = Path.of(downloadPath, fileName);
-
-            try (PDDocument document = PDDocument.load(filePath.toFile())) {
-                int totalPages = document.getNumberOfPages();
-                if (startPage < 1 || endPage > totalPages || startPage > endPage) {
-                    throw new IllegalArgumentException("Неверный диапазон страниц: " + startPage + "-" + endPage);
+            try {
+                long maxFileSizeInBytes = maxFileSizeInMB * 1024 * 1024;
+                long actualSize = Files.size(filePath);
+                if (actualSize > maxFileSizeInBytes) {
+                    throw new IllegalStateException("PDF-файл слишком большой: " + actualSize + " байт (> "+ maxFileSizeInMB +"MB)");
                 }
-
-                PDFTextStripper pdfTextStripper = new PDFTextStripper();
-                pdfTextStripper.setStartPage(startPage);
-                pdfTextStripper.setEndPage(endPage);
-
-                String contentPdfFile = pdfTextStripper.getText(document);
-                String actualContentResult = contentPdfFile.trim().replaceAll("\\s+", " ");
-                String expectedContentResult = expectedContent.trim().replaceAll("\\s+", " ");
-
-                if (!actualContentResult.contains(expectedContentResult)) {
-                    int maxLogLength = 1000;
-                    String shortContent = actualContentResult.length() > maxLogLength
-                            ? actualContentResult.substring(0, maxLogLength) + "..."
-                            : actualContentResult;
-
-                    logger.error("ОШИБКА: содержимое файла (обрезано до {} символов):\n{}", shortContent.length(), shortContent);
-                    logger.error("Ожидаемое содержимое:\n{}", expectedContentResult);
-                }
-
-                System.out.println("||||||||||||||||||||||");
-                System.out.println(contentPdfFile);
-                System.out.println("||||||||||||||||||||||");
-
-                assertThat(actualContentResult)
-                        .as("Содержимое файла не соответствует ожиданиям в диапазоне страниц " + startPage + "-" + endPage)
-                        .contains(expectedContentResult);
-
             } catch (IOException e) {
-                throw new RuntimeException("Ошибка при чтении PDF файла: " + fileName, e);
+                throw new RuntimeException("Ошибка при получении размера файла: " + fileName, e);
             }
         });
     }
@@ -526,8 +499,8 @@ public class FileDownloadManager {
         checkPdfContentInPageRange(fileName, pageNumber, pageNumber, expectedContent);
     }
     // Метод для проверки конкретной страницы без проверки на размер файла
-    public void checkPdfFileContentOnPageAndSizeDoesNotMatter(String fileName, int startPageNumber, int endPageNumber, String expectedContent) {
-        checkPdfContentInPageRangeAndSizeDoesNotMatter(fileName, startPageNumber, endPageNumber, expectedContent);
+    public void checkPdfFileSize(String fileName, long maxFileSizeInMB) {
+        checkPdfFileSizeCompliance(fileName, maxFileSizeInMB);
     }
 
     public void checkPdfPageCount(String fileName, int expectedPageCount) {

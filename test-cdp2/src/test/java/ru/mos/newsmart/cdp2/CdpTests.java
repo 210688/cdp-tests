@@ -7,6 +7,8 @@ import models.user.LoadTestUser;
 import org.junit.jupiter.api.*;
 import utils.testBase.Cdp2TestBase;
 
+import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
+import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
 import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
@@ -1121,7 +1123,7 @@ public class CdpTests extends Cdp2TestBase {
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
-    @Component("Функциональная проверка релиза и контента")
+    @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32714")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
@@ -1131,6 +1133,51 @@ public class CdpTests extends Cdp2TestBase {
     @DisplayName("Проверить появление модального окна с приветственным сообщением для нового пользователя")
     @Description("Проверить появление на главной странице модального окна с приветственным сообщением для нового пользователя")
     void checkExistingModalWindowWithHelloMessageForNewUser() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearchOnSidebar()
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                .checkAndDeleteDictNewUsersForExistedNewUser()
+                .checkAndDeleteTestUserFromRolesAndUsersList();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+        mainPage
+                .checkVisibleMessageForNewTestUser();
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .deleteNewUserAccount();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("БП первичной регистрации")
+    @AllureId("33900")
+    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить наличие обучающих материалов в модальном окне с приветственным сообщением для нового пользователя")
+    @Description("Проверить на главной странице наличие обучающих материалов в модальном окне с приветственным сообщением для нового пользователя")
+    void checkExistingTrainingMaterialsInModalWindowWithHelloMessageForNewUser() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
@@ -1167,9 +1214,9 @@ public class CdpTests extends Cdp2TestBase {
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
-    @Component("Функциональная проверка релиза и контента")
+    @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
-    //@AllureId("32714")
+    @AllureId("33898")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1214,9 +1261,9 @@ public class CdpTests extends Cdp2TestBase {
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
-    @Component("Функциональная проверка релиза и контента")
+    @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
-    //@AllureId("32714")
+    @AllureId("33897")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1224,37 +1271,8 @@ public class CdpTests extends Cdp2TestBase {
     @DisplayName("Проверить скачивание файла с обучающими материалами в формате pdf-презентации")
     @Description("Проверить функцию скачивания файла с материалами в формате pdf-презентации для нового пользователя")
     void checkDownloadFileWithTrainingMaterialsInPDFPresentationFormat() {
-        /*loginPage
-                .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());*/
         mainPage
-                /*.checkVisibleMessageForTestUser()
-                .clickEditAppButton();
-        navigatorPage
-                .checkVisibleMessageOnNavigatorHomePage()
-                .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
-        loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
-        mainPage
-                .checkVisibleMessageForNewTestUser()
-                .checkForPresenceTrainingFile()*/
-                .downloadTheTrainingPDFFile();
-        /*loginPage
-                .closeBrowser()
-                .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
-        mainPage
-                .checkVisibleMessageForTestUser()
-                .clickEditAppButton();
-        navigatorPage
-                .checkVisibleMessageOnNavigatorHomePage()
-                .openNavigatorSearch()
-                .deleteNewUserAccount();*/
+                .downloadTheTrainingPDFFile(TRAINING_FILE_NAME.toString(), String.valueOf(TRAINING_PDF_FILE_ID),30, 30);
     }
 
     @Test
@@ -1667,7 +1685,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
-    //@AllureId("33672")
+    @AllureId("33899")
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")

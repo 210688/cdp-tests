@@ -127,19 +127,15 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Скачать обучающий PDF файл")
-    public MainPage downloadTheTrainingPDFFile() {
-        downloadPDFFile(TRAINING_FILE_NAME.toString(), String.valueOf(TRAINING_PDF_FILE_ID),30, String.valueOf(TRAINING_FILE_HEADER));
-        return this;
-    }
 
-    @Step("Скачать PDF файл")
-    public MainPage downloadPDFFile(String fileName, String fileID, int pageCount, String headerOfContent) {
+    @Step("Скачать обучающий PDF файл")
+    public MainPage downloadTheTrainingPDFFile(String fileName, String fileID, int pageCount, long maxFileSizeInMB) {
+        clearTempDirectory(TEMP_PATH);
         FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, fileName);
         Response response = getDownloadFileByIdForServiceUser(fileID,200);
         downloadManager.downloadAndValidateFile(response);
         downloadManager.checkPdfPageCount(fileName, pageCount);
-        downloadManager.checkPdfFileContentOnPageAndSizeDoesNotMatter(fileName, 1,2, headerOfContent);
+        downloadManager.checkPdfFileSize(fileName, maxFileSizeInMB);
         clearTempDirectory(TEMP_PATH);
         return this;
     }
