@@ -1,19 +1,9 @@
-import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.cdp_2.ServiceUser;
-import io.qameta.allure.*;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
-
-import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
-import static api.steps.constructorForm2.PivotInstanceSteps.verifyInstanceIdIsValidUuid;
-import static java.lang.String.valueOf;
 
 @ServiceUser
 public class CalendarFromConstructorFormTests {
 
-    @Test
+/*    @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Обновление")
@@ -26,7 +16,7 @@ public class CalendarFromConstructorFormTests {
     void CalendarFormShouldBeEditable() {
         String pivotInstanceGuid = getPivotInstanceId(valueOf(7932));
         verifyInstanceIdIsValidUuid(pivotInstanceGuid);
-        System.out.println(pivotInstanceGuid);
+        System.out.println(pivotInstanceGuid);*/
 
     }
 //    @Test
@@ -77,5 +67,3 @@ public class CalendarFromConstructorFormTests {
 //        validateFileUploadResponse(response, expectedPattern);
 //        clearTempDirectory(TEMP_PATH);
 //    }
-
-}

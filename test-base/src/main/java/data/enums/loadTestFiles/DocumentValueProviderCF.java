@@ -20,13 +20,11 @@ public class DocumentValueProviderCF {
     static {
         Map<String, String> stageValues = new HashMap<>();
         stageValues.put("ADD_FORM_BUTTON_DOCUMENT", "");
-        stageValues.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/prod/addConnectionExternalDictionaryShablon.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
         preProdValues.put("ADD_FORM_BUTTON_DOCUMENT", "filesForTests/constructor_form/add_button_in_form/preprod/form-template.json");
         preProdValues.put("ADD_CONNECTION_IN_EXTERNAL_DICTIONARY", "filesForTests/constructor_form/add_connection/preprod/form-template.json");
-        preProdValues.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/prod/addConnectionExternalDictionaryShablon.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> preprodCdpV2Values = new HashMap<>();
@@ -67,7 +65,7 @@ public class DocumentValueProviderCF {
         prodCdpV2Values.put("USER_ROLES", "filesForTests/constructor_form/prod/user_roles_from_user.json");
         prodCdpV2Values.put("VALIDATE_SCHEMA", "filesForTests/constructor_form/prod/validate_schema.json");
         prodCdpV2Values.put("VALIDATE_SCHEMA_REPORT", "filesForTests/constructor_form/prod/validate_schema_report.json");
-        prodCdpV2Values.put("VALIDATE_SCHEMA_COMPOSITE_FILTER", "filesForTests/constructor_form/prod/validate_schema_composite filters.json");
+        prodCdpV2Values.put("VALIDATE_SCHEMA_COMPOSITE_FILTER", "filesForTests/constructor_form/prod/validate_schema_composite_filters.json");
         prodCdpV2Values.put("VALIDATE_SCHEMA_CHANGE_REPORT", "filesForTests/constructor_form/prod/report_change_schema.json");
         prodCdpV2Values.put("NUMBERING", "filesForTests/constructor_form/numbering/returnOrHidingNumber.json");
         preprodCdpV2Values.put("ADD_FILTERS_AND", "filesForTests/constructor_form/report/prod/addFiltersAnd.json");
@@ -76,7 +74,6 @@ public class DocumentValueProviderCF {
 
         Map<String, String> prodValues = new HashMap<>();
         prodValues.put("REPORTER_V1_MORPHER_GET_DECLINATION_REQUEST", "filesForTests/reporter/v1_morpher_get_declination/request/request.json");
-        prodValues.put("CONNECTION_RESPONSE", "filesForTests/constructor_form/add_connection/prod/addConnectionExternalDictionaryShablon.json");
 
 
         documentValuesMap.put("STAGE", stageValues);

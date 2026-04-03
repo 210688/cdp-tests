@@ -22,8 +22,6 @@ public class ObjectSteps {
         return step("Удаление объектов с ID: " + objectIds, () -> {
             System.out.println("Deleting objectIds: " + objectIds);
             Response response = BaseSteps.deleteObjectsAsService(objectIds);
-            System.out.println("Delete status code: " + response.statusCode());
-            System.out.println("Delete body: " + response.asPrettyString());
             checkStatusCode(response.statusCode(), 200);
             return response;
         });
@@ -43,7 +41,6 @@ public class ObjectSteps {
      */
     public static void verifyDeletionSuccess(Response response) {
         step("Проверить успешность удаления созданных форм", () -> {
-            System.out.println("Удаленный объект response: " + response.asPrettyString());
 
             List<Map<String, Object>> resultList = response.jsonPath().getList("");
             SoftAssertions softly = new SoftAssertions();

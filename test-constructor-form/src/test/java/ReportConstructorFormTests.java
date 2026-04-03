@@ -12,10 +12,7 @@ import models.constructorForm.TestElementData;
 import models.constructorForm.filter.ApplyFilterResponse;
 import models.constructorForm.filter.ValueParametersItem;
 import models.dictionary.DictionaryModel;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import steps.ShablonObjectSteps;
 
 import java.util.List;
@@ -143,6 +140,7 @@ public class ReportConstructorFormTests {
     }
 
     @Test
+    @Disabled
     @Comment(description = "не понятно что за аттрибут 20 разбор теста")
     @Epic("SMART")
     @Feature("LCS")

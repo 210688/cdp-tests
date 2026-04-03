@@ -126,7 +126,7 @@ public class PermissionsAndDeniedTests {
         String groupShouldRemain = "NEW_USER";
         List<String> roles = List.of("Внешний пользователь");
 
-        String userId = permissionsSteps.searchUserForLogin("autotest_test_user_add_group", SC_OK);
+        String userId = searchUserForLogin("autotest_test_user_add_group", SC_OK);
         UserDto userAccessGroupAdd = getUserById(userId, 200);
         checkGroupExistsForUser(userAccessGroupAdd, groupToRemove, groupShouldRemain);
         Response response = deleteAccessGroupToUser(userId, roles, 200);
@@ -152,7 +152,7 @@ public class PermissionsAndDeniedTests {
     void checkUserAccessAddGroup() {
         List<String> roles = List.of("Внешний пользователь");
 
-        String userId = permissionsSteps.searchUserForLogin("autotest_test_user_addd_group", SC_OK);
+        String userId = searchUserForLogin("autotest_test_user_addd_group", SC_OK);
         Response response = addAccessGroupToUser(userId, roles, 200);
         checkAccessGroupAdded("autotest_test_user_addd_group", "Внешний пользователь",  response);
         deleteAccessGroupToUser(userId, roles, 200);
