@@ -1,5 +1,6 @@
 package ru.mos.smart.cdp.api;
 
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
@@ -16,6 +17,7 @@ import static org.apache.http.HttpStatus.SC_OK;
 @Story("BPM-MANAGER")
 public class BpmManagerTests {
     @Test
+    @Comment(issue = "падает постоянно 504, нужно просить менеждеров, чтобы поднимали сервис или разбирались в чём дело")
     @AllureId("21252")
     @Owner("Gordienko")
     @Layer("api")
