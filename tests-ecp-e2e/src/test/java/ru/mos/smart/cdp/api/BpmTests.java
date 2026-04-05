@@ -422,11 +422,12 @@ public class BpmTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2496")
     @AllureId("23841")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Проверка версий инстансов БП по массиву идентификаторов")
     @Description("Проверить, что получаем версии инстансов БП по массиву идентификаторов")
     void checkingBpInstanceVersionsByArrayOfIdentifiers() throws IOException {
