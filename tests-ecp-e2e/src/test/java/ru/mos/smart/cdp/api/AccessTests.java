@@ -1778,6 +1778,20 @@ public class AccessTests {
                 ("REQUEST", "NULL", SC_NOT_FOUND);
         AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithOneEmptyFieldId(errorMessage, DOCUMENT_NOT_FOUND_ID.content);
     }
+
+    @Test
+    @AllureId("33907")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору из спецсимволов")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору из спецсимволов")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithFromSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithFromSpecialCharacters
+                ("!", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_BAD_REQUEST);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithFromSpecialCharacters(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_RECEIVING.content);
+    }
 }
 
 
