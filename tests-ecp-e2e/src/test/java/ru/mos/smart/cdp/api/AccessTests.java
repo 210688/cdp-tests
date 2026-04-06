@@ -1792,6 +1792,19 @@ public class AccessTests {
                 ("!", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_BAD_REQUEST);
         AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithFromSpecialCharacters(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_RECEIVING.content);
     }
+
+    @Test
+    @AllureId("33911")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору с недостающими правами")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с недостающими правами")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithMissingRights() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithFromSpecialCharacters
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_BAD_REQUEST);
+    }
 }
 
 
