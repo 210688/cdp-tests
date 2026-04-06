@@ -1820,6 +1820,19 @@ public class AccessTests {
                 ("REQ", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_NOT_FOUND);
         AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierToAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED.content);
     }
+
+    @Test
+    @AllureId("33922")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору с методом POST")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с методом POST")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithThePostMethod
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_INTERNAL_SERVER_ERROR);
+    }
 }
 
 
