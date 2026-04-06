@@ -1832,6 +1832,7 @@ public class AccessTests {
     void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithThePostMethod() {
         ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithThePostMethod
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
 }
 
