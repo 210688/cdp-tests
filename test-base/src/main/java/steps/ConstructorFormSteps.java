@@ -121,9 +121,9 @@ public class ConstructorFormSteps {
                         .replace("{{dictId}}", dictId);
                 Response response = givenAs()
                         .body(filledJson)
-                        .log().body()
                         .post(url)
                         .then()
+                        .log().all()
                         .extract()
                         .response();
 

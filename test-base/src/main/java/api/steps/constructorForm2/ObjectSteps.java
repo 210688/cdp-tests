@@ -15,12 +15,15 @@ import static io.qameta.allure.Allure.step;
  */
 public class ObjectSteps {
 
+    private ObjectSteps() {
+        // utility class
+    }
+
     /**
-     * Массовое удаление объектов сервисным пользователем
+     * Массовое удаление объектов сервисным пользователем.
      */
     public static Response deleteObjectsAsService(List<Integer> objectIds) {
         return step("Удаление объектов с ID: " + objectIds, () -> {
-            System.out.println("Deleting objectIds: " + objectIds);
             Response response = BaseSteps.deleteObjectsAsService(objectIds);
             checkStatusCode(response.statusCode(), 200);
             return response;
@@ -28,7 +31,7 @@ public class ObjectSteps {
     }
 
     /**
-     * Удаление одного объекта сервисным пользователем
+     * Удаление одного объекта сервисным пользователем.
      */
     public static Response deleteObjectAsService(int objectId) {
         return step("Удаление объекта с ID: " + objectId,
@@ -37,31 +40,43 @@ public class ObjectSteps {
     }
 
     /**
-     * Проверить успешность операций удаления
+     * Проверка успешности удаления объектов по ответу API.
      */
     public static void verifyDeletionSuccess(Response response) {
-        step("Проверить успешность удаления созданных форм", () -> {
-
+        step("Проверить успешность удаления объектов", () -> {
             List<Map<String, Object>> resultList = response.jsonPath().getList("");
             SoftAssertions softly = new SoftAssertions();
 
-            for (Map<String, Object> item : resultList) {
-                Object metaObject = item.get("metaObject");
-                Object status = item.get("status");
+            softly.assertThat(resultList)
+                    .as("Ответ удаления должен содержать список результатов")
+                    .isNotNull()
+                    .isNotEmpty();
 
-                softly.assertThat(status)
-                        .as("После удаления объектов статус должен быть 'Success' для формы с ID: %s. fullItem=%s",
-                                metaObject, item)
-                        .isEqualTo("Success");
+            if (resultList != null) {
+                for (Map<String, Object> item : resultList) {
+                    Object metaObject = item.get("metaObject");
+                    Object status = item.get("status");
+
+                    softly.assertThat(status)
+                            .as(
+                                    "После удаления статус должен быть 'Success' для объекта с ID: %s. fullItem=%s",
+                                    metaObject,
+                                    item
+                            )
+                            .isEqualTo("Success");
+                }
             }
+
             softly.assertAll();
         });
     }
 
+    /**
+     * Массовое удаление объектов с немедленной проверкой результата.
+     */
     public static void deleteObjectsAndVerify(List<Integer> objectIds) {
         step("Удалить объекты и проверить результат: " + objectIds, () -> {
-            Response response = BaseSteps.deleteObjectsAsService(objectIds);
-            checkStatusCode(response.statusCode(), 200);
+            Response response = deleteObjectsAsService(objectIds);
 
             try {
                 verifyDeletionSuccess(response);
@@ -75,6 +90,9 @@ public class ObjectSteps {
         });
     }
 
+    /**
+     * Удаление одного объекта с немедленной проверкой результата.
+     */
     public static void deleteObjectAndVerify(int objectId) {
         deleteObjectsAndVerify(Collections.singletonList(objectId));
     }
