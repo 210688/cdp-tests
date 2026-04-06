@@ -1817,7 +1817,8 @@ public class AccessTests {
     @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору на неподдерживаемый документ")
     void getDocumentOfTheSpecifiedTypeRequestByIdentifierToAnUnsupportedDocument() {
         ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierToAnUnsupportedDocument
-                ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_BAD_REQUEST);
+                ("REQ", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_NOT_FOUND);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierToAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED.content);
     }
 }
 
