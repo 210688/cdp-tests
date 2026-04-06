@@ -4,7 +4,7 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import models.cdp_2.UserDto;
 
-import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.GET_USER_BY_ID;
 import static data.endpoints.ConstructorFormEndpoint.GET_USER_BY_USER_NAME;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -13,7 +13,7 @@ public class UserSteps {
 
     @Step("Получить пользователя по логину: {username}")
     public static UserDto getUserByUserName(String username, int expectedStatusCode) {
-        Response response = getConstructorForm2ServiceUser()
+         Response response = givenAs()
                 .get(GET_USER_BY_USER_NAME.getUrlWithParams(username))
                 .then()
                 .extract().response();
@@ -23,7 +23,7 @@ public class UserSteps {
 
     @Step("Получить пользователя по id: {username}")
     public static UserDto getUserById(String username, int expectedStatusCode) {
-        Response response = getConstructorForm2ServiceUser()
+         Response response = givenAs()
                 .get(GET_USER_BY_ID.getUrlWithParams(username))
                 .then()
                 .extract().response();

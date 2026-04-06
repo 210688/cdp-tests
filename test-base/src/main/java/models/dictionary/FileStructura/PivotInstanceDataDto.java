@@ -1,11 +1,13 @@
 package models.dictionary.FileStructura;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 
 import java.util.List;
 
 @Getter
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class PivotInstanceDataDto {
     private Boolean hasChanges;
     private String pivotInstanceGuid;
@@ -21,6 +23,7 @@ public class PivotInstanceDataDto {
     private Object pendingCells;
 
     @Getter
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class ColumnData {
         private Integer column;
         private Object rowsDataIndices;
@@ -28,6 +31,7 @@ public class PivotInstanceDataDto {
     }
 
     @Getter
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class DataItem {
         @JsonProperty("$type")
         private String type;
@@ -37,6 +41,7 @@ public class PivotInstanceDataDto {
     }
 
     @Getter
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class FileLinkDto {
         private String fileId;
         private String fileName;
@@ -51,6 +56,7 @@ public class PivotInstanceDataDto {
     }
 
     @Getter
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class StyleData {
         private Integer row;
         private Integer column;

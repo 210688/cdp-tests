@@ -3,6 +3,7 @@ package steps;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp_2.UserDto;
 import models.constructorForm.*;
 import models.constructorForm.filter.ApplyFilterResponse;
 import models.constructorForm.getObjectDicitonary.DictionaryItem;
@@ -21,8 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static data.enums.constructorForm2.DataKey.MODEL_REQUEST;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
@@ -37,7 +37,7 @@ public class ConstructorFormSteps {
 
     private SuccessObjectDto createFormData(String stepName, SuccessObjectDto formData) {
         return step(stepName, () -> {
-            Response response = getConstructorForm2ServiceUser()
+            Response response = givenAs()
                     .body(formData)
                     .post(META_OBJECT_ENDPOINT.getUrl())
                     .then()
@@ -47,21 +47,21 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static UserInfoByUserId getUserInfoById(String userIdentificator) {
-        return step("Получить данные о пользователе по идентификатору", () -> {
-            Response response = getConstructorForm2ServiceUser()
-                    .get(USER_INFO_BY_ID.getUrlWithParams(userIdentificator))
+    public static UserDto getUserById(String userId, int expectedStatusCode) {
+        return step("Получить пользователя по id", () -> {
+            Response response = givenAs()
+                    .get(USER_INFO_BY_ID.getUrlWithParams(userId))
                     .then()
-                    .extract().response();
-            checkStatusCode(response.statusCode(), 200);
-            return response.as(UserInfoByUserId.class);
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedStatusCode);
+            return response.as(UserDto.class);
         });
     }
 
-
-    public static UserInfo userInfo() {
-        return step("Получить данные о пользователе", () -> {
-            Response response = getConstructorForm2ServiceUser()
+    public static UserInfo getAuthorizationUserInfo() {
+        return step("Получить информацию об авторизованном пользователе.", () -> {
+            Response response = givenAs()
                     .get(USER_INFO_ENDPOINT.getUrl())
                     .then()
                     .extract().response();
@@ -70,10 +70,9 @@ public class ConstructorFormSteps {
         });
     }
 
-
     public FolderDto createFolder(FolderDto expectedData) {
         return step("Создать папку", () -> {
-            Response response = getConstructorForm2ServiceUser()
+            Response response = givenAs()
                     .body(expectedData)
                     .post(META_OBJECT_ENDPOINT.getUrl())
                     .then()
@@ -96,7 +95,7 @@ public class ConstructorFormSteps {
                 ObjectMapper mapper = new ObjectMapper();
                 JsonNode jsonNode = mapper.readTree(filledJson);
 
-                Response response = givenServiceUserCdpV2()
+                Response response = givenAs()
                         .body(filledJson)
                         .put(formModelUrl)
                         .then()
@@ -121,7 +120,7 @@ public class ConstructorFormSteps {
                 String filledJson = template
                         .replace("{{code}}", code)
                         .replace("{{dictId}}", dictId);
-                Response response = givenServiceUserCdpV2()
+                Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -147,7 +146,7 @@ public class ConstructorFormSteps {
                         .replace("{{reportId}}", reportId)
                         .replace("{{objectVersion}}", objectVersion);
 
-                Response response = getConstructorForm2ServiceUser()
+                Response response = givenAs()
                         .body(filledJson)
                         .put(url)
                         .then()
@@ -163,9 +162,9 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response getRolesForUser(String userId, int httpStatusCode) {
+    public static Response getUserRoles(String userId, int httpStatusCode) {
         return step("Получить список групп доступа у пользователя", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .get(GET_ROLES_FOR_USER_ENDPOINT.getUrlWithParams(userId))
                     .then()
                     .extract().response();
@@ -177,7 +176,7 @@ public class ConstructorFormSteps {
 
     public static Response getListObjectPlatform(int httpStatusCode) {
         return step("Получить список объектов платформы", () -> {
-            Response response = getConstructorForm2ServiceUser()
+            Response response = givenAs()
                     .get(CDP_V2_ENDPOINT.getUrl() + "/GetAll")
                     .then()
                     .extract().response();
@@ -188,7 +187,7 @@ public class ConstructorFormSteps {
 
     public static Response getDownloadImage(int httpStatusCode) {
         return step("Скачать изображение", () -> {
-            Response response = getConstructorForm2ServiceUser()
+            Response response = givenAs()
                     .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "ea055f97-82f2-467d-a51c-0eca09aefa39")
                     .then()
                     .extract().response();
@@ -199,7 +198,7 @@ public class ConstructorFormSteps {
 
     public static List<PermissionsDtoItem> getUserAccessRightToTheObject(String formId, int httpStatusCode) {
         return step("Получить права доступа пользователя по идентификатору объекта.", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .get(GET_SUBJECT_PERMISSIONS_BY_METAOBJECT_ID.getUrlWithParams(formId))
                     .then()
                     .extract().response();
@@ -211,7 +210,7 @@ public class ConstructorFormSteps {
 
     public static void addDictionaryReadAccess(List<PermissionsDtoItem> payload, int httpStatusCode) {
         step("Добавить тестового пользователя с доступом на чтение в тестовый справочник", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(payload)
                     .post(ADD_PERMISSIONS_SUBJECT.getUrl())
                     .then()
@@ -224,7 +223,7 @@ public class ConstructorFormSteps {
 
     public static Response revokeSubjectsPermission(List<PermissionsDtoItem> payload, int httpStatusCode) {
         return step("Отозвать права доступа на объект", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(payload)
                     .post(REVOKE_SUBJECT_PERMISSIONS.getUrl())
                     .then()
@@ -236,7 +235,7 @@ public class ConstructorFormSteps {
 
     public static void deleteAllAccessToObject(String formId, int httpStatusCode) {
         step("Удалить все права доступа объекта репозитория.", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .delete(DELETE_ALL_PERMISSIONS_SUBJECT.getUrlWithParams(formId))
                     .then()
                     .extract().response();
@@ -248,7 +247,7 @@ public class ConstructorFormSteps {
 
     public static Response getDownloadPdf(int httpStatusCode) {
         return step("Скачать 'pdf' файл ", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + "ea055f97-82f2-467d-a51c-0eca09aefa39")
                     .then()
                     .extract().response();
@@ -259,7 +258,7 @@ public class ConstructorFormSteps {
 
     public static Response getDownloadFileById(String fileId, int httpStatusCode) {
         return step("Скачать 'pdf' файл", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + fileId)
                     .then()
                     .extract()
@@ -274,7 +273,7 @@ public class ConstructorFormSteps {
     public static DictionaryItem getStructureDictionary(int dictionaryId, int httpStatusCode) {
         return step("Получить структуру справочника", () -> {
             String url = GET_DICTIONARY_STRUCTURE.getUrlWithParams(dictionaryId);
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .get(url)
                     .then()
                     .extract().response();
@@ -286,7 +285,7 @@ public class ConstructorFormSteps {
     public static Response getObjectsDictionary(int dictionaryId, int httpStatusCode) {
         return step("Получить структуру созданного справочника", () -> {
             String url = GET_OBJECT_DICTIONARY.getUrlWithParams(dictionaryId);
-            Response response = getConstructorForm2ServiceUser()
+            Response response = givenAs()
                     .get(url)
                     .then()
                     .extract().response();
@@ -298,7 +297,7 @@ public class ConstructorFormSteps {
     public static ServerModelResponse getListObjectForm(String formId, int httpStatusCode) {
         return step("Получить список добавленных объектов на форму", () -> {
             String url = GEt_OBJECT_ID_ENDPOINT.getUrlWithParams(formId);
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .get(url)
                     .then()
                     .extract().response();
@@ -310,7 +309,7 @@ public class ConstructorFormSteps {
     public static Response savePivotChanges(String pivotInstanceGuid, int httpStatusCode) {
         String url = SAVE_PIVOT_INSTANCE.getUrlWithParams(pivotInstanceGuid);
         return step("Сохранить изменения объекта после внесения изменений", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .post(url)
                     .then()
                     .extract()
@@ -320,11 +319,10 @@ public class ConstructorFormSteps {
         });
     }
 
-
     public static Response addFillFact(List<ColumnData> payload, String indicatorId, int httpStatusCode) {
         String url = CHANGES_CELLS.getUrlWithParams(indicatorId);
         return step("Отправить запрос на заполнение ячеек", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(payload)
                     .post(url)
                     .then()
@@ -339,7 +337,7 @@ public class ConstructorFormSteps {
         String url = LOAD_FILE_IN_STORAGE_TYPE_ENDPOINT.getUrlWithParams(storage) + fileToUpload.getName();
 
         return step("Загрузить файл в хранилище", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .contentType(MULTIPART)
                     .multiPart("formFile", fileToUpload, "text/plain")
                     .post(url)
@@ -354,7 +352,7 @@ public class ConstructorFormSteps {
     public static Response getFileFromStorage(String fileId, int httpStatusCode) {
         String url = FILES_STORAGE_ENDPOINT.getUrlWithParams(fileId);
         return step("Получить файл из хранилище", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .get(url)
                     .then()
                     .extract()
@@ -367,7 +365,7 @@ public class ConstructorFormSteps {
     public static void removeFileInStorage(String fileId, int expectedHttpStatusCode) {
         step("Удалить созданный файл в хранилище", () -> {
             String url = FILES_STORAGE_ENDPOINT.getUrlWithParams(fileId);
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .delete(url)
                     .then()
                     .extract().response();
@@ -378,7 +376,7 @@ public class ConstructorFormSteps {
     public static void removeFileInStoragee(int expectedHttpStatusCode) {
         step("Удалить созданный файл в хранилище", () -> {
             String url = "filestorage/tus";
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .post(url)
                     .then()
                     .extract().response();
@@ -398,7 +396,7 @@ public class ConstructorFormSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                Response response = givenServiceUserCdpV2()
+                Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()
@@ -417,7 +415,7 @@ public class ConstructorFormSteps {
     public static Response cutRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
         return step("Вырезать строку из справочника", () -> {
             String url = CUT_ROWS_IN_DICTIONARY_ENDPOINT.getUrlWithParams(pivotInstanceId);
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(requestBody)
                     .post(url)
                     .then()
@@ -430,7 +428,7 @@ public class ConstructorFormSteps {
     public static void deleteRowsInDictionary(String pivotInstanceId, int[] requestBody, int expectedHttpStatusCode) {
         step("Удалить строку из справочника", () -> {
             String url = DELETE_ROWS_IN_DICTIONARY.getUrlWithParams(pivotInstanceId);
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(requestBody)
                     .post(url)
                     .then()
@@ -443,7 +441,7 @@ public class ConstructorFormSteps {
     public static void copyDictionaryRows(String pivotInstanceId, int[] rowsBody, int expectedHttpStatusCode) {
         step("Скопировать строку  из таблицы", () -> {
             String url = COPY_ROWS_FROM_DICTIONARY.getUrlWithParams(pivotInstanceId);
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(rowsBody)
                     .post(url)
                     .then()
@@ -455,7 +453,7 @@ public class ConstructorFormSteps {
     public static void pasteDictionaryRows(String pivotInstanceId, int rowsBody, int expectedHttpStatusCode) {
         step(String.format("Вставить скопированные строки с позиции %s", (rowsBody)), () -> {
             String url = PASTE_ROWS_FROM_DICTIONARY.getUrlWithParams(pivotInstanceId, String.valueOf(rowsBody));
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(rowsBody)
                     .post(url)
                     .then()
@@ -467,7 +465,7 @@ public class ConstructorFormSteps {
     public static void pasteRowsInDictionaryBuck(String pivotInstanceId, int[] rowsBody, int expectedHttpStatusCode) {
         step(String.format("Вставить скопированные строки с позиции %s", Arrays.toString(rowsBody)), () -> {
             String url = PASTE_ROWS_FROM_DICTIONARY.getUrlWithParams(pivotInstanceId, Arrays.toString(rowsBody));
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(rowsBody)
                     .post(url)
                     .then()
@@ -479,7 +477,7 @@ public class ConstructorFormSteps {
     public static ValidateSchema getSchemaValidate(String fileName, int expectedHttpStatusCode) {
         return step("Отправить запрос на валидацию схемы", () -> {
             String jsonValidate = readStringFromFile(getDocumentValueCF(fileName));
-            Response response = getConstructorForm2ServiceUser()
+            Response response = givenAs()
                     .body(jsonValidate)
                     .post(VALIDATE_REQUEST.getUrl())
                     .then()
@@ -497,7 +495,7 @@ public class ConstructorFormSteps {
             requestBody.put("rows", rowsBody);
             requestBody.put("requestedRows", rowsBody);
 
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(requestBody)
                     .post(url)
                     .then()
@@ -509,7 +507,7 @@ public class ConstructorFormSteps {
     public static PivotInstanceDataDto writeFileToCell(String pivotId, Object payload, int httpStatusCode) {
         String url = CHANGES_CELLS.getUrlWithParams(pivotId);
         return step("Отправить запрос на запись ссылки на файл в ячейку", () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(payload)
                     .post(url)
                     .then()
@@ -523,7 +521,7 @@ public class ConstructorFormSteps {
     public static SourceResponse saveModelFormGetObjectVersionId(String formId, SourceResponse objectVersion, int httpStatusCode) {
         return step("Сохранить модель для получения 'objectVersion'", () -> {
             String url = SAVE_OBJECT_MODEL_FORM.getUrlWithParams(formId);
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(objectVersion)
                     .post(url)
                     .then()
@@ -538,7 +536,7 @@ public class ConstructorFormSteps {
     public static Response createUpdate(ObjectFormResponse objectFormResponse, int httpStatusCode) {
         return step("Создать файл обновления", () -> {
             String url = CREATE_UPDATES.getUrl();
-            Response response = getConstructorForm2ServiceUser()
+            Response response = givenAs()
                     .body(objectFormResponse)
                     .post(url)
                     .then()
@@ -553,7 +551,7 @@ public class ConstructorFormSteps {
     public static void filterApplication(String reportId, ApplyFilterResponse applyFilterResponse, int httpStatusCode) {
         step("Применить фильтр", () -> {
             String url = GET_INSTANCE_ID.getUrlWithParams(reportId);
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(applyFilterResponse)
                     .post(url)
                     .then()
@@ -566,7 +564,7 @@ public class ConstructorFormSteps {
     public static Response requestFilters(String reportId, int httpStatusCode) {
         return step("Запрос фильтра", () -> {
             String url = GET_PARAMETRS.getUrlWithParams(reportId);
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .get(url)
                     .then()
                     .extract()
@@ -579,7 +577,7 @@ public class ConstructorFormSteps {
     public static Response getModelDictionary(String dictionaryId, DictModelItem[] modelAttributes, int httpStatusCode) {
         return step(format("Получить модель тестовго справочника %s", dictionaryId), () -> {
             String url = GET_DICTIONARY_MODEL.getUrlWithParams(dictionaryId);
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .body(modelAttributes)
                     .post(url)
                     .then()
@@ -593,7 +591,7 @@ public class ConstructorFormSteps {
     public static Response sendCreateModel(int expectedHttpStatusCode) {
         String body = json(MODEL_REQUEST);
         return step("Отправить запрос на валидацию схемы", () -> {
-            Response response = getConstructorForm2ServiceUser()
+            Response response = givenAs()
                     .body(body)
                     .post(GET_MODEL_PARAMETRS.getUrl())
                     .then()

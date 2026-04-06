@@ -4,7 +4,7 @@
             "dictionaries": [
                 {
                     "forceAddVirtualElement": true,
-                    "dictionaryId": 3587,
+                    "dictionaryId": 8867,
                     "filter": {
                         "value": null,
                         "attribute": {
@@ -30,7 +30,7 @@
                 {
                     "dictionaryAttributes": [
                         {
-                            "dictionaryId": 3587,
+                            "dictionaryId": 8867,
                             "attribute": {
                                 "discriminator": "OwnAttributeDefinitionDto",
                                 "id": 2
@@ -42,11 +42,11 @@
                 },
                 {
                     "name": "показатель для автотеста",
-                    "indicatorId": 3590,
+                    "indicatorId": 8868,
                     "isVisible": true,
                     "dictionaries": [
                         {
-                            "dictionaryId": 3587,
+                            "dictionaryId": 8867,
                             "filter": {
                                 "value": null,
                                 "attribute": {
@@ -65,7 +65,7 @@
         "parameters": [],
         "styleOptions": [],
         "code": "auto_pivot",
-        "id": 3585,
+        "id": 8869,
         "name": "Отчет для автотеста"
     }
 }

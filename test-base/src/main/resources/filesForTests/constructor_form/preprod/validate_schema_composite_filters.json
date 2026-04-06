@@ -10,7 +10,7 @@
                     "forceAddVirtualElement": false,
                     "groupingMethod": "Default",
                     "virtualElements": [],
-                    "dictionaryId": 2858,
+                    "dictionaryId": 8864,
                     "filter": {
                         "type": "Or",
                         "filters": [
@@ -74,7 +74,7 @@
                 {
                     "dictionaryAttributes": [
                         {
-                            "dictionaryId": 2858,
+                            "dictionaryId": 8864,
                             "attribute": {
                                 "discriminator": "OwnAttributeDefinitionDto",
                                 "id": 1
@@ -124,7 +124,7 @@
                 {
                     "dictionaryAttributes": [
                         {
-                            "dictionaryId": 2858,
+                            "dictionaryId": 8864,
                             "attribute": {
                                 "discriminator": "OwnAttributeDefinitionDto",
                                 "id": 2
@@ -174,7 +174,7 @@
                 {
                     "dictionaryAttributes": [
                         {
-                            "dictionaryId": 2858,
+                            "dictionaryId": 8864,
                             "attribute": {
                                 "discriminator": "OwnAttributeDefinitionDto",
                                 "id": 3
@@ -224,7 +224,7 @@
                 {
                     "dictionaryAttributes": [
                         {
-                            "dictionaryId": 2858,
+                            "dictionaryId": 8864,
                             "attribute": {
                                 "discriminator": "OwnAttributeDefinitionDto",
                                 "id": 4
@@ -429,7 +429,7 @@
             ]
         },
         "code": "Report_autoDictionary_saved_as",
-        "id": 2860,
+        "id": 8865,
         "name": "Справочник из автотеста сохраненный как"
     }
 }

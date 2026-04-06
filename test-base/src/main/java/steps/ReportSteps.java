@@ -5,13 +5,11 @@ import io.restassured.response.Response;
 
 import java.io.IOException;
 
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.ADD_FILTERS_ENDPOINT;
-import static data.endpoints.ConstructorFormEndpoint.SAVE_OBJECT_PIVOT_ENDPOINT;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
-import static java.lang.String.format;
 import static utils.FileUtils.readStringFromFile;
 
 public class ReportSteps {
@@ -28,7 +26,7 @@ public class ReportSteps {
 
                 new ObjectMapper().readTree(filledJson);
 
-                Response response = givenServiceUserCdpV2()
+                Response response = givenAs()
                         .body(filledJson)
                         .post(url)
                         .then()

@@ -21,9 +21,9 @@ public class MainTests {
     @Owner("Soldatov")
     @AllureId("20708")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Проверить уникальность полей формы возможностей")
-    @Description("Проверить, что значения полей guide, code, id и name уникальны")
-    public void shouldHaveUniqueFieldsInConstructorFormTest() {
+    @DisplayName("Доступность Возможностей")
+    @Description("Проверить, что форма возможностей возвращает уникальный guide, code, id")
+    public void getInfoAllUserFromConstructorFormTest() {
         FormsEnvironmentConfig forms = getEnvironmentForm();
         Response response = getObjectFormAction("FORM_ACTIONS");
         checkStructureFormActions(response,

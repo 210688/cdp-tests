@@ -37,7 +37,7 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "subjects/api/RoleMappings/AddRolesToUser?userId=%s"
     )),
 
-    SEARCH_USERS_FOR_USER_NAME(Map.of(
+    SEARCH_USERS_FOR_LOGIN(Map.of(
             STAGE, "app/cdpmain/repository/api/MetaObjects/",
             PREPROD, "app/cdpmain/repository/api/MetaObjects/",
             PROD, "app/cdpmain/repository/api/MetaObjects/",

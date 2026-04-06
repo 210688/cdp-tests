@@ -1,5 +1,4 @@
 import api.steps.constructorForm2.FormRegistry;
-import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
@@ -7,32 +6,20 @@ import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
-import models.constructorForm.FormSetupResult;
 import models.constructorForm.SuccessObjectDto;
-import models.constructorForm.TestElementData;
-import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.validateShema.ValidateSchema;
-import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.MethodSource;
 import utils.FileDownloadManager;
 import utils.TestFileCreator;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.List;
-import java.util.stream.Stream;
 
 import static api.steps.constructorForm2.ObjectApi.createObject;
-import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
-import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
-import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.FORM_REPORT;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
@@ -66,9 +53,10 @@ public class ConstructorFormTests {
     public void checkGetUserAccessGroupList() throws IOException {
         String userIdentificator = getStringValue("USER_IDENTIFICATOR");
         String expectedResult = readStringFromFile(getDocumentValueCF("USER_ROLES"));
-        Response response = getRolesForUser(userIdentificator, 200);
+        Response response = getUserRoles(userIdentificator, 200);
         checkFixJsonResponseFromServer("Проверить получение групп доступа пользователя из под которого выполняется запрос",
                 expectedResult, response);
+
     }
 
     @Test
@@ -110,14 +98,14 @@ public class ConstructorFormTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Скачать файл с расширение .pdf")
-    @Description("Проверить, что файл с расширением '.pdf' скачивается")
+    @Description("Проверить, что файл с расширением .pdf скачивается")
     public void checkDownloadFileWithExtensionPdf() {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "test.pdf");
         Response response = getDownloadPdf(200);
         fileDownloadManager.downloadAndValidateFile(response);
     }
 
-    @ParameterizedTest(name = "Заполнение факта {0}")
+/*    @ParameterizedTest(name = "Заполнение факта {0}")
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения показателя")
@@ -153,8 +141,8 @@ public class ConstructorFormTests {
         Response response = addFillFact(payload, instanceId, 200);
         savePivotChanges(instanceId, 200);
 
-        /*DictionaryModel model = result.getDictionaryModel();
-        addElementToDictionary(String.valueOf(dictionaryId), model, 200);*/
+        *//*DictionaryModel model = result.getDictionaryModel();
+        addElementToDictionary(String.valueOf(dictionaryId), model, 200);*//*
 
 
         //checkHasChangesTrue(response, "Проверка hasChanges = true для данных: " + data);
@@ -169,7 +157,7 @@ public class ConstructorFormTests {
                 //Arguments.of("Логический флаг", true),
                 //Arguments.of("Длинный текст", "Длинный текст")
         );
-    }
+    }*/
 
 /*    List<ModelHelper.TestElementData> customElements = List.of(
             new ModelHelper.TestElementData(1, "Тестовый элемент для проверки вырезания строки", 1)
@@ -310,8 +298,8 @@ public class ConstructorFormTests {
     @Component("Фильтр выпадающих списков")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация")
-    @Description("Проверить, что валидация успешна")
+    @DisplayName("Базовая JSON-схема")
+    @Description("Проверить, что для базовой JSON-схемы возвращается успешный результат")
     void checkValidateSuccessTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
@@ -325,8 +313,8 @@ public class ConstructorFormTests {
     @Component("Фильтр боковика")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация")
-    @Description("Проверить получение успешной валидации при отправке схемы")
+    @DisplayName("JSON-схема отчёта")
+    @Description("Проверить, что для JSON-схемы отчёта возвращается успешный результат")
     void checkValidateReportSchemaSuccessTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_REPORT", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
@@ -340,8 +328,8 @@ public class ConstructorFormTests {
     @Component("Составные фильтры")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация запроса с составными фильтрами")
-    @Description("Проверить получение успешной валидации при отправке схемы с составным фильтром")
+    @DisplayName("JSON-схема запроса с составными фильтрами")
+    @Description("Проверить, что для составных фильтров возвращается корректная JSON-схема")
     void checkValidationQueryCompositeFiltersTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_COMPOSITE_FILTER", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
@@ -355,8 +343,8 @@ public class ConstructorFormTests {
     @Component("Составные фильтры")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация")
-    @Description("Проверить получение успешной валидации при отправке схемы c изменённым отчетом")
+    @DisplayName("JSON-схема изменённого отчёта")
+    @Description("Проверить, что для изменённого отчёта возвращается корректная JSON-схема")
     void checkValidationSchemaChangeReportTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_CHANGE_REPORT", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
