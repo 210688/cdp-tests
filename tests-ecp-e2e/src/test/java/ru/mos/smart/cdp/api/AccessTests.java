@@ -1803,8 +1803,21 @@ public class AccessTests {
     @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору с недостающими правами")
     @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с недостающими правами")
     void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithMissingRights() {
-        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithFromSpecialCharacters
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithMissingRights
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("33912")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору на неподдерживаемый документ")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору на неподдерживаемый документ")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierToAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierToAnUnsupportedDocument
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_BAD_REQUEST);
     }
 }
 
