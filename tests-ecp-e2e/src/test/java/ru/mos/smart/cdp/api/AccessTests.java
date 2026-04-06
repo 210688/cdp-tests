@@ -1794,16 +1794,17 @@ public class AccessTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2498")
     @AllureId("33911")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору с недостающими правами")
     @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с недостающими правами")
     void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithMissingRights() {
         ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithFromSpecialCharacters
-                ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_BAD_REQUEST);
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_FORBIDDEN);
     }
 }
 
