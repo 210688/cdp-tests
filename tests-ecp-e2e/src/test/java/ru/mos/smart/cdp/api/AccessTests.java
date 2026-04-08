@@ -1846,7 +1846,21 @@ public class AccessTests {
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes
                 ("REQUEST", "REQUEST", "0", "16", SC_BAD_REQUEST);
-        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes(errorMessage, FOR_INPUT_STRING.content);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes(errorMessage, FOR_INPUT_STRING_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("33929")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" со всеми пустыми полями")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" со всеми пустыми полями")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty
+                ("NULL","NULL", "NULL", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty(errorMessage, FOR_INPUT_STRING_NULL.content);
     }
 }
 
