@@ -1834,6 +1834,20 @@ public class AccessTests {
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
+
+    @Test
+    @AllureId("33928")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с двумя типами документа")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", "0", "16", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes(errorMessage, FOR_INPUT_STRING.content);
+    }
 }
 
 
