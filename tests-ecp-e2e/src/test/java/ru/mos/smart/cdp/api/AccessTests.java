@@ -1890,6 +1890,20 @@ public class AccessTests {
                 ("REQUEST",  "NULL", "16", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum(errorMessage, FOR_INPUT_STRING_NULL.content);
     }
+
+    @Test
+    @AllureId("33933")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageSize\"")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageSize\"")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize
+                ("REQUEST",  "0", "NULL", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
 }
 
 
