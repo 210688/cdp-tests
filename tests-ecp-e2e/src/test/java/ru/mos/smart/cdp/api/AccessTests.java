@@ -1918,6 +1918,20 @@ public class AccessTests {
                 ("!",  "0", "16", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeFromSpecialCharacters(errorMessage, PAGE_BY_PAGE_RETRIEVAL_OF_DOCUMENTS_OF_GIVEN_TYPE.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2508")
+    @AllureId("33935")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с недостающими правами")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithMissingRights() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithMissingRights
+                ("REQUEST",  "0", "16", SC_FORBIDDEN);
+    }
 }
 
 
