@@ -1946,6 +1946,20 @@ public class AccessTests {
                 ("REQ",  "0", "16", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeToAnUnsupportedDocument(errorMessage, PAGE_BY_PAGE_DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY.content);
     }
+
+    @Test
+    @AllureId("33937")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с методом POST")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POST")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod
+                ("REQUEST",  "0", "16", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
 }
 
 
