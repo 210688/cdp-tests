@@ -117,6 +117,7 @@ public enum ErrorMessageApi {
     RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE("Получение документов заданного типа по массиву идентификаторов: ресурс не найден, Тип документа не поддерживается."),
     PAGE_BY_PAGE_RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE("Постраничное получение документов заданного типа: ресурс не найден, Тип документа не поддерживается."),
     INCCORECT_SHORT_CODE_FOR_DOCUMENT_TYPE_RECEIVED("Получение количества документов заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
+    PAGE_BY_PAGE_RETRIEVAL_OF_DOCUMENTS_OF_GIVEN_TYPE("Постраничное получение документов заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
 
     REQUEST_METHOD_POST("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported"),
 
