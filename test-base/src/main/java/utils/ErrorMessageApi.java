@@ -113,7 +113,7 @@ public enum ErrorMessageApi {
     SEARCH_FOR_DOCUMENTS_OF_GIVEN_TYPE_BY_NODES("Поиск документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT("Получение количества документов заданного типа: ресурс не найден, Тип документа не поддерживается."),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED("Получение документа заданного типа по идентификатору: ресурс не найден, Тип документа не поддерживается."),
-    SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED("Получение документа заданного типа по идентификатору: ресурс не найден, Тип документа не поддерживается."),
+    SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED("Поиск документов заданного типа по узлам JSON: ресурс не найден, Тип документа не поддерживается."),
     FOR_INPUT_STRING_REQUEST("org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'int'; nested exception is java.lang.NumberFormatException: For input string: \"REQUEST\""),
     FOR_INPUT_STRING_NULL("org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'int'; nested exception is java.lang.NumberFormatException: For input string: \"NULL\""),
     RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE("Получение документов заданного типа по массиву идентификаторов: ресурс не найден, Тип документа не поддерживается."),
