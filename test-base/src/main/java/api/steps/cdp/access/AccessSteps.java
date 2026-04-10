@@ -46,7 +46,6 @@ public class AccessSteps {
                         .body(requestBody)
                         .request(method, url)
                         .then()
-                        .log().all()
                         .extract()
                         .response();
                 checkStatusCode(response.statusCode(), httpStatusCode);
@@ -3269,6 +3268,13 @@ public class AccessSteps {
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
+    }
+
+    public static ErknmData searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldQueryNode(String anyDocumentTypeCode, int httpStatusCode) throws IOException {
+        String filePath = "{}";
+        String url = ACCESS_CRUD_FIND.getUrl() + anyDocumentTypeCode;
+        return sendRequests("Поиск документов заданного типа \"REQUEST\" по узлам JSON с одним пустым полем \"queryNode\"",
+                POST, url, filePath, httpStatusCode);
     }
 }
 
