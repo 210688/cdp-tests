@@ -46,6 +46,7 @@ public class AccessSteps {
                         .body(requestBody)
                         .request(method, url)
                         .then()
+                        .log().all()
                         .extract()
                         .response();
                 checkStatusCode(response.statusCode(), httpStatusCode);
@@ -3223,6 +3224,25 @@ public class AccessSteps {
     public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTwoDocumentTypes
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с двумя типами документа" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithAllFieldsEmpty(String anyDocumentTypeCode, int httpStatusCode) throws IOException {
+        String filePath = "{}";
+        String url = ACCESS_CRUD_FIND.getUrl() + anyDocumentTypeCode;
+        return sendRequests("Поиск документов заданного типа \"REQUEST\" по узлам JSON со всеми пустыми полями",
+                POST, url, filePath, httpStatusCode);
+    }
+
+    public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithAllFieldsEmpty
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON со всеми пустыми полями" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
