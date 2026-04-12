@@ -126,7 +126,7 @@ public class DictionaryConstructorFormTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создать словарь с дефолтными атрибутами")
+    @DisplayName("Создание словаря с дефолтными атрибутами")
     @Description("Проверить автоматическое создание атрибутов ID, NAME и ORD")
     void shouldAddDefaultAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
         FormSetupResult result = dictionary(DICTIONARY)
@@ -292,7 +292,7 @@ public class DictionaryConstructorFormTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("debug")})
-    @DisplayName("Получить структуру справочника после создания")
+    @DisplayName("Получение структуры справочника после создания")
     @Description("Проверить получение структуры справочника после создания")
     void getDictionaryInstanceByRequest() {
         int dictionaryId = intValue(DICTIONARY_ID);

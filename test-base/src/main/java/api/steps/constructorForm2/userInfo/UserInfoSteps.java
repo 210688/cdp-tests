@@ -28,7 +28,7 @@ public class UserInfoSteps {
     }
 
     public static Response getAllUsersListWithSchema() {
-        return step("Получить список всех пользователей (с проверкой schema)", () -> {
+        return step("Получить список всех пользователей", () -> {
             Response response = givenAs()
                     .get(GET_ALL_USERS.getUrl())
                     .then()
@@ -110,4 +110,6 @@ public class UserInfoSteps {
                     .isEmpty();
         });
     }
+
+
 }

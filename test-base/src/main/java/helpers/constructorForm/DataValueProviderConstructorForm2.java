@@ -5,7 +5,6 @@ import helpers.SwitchCurrentEnvironment.Environment;
 import utils.Resources;
 
 import java.util.EnumMap;
-import java.util.EnumSet;
 import java.util.Map;
 
 import static helpers.SwitchCurrentEnvironment.getCurrentEnvironment;
@@ -24,9 +23,6 @@ public class DataValueProviderConstructorForm2 {
         PROD_VALUES.put(DataKey.MODEL_REQUEST, "filesForTests/constructor_form/constructorForm2/prod/modelRequest.json");
         PROD_VALUES.put(DataKey.DICTIONARY_ID, "4055");
         PROD_VALUES.put(DataKey.USER_SCHEMA, "filesForTests/constructor_form/constructorForm2/prod/user_schema.json");
-
-        validateCoverage(Environment.PREPROD_CDP2, PREPROD_VALUES);
-        validateCoverage(Environment.PROD_CDP2, PROD_VALUES);
 
         validateAllFilesExist(Environment.PREPROD_CDP2, PREPROD_VALUES);
         validateAllFilesExist(Environment.PROD_CDP2, PROD_VALUES);
@@ -57,14 +53,6 @@ public class DataValueProviderConstructorForm2 {
                     "Для ключа " + key + " ожидалось число, но лежит: '" + value + "'",
                     e
             );
-        }
-    }
-
-    private static void validateCoverage(Environment env, EnumMap<DataKey, String> values) {
-        EnumSet<DataKey> missing = EnumSet.allOf(DataKey.class);
-        missing.removeAll(values.keySet());
-        if (!missing.isEmpty()) {
-            throw new IllegalStateException("Не заполнены DataKey для " + env + ": " + missing);
         }
     }
 

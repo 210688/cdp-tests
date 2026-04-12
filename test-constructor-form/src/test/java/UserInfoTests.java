@@ -3,6 +3,7 @@ import data.enums.constructorForm2.userInfo.ExpectedUserByLogin;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
+import io.restassured.response.Response;
 import models.cdp_2.UserDto;
 import models.constructorForm.UserInfo;
 import org.junit.jupiter.api.DisplayName;
@@ -96,10 +97,10 @@ public class UserInfoTests {
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
     @Owner("Soldatov")
-    @AllureId("32691")
+    @AllureId("32686")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Фильтрация пользователей по ролям")
-    @Description("Проверить, что в ответе корректно возвращается список пользователей с ")
+    @DisplayName("Отфильтровать пользователей по несуществующим ролям")
+    @Description("Проверить, что в ответе корректно возвращается список пользователей с несуществующей ролью ")
     public void filterUsersByAdministratorRoleTest() {
         String roleName = "NotRole";
         List<Map<String, Object>> users = getListUserFromNotRoles(roleName);
@@ -130,7 +131,7 @@ public class UserInfoTests {
         );
     }
 
-/*    @Test
+   @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
@@ -139,8 +140,9 @@ public class UserInfoTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Проверить соответствие ответа схеме пользователей")
     @Description("Проверить, что структура ответа списка пользователей соответствует JSON Schema")
-    public void validateSchemaUserTest() throws IOException {
+    public void validateSchemaUserTest() {
         Response resp = getAllUsersListWithSchema();
-        assertUserListSchema(resp);
-    }*/
+       checkUserResponseSchema(resp);
+
+    }
 }

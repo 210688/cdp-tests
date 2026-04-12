@@ -2,6 +2,7 @@
   "type": "array",
   "items": {
     "type": "object",
+    "additionalProperties": false,
     "required": [
       "roles",
       "userName",
@@ -23,38 +24,54 @@
         }
       },
       "userName": {
-        "type": ["string", "null"]
+        "type": "string"
       },
       "email": {
-        "type": ["string", "null"]
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "displayName": {
-        "type": ["string", "null"]
+        "type": "string"
       },
       "firstName": {
-        "type": ["string", "null"]
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "lastName": {
-        "type": ["string", "null"]
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "phoneNumber": {
-        "type": ["string", "null"]
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "locale": {
-        "type": ["string", "null"]
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "isEnabled": {
         "type": "boolean"
       },
       "id": {
         "type": "string",
-        "format": "uuid"
+        "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
       },
       "discriminator": {
         "type": "string",
-        "enum": ["ExtendedUserDto"]
+        "enum": [
+          "ExtendedUserDto"
+        ]
       }
-    },
-    "additionalProperties": false
+    }
   }
 }
