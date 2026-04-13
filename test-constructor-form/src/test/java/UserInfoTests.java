@@ -101,7 +101,7 @@ public class UserInfoTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Отфильтровать пользователей по несуществующим ролям")
     @Description("Проверить, что в ответе корректно возвращается список пользователей с несуществующей ролью ")
-    public void filterUsersByAdministratorRoleTest() {
+    public void filterUsersByNotRoleRoleTest() {
         String roleName = "NotRole";
         List<Map<String, Object>> users = getListUserFromNotRoles(roleName);
         verifyUsersListIsEmptyForRole(users, roleName);
