@@ -352,6 +352,6 @@ public class MainPage {
 
     @Step("Проверить ошибку \"Сохранение заблокировано формулами контроля\"")
     public void checkTheErrorSavingIsBlockedByControlFormulas() {
-        errorSavingIsBlocked.shouldBe(visible);
+        errorSavingIsBlocked.shouldBe(visible, uiTimeout());
     }
 }

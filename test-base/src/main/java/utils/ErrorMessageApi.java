@@ -58,10 +58,18 @@ public enum ErrorMessageApi {
             " token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize" +
             " instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 2]"),
+    JSON_PARSE_ERROR_REQUEST("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
+            " Cannot deserialize instance of `java.util.ArrayList<java.lang.Object>` out of START_OBJECT token; nested exception" +
+            " is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of" +
+            " `java.util.ArrayList<java.lang.Object>` out of START_OBJECT token\n" +
+            " at [Source: (PushbackInputStream); line: 1, column: 1]"),
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
+    RESOURCE_NOT_FOUND_DOCUMENT("Получение документа заданного типа по идентификатору: ресурс не найден, " +
+            "Тип документа не поддерживается."),
     DELETING_DOCUMENT_OF_SPECIFIED_TYPE("Удаление документа заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
+    DOCUMENT_NOT_FOUND_ID("Получение документа заданного типа по идентификатору: ресурс не найден, Ошибка получения документа Заявка на предоставление прав доступа., Документ не найден."),
     DOCUMENT_TYPE_IS_NOT_SUPPORTES_DELETE("Удаление документа заданного типа: ресурс не найден, Тип документа не поддерживается."),
 
     INVALID_DOCUMENT_TYPE_SHORT_CODE_DELETE("Удаление документа заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
@@ -92,17 +100,34 @@ public enum ErrorMessageApi {
             "Некорректный краткий код типа документа: REQUEST,REQUEST"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE_PATCH("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
             " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
+    INVALID_DOCUMENT_REQUEST("Получение документа заданного типа по идентификатору: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_UPDATE("Тип документа не поддерживается."),
+    INVALID_VALUE_NULL("java.lang.IllegalArgumentException: Invalid value 'NULL' for orders given! Has to be either 'desc' or 'asc' (case insensitive)."),
+    INVALID_VALUE_DOC_ID_NULL("java.lang.IllegalArgumentException: Invalid value '99ad0734-1682-4772-9bfb-06feb8ec3281' for orders given! Has to be either 'desc' or 'asc' (case insensitive)."),
     INVALID_DOCUMET_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
             " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
-
+    IDEENTIFIERS_INVALID_REQUEST("Получение документов заданного типа по массиву идентификаторов: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     ERROR_UPDATING_DOCUMENT("Ошибка обновления документа Заявка на предоставление прав доступа."),
+    GETTING_NUMBER_OF_DOCUMENTS("Получение количества документов заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
+    DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT("Получение количества документов заданного типа: ресурс не найден, Тип документа не поддерживается."),
+    RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE("Получение документов заданного типа по массиву идентификаторов: ресурс не найден, Тип документа не поддерживается."),
+    INCCORECT_SHORT_CODE_FOR_DOCUMENT_TYPE_RECEIVED("Получение количества документов заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
+
+    REQUEST_METHOD_POST("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported"),
 
     ACCESS_DENIES_UPDATE("Обновление данных документа заданного типа через JSON Patch (частичное): отказ в доступе, " +
             "Ошибка патча документа Заявка на предоставление прав доступа., " +
             "Ошибка обновления документа Заявка на предоставление прав доступа., " +
             "Ошибка переиндексации документов, " +
-            "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию");
+            "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию"),
+    REQUEST_METHOD_POST_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported"),
+    RETRIEVING_DOCUMENTS_OF_GIVEN_TYPES("Получение документов заданного типа по массиву идентификаторов: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
+    DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY("Получение документов заданного типа по массиву идентификаторов: ресурс не найден, Тип документа не поддерживается."),
+
+    ERROR_UPDATING_DOCUMENT_REQUEST("Ошибка обновления документа Заявка на предоставление прав доступа., " +
+            "Ошибка переиндексации документов, " +
+            "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию"),
+    ERROR_RETRIEVING_LOG_ENTRY("Получение полной информации записи лога документа/виртуальной сущности (включая состояние документа до и после внесения изменений): ресурс не найден, Ошибка получения записи лога.");
 
     public final String content;
 

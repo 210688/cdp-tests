@@ -1,7 +1,7 @@
 import api.steps.constructorForm2.FormRegistry;
+import helpers.constructorForm.DataFactory;
 import helpers.junit.annotations.*;
 import helpers.junit.annotations.cdp_2.ServiceUser;
-import helpers.junit.annotations.cdp_2.TestDir;
 import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -17,7 +17,6 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
 
-import java.nio.file.Path;
 import java.util.List;
 
 import static api.steps.constructorForm2.BaseSteps.deleteObjects;
@@ -26,25 +25,29 @@ import static api.steps.constructorForm2.DictionaryRowsSteps.deleteRowsByPivot;
 import static api.steps.constructorForm2.ObjectApi.createObject;
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.*;
-import static helpers.constructorForm.DataFactory.defaultMainDto;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
+import static helpers.filestore.FileStoreHelper.clearTempDirectory;
+import static java.lang.System.getProperty;
+import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
-import static steps.AssertionService.checkCutRows;
+import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
+import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
 import static utils.RandomUtils.generateEnglishStringMixed;
 
 
-@ServiceUser
 @DeleteObjectFromCreate
+@ServiceUser
 @UseTestFiles
 @Epic("SMART")
 @Feature("LCS")
 public class CreateDictionaryTests {
     private static final String result = generateEnglishStringMixed(201);
+    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
 
     @Test
     @Story("Изменения справочника")
@@ -94,7 +97,7 @@ public class CreateDictionaryTests {
                         .setName(result)
                         .setAuthor("autotest")
                         .setParentId(2729),
-                SC_INTERNAL_SERVER_ERROR //TODO скорее всего на 400 поменять статус код
+                SC_INTERNAL_SERVER_ERROR
         );
         verifyDictionaryNameValidationError(errorDto, "value too long for type character varying(200)");
     }
@@ -215,40 +218,52 @@ public class CreateDictionaryTests {
         checkCutRows(response);
     }
 
+
+    @Test
+    @Story("Изменения справочника")
+    @Component("История изменений / Добавление атрибута")
+    @AllureId("21758")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавить столбцы/строки в справочник")
+    @Description("Проверить, что добавляются столбцы и строки в справочник, а также есть записи этих изменений")
+    void checkAddAttributesInDictionaryTest(FormRegistry formRegistry) {
+        SuccessObjectDto dto = createObject(DICTIONARY);
+        int dictionaryId = dto.getId();
+        formRegistry.register(dictionaryId);
+        String code = dto.getCode();
+        Response response = createModelDictionaryFromAttribute(String.valueOf(dictionaryId), code, 200);
+        checkAddFileAttributeFromDictionary(response, 20, "Файл", "FILE");
+        checkAddBooleanAttributeFromDictionary(response, 21, "Булев тип", "BOOLEAN");
+    }
+
     @Test
     @Story("Обновление")
     @AllureId("21615")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создать файл обновления с данными формы")
-    @Description("Проверить создание файла обновления с данными формы")
-    void createUpdateFileWithFormData(FormRegistry formRegistry, @TestDir Path testDir) {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(testDir);
-
-        FormSetupResult setupResult = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
-        int dictionaryId = setupResult.getDictionaryId();
-        DictionaryModel dictionaryModel = setupResult.getDictionaryModel();
-
-        addElement(dictionaryId, dictionaryModel, 200);
-
-        DictionaryModel actualDictionary = getElements(dictionaryId, 200);
-        checkDictionaryContents(
-                actualDictionary,
-                List.of(
+    @DisplayName("Создать файл обновления")
+    @Description("Проверить, что создается корректный файл обновления содержащий данные")
+    void checkCreateUpdateFile(FormRegistry formRegistry) {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
+        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        int dictionaryId = result.getDictionaryId();
+        DictionaryModel model = result.getDictionaryModel();
+        addElement(dictionaryId, model, 200);
+        DictionaryModel listElementDictionary = getElements(dictionaryId, 200);
+        checkDictionaryContents(listElementDictionary, List.of(
                         "Тестовый элемент для проверки заполнения 1",
-                        "Тестовый элемент для проверки заполнения 2"
-                ),
-                2
-        );
-
-        ObjectFormResponse request = defaultMainDto(dictionaryId)
+                        "Тестовый элемент для проверки заполнения 2"),
+                2);
+        ObjectFormResponse dto = DataFactory.defaultMainDto(dictionaryId)
                 .name("dataUpdate")
                 .description("Файл обновления с данными")
                 .build();
-
-        Response response = createUpdate(request, 200);
-        fileDownloadManager.downloadSaveAndValidate(response, ".3vu");
+        Response response = createUpdate(dto, 200);
+        fileDownloadManager.downloadAndValidateFile(response, "dataUpdate.3vu", ".3vu");
+        clearTempDirectory(TEMP_PATH);
     }
 
     @Test
@@ -257,31 +272,26 @@ public class CreateDictionaryTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создание файла обновления без содержимого")
-    @Description("Проверить, что файл обновления создается корректно и не содержит элементов")
-    void checkCreateUpdateNotData(FormRegistry formRegistry, Path dir) {
-        FileDownloadManager fdm = new FileDownloadManager(dir);
-
+    @DisplayName("Создание пустого файла обновления")
+    @Description("Проверить создание пустого файла обновления без элементов")
+    void checkCreateUpdateNotData(FormRegistry formRegistry) {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
         FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
         addElement(dictionaryId, model, 200);
-
         DictionaryModel listElementDictionary = getElements(dictionaryId, 200);
-        checkDictionaryContents(listElementDictionary,
-                List.of(
+        checkDictionaryContents(listElementDictionary, List.of(
                         "Тестовый элемент для проверки заполнения 1",
-                        "Тестовый элемент для проверки заполнения 2"
-                ),
-                2
-        );
-
-        ObjectFormResponse dto = defaultMainDto(dictionaryId)
+                        "Тестовый элемент для проверки заполнения 2"),
+                2);
+        ObjectFormResponse dto = DataFactory.defaultMainDto(dictionaryId)
                 .name("updateNotData")
                 .build();
-
         Response response = createUpdate(dto, 200);
-        fdm.downloadSaveAndValidate(response, ".3vu");
+        fileDownloadManager.downloadAndValidateFile(response, "updateNotData.3vu", ".3vu");
+        clearTempDirectory(TEMP_PATH);
     }
 }
+

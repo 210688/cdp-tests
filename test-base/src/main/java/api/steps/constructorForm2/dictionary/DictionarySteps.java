@@ -5,10 +5,7 @@ import io.restassured.response.Response;
 import models.constructorForm.ErrorResponseDto;
 import models.dictionary.DictionaryModel;
 
-import java.util.Optional;
-
-import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.DICTIONARY_ENDPOINT;
 import static data.endpoints.ConstructorFormEndpoint.GET_DICTIONARY_STRUCTURE;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -40,7 +37,8 @@ public class DictionarySteps {
     public static void addElement(int dictionaryId, DictionaryModel body, int expectedStatus) {
         step(format("Добавить элементы в справочник %d", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
-            Response response = getConstructorForm2ServiceUser()
+
+            Response response = givenAs()
                     .body(body)
                     .post(url)
                     .then()
@@ -54,7 +52,8 @@ public class DictionarySteps {
     public static DictionaryModel getElements(int dictionaryId, int expectedStatus) {
         return step(format("Получить элементы справочника %d", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
-            Response response = getConstructorForm2ServiceUser()
+
+            Response response = givenAs()
                     .get(url)
                     .then()
                     .extract()
@@ -68,7 +67,7 @@ public class DictionarySteps {
     public static void deleteAllElements(int dictionaryId, int httpStatusCode) {
         String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
         step(format("Удалить все элементы справочника %d", dictionaryId), () -> {
-            Response response = givenServiceUserCdpV2()
+            Response response = givenAs()
                     .delete(url)
                     .then()
                     .extract()
@@ -78,21 +77,16 @@ public class DictionarySteps {
         });
     }
 
-    public static void verifyDictionaryNameValidationError(ErrorResponseDto response, String expectedErrorMessage) {
-
+    public static void verifyDictionaryNameValidationError(ErrorResponseDto errorDto, String expectedErrorMessage) {
         step(String.format("Проверить, что система возвращает ошибку: '%s'", expectedErrorMessage), () -> {
+            String messageText = errorDto
+                    .getInnerException()
+                    .getInnerException()
+                    .getData()
+                    .getMessageText();
 
-            // Попытка получить MessageText безопасно через Optional
-            String errorText = Optional.ofNullable(response.getInnerException())
-                    // Если есть вложенный InnerException, берем его, иначе используем текущий
-                    .map(inner -> inner.getInnerException() != null ? inner.getInnerException() : inner)
-                    .map(ErrorResponseDto.InnerException::getData)
-                    .map(ErrorResponseDto.Data::getMessageText)
-                    .orElseThrow(() -> new RuntimeException("MessageText отсутствует в ответе ErrorResponseDto"));
-
-            // Проверка текста ошибки
-            assertThat(errorText)
-                    .as("Ошибка превышения максимальной длины имени справочника")
+            assertThat(messageText)
+                    .as("Превышение максимальной длины имени справочника")
                     .isEqualTo(expectedErrorMessage);
         });
     }
@@ -103,7 +97,7 @@ public class DictionarySteps {
         return step(format("Получить структуру справочника с id %d", request.getDictionaryId()), () -> {
             String url = GET_DICTIONARY_STRUCTURE.getUrlWithParams(dictionaryId);
 
-            Response response = getConstructorForm2ServiceUser()
+            Response response = givenAs()
                     .body(request)
                     .post(url)
                     .then()
@@ -112,5 +106,27 @@ public class DictionarySteps {
             checkStatusCode(response.statusCode(), expectedStatus);
             return response;
         });
+    }
+
+    private static String extractMessageText(ErrorResponseDto dto) {
+        if (dto == null) {
+            return null;
+        }
+
+        ErrorResponseDto.InnerException level1 = dto.getInnerException();
+        if (level1 == null) {
+            return dto.getMessage(); // fallback
+        }
+
+        ErrorResponseDto.InnerException level2 = level1.getInnerException();
+        if (level2 == null) {
+            return level1.getMessage(); // fallback
+        }
+
+        if (level2.getData() != null && level2.getData().getMessageText() != null) {
+            return level2.getData().getMessageText();
+        }
+
+        return level2.getMessage(); // последний fallback
     }
 }

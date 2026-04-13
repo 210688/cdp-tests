@@ -1,24 +1,24 @@
 import api.steps.constructorForm2.FormRegistry;
 import api.steps.constructorForm2.PivotInstanceSteps;
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.constructorForm.FileUploadResult;
 import models.constructorForm.FormSetupResult;
 import models.constructorForm.SuccessObjectDto;
 import models.constructorForm.TestElementData;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.DictionaryModel;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
+import utils.FileDownloadManager;
 import utils.TestFileCreator;
 
 import java.io.File;
@@ -34,12 +34,15 @@ import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.FORM_REPORT;
+import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
+import static steps.FileStorageValidator.validateUploadResponse;
 import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
+import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
 
 @ServiceUser
@@ -83,6 +86,21 @@ public class ConstructorFormTests {
     }
 
 
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("FileStorage")
+    @Component("Скачивание файла")
+    @AllureId("21847")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Скачать файл с расширение .pdf")
+    @Description("Проверить, что файл с расширением .pdf скачивается")
+    public void checkDownloadFileWithExtensionPdf() {
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "test.pdf");
+        Response response = getDownloadPdf(200);
+        fileDownloadManager.downloadAndValidateFile(response);
+    }
 
     @ParameterizedTest(name = "Заполнение факта {0}")
     @Epic("SMART")
@@ -181,10 +199,7 @@ public class ConstructorFormTests {
     }
 
 
-
-
-
-/*    @Test
+    @Test
     @Disabled
     @AllureId("31122")
     @Epic("SMART")
@@ -200,9 +215,46 @@ public class ConstructorFormTests {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FileUploadResult uploadResponse = loadFileInStorage("Nginx", file, 200);
         validateUploadResponse(uploadResponse);
-    }*/
+    }
 
+    @Test
+    @AllureId("31123")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("FileStorage")
+    @Component("Загрузка файлов")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Загрузка файла в хранилище 'S3' ")
+    @Description("Проверить, что файл загружается в хранилище 'S3' ")
+    void checkLoadFileInS3StorageTest() {
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileUploadResult uploadResponse = loadFileInStorage("S3", file, 200);
+        validateUploadResponse(uploadResponse);
+    }
 
+    @Test
+    @AllureId("31125")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("FileStorage")
+    @Component("Скачивание файла")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Скачивание файла из хранилища 'Local' ")
+    @Description("Проверить, что файл скачивается из хранилище 'Local' ")
+    void checkDownloadFileInLocalStorageTest() {
+        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileUploadResult uploadResponse = loadFileInStorage("local", file, 200);
+        String fileId = uploadResponse.getFileId();
+        validateUploadResponse(uploadResponse);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        Response response = getFileFromStorage(fileId, 200);
+        fileDownloadManager.downloadAndValidateFile(response);
+        clearTempDirectory(TEMP_PATH);
+        removeFileInStorage(fileId, 200);
+        getFileFromStorage(fileId, 404);
+    }
 
 /*    @Test
     @AllureId("31125")
@@ -235,8 +287,8 @@ public class ConstructorFormTests {
     @Component("Фильтр выпадающих списков")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация")
-    @Description("Проверить, что валидация успешна")
+    @DisplayName("Базовая JSON-схема")
+    @Description("Проверить, что для базовой JSON-схемы возвращается успешный результат")
     void checkValidateSuccessTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
@@ -250,8 +302,8 @@ public class ConstructorFormTests {
     @Component("Фильтр боковика")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация")
-    @Description("Проверить получение успешной валидации при отправке схемы")
+    @DisplayName("JSON-схема отчёта")
+    @Description("Проверить, что для JSON-схемы отчёта возвращается успешный результат")
     void checkValidateReportSchemaSuccessTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_REPORT", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
@@ -265,8 +317,8 @@ public class ConstructorFormTests {
     @Component("Составные фильтры")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация запроса с составными фильтрами")
-    @Description("Проверить получение успешной валидации при отправке схемы с составным фильтром")
+    @DisplayName("JSON-схема запроса с составными фильтрами")
+    @Description("Проверить, что для составных фильтров возвращается корректная JSON-схема")
     void checkValidationQueryCompositeFiltersTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_COMPOSITE_FILTER", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);
@@ -280,8 +332,8 @@ public class ConstructorFormTests {
     @Component("Составные фильтры")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Валидация")
-    @Description("Проверить получение успешной валидации при отправке схемы c изменённым отчетом")
+    @DisplayName("JSON-схема изменённого отчёта")
+    @Description("Проверить, что для изменённого отчёта возвращается корректная JSON-схема")
     void checkValidationSchemaChangeReportTest() {
         ValidateSchema validateSchema = getSchemaValidate("VALIDATE_SCHEMA_CHANGE_REPORT", 200);
         checkResponseStatusAndValidSchema(validateSchema, "Ok", true);

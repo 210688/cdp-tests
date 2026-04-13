@@ -1,10 +1,13 @@
 package api.steps.constructorForm2.main;
 
 import api.model.response.formActions.FormActionsResponse;
+import io.restassured.common.mapper.TypeRef;
 import io.restassured.response.Response;
 import org.assertj.core.api.SoftAssertions;
 
-import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
+import java.util.Map;
+
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.GET_OBJECT_FORM;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -13,7 +16,7 @@ public class MainSteps {
 
     public static Response getObjectFormAction(String formObject) {
         return step("Получить структуру формы Возможностей", () -> {
-            Response response = getConstructorForm2ServiceUser()
+             Response response = givenAs()
                     .get(GET_OBJECT_FORM.getUrlWithParams(formObject))
                     .then()
                     .extract().response();
@@ -29,6 +32,7 @@ public class MainSteps {
                                                  String expectedName) {
 
         step("Проверить структуру формы возможностей с guid " + expectedGuid, () -> {
+            Map<String, Object> object = response.as(new TypeRef<>() {});
 
             FormActionsResponse obj = response.as(FormActionsResponse.class);
 

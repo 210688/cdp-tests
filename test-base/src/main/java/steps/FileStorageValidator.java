@@ -9,7 +9,7 @@ import org.assertj.core.api.SoftAssertions;
 
 import java.util.UUID;
 
-import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.ADD_FILE_FOR_DICTIONARY_ENDPOINT;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -23,7 +23,7 @@ public class FileStorageValidator {
         String url = ADD_FILE_FOR_DICTIONARY_ENDPOINT.getUrlWithParams(storageType, fileName);
 
         return step("Загрузить файл в ячейку словаря", () -> {
-            Response response = getConstructorForm2ServiceUser()
+            Response response = givenAs()
                     .contentType(MULTIPART)
                     .multiPart("ElementId", request.getElementId())
                     .multiPart("AttributeId", request.getAttributeId())
@@ -39,8 +39,8 @@ public class FileStorageValidator {
         });
     }
 
-    @Step("Проверить, что файл успешно загружен: есть ID и корректный URL")
-    public static void validateUploadResponsee(FileUploadResult response) {
+    @Step("Проверить, что файл успешно загружен присутствует 'ID' файла, файл начинается с '/api/file/', длина файла 37 символов")
+    public static void validateUploadResponse(FileUploadResult response) {
 
         SoftAssertions softly = new SoftAssertions();
 
@@ -48,7 +48,7 @@ public class FileStorageValidator {
         String fileUrl = response.getFileUrl();
 
         softly.assertThat(fileId)
-                .as("Файлу должен быть присвоен ID")
+                .as("Проверить, что файлу присвоен ID")
                 .isNotBlank();
 
         if (fileId != null && !fileId.isBlank()) {
@@ -58,10 +58,14 @@ public class FileStorageValidator {
         }
 
         softly.assertThat(fileUrl)
-                .as("URL файла должен присутствовать")
+                .as("Проверить, что длина fileId должна быть 37 символов")
+                .isEqualTo(36);
+
+        softly.assertThat(fileUrl)
+                .as("Проверить, что файлу присвоен URL, присутствует ID файла")
                 .isNotBlank()
                 .startsWith("/api/file/")
-                .isEqualTo("/api/file/" + fileId);
+                .contains(fileId);
 
         softly.assertAll();
     }

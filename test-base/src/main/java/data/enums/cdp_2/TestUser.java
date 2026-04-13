@@ -16,5 +16,4 @@ public enum  TestUser {
     TestUser(int userId) {
         this.userId = userId;
     }
-
 }

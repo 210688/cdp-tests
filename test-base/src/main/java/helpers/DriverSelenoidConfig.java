@@ -52,7 +52,7 @@ public class DriverSelenoidConfig {
             final String runMode = System.getProperty("runMode", "local");
             final boolean isRemote = RUN_MODE_REMOTE.equalsIgnoreCase(runMode);
 
-            // Базовые настройки
+            //Базовые настройки
             Configuration.baseUrl = getWebUrl();
             Configuration.browserSize = projectConfig().browserSize();
             Configuration.pageLoadTimeout = 60_000;
@@ -62,7 +62,7 @@ public class DriverSelenoidConfig {
                     ? System.getProperty("remoteDriverUrl")
                     : null;
 
-            // Диагностируем входные параметры
+            //Диагностируем входные параметры
             LOG.info("==== SYSTEM PROPERTIES DEBUG ====");
             LOG.info("runMode               = {}", System.getProperty("runMode"));
             LOG.info("remoteDriverUrl       = {}", System.getProperty("remoteDriverUrl"));
@@ -70,7 +70,7 @@ public class DriverSelenoidConfig {
             LOG.info("==================");
 
             //Лог итоговой конфигурации
-            LOG.info("==================");
+            LOG.info("======================");
             LOG.info("Инициализация WebDriver");
             LOG.info("------------------------------------------------------------");
             LOG.info("Mode        : {}", runMode);

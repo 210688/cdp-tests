@@ -429,6 +429,7 @@ public class UserProfileTest extends CdpTestBase {
                 .checkTheGrantingAccessRightsByRequestIsDisplayed();
     }
 
+
     @Test
     @Defect({"https://itpm.mos.ru/browse/CDP-1473"})
     @AllureId("20195")

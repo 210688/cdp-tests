@@ -7,11 +7,12 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.ConstructorFormTestBase;
 
-@ServiceUser
+
 @Epic("SMART")
 @Feature("LCS")
 @Story("Создать объекты")
 @Owner("Soldatov")
+@ServiceUser
 public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTestBase {
 
     @Test

@@ -4,7 +4,7 @@ import io.restassured.response.Response;
 
 import java.nio.file.Path;
 
-import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static io.restassured.http.ContentType.MULTIPART;
@@ -24,7 +24,7 @@ public class UploadHelper {
         String mimeType = resolve(fileToUpload);
 
         return step(stepName, () -> {
-            Response response = getConstructorForm2ServiceUser()
+            Response response = givenAs()
                     .contentType(MULTIPART)
                     .multiPart("formFile", fileToUpload.toFile(), mimeType)
                     .post(url)
@@ -40,7 +40,7 @@ public class UploadHelper {
 
     public static Response doUploadWithoutFile(String stepName, String url) {
         return step(stepName, () ->
-                getConstructorForm2ServiceUser()
+                givenAs()
                         .contentType(MULTIPART)
                         .post(url)
                         .then()

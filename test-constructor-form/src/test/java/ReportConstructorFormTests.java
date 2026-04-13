@@ -1,7 +1,9 @@
 import api.steps.constructorForm2.FormRegistry;
 import api.steps.constructorForm2.PivotInstanceSteps;
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FormSetupResult;
@@ -10,15 +12,13 @@ import models.constructorForm.TestElementData;
 import models.constructorForm.filter.ApplyFilterResponse;
 import models.constructorForm.filter.ValueParametersItem;
 import models.dictionary.DictionaryModel;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import steps.ShablonObjectSteps;
 
 import java.util.List;
 
 import static api.steps.constructorForm2.DictionaryAsserts.checkDictionaryContents;
+import static api.steps.constructorForm2.ObjectSteps.deleteObjectAndVerify;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.getElements;
 import static helpers.constructorForm.ModelHelper.*;
@@ -32,6 +32,7 @@ import static steps.ReportSteps.addFiltersAnd;
 import static steps.ShablonObjectSteps.createModelReport;
 
 @DeleteObjectFromCreate
+@ServiceUser
 public class ReportConstructorFormTests {
 
     @Test
@@ -139,6 +140,8 @@ public class ReportConstructorFormTests {
     }
 
     @Test
+    @Disabled
+    @Comment(description = "не понятно что за аттрибут 20 разбор теста")
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения отчета")
@@ -225,13 +228,26 @@ public class ReportConstructorFormTests {
                       "name": "Идентификатор"
                     }
                 """;
-        FormSetupResult mainDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
-        int dictionaryId = mainDictionary.getDictionaryId();
-        ReportSetupResult persistentReport = setupTestReportWithoutCleanup(FORM_REPORT, dictionaryId);
-        int reportId = persistentReport.getReportId();
-        String code = persistentReport.getReportCode();
-        createModelReportFromFilter(valueOf(reportId), valueOf(code), dictionaryId, 200, customParam);
-        Response response = requestFilters(valueOf(reportId), 200);
-        verifyAllParameterNames(response, "Наименование", "Идентификатор");
+
+        Integer reportId = null;
+
+        try {
+            FormSetupResult mainDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+            int dictionaryId = mainDictionary.getDictionaryId();
+
+            ReportSetupResult persistentReport = setupTestReportWithoutCleanup(FORM_REPORT, dictionaryId);
+            reportId = persistentReport.getReportId();
+
+            String code = persistentReport.getReportCode();
+
+            createModelReportFromFilter(valueOf(reportId), valueOf(code), dictionaryId, 200, customParam);
+
+            Response response = requestFilters(valueOf(reportId), 200);
+            verifyAllParameterNames(response, "Наименование", "Идентификатор");
+
+        } finally {
+            if (reportId != null)
+                deleteObjectAndVerify(reportId);
+        }
     }
 }

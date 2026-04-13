@@ -5,6 +5,7 @@ import helpers.junit.annotations.cdp_2.AsServiceUser;
 import helpers.junit.annotations.cdp_2.TestDir;
 import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.*;
+import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -39,27 +40,6 @@ public class UploadFileInFilestorageFromConstructorFormTests {
         FileUploadResult uploadResponse = loadFileInStorage("Db", tmp, 200);
 
         assertThat(uploadResponse)
-                .isValid()
-                .all();
-    }
-
-    @Test
-    @AllureId("33332")
-    @Component("Загрузка файлов")
-    @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавление файла с заданием его идентификатора")
-    @Description("Проверить, что файл c заданным id загружается в хранилище")
-    void checkAddFileWithId(@TestDir Path dir) throws IOException {
-        String uuid = randomUUID().toString();
-        Path tmp = fileMb(dir, 1, "tmp");
-        FileUploadResult uploadResult = addFileWithId("S3",
-                uuid,
-                tmp,
-                200
-        );
-
-        assertThat(uploadResult)
                 .isValid()
                 .all();
     }
@@ -109,8 +89,11 @@ public class UploadFileInFilestorageFromConstructorFormTests {
         FileUploadResult upload = loadFileInStorage("local", tmp, 200);
         assertFileUploaded(upload);
 
-        FileDownloadManager fdm = new FileDownloadManager(dir);
-        fdm.downloadSaveAndValidate(fdm.downloadById(upload.getFileId()), ".jpg");
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(dir);
+        fileDownloadManager.downloadAndValidateFileWithExtension(
+                fileDownloadManager.downloadFileById(upload.getFileId()),
+                ".jpg"
+        );
     }
 
     @Test
@@ -126,8 +109,32 @@ public class UploadFileInFilestorageFromConstructorFormTests {
         FileUploadResult upload = loadFileInStorage("local", tmp, 200);
         assertFileUploaded(upload);
 
-        FileDownloadManager fdm = new FileDownloadManager(dir);
-        fdm.downloadSaveAndValidate(fdm.downloadById(upload.getFileId()), ".pdf");
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(dir);
+        Response response = fileDownloadManager.downloadFileById(upload.getFileId());
+
+        fileDownloadManager.downloadAndValidateFileWithExtension(response, ".pdf");
+    }
+
+
+    @Test
+    @AllureId("33332")
+    @Component("Загрузка файлов")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление файла с заданием его идентификатора")
+    @Description("Проверить, что файл c заданным id загружается в хранилище")
+    void checkAddFileWithId(@TestDir Path dir) throws IOException {
+        String uuid = randomUUID().toString();
+        Path tmp = fileMb(dir, 1, "tmp");
+        FileUploadResult uploadResult = addFileWithId("S3",
+                uuid,
+                tmp,
+                200
+        );
+
+        assertThat(uploadResult)
+                .isValid()
+                .all();
     }
 
     @Test
@@ -152,7 +159,7 @@ public class UploadFileInFilestorageFromConstructorFormTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("AddFileWithId без formFile должен возвращать 400 Bad Request")
-    @Description("Проверить, что без multipart-поля formFile сервис возвращает 400 Bad Request.")
+    @Description("Проверить, что сервис возвращает 400 Bad Request, если при загрузке файла не передано multipart-поле formFile")
     void addFileWithIdWithoutFormFileShouldReturnBadRequest() {
         String fileId = randomUUID().toString();
         ErrorResponse error = loadFileWithIdWithoutFile("S3",

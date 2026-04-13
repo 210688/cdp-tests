@@ -1,26 +1,26 @@
-package data.enums;
+package data.enums.constructorForm2.userInfo;
 
 import java.util.List;
 
 import static helpers.EnvironmentHelper.isPreprodCdpV2;
 
-public enum UserDataEnvironmentConfig {
+public enum ExpectedUserById {
 
-    USER_DATA_PREPROD_CDP_2_0(
-            "ecp_autotests",
-            "test@krlb.ru",
-            "ecp_autotests",
-            "Пользователь",
-            "Автотест",
-            List.of("Эксплуатирующая организация (ЭО)")
+    PREPROD(
+            "check_user_from_autotest",
+            "autotest@krlb.ru",
+            "Иванов Иван",
+            "Иванов",
+            "Иван",
+            List.of("NEW_USER")
     ),
-    USER_DATA_PROD_CDP_2_0(
-            "cdp_autotest",
-            "test@krlb.ru",
-            "cdp_autotest",
-            "cdp_autotest",
-            "",
-            List.of("Эксплуатирующая организация (ЭО)")
+    PROD(
+            "check_user_from_autotest",
+            "autotest@krlb.ru",
+            "Иванов Иван",
+            "Иванов",
+            "Иван",
+            List.of("NEW_USER")
     );
 
     public final String username;
@@ -30,7 +30,7 @@ public enum UserDataEnvironmentConfig {
     public final String lastName;
     public final List<String> roles;
 
-    UserDataEnvironmentConfig(
+    ExpectedUserById(
             String username,
             String email,
             String displayName,
@@ -49,9 +49,9 @@ public enum UserDataEnvironmentConfig {
     /**
      * Получить конфигурацию для текущей среды (прод или препрод).
      */
-    public static UserDataEnvironmentConfig getEnvironmentUser() {
+    public static ExpectedUserById currentUserById() {
         return isPreprodCdpV2()
-                ? USER_DATA_PREPROD_CDP_2_0
-                : USER_DATA_PROD_CDP_2_0;
+                ? PREPROD
+                : PROD;
     }
 }
