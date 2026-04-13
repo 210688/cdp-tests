@@ -8,6 +8,7 @@ import java.nio.file.*;
 import java.nio.file.attribute.BasicFileAttributes;
 
 public class TestFilesExtension implements BeforeEachCallback, AfterEachCallback, ParameterResolver {
+    private static final boolean KEEP_FILES = false;
 
     private static final ExtensionContext.Namespace NS =
             ExtensionContext.Namespace.create(TestFilesExtension.class);
@@ -30,7 +31,7 @@ public class TestFilesExtension implements BeforeEachCallback, AfterEachCallback
     @Override
     public void afterEach(ExtensionContext context) throws Exception {
         Path dir = context.getStore(NS).remove(KEY_DIR, Path.class);
-        if (dir != null) {
+        if (dir != null && !KEEP_FILES) {
             deleteRecursively(dir);
         }
     }

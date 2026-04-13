@@ -7,10 +7,7 @@ import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import utils.FileDownloadManager;
 
 import java.io.IOException;
@@ -19,6 +16,8 @@ import java.nio.file.Path;
 import static api.steps.constructorForm2.filestorage.FilestorageSteps.*;
 import static api.steps.constructorForm2.filestorage.UploadAssertions.assertThat;
 import static java.util.UUID.randomUUID;
+import static steps.ConstructorFormSteps.getFileFromStorage;
+import static steps.ConstructorFormSteps.removeFileInStorage;
 import static utils.constructorFormUtils.TestFileFactory.fileMb;
 
 @AsServiceUser
@@ -33,8 +32,8 @@ public class UploadFileInFilestorageFromConstructorFormTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Загрузка файла в хранилище 'Db' ")
-    @Description("Проверить, что файл загружается в хранилище 'Db' ")
+    @DisplayName("Загрузить файл в хранилище 'Db'")
+    @Description("Проверить загрузку файла в хранилище 'Db'")
     void checkLoadFileInDbStorageTest(@TestDir Path dir) throws IOException {
         Path tmp = fileMb(dir, 1, "tmp");
         FileUploadResult uploadResponse = loadFileInStorage("Db", tmp, 200);
@@ -49,8 +48,8 @@ public class UploadFileInFilestorageFromConstructorFormTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Загрузка файла в хранилище 'Local' ")
-    @Description("Проверить, что файл загружается в хранилище 'Local' ")
+    @DisplayName("Загрузить файл в хранилище 'Local' ")
+    @Description("Проверить загрузку файла в хранилище 'Local' ")
     void checkLoadFileInLocalStorageTest(@TestDir Path dir) throws IOException {
         Path tmp = fileMb(dir, 1, "tmp");
         FileUploadResult uploadResponse = loadFileInStorage("local", tmp, 200);
@@ -65,11 +64,33 @@ public class UploadFileInFilestorageFromConstructorFormTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавление файла используя в качестве хранилища файлов S3")
-    @Description("Проверить, что файл добавляется в хранилище 'S3' ")
+    @DisplayName("Загрузить файл в хранилище S3")
+    @Description("Проверить загрузку файла в хранилище S3")
     void checkLoadFileInS3StorageTest(@TestDir Path dir) throws IOException {
         Path tmp = fileMb(dir, 1, "tmp");
         FileUploadResult uploadResponse = loadFileInStorage("S3", tmp, 200);
+
+        assertThat(uploadResponse)
+                .isValid()
+                .all();
+    }
+    //TODO методы УДАЛЕНИЯ
+
+    @Test
+    @Disabled
+    @AllureId("31122")
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("FileStorage")
+    @Component("Загрузка файлов")
+    @Comment(description = "Не актуально")
+    @Owner("Soldatov")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление файла в хранилище 'Nginx' ")
+    @Description("Загрузка, что файл загружается в хранилище 'Nginx' ")
+    void checkLoadFileInNginxStorageTest(@TestDir Path dir) throws IOException {
+        Path tmp = fileMb(dir, 1, "tmp");
+        FileUploadResult uploadResponse = loadFileInStorage("nginx", tmp, 200);
 
         assertThat(uploadResponse)
                 .isValid()
@@ -81,19 +102,18 @@ public class UploadFileInFilestorageFromConstructorFormTests {
     @AllureId("21854")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Скачать файл из файлового хранилища")
-    @Description("Проверить, что файл скачивается из файлового хранилища")
-    public void checkDownloadFileWithFilestorage(@TestDir Path dir) throws IOException {
+    @DisplayName("Скачать файл из хранилища Local")
+    @Description("Проверить, что файл скачивается из файлового хранилища local ")
+    public void checkDownloadFileInLocalStorageTest(@TestDir Path dir) throws IOException {
         Path tmp = fileMb(dir, 1, ".jpg");
-
-        FileUploadResult upload = loadFileInStorage("local", tmp, 200);
-        assertFileUploaded(upload);
-
+        FileUploadResult uploadResponse = loadFileInStorage("local", tmp, 200);
+        String fileId = uploadResponse.getFileId();
+        assertFileUploaded(uploadResponse);
         FileDownloadManager fileDownloadManager = new FileDownloadManager(dir);
-        fileDownloadManager.downloadAndValidateFileWithExtension(
-                fileDownloadManager.downloadFileById(upload.getFileId()),
-                ".jpg"
-        );
+        Response response = getFileFromStorage(fileId, 200);
+        fileDownloadManager.downloadAndValidateFile(response);
+        removeFileInStorage(fileId, 200);
+        getFileFromStorage(fileId, 404);
     }
 
     @Test
