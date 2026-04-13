@@ -2044,6 +2044,33 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithMissingRights
                 ("REQUEST", SC_FORBIDDEN);
     }
+
+    @Test
+    @AllureId("33953")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON на неподдерживаемый документ")
+    @Description("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON на неподдерживаемый документ")
+    void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesToAnUnsupportedDocument() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesToAnUnsupportedDocument
+                ("REQ", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesToAnUnsupportedDocument(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED.content);
+    }
+
+    @Test
+    @AllureId("33954")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON с методом GET")
+    @Description("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с методом GET")
+    void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTheGetMethod() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTheGetMethod
+                ("REQUEST", SC_INTERNAL_SERVER_ERROR);
+    }
 }
 
 
