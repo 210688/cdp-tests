@@ -2070,6 +2070,7 @@ public class AccessTests {
     void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTheGetMethod() throws IOException {
         ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTheGetMethod
                 ("REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
 }
 
