@@ -2030,6 +2030,20 @@ public class AccessTests {
                 ("!", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesFromSpecialCharacters(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST.content);
     }
+
+    @Test
+    @Defect("")
+    @AllureId("33952")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON с недостающими правами")
+    @Description("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с недостающими правами")
+    void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithMissingRights() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithMissingRights
+                ("REQUEST", SC_FORBIDDEN);
+    }
 }
 
 
