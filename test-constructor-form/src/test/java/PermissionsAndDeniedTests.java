@@ -119,7 +119,7 @@ public class PermissionsAndDeniedTests {
     @Comment(issue = "https://itpm.mos.ru/browse/CDP-2277")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Проверить снятие группы доступа с пользователя")
-    @Description("У пользователя 'autotest_test_user_add_group' должна удаляться группа доступа 'Внешний пользователь'")
+    @Description("Проверить, что у пользователя 'autotest_test_user_add_group' удаляется группа доступа 'Внешний пользователь'")
     void checkUserAccessGroupRemoval() {
         String groupToRemove = "Внешний пользователь";
         String groupShouldRemain = "NEW_USER";
