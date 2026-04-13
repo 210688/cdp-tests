@@ -29,7 +29,6 @@ public class UploadHelper {
                     .multiPart("formFile", fileToUpload.toFile(), mimeType)
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
 
@@ -44,7 +43,6 @@ public class UploadHelper {
                         .contentType(MULTIPART)
                         .post(url)
                         .then()
-                        .log().all()
                         .extract()
                         .response()
         );

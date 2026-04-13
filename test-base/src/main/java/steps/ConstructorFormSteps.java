@@ -600,7 +600,6 @@ public class ConstructorFormSteps {
                     .body(body)
                     .post(GET_MODEL_PARAMETRS.getUrl())
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response;
