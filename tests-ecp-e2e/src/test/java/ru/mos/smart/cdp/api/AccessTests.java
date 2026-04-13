@@ -2016,6 +2016,20 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldQueryNode
                 ("REQUEST", SC_NOT_FOUND);
     }
+
+    @Test
+    @AllureId("33951")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON из спецсимволов")
+    @Description("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON из спецсимволов")
+    void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesFromSpecialCharacters() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesFromSpecialCharacters(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST.content);
+    }
 }
 
 
