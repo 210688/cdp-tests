@@ -9,6 +9,7 @@ import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
 import org.junit.jupiter.api.*;
 import utils.FileDownloadManager;
+import utils.TestFileFactory;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -18,6 +19,7 @@ import static api.steps.constructorForm2.filestorage.UploadAssertions.assertThat
 import static java.util.UUID.randomUUID;
 import static steps.ConstructorFormSteps.getFileFromStorage;
 import static steps.ConstructorFormSteps.removeFileInStorage;
+import static utils.TestFileFactory.pdf;
 import static utils.constructorFormUtils.TestFileFactory.fileMb;
 
 @AsServiceUser
@@ -48,7 +50,7 @@ public class UploadFileInFilestorageFromConstructorFormTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Загрузить файл в хранилище 'Local' ")
+    @DisplayName("Загрузить файл в хранилище 'Local'")
     @Description("Проверить загрузку файла в хранилище 'Local' ")
     void checkLoadFileInLocalStorageTest(@TestDir Path dir) throws IOException {
         Path tmp = fileMb(dir, 1, "tmp");
@@ -102,37 +104,47 @@ public class UploadFileInFilestorageFromConstructorFormTests {
     @AllureId("21854")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Скачать файл из хранилища Local")
-    @Description("Проверить, что файл скачивается из файлового хранилища local ")
+    @DisplayName("Скачать файл с расширение '.jpg' из хранилища local")
+    @Description("Проверить, что файл с расширением '.jpg' скачивается из файлового хранилища local")
     public void checkDownloadFileInLocalStorageTest(@TestDir Path dir) throws IOException {
-        Path tmp = fileMb(dir, 1, ".jpg");
-        FileUploadResult uploadResponse = loadFileInStorage("local", tmp, 200);
+        Path jpg = TestFileFactory.jpg(dir, "photo");
+
+        FileUploadResult uploadResponse = loadFileInStorage("local", jpg, 200);
         String fileId = uploadResponse.getFileId();
+
         assertFileUploaded(uploadResponse);
+
         FileDownloadManager fileDownloadManager = new FileDownloadManager(dir);
         Response response = getFileFromStorage(fileId, 200);
-        fileDownloadManager.downloadAndValidateFile(response);
+
+        fileDownloadManager.downloadAndValidateFileWithExtension(response, ".jpg");
+
         removeFileInStorage(fileId, 200);
         getFileFromStorage(fileId, 404);
     }
 
     @Test
     @Component("Скачивание файла")
-    @AllureId("21847")
+    @AllureId("33960")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Скачать файл с расширение .pdf")
-    @Description("Проверить, что файл с расширением '.pdf' скачивается")
-    public void checkDownloadFileWithExtensionPdf(@TestDir Path dir) throws IOException {
-        Path tmp = fileMb(dir, 1, ".pdf");
+    @DisplayName("Скачать файл с расширение '.pdf' из хранилища S3")
+    @Description("Проверить, что файл с расширением '.pdf' скачивается из файлового хранилища S3")
+    public void checkDownloadFileInS3StorageTest(@TestDir Path dir) throws IOException {
+        Path pdf = pdf(dir, "upload_test", "Тест pdf контента");
 
-        FileUploadResult upload = loadFileInStorage("local", tmp, 200);
-        assertFileUploaded(upload);
+        FileUploadResult uploadResponse = loadFileInStorage("S3", pdf, 200);
+        String fileId = uploadResponse.getFileId();
+
+        assertFileUploaded(uploadResponse);
 
         FileDownloadManager fileDownloadManager = new FileDownloadManager(dir);
-        Response response = fileDownloadManager.downloadFileById(upload.getFileId());
+        Response response = getFileFromStorage(fileId, 200);
 
         fileDownloadManager.downloadAndValidateFileWithExtension(response, ".pdf");
+
+        removeFileInStorage(fileId, 200);
+        getFileFromStorage(fileId, 404);
     }
 
 
