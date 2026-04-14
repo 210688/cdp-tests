@@ -46,6 +46,7 @@ public class AccessSteps {
                         .body(requestBody)
                         .request(method, url)
                         .then()
+                        .log().all()
                         .extract()
                         .response();
                 checkStatusCode(response.statusCode(), httpStatusCode);
@@ -3365,6 +3366,26 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData searchForDocumentIdentifierOfTheGivenTypeRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String request, int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_IDS_REQUEST"));
+        String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode + "," + anyDocumentTypeCode;
+        return sendRequests("Поиск идентификатора документов заданного типа \"REQUEST\" с двумя типами документа",
+                POST, url, filePath, httpStatusCode);
+    }
+
+    public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTwoDocumentTypes
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
 }
 
 

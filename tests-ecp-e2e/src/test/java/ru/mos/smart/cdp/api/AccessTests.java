@@ -2072,6 +2072,20 @@ public class AccessTests {
                 ("REQUEST", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("33961")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с двумя типами документа")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithTwoDocumentTypes() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTwoDocumentTypes(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_OF_GIVEN_TYPE.content);
+    }
 }
 
 
