@@ -204,7 +204,7 @@ public class AccessSteps {
     public static Response searchForDocumentsOfTheGivenTypeRequestByJsonNodes(String anyDocumentTypeCode, int httpStatusCode) throws IOException {
         String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
         String url = ACCESS_CRUD_FIND.getUrl() + anyDocumentTypeCode;
-        return sendRequest("Поиск документов заданного типа \"REQUEST\" по узлам JSON",
+        return sendRequest("Получить роиск документов заданного типа \"REQUEST\" по узлам JSON",
                 POST, url, filePath, httpStatusCode);
     }
 

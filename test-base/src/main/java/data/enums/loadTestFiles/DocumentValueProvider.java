@@ -1139,7 +1139,7 @@ public class DocumentValueProvider {
         preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/preprod/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "9b8ab797-7aca-4134-8728-1f68cf18c689");
         preProdValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 201.");
-        preProdValues.put("VERSION_DATA", "5.0.8");
+        preProdValues.put("VERSION_DATA", "5.0.12");
         preProdValues.put("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST", "filesForTests/erknm/erknm_crud_create/request/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
@@ -1154,7 +1154,7 @@ public class DocumentValueProvider {
         preProdValues.put("FILESTORE_V1_ZIP_ZIP_SIGNED_FILE_RESPONSE", "filesForTests/filestore/filestore_zip_file/preprod/response.json");
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_REQUEST", "filesForTests/bpm/bpm_defenitions_check/request/preprod/request.json");
         preProdValues.put("BPM_DEFINITIONS_CHECK_BP_VERSION_RESPONSE", "filesForTests/bpm/bpm_defenitions_check/response/preprod/response.json");
-        preProdValues.put("DELETE_SIGN_FILE", "File does not have given signature");
+        preProdValues.put("DELETE_SIGN_FILE", "File does not have a signature");
         preProdValues.put("DSSSIGN_API_V1_ADMIN_PROVIDER_REQUEST", "filesForTests/dssign/dssign_api_v1_admin_provider/request.json");
         preProdValues.put("MANAGEMENT_CRUD_CREATE_REQUEST", "filesForTests/management/management_crud_create/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_RUB_KOP_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell_rub_kop/request/request.json");
@@ -1690,7 +1690,7 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_FOLDER_FOLDER_EXISTS_RESPONSE", "filesForTests/filestore/filestore_v2_folder_folder_exists/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "8203538a-dd2b-4b4f-a22d-73b659e2c049");
         prodValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 185.");
-        prodValues.put("VERSION_DATA", "5.0.8");
+        prodValues.put("VERSION_DATA", "5.0.12");
         prodValues.put("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST", "filesForTests/erknm/erknm_crud_create/request/request.json");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         prodValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
