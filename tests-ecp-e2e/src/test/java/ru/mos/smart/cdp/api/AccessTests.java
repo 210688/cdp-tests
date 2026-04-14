@@ -1834,6 +1834,62 @@ public class AccessTests {
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
+
+    @Test
+    @AllureId("33928")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с двумя типами документа")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", "0", "16", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes(errorMessage, FOR_INPUT_STRING_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("33929")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" со всеми пустыми полями")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" со всеми пустыми полями")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty
+                ("NULL","NULL", "NULL", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
+
+    @Test
+    @AllureId("33930")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode
+                ("NULL",  "0", "16", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, PAGE_BY_PAGE_RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
+    }
+
+    @Test
+    @AllureId("33931")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageNum\"")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageNum\"")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum
+                ("REQUEST",  "NULL", "16", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
 }
 
 
