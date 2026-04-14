@@ -2100,6 +2100,34 @@ public class AccessTests {
                 ("NULL", SC_NOT_FOUND);
         AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithAllFieldsEmpty(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("33963")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
+                ("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2521")
+    @AllureId("33964")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"queryNode\"")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"queryNode\"")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode
+                ("REQUEST", SC_NOT_FOUND);
+    }
 }
 
 
