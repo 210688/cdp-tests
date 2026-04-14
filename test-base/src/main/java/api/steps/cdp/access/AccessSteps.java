@@ -40,6 +40,20 @@ public class AccessSteps {
         });
     }
 
+        public static ErknmData sendRequests(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
+            return step(stepName, () -> {
+                Response response = givenServiceUser()
+                        .body(requestBody)
+                        .request(method, url)
+                        .then()
+                        .extract()
+                        .response();
+                checkStatusCode(response.statusCode(), httpStatusCode);
+                return response.as(ErknmData.class);
+            });
+        }
+
+
     public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
         return step("Получить список пользователей по части ФИО", () -> {
             Response response = givenAuthUser()
@@ -3198,6 +3212,70 @@ public class AccessSteps {
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
+    }
+
+    public static ErknmData searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTwoDocumentTypes(String anyDocumentTypeCode, String request, int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
+        String url = ACCESS_CRUD_FIND.getUrl() + anyDocumentTypeCode + "," + anyDocumentTypeCode;
+        return sendRequests("Поиск документов заданного типа \"REQUEST\" по узлам JSON с двумя типами документа",
+                POST, url, filePath, httpStatusCode);
+    }
+
+    public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTwoDocumentTypes
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с двумя типами документа" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithAllFieldsEmpty(String anyDocumentTypeCode, int httpStatusCode) throws IOException {
+        String filePath = "{}";
+        String url = ACCESS_CRUD_FIND.getUrl() + anyDocumentTypeCode;
+        return sendRequests("Поиск документов заданного типа \"REQUEST\" по узлам JSON со всеми пустыми полями",
+                POST, url, filePath, httpStatusCode);
+    }
+
+    public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithAllFieldsEmpty
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldAnyDocumentTypeCode(String anyDocumentTypeCode, int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_REQUEST"));
+        String url = ACCESS_CRUD_FIND.getUrl() + anyDocumentTypeCode;
+        return sendRequests("Поиск документов заданного типа \"REQUEST\" по узлам JSON с одним пустым полем \"anyDocumentTypeCode\"",
+                POST, url, filePath, httpStatusCode);
+    }
+
+    public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldAnyDocumentTypeCode
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldQueryNode(String anyDocumentTypeCode, int httpStatusCode) throws IOException {
+        String filePath = "{}";
+        String url = ACCESS_CRUD_FIND.getUrl() + anyDocumentTypeCode;
+        return sendRequests("Поиск документов заданного типа \"REQUEST\" по узлам JSON с одним пустым полем \"queryNode\"",
+                POST, url, filePath, httpStatusCode);
     }
 }
 
