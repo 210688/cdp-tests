@@ -2881,6 +2881,102 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getDocumentOfTheSpecifiedTypeRequestByIdentifierWithFromSpecialCharacters
+            (String anyDocumentTypeCode, String id, int
+                    httpStatusCode) {
+        return step("Получить документ заданного типа \"REQUEST\" по идентификатору из спецсимволов", () -> {
+            String url = String.format("%s%s/%s/", ACCESS_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithFromSpecialCharacters
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору из спецсимволов" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentOfTheSpecifiedTypeRequestByIdentifierWithMissingRights
+            (String anyDocumentTypeCode, String id, int
+                    httpStatusCode) {
+        return step("Получить документ заданного типа \"REQUEST\" по идентификатору с недостающими правами", () -> {
+            String url = String.format("%s%s/%s/", ACCESS_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static ErknmData getDocumentOfTheSpecifiedTypeRequestByIdentifierToAnUnsupportedDocument
+            (String anyDocumentTypeCode, String id, int
+                    httpStatusCode) {
+        return step("Получить документ заданного типа \"REQUEST\" по идентификатору на неподдерживаемый документ", () -> {
+            String url = String.format("%s%s/%s/", ACCESS_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierToAnUnsupportedDocument
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentOfTheSpecifiedTypeRequestByIdentifierWithThePostMethod
+            (String anyDocumentTypeCode, String id, int
+                    httpStatusCode) {
+        return step("Получить документ заданного типа \"REQUEST\" по идентификатору с методом POST", () -> {
+            String url = String.format("%s%s/%s/", ACCESS_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithThePostMethod(ErknmData
+                                                                                                            errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с методом POST" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
