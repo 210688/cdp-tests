@@ -65,7 +65,7 @@ public class ConstructorFormTests {
     @Story("Запросы к ecp-subjects")
     @AllureId("20843")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("prodCdpV2")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Получить список объектов платформы Конструктор форм")
     @Description("Проверить, что возвращается список объектов платформы Конструктор форм")
     public void checkGetListObjectPlatform() {
