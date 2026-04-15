@@ -2072,6 +2072,62 @@ public class AccessTests {
                 ("REQUEST", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("33961")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с двумя типами документа")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithTwoDocumentTypes() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTwoDocumentTypes(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_OF_GIVEN_TYPE.content);
+    }
+
+    @Test
+    @AllureId("33962")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" со всеми пустыми полями")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" со всеми пустыми полями")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithAllFieldsEmpty() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithAllFieldsEmpty
+                ("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithAllFieldsEmpty(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("33963")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
+                ("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2521")
+    @AllureId("33964")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"queryNode\"")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"queryNode\"")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode
+                ("REQUEST", SC_NOT_FOUND);
+    }
 }
 
 
