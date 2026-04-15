@@ -3366,6 +3366,70 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData searchForDocumentIdentifierOfTheGivenTypeRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String request, int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_IDS_REQUEST"));
+        String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode + "," + anyDocumentTypeCode;
+        return sendRequests("Поиск идентификатора документов заданного типа \"REQUEST\" с двумя типами документа",
+                POST, url, filePath, httpStatusCode);
+    }
+
+    public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTwoDocumentTypes
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData searchForDocumentIdentifierOfTheGivenTypeRequestWithAllFieldsEmpty(String anyDocumentTypeCode, int httpStatusCode) throws IOException {
+        String filePath = "{}";
+        String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode;
+        return sendRequests("Поиск идентификатора документов заданного типа \"REQUEST\" со всеми пустыми полями",
+                POST, url, filePath, httpStatusCode);
+    }
+
+    public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithAllFieldsEmpty
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldAnyDocumentTypeCode(String anyDocumentTypeCode, int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_IDS_REQUEST"));
+        String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode;
+        return sendRequests("Поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"",
+                POST, url, filePath, httpStatusCode);
+    }
+
+    public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode(String anyDocumentTypeCode, int httpStatusCode) throws IOException {
+        String filePath = "{}";
+        String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode;
+        return sendRequests("Поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"queryNode\"",
+                POST, url, filePath, httpStatusCode);
+    }
 }
 
 
