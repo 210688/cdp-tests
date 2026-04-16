@@ -1,6 +1,8 @@
 package steps.constructor_form;
 
 import io.qameta.allure.Param;
+import io.qameta.allure.Step;
+import io.restassured.response.Response;
 import models.cdp_2.UserDto;
 import models.constructorForm.UserInfo;
 import models.user.LoadTestUser;
@@ -9,8 +11,11 @@ import org.assertj.core.api.SoftAssertions;
 import java.util.Collection;
 import java.util.UUID;
 
+import static data.enums.constructorForm2.DataKey.USER_SCHEMA;
+import static helpers.constructorForm.DataValueProviderConstructorForm2.json;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchema;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
@@ -212,4 +217,14 @@ public class UserAssertions {
             return false;
         }
     }
+
+
+    @Step("Проверить схему ответа пользователя")
+    public static void checkUserResponseSchema(Response response) {
+        String schema = json(USER_SCHEMA);
+        response.then()
+                .assertThat()
+                .body(matchesJsonSchema(schema));
+    }
 }
+

@@ -18,9 +18,9 @@ import steps.ShablonObjectSteps;
 import java.util.List;
 
 import static api.steps.constructorForm2.DictionaryAsserts.checkDictionaryContents;
-import static api.steps.constructorForm2.DictionarySteps.addElement;
-import static api.steps.constructorForm2.DictionarySteps.getElements;
 import static api.steps.constructorForm2.ObjectSteps.deleteObjectAndVerify;
+import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
+import static api.steps.constructorForm2.dictionary.DictionarySteps.getElements;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.FORM_REPORT;

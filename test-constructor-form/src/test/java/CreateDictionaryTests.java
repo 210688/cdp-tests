@@ -21,9 +21,9 @@ import java.util.List;
 import static api.steps.constructorForm2.BaseSteps.deleteObjects;
 import static api.steps.constructorForm2.DictionaryAsserts.*;
 import static api.steps.constructorForm2.DictionaryRowsSteps.deleteRowsByPivot;
-import static api.steps.constructorForm2.DictionarySteps.*;
 import static api.steps.constructorForm2.ObjectApi.createObject;
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
+import static api.steps.constructorForm2.dictionary.DictionarySteps.*;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithoutCleanup;
@@ -241,8 +241,8 @@ public class CreateDictionaryTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создать файл обновления")
-    @Description("Проверить, что создается корректный файл обновления содержащий данные")
+    @DisplayName("Создать файл обновления с данными формы")
+    @Description("Проверить создание файла обновления со справочником")
     void checkCreateUpdateFile(FormRegistry formRegistry) {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
         FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
@@ -265,11 +265,12 @@ public class CreateDictionaryTests {
 
     @Test
     @Story("Обновление")
+    @AllureId("32350")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создать файл обновления")
-    @Description("Проверить, что создается корректный файл обновления без данных")
+    @DisplayName("Создать пустой файл обновления")
+    @Description("Проверить, что создается пустой файл обновления без элементов")
     void checkCreateUpdateNotData(FormRegistry formRegistry) {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
         FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);

@@ -20,16 +20,28 @@ public class UserInfoSteps {
              Response response = givenAs()
                     .get(GET_ALL_USERS.getUrl())
                     .then()
+                    .statusCode(200)
                     .extract().response();
-            checkStatusCode(response.statusCode(), 200);
             return response.jsonPath().getObject("", new TypeRef<>() {
             });
         });
     }
 
+    public static Response getAllUsersListWithSchema() {
+        return step("Получить список всех пользователей", () -> {
+            Response response = givenAs()
+                    .get(GET_ALL_USERS.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), 200);
+            return response;
+        });
+    }
+
     public static List<Map<String, Object>> getListUserFromNotRoles(String userRoles) {
         return step("Получить список пользователей с несуществующей ролью", () -> {
-             Response response = givenAs()
+            Response response = givenAs()
                     .get(GET_USERS_FOR_ROLE.getUrlWithParams(userRoles))
                     .then()
                     .extract().response();
@@ -93,10 +105,11 @@ public class UserInfoSteps {
 
     public static void verifyUsersListIsEmptyForRole(List<Map<String, Object>> users, String roleName) {
         step("Проверить, что с несуществующей ролью возвращается пустой список пользователей " + roleName, () -> {
-                assertThat(users)
-                        .as("Список пользователей для роли " + roleName + " должен быть пустым")
-                        .isEmpty();
+            assertThat(users)
+                    .as("Список пользователей для роли " + roleName + " должен быть пустым")
+                    .isEmpty();
         });
     }
-}
 
+
+}

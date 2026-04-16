@@ -1,3 +1,5 @@
+import api.model.request.dictionary.AttributesOptions;
+import api.model.request.dictionary.DictionaryRequest;
 import api.steps.constructorForm2.FormRegistry;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
@@ -14,50 +16,30 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import utils.constructorFormUtils.dictionary.ExpectedAttrs;
+
+import java.util.List;
 
 import static api.steps.constructorForm2.ObjectApi.createObject;
+import static api.steps.constructorForm2.dictionary.DictionaryAssertions.checkAttributesAddedToDictionary;
+import static api.steps.constructorForm2.dictionary.DictionaryAssertions.checkDefaultDictionaryStructureRegression;
+import static api.steps.constructorForm2.dictionary.DictionarySteps.getDictionaryStructure;
+import static data.enums.constructorForm2.DataKey.DICTIONARY_ID;
+import static helpers.constructorForm.DataValueProviderConstructorForm2.intValue;
 import static helpers.constructorForm.ModelHelper.*;
+import static helpers.constructorForm.ModelHelperNew.dictionary;
 import static helpers.constructorForm.ObjectType.*;
-import static steps.AssertionService.*;
+import static steps.AssertionService.checkObjectsExistWithNames;
 import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.saveModelForm;
-import static utils.constructorFormUtils.AttributeUtils.BOOLEAN;
-import static utils.constructorFormUtils.AttributeUtils.FILE;
+import static utils.constructorFormUtils.AttributeFixtures.*;
+import static utils.constructorFormUtils.dictionary.ExpectedSets.combine;
+import static utils.constructorFormUtils.dictionary.ExpectedSets.defaults;
+
 
 @DeleteObjectFromCreate
 @ServiceUser
 public class DictionaryConstructorFormTests {
-
-
-/*    @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("Изменения справочника")
-    @Component("Добавить соединение и сохранение справочника")
-    @AllureId("21761")
-    @Owner("Soldatov")
-    @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить предельное кол-во символов в справочник")
-    @Description("Проверить, что при добавлении в справочник предельного кол-во символов(4001) выдает ошибку")
-    void checkAddCharacterLimitInDictionary() {
-        SuccessObjectDto dto = createObject(DICTIONARY);
-        int dictionaryId = dto.getId();
-        String code = dto.getCode();
-        createModelDictionary(
-                String.valueOf(dictionaryId),
-                code,
-                200
-        );
-
-        Element element1 = new Element(Arrays.asList(1, generateRandomString(4001), 1));
-        DictionaryModel invalidData = new DictionaryModel(
-                Arrays.asList("ID", "NAME", "ORD"),
-                List.of(element1)
-        );
-        BackendErrorResponse error = addElement(dictionaryId, invalidData, 200);
-        checkErrorMessage(error, "value too long for type character varying(4000)");
-    }*/
 
     @Test
     @Epic("SMART")
@@ -140,23 +122,193 @@ public class DictionaryConstructorFormTests {
     @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений/Добавление атрибута")
-    @AllureId("31829")
+    @AllureId("32687")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить атрибуты 'FILE' и 'BOOLEAN' в тестовый справочник")
-    @Description("Проверить, что атрибуты 'FILE' и 'BOOLEAN' добавлены в тестовый справочник")
-    void addFileAndBulletAttributes(FormRegistry formRegistry) {
-        FormSetupResult result = setupTestDictionaryWithCleanup(
-                formRegistry,
-                DICTIONARY,
-                DEFAULT_ATTRIBUTES,
-                FILE,
-                BOOLEAN);
+    @DisplayName("Создать словарь с атрибутами по умолчанию")
+    @Description("Проверить, что при создании словаря добавляются атрибуты по умолчанию ID, NAME и ORD")
+    void shouldAddDefaultAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
+        FormSetupResult result = dictionary(DICTIONARY)
+                .registerIn(formRegistry)
+                .withDefaultElements()
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .create();
         int dictionaryId = result.getDictionaryId();
-        Response response = getStructurDictionary(dictionaryId, 200);
-        checkAddFileAttributeFromDictionary(response, 20, "Файл", "FILE");
-        checkAddBooleanAttributeFromDictionary(response, 21, "Логический флаг", "BOOLEAN");
+        Response response = getObjectsDictionary(dictionaryId, 200);
+        checkAttributesAddedToDictionary(response, dictionaryId, defaults());
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("История изменений/Добавление атрибута")
+    @AllureId("32690")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавить атрибут AUTHOR в тестовый справочник")
+    @Description("Проверить корректное создание атрибута AUTHOR и неизменность дефолтных атрибутов")
+    void shouldAddAuthorAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
+        FormSetupResult result = dictionary(DICTIONARY)
+                .registerIn(formRegistry)
+                .withDefaultElements()
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .withAdditionalAttributes(author())
+                .create();
+        int dictionaryId = result.getDictionaryId();
+        Response response = getObjectsDictionary(dictionaryId, 200);
+        checkAttributesAddedToDictionary(
+                response,
+                dictionaryId,
+                combine(List.of(
+                        defaults(),
+                        List.of(ExpectedAttrs.author())
+                ))
+        );
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("История изменений/Добавление атрибута")
+    @AllureId("33256")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Добавление атрибута CHANGE_AUTHOR в справочник")
+    @Description("Проверить, что при добавлении атрибута CHANGE_AUTHOR он корректно создаётся и дефолтные атрибуты остаются без изменений")
+    void shouldAddChangeAuthorAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
+        FormSetupResult result = dictionary(DICTIONARY)
+                .registerIn(formRegistry)
+                .withDefaultElements()
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .withAdditionalAttributes(changeAuthor())
+                .create();
+        int dictionaryId = result.getDictionaryId();
+        Response response = getObjectsDictionary(dictionaryId, 200);
+        checkAttributesAddedToDictionary(
+                response,
+                dictionaryId,
+                combine(List.of(
+                        defaults(),
+                        List.of(ExpectedAttrs.changeAuthor())
+                ))
+        );
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("История изменений/Добавление атрибута")
+    @AllureId("33259")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("debug")})
+    @DisplayName("Добавление атрибута CREATED_DATE в справочник")
+    @Description("Проверить, что при добавлении атрибута CREATED_DATE он корректно создаётся и дефолтные атрибуты остаются без изменений")
+    void shouldAddCreatedDateAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
+        FormSetupResult result = dictionary(DICTIONARY)
+                .registerIn(formRegistry)
+                .withDefaultElements()
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .withAdditionalAttributes(createdDate())
+                .create();
+        int dictionaryId = result.getDictionaryId();
+        Response response = getObjectsDictionary(dictionaryId, 200);
+        checkAttributesAddedToDictionary(
+                response,
+                dictionaryId,
+                combine(List.of(
+                        defaults(),
+                        List.of(ExpectedAttrs.createdDate())
+                ))
+        );
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("История изменений/Добавление атрибута")
+    @AllureId("33257")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("debug")})
+    @DisplayName("Добавление атрибута CHANGED_DATA в справочник")
+    @Description("Проверить, что при добавлении атрибута CHANGED_DATA он корректно создаётся и дефолтные атрибуты остаются без изменений")
+    void shouldAddChangeDataAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
+        FormSetupResult result = dictionary(DICTIONARY)
+                .registerIn(formRegistry)
+                .withDefaultElements()
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .withAdditionalAttributes(changedData())
+                .create();
+        int dictionaryId = result.getDictionaryId();
+        Response response = getObjectsDictionary(dictionaryId, 200);
+        checkAttributesAddedToDictionary(
+                response,
+                dictionaryId,
+                combine(List.of(
+                        defaults(),
+                        List.of(ExpectedAttrs.changedData())
+                ))
+        );
+    }
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("История изменений/Добавление атрибута")
+    @AllureId("32688")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("debug")})
+    @DisplayName("Добавить атрибуты FILE и BOOLEAN в тестовый справочник")
+    @Description("Проверить успешное добавление атрибутов FILE и BOOLEAN в тестовый справочник")
+    void shouldAddFileAndBooleanAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
+        FormSetupResult result = dictionary(DICTIONARY)
+                .registerIn(formRegistry)
+                .withDefaultElements()
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .withAdditionalAttributes(file(), bool())
+                .create();
+        int dictionaryId = result.getDictionaryId();
+        Response response = getObjectsDictionary(dictionaryId, 200);
+        checkAttributesAddedToDictionary(response, dictionaryId, defaults());
+    }
+
+
+    @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Изменения справочника")
+    @Component("История изменений/Добавление атрибута")
+    @AllureId("20816")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("debug")})
+    @DisplayName("Получить структуру справочника после создания")
+    @Description("Проверить, получение структуры справочника после создания")
+    void getDictionaryInstanceByRequest() {
+        int dictionaryId = intValue(DICTIONARY_ID);
+        DictionaryRequest request =
+                DictionaryRequest.builder()
+                        .dictionaryId(dictionaryId)
+                        .limit(1001)
+                        .attributesOptions(
+                                AttributesOptions.builder()
+                                        .loadAllAttributes(true)
+                                        .build()
+                        )
+                        .build();
+
+        Response response = getDictionaryStructure(request, 200);
+        checkDefaultDictionaryStructureRegression(response, dictionaryId);
     }
 }
 

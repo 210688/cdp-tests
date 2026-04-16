@@ -66,6 +66,4 @@ public abstract class BaseSteps {
 
         return response.getBody().asString();
     }
-
-
 }

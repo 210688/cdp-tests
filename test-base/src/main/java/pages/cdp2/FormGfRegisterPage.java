@@ -9,8 +9,6 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getFormGfRegisterUrlCdp2;
 import static pages.cdp2.FormAddingGfPage.*;
-import static pages.cdp2.FormAddingGuPage.valueOfCircleOfApplicants;
-import static pages.cdp2.FormAddingGuPage.valueOfbasisOfGuField;
 
 public class FormGfRegisterPage {
 

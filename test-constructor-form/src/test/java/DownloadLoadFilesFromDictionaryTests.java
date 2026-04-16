@@ -22,7 +22,7 @@ import utils.FileDownloadManager;
 import java.io.File;
 import java.util.List;
 
-import static api.steps.constructorForm2.DictionarySteps.addElement;
+import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
@@ -34,7 +34,7 @@ import static steps.FileStorageValidator.loadFileInDictionaryCell;
 import static steps.FileStorageValidator.validateUploadResponse;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
-import static utils.constructorFormUtils.AttributeUtils.FILE;
+import static utils.constructorFormUtils.AttributeFixtures.file;
 
 @DeleteObjectFromCreate
 @ServiceUser
@@ -64,7 +64,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 DICTIONARY,
                 testData,
                 DEFAULT_ATTRIBUTES,
-                FILE);
+                file());
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -114,7 +114,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 DICTIONARY,
                 testData,
                 DEFAULT_ATTRIBUTES,
-                FILE);
+                file());
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 
@@ -165,7 +165,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 DICTIONARY,
                 testData,
                 DEFAULT_ATTRIBUTES,
-                FILE);
+                file());
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
 

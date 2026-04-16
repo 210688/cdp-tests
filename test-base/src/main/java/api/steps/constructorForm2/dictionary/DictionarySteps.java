@@ -1,11 +1,13 @@
-package api.steps.constructorForm2;
+package api.steps.constructorForm2.dictionary;
 
+import api.model.request.dictionary.DictionaryRequest;
 import io.restassured.response.Response;
 import models.constructorForm.ErrorResponseDto;
 import models.dictionary.DictionaryModel;
 
 import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.DICTIONARY_ENDPOINT;
+import static data.endpoints.ConstructorFormEndpoint.GET_DICTIONARY_STRUCTURE;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
@@ -17,10 +19,6 @@ public class DictionarySteps {
 
     private DictionarySteps() {
     }
-
- /*   public static BackendErrorResponse addElement(int dictionaryId, DictionaryModel body) {
-        return addElement(dictionaryId, body, HTTP_OK);
-    }*/
 
     public static void addElement(int dictionaryId, DictionaryModel body) {
         addElement(dictionaryId, body, HTTP_OK);
@@ -79,6 +77,23 @@ public class DictionarySteps {
         });
     }
 
+    public static Response getDictionaryStructure(DictionaryRequest request, int expectedStatus) {
+        int dictionaryId = request.getDictionaryId();
+
+        return step(format("Получить структуру справочника с id %d", request.getDictionaryId()), () -> {
+            String url = GET_DICTIONARY_STRUCTURE.getUrlWithParams(dictionaryId);
+
+            Response response = givenAs()
+                    .body(request)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedStatus);
+            return response;
+        });
+    }
+
     public static void verifyDictionaryNameValidationError(ErrorResponseDto errorDto, String expectedErrorMessage) {
         step(String.format("Проверить, что система возвращает ошибку: '%s'", expectedErrorMessage), () -> {
             String messageText = errorDto
@@ -115,4 +130,6 @@ public class DictionarySteps {
         return level2.getMessage(); // последний fallback
     }
 }
+
+
 

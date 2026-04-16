@@ -277,10 +277,6 @@ public class AssertionService {
         assertAll();
     }
 
-
-
-
-
     public static void checkUserInGroup(@Param(mode = HIDDEN) List<RoleModelItem> actualLisUserAndGroup, String expectedName,
                                         String expectedGroupName) {
 

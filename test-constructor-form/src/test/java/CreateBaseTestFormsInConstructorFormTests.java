@@ -9,6 +9,7 @@ import utils.testBase.ConstructorFormTestBase;
 
 @Epic("SMART")
 @Feature("LCS")
+@Story("Создать объекты")
 @Owner("Soldatov")
 @ServiceUser
 public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTestBase {

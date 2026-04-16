@@ -13,6 +13,7 @@ import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.update.ObjectFormResponse;
 import models.constructorForm.validateShema.ValidateSchema;
 import models.dictionary.FileStructura.PivotInstanceDataDto;
+import org.assertj.core.api.SoftAssertions;
 
 import java.io.File;
 import java.io.IOException;
@@ -23,8 +24,10 @@ import java.util.Map;
 
 import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.*;
+import static data.enums.constructorForm2.DataKey.MODEL_REQUEST;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
+import static helpers.constructorForm.DataValueProviderConstructorForm2.json;
 import static io.qameta.allure.Allure.step;
 import static io.restassured.http.ContentType.MULTIPART;
 import static java.lang.String.format;
@@ -56,7 +59,6 @@ public class ConstructorFormSteps {
         });
     }
 
-
     public static UserInfo getAuthorizationUserInfo() {
         return step("Получить информацию об авторизованном пользователе.", () -> {
             Response response = givenAs()
@@ -67,7 +69,6 @@ public class ConstructorFormSteps {
             return response.as(UserInfo.class);
         });
     }
-
 
     public FolderDto createFolder(FolderDto expectedData) {
         return step("Создать папку", () -> {
@@ -121,7 +122,6 @@ public class ConstructorFormSteps {
                         .replace("{{dictId}}", dictId);
                 Response response = givenAs()
                         .body(filledJson)
-                        .log().body()
                         .post(url)
                         .then()
                         .extract()
@@ -282,9 +282,9 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response getStructurDictionary(int dictionaryId, int httpStatusCode) {
-        return step("Получить структуру справочника", () -> {
-            String url = GET_DICTIONARY_STRUCTURE.getUrlWithParams(dictionaryId);
+    public static Response getObjectsDictionary(int dictionaryId, int httpStatusCode) {
+        return step("Получить структуру созданного справочника", () -> {
+            String url = GET_OBJECT_DICTIONARY.getUrlWithParams(dictionaryId);
             Response response = givenAs()
                     .get(url)
                     .then()
@@ -318,7 +318,6 @@ public class ConstructorFormSteps {
             return response;
         });
     }
-
 
     public static Response addFillFact(List<ColumnData> payload, String indicatorId, int httpStatusCode) {
         String url = CHANGES_CELLS.getUrlWithParams(indicatorId);
@@ -551,7 +550,7 @@ public class ConstructorFormSteps {
 
     public static void filterApplication(String reportId, ApplyFilterResponse applyFilterResponse, int httpStatusCode) {
         step("Применить фильтр", () -> {
-            String url = GET_INSTANCE_ID_ENDPOINT.getUrlWithParams(reportId);
+            String url = GET_INSTANCE_ID.getUrlWithParams(reportId);
             Response response = givenAs()
                     .body(applyFilterResponse)
                     .post(url)
@@ -586,6 +585,41 @@ public class ConstructorFormSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static Response sendCreateModel(int expectedHttpStatusCode) {
+        String body = json(MODEL_REQUEST);
+        return step("Отправить запрос на валидацию схемы", () -> {
+            Response response = givenAs()
+                    .body(body)
+                    .post(GET_MODEL_PARAMETRS.getUrl())
+                    .then()
+                    .extract().response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkTypedValueParameterRegression(Response response) {
+        step("Проверить параметры модели которую получили", () -> {
+            SoftAssertions softly = new SoftAssertions();
+
+            List<Map<String, ?>> params = response.jsonPath().getList("$");
+            softly.assertThat(params).as("Массив параметров").isNotNull().isNotEmpty();
+            softly.assertThat(params.size()).as("Ожидаем 1 параметр").isEqualTo(1);
+
+            Map<String, ?> p = params.get(0);
+
+            softly.assertThat(p.get("type")).as("type").isEqualTo("TypedValue");
+            softly.assertThat(p.get("dataType")).as("dataType").isEqualTo("String");
+            softly.assertThat(p.get("id")).as("id").isEqualTo(1);
+            softly.assertThat(p.get("name")).as("name").isEqualTo("Наименование");
+
+            softly.assertThat(p.get("isMultiselect")).as("isMultiselect").isEqualTo(false);
+            softly.assertThat(p.get("isEmptyValuePossible")).as("isEmptyValuePossible").isEqualTo(true);
+
+            softly.assertAll();
         });
     }
 

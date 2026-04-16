@@ -3,6 +3,7 @@ import data.enums.constructorForm2.userInfo.ExpectedUserByLogin;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
+import io.restassured.response.Response;
 import models.cdp_2.UserDto;
 import models.constructorForm.UserInfo;
 import org.junit.jupiter.api.DisplayName;
@@ -14,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 import static api.steps.constructorForm2.PermissionsSteps.searchUserForLogin;
+import static api.steps.constructorForm2.userInfo.UserInfoAssertions.verifyUsersResponse;
 import static api.steps.constructorForm2.userInfo.UserInfoSteps.*;
 import static data.enums.constructorForm2.DataKey.USER_IDENTIFICATOR;
 import static data.enums.constructorForm2.userInfo.ExpectedUserById.currentUserById;
@@ -78,8 +80,13 @@ public class UserInfoTests {
     @Owner("Soldatov")
     @AllureId("20741")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Получить данные пользователей Конструктор Форм")
-    @Description("Проверить, что в ответе приходит список всех пользователей Конструктор Форм")
+    @DisplayName("Проверить список пользователей Конструктора форм")
+    @Description("""
+            Проверить, что:
+            - список пользователей не пустой
+            - значения id и username уникальны
+            - элементы соответствуют модели ExtendedUserDto
+            """)
     public void getInfoAllUserFromConstructorFormTest() {
         List<Map<String, Object>> users = getAllUsersListFromConstructorForm();
         verifyUsersResponse(users);
@@ -90,11 +97,11 @@ public class UserInfoTests {
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
     @Owner("Soldatov")
-    @AllureId("32691")
+    @AllureId("32686")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Фильтрация пользователей по ролям")
-    @Description("Проверить, что в ответе корректно возвращается список пользователей с ")
-    public void filterUsersByAdministratorRoleTest() {
+    @DisplayName("Отфильтровать пользователей по несуществующим ролям")
+    @Description("Проверить, что в ответе корректно возвращается список пользователей с несуществующей ролью ")
+    public void filterUsersByNotRoleRoleTest() {
         String roleName = "NotRole";
         List<Map<String, Object>> users = getListUserFromNotRoles(roleName);
         verifyUsersListIsEmptyForRole(users, roleName);
@@ -122,5 +129,20 @@ public class UserInfoTests {
                 "Иванов",
                 "Иван"
         );
+    }
+
+   @Test
+    @Epic("SMART")
+    @Feature("LCS")
+    @Story("Запросы к ecp-subjects")
+    @Owner("Soldatov")
+    @AllureId("32691")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Проверить соответствие ответа схеме пользователей")
+    @Description("Проверить, что структура ответа списка пользователей соответствует JSON Schema")
+    public void validateSchemaUserTest() {
+        Response resp = getAllUsersListWithSchema();
+       checkUserResponseSchema(resp);
+
     }
 }
