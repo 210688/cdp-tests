@@ -252,7 +252,6 @@ public class ShablonObjectSteps {
         });
     }
 
-
     private static String removeFileAttribute(String json) {
         try {
             JsonNode rootNode = new ObjectMapper().readTree(json);

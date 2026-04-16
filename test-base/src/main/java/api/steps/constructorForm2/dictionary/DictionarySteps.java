@@ -37,7 +37,6 @@ public class DictionarySteps {
     public static void addElement(int dictionaryId, DictionaryModel body, int expectedStatus) {
         step(format("Добавить элементы в справочник %d", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
-
             Response response = givenAs()
                     .body(body)
                     .post(url)
@@ -77,20 +76,6 @@ public class DictionarySteps {
         });
     }
 
-    public static void verifyDictionaryNameValidationError(ErrorResponseDto errorDto, String expectedErrorMessage) {
-        step(String.format("Проверить, что система возвращает ошибку: '%s'", expectedErrorMessage), () -> {
-            String messageText = errorDto
-                    .getInnerException()
-                    .getInnerException()
-                    .getData()
-                    .getMessageText();
-
-            assertThat(messageText)
-                    .as("Превышение максимальной длины имени справочника")
-                    .isEqualTo(expectedErrorMessage);
-        });
-    }
-
     public static Response getDictionaryStructure(DictionaryRequest request, int expectedStatus) {
         int dictionaryId = request.getDictionaryId();
 
@@ -105,6 +90,20 @@ public class DictionarySteps {
                     .response();
             checkStatusCode(response.statusCode(), expectedStatus);
             return response;
+        });
+    }
+
+    public static void verifyDictionaryNameValidationError(ErrorResponseDto errorDto, String expectedErrorMessage) {
+        step(String.format("Проверить, что система возвращает ошибку: '%s'", expectedErrorMessage), () -> {
+            String messageText = errorDto
+                    .getInnerException()
+                    .getInnerException()
+                    .getData()
+                    .getMessageText();
+
+            assertThat(messageText)
+                    .as("Превышение максимальной длины имени справочника")
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 
@@ -130,3 +129,6 @@ public class DictionarySteps {
         return level2.getMessage(); // последний fallback
     }
 }
+
+
+

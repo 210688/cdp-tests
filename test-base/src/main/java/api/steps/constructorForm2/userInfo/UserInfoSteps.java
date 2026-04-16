@@ -16,14 +16,26 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class UserInfoSteps {
 
     public static List<Map<String, Object>> getAllUsersListFromConstructorForm() {
-        return step("Получить список всех пользователей в Конструкторе Форм", () -> {
+       return step("Получить список всех пользователей в Конструкторе Форм", () -> {
+             Response response = givenAs()
+                    .get(GET_ALL_USERS.getUrl())
+                    .then()
+                    .statusCode(200)
+                    .extract().response();
+            return response.jsonPath().getObject("", new TypeRef<>() {
+            });
+        });
+    }
+
+    public static Response getAllUsersListWithSchema() {
+        return step("Получить список всех пользователей", () -> {
             Response response = givenAs()
                     .get(GET_ALL_USERS.getUrl())
                     .then()
-                    .extract().response();
+                    .extract()
+                    .response();
             checkStatusCode(response.statusCode(), 200);
-            return response.jsonPath().getObject("", new TypeRef<>() {
-            });
+            return response;
         });
     }
 
@@ -98,4 +110,6 @@ public class UserInfoSteps {
                     .isEmpty();
         });
     }
+
+
 }

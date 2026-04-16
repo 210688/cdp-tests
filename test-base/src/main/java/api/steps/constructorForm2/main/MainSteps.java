@@ -1,6 +1,5 @@
 package api.steps.constructorForm2.main;
 
-import api.model.response.formActions.FormActionsResponse;
 import io.restassured.common.mapper.TypeRef;
 import io.restassured.response.Response;
 import org.assertj.core.api.SoftAssertions;
@@ -25,35 +24,25 @@ public class MainSteps {
         });
     }
 
-    public static void checkStructureFormActions(Response response,
-                                                 String expectedGuid,
-                                                 String expectedCode,
-                                                 int expectedId,
-                                                 String expectedName) {
-
+    public static void checkStructureFormActions(Response response, String expectedGuid, String expectedCode, int expectedId, String expectedName) {
         step("Проверить структуру формы возможностей с guid " + expectedGuid, () -> {
             Map<String, Object> object = response.as(new TypeRef<>() {});
-
-            FormActionsResponse obj = response.as(FormActionsResponse.class);
-
             SoftAssertions softly = new SoftAssertions();
-
-            softly.assertThat(obj.getGuid())
+            softly.assertThat(object.get("guid"))
                     .as("Проверить уникальность guid")
                     .isEqualTo(expectedGuid);
 
-            softly.assertThat(obj.getCode())
+            softly.assertThat(object.get("code"))
                     .as("Проверить уникальность code")
                     .isEqualTo(expectedCode);
 
-            softly.assertThat(obj.getId())
+            softly.assertThat(object.get("id"))
                     .as("Проверить уникальность id")
                     .isEqualTo(expectedId);
 
-            softly.assertThat(obj.getName())
+            softly.assertThat(object.get("name"))
                     .as("Проверить уникальность name")
                     .isEqualTo(expectedName);
-
             softly.assertAll();
         });
     }

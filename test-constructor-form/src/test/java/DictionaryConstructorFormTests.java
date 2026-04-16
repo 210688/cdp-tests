@@ -126,8 +126,8 @@ public class DictionaryConstructorFormTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создание словаря с дефолтными атрибутами")
-    @Description("Проверить, что при создании справочника автоматически добавляются атрибуты ID, NAME и ORD")
+    @DisplayName("Создать словарь с атрибутами по умолчанию")
+    @Description("Проверить, что при создании словаря добавляются атрибуты по умолчанию ID, NAME и ORD")
     void shouldAddDefaultAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
         FormSetupResult result = dictionary(DICTIONARY)
                 .registerIn(formRegistry)
@@ -148,8 +148,8 @@ public class DictionaryConstructorFormTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавление атрибута AUTHOR в справочник")
-    @Description("Проверить, что при добавлении атрибута AUTHOR он корректно создаётся и дефолтные атрибуты остаются без изменений")
+    @DisplayName("Добавить атрибут AUTHOR в тестовый справочник")
+    @Description("Проверить корректное создание атрибута AUTHOR и неизменность дефолтных атрибутов")
     void shouldAddAuthorAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
         FormSetupResult result = dictionary(DICTIONARY)
                 .registerIn(formRegistry)
@@ -268,8 +268,8 @@ public class DictionaryConstructorFormTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("debug")})
-    @DisplayName("Добавить атрибуты 'FILE' и 'BOOLEAN' в тестовый справочник")
-    @Description("Проверить, что атрибуты 'FILE' и 'BOOLEAN' добавляются в созданный тестовый справочник")
+    @DisplayName("Добавить атрибуты FILE и BOOLEAN в тестовый справочник")
+    @Description("Проверить успешное добавление атрибутов FILE и BOOLEAN в тестовый справочник")
     void shouldAddFileAndBooleanAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
         FormSetupResult result = dictionary(DICTIONARY)
                 .registerIn(formRegistry)
@@ -292,8 +292,8 @@ public class DictionaryConstructorFormTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("debug")})
-    @DisplayName("Получение справочника")
-    @Description("Проверить, что в ответе получаем структуру справочника после создания")
+    @DisplayName("Получить структуру справочника после создания")
+    @Description("Проверить, получение структуры справочника после создания")
     void getDictionaryInstanceByRequest() {
         int dictionaryId = intValue(DICTIONARY_ID);
         DictionaryRequest request =

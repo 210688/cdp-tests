@@ -44,8 +44,7 @@ public class CatalogsTest {
         CatalogDoc document = getCatalogDocument("EHD", 147, SC_OK);
         checkCatalogModelJson(document, expectedResponse);
         checkCatalogData(document, 147, "EHD",
-                "Органы записи актов гражданского состояния " +
-                "(структурные подразделения Управления ЗАГС Москвы)");
+                "Органы записи актов гражданского состояния (структурные подразделения Управления ЗАГС Москвы)");
         assertAll();
     }
 

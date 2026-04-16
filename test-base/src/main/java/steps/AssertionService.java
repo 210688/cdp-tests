@@ -34,6 +34,7 @@ import static utils.SoftAssertUtils.softAssertions;
 
 public class AssertionService {
     private static final LoadTestUser LCS_AUTOTESTS = new LoadTestUser(12);
+    private static final int NAME_COLUMN_INDEX = 1;
 
     public void checkCreateFolder(FolderDto actualFolderId) {
         step(MessageFormat.format("Проверить, что папка c ID {0} создана", actualFolderId.getId()), () -> {
@@ -246,7 +247,25 @@ public class AssertionService {
         });
     }
 
+    public static void checkAddFileAttributeFromDictionary(Response response, int id, String name, String code) {
+        String json = response.getBody().asString();
+        JsonPath jsonPath = new JsonPath(json);
 
+        step("Проверить, что атрибут 'FILE' добавлен в тестовый справочник", () -> {
+            softAssertions()
+                    .assertThat(jsonPath.getInt("dictionaryStructure.attributes[3].id"))
+                    .as("id третьего атрибута").isEqualTo(id);
+
+            softAssertions()
+                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[3].name"))
+                    .as("name третьего атрибута").isEqualTo(name);
+
+            softAssertions()
+                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[3].code"))
+                    .as("code третьего атрибута").isEqualTo(code);
+        });
+        assertAll();
+    }
 
     public static void checkAddBooleanAttributeFromDictionary(Response response, int id, String name, String code) {
         String json = response.getBody().asString();
@@ -562,25 +581,4 @@ public class AssertionService {
                     .hasSize(expectedCount);
         });
     }
-
-    public static void checkAddFileAttributeFromDictionary(Response response, int id, String name, String code) {
-        String json = response.getBody().asString();
-        JsonPath jsonPath = new JsonPath(json);
-
-        step("Проверить, что атрибут 'FILE' добавлен в тестовый справочник", () -> {
-            softAssertions()
-                    .assertThat(jsonPath.getInt("dictionaryStructure.attributes[3].id"))
-                    .as("id третьего атрибута").isEqualTo(id);
-
-            softAssertions()
-                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[3].name"))
-                    .as("name третьего атрибута").isEqualTo(name);
-
-            softAssertions()
-                    .assertThat(jsonPath.getString("dictionaryStructure.attributes[3].code"))
-                    .as("code третьего атрибута").isEqualTo(code);
-        });
-        assertAll();
-    }
 }
-

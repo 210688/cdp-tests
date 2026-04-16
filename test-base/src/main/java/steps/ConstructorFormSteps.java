@@ -2,7 +2,6 @@ package steps;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import data.enums.constructorForm2.DataKey;
 import helpers.junit.annotations.cdp_2.AsServiceUser;
 import io.restassured.response.Response;
 import models.cdp_2.UserDto;
@@ -26,6 +25,7 @@ import java.util.Map;
 
 import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.*;
+import static data.enums.constructorForm2.DataKey.MODEL_REQUEST;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static helpers.constructorForm.DataValueProviderConstructorForm2.json;
@@ -72,7 +72,6 @@ public class ConstructorFormSteps {
             return response.as(UserInfo.class);
         });
     }
-
 
     public FolderDto createFolder(FolderDto expectedData) {
         return step("Создать папку", () -> {
@@ -166,7 +165,7 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response getRolesForUser(String userId, int httpStatusCode) {
+    public static Response getUserRoles(String userId, int httpStatusCode) {
         return step("Получить список групп доступа у пользователя", () -> {
             Response response = givenAs()
                     .get(GET_ROLES_FOR_USER_ENDPOINT.getUrlWithParams(userId))
@@ -286,9 +285,9 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response getStructurDictionary(int dictionaryId, int httpStatusCode) {
-        return step("Получить структуру справочника", () -> {
-            String url = GET_DICTIONARY_STRUCTURE.getUrlWithParams(dictionaryId);
+    public static Response getObjectsDictionary(int dictionaryId, int httpStatusCode) {
+        return step("Получить структуру созданного справочника", () -> {
+            String url = GET_OBJECT_DICTIONARY.getUrlWithParams(dictionaryId);
             Response response = givenAs()
                     .get(url)
                     .then()
@@ -322,7 +321,6 @@ public class ConstructorFormSteps {
             return response;
         });
     }
-
 
     public static Response addFillFact(List<ColumnData> payload, String indicatorId, int httpStatusCode) {
         String url = CHANGES_CELLS.getUrlWithParams(indicatorId);
@@ -594,7 +592,7 @@ public class ConstructorFormSteps {
     }
 
     public static Response sendCreateModel(int expectedHttpStatusCode) {
-        String body = json(DataKey.MODEL_REQUEST);
+        String body = json(MODEL_REQUEST);
         return step("Отправить запрос на валидацию схемы", () -> {
             Response response = givenAs()
                     .body(body)
@@ -627,21 +625,6 @@ public class ConstructorFormSteps {
             softly.assertAll();
         });
     }
-
-    public static Response getObjectsDictionary(int dictionaryId, int httpStatusCode) {
-        return step("Получить структуру созданного справочника", () -> {
-            String url = GET_OBJECT_DICTIONARY.getUrlWithParams(dictionaryId);
-            Response response = givenAs()
-                    .get(url)
-                    .then()
-                    .extract().response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
-
-
-
 
     public SuccessObjectDto createExternalDictionary(SuccessObjectDto externalDictionaryData) {
         return createFormData("Создать внешний справочник", externalDictionaryData);
