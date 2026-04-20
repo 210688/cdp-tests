@@ -2128,6 +2128,20 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode
                 ("REQUEST", SC_NOT_FOUND);
     }
+
+    @Test
+    @AllureId("33988")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" из спецсимволов")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" из спецсимволов")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestFromSpecialCharacters() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestFromSpecialCharacters(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_INVALID_DOCUMENT.content);
+    }
 }
 
 

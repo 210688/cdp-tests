@@ -42,10 +42,11 @@ public class AccessSteps {
 
         public static ErknmData sendRequests(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
             return step(stepName, () -> {
-                Response response = givenServiceUser()
+                Response response = givenAuthUser()
                         .body(requestBody)
                         .request(method, url)
                         .then()
+                        .log().all()
                         .extract()
                         .response();
                 checkStatusCode(response.statusCode(), httpStatusCode);
@@ -3429,6 +3430,25 @@ public class AccessSteps {
         String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode;
         return sendRequests("Поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"queryNode\"",
                 POST, url, filePath, httpStatusCode);
+    }
+
+    public static ErknmData searchForDocumentIdentifierOfTheGivenTypeRequestFromSpecialCharacters(String anyDocumentTypeCode, int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_IDS_REQUEST"));
+        String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode;
+        return sendRequests("Поиск идентификатора документов заданного типа \"REQUEST\" из спецсимволов",
+                POST, url, filePath, httpStatusCode);
+    }
+
+    public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestFromSpecialCharacters
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" из спецсимволов" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
     }
 }
 
