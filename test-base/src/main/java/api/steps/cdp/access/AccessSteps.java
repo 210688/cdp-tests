@@ -42,7 +42,7 @@ public class AccessSteps {
 
         public static ErknmData sendRequests(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
             return step(stepName, () -> {
-                Response response = givenAuthUser()
+                Response response = givenServiceUser()
                         .body(requestBody)
                         .request(method, url)
                         .then()
@@ -52,6 +52,19 @@ public class AccessSteps {
                 return response.as(ErknmData.class);
             });
         }
+
+    public static ErknmData sendRequestAuth(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
+        return step(stepName, () -> {
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .request(method, url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
 
     public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
@@ -3484,6 +3497,13 @@ public class AccessSteps {
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
+    }
+
+    public static ErknmData searchForDocumentIdentifierOfTheGivenTypeRequestWithMissingRights(String anyDocumentTypeCode, int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_IDS_REQUEST"));
+        String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode;
+        return sendRequestAuth("Поиск идентификатора документов заданного типа \"REQUEST\" с недостающими правами",
+                POST, url, filePath, httpStatusCode);
     }
 }
 

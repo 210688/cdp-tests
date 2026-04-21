@@ -2170,6 +2170,20 @@ public class AccessTests {
                 ("REQUEST", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2540")
+    @AllureId("34003")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с недостающими правами")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithMissingRights() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithMissingRights
+                ("REQUEST", SC_FORBIDDEN);
+    }
 }
 
 
