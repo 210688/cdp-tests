@@ -2210,6 +2210,7 @@ public class AccessTests {
     void getDescriptionOfTheDocumentTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() {
         ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
                 ("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND.content);
     }
 }
 
