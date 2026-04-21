@@ -2128,6 +2128,48 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode
                 ("REQUEST", SC_NOT_FOUND);
     }
+
+    @Test
+    @AllureId("33988")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" из спецсимволов")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" из спецсимволов")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestFromSpecialCharacters() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestFromSpecialCharacters(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_INVALID_DOCUMENT.content);
+    }
+
+    @Test
+    @AllureId("33989")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" на неподдерживаемый документ")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestToAnUnsupportedDocument() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestToAnUnsupportedDocument
+                ("REQ", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestToAnUnsupportedDocument(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("33990")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с методом GET")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с методом GET")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithTheGetMethod() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithTheGetMethod
+                ("REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
 }
 
 
