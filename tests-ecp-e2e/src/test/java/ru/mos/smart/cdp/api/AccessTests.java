@@ -2198,6 +2198,19 @@ public class AccessTests {
                 ("REQUEST", "REQUEST", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithTwoDocumentTypes(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST.content);
     }
+
+    @Test
+    @AllureId("34005")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем описание типа документа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void getDescriptionOfTheDocumentTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
+                ("NULL", SC_NOT_FOUND);
+    }
 }
 
 

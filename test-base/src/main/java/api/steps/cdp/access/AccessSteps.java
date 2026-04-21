@@ -3528,6 +3528,19 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getDescriptionOfTheDocumentTypeRequestWithOneEmptyFieldAnyDocumentTypeCode(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить описание типа документа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ACCESS_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 
