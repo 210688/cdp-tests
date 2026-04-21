@@ -66,6 +66,9 @@ public enum ErrorMessageApi {
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
+
+    GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST("Получение описания типа документа: ошибочный запрос, " +
+            "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     RESOURCE_NOT_FOUND_DOCUMENT("Получение документа заданного типа по идентификатору: ресурс не найден, " +
             "Тип документа не поддерживается."),
     DELETING_DOCUMENT_OF_SPECIFIED_TYPE("Удаление документа заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),

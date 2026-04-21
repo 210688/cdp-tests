@@ -2184,6 +2184,20 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithMissingRights
                 ("REQUEST", SC_FORBIDDEN);
     }
+
+    @Test
+    @AllureId("34004")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что получаем описание типа документа \"REQUEST\" с двумя типами документа")
+    void getDescriptionOfTheDocumentTypeRequestWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithTwoDocumentTypes(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST.content);
+    }
 }
 
 
