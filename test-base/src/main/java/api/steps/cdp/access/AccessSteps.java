@@ -42,7 +42,7 @@ public class AccessSteps {
 
         public static ErknmData sendRequests(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
             return step(stepName, () -> {
-                Response response = givenAuthUser()
+                Response response = givenServiceUser()
                         .body(requestBody)
                         .request(method, url)
                         .then()
@@ -52,6 +52,19 @@ public class AccessSteps {
                 return response.as(ErknmData.class);
             });
         }
+
+    public static ErknmData sendRequestAuth(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
+        return step(stepName, () -> {
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .request(method, url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
 
     public static UserProfileItem[] getUserGrantAccessRight(String fio, int httpStatusCode) {
@@ -3478,6 +3491,59 @@ public class AccessSteps {
     public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData searchForDocumentIdentifierOfTheGivenTypeRequestWithMissingRights(String anyDocumentTypeCode, int httpStatusCode) throws IOException {
+        String filePath = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_IDS_REQUEST"));
+        String url = ACCESS_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode;
+        return sendRequestAuth("Поиск идентификатора документов заданного типа \"REQUEST\" с недостающими правами",
+                POST, url, filePath, httpStatusCode);
+    }
+
+    public static ErknmData getDescriptionOfTheDocumentTypeRequestWithTwoDocumentTypes(String anyDocumentTypeCode, String request, int httpStatusCode) {
+        return step("Получить описание типа документа \"REQUEST\" с двумя типами документа", () -> {
+            Response response = givenServiceUser()
+                    .get(ACCESS_DOCUMENT_TYPES_REQUEST.getUrl() + "," + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveRequestDocumentTypeDescriptionWithTwoDocumentTypes(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание типа документа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDescriptionOfTheDocumentTypeRequestWithOneEmptyFieldAnyDocumentTypeCode(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить описание типа документа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ACCESS_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveRequestDocumentTypeDescriptionWithOneEmptyFieldAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание типа документа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
