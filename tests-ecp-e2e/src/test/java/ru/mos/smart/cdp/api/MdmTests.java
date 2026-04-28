@@ -306,14 +306,20 @@ public class MdmTests {
         Path tempPath = Path.of(TEMP_PATH);
         FileDownloadManager fileDownloadManager = new FileDownloadManager(tempPath);
 
+        String fileName = "autotests24.xlsx";
+
         try {
             Response response = UsersCountApiSteps.getExcelOfTheAutotests24Directory("autotests24", SC_OK);
-            Path savedFile = fileDownloadManager.downloadSaveAndValidate(response, "xlsx");
+
+            fileDownloadManager.downloadAndValidateFile(response, fileName, ".xlsx");
+
+            Path savedFile = tempPath.resolve(fileName);
 
             assertThat(savedFile)
                     .as("Файл должен быть сохранен")
                     .exists()
                     .isRegularFile();
+
         } finally {
             clearTempDirectory(TEMP_PATH);
         }
