@@ -19,6 +19,7 @@ import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 
 import static api.steps.cdp.mdm.MdmSteps.*;
@@ -28,6 +29,7 @@ import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.*;
+import static org.assertj.core.api.Assertions.assertThat;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.CREATE_DATE_FORM_REQUIRED;
@@ -301,11 +303,26 @@ public class MdmTests {
     @DisplayName("Получить Excel справочника \"autotests24\"")
     @Description("Проверить, что получаем Excel справочника \"autotests24\"")
     void getExcelOfTheAutotests24Directory() {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
-        Response response = UsersCountApiSteps.getExcelOfTheAutotests24Directory("autotests24", SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        clearTempDirectory(TEMP_PATH);
+        Path tempPath = Path.of(TEMP_PATH);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(tempPath);
 
+        String fileName = "autotests24.xlsx";
+
+        try {
+            Response response = UsersCountApiSteps.getExcelOfTheAutotests24Directory("autotests24", SC_OK);
+
+            fileDownloadManager.downloadAndValidateFile(response, fileName, ".xlsx");
+
+            Path savedFile = tempPath.resolve(fileName);
+
+            assertThat(savedFile)
+                    .as("Файл должен быть сохранен")
+                    .exists()
+                    .isRegularFile();
+
+        } finally {
+            clearTempDirectory(TEMP_PATH);
+        }
     }
 
     @Test

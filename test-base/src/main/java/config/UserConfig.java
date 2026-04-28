@@ -7,7 +7,8 @@ import static org.aeonbits.owner.Config.LoadType.MERGE;
 @Config.LoadPolicy(MERGE)
 @Config.Sources({
         "classpath:config/users_${environment}.properties",
-        "file:/opt/platform/config/users_${environment}.properties"
+        "file:/opt/platform/config/users_${environment}.properties",
+        "file:F:/Java_prj/cdp-tests-git-mos/test-base/src/main/resources/config/users_${environment}.properties"
 
 })
 public interface UserConfig extends Config {

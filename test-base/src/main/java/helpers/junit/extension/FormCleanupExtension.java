@@ -7,7 +7,7 @@ import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Method;
 
-import static api.steps.constructorForm2.DictionarySteps.deleteAllElements;
+import static api.steps.constructorForm2.dictionary.DictionarySteps.deleteAllElements;
 import static data.enums.ConstructorFormEnvironmentIds.getId;
 
 public class FormCleanupExtension implements ParameterResolver, AfterTestExecutionCallback {

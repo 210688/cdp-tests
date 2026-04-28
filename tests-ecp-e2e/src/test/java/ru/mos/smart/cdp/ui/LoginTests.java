@@ -1,10 +1,6 @@
 package ru.mos.smart.cdp.ui;
 
 import helpers.junit.annotations.*;
-import helpers.junit.annotations.Layer;
-import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
-import helpers.junit.annotations.UserParameter;
-import helpers.junit.annotations.UserParameterFromVault;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
 import models.user.LoadUserFromVault;

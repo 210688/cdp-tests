@@ -575,11 +575,12 @@ public class RnipTest {
     }
 
     @Test
+    @OnPreprodAndStageAndLcsOnly
     @AllureId("25227")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("rnip"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform"),
-            @Tag("prod")})
+            @Tag("onPreprodAndStageAndLcsOnly")})
     @DisplayName("Обновить данные услуги")
     @Description("Проверить, что обновляются данные услуги")
     void updateServiceData() {

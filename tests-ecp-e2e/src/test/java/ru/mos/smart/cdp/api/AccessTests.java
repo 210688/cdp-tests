@@ -251,13 +251,13 @@ public class AccessTests {
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
-    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON")
-    @Description("Получить поиск документов заданного типа \"REQUEST\" по узлам JSON")
+    @DisplayName("Получить поиск документов заданного типа \"REQUEST\" по узлам JSON")
+    @Description("Проверить, что получаем по поиску документ заданного типа \"REQUEST\" по узлам JSON")
     @ResourceValidation
     void searchForDocumentsOfTheGivenTypeRequestByJsonNodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_CRUD_FIND_RESPONSE"));
         Response response = AccessSteps.searchForDocumentsOfTheGivenTypeRequestByJsonNodes("REQUEST", SC_OK);
-        checkJsonEquality("Получить поиск документов заданного типа \"REQUEST\" по узлам JSON",
+        checkJsonEquality("Проверить, что получаем по поиску документ заданного типа \"REQUEST\" по узлам JSON",
                 expectedResponse, response);
     }
 
@@ -1483,7 +1483,7 @@ public class AccessTests {
             @Tag("platform"), @Tag("prod")})
     @DisplayName("Получить количество документов заданного типа \"REQUEST\" с двумя типами документа")
     @Description("Проверить, что получаем количество документов заданного типа \"REQUEST\" с двумя типами документа")
-            void getTheNumberOfDocumentsOfTheGivenTypeRequestWithTwoDocumentTypes() {
+    void getTheNumberOfDocumentsOfTheGivenTypeRequestWithTwoDocumentTypes() {
         ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheGivenTypeRequestWithTwoDocumentTypes(
                 "REQUEST", "REQUEST", SC_BAD_REQUEST);
         AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithTwoDocumentTypes(errorMessage, GETTING_NUMBER_OF_DOCUMENTS.content);
@@ -1558,6 +1558,7 @@ public class AccessTests {
                 "REQUEST", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
+
     @Test
     @AllureId("33851")
     @Owner("Gordienko")
@@ -1667,7 +1668,35 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("33865")
+    @AllureId("33881")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору с двумя типами документа")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с двумя типами документа")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithTwoDocumentTypes("REQUEST",
+                "REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_BAD_REQUEST);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithTwoDocumentTypes(errorMessage, INVALID_DOCUMENT_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("33882")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору со всеми пустыми полями")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору со всеми пустыми полями")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithAllFieldsEmpty() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithAllFieldsEmpty(
+                "NULL", "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithAllFieldsEmpty(errorMessage, RESOURCE_NOT_FOUND_DOCUMENT.content);
+    }
+
+    @Test
+    @AllureId("33883")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -1700,6 +1729,20 @@ public class AccessTests {
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с одним пустым полем \"anyDocumentTypeCode\"")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithOneEmptyFieldAnyDocumentTypeCode
+                ("NULL", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_NOT_FOUND);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, RESOURCE_NOT_FOUND_DOCUMENT.content);
+    }
+
+    @Test
+    @AllureId("33868")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
     @DisplayName("Получить документы  заданного типа \"REQUEST\" по массиву идентификаторов на неподдерживаемый документ")
     @Description("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов на неподдерживаемый документ")
     void getDocumentsOfTheSpecifiedTypeRequestByAnArrayOfIdentifiersForAnUnsupportedDocument() {
@@ -1721,7 +1764,455 @@ public class AccessTests {
                 "REQUEST", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
- }
+
+    @Test
+    @AllureId("33884")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору с одним пустым полем \"id\"")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с одним пустым полем \"id\"")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithOneEmptyFieldId() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithOneEmptyFieldId
+                ("REQUEST", "NULL", SC_NOT_FOUND);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithOneEmptyFieldId(errorMessage, DOCUMENT_NOT_FOUND_ID.content);
+    }
+
+    @Test
+    @AllureId("33907")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору из спецсимволов")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору из спецсимволов")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithFromSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithFromSpecialCharacters
+                ("!", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_BAD_REQUEST);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithFromSpecialCharacters(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_RECEIVING.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2498")
+    @AllureId("33911")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору с недостающими правами")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с недостающими правами")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithMissingRights() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithMissingRights
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("33912")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору на неподдерживаемый документ")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору на неподдерживаемый документ")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierToAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierToAnUnsupportedDocument
+                ("REQ", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_NOT_FOUND);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierToAnUnsupportedDocument(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED.content);
+    }
+
+    @Test
+    @AllureId("33922")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа \"REQUEST\" по идентификатору с методом POST")
+    @Description("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с методом POST")
+    void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithThePostMethod
+                ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("33928")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с двумя типами документа")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", "0", "16", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes(errorMessage, FOR_INPUT_STRING_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("33929")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" со всеми пустыми полями")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" со всеми пустыми полями")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty
+                ("NULL","NULL", "NULL", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
+
+    @Test
+    @AllureId("33930")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode
+                ("NULL",  "0", "16", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, PAGE_BY_PAGE_RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
+    }
+
+    @Test
+    @AllureId("33931")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageNum\"")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageNum\"")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum
+                ("REQUEST",  "NULL", "16", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
+
+    @Test
+    @AllureId("33933")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageSize\"")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageSize\"")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize
+                ("REQUEST",  "0", "NULL", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
+
+    @Test
+    @AllureId("33934")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" из спецсимволов")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" из спецсимволов")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeFromSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeFromSpecialCharacters
+                ("!",  "0", "16", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeFromSpecialCharacters(errorMessage, PAGE_BY_PAGE_RETRIEVAL_OF_DOCUMENTS_OF_GIVEN_TYPE.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2508")
+    @AllureId("33935")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с недостающими правами")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithMissingRights() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithMissingRights
+                ("REQUEST",  "0", "16", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("33936")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" на неподдерживаемый документ")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeToAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeToAnUnsupportedDocument
+                ("REQ",  "0", "16", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeToAnUnsupportedDocument(errorMessage, PAGE_BY_PAGE_DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY.content);
+    }
+
+    @Test
+    @AllureId("33937")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить постраничные документы заданного типа \"REQUEST\" с методом POST")
+    @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POST")
+    void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod
+                ("REQUEST",  "0", "16", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("33943")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON с двумя типами документа")
+    @Description("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с двумя типами документа")
+    void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTwoDocumentTypes() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTwoDocumentTypes(errorMessage, SEARCH_FOR_DOCUMENTS_OF_GIVEN_TYPE_BY_NODES.content);
+    }
+
+    @Test
+    @AllureId("33944")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON со всеми пустыми полями")
+    @Description("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON со всеми пустыми полями")
+    void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithAllFieldsEmpty() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithAllFieldsEmpty
+                ("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithAllFieldsEmpty(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED.content);
+    }
+
+    @Test
+    @AllureId("33945")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с одним пустым полем \"anyDocumentTypeCode\"")
+    void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldAnyDocumentTypeCode() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldAnyDocumentTypeCode
+                ("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2511")
+    @AllureId("33946")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON с одним пустым полем \"queryNode\"")
+    @Description("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с одним пустым полем \"queryNode\"")
+    void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldQueryNode() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldQueryNode
+                ("REQUEST", SC_NOT_FOUND);
+    }
+
+    @Test
+    @AllureId("33951")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON из спецсимволов")
+    @Description("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON из спецсимволов")
+    void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesFromSpecialCharacters() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesFromSpecialCharacters(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2514")
+    @AllureId("33952")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON с недостающими правами")
+    @Description("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с недостающими правами")
+    void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithMissingRights() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithMissingRights
+                ("REQUEST", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("33953")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON на неподдерживаемый документ")
+    @Description("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON на неподдерживаемый документ")
+    void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesToAnUnsupportedDocument() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesToAnUnsupportedDocument
+                ("REQ", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesToAnUnsupportedDocument(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED.content);
+    }
+
+    @Test
+    @AllureId("33954")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"REQUEST\" по узлам JSON с методом GET")
+    @Description("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с методом GET")
+    void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTheGetMethod() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTheGetMethod
+                ("REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("33961")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с двумя типами документа")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithTwoDocumentTypes() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTwoDocumentTypes(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_OF_GIVEN_TYPE.content);
+    }
+
+    @Test
+    @AllureId("33962")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" со всеми пустыми полями")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" со всеми пустыми полями")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithAllFieldsEmpty() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithAllFieldsEmpty
+                ("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithAllFieldsEmpty(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("33963")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
+                ("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2521")
+    @AllureId("33964")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"queryNode\"")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"queryNode\"")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode
+                ("REQUEST", SC_NOT_FOUND);
+    }
+
+    @Test
+    @AllureId("33988")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" из спецсимволов")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" из спецсимволов")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestFromSpecialCharacters() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestFromSpecialCharacters(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_INVALID_DOCUMENT.content);
+    }
+
+    @Test
+    @AllureId("33989")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" на неподдерживаемый документ")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" на неподдерживаемый документ")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestToAnUnsupportedDocument() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestToAnUnsupportedDocument
+                ("REQ", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestToAnUnsupportedDocument(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("33990")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с методом GET")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с методом GET")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithTheGetMethod() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithTheGetMethod
+                ("REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2540")
+    @AllureId("34003")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск идентификатора документов заданного типа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с недостающими правами")
+    void searchForDocumentIdentifierOfTheGivenTypeRequestWithMissingRights() throws IOException {
+        ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithMissingRights
+                ("REQUEST", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34004")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" с двумя типами документа")
+    @Description("Проверить, что получаем описание типа документа \"REQUEST\" с двумя типами документа")
+    void getDescriptionOfTheDocumentTypeRequestWithTwoDocumentTypes() {
+        ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithTwoDocumentTypes
+                ("REQUEST", "REQUEST", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithTwoDocumentTypes(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("34005")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем описание типа документа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
+    void getDescriptionOfTheDocumentTypeRequestWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
+                ("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND.content);
+    }
+}
 
 
 

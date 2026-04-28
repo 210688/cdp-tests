@@ -36,9 +36,9 @@ public class RandomUtils {
     private static final Logger logger = LoggerFactory.getLogger(RandomUtils.class);
     private static final Random RANDOM = new Random();
     private static final Pattern FILE_NAME_REGEX = compile("^[^<>:\"/|?*]+$");
-    private static final char[] RUSSIAN_LETTERS = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя".toCharArray();
-    private static final char[] ENGLISH_LETTERS = "abcdefghijklmnopqrstuvwxyz".toCharArray();
-    private static final char[] SPECIAL_CHARS = "!@#$%^&*()_-+=[]{}|;:,.<>?/".toCharArray();
+    private static final char[] RUSSIAN_LETTERS = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя" .toCharArray();
+    private static final char[] ENGLISH_LETTERS = "abcdefghijklmnopqrstuvwxyz" .toCharArray();
+    private static final char[] SPECIAL_CHARS = "!@#$%^&*()_-+=[]{}|;:,.<>?/" .toCharArray();
     private static final String ALPHANUMERIC_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     private static final String ALPHA_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     private static final String SPECIAL_SYMBOLS = "!@#$%^&*№?";
@@ -255,6 +255,13 @@ public class RandomUtils {
         return format("autotest_%s_%s", uuidPart, timestamp);
     }
 
+    public static File createUploadFile(String extension) throws IOException {
+        Path dir = Paths.get("build/uploads");
+        Files.createDirectories(dir);
+
+        return Files.createTempFile(dir, "autotest_", extension).toFile();
+    }
+
     public static File createTextFileWithContent(String directoryPath, String fileName, String content, String fileExtension) {
         if (!FILE_NAME_REGEX.matcher(fileName).matches()) {
             throw new IllegalArgumentException("В имени файла содержатся недопустимые символы, создание файла невозможно: " + fileName);
@@ -303,34 +310,28 @@ public class RandomUtils {
     }
 
     public static File createPdfFileWithText(String directoryPath, String fileName, String text, String fileExtension) {
-        if (fileExtension == null ||
-                !(fileExtension.equalsIgnoreCase("pdf") || fileExtension.equalsIgnoreCase(".pdf"))) {
-            throw new IllegalArgumentException("Расширение файла должно быть PDF (.pdf)");
-        }
+        validatePdfExtension(fileExtension);
+        validateFileName(fileName);
 
-        if (!FILE_NAME_REGEX.matcher(fileName).matches()) {
-            throw new IllegalArgumentException("Недопустимые символы в имени файла: " + fileName);
-        }
+        Path dir = Path.of(directoryPath);
+        createDirectory(dir);
 
-        // Создаем директорию, если ее нет
-        File directory = new File(directoryPath);
-        if (!directory.exists()) {
-            try {
-                Files.createDirectories(directory.toPath());
-            } catch (IOException e) {
-                throw new IllegalStateException("Не удалось создать директорию: " + directoryPath, e);
-            }
-        } else if (!directory.isDirectory()) {
-            throw new IllegalArgumentException("Путь не является директорией: " + directoryPath);
-        }
+        String normalizedExtension = normalizePdfExtension(fileExtension);
+        Path filePath = dir.resolve(fileName + normalizedExtension);
 
-        if (!fileExtension.startsWith(".")) {
-            fileExtension = "." + fileExtension;
-        }
+        createPdf(filePath, text);
+        return filePath.toFile();
+    }
 
-        Path filePath = Path.of(directoryPath, fileName + fileExtension);
-        File file = filePath.toFile();
+    public static Path createTestPdf(Path dir, String fileName, String text) {
+        String normalizedFileName = fileName.endsWith(".pdf") ? fileName : fileName + ".pdf";
+        Path filePath = dir.resolve(normalizedFileName);
 
+        createPdf(filePath, text);
+        return filePath;
+    }
+
+    private static void createPdf(Path filePath, String text) {
         System.setProperty("pdfbox.fontcache", "false");
 
         try (PDDocument document = new PDDocument()) {
@@ -342,25 +343,59 @@ public class RandomUtils {
                     .getResourceAsStream("filesForTests/fonts/arial.ttf")) {
 
                 if (fontStream == null) {
-                    throw new IllegalStateException("Не найден файл шрифта arial.ttf в ресурсах /filesForTests/fonts/");
+                    throw new IllegalStateException(
+                            "Не найден файл шрифта arial.ttf в ресурсах /filesForTests/fonts/"
+                    );
                 }
 
                 PDType0Font font = PDType0Font.load(document, fontStream);
+
                 try (PDPageContentStream contentStream = new PDPageContentStream(document, page)) {
                     contentStream.beginText();
                     contentStream.setFont(font, 12);
-                    contentStream.newLineAtOffset(50, 700);  // Позиция текста на странице
+                    contentStream.newLineAtOffset(50, 700);
                     contentStream.showText(text);
                     contentStream.endText();
                 }
             }
-            document.save(file);
-            logger.info("PDF файл успешно создан: " + filePath);
+
+            document.save(filePath.toFile());
+            logger.info("PDF файл успешно создан: {}", filePath);
         } catch (IOException e) {
             throw new RuntimeException("Ошибка при создании PDF файла: " + filePath, e);
         }
+    }
 
-        return file;
+    private static void validatePdfExtension(String fileExtension) {
+        if (fileExtension == null ||
+                !(fileExtension.equalsIgnoreCase("pdf") || fileExtension.equalsIgnoreCase(".pdf"))) {
+            throw new IllegalArgumentException("Расширение файла должно быть PDF (.pdf)");
+        }
+    }
+
+    private static String normalizePdfExtension(String fileExtension) {
+        return fileExtension.startsWith(".") ? fileExtension : "." + fileExtension;
+    }
+
+    private static void validateFileName(String fileName) {
+        if (!FILE_NAME_REGEX.matcher(fileName).matches()) {
+            throw new IllegalArgumentException("Недопустимые символы в имени файла: " + fileName);
+        }
+    }
+
+    private static void createDirectory(Path dir) {
+        if (Files.exists(dir)) {
+            if (!Files.isDirectory(dir)) {
+                throw new IllegalArgumentException("Путь не является директорией: " + dir);
+            }
+            return;
+        }
+
+        try {
+            Files.createDirectories(dir);
+        } catch (IOException e) {
+            throw new IllegalStateException("Не удалось создать директорию: " + dir, e);
+        }
     }
 }
 

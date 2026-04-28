@@ -74,7 +74,6 @@ public class CdpV2TokenProviderbuk {
                     .post(authorizationUri)
                     .then()
                     .log().ifValidationFails()
-                    .log().headers()
                     .statusCode(200)
                     .extract()
                     .path("access_token");

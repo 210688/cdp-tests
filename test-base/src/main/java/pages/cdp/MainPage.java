@@ -19,7 +19,6 @@ import static com.codeborne.selenide.Selenide.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.step;
-import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static utils.TimeoutProviderForDifferentEnvironments.*;
 
@@ -353,6 +352,6 @@ public class MainPage {
 
     @Step("Проверить ошибку \"Сохранение заблокировано формулами контроля\"")
     public void checkTheErrorSavingIsBlockedByControlFormulas() {
-        errorSavingIsBlocked.shouldBe(visible);
+        errorSavingIsBlocked.shouldBe(visible, uiTimeout());
     }
 }
