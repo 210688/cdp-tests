@@ -3610,6 +3610,18 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static Response getDescriptionOfTheDocumentTypeMail(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить описание типа документа \"MAIL\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ACCESS_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
