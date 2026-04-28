@@ -76,8 +76,8 @@ public class IndicatorConstructorFormTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить в ячейку показателя тестовые данные с типом строка")
-    @Description("Проверить, что в ячейку показателя добавляются заполненные тестовые данные с типом строка")
+    @DisplayName("Добавить в ячейку показателя тестовые данные с разными типовыми значениями")
+    @Description("Проверить, что в ячейку показателя добавляются заполненные тестовые данные с разными типами данных")
     void addStringDataInCellsIndicator(FormRegistry formRegistry) {
         List<TestElementData> linkedDict = List.of(
                 new TestElementData(1, "Тестовый элемент для проверки добавления строк", 1),

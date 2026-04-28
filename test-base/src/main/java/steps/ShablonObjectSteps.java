@@ -16,8 +16,10 @@ import java.util.Map;
 
 import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.*;
+import static data.enums.constructorForm2.DataKey.VALIDATE_SCHEMA_INDICATOR;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
+import static helpers.constructorForm.DataValueProviderConstructorForm.jsonShablon;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
 import static utils.FileUtils.readStringFromFile;
@@ -86,7 +88,8 @@ public class ShablonObjectSteps {
                 () -> {
                     try {
                         String url = SAVE_OBJECT_INDICATOR.getUrlWithParams(indicatorId);
-                        String template = readStringFromFile(getDocumentValueCF("VALIDATE_SCHEMA_INDICATOR"));
+                        String template = jsonShablon(VALIDATE_SCHEMA_INDICATOR);
+                        //String template = readStringFromFile(getDocumentValueCF("VALIDATE_SCHEMA_INDICATOR"));
                         String filledJson = template
                                 .replace("{{indicatorId}}", indicatorId)
                                 .replace("{{dictId}}", dictId)

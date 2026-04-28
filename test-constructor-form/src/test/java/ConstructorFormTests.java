@@ -1,4 +1,5 @@
 import api.steps.constructorForm2.FormRegistry;
+import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
@@ -6,20 +7,32 @@ import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
+import models.constructorForm.FormSetupResult;
 import models.constructorForm.SuccessObjectDto;
+import models.constructorForm.TestElementData;
+import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.validateShema.ValidateSchema;
+import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.MethodSource;
 import utils.FileDownloadManager;
 import utils.TestFileCreator;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
+import java.util.stream.Stream;
 
+import static api.steps.constructorForm2.DictionarySteps.addElement;
 import static api.steps.constructorForm2.ObjectApi.createObject;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
+import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
+import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
+import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.FORM_REPORT;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
@@ -31,6 +44,7 @@ import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
+import static utils.constructorFormUtils.AttributeUtils.REAL_NUMBER;
 
 @ServiceUser
 public class ConstructorFormTests {
@@ -104,7 +118,7 @@ public class ConstructorFormTests {
         fileDownloadManager.downloadAndValidateFile(response);
     }
 
-/*    @ParameterizedTest(name = "Заполнение факта {0}")
+    @ParameterizedTest(name = "Заполнение факта {0}")
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения показателя")
@@ -114,19 +128,14 @@ public class ConstructorFormTests {
     @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
     @MethodSource("dataProvider")
     void testAddDataInIndicatorWithSave(String firstValue, String secondValue) {
-        List<TestElementData> customElements = List.of(
+        List<TestElementData> testData = List.of(
                 new TestElementData(
                         1,
                         "Тестовый элемент",
                         1
                 )
         );
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(
-                DICTIONARY,
-                customElements,
-                DEFAULT_ATTRIBUTES
-
-        );
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY, testData, DEFAULT_ATTRIBUTES, REAL_NUMBER);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
         addElement(dictionaryId, model, 200);
@@ -135,16 +144,11 @@ public class ConstructorFormTests {
                 new ColumnData()
                         .setColumn(3)
                         .setRowsDataIndices(List.of(0))
-                        .setData(List.of(firstValue))
+                        .setData(List.of(4))
         );
         Response response = addFillFact(payload, instanceId, 200);
         savePivotChanges(instanceId, 200);
-
-        *//*DictionaryModel model = result.getDictionaryModel();
-        addElementToDictionary(String.valueOf(dictionaryId), model, 200);*//*
-
-
-        //checkHasChangesTrue(response, "Проверка hasChanges = true для данных: " + data);
+        verifyDataTypes("Проверить заполнение ячейки показателя типом данных строка", response, "4.0", "Double");
     }
 
     static Stream<Arguments> dataProvider() {
@@ -156,21 +160,7 @@ public class ConstructorFormTests {
                 //Arguments.of("Логический флаг", true),
                 //Arguments.of("Длинный текст", "Длинный текст")
         );
-    }*/
-
-/*    List<ModelHelper.TestElementData> customElements = List.of(
-            new ModelHelper.TestElementData(1, "Тестовый элемент для проверки вырезания строки", 1)
-    );
-    ModelHelper.DictionarySetupResult result = setupTestDictionaryWithCleanup(
-            formRegistry,
-            false,
-            customElements
-    );
-    int dictionaryId = result.getDictionaryId();
-    DictionaryModel model = result.getDictionaryModel();
-    addElementToDictionary(String.valueOf(dictionaryId), model, 200);
-
-    String pivotInstanceGuid = getPivotInstanceIdFormCF(String.valueOf(dictionaryId), 200);*/
+    }
 
     @DeleteObjectFromCreate
     @Epic("SMART")

@@ -5,6 +5,14 @@ import models.constructorForm.attributes.Attribute;
 public class AttributeUtils {
     public static final Attribute FILE = createAttr(20, "Файл", "FILE", "FileLink");
     public static final Attribute BOOLEAN = createAttr(21, "Логический флаг", "BOOLEAN", "Boolean");
+    public static final Attribute REAL_NUMBER = createAttr(22, "Вещественное число", "REAL_NUMBER", "Double");
+    public static final Attribute LONG_TEXT = createAttr(23, "Длинный текст", "LONG_TEXT", "Clob");
+    public static final Attribute INTEGER = createAttr(24, "Целое число", "LONG_TEXT", "Integer");
+
+
+
+
+
     //public static final Attribute LINK = createAttr(23, "Логический флаг", "BOOLEAN", "Boolean");
 
     // -------------------------------------------
