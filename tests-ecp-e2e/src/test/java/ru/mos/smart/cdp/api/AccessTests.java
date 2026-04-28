@@ -2226,6 +2226,32 @@ public class AccessTests {
                 ("!", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionFromSpecialCharacters(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST_SHORT_CODE.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2565")
+    @AllureId("34054")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что получаем описание типа документа \"REQUEST\" с недостающими правами")
+    void getDescriptionOfTheDocumentTypeRequestWithMissingRights() {
+        ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithMissingRights
+                ("REQUEST", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34055")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" с методом POST")
+    @Description("Проверить, что получаем описание типа документа \"REQUEST\" с методом POST")
+    void getDescriptionOfTheDocumentTypeRequestWithThePostMethod() {
+
+    }
 }
 
 

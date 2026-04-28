@@ -3574,6 +3574,18 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getDescriptionOfTheDocumentTypeRequestWithMissingRights(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить описание типа документа \"REQUEST\" с недостающими правами", () -> {
+            Response response = givenAuthUser()
+                    .get(ACCESS_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 
