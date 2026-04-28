@@ -66,7 +66,12 @@ public enum ErrorMessageApi {
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
+
+    GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST("Получение описания типа документа: ошибочный запрос, " +
+            "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     RESOURCE_NOT_FOUND_DOCUMENT("Получение документа заданного типа по идентификатору: ресурс не найден, " +
+            "Тип документа не поддерживается."),
+    GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND("Получение описания типа документа: ресурс не найден, " +
             "Тип документа не поддерживается."),
     DELETING_DOCUMENT_OF_SPECIFIED_TYPE("Удаление документа заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_NOT_FOUND_ID("Получение документа заданного типа по идентификатору: ресурс не найден, Ошибка получения документа Заявка на предоставление прав доступа., Документ не найден."),
@@ -116,6 +121,7 @@ public enum ErrorMessageApi {
     SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED("Поиск документов заданного типа по узлам JSON: ресурс не найден, Тип документа не поддерживается."),
     SEARCH_FOR_DOCUMENT_IDENTIFIERS_OF_GIVEN_TYPE("Поиск идентификаторов документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_TYPE_IS_NOT_SUPPORTED("Поиск идентификаторов документов заданного типа по узлам JSON: ресурс не найден, Тип документа не поддерживается."),
+    SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_INVALID_DOCUMENT("Поиск идентификаторов документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST("Поиск документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     FOR_INPUT_STRING_REQUEST("org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'int'; nested exception is java.lang.NumberFormatException: For input string: \"REQUEST\""),
     FOR_INPUT_STRING_NULL("org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'int'; nested exception is java.lang.NumberFormatException: For input string: \"NULL\""),
