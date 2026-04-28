@@ -1,0 +1,22 @@
+{
+  "base": {
+    "logo": "",
+    "project": "QA Project",
+    "runName": "Nightly",
+    "runSource": "Jenkins",
+    "environment": "prod",
+    "task": "QA-123",
+    "browserName": "chrome",
+    "browserVersion": "123",
+    "language": "ru",
+    "allureFolder": "allure-report",
+    "enableChart": false
+  },
+  "botApi": {
+    "token": "BOT-xxxxx",
+    "apiBaseUrl": "https://api.ts.ru",
+    "workspaceId": -1,
+    "groupId": 123456789,
+    "replyTo": null
+  }
+}
