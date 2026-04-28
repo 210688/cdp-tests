@@ -2250,7 +2250,9 @@ public class AccessTests {
     @DisplayName("Получить описание типа документа \"REQUEST\" с методом POST")
     @Description("Проверить, что получаем описание типа документа \"REQUEST\" с методом POST")
     void getDescriptionOfTheDocumentTypeRequestWithThePostMethod() {
-
+        ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithThePostMethod
+                ("REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
 }
 
