@@ -37,7 +37,6 @@ public class DictionarySteps {
     public static void addElement(int dictionaryId, DictionaryModel body, int expectedStatus) {
         step(format("Добавить элементы в справочник %d", dictionaryId), () -> {
             String url = DICTIONARY_ENDPOINT.getUrlWithParams(dictionaryId);
-
             Response response = givenAs()
                     .body(body)
                     .post(url)

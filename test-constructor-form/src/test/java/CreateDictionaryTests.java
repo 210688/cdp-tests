@@ -2,6 +2,7 @@ import api.steps.constructorForm2.FormRegistry;
 import helpers.constructorForm.DataFactory;
 import helpers.junit.annotations.*;
 import helpers.junit.annotations.cdp_2.ServiceUser;
+import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.ErrorResponseDto;
@@ -38,13 +39,15 @@ import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
 import static utils.RandomUtils.generateEnglishStringMixed;
 
+
 @DeleteObjectFromCreate
 @ServiceUser
+@UseTestFiles
 @Epic("SMART")
 @Feature("LCS")
 public class CreateDictionaryTests {
-    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String result = generateEnglishStringMixed(201);
+    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
 
     @Test
     @Story("Изменения справочника")
@@ -214,7 +217,6 @@ public class CreateDictionaryTests {
         Response response = cutRowsInDictionary(pivotInstanceGuid, new int[]{0}, 200);
         checkCutRows(response);
     }
-
 
     @Test
     @Story("Изменения справочника")

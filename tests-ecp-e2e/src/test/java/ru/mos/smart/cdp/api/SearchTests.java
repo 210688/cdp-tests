@@ -12,7 +12,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import utils.FileDownloadManager;
+import utils.FileDownloadManagerr;
 
 import java.io.IOException;
 import java.util.List;
@@ -154,7 +154,7 @@ public class SearchTests {
     @Description("Проверить, что  выгружается отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
     void downloadReportOnSettingsOfDocumentType() {
         String sanitizedFileName = sanitize(SearchTests.FILE_NAME);
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
+        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, sanitizedFileName);
         Response response = SolrSteps.downloadReportOnSettingsOfDocumentType("EXTRAS_MANAGEMENT_USER-REG-REQUEST", SC_OK);
         fileDownloadManager.downloadAndValidateFile(response);
         fileDownloadManager.checkXlsxFileContent(sanitizedFileName, "Код поля Имя поля в SOLR Тип поля Множественность Индексировать");

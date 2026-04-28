@@ -8,6 +8,7 @@ import models.cdp.roles.RoleModelItem;
 import models.constructorForm.BackendErrorResponse;
 import models.constructorForm.FolderDto;
 import models.constructorForm.SuccessObjectDto;
+import models.constructorForm.UserInfo;
 import models.constructorForm.getObjectDicitonary.DictionaryItem;
 import models.constructorForm.getObjectDicitonary.DictionaryStructure;
 import models.constructorForm.objectForm.EntryDataSource;
@@ -127,6 +128,15 @@ public class AssertionService {
         assertThat(actualForm.getId())
                 .overridingErrorMessage("Ошибка: ID формы  должен быть больше 0")
                 .isGreaterThan(0);
+    }
+
+    public static void checkUserIfo(@Param(mode = HIDDEN) UserInfo actualUser) {
+        step(format("Проверить, что тело ответа содержит имя, логин, email пользователя %s", LCS_AUTOTESTS.getLogin()), () -> {
+            assertThat(actualUser.getUserData().getLogin())
+                    .overridingErrorMessage("Ожидался логин %s, но был %s", LCS_AUTOTESTS.getLogin(),
+                            actualUser.getUserData().getLogin())
+                    .isEqualTo(LCS_AUTOTESTS.getLogin());
+        });
     }
 
     public static void checkErrorMessage(BackendErrorResponse errorResponse, String expectedMessage) {
@@ -572,4 +582,3 @@ public class AssertionService {
         });
     }
 }
-

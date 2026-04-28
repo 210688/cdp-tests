@@ -8,11 +8,14 @@ import models.cdp.filestore.FileFolderData;
 import models.cdp.filestore.sign.ExpectedCertData;
 import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
 import models.cdp.filestore.sign.infoForSign.SignAttrResponse;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.slf4j.Logger;
-import utils.FileDownloadManager;
+import utils.FileDownloadManagerr;
 
 import java.io.File;
 import java.io.IOException;
@@ -155,7 +158,7 @@ public class CreateAndCheckSignTests {
     @DisplayName("Получить ссылку на скачивание ЭП файла")
     @Description("Проверить, что приходит ЭП файла и подпись скачивается")
     void getLinkToDownloadSignPresentFolder()  {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
+        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, FILE_NAME);
         log.info("Старт скачивания файла с ID: {}, Sign ID: {}",
                 getIdValue("SIGN_DOWNLOAD"),
                 getIdValue("SIGN_ID_DOWNLOAD"));

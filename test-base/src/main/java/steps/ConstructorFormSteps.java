@@ -2,6 +2,7 @@ package steps;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import helpers.junit.annotations.cdp_2.AsServiceUser;
 import io.restassured.response.Response;
 import models.cdp_2.UserDto;
 import models.constructorForm.*;
@@ -33,6 +34,7 @@ import static io.restassured.http.ContentType.MULTIPART;
 import static java.lang.String.format;
 import static utils.FileUtils.readStringFromFile;
 
+@AsServiceUser
 public class ConstructorFormSteps {
 
     private SuccessObjectDto createFormData(String stepName, SuccessObjectDto formData) {
@@ -58,6 +60,7 @@ public class ConstructorFormSteps {
             return response.as(UserDto.class);
         });
     }
+
 
     public static UserInfo getAuthorizationUserInfo() {
         return step("Получить информацию об авторизованном пользователе.", () -> {
@@ -622,7 +625,6 @@ public class ConstructorFormSteps {
             softly.assertAll();
         });
     }
-
 
     public SuccessObjectDto createExternalDictionary(SuccessObjectDto externalDictionaryData) {
         return createFormData("Создать внешний справочник", externalDictionaryData);

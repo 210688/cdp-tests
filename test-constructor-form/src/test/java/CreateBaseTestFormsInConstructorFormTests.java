@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.ConstructorFormTestBase;
 
+
 @Epic("SMART")
 @Feature("LCS")
 @Story("Создать объекты")
