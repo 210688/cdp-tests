@@ -5,15 +5,13 @@ import models.constructorForm.attributes.Attribute;
 public class AttributeUtils {
     public static final Attribute FILE = createAttr(20, "Файл", "FILE", "FileLink");
     public static final Attribute BOOLEAN = createAttr(21, "Логический флаг", "BOOLEAN", "Boolean");
-    public static final Attribute REAL_NUMBER = createAttr(22, "Вещественное число", "REAL_NUMBER", "Double");
-    public static final Attribute LONG_TEXT = createAttr(23, "Длинный текст", "LONG_TEXT", "Clob");
-    public static final Attribute INTEGER = createAttr(24, "Целое число", "LONG_TEXT", "Integer");
-
-
-
-
-
-    //public static final Attribute LINK = createAttr(23, "Логический флаг", "BOOLEAN", "Boolean");
+    public static final Attribute LONG_TEXT = createAttr(22, "Длинный текст", "LONG_TEXT", "Clob");
+    public static final Attribute INTEGER = createAttr(23, "Целое число", "INTEGER", "Integer");
+    public static final Attribute LONG = createAttr(24, "Длинное Целое число", "LONG", "Long");
+    public static final Attribute REAL_NUMBER = createAttr(25, "Вещественное число", "REAL_NUMBER", "Double");
+    public static final Attribute DATE = createAttr(26, "Дата", "DATE", "DateTime");
+    public static final Attribute JSON = createAttr(27, "Джейсон", "JSON", "Json");
+    public static final Attribute GUID = createAttr(28, "Гуид", "GUID", "Guid");
 
     // -------------------------------------------
     // БАЗОВЫЙ АТТРИБУТ

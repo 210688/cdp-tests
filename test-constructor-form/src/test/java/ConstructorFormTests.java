@@ -1,5 +1,4 @@
 import api.steps.constructorForm2.FormRegistry;
-import api.steps.constructorForm2.PivotInstanceSteps;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.cdp_2.ServiceUser;
@@ -10,23 +9,22 @@ import models.constructorForm.SuccessObjectDto;
 import models.constructorForm.TestElementData;
 import models.constructorForm.indicator.ColumnData;
 import models.constructorForm.validateShema.ValidateSchema;
-import models.dictionary.DictionaryModel;
+import models.dictionary.ExpectedTypedValue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.MethodSource;
 import utils.TestFileCreator;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
-import java.util.stream.Stream;
+import java.util.Map;
 
 import static api.steps.constructorForm2.ObjectApi.createObject;
+import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
@@ -38,7 +36,7 @@ import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
 import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.checkFixJsonResponseFromServer;
-import static utils.constructorFormUtils.AttributeUtils.REAL_NUMBER;
+import static utils.constructorFormUtils.AttributeUtils.*;
 
 @ServiceUser
 public class ConstructorFormTests {
@@ -108,49 +106,73 @@ public class ConstructorFormTests {
         fileDownloadManager.downloadAndValidateFile(response);
     }*/
 
-    @ParameterizedTest(name = "Заполнение факта {0}")
+
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения показателя")
+    @Story("Изменения справочника")
     @AllureId("21616")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Проверить, что данные добавляются в индикатор и сохраняются")
-    @MethodSource("dataProvider")
-    void testAddDataInIndicatorWithSave(String firstValue, String secondValue) {
+    @DisplayName("Добавить в ячейку справочника тестовые данные с разными типовыми значениями")
+    @Description("Проверить, что в ячейку справочника добавляются заполненные тестовые данные с разными типами данных")
+    //@MethodSource("dataProvider")
+    @Test
+    void testAddDataInIndicatorWithSave() {
         List<TestElementData> testData = List.of(
-                new TestElementData(
-                        1,
-                        "Тестовый элемент",
-                        1
-                )
+                new TestElementData(1, "Тестовый элемент", 1)
         );
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY, testData, DEFAULT_ATTRIBUTES, REAL_NUMBER);
+        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY,
+                testData,
+                DEFAULT_ATTRIBUTES,
+                LONG_TEXT,
+                INTEGER,
+                LONG,
+                REAL_NUMBER,
+                DATE,
+                BOOLEAN,
+                JSON,
+                GUID);
+
         int dictionaryId = result.getDictionaryId();
-        DictionaryModel model = result.getDictionaryModel();
-        addElement(dictionaryId, model, 200);
-        String instanceId = PivotInstanceSteps.getPivotInstanceId(String.valueOf(dictionaryId));
+
+        addElement(dictionaryId, result.getDictionaryModel(), 200);
+
+        String instanceId = getPivotInstanceId(String.valueOf(dictionaryId));
+
         List<ColumnData> payload = List.of(
-                new ColumnData()
-                        .setColumn(3)
-                        .setRowsDataIndices(List.of(0))
-                        .setData(List.of(4))
+                columnData(3, "Тестовый длинный текст"),
+                columnData(4, 1212),
+                columnData(5, 1234L),
+                columnData(6, 23.0),
+                columnData(7, "2026-04-29T00:00:00Z"),
+                columnData(8, true),
+                columnData(9, Map.of("description", "test")),
+                columnData(10, "b271c56e-2a0c-46a6-8a3c-68ce72026303")
         );
+
         Response response = addFillFact(payload, instanceId, 200);
+
+        verifyTypedValues("Проверить все типы данных", response, List.of(
+                new ExpectedTypedValue("Тестовый длинный текст", "Clob"),
+                new ExpectedTypedValue(1212, "Integer"),
+                new ExpectedTypedValue(1234L, "Long"),
+                new ExpectedTypedValue(23.0, "Double"),
+                new ExpectedTypedValue("2026-04-29T00:00:00Z", "Date"),
+                new ExpectedTypedValue(true, "Boolean"),
+                new ExpectedTypedValue(Map.of("description", "test"), "JSON"),
+                new ExpectedTypedValue("b271c56e-2a0c-46a6-8a3c-68ce72026303", "UUID")
+        ));
+
         savePivotChanges(instanceId, 200);
-        verifyDataTypes("Проверить заполнение ячейки показателя типом данных строка", response, "4.0", "Double");
     }
 
-    static Stream<Arguments> dataProvider() {
-        return Stream.of(
-                Arguments.of("Строка", "Элемент")
-                //Arguments.of("Вещественное число", 784126),
-                //Arguments.of("Целое число", 5),
-                //Arguments.of("Дата", "2025-07-10T00:00:00.000"),
-                //Arguments.of("Логический флаг", true),
-                //Arguments.of("Длинный текст", "Длинный текст")
-        );
+    private ColumnData columnData(int column, Object value) {
+        return new ColumnData()
+                .setColumn(column)
+                .setRowsDataIndices(List.of(0))
+                .setData(List.of(value));
     }
+
 
     @DeleteObjectFromCreate
     @Epic("SMART")
