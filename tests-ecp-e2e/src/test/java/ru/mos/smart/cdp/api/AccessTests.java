@@ -1859,7 +1859,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" со всеми пустыми полями")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty
-                ("NULL","NULL", "NULL", SC_BAD_REQUEST);
+                ("NULL", "NULL", "NULL", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty(errorMessage, FOR_INPUT_STRING_NULL.content);
     }
 
@@ -1873,7 +1873,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode
-                ("NULL",  "0", "16", SC_NOT_FOUND);
+                ("NULL", "0", "16", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, PAGE_BY_PAGE_RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
     }
 
@@ -1887,7 +1887,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageNum\"")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum
-                ("REQUEST",  "NULL", "16", SC_BAD_REQUEST);
+                ("REQUEST", "NULL", "16", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum(errorMessage, FOR_INPUT_STRING_NULL.content);
     }
 
@@ -1901,7 +1901,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageSize\"")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize
-                ("REQUEST",  "0", "NULL", SC_BAD_REQUEST);
+                ("REQUEST", "0", "NULL", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize(errorMessage, FOR_INPUT_STRING_NULL.content);
     }
 
@@ -1915,7 +1915,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" из спецсимволов")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeFromSpecialCharacters() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeFromSpecialCharacters
-                ("!",  "0", "16", SC_BAD_REQUEST);
+                ("!", "0", "16", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeFromSpecialCharacters(errorMessage, PAGE_BY_PAGE_RETRIEVAL_OF_DOCUMENTS_OF_GIVEN_TYPE.content);
     }
 
@@ -1930,7 +1930,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с недостающими правами")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithMissingRights() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithMissingRights
-                ("REQUEST",  "0", "16", SC_FORBIDDEN);
+                ("REQUEST", "0", "16", SC_FORBIDDEN);
     }
 
     @Test
@@ -1943,7 +1943,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" на неподдерживаемый документ")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeToAnUnsupportedDocument() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeToAnUnsupportedDocument
-                ("REQ",  "0", "16", SC_NOT_FOUND);
+                ("REQ", "0", "16", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeToAnUnsupportedDocument(errorMessage, PAGE_BY_PAGE_DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY.content);
     }
 
@@ -1957,7 +1957,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POST")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod
-                ("REQUEST",  "0", "16", SC_INTERNAL_SERVER_ERROR);
+                ("REQUEST", "0", "16", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
 
@@ -2211,6 +2211,304 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
                 ("NULL", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("34053")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" из спецсимволов")
+    @Description("Проверить, что получаем описание типа документа \"REQUEST\" из спецсимволов")
+    void getDescriptionOfTheDocumentTypeRequestFromSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionFromSpecialCharacters(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST_SHORT_CODE.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2565")
+    @AllureId("34054")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить описания всех типов документов с недостающими правами")
+    @Description("Проверить, что получаем описания всех типов документов с недостающими правами")
+    void getDescriptionsOfAllDocumentTypesWithMissingPermissions() {
+        AccessSteps.getDescriptionsOfAllDocumentTypesWithMissingPermissions(SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34055")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описания всех типов документов с методом POST")
+    @Description("Проверить, что получаем описания всех типов документов с методом POST")
+    void getDescriptionsOfAllDocumentTypesWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getDescriptionsOfAllDocumentTypesWithThePostMethod(SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveDescriptionsOfAllDocumentTypesWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34064")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Предоставить права доступа по заявке с одним пустым полем \"requestId\"")
+    @Description("Проверить, что получаем права доступа по заявке с одним пустым полем \"requestId\"")
+    void grantAccessRightsForRequestWithOneEmptyRequestIdField() {
+        ErknmData errorMessage = AccessSteps.grantAccessRightsForRequestWithOneEmptyRequestIdField("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreReceivingAccessRightsForRequestWithOneEmptyRequestIdField(errorMessage, GRANT_ACCESS_RIGHTS_FOR_REQUEST_RESOURCE_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("34065")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Предоставить права доступа по заявке из спецсимволов")
+    @Description("Проверить, что получаем права доступа по заявке из спецсимволов")
+    void grantAccessRightsForRequestFromSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.grantAccessRightsForRequestFromSpecialCharacters("!", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreReceivingAccessRightsForRequestFromSpecialCharacters(errorMessage, GRANT_ACCESS_RIGHTS_FOR_REQUEST_RESOURCE_NOT_FOUND.content);
+    }
+
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2573")
+    @AllureId("34066")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Предоставить права доступа по заявке с недостающими правами")
+    @Description("Проверить, что получаем права доступа по заявке с недостающими правами")
+    void grantAccessRightsForRequestWithMissingRights() {
+        ErknmData errorMessage = AccessSteps.grantAccessRightsForRequestWithMissingRights(getDocumentValue("ACCESS_LOG_ID_DOC"), SC_FORBIDDEN);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2565")
+    @AllureId("34054")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что получаем описание типа документа \"REQUEST\" с недостающими правами")
+    void getDescriptionOfTheDocumentTypeRequestWithMissingRights() {
+        ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithMissingRights
+                ("REQUEST", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34067")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Предоставить права доступа по заявке на неподдерживаемый id")
+    @Description("Проверить, что получаем права доступа по заявке на неподдерживаемый id")
+    void grantAccessRightsForRequestToAnUnsupportedId() {
+        ErknmData errorMessage = AccessSteps.grantAccessRightsForRequestToAnUnsupportedId("5ff9cf3b-824b-4572-ac32-bc410579225", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreReceivingAccessRightsForRequestToAnUnsupportedId(errorMessage, GRANT_ACCESS_RIGHTS_FOR_REQUEST_RESOURCE_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("34068")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Предоставить права доступа по заявке с методом GET")
+    @Description("Проверить, что получаем права доступа по заявке с методом GET")
+    void grantAccessRightsForRequestWithTheGetMethod() {
+        ErknmData errorMessage = AccessSteps.grantAccessRightsForRequestWithTheGetMethod(getDocumentValue("ACCESS_LOG_ID_DOC"), SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeAreReceivingAccessRightsForRequestWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34069")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа с несколькими ролями")
+    @Description("Проверить, что получаем списки ролей для предоставления прав доступа с несколькими ролями")
+    void getListsOfRolesToGrantAccessRightsToMultipleRoles() {
+        RolesListItem[] errorMessage = AccessSteps.getListsOfRolesToGrantAccessRightsToMultipleRoles("Район", "Район", SC_OK);
+        verifyThatWeAreReceivingRoleListsToGrantAccessRightsToMultipleRoles(errorMessage);
+    }
+
+    @Test
+    @AllureId("34055")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" с методом POST")
+    @Description("Проверить, что получаем описание типа документа \"REQUEST\" с методом POST")
+    void getDescriptionOfTheDocumentTypeRequestWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithThePostMethod
+                ("REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34070")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа с полной ролью")
+    @Description("Проверить, что получаем списки ролей для предоставления прав доступа с полной ролью")
+    void getListsOfRolesToGrantAccessRightsWithFullRole() {
+        RolesListItem[] listRoles = AccessSteps.getListsOfRolesToGrantAccessRightsWithFullRole("Мой район - Гость по планам работ", SC_OK);
+        verifyThatWeAreReceivingRoleListsToGrantAccessRightsWithTheFullRole(listRoles, "Мой район - Гость по планам работ", "MYDISTRICT_GUEST_MP");
+    }
+
+    @Test
+    @AllureId("34071")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа с одним пустым полем \"roleName\"")
+    @Description("Проверить, что получаем списки ролей для предоставления прав доступа с одним пустым полем \"roleName\"")
+    void getListsOfRolesToGrantAccessRightsWithOneEmptyFieldRoleName() {
+        RolesListItem[] listRoles = AccessSteps.getListsOfRolesToGrantAccessRightsWithOneEmptyFieldRoleName("NULL", SC_OK);
+        verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithOneEmptyRoleNameField(listRoles);
+    }
+
+    @Test
+    @AllureId("34072")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа из спецсимволов")
+    @Description("Проверить, что получаем списки ролей для предоставления прав доступа из спецсимволов")
+    void getListsOfRolesToGrantAccessRightsFromSpecialCharacters() {
+        Response response = AccessSteps.getListsOfRolesToGrantAccessRightsFromSpecialCharacters("%", SC_INTERNAL_SERVER_ERROR);
+        verifyThatWeReceiveListsOfRolesForGrantingAccessRightsFromSpecialCharacters(response);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2581")
+    @AllureId("34073")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа с недостающими правами")
+    @Description("Проверить, что получаем списки ролей для предоставления прав доступа с недостающими правами")
+    void getListsOfRolesToGrantAccessRightsWithMissingRights() {
+        Response response = AccessSteps.getListsOfRolesToGrantAccessRightsWithMissingRights("Район", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34056")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"MAIL\"")
+    @Description("Проверить, что получаем описание типа документа \"MAIL\"")
+    void getDescriptionOfTheDocumentTypeMail() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_DOCUMENT_TYPES_MAIL_RESPONSE"));
+        Response response = AccessSteps.getDescriptionOfTheDocumentTypeMail("MAIL", SC_OK);
+        checkJsonEquality("Проверить, что получаем описание типа документа \"MAIL\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34091")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа с одним пустым полем \"documentId\"")
+    @Description("Проверить, что получаем уведомление о результатах рассмотрения заявки на предоставление прав доступа с одним пустым полем \"documentId\"")
+    void sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithOneEmptyDocumentIdField() {
+        ErknmData errorMessage = AccessSteps.sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithOneEmptyDocumentIdField
+                ("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveNotificationAboutTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsWithOneEmptyDocumentIdField(errorMessage, SEND_NOTIFICATION_OF_THE_RESULTS_OF_THE_REVIEW.content);
+    }
+
+    @Test
+    @AllureId("34092")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа из спецсимволов")
+    @Description("Проверить, что получаем уведомление о результатах рассмотрения заявки на предоставление прав доступа из спецсимволов")
+    void sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsFromSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsFromSpecialCharacters
+                ("!", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveNotificationAboutTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsFromSpecialCharacters(errorMessage, SEND_NOTIFICATION_OF_THE_RESULTS_OF_THE_REVIEW.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2591")
+    @AllureId("34093")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа с недостающими правами")
+    @Description("Проверить, что получаем уведомление о результатах рассмотрения заявки на предоставление прав доступа с недостающими правами")
+    void sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithMissingRights() {
+        ErknmData errorMessage = AccessSteps.sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithMissingRights
+                ("a6d9bad2-07d4-424c-9e8f-d72a7088e3d8", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34094")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа на неподдерживаемый документ")
+    @Description("Проверить, что получаем уведомление о результатах рассмотрения заявки на предоставление прав доступа на неподдерживаемый документ")
+    void sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsToAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsToAnUnsupportedDocument
+                ("a6d9bad2-07d4-424c-9e8f-d72a7088e3d!", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveNotificationAboutTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsToAnUnsupportedDocument(errorMessage, SEND_NOTIFICATION_OF_THE_RESULTS_OF_THE_REVIEW.content);
+    }
+
+    @Test
+    @AllureId("34095")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа с методом GET")
+    @Description("Проверить, что получаем уведомление о результатах рассмотрения заявки на предоставление прав доступа с методом GET")
+    void sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithTheGetMethod() {
+        ErknmData errorMessage = AccessSteps.sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithTheGetMethod
+                ("a6d9bad2-07d4-424c-9e8f-d72a7088e3d8", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveNotificationAboutTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34096")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа с двумя документами")
+    @Description("Проверить, что получаем уведомление о результатах рассмотрения заявки на предоставление прав доступа с двумя документами")
+    void sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithTwoDocuments() {
+        ErknmData errorMessage = AccessSteps.sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithTwoDocuments
+                ("a6d9bad2-07d4-424c-9e8f-d72a7088e3d8", "a6d9bad2-07d4-424c-9e8f-d72a7088e3d8", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveNotificationAboutTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsWithTwoDocuments(errorMessage, SEND_NOTIFICATION_OF_THE_RESULTS_OF_THE_REVIEW.content);
     }
 }
 
