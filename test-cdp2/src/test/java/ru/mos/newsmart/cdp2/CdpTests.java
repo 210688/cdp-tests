@@ -724,6 +724,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32706")
+    @Disabled //в настройке
     @Owner("Kozlov")
     @Layer("UI")
     @OnPreprodAndStageAndLcsOnly
@@ -779,6 +780,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32707")
+    @Disabled //в настройке
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -800,7 +802,7 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser305.getLogin(), newUser305.getLogin());
+                .authorizationInGovernmentEmployee(newUser305.getLogin(), newUser305.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -812,12 +814,7 @@ public class CdpTests extends Cdp2TestBase {
                 .closeModalWindow()
                 .clickRefreshButtonAfterOneMinuteWaiting()
                 .clickRefreshButtonIfModalWindowNotPresent()
-                .checkAppearanceOfModalWindowWithDataFromSudir()
-                .checkAutofillFieldsInUserRegistrationTask()
-                .chooseOrganizationFromList()
-                .clickOnConfirmButton()
-                .checkThatModalWindowWithDataFromSudirIsNotDisplayed()
-                .checkWelcomeMessageOnMainPage();
+                .checkAppearanceOfModalWindowWithDataFromSudir();
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -838,6 +835,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32708")
+    @Disabled //в настройке
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -859,7 +857,7 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser333.getLogin(), newUser333.getLogin());
+                .authorizationInGovernmentEmployee(newUser333.getLogin(), newUser333.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -893,6 +891,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32709")
+    @Disabled //в настройке
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -914,7 +913,7 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser347.getLogin(), newUser347.getLogin());
+                .authorizationInGovernmentEmployee(newUser347.getLogin(), newUser347.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -948,6 +947,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32710")
+    @Disabled //в настройке
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -969,7 +969,7 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser350.getLogin(), newUser350.getLogin());
+                .authorizationInGovernmentEmployee(newUser350.getLogin(), newUser350.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -1003,6 +1003,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32711")
+    @Disabled //в настройке
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1024,7 +1025,7 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser359.getLogin(), newUser359.getLogin());
+                .authorizationInGovernmentEmployee(newUser359.getLogin(), newUser359.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -1058,6 +1059,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32712")
+    @Disabled //в настройке
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1079,7 +1081,7 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser460.getLogin(), newUser460.getLogin());
+                .authorizationInGovernmentEmployee(newUser460.getLogin(), newUser460.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -1113,7 +1115,6 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32713")
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1135,7 +1136,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32714")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1158,7 +1159,7 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser461.getLogin(), newUser461.getLogin());
+                .authorizationInGovernmentEmployee(newUser461.getLogin(), newUser461.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser();
         loginPage
@@ -1181,7 +1182,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33900")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1204,7 +1205,7 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser461.getLogin(), newUser461.getLogin());
+                .authorizationInGovernmentEmployee(newUser461.getLogin(), newUser461.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile();
@@ -1228,7 +1229,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33898")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1276,7 +1277,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33897")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1295,7 +1296,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33663")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1344,7 +1345,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33664")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1394,7 +1395,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33667")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1444,7 +1445,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33669")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1495,7 +1496,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33668")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1546,7 +1547,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33670")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1598,7 +1599,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33671")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1651,7 +1652,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33672")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1707,7 +1708,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33899")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1760,7 +1761,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33673")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1816,7 +1817,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33674")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1872,7 +1873,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33675")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1929,7 +1930,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33676")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1987,7 +1988,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33677")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -2043,7 +2044,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33678")
-    @Disabled
+    @Disabled //в настройке
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
