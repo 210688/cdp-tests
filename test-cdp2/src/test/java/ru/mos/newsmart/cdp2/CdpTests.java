@@ -1137,7 +1137,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("32714")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1183,7 +1183,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33900")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1230,7 +1230,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33898")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1255,8 +1255,8 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
-                .checkForPresenceTrainingFile()
-                .openPreviewOfTrainingFile();
+                .checkForPresenceTrainingFile();
+                //.openPreviewOfTrainingFile(); дженкинс не может увидеть библиотеку ru.yandex.qatools.ashot
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1278,7 +1278,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33897")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1297,7 +1297,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33663")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1346,7 +1346,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33664")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1396,7 +1396,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33667")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1446,7 +1446,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33669")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1497,7 +1497,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33668")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1548,7 +1548,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33670")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1600,7 +1600,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33671")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1653,7 +1653,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33672")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1709,7 +1709,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33899")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1762,7 +1762,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33673")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1818,7 +1818,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33674")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1874,7 +1874,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33675")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1931,7 +1931,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33676")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1989,7 +1989,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33677")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -2045,7 +2045,7 @@ public class CdpTests extends Cdp2TestBase {
     @Modules("БП первичной регистрации")
     @AllureId("33678")
     @Disabled //в настройке
-    @Comment(description = "ожидаем новые уз для бп первичной регистрации")
+    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
