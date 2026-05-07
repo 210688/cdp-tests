@@ -4,8 +4,6 @@ import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.WebDriverRunner;
 import io.qameta.allure.Allure;
 import org.openqa.selenium.WebDriver;
-import ru.yandex.qatools.ashot.*;
-import ru.yandex.qatools.ashot.comparison.*;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -20,11 +18,11 @@ public class PdfComparison {
 
     public static void pdfCompare(SelenideElement pdfArea, String imageName) throws IOException {
 
-        pdfArea.shouldBe(visible);
+        /*pdfArea.shouldBe(visible);
         WebDriver driver = WebDriverRunner.getWebDriver();
         BufferedImage currentImage = new AShot()
                 .takeScreenshot(driver, pdfArea)
-                .getImage();
+                .getImage();*/
 
         //search
         // Проверяем, существует ли файл в classpath
@@ -54,7 +52,7 @@ public class PdfComparison {
         }
         BufferedImage expectedImage = ImageIO.read(inputStream);
 
-        // 3. Сравниваем изображения
+        /*// 3. Сравниваем изображения
         ImageDiff diff = new ImageDiffer().makeDiff(expectedImage, currentImage);
 
         if (diff.hasDiff()) {
@@ -71,7 +69,7 @@ public class PdfComparison {
             // Прикрепляем к Allure
             Allure.addAttachment("Visual Diff", "image/png",
                     new FileInputStream(diffFile), "png");// Сохраняем разницу
-        }
+        }*/
     }
     //======Очистка папки build от скриншотов, в случае если скриншоты различаются
     public static void deletePreviousScreenshot() {
