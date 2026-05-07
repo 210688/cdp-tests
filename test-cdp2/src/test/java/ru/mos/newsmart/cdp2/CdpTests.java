@@ -18,6 +18,15 @@ import static org.apache.http.HttpStatus.SC_OK;
 public class CdpTests extends Cdp2TestBase {
     LoadTestUser user = new LoadTestUser(3);
     LoadTestUser newUser = new LoadTestUser(6);
+    LoadTestUser newUser305 = new LoadTestUser(7);
+    LoadTestUser newUser333 = new LoadTestUser(8);
+    LoadTestUser newUser347 = new LoadTestUser(9);
+    LoadTestUser newUser350 = new LoadTestUser(10);
+    LoadTestUser newUser359 = new LoadTestUser(11);
+    LoadTestUser newUser460 = new LoadTestUser(12);
+    LoadTestUser newUser461 = new LoadTestUser(13);
+    LoadTestUser newUser462 = new LoadTestUser(14);
+    LoadTestUser newUser463 = new LoadTestUser(15);
 
     @Test
     @Epic("ОАСИ")
@@ -731,9 +740,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -760,7 +769,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -785,13 +794,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser305.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser305.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser305.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+                .authorizationInGovernmentEmployee(newUser305.getLogin(), newUser305.getLogin());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -819,7 +828,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser305.getLogin());
     }
 
     @Test
@@ -844,13 +853,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser333.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser333.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser333.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+                .authorizationInGovernmentEmployee(newUser333.getLogin(), newUser333.getLogin());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -867,14 +876,14 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+                .authorizationInGovernmentEmployee(newUser333.getLogin(), newUser333.getLogin());
         mainPage
                 .checkVisibleMessageForTestUser()
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser333.getLogin());
     }
 
     @Test
@@ -899,13 +908,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser347.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser347.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser347.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+                .authorizationInGovernmentEmployee(newUser347.getLogin(), newUser347.getLogin());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -929,7 +938,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser347.getLogin());
     }
 
     @Test
@@ -954,13 +963,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser350.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser350.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser350.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+                .authorizationInGovernmentEmployee(newUser350.getLogin(), newUser350.getLogin());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -984,7 +993,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser350.getLogin());
     }
 
     @Test
@@ -1009,13 +1018,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser359.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser359.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser359.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+                .authorizationInGovernmentEmployee(newUser359.getLogin(), newUser359.getLogin());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -1039,7 +1048,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser359.getLogin());
     }
 
     @Test
@@ -1064,13 +1073,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser460.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser460.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser460.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+                .authorizationInGovernmentEmployee(newUser460.getLogin(), newUser460.getLogin());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -1093,8 +1102,8 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes()
-                .deleteNewUserAccount();
+                .checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes(newUser460.getLogin())
+                .deleteNewUserAccount(newUser460.getLogin());
     }
 
     @Test
@@ -1126,6 +1135,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32714")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1142,13 +1152,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser461.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser461.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser461.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+                .authorizationInGovernmentEmployee(newUser461.getLogin(), newUser461.getLogin());
         mainPage
                 .checkVisibleMessageForNewTestUser();
         loginPage
@@ -1161,7 +1171,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser461.getLogin());
     }
 
     @Test
@@ -1171,6 +1181,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33900")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1187,13 +1198,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser461.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser461.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser461.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
+                .authorizationInGovernmentEmployee(newUser461.getLogin(), newUser461.getLogin());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile();
@@ -1207,7 +1218,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser461.getLogin());
     }
 
     @Test
@@ -1217,6 +1228,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33898")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1233,9 +1245,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1254,7 +1266,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1264,6 +1276,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33897")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1282,6 +1295,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33663")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1298,9 +1312,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1320,7 +1334,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1330,6 +1344,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33664")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1346,9 +1361,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1369,7 +1384,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1379,6 +1394,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33667")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1395,9 +1411,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1418,7 +1434,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1428,6 +1444,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33669")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1444,9 +1461,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1468,7 +1485,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1478,6 +1495,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33668")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1494,9 +1512,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1518,7 +1536,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1528,6 +1546,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33670")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1544,9 +1563,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1569,7 +1588,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1579,6 +1598,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33671")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1595,9 +1615,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1621,7 +1641,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1631,6 +1651,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33672")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1647,9 +1668,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1676,7 +1697,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1686,6 +1707,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33899")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1702,9 +1724,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1728,7 +1750,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1738,6 +1760,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33673")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1754,9 +1777,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1783,7 +1806,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1793,6 +1816,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33674")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1809,9 +1833,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1836,9 +1860,9 @@ public class CdpTests extends Cdp2TestBase {
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
-                .checkIfUserListedInRolesAndUsersSection()
+                .checkIfUserListedInRolesAndUsersSection(newUser.getLogin())
                 .closeRoleAndUsersTabInNavigator()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1848,6 +1872,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33675")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1864,9 +1889,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1892,9 +1917,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkTheAssignmentToNewUserOIVEmployeeRole()
+                .checkTheAssignmentToNewUserOIVEmployeeRole(newUser.getLogin())
                 .closeRoleAndUsersTabInNavigator()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1904,6 +1929,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33676")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1920,9 +1946,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1949,9 +1975,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkMatchingAttributeValuesInNewUserCard()
+                .checkMatchingAttributeValuesInNewUserCard(newUser.getLogin())
                 .closeRoleAndUsersTabInNavigator()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -1961,6 +1987,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33677")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -1977,9 +2004,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -2005,8 +2032,8 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkingDictNewUsersForRowContainingLoginOfNewUser()
-                .deleteNewUserAccount();
+                .checkingDictNewUsersForRowContainingLoginOfNewUser(newUser.getLogin())
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     @Test
@@ -2016,6 +2043,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33678")
+    @Disabled
     @Comment(description = "ожидаем новые уз для бп первичной регистрации")
     @Owner("Kozlov")
     @Layer("UI")
@@ -2032,9 +2060,9 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                .checkAndDeleteDictNewUsersForExistedNewUser()
-                .checkAndDeleteTestUserFromRolesAndUsersList();
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -2066,6 +2094,6 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount();
+                .deleteNewUserAccount(newUser.getLogin());
     }
 }
