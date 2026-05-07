@@ -3576,7 +3576,17 @@ public class AccessSteps {
         });
     }
 
-
+    public static ErknmData getDescriptionsOfAllDocumentTypesWithThePostMethod(int httpStatusCode) {
+        return step("Получить описания всех типов документов с методом POST", () -> {
+            Response response = givenServiceUser()
+                    .post(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 
