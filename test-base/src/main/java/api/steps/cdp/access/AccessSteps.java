@@ -3551,6 +3551,32 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getDescriptionOfTheDocumentTypeRequestWithMissingRights(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить описание типа документа \"REQUEST\" с недостающими правами", () -> {
+            Response response = givenAuthUser()
+                    .get(ACCESS_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveDescriptionsOfAllDocumentTypesWithThePostMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POST" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+
 }
 
 
