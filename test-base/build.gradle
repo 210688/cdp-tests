@@ -52,7 +52,7 @@ buildscript {
         pdfboxVersion = "2.0.9"
         poiOoxmlVersion = "5.3.0"
         vaultVersion = "5.1.0"
-        ashotVersion = "1.5.4"
+        ashotVersion = "1.5.3"
     }
 }
 
