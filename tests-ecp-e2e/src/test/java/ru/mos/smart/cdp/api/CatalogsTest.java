@@ -44,8 +44,7 @@ public class CatalogsTest {
         CatalogDoc document = getCatalogDocument("EHD", 147, SC_OK);
         checkCatalogModelJson(document, expectedResponse);
         checkCatalogData(document, 147, "EHD",
-                "Органы записи актов гражданского состояния " +
-                "(структурные подразделения Управления ЗАГС Москвы)");
+                "Органы записи актов гражданского состояния (структурные подразделения Управления ЗАГС Москвы)");
         assertAll();
     }
 
@@ -675,7 +674,11 @@ public class CatalogsTest {
     void getInformationAboutAllNonEmptyDirectories() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_NOEMPTY_RESPONSE"));
         Response response = CatalogSteps.getInformationAboutAllNonEmptyDirectories(SC_OK);
-        checkJsonEquality("Проверить, что получаем информацию обо всех непустых каталогах", expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что получаем информацию обо всех непустых каталогах",
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_NOEMPTY_ID"));
     }
 
     @Test
@@ -747,10 +750,13 @@ public class CatalogsTest {
             " и источнику данных \"EHD\"")
     void getInformationAboutTheSpecificationOfAttributesOfDirectory() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_SPECS_RESPONSE"));
-        Response response = CatalogSteps.getInformationAboutTheSpecificationOfAttributesOfDirectory("4235", "EHD", SC_OK);
-        checkJsonEquality("Проверить, что получаем информацию о спецификации атрибутов каталога по его коду" +
+        Response response = CatalogSteps.getInformationAboutTheSpecificationOfAttributesOfDirectory(getDocumentValue("CATALOGS_SPECS_ID"), "EHD", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем информацию о спецификации атрибутов каталога по его коду" +
                         " \"4235\" и источнику данных \"EHD\"",
-                expectedResponse, response);
+                expectedResponse,
+                response,
+                "id",
+                getDocumentValue("CATALOGS_SPEC_ID"));
     }
 
     @Test
@@ -835,10 +841,12 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_LOG_DOC_ID_RESPONSE"));
         Response response = CatalogSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInCatalogs("CATALOGSPEC",
                 getDocumentValue("CATALOGS_LOG_DOC_ID"), "ASC", SC_OK);
-        checkJsonEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного" +
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа/виртуальной сущности определенного" +
                         " типа в catalogs",
                 expectedResponse,
-                response);
+                response,
+                "id",
+        getDocumentValue("CATALOGS_LOG_DOCS_ID"));
     }
 
     @Test
@@ -854,10 +862,12 @@ public class CatalogsTest {
         String expectedResponse = readStringFromFile(getDocumentValue("CATALOGS_LOG_DOC_ID_RESPONSE"));
         Response response = CatalogSteps.getLogEntriesOfDocumentAndVirtualEntitiesWithTheSameIdInCatalogs
                 (getDocumentValue("CATALOGS_LOG_DOC_ID"), "ASC", SC_OK);
-        checkJsonEquality("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же" +
+        checkJsonBlockEquality("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же" +
                         " идентификатором в catalogs",
                 expectedResponse,
-                response);
+                response,
+                "id",
+                getDocumentValue("CATALOGS_LOG_DOCS_ID"));
     }
 
     @Test

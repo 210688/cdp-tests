@@ -40,7 +40,9 @@ public class AuthSpec {
      *
      * @return спецификация запроса с авторизацией
      */
-    public static RequestSpecification givenServiceUserCdpV2() {
+
+
+    public static RequestSpecification getConstructorForm2ServiceUser() {
         if (specServiceUserCdpV2 == null) {
             specServiceUserCdpV2 = createSpecForUserCdpV2(SERVICE_USER_CDP_V2.getUserId());
         }
@@ -53,6 +55,8 @@ public class AuthSpec {
      *
      * @return спецификация запроса с авторизацией
      */
+
+
     public static RequestSpecification givenServiceUser() {
         if (specServiceUser == null) {
             specServiceUser = createSpecForUser(SERVICE_USER.getUserId());
@@ -66,6 +70,8 @@ public class AuthSpec {
      *
      * @return спецификация запроса с авторизацией
      */
+
+
     public static RequestSpecification givenAuthUser() {
         if (specAuthUser == null) {
             specAuthUser = createSpecForUser(AUTH_USER.getUserId());
@@ -79,6 +85,8 @@ public class AuthSpec {
      *
      * @return спецификация запроса с авторизацией
      */
+
+
     public static RequestSpecification givenServiceUserMultipart() {
         if (specServiceUserMultipart == null) {
             specServiceUserMultipart = createSpecForUser(SERVICE_USER.getUserId())
@@ -93,6 +101,8 @@ public class AuthSpec {
      *
      * @return спецификация запроса с авторизацией
      */
+
+
     public static RequestSpecification givenAuthUserMultipart() {
         if (specAuthUserMultipart == null) {
             specAuthUserMultipart = createSpecForUser(SERVICE_USER.getUserId())
@@ -107,6 +117,8 @@ public class AuthSpec {
      *
      * @return спецификация запроса без авторизации
      */
+
+
     public static RequestSpecification givenNoAuth() {
         if (specNoAuth == null) {
             specNoAuth = createSpecWithoutAuth();

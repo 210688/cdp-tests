@@ -1,8 +1,9 @@
 [
   {
-    "name": "Эксплуатирующая организация (ЭО)",
-    "description": null,
-    "id": "39177281-8338-4dea-98de-b3cefc0308bf",
-    "discriminator": "RoleDto"
+    "name":"Эксплуатирующая организация (ЭО)",
+    "displayName":"Эксплуатирующая организация (ЭО)",
+    "description":null,
+    "id":"39177281-8338-4dea-98de-b3cefc0308bf",
+    "discriminator":"RoleDto"
   }
 ]

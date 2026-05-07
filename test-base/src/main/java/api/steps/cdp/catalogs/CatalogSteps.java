@@ -15,7 +15,8 @@ import java.io.File;
 import java.nio.file.Files;
 import java.util.List;
 
-import static authorization.spec.AuthSpec.*;
+import static authorization.spec.AuthSpec.givenAuthUser;
+import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.CatalogsEndpoint.*;
 import static data.endpoints.ChedEndpoint.CHED_CRUD_PATCH;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -345,7 +346,6 @@ public class CatalogSteps {
                     .body(requestMessage)
                     .put(CATALOGS_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -652,7 +652,6 @@ public class CatalogSteps {
             Response response = givenServiceUser()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -888,7 +887,6 @@ public class CatalogSteps {
             Response response = givenServiceUser()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -988,7 +986,6 @@ public class CatalogSteps {
             Response response = givenAuthUser()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

@@ -24,17 +24,18 @@ public class ConstructorFormTestBase {
     protected final AssertionService lcs = new AssertionService();
 
     @BeforeAll
-    @DisplayName("Создать папку для автотестов")
+    @DisplayName("Создать папку для создания объектов форм")
     void globalSetUp() {
         folderId = createFolderAndGetId();
         logger.info("Создана тестовая папка с ID: {}", folderId);
     }
 
     @AfterAll
-    @DisplayName("Удаление тестовой папки после выполнения всех тестов")
-    static void cleanUp() {
+    @DisplayName("Удаление тестовой папки после создания тестовых объектов")
+    void cleanUp() {
         logger.info("Начинаем удаление тестовой папки с ID: {}", folderId);
-        step("Удаление тестовой папки", () -> FolderHelper.deleteFolderWithCreatedElements(folderId));
+        step("Удалить тестовую папку",
+                () -> FolderHelper.deleteFolderWithCreatedElements(folderId));
     }
 }
 

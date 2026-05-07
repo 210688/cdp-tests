@@ -1,6 +1,8 @@
 import api.steps.constructorForm2.FormRegistry;
 import helpers.constructorForm.DataFactory;
 import helpers.junit.annotations.*;
+import helpers.junit.annotations.cdp_2.ServiceUser;
+import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.ErrorResponseDto;
@@ -20,9 +22,9 @@ import java.util.List;
 import static api.steps.constructorForm2.BaseSteps.deleteObjects;
 import static api.steps.constructorForm2.DictionaryAsserts.*;
 import static api.steps.constructorForm2.DictionaryRowsSteps.deleteRowsByPivot;
-import static api.steps.constructorForm2.DictionarySteps.*;
 import static api.steps.constructorForm2.ObjectApi.createObject;
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
+import static api.steps.constructorForm2.dictionary.DictionarySteps.*;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithoutCleanup;
@@ -37,14 +39,17 @@ import static steps.ConstructorFormSteps.*;
 import static steps.ShablonObjectSteps.createModelDictionaryFromAttribute;
 import static utils.RandomUtils.generateEnglishStringMixed;
 
+
 @DeleteObjectFromCreate
+@ServiceUser
+@UseTestFiles
+@Epic("SMART")
+@Feature("LCS")
 public class CreateDictionaryTests {
-    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String result = generateEnglishStringMixed(201);
+    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
     @AllureId("32680")
@@ -77,8 +82,6 @@ public class CreateDictionaryTests {
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
     @AllureId("32681")
@@ -94,14 +97,12 @@ public class CreateDictionaryTests {
                         .setName(result)
                         .setAuthor("autotest")
                         .setParentId(2729),
-                SC_INTERNAL_SERVER_ERROR //TODO скорее всего на 400 поменять статус код
+                SC_INTERNAL_SERVER_ERROR
         );
         verifyDictionaryNameValidationError(errorDto, "value too long for type character varying(200)");
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
     @AllureId("21759")
@@ -126,8 +127,6 @@ public class CreateDictionaryTests {
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
     @AllureId("32684")
@@ -154,8 +153,6 @@ public class CreateDictionaryTests {
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения отчета")
     @Component("Строки")
     @Action("Переместить строку")
@@ -190,8 +187,6 @@ public class CreateDictionaryTests {
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения отчёта")
     @Component("Строки")
     @Modules("Вырезать / Вставить строку")
@@ -223,10 +218,7 @@ public class CreateDictionaryTests {
         checkCutRows(response);
     }
 
-
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
     @AllureId("21758")
@@ -242,25 +234,22 @@ public class CreateDictionaryTests {
         String code = dto.getCode();
         Response response = createModelDictionaryFromAttribute(String.valueOf(dictionaryId), code, 200);
         checkAddFileAttributeFromDictionary(response, 20, "Файл", "FILE");
-        checkAddBooleanAttributeFromDictionary(response, 21, "Логический флаг", "BOOLEAN");
+        checkAddBooleanAttributeFromDictionary(response, 21, "Булев тип", "BOOLEAN");
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Обновление")
     @AllureId("21615")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создать файл обновления")
-    @Description("Проверить, что создается корректный файл обновления содержащий данные")
+    @DisplayName("Создать файл обновления с данными формы")
+    @Description("Проверить создание файла обновления со справочником")
     void checkCreateUpdateFile(FormRegistry formRegistry) {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
         FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();
         DictionaryModel model = result.getDictionaryModel();
-
         addElement(dictionaryId, model, 200);
         DictionaryModel listElementDictionary = getElements(dictionaryId, 200);
         checkDictionaryContents(listElementDictionary, List.of(
@@ -277,14 +266,13 @@ public class CreateDictionaryTests {
     }
 
     @Test
-    @Epic("SMART")
-    @Feature("LCS")
     @Story("Обновление")
+    @AllureId("32350")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создать файл обновления")
-    @Description("Проверить, что создается корректный файл обновления без данных")
+    @DisplayName("Создать пустой файл обновления")
+    @Description("Проверить, что создается пустой файл обновления без элементов")
     void checkCreateUpdateNotData(FormRegistry formRegistry) {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
         FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);

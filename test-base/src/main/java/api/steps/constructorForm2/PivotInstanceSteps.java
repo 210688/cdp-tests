@@ -5,7 +5,7 @@ import models.dictionary.dictionaryPivotInstanceId.FormElementModel;
 
 import java.util.UUID;
 
-import static data.endpoints.ConstructorFormEndpoint.GET_INSTANCE_ID_ENDPOINT;
+import static data.endpoints.ConstructorFormEndpoint.GET_INSTANCE_ID;
 import static io.qameta.allure.Allure.step;
 import static java.net.HttpURLConnection.HTTP_OK;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -20,7 +20,7 @@ public class PivotInstanceSteps extends BaseSteps {
     }
 
     private static String fetchPivotInstanceId(String formId) {
-        String url = GET_INSTANCE_ID_ENDPOINT.getUrlWithParams(formId);
+        String url = GET_INSTANCE_ID.getUrlWithParams(formId);
 
         Response response = postWithCheck(url, HTTP_OK);
 

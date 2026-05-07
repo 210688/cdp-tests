@@ -37,7 +37,7 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "subjects/api/RoleMappings/AddRolesToUser?userId=%s"
     )),
 
-    SEARCH_USERS_FOR_USER_NAME(Map.of(
+    SEARCH_USERS_FOR_LOGIN(Map.of(
             STAGE, "app/cdpmain/repository/api/MetaObjects/",
             PREPROD, "app/cdpmain/repository/api/MetaObjects/",
             PROD, "app/cdpmain/repository/api/MetaObjects/",
@@ -123,16 +123,32 @@ public enum ConstructorFormEndpoint {
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
             PROD, "prod/values/%s",
-            PREPRODCDPV2, "dictionaries/api/DictionaryModel/GetObject?dictionaryId=%d",
-            PRODCDPV2, "dictionaries/api/DictionaryModel/GetObject?dictionaryId=%d"
+            PREPRODCDPV2, "dictionaries/api/DictionaryInstance/GetDictionaryInstanceByRequest?dictionaryId==%d",
+            PRODCDPV2, "dictionaries/api/DictionaryInstance/GetDictionaryInstanceByRequest?dictionaryId=%d"
     )),
 
-    GET_INSTANCE_ID_ENDPOINT(Map.of(
+    GET_OBJECT_DICTIONARY(Map.of(
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "dictionaries/api/DictionaryModel/GetObject?dictionaryId=%d",
+            PRODCDPV2, "dictionaries/api/DictionaryModel/GetObject?dictionaryId==%d"
+    )),
+
+    GET_INSTANCE_ID(Map.of(
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
             PROD, "prod/values/%s",
             PREPRODCDPV2, "engine/api/Pivot/GetPivotInstanceWithOptions?id=%s",
             PRODCDPV2, "engine/api/Pivot/GetPivotInstanceWithOptions?id=%s"
+    )),
+
+    GET_SERVICE_INSTANCE_ID(Map.of(
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "engine/api/Pivot/GetPivotInstanceWithOptions?id=%s",
+            PRODCDPV2, "/app/cdpmain/cards/api/FormInstance/{{formId}}"
     )),
 
     CLOSE_INSTANCE_ENDPOINT(Map.of(
@@ -171,8 +187,16 @@ public enum ConstructorFormEndpoint {
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
             PROD, "prod/values/%s",
-            PREPRODCDPV2, "filestorage/api/File/AddFile/%s/",
-            PRODCDPV2, "filestorage/api/File/AddFile/%s/"
+            PREPRODCDPV2, "filestorage/api/File/AddFile/%s",
+            PRODCDPV2, "filestorage/api/File/AddFile/%s"
+    )),
+
+    ADD_FILE_WITH_ID(Map.of(
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "filestorage/api/File/AddFileWithId/%s/%s",
+            PRODCDPV2, "filestorage/api/File/AddFileWithId/%s/%s"
     )),
 
     FILES_STORAGE_ENDPOINT(Map.of(
@@ -419,6 +443,16 @@ public enum ConstructorFormEndpoint {
                     PROD, "app/cdpmain/navigator/#/home",
                     PREPRODCDPV2, "dictionaries/api/DictionaryModel/GetDictionaryAttributeDetailes?dictionaryId=%s",
                     PRODCDPV2, "dictionaries/api/DictionaryModel/GetDictionaryAttributeDetailes?dictionaryId=%s"
+            )),
+
+
+    GET_MODEL_PARAMETRS
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "engine/api/Pivot/GetModelParameters",
+                    PRODCDPV2, "engine/api/Pivot/GetModelParameters"
             )),
 
     CREATE_USER

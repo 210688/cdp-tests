@@ -5,20 +5,24 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import models.cdp.roles.RoleModelItem;
-import models.constructorForm.*;
-import models.constructorForm.getObjectDicitonary.DictionaryStructure;
+import models.constructorForm.BackendErrorResponse;
+import models.constructorForm.FolderDto;
+import models.constructorForm.SuccessObjectDto;
+import models.constructorForm.UserInfo;
 import models.constructorForm.getObjectDicitonary.DictionaryItem;
+import models.constructorForm.getObjectDicitonary.DictionaryStructure;
 import models.constructorForm.objectForm.EntryDataSource;
 import models.constructorForm.objectForm.ServerModelResponse;
 import models.constructorForm.permissions.PermissionsDtoItem;
 import models.constructorForm.validateShema.ValidateSchema;
-import models.dictionary.DictionaryModel;
 import models.user.LoadTestUser;
 import utils.SchemaUtils;
 
 import java.io.File;
 import java.text.MessageFormat;
-import java.util.*;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
@@ -281,79 +285,6 @@ public class AssertionService {
                     .as("code четвертого атрибута").isEqualTo(code);
         });
         assertAll();
-    }
-
-    public static void checkUserData(@Param(mode = HIDDEN) UserInfo actualUserInfo,
-                                     String expectedUserName, String expectedEmail,
-                                     String expectedLogin) {
-
-        step(String.format("Проверить данные пользователя %s", expectedUserName), () -> {
-
-            softAssertions()
-                    .assertThat(actualUserInfo.getUserData().getName())
-                    .as("Ожидаемое имя пользователя %s, фактическое имя - %s",
-                            expectedUserName, actualUserInfo.getUserData().getName())
-                    .isEqualTo(expectedUserName);
-
-            softAssertions()
-                    .assertThat(actualUserInfo.getUserData().getLogin())
-                    .as("Ожидаемый логин для пользователя %s, фактический логин - %s",
-                            expectedLogin, actualUserInfo.getUserData().getLogin())
-                    .isEqualTo(expectedLogin);
-
-            softAssertions()
-                    .assertThat(actualUserInfo.getUserData().getEmail())
-                    .as("Ожидаемая почта для пользователя %s - %s, фактическая почта - %s",
-                            expectedUserName, expectedEmail, actualUserInfo.getUserData().getEmail())
-                    .isEqualTo(expectedEmail);
-
-            assertAll();
-        });
-    }
-
-    public static void checkUserDataByIdentificator(@Param(mode = HIDDEN) UserInfoByUserId actualUserInfo,
-                                                    Collection<String> expectedRoles, String expectedUserName,
-                                                    String expectedEmail, String expectedDisplayName,
-                                                    String expectedFirstName, String expectedLastName) {
-        step(String.format("Проверить данные пользователя %s", expectedUserName), () -> {
-
-            softAssertions()
-                    .assertThat(actualUserInfo.getRoles())
-                    .as("Ожидаемые роли пользователя %s, фактические роли - %s", expectedUserName, actualUserInfo.getRoles())
-                    .containsExactlyInAnyOrderElementsOf(expectedRoles);
-
-            softAssertions()
-                    .assertThat(actualUserInfo.getUserName())
-                    .as("Ожидаемое имя пользователя %s, фактическое имя - %s",
-                            expectedUserName, actualUserInfo.getUserName())
-                    .isEqualTo(expectedUserName);
-
-            softAssertions()
-                    .assertThat(actualUserInfo.getEmail())
-                    .as("Ожидаемая почта для пользователя %s - %s, фактическая почта - %s",
-                            expectedUserName, expectedEmail, actualUserInfo.getEmail())
-                    .isEqualTo(expectedEmail);
-
-            softAssertions()
-                    .assertThat(actualUserInfo.getDisplayName())
-                    .as("Ожидаемое отображаемое имя для пользователя %s, фактическое отображаемое имя - %s",
-                            expectedDisplayName, actualUserInfo.getDisplayName())
-                    .isEqualTo(expectedDisplayName);
-
-            softAssertions()
-                    .assertThat(actualUserInfo.getFirstName())
-                    .as("Ожидаемое имя для пользователя %s, фактическое  имя - %s",
-                            expectedFirstName, actualUserInfo.getFirstName())
-                    .isEqualTo(expectedFirstName);
-
-            softAssertions()
-                    .assertThat(actualUserInfo.getLastName())
-                    .as("Ожидаемая фамилия для пользователя %s, фактическая фамилия - %s",
-                            expectedLastName, actualUserInfo.getLastName())
-                    .isEqualTo(expectedLastName);
-
-            assertAll();
-        });
     }
 
     public static void checkUserInGroup(@Param(mode = HIDDEN) List<RoleModelItem> actualLisUserAndGroup, String expectedName,
@@ -651,4 +582,3 @@ public class AssertionService {
         });
     }
 }
-

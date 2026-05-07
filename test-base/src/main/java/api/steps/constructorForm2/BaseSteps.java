@@ -6,8 +6,8 @@ import models.constructorForm.SuccessObjectDto;
 
 import java.util.List;
 
-import static authorization.constructorForm2.spec.AuthorizationSpec.getConstructorForm2ServiceUser;
-import static authorization.spec.AuthSpec.givenServiceUserCdpV2;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
+import static authorization.constructorForm2.spec.AuthorizationSpec.givenAsServiceUser;
 import static data.endpoints.ConstructorFormEndpoint.*;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -15,7 +15,7 @@ import static io.qameta.allure.Allure.step;
 public abstract class BaseSteps {
 
     protected static Response postWithCheck(String url, int httpStatusCode) {
-        Response response = getConstructorForm2ServiceUser()
+        Response response = givenAs()
                 .body(new RequestBodyModel())
                 .post(url)
                 .then()
@@ -25,6 +25,25 @@ public abstract class BaseSteps {
         checkStatusCode(response.statusCode(), httpStatusCode);
         return response;
     }
+
+    public static Response deleteObjects(List<Integer> objectIds) {
+        return givenAs()
+                .body(objectIds)
+                .delete(DELETE_OBJECTS_ENDPOINT.getUrl())
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response deleteObjectsAsService(List<Integer> objectIds) {
+        return givenAsServiceUser()
+                .body(objectIds)
+                .delete(DELETE_OBJECTS_ENDPOINT.getUrl())
+                .then()
+                .extract()
+                .response();
+    }
+
 
     public static void closeInstance(String instanceId, int httpStatusCode) {
         String url = CLOSE_INSTANCE_ENDPOINT.getUrlWithParams(instanceId);
@@ -37,7 +56,7 @@ public abstract class BaseSteps {
      * Отправка запроса и получение тела ответа
      */
     static String createObjectData(SuccessObjectDto requestBody, int expectedStatus) {
-        Response response = givenServiceUserCdpV2()
+        Response response = givenAs()
                 .body(requestBody)
                 .post(META_OBJECT_ENDPOINT.getUrl())
                 .then()
@@ -46,15 +65,5 @@ public abstract class BaseSteps {
         checkStatusCode(response.statusCode(), expectedStatus);
 
         return response.getBody().asString();
-    }
-
-
-    public static Response deleteObjects(List<Integer> objectIds) {
-        return givenServiceUserCdpV2()
-                .body(objectIds)
-                .delete(DELETE_OBJECTS_ENDPOINT.getUrl())
-                .then()
-                .extract()
-                .response();
     }
 }

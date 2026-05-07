@@ -37,7 +37,7 @@ public class UserPage {
             editCardUser = $(".form-horizontal"),
             saveButtonProfile = $(".has-spinner"),
             checkOrganization = $$(".dl-horizontal > dd").get(4),
-            generatePasswordButton = $(".fa.fa-key"),
+            generatePasswordButton = $("i[class*='fa-key']"),
             generatePasswordPopupHasOpened = $(".m-b-xs"),
             lettersInThePasswordField = $(byName("one")),
             savePasswordButton = $x("//button[contains(text(),'Сохранить пароль')]"),
@@ -203,7 +203,7 @@ public class UserPage {
 
     public UserPage blockUser() {
         step("Заблокировать учетную запись", () -> {
-            $("button[title='Заблокировать учетную запись']").should(enabled).click();
+            $("button[title='Заблокировать учетную запись']").should(enabled, longTimeout()).click();
             $("modal-container .ng-arrow-wrapper").should(visible, longTimeout()).click();
             $(byText("Неподтвержденная учетная запись")).should(visible, longTimeout()).click();
             $$(".modal-footer").get(0).$(byText("Сохранить")).should(enabled, longTimeout()).click();
@@ -321,13 +321,13 @@ public class UserPage {
 
     @Step("Нажать на кнопку \"Сгенерировать пароль\"")
     public UserPage clickOnTheGeneratePasswordButton() {
-        generatePasswordButton.should(visible, longestTimeout()).click();
+        generatePasswordButton.shouldBe(visible, longestTimeout()).click();
         return this;
     }
 
     @Step("Проверить, что открылся попап \"Сгенерировать пароль\"")
     public UserPage checkThatTheGeneratePasswordPopupHasOpened() {
-        generatePasswordPopupHasOpened.should(visible, longTimeout());
+        generatePasswordPopupHasOpened.should(visible, longestTimeout());
         return this;
     }
 
@@ -345,7 +345,7 @@ public class UserPage {
 
     @Step("Проверить ошибку \"пароль не соответствует правилам\"")
     public void checkTheErrorPasswordDoesNotMatchTheRules() {
-        errorPasswordDoesNotMatchTheRules.should(visible, longestTimeout());
+        errorPasswordDoesNotMatchTheRules.shouldBe(visible, longestTimeout());
     }
 
     @Step("Нажать на кнопку \"История изменения профиля\"")

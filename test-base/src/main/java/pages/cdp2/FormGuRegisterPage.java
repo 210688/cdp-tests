@@ -8,7 +8,6 @@ import io.qameta.allure.Step;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getFormGuRegisterUrlCdp2;
-import static data.enums.NavigatorPageCdp2.NEW_CREATED_GU;
 import static pages.cdp2.FormAddingGuPage.*;
 
 public class FormGuRegisterPage {

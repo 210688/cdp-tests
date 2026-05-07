@@ -12,7 +12,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import utils.FileDownloadManager;
+import utils.FileDownloadManagerr;
 
 import static api.steps.cdp.bus.BusApiSteps.*;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
@@ -167,14 +167,14 @@ public class BusTest {
             " \"2024-08-10-00-00&2024-08-15-12-00\" с полной информацией")
     void findMessagesSentToSubscriberDuringSpecifiedPeriod() {
         String sanitizedFileName = BusApiSteps.sanitize(BusTest.FILE_NAME);
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
+        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, sanitizedFileName);
         Response response = BusApiSteps.findMessagesSentToSubscriberDuringSpecifiedPeriod("mka_PidsppRequestPgu",
                 "2024-08-10-00-00&2024-08-15-12-00", "mkapidspp", SC_OK);
         fileDownloadManager.downloadAndValidateFile(response);
         fileDownloadManager.checkXlsxFileContent(sanitizedFileName, "Тип сообщения Время отправки Тело сообщения Тип события Информация о событии");
         clearTempDirectory(TEMP_PATH);
         String sanitizedFileNames = BusApiSteps.sanitize(BusTest.FILE_NAME);
-        FileDownloadManager fileDownloadManagers = new FileDownloadManager(TEMP_PATH, sanitizedFileNames);
+        FileDownloadManagerr fileDownloadManagers = new FileDownloadManagerr(TEMP_PATH, sanitizedFileNames);
         Response responses = BusApiSteps.findMessagesSentToSubscriberDuringSpecifiedPeriod("mka_PidsppRequestPgu",
                 "2024-12-25-00-00&2025-01-02-12-00", "mkapidspp", SC_OK);
         fileDownloadManagers.downloadAndValidateFile(responses);
@@ -192,7 +192,7 @@ public class BusTest {
     @Description("Проверить, что получаем количество сообщений по подсистеме mkapidspp, отправленные подписчику за указанный период")
     void findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod() {
         String sanitizedFileName = BusApiSteps.sanitize(BusTest.FILE_NAME);
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, sanitizedFileName);
+        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, sanitizedFileName);
         Response response = BusApiSteps.findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod("mka_PidsppRequestPgu",
                 "2024-08-10-00-00&2024-08-15-12-00", "mkapidspp", SC_OK);
         fileDownloadManager.downloadAndValidateFile(response);

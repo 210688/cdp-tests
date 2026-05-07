@@ -1,3 +1,4 @@
+import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import models.constructorForm.SuccessObjectDto;
 import org.junit.jupiter.api.DisplayName;
@@ -6,9 +7,12 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.ConstructorFormTestBase;
 
+
 @Epic("SMART")
 @Feature("LCS")
+@Story("Создать объекты")
 @Owner("Soldatov")
+@ServiceUser
 public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTestBase {
 
     @Test

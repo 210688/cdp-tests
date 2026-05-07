@@ -19,6 +19,7 @@ import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 
 import static api.steps.cdp.mdm.MdmSteps.*;
@@ -28,6 +29,7 @@ import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static org.apache.http.HttpStatus.*;
+import static org.assertj.core.api.Assertions.assertThat;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessage.CREATE_DATE_FORM_REQUIRED;
@@ -301,11 +303,26 @@ public class MdmTests {
     @DisplayName("Получить Excel справочника \"autotests24\"")
     @Description("Проверить, что получаем Excel справочника \"autotests24\"")
     void getExcelOfTheAutotests24Directory() {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, FILE_NAME);
-        Response response = UsersCountApiSteps.getExcelOfTheAutotests24Directory("autotests24", SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        clearTempDirectory(TEMP_PATH);
+        Path tempPath = Path.of(TEMP_PATH);
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(tempPath);
 
+        String fileName = "autotests24.xlsx";
+
+        try {
+            Response response = UsersCountApiSteps.getExcelOfTheAutotests24Directory("autotests24", SC_OK);
+
+            fileDownloadManager.downloadAndValidateFile(response, fileName, ".xlsx");
+
+            Path savedFile = tempPath.resolve(fileName);
+
+            assertThat(savedFile)
+                    .as("Файл должен быть сохранен")
+                    .exists()
+                    .isRegularFile();
+
+        } finally {
+            clearTempDirectory(TEMP_PATH);
+        }
     }
 
     @Test
@@ -618,7 +635,7 @@ public class MdmTests {
                 expectedResponse,
                 response,
                 "id",
-        getDocumentValue("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID"));
+                getDocumentValue("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID"));
     }
 
     @Test
@@ -704,7 +721,7 @@ public class MdmTests {
     @Description("Проверить, что получаем метаданные справочникa по коду")
     void getCodeReferenceMetadata() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_NSI_DICT_META_BY_NICK_RESPONSE"));
-        Response response = UsersCountApiSteps.getCodeReferenceMetadata("Actions", SC_OK);
+        Response response = UsersCountApiSteps.getCodeReferenceMetadata("autotests25", SC_OK);
         checkJsonEquality("Проверить, что получаем метаданные справочникa по коду",
                 expectedResponse, response);
     }
@@ -1080,6 +1097,24 @@ public class MdmTests {
     void checkTheCurrentTimeInMsInTheMainSystemSpecification() {
         Response response = UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(SC_OK);
         UsersCountApiSteps.checkTheCurrentTimeInMsInTheMainSystemSpecification(response);
+    }
+
+    @Test
+    @AllureId("23999")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("mdm"), @Tag("prod")})
+    @DisplayName("Получить список всех пользователей с ограниченой ролью")
+    @Description("Проверить, что получаем список всех пользователей с ограниченой ролью")
+    void getListOfAllUsersAccessToTheServiceIsLimitedByRole() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("MDM_USERS_ALL_RESPONSE"));
+        Response response = UsersCountApiSteps.getListOfAllUsersAccessToTheServiceIsLimitedByRole(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем список справочников по части имени справочника",
+                expectedResponse,
+                response,
+                "snils",
+                getDocumentValue("MDM_USERS_ALL_SNILS"));
     }
 }
 

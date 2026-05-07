@@ -32,13 +32,12 @@ public class BpmTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
-    @DisplayName("Список задач пользователя, учитывая делегирование")
+    @DisplayName("Получить список задач пользователя, учитывая делегирование")
     @Description("Проверить получение конкретной задачи в списке всех задач пользователя (с учётом делегирования)")
     void userTasksConsideringDelegation() throws IOException {
-        String login = "auth_test";
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_USER_TASKS_ID_RESPONSE"));
-        Response response = getUserTasksAreComingTakingIntoAccountDelegation(login, SC_OK);
-        checkJsonBlockEquality("Проверить, что в ответе присутвует задача 'Проверить пользователя' ",
+        Response response = getUserTasksAreComingTakingIntoAccountDelegation("auth_test", SC_OK);
+        checkJsonBlockEquality("Проверить получение конкретной задачи в списке всех задач пользователя (с учётом делегирования)",
                 expectedResponse,
                 response,
                 "id",
@@ -314,11 +313,12 @@ public class BpmTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2495")
     @AllureId("24192")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить описание задач последней версии БП по ключу \"sysreg_Libs\"")
     @Description("Проверить, что получаем описание задач последней версии БП по ключу \"sysreg_Libs\"")
     void getTheTaskDescriptionForTheLatestVersionOfTheBpUsing() throws IOException {
@@ -422,11 +422,12 @@ public class BpmTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2496")
     @AllureId("23841")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("bpm"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Проверка версий инстансов БП по массиву идентификаторов")
     @Description("Проверить, что получаем версии инстансов БП по массиву идентификаторов")
     void checkingBpInstanceVersionsByArrayOfIdentifiers() throws IOException {

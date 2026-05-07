@@ -1,0 +1,234 @@
+{
+  "workflowId": null,
+  "leftHeader": {
+    "useLazyDataLoadingStrategy": false,
+    "dictionaries": [
+      {
+        "missingDictionaryMethodFilling": "ByFilter",
+        "cartesianOptions": "Default",
+        "forceAddVirtualElement": true,
+        "groupingMethod": "Default",
+        "virtualElements": [],
+        "dictionaryId": 4050,
+        "filter": {
+          "value": {
+            "id": 1
+          },
+          "attribute": {
+            "discriminator": "OwnAttributeDefinitionDto",
+            "id": 2
+          },
+          "conditionType": "ContainsStringIgnoreCase",
+          "discriminator": "ParameterConditionalDictionaryFilterDto"
+        },
+        "hierarchyId": null,
+        "limit": null
+      }
+    ],
+    "compoundBlocks": [],
+    "useCompoundBlocks": false,
+    "virtualElementsHaveUndefinedValues": false,
+    "dictionaryAttributesLinks": [],
+    "specialFilters": {
+      "filtersByDataOptions": {
+        "filtersByData": [],
+        "needRestoreFullHierachy": false,
+        "joinOption": "Or"
+      },
+      "dictionaryAttributesLinks": [],
+      "needRestoreFullHierachy": false,
+      "restoreElements": []
+    },
+    "totalElements": [],
+    "isEditable": false
+  },
+  "topHeader": {
+    "topHeaderItems": [
+      {
+        "dictionaryAttributes": [
+          {
+            "dictionaryId": 4050,
+            "attribute": {
+              "discriminator": "OwnAttributeDefinitionDto",
+              "id": 2
+            },
+            "attributeId": 2,
+            "displayAttributeType": "AttributeName",
+            "displayAttributeName": null,
+            "addFirstElementValue": false,
+            "overwriteNotFirstElementValues": true,
+            "delimiter": ", ",
+            "hideAttributeNameInHeader": false,
+            "headerNameDelimiter": " / ",
+            "duplicateValuesForNextDictionaries": true,
+            "duplicateValuesForNextRows": true,
+            "skippedFilterAttributesByLink": []
+          }
+        ],
+        "hasImage": false,
+        "discriminator": "AttributeHeaderItemDto"
+      },
+      {
+        "name": "Показатель из автотеста",
+        "indicatorId": 4051,
+        "isVisible": true,
+        "dictionaries": [
+          {
+            "isVisible": null,
+            "displayAttributeId": null,
+            "elementCustomNames": [],
+            "groupingMethod": "Default",
+            "virtualElements": [],
+            "dictionaryId": 4052,
+            "filter": {
+              "value": null,
+              "skipIfValueNull": true,
+              "attributeId": null,
+              "attribute": {
+                "discriminator": "OwnAttributeDefinitionDto",
+                "id": 1
+              },
+              "conditionType": "AllElements",
+              "discriminator": "ValueConditionalDictionaryFilterDto",
+              "inversion": false
+            },
+            "hierarchyId": null,
+            "limit": null
+          }
+        ],
+        "formulas": [],
+        "aggregations": [],
+        "useFullLeftHeaderHierarchy": false,
+        "recalcAggregationsOnAutoFilter": false,
+        "transformAggregationType": "None",
+        "discriminator": "IndicatorOptionsDto"
+      }
+    ],
+    "needFilterAttributesByLinks": false,
+    "enableFilterByLinks": false,
+    "autoConvertSelectionHeaderItem": true,
+    "numerationSettings": {
+      "enabled": true,
+      "showEmptyNumbers": true,
+      "template": "[N]"
+    }
+  },
+  "formulas": [],
+  "parameters": [
+    {
+      "dataType": "String",
+      "discriminator": "TypedValueParameterDto",
+      "isEmptyValuePossible": true,
+      "id": 1,
+      "name": "Наименование"
+    }
+  ],
+  "styles": [],
+  "styleOptions": [],
+  "stylesTemplate": [
+    1,
+    2
+  ],
+  "view": {
+    "isTopHeaderHidden": false,
+    "areRowsColumnsNamesHidden": false,
+    "transposeOptions": {
+      "enabled": false,
+      "firstColumnWidth": 300,
+      "notFirstDefaultColumnWidth": 150,
+      "leftHeaderStyleId": null,
+      "needTakeHeaderNamesFromFirstColumn": null,
+      "takeHeaderNamesFromFirstColumns": null,
+      "columnsOptions": []
+    },
+    "isStylesTemplateEnabled": false,
+    "topHeaderStyleId": null,
+    "leftHeaderExpandedLevel": 2,
+    "fixedColumn": null,
+    "pagingOptions": {
+      "enabled": false,
+      "rowsCount": 25
+    },
+    "emptyValueDisplayString": null,
+    "disabledEvents": [],
+    "disableVirtualScroll": false,
+    "defaultRowPixelHeight": null,
+    "gridComponent": null,
+    "disableRefreshWhenParameterChanged": false,
+    "maxRowsCount": null,
+    "sortings": [],
+    "buttons": [],
+    "filters": {
+      "filters": [],
+      "showParentRows": null
+    },
+    "isReadOnly": false,
+    "leftHeaderElementsCount": {
+      "commonName": null,
+      "hideCommon": false,
+      "dictionaries": []
+    },
+    "clientSettings": null,
+    "stylesTemplate": [
+      1,
+      2
+    ],
+    "id": 0,
+    "name": "Новое представление"
+  },
+  "viewSettings": {
+    "defaultViewId": 0,
+    "views": [
+      {
+        "isTopHeaderHidden": false,
+        "areRowsColumnsNamesHidden": false,
+        "transposeOptions": {
+          "enabled": false,
+          "firstColumnWidth": 300,
+          "notFirstDefaultColumnWidth": 150,
+          "leftHeaderStyleId": null,
+          "needTakeHeaderNamesFromFirstColumn": null,
+          "takeHeaderNamesFromFirstColumns": null,
+          "columnsOptions": []
+        },
+        "isStylesTemplateEnabled": false,
+        "topHeaderStyleId": null,
+        "leftHeaderExpandedLevel": 2,
+        "fixedColumn": null,
+        "pagingOptions": {
+          "enabled": false,
+          "rowsCount": 25
+        },
+        "emptyValueDisplayString": null,
+        "disabledEvents": [],
+        "disableVirtualScroll": false,
+        "defaultRowPixelHeight": null,
+        "gridComponent": null,
+        "disableRefreshWhenParameterChanged": false,
+        "maxRowsCount": null,
+        "sortings": [],
+        "buttons": [],
+        "filters": {
+          "filters": [],
+          "showParentRows": null
+        },
+        "isReadOnly": false,
+        "leftHeaderElementsCount": {
+          "commonName": null,
+          "hideCommon": false,
+          "dictionaries": []
+        },
+        "clientSettings": null,
+        "stylesTemplate": [
+          1,
+          2
+        ],
+        "id": 0,
+        "name": "Новое представление"
+      }
+    ]
+  },
+  "code": "autoPivot",
+  "id": 4053,
+  "name": "Отчет из автотеста"
+}

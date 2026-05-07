@@ -1,0 +1,14 @@
+package helpers.junit.annotations.cdp_2;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.Target;
+
+import static data.enums.cdp_2.TestUser.SERVICE_USER_CDP_V2;
+import static java.lang.annotation.ElementType.TYPE;
+import static java.lang.annotation.RetentionPolicy.RUNTIME;
+
+@Retention(RUNTIME)
+@Target(TYPE)
+@AuthorizedAs(SERVICE_USER_CDP_V2)
+public @interface AsServiceUser {
+}

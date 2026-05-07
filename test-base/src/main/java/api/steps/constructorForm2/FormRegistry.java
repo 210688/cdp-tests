@@ -2,12 +2,12 @@ package api.steps.constructorForm2;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Queue;
-import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class FormRegistry {
 
-    private final Queue<Integer> createdFormIds = new ConcurrentLinkedQueue<>();
+    private final Set<Integer> createdFormIds = ConcurrentHashMap.newKeySet();
 
     public void register(int formId) {
         createdFormIds.add(formId);

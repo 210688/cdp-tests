@@ -7,7 +7,6 @@ import io.restassured.response.Response;
 import models.cdp.ched.ChedData;
 import models.cdp.ched.DownloadAsyncRoot;
 import models.cdp.erknm.ErknmData;
-import models.cdp.eventmanager.EventmanagerCrud;
 import models.cdp.smev.SmevModel;
 import org.apache.http.HttpStatus;
 

@@ -11,8 +11,7 @@ import static com.codeborne.selenide.FileDownloadMode.FOLDER;
 import static com.codeborne.selenide.Selenide.$;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.longestTimeout;
 
 public class SolrPage {
 
@@ -37,10 +36,18 @@ public class SolrPage {
     public void checkDownloadReport() {
         step("Нажать на кнопку \"Выгрузить отчёт\" ", () -> {
             File exportedFile = downloadingReportButton.download(using(FOLDER)
-                    .withTimeout(longTimeout()));
-            step("Дождаться завершения загрузки файла", () -> {
-                assertThat(exportedFile.getName()).matches(".*\\.xlsx");
+                    .withTimeout(longestTimeout()));
+
+            // проверить, что файл существует
+            step("Дождаться появления файла", () -> {
+                assertThat(exportedFile.exists()).isTrue();
             });
+
+            // вывести имя файла для дебага
+            System.out.println("Имя скачанного файла: " + exportedFile.getName());
+
+            // проверить шаблон имени файла
+            assertThat(exportedFile.getName()).matches(".*\\.xlsx");
         });
     }
 }

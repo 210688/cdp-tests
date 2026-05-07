@@ -1,44 +1,59 @@
 package helpers.junit.extension.cdp_2;
 
 import data.enums.cdp_2.TestUser;
-import helpers.filter.cdp_2.AuthFilter;
+import helpers.constructorForm.TestUserContext;
 import helpers.junit.annotations.cdp_2.AuthorizedAs;
-import helpers.junit.annotations.cdp_2.ServiceUser;
-import io.restassured.RestAssured;
-import org.junit.jupiter.api.extension.BeforeAllCallback;
+import org.junit.jupiter.api.extension.AfterEachCallback;
+import org.junit.jupiter.api.extension.BeforeEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 
-import static config.ConfigHelper.getWebUrlCdpV2;
+import java.lang.annotation.Annotation;
+import java.lang.reflect.AnnotatedElement;
+import java.lang.reflect.Method;
+import java.util.Optional;
 
-public class AuthExtension implements BeforeAllCallback {
+public class AuthExtension implements BeforeEachCallback, AfterEachCallback {
 
     @Override
-    public void beforeAll(ExtensionContext context) {
-        ServiceUser serviceUser = context.getTestClass()
-                .map(c -> c.getAnnotation(ServiceUser.class))
-                .orElseThrow(() ->
-                        new RuntimeException(
-                                "ОШИБКА 401: На тестовом классе нет @ServiceUser\n" +
-                                        "Добавь аннотацию: @ServiceUser над классом"));
+    public void beforeEach(ExtensionContext context) {
+        AuthorizedAs auth = findAuthorizedAs(context);
 
-        AuthorizedAs auth = serviceUser.annotationType()
-                .getAnnotation(AuthorizedAs.class);
+        TestUser user = auth.value();
+        TestUserContext.set(user);
+    }
 
-        if (auth == null) {
-            throw new RuntimeException(
-                    "ОШИБКА: У @ServiceUser нет @AuthorizedAs внутри"
-            );
+    @Override
+    public void afterEach(ExtensionContext context) {
+        TestUserContext.clear();
+    }
+
+    private AuthorizedAs findAuthorizedAs(ExtensionContext context) {
+        Method testMethod = context.getRequiredTestMethod();
+        Class<?> testClass = context.getRequiredTestClass();
+
+        return findOnElement(testMethod)
+                .or(() -> findOnElement(testClass))
+                .orElseThrow(() -> new RuntimeException("""
+                        Нет аннотации @AuthorizedAs на методе или классе в тестах.
+                        Добавить аннотацию @AuthorizedAs(...) или использовать аннотацию @ServiceUser.
+                        """));
+    }
+
+    private Optional<AuthorizedAs> findOnElement(AnnotatedElement element) {
+        // 1. Прямая аннотация
+        AuthorizedAs direct = element.getAnnotation(AuthorizedAs.class);
+        if (direct != null) {
+            return Optional.of(direct);
         }
 
-        TestUser user = auth.user();
-
-        String baseUrl = getWebUrlCdpV2();
-        if (baseUrl == null || baseUrl.isBlank()) {
-            throw new IllegalStateException("URL is empty");
+        // 2. Meta-аннотация (например @ServiceUser)
+        for (Annotation annotation : element.getAnnotations()) {
+            AuthorizedAs meta = annotation.annotationType().getAnnotation(AuthorizedAs.class);
+            if (meta != null) {
+                return Optional.of(meta);
+            }
         }
 
-        RestAssured.baseURI = baseUrl;
-        RestAssured.filters(new AuthFilter(user.getUserId()));
-        RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
+        return Optional.empty();
     }
 }
