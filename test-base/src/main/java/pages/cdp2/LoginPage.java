@@ -5,6 +5,8 @@ import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selectors.byName;
+import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrl;
 import static config.ConfigHelper.getWebUrlCdpV2;
@@ -17,7 +19,7 @@ public class LoginPage {
             gosSudir = $("#social-oidc"),
             header = $(".system-name"),
             submitButton = $("button#bind"),
-            techSupportButton = $("a[href='mailto:smart_support@mos.ru']"),
+            techSupportButton = $(byText("Техподдержка")),
             registrationProcedureButton = $(".login-page-footer__reg"),
             pageTitle = $(".page-title"),
             newPageTitle = $("h2.system-header__h1"),
