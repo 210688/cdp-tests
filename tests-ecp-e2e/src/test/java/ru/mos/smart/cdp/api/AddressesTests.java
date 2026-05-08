@@ -615,5 +615,31 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.deleteDocumentFromSpecialCharacters("!", SC_NOT_FOUND);
         AddressesSteps.makeSureWeAreDeletingDocumentFromSpecialCharacters(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
     }
+
+    @Test
+    @AllureId("34125")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ c двумя id")
+    @Description("Проверить, что удаляем документ c двумя id")
+    void deleteDocumentWithTwoIds() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithTwoIds("02c57a02-86ac-424b-a839-3004642788e5",
+                "02c57a02-86ac-424b-a839-3004642788e5", SC_NOT_FOUND);
+        AddressesSteps.makeSureWeAreDeletingDocumentWithTwoIds(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+    }
+
+    @Test
+    @AllureId("34126")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ на неподдерживаемый id")
+    @Description("Проверить, что удаляем документ на неподдерживаемый id")
+    void deleteDocumentToAnUnsupportedId() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentToAnUnsupportedId("02c57a02-86ac-424b-a839-3004642788e5!",
+                SC_NOT_FOUND);
+        AddressesSteps.makeSureWeAreDeletingDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+    }
 }
 
