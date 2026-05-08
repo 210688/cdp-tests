@@ -1127,6 +1127,31 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+
+    public static ErknmData deleteDocumentWithThePostMethod(String id, int httpStatusCode) {
+        return step("Удалить документ c методом post", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreDeletingDocumentUsingThePostMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляем документ c методом post" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

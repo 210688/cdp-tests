@@ -655,5 +655,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.deleteDocumentWithMissingRights("02c57a02-86ac-424b-a839-3004642788e5!",
                 SC_FORBIDDEN);
     }
+
+    @Test
+    @AllureId("34128")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ c методом post")
+    @Description("Проверить, что удаляем документ c методом post")
+    void deleteDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithThePostMethod("02c57a02-86ac-424b-a839-3004642788e5!",
+                SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeAreDeletingDocumentUsingThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
 }
 
