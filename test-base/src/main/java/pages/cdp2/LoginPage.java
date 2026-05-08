@@ -15,6 +15,7 @@ import static config.ConfigHelper.getWebUrlCdpV2;
 import static io.qameta.allure.Allure.step;
 import static java.time.Duration.ofSeconds;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class LoginPage {
     private static final SelenideElement
@@ -82,7 +83,7 @@ public class LoginPage {
 
     @Step("Проверка наличия ссылки 'Техподдержка' на странице авторизации")
     public LoginPage checkTechSupportButton() {
-        techSupportButton.shouldHave(text("Техподдержка"), Duration.ofSeconds(15)).shouldBe(visible);
+        techSupportButton.shouldHave(text("Техподдержка"), uiTimeout()).shouldBe(visible);
         return this;
     }
 
