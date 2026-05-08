@@ -2347,7 +2347,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("34070")
+    @AllureId("34055")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2361,7 +2361,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("34056")
+    @AllureId("34070")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
