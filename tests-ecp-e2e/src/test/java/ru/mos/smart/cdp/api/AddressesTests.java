@@ -603,5 +603,17 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.deleteDocumentWithOneEmptyIdField("NULL", SC_NOT_FOUND);
         AddressesSteps.makeSureWeAreDeletingDocumentWithOneEmptyIdField(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
     }
+
+    @Test
+    @AllureId("34124")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ из спецсимволов")
+    @Description("Проверить, что удаляем документ из спецсимволов")
+    void deleteDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentFromSpecialCharacters("!", SC_NOT_FOUND);
+        AddressesSteps.makeSureWeAreDeletingDocumentFromSpecialCharacters(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+    }
 }
 
