@@ -1019,6 +1019,30 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData deleteDocumentWithOneEmptyIdField(String id, int httpStatusCode) {
+        return step("Удалить документ с одним пустым полем \"id\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void makeSureWeAreDeletingDocumentWithOneEmptyIdField(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляем документ с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
