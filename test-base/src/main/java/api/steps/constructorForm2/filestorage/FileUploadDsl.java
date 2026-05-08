@@ -1,0 +1,79 @@
+package api.steps.constructorForm2.filestorage;
+
+import api.model.response.file.ErrorResponse;
+import helpers.constructorForm.UploadHttpClient;
+import io.qameta.allure.Step;
+import models.constructorForm.FileUploadResult;
+
+import java.nio.file.Path;
+
+public class FileUploadDsl {
+
+    private String storageType;
+    private Path file;
+    private String fileId;
+    private int expectedStatus = 200;
+
+    public static FileUploadDsl uploadFile() {
+        return new FileUploadDsl();
+    }
+
+    public FileUploadDsl toStorage(String storageType) {
+        this.storageType = storageType;
+        return this;
+    }
+
+    public FileUploadDsl withFile(Path file) {
+        this.file = file;
+        return this;
+    }
+
+    public FileUploadDsl withFileId(String fileId) {
+        this.fileId = fileId;
+        return this;
+    }
+
+    public FileUploadDsl expectStatus(int status) {
+        this.expectedStatus = status;
+        return this;
+    }
+
+    @Step("Загрузка файла в хранилище")
+    public FileUploadResult execute() {
+
+        FileStorageRequest request = buildRequest();
+
+        String url = FileStorageUrlResolver.resolve(request);
+
+        return UploadHttpClient.upload(
+                url,
+                file,
+                expectedStatus,
+                FileUploadResult.class
+        );
+    }
+
+    @Step("Загрузка файла с ожиданием ошибки")
+    public ErrorResponse executeExpectError() {
+
+        FileStorageRequest request = buildRequest();
+
+        String url = FileStorageUrlResolver.resolve(request);
+
+        var response = UploadHttpClient.uploadWithoutFile(
+                url,
+                expectedStatus
+        );
+
+        return response.as(ErrorResponse.class);
+    }
+
+    private FileStorageRequest buildRequest() {
+        return new FileStorageRequest(
+                storageType,
+                fileId,
+                file,
+                file != null ? file.getFileName().toString() : null
+        );
+    }
+}

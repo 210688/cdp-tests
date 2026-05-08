@@ -1,5 +1,6 @@
 import api.steps.constructorForm2.FormRegistry;
 import api.steps.constructorForm2.PivotInstanceSteps;
+import api.steps.constructorForm2.filestorage.FileUploadResultAssertions;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.cdp_2.ServiceUser;
@@ -25,7 +26,6 @@ import java.util.List;
 
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
-import static api.steps.constructorForm2.filestorage.FilestorageSteps.assertFileUploaded;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
@@ -136,7 +136,8 @@ public class DownloadLoadFilesFromDictionaryTests {
                 .build();
 
         FileUploadResult uploadResponse = loadFileInDictionaryCell("Local", "testFile.xml", request, 200);
-        assertFileUploaded(uploadResponse);
+        FileUploadResultAssertions.assertThat(uploadResponse)
+                .hasValidStructure();
 
         List<CellPayload> payload = CellPayloadBuilder.newPayload()
                 .withColumn(3)
