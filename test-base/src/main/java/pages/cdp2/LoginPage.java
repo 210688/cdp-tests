@@ -19,7 +19,7 @@ public class LoginPage {
             gosSudir = $("#social-oidc"),
             header = $(".system-name"),
             submitButton = $("button#bind"),
-            techSupportButton = $(byText("Техподдержка")),
+            techSupportButton = $("[class='login-page-footer__mail']"),
             registrationProcedureButton = $(".login-page-footer__reg"),
             pageTitle = $(".page-title"),
             newPageTitle = $("h2.system-header__h1"),
