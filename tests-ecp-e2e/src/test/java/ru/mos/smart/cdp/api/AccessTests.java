@@ -2229,7 +2229,7 @@ public class AccessTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2565")
-    @AllureId("34054")
+    @AllureId("34058")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2282,7 +2282,7 @@ public class AccessTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2573")
-    @AllureId("34058")
+    @AllureId("34066")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2413,7 +2413,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("34066")
+    @AllureId("34056")
     @Owner("Gordienko")
     @Layer("api")
     @DisplayName("Получить описание типа документа \"MAIL\"")
