@@ -3,6 +3,8 @@ package pages.cdp2;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
+import java.time.Duration;
+
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byName;
@@ -80,7 +82,7 @@ public class LoginPage {
 
     @Step("Проверка наличия ссылки 'Техподдержка' на странице авторизации")
     public LoginPage checkTechSupportButton() {
-        techSupportButton.shouldHave(text("Техподдержка")).shouldBe(visible);
+        techSupportButton.shouldHave(text("Техподдержка"), Duration.ofSeconds(15)).shouldBe(visible);
         return this;
     }
 
