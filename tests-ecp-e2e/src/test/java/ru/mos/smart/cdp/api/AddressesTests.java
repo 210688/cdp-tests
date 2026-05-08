@@ -641,5 +641,19 @@ public class AddressesTests {
                 SC_NOT_FOUND);
         AddressesSteps.makeSureWeAreDeletingDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2614")
+    @AllureId("34127")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Удалить документ с недостающими правами")
+    @Description("Проверить, что удаляем документ с недостающими правами")
+    void deleteDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithMissingRights("02c57a02-86ac-424b-a839-3004642788e5!",
+                SC_FORBIDDEN);
+    }
 }
 
