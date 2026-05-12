@@ -942,6 +942,32 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData updateDocumentDataWithOneEmptyFieldJsonPatchAddresses(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа с одним пустым полем \"jsonPatch\" в addressesи", () -> {
+            String requestMessage = "{}";
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheDocumentWithOneEmptyFieldJsonPatchAddresses(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа с одним пустым полем \"jsonPatch\" в addresses" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

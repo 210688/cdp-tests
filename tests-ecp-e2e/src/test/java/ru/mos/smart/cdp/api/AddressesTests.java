@@ -540,6 +540,18 @@ public class AddressesTests {
     void updateDocumentDataWithOneEmptyIdFieldInAddresses() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataWithOneEmptyIdFieldInAddresses("NULL", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithOneEmptyIdFieldInAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("34131")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Обновить данные документа с одним пустым полем \"jsonPatch\" в addresses")
+    @Description("Проверить, что обновляются данные документа с одним пустым полем \"jsonPatch\" в addresses")
+    void updateDocumentDataWithOneEmptyFieldJsonPatchAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataWithOneEmptyFieldJsonPatchAddresses("1262964122", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheDocumentWithOneEmptyFieldJsonPatchAddresses(errorMessage, JSON_PARSE_ERROR.content);
 
     }
 }
