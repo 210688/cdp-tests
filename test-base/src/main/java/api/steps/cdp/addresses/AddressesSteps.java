@@ -983,6 +983,21 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static Response updateDocumentDataWithEmptyFlagsAddresses(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа с флагами -- в addresses", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
+            String url = String.format("%s/%s", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
 }
 
 

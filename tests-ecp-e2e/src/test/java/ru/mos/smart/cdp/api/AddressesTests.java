@@ -567,5 +567,19 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что обновляются данные документа с флагами true в addresses",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("34133")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Обновить данные документа с флагами -- в addresses")
+    @Description("Проверить, что обновляются данные документа с флагами -- в addresses")
+    void updateDocumentDataWithEmptyFlagsAddresses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_TRUE_RESPONSE"));
+        Response response = AddressesSteps.updateDocumentDataWithEmptyFlagsAddresses("1262964122", SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа с флагами -- в addresses",
+                expectedResponse, response);
+    }
 }
 
