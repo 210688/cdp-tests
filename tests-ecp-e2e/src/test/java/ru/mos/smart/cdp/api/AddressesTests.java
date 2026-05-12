@@ -619,5 +619,17 @@ public class AddressesTests {
     void updateDocumentDataWithMissingRightsAddresses() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataWithMissingRightsAddresses("1262964122", SC_FORBIDDEN);
     }
+
+    @Test
+    @AllureId("34137")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Обновить данные документа c методом post в addresses")
+    @Description("Проверить, что обновляются данные документа c методом post в addresses")
+    void updateDocumentDataWithThePostMethodAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataWithThePostMethodAddresses("1262964122", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatTheDocumentDataWithThePostMethodAddresses(errorMessage, REQUEST_METHOD_POST.content);
+    }
 }
 

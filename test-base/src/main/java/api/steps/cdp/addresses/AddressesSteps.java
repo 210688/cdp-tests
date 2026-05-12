@@ -1066,6 +1066,32 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+
+    public static ErknmData updateDocumentDataWithThePostMethodAddresses(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа c методом get в addresses", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheDocumentDataWithThePostMethodAddresses(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа c методом post в addresses" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
