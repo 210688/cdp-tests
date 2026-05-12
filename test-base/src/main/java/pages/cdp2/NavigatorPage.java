@@ -85,6 +85,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             sortByNameOfBusinessProcessButton = headerHoverOf4Column.$("span.ag-icon-menu"),
             searchFieldInColumn = $("input[placeholder='Найти']"),
             fieldOfAllElementsInFiltrationWindowOfColumn = $("bsc-ui-treeview.treeview_distinct"),
+            fieldOfAllElementsInList = $("ag-center-cols-viewport"),
             thirdElementInFiltrationWindowOfColumn = $("bsc-ui-treeview.treeview_distinct div[itemid='3']"),
             secondElementInFiltrationWindowOfColumn = $("bsc-ui-treeview.treeview_distinct div[itemid='2']"),
             backToNavigationPageButton = $("button.sidebar__navigate"),
@@ -467,6 +468,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Перетащить атрибуты строк из вкладки 'Столбцы' в поле 'Области'")
     public NavigatorPage dragRowAttributesToAreaFieldOnColumnsTab() {
         clickOnColumnsTab();
+        sleep(2000);
         dragAttributeToAreaField(rowAttributeIdentifier, String.valueOf(DRAGGED_ATTRIBUTE_IDENTIFIER));
         dragAttributeToAreaField(rowAttributeName, String.valueOf(DRAGGED_ATTRIBUTE_NAME));
         dragAttributeToAreaField(rowAttributeOrder, String.valueOf(DRAGGED_ATTRIBUTE_ORDER));
@@ -578,10 +580,11 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         identifierFilterInputFieldOfReport.setValue(String.valueOf(NavigatorPageCdp2.THIRD_ELEMENT_ID));
         emptySpace.click();
         loadingIndicator.shouldNotBe(visible, ofSeconds(5));
+        sleep(2);
         return this;
     }
 
-    @Step("Проверить что в отчете остался только элемент с указанным идентификатором")
+/*    @Step("Проверить что в отчете остался только элемент с указанным идентификатором")
     public NavigatorPage checkThatOnlyTheElementWithTheSpecifiedIDRemainsInTheReport() {
         headerHoverOfIDColumn.shouldBe(visible).hover().click();
         sortByIdentifierButton.click();
@@ -589,6 +592,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         thirdElementInFiltrationWindowOfColumn.shouldBe(visible);
         secondElementInFiltrationWindowOfColumn.shouldNotBe(visible);
         emptySpace.click();
+        return this;
+    }*/
+
+    @Step("Проверить что в отчете остался только элемент с указанным идентификатором")
+    public NavigatorPage checkThatOnlyTheElementWithTheSpecifiedIDRemainsInTheReport() {
+        fieldOfAllElementsInList.shouldHave(text(String.valueOf(NavigatorPageCdp2.THIRD_ELEMENT_ID)));
+        fieldOfAllElementsInList.shouldNotHave(text(String.valueOf(NavigatorPageCdp2.SECOND_ELEMENT_ID)));
         return this;
     }
 
