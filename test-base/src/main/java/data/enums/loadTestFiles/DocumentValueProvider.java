@@ -612,6 +612,7 @@ public class DocumentValueProvider {
         stageValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/stage/response.json");
         stageValues.put("MDM_USERS_ALL_RESPONSE", "filesForTests/mdm/mdm_users_all/stage/response.json");
         stageValues.put("MDM_USERS_ALL_SNILS", "112-233-445 95");
+        stageValues.put("ADDRESSES_UPDATE_ID_TRUE_RESPONSE", "filesForTests/addresses/addresses_update_true_flags/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1204,6 +1205,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_LOG_DOCS_ID", "1c225c88-5ae6-427f-9ddc-dc0617eac8e3");
         preProdValues.put("MDM_USERS_ALL_RESPONSE", "filesForTests/mdm/mdm_users_all/preprod/response.json");
         preProdValues.put("MDM_USERS_ALL_SNILS", "112-233-445 95");
+        preProdValues.put("ADDRESSES_UPDATE_ID_TRUE_RESPONSE", "filesForTests/addresses/addresses_update_true_flags/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1737,6 +1739,7 @@ public class DocumentValueProvider {
         prodValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/prod/response.json");
         prodValues.put("MDM_USERS_ALL_RESPONSE", "filesForTests/mdm/mdm_users_all/prod/response.json");
         prodValues.put("MDM_USERS_ALL_SNILS", "00000075637");
+        prodValues.put("ADDRESSES_UPDATE_ID_TRUE_RESPONSE", "filesForTests/addresses/addresses_update_true_flags/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

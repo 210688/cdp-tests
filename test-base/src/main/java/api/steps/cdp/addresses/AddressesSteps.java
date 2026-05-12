@@ -918,7 +918,7 @@ public class AddressesSteps {
     }
 
     public static ErknmData updateDocumentDataWithOneEmptyIdFieldInAddresses(String id, int expectedHttpStatusCode) {
-        return step("Обновить данные документа с одним пустым полем \"id\" в addressesи", () -> {
+        return step("Обновить данные документа с одним пустым полем \"id\" в addresses", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
             String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
             Response response = givenServiceUser()
@@ -944,7 +944,7 @@ public class AddressesSteps {
     }
 
     public static ErknmData updateDocumentDataWithOneEmptyFieldJsonPatchAddresses(String id, int expectedHttpStatusCode) {
-        return step("Обновить данные документа с одним пустым полем \"jsonPatch\" в addressesи", () -> {
+        return step("Обновить данные документа с одним пустым полем \"jsonPatch\" в addresses", () -> {
             String requestMessage = "{}";
             String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
             Response response = givenServiceUser()
@@ -966,6 +966,21 @@ public class AddressesSteps {
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static Response updateDocumentDataWithTrueFlagsAddresses(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа с флагами true в addresses", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
+            String url = String.format("%s/%s?reindex=true&skipUnchanged=true", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
         });
     }
 }

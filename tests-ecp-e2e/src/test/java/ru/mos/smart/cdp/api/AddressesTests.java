@@ -552,7 +552,20 @@ public class AddressesTests {
     void updateDocumentDataWithOneEmptyFieldJsonPatchAddresses() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataWithOneEmptyFieldJsonPatchAddresses("1262964122", SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheDocumentWithOneEmptyFieldJsonPatchAddresses(errorMessage, JSON_PARSE_ERROR.content);
+    }
 
+    @Test
+    @AllureId("34132")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Обновить данные документа с флагами true в addresses")
+    @Description("Проверить, что обновляются данные документа с флагами true в addresses")
+    void updateDocumentDataWithTrueFlagsAddresses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_TRUE_RESPONSE"));
+        Response response = AddressesSteps.updateDocumentDataWithTrueFlagsAddresses("1262964122", SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа с флагами true в addresses",
+                expectedResponse, response);
     }
 }
 
