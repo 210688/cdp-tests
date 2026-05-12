@@ -523,11 +523,24 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
-    @DisplayName("Обновить данные документа со всеми пустыми полями")
-    @Description("Проверить, что обновляются данные документа со всеми пустыми полями")
-    void updateDocumentDataWithAllEmptyFields() {
+    @DisplayName("Обновить данные документа со всеми пустыми полями в addresses")
+    @Description("Проверить, что обновляются данные документа со всеми пустыми полями в addresses")
+    void updateDocumentDataWithAllEmptyFieldsAddresses() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataWithAllEmptyFields("NULL", SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithAllEmptyFields(errorMessage, JSON_PARSE_ERROR.content);
+    }
+
+    @Test
+    @AllureId("34130")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Обновить данные документа с одним пустым полем \"id\" в addresses")
+    @Description("Проверить, что обновляются данные документа с одним пустым полем \"id\" в addresses")
+    void updateDocumentDataWithOneEmptyIdFieldInAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataWithOneEmptyIdFieldInAddresses("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithOneEmptyIdFieldInAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+
     }
 }
 
