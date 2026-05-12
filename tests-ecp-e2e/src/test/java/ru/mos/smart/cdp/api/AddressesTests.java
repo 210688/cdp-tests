@@ -581,5 +581,17 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что обновляются данные документа с флагами -- в addresses",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("34134")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Обновить данные документа c двумя id в addresses")
+    @Description("Проверить, что обновляются данные документа c двумя id в addresses")
+    void updateDocumentDataWithTwoIdsAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataWithTwoIdsAddresses("1262964122", "1262964122", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithTwoIdsAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+    }
 }
 
