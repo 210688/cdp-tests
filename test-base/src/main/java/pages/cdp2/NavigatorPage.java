@@ -78,7 +78,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             sortByLoginButton = headerHoverOf2Column.$("span.ag-icon-menu"),
             sortByTaskButton = headerHoverOf9Column.$("span.ag-icon-menu"),
             sortByProcButton = headerHoverOf2Column.$("span.ag-icon-menu"),
-            sortByIdentifierButton = headerHoverOf1Column.$("span.ag-icon-menu"),
+            sortByIdentifierButton = headerHoverOfIDColumn.parent().$("span.ag-icon-menu"),
             sortByIdBusinessProcessButton = headerHoverOf5Column.$("span.ag-icon-menu"),
             sortByUserLoginButton = headerHoverOf3Column.$("span.ag-icon-menu"),
             sortByTaskDescriptionButton = headerHoverOf5Column.$("span.ag-icon-menu"),
