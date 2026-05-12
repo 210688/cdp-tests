@@ -584,7 +584,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-/*    @Step("Проверить что в отчете остался только элемент с указанным идентификатором")
+    @Step("Проверить что в отчете остался только элемент с указанным идентификатором")
     public NavigatorPage checkThatOnlyTheElementWithTheSpecifiedIDRemainsInTheReport() {
         headerHoverOfIDColumn.shouldBe(visible).hover().click();
         sortByIdentifierButton.click();
@@ -593,14 +593,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         secondElementInFiltrationWindowOfColumn.shouldNotBe(visible);
         emptySpace.click();
         return this;
-    }*/
-
+    }
+/*
     @Step("Проверить что в отчете остался только элемент с указанным идентификатором")
     public NavigatorPage checkThatOnlyTheElementWithTheSpecifiedIDRemainsInTheReport() {
         fieldOfAllElementsInList.shouldHave(text(String.valueOf(NavigatorPageCdp2.THIRD_ELEMENT_ID)));
         fieldOfAllElementsInList.shouldNotHave(text(String.valueOf(NavigatorPageCdp2.SECOND_ELEMENT_ID)));
         return this;
-    }
+    }*/
 
     @Step("Добавление нового параметра")
     public NavigatorPage addNewParameter() {
