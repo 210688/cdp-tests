@@ -67,6 +67,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             refreshOfRootFolderButton = $("button.trvi-refresh"),
             refreshOfRolesAndUsersSectionButton = $("div.left-panel span.trvi-refresh"),
             headerHoverOf1Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("1")),
+            headerHoverOfIDColumn = $("span[title='1']"),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
             headerHoverOf3Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("3")),
             headerHoverOf4Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("4")),
@@ -582,7 +583,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить что в отчете остался только элемент с указанным идентификатором")
     public NavigatorPage checkThatOnlyTheElementWithTheSpecifiedIDRemainsInTheReport() {
-        headerHoverOf1Column.shouldBe(visible).hover().click();
+        headerHoverOfIDColumn.shouldBe(visible).hover().click();
         sortByIdentifierButton.click();
         fieldOfAllElementsInFiltrationWindowOfColumn.shouldBe(visible);
         thirdElementInFiltrationWindowOfColumn.shouldBe(visible);
@@ -691,7 +692,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Выделить ячейку добавленного элемента и нажать кнопку 'Удалить'")
     public NavigatorPage selectCellOfAddedElementAndClickOnDeleteButton() {
+        sleep(1000);
         stackOfAddedElements.first().shouldBe(visible).click();
+        sleep(1000);
         boolean isDisabled;
         try{
             buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(2));
