@@ -1,5 +1,6 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
@@ -25,8 +26,7 @@ import java.io.IOException;
 
 import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_NOT_FOUND;
-import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessageApi.*;
@@ -516,6 +516,18 @@ public class AddressesTests {
                 "1040352711", "1040352711", "5261735");
         ErknmData errorMessage = AddressesSteps.deleteAgainDocumentWithTheAddressType(eventId, SC_NOT_FOUND);
         AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeDownload(errorMessage, DELETE_DOCUMENT_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34129")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Обновить данные документа со всеми пустыми полями")
+    @Description("Проверить, что обновляются данные документа со всеми пустыми полями")
+    void updateDocumentDataWithAllEmptyFields() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataWithAllEmptyFields("NULL", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithAllEmptyFields(errorMessage, JSON_PARSE_ERROR.content);
     }
 }
 

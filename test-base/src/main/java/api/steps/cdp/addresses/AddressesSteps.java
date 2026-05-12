@@ -15,6 +15,7 @@ import models.cdp.unom.UnomDoc;
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.AssertionsForClassTypes;
 
+import java.util.Collections;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
@@ -890,7 +891,31 @@ public class AddressesSteps {
                     .isEqualTo(expectedFileOdopmDatasetIdSend);
         });
     }
+    public static ErknmData updateDocumentDataWithAllEmptyFields(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа со всеми пустыми полями", () -> {
+            String requestMessage = "{}";
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
+    public static void verifyThatTheDocumentDataIsUpdatedWithAllEmptyFields(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
