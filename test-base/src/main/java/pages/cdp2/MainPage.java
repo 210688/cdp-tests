@@ -25,6 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static steps.ConstructorFormSteps.*;
 import static utils.PdfComparison.pdfCompare;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class MainPage extends Cdp2TestBaseForPages {
 
@@ -92,14 +93,14 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить приветственное сообщение после успешной авторизации")
     public MainPage checkVisibleMessageForTestUser() {
-        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь"), ofSeconds(15));
+        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь"), uiTimeout());
         return this;
     }
 
     @Step("Проверить приветственное сообщение после успешной авторизации для нового пользователя")
     public MainPage checkVisibleMessageForNewTestUser() {
-        headerOfWelcomeMessageModalWindow.shouldHave(text(WELCOME_MESSAGE.toString()), ofSeconds(25));
-        textMessageOfWelcomeMessageModalWindow.shouldHave(text(DESCRIPTION_WELCOME_MESSAGE.toString()), ofSeconds(15));
+        headerOfWelcomeMessageModalWindow.shouldHave(text(WELCOME_MESSAGE.toString()), uiTimeout());
+        textMessageOfWelcomeMessageModalWindow.shouldHave(text(DESCRIPTION_WELCOME_MESSAGE.toString()), uiTimeout());
         return this;
     }
 
@@ -119,7 +120,7 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Открыть предпросмотр обучающего файла")
     public MainPage openPreviewOfTrainingFile() {
         previewTrainingFileButton.shouldBe(visible).click();
-        loadingIndicator.shouldNotBe(visible,ofSeconds(20));
+        loadingIndicator.shouldNotBe(visible, uiTimeout());
         expandButton.click();
         sleep(4000);
         assertDoesNotThrow(() -> pdfCompare(pdfViewer,"pdf_training_screenshot"),
@@ -149,13 +150,13 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить приветственное сообщение на главной странице")
     public MainPage checkWelcomeMessageOnMainPage() {
-        welcomeUserMessage.shouldHave(text("Добро пожаловать, Сорокпять"), ofSeconds(15));
+        welcomeUserMessage.shouldHave(text("Добро пожаловать, Сорокпять"), uiTimeout());
         return this;
     }
 
     @Step("Проверить отсутствие приветственного сообщения на главной странице")
     public MainPage checkThatNoVisibleMessageOnMainPage() {
-        welcomeUserMessage.shouldNotHave(text("Добро пожаловать"), ofSeconds(15));
+        welcomeUserMessage.shouldNotHave(text("Добро пожаловать"), uiTimeout());
         return this;
     }
 

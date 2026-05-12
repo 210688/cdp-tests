@@ -56,7 +56,7 @@ public class LoginPage {
     @Step("Проверить доступность страницы авторизации 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkNewAuthorizationPageSudir() {
         try {
-            newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"),ofSeconds(5));
+            newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"),uiTimeout());
         }
         catch (AssertionError e) {
             open("https://sudir-test.mos.ru/blitz/login/methods/password");
@@ -67,7 +67,7 @@ public class LoginPage {
     @Step("Проверить доступность кнопки 'Войти' на странице 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkButtonEnter() {
         try {
-            submitButton.shouldHave(text("Войти"),ofSeconds(5));
+            submitButton.shouldHave(text("Войти"),uiTimeout());
         }
         catch (AssertionError e) {
             open("https://sudir-test.mos.ru/blitz/login/methods/password");
@@ -77,7 +77,7 @@ public class LoginPage {
 
     @Step("Нажать на кнопку 'Войти как госслужащий' на странице авторизации Единой Цифровой платформы 2.0 ")
     public static void loginSudir() {
-        gosSudir.shouldBe(visible, defaultTimeout());
+        gosSudir.shouldBe(visible, uiTimeout());
         gosSudir.click();
     }
 
@@ -89,7 +89,7 @@ public class LoginPage {
 
     @Step("Проверка наличия ссылки 'Порядок регистрации' на странице авторизации")
     public LoginPage checkRegistrationProcedureLink() {
-        registrationProcedureButton.shouldHave(text("Порядок регистрации")).shouldBe(visible);
+        registrationProcedureButton.shouldHave(text("Порядок регистрации"), uiTimeout()).shouldBe(visible);
         return this;
     }
 
