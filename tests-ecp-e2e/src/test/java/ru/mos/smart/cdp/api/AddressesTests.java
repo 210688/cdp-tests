@@ -593,5 +593,17 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataWithTwoIdsAddresses("1262964122", "1262964122", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithTwoIdsAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
     }
+
+    @Test
+    @AllureId("34135")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Обновить данные документа на неподдерживаемый id в addresses")
+    @Description("Проверить, что обновляются данные документа на неподдерживаемый id в addresses")
+    void updateDocumentDataToAnUnsupportedIdAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataToAnUnsupportedIdAddresses("1262964122!", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedToAnUnsupportedIdAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+    }
 }
 
