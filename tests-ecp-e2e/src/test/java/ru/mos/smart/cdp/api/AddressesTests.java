@@ -3,6 +3,7 @@ package ru.mos.smart.cdp.api;
 import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
@@ -604,6 +605,19 @@ public class AddressesTests {
     void updateDocumentDataToAnUnsupportedIdAddresses() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataToAnUnsupportedIdAddresses("1262964122!", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheDocumentDataIsUpdatedToAnUnsupportedIdAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2623")
+    @AllureId("34136")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Обновить данные документа с недостающими правами в addresses")
+    @Description("Проверить, что обновляются данные документа с недостающими правами в addresses")
+    void updateDocumentDataWithMissingRightsAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataWithMissingRightsAddresses("1262964122", SC_FORBIDDEN);
     }
 }
 
