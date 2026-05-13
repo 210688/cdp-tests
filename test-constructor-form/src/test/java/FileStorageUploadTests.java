@@ -321,7 +321,6 @@ public class FileStorageUploadTests {
     @DisplayName("Вернуть 404 для несуществующего файла")
     @Description("Проверить, что сервис возвращает 404 Not Found при запросе несуществующего файла")
     void getFileWithUnknownIdShouldReturnNotFound() {
-
         String fileId = UUID.randomUUID().toString();
 
         Response response = getFileFromStorage(fileId);
@@ -447,7 +446,7 @@ public class FileStorageUploadTests {
     }
 
     @Test
-    @Component("Загрузка файла")
+    @Component("Загрузка файлов")
     @AllureId("34146")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -471,7 +470,7 @@ public class FileStorageUploadTests {
     }
 
     @Test
-    @Component("Загрузка файла")
+    @Component("Загрузка файлов")
     @AllureId("34144")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
