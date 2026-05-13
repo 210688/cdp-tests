@@ -541,5 +541,17 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.createDocumentWithInvalidFieldTypeDocument(SC_BAD_REQUEST);
         AddressesSteps.verifyThatDocumentIsCreatedWithInvalidFieldTypeDocument(errorMessage, INVALID_TYPE_IN_DOCUMENT_STRING.content);
     }
+
+    @Test
+    @AllureId("34150")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Создать документ с недостающими правами")
+    @Description("Проверить, что создаётся документ с недостающими правами")
+    void createDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.createDocumentWithMissingRights(SC_FORBIDDEN);
+        AddressesSteps.verifyThatDocumentIsCreatedWithMissingRights(errorMessage, DOCUMENT_CREATION_ACCESS_DENIED.content);
+    }
 }
 
