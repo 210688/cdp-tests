@@ -2251,6 +2251,7 @@ public class AccessTests {
     void getDescriptionOfTheDocumentTypeRequestWithMissingRights() {
         ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithMissingRights
                 ("REQUEST", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithMissingRights(errorMessage, CURRENT_USER_DOES_NOT_HAVE_RECEIPT_ACCESS.content);
     }
 
     @Test
