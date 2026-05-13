@@ -602,7 +602,19 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ по идентификаторам с недостающими правами")
     void getDocumentByIdsWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithMissingRights(SC_FORBIDDEN);
+    }
 
+    @Test
+    @AllureId("34155")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ по идентификаторам c методом get")
+    @Description("Проверить, что получаем документ по идентификаторам c методом get")
+    void getDocumentByIdsWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeAreReceivingDocumentByIdentifiersWithTheGetMethod(errorMessage, DOCUMENT_NOT_FOUND_ADDRESSES.content);
     }
 }
 

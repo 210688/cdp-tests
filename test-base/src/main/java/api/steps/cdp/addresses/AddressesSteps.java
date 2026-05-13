@@ -1070,6 +1070,32 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+
+    public static ErknmData getDocumentByIdsWithTheGetMethod(int httpStatusCode) {
+        return step("Получить документ по идентификаторам c методом get", () -> {
+            String url = String.format("%s/", ADDRESSES_FIND_BY_GLOBAL_IDS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_FIND_BY_GLOBAL_IDS_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingDocumentByIdentifiersWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ по идентификаторам c методом get" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
