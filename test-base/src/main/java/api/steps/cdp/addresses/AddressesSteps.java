@@ -15,6 +15,7 @@ import models.cdp.unom.UnomDoc;
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.AssertionsForClassTypes;
 
+import java.util.Collections;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
@@ -915,6 +916,36 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData createDocumentWithInvalidFieldTypeDocument(int httpStatusCode) {
+        return step("Создать документ c неправильным типом поля \"document\"", () -> {
+            String url = String.format("%s/", ADDRESSES_ADDRESS_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_ERROR_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void verifyThatDocumentIsCreatedWithInvalidFieldTypeDocument(ErknmData errorMessage,
+            String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ с неправильным типом поля \"document\": " + expectedErrorUserMessage, () -> {
+            String fullMessage = errorMessage.getMessage(); // Полное сообщение исключения
+            // Удаляем динамическую часть: " at [Source: ...]" и всё после
+            String cleanedMessage = fullMessage.replaceAll("\\s+at \\[Source:.*$", "").trim();
+            // Нормализуем пробелы (убираем множественные пробелы и переводы строк)
+            String actualMessage = cleanedMessage.replaceAll("\\s+", " ").trim();
+            String expectedMessage = expectedErrorUserMessage.trim();
+            assertThat(actualMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedMessage, actualMessage)
+                    .isEqualTo(expectedMessage);
+        });
+    }
+
 }
 
 

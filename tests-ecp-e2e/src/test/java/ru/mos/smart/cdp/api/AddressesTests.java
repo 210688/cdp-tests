@@ -529,5 +529,17 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.createDocumentWithOneEmptyDocumentField(SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatDocumentIsCreatedWithOneEmptyDocumentField(errorMessage, CREATING_DOCUMENT_INTERNAL_SERVER_ERROR.content);
     }
+
+    @Test
+    @AllureId("34149")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Создать документ c неправильным типом поля \"document\"")
+    @Description("Проверить, что создаётся документ c неправильным типом поля \"document\"")
+    void createDocumentWithInvalidFieldTypeDocument() {
+        ErknmData errorMessage = AddressesSteps.createDocumentWithInvalidFieldTypeDocument(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatDocumentIsCreatedWithInvalidFieldTypeDocument(errorMessage, INVALID_TYPE_IN_DOCUMENT_STRING.content);
+    }
 }
 
