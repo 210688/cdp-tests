@@ -1056,7 +1056,20 @@ public class AddressesSteps {
                     .isEqualTo(expectedMessage);
         });
     }
-
+    public static ErknmData getDocumentByIdsWithMissingRights(int httpStatusCode) {
+        return step("Получить документ по идентификаторам с недостающими правами", () -> {
+            String url = String.format("%s/", ADDRESSES_FIND_BY_GLOBAL_IDS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_FIND_BY_GLOBAL_IDS_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 

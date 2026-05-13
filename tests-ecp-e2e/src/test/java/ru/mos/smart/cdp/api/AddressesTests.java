@@ -3,6 +3,7 @@ package ru.mos.smart.cdp.api;
 import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
@@ -588,6 +589,20 @@ public class AddressesTests {
     void getDocumentByIdsWithInvalidFieldTypeGlobalIds() {
         ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithInvalidFieldTypeGlobalIds(SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeAreReceivingDocumentByIdentifiersWithInvalidFieldTypeGlobalIds(errorMessage, DOCUMENT_NULL_ADDRESSES.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2627")
+    @AllureId("34154")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документ по идентификаторам с недостающими правами")
+    @Description("Проверить, что получаем документ по идентификаторам с недостающими правами")
+    void getDocumentByIdsWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithMissingRights(SC_FORBIDDEN);
+
     }
 }
 
