@@ -3593,7 +3593,6 @@ public class AccessSteps {
             Response response = givenAuthUser()
                     .get(ACCESS_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
