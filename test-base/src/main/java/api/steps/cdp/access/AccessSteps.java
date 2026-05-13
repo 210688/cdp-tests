@@ -3552,7 +3552,6 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
-
     public static Response getDescriptionsOfAllDocumentTypesWithMissingPermissions(int httpStatusCode) {
         return step("Получить описания всех типов документов с недостающими правами", () -> {
             Response response = givenAuthUser()
@@ -3587,7 +3586,6 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
-
     public static void verifyThatWeReceiveDescriptionsOfAllDocumentTypesWithThePostMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POS" + expectedErrorUserMessage, () -> {
@@ -3624,7 +3622,6 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
-
     public static void verifyThatWeReceiveRequestDocumentTypeDescriptionFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем описание типа документа \"REQUEST\" из спецсимволов" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -3708,7 +3705,6 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
-
     public static void verifyThatWeAreReceivingAccessRightsForRequestToAnUnsupportedId
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем права доступа по заявке на неподдерживаемый id" + expectedErrorUserMessage, () -> {
@@ -3861,7 +3857,6 @@ public class AccessSteps {
             return response;
         });
     }
-
     public static ErknmData sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithOneEmptyDocumentIdField(String documentId, int httpStatusCode) {
         return step("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа с одним пустым полем \"documentId\"", () -> {
             Response response = givenServiceUser()

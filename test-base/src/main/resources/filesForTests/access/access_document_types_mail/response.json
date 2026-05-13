@@ -1,0 +1,8 @@
+{
+  "code": "MAIL",
+  "name": "Сообщение",
+  "typeClass": "ru.reinform.cdp.mail.model.MailDocument",
+  "rootNodeClass": "org.cdp.mail.Mail",
+  "schemaName": "mail",
+  "virtual": false
+}
