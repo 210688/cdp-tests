@@ -1026,6 +1026,37 @@ public class AddressesSteps {
                     .isEqualTo(expectedMessage);
         });
     }
+
+    public static ErknmData getDocumentByIdsWithInvalidFieldTypeGlobalIds(int httpStatusCode) {
+        return step("Получить документ по идентификаторам c неправильным типом поля \"globalIds\"", () -> {
+            String url = String.format("%s/", ADDRESSES_FIND_BY_GLOBAL_IDS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_FIND_BY_GLOBAL_IDS_ERROR_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingDocumentByIdentifiersWithInvalidFieldTypeGlobalIds(ErknmData errorMessage,
+                                                                                               String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ по идентификаторам c неправильным типом поля \"globalIds\": " + expectedErrorUserMessage, () -> {
+            String fullMessage = errorMessage.getMessage(); // Полное сообщение исключения
+            // Удаляем динамическую часть: " at [Source: ...]" и всё после
+            String cleanedMessage = fullMessage.replaceAll("\\s+at \\[Source:.*$", "").trim();
+            // Нормализуем пробелы (убираем множественные пробелы и переводы строк)
+            String actualMessage = cleanedMessage.replaceAll("\\s+", " ").trim();
+            String expectedMessage = expectedErrorUserMessage.trim();
+            assertThat(actualMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedMessage, actualMessage)
+                    .isEqualTo(expectedMessage);
+        });
+    }
+
 }
 
 

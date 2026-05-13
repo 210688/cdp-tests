@@ -405,6 +405,7 @@ public class DocumentValueProvider {
         stageValues.put("ORGPROFILE_CRUD_FETCH_ID", "0246aa85-966c-4c5a-b8f1-aaed1b3175aa");
         stageValues.put("ORGPROFILE_CRUD_FETCH_ID_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_id/stage/response.json");
         stageValues.put("ADDRESSES_FIND_BY_GLOBAL_IDS_REQUEST", "filesForTests/addresses/addresses_find_by_global_ids/request/request.json");
+        stageValues.put("ADDRESSES_FIND_BY_GLOBAL_IDS_ERROR_REQUEST", "filesForTests/addresses/addresses_find_by_global_ids/request/error_ids/request.json");
         stageValues.put("ADDRESSES_FIND_BY_GLOBAL_IDS_RESPONSE", "filesForTests/addresses/addresses_find_by_global_ids/response/response.json");
         stageValues.put("ADDRESSES_BUILDING_FETCH_BY_UNOM_RESPONSE", "filesForTests/addresses/addresses_building_unom/response.json");
         stageValues.put("ADDRESSES_BUILDING_FIND_BY_UNOM_REQUEST", "filesForTests/addresses/addresses_find_by_unom/request/request.json");
@@ -1206,6 +1207,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_USERS_ALL_RESPONSE", "filesForTests/mdm/mdm_users_all/preprod/response.json");
         preProdValues.put("MDM_USERS_ALL_SNILS", "112-233-445 95");
         preProdValues.put("ADDRESSES_ADDRESS_CREATE_ERROR_REQUEST", "filesForTests/addresses/addresses_address_create/error_request/request.json");
+        preProdValues.put("ADDRESSES_FIND_BY_GLOBAL_IDS_ERROR_REQUEST", "filesForTests/addresses/addresses_find_by_global_ids/request/error_ids/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1740,6 +1742,7 @@ public class DocumentValueProvider {
         prodValues.put("MDM_USERS_ALL_RESPONSE", "filesForTests/mdm/mdm_users_all/prod/response.json");
         prodValues.put("MDM_USERS_ALL_SNILS", "00000075637");
         prodValues.put("ADDRESSES_ADDRESS_CREATE_ERROR_REQUEST", "filesForTests/addresses/addresses_address_create/error_request/request.json");
+        prodValues.put("ADDRESSES_FIND_BY_GLOBAL_IDS_ERROR_REQUEST", "filesForTests/addresses/addresses_find_by_global_ids/request/error_ids/request.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

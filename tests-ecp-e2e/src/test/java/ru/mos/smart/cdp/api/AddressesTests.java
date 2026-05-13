@@ -577,5 +577,17 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithOneEmptyQlobalIdsField(SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeAreReceivingDocumentByIdentifiersWithOneEmptyGlobalIdsField(errorMessage, DOCUMENT_NULL_ADDRESSES.content);
     }
+
+    @Test
+    @AllureId("34153")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Получить документ по идентификаторам c неправильным типом поля \"globalIds\"")
+    @Description("Проверить, что получаем документ по идентификаторам c неправильным типом поля \"globalIds\"")
+    void getDocumentByIdsWithInvalidFieldTypeGlobalIds() {
+        ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithInvalidFieldTypeGlobalIds(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreReceivingDocumentByIdentifiersWithInvalidFieldTypeGlobalIds(errorMessage, DOCUMENT_NULL_ADDRESSES.content);
+    }
 }
 
