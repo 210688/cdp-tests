@@ -1859,7 +1859,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" со всеми пустыми полями")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty
-                ("NULL","NULL", "NULL", SC_BAD_REQUEST);
+                ("NULL", "NULL", "NULL", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty(errorMessage, FOR_INPUT_STRING_NULL.content);
     }
 
@@ -1873,7 +1873,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode
-                ("NULL",  "0", "16", SC_NOT_FOUND);
+                ("NULL", "0", "16", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, PAGE_BY_PAGE_RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
     }
 
@@ -1887,7 +1887,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageNum\"")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum
-                ("REQUEST",  "NULL", "16", SC_BAD_REQUEST);
+                ("REQUEST", "NULL", "16", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum(errorMessage, FOR_INPUT_STRING_NULL.content);
     }
 
@@ -1901,7 +1901,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageSize\"")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize
-                ("REQUEST",  "0", "NULL", SC_BAD_REQUEST);
+                ("REQUEST", "0", "NULL", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize(errorMessage, FOR_INPUT_STRING_NULL.content);
     }
 
@@ -1915,7 +1915,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" из спецсимволов")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeFromSpecialCharacters() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeFromSpecialCharacters
-                ("!",  "0", "16", SC_BAD_REQUEST);
+                ("!", "0", "16", SC_BAD_REQUEST);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeFromSpecialCharacters(errorMessage, PAGE_BY_PAGE_RETRIEVAL_OF_DOCUMENTS_OF_GIVEN_TYPE.content);
     }
 
@@ -1930,7 +1930,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с недостающими правами")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithMissingRights() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithMissingRights
-                ("REQUEST",  "0", "16", SC_FORBIDDEN);
+                ("REQUEST", "0", "16", SC_FORBIDDEN);
     }
 
     @Test
@@ -1943,7 +1943,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" на неподдерживаемый документ")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeToAnUnsupportedDocument() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeToAnUnsupportedDocument
-                ("REQ",  "0", "16", SC_NOT_FOUND);
+                ("REQ", "0", "16", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeToAnUnsupportedDocument(errorMessage, PAGE_BY_PAGE_DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY.content);
     }
 
@@ -1957,7 +1957,7 @@ public class AccessTests {
     @Description("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POST")
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod
-                ("REQUEST",  "0", "16", SC_INTERNAL_SERVER_ERROR);
+                ("REQUEST", "0", "16", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
 
@@ -2211,6 +2211,63 @@ public class AccessTests {
         ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
                 ("NULL", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("34053")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" из спецсимволов")
+    @Description("Проверить, что получаем описание типа документа \"REQUEST\" из спецсимволов")
+    void getDescriptionOfTheDocumentTypeRequestFromSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionFromSpecialCharacters(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST_SHORT_CODE.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2565")
+    @AllureId("34054")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" с недостающими правами")
+    @Description("Проверить, что получаем описание типа документа \"REQUEST\" с недостающими правами")
+    void getDescriptionOfTheDocumentTypeRequestWithMissingRights() {
+        ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithMissingRights
+                ("REQUEST", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34055")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"REQUEST\" с методом POST")
+    @Description("Проверить, что получаем описание типа документа \"REQUEST\" с методом POST")
+    void getDescriptionOfTheDocumentTypeRequestWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithThePostMethod
+                ("REQUEST", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34056")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"MAIL\"")
+    @Description("Проверить, что получаем описание типа документа \"MAIL\"")
+    void getDescriptionOfTheDocumentTypeMail() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_DOCUMENT_TYPES_MAIL_RESPONSE"));
+        Response response = AccessSteps.getDescriptionOfTheDocumentTypeMail("MAIL", SC_OK);
+        checkJsonEquality("Проверить, что получаем описание типа документа \"MAIL\"",
+                expectedResponse, response);
     }
 }
 
