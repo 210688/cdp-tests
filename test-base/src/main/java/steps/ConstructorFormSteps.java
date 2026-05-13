@@ -357,7 +357,6 @@ public class ConstructorFormSteps {
                 givenAs()
                         .get(GET_FILES_STORAGE_ENDPOINT.getUrlWithParams(fileId))
                         .then()
-                        .log().all()
                         .extract()
                         .response()
         );
