@@ -553,5 +553,29 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.createDocumentWithMissingRights(SC_FORBIDDEN);
         AddressesSteps.verifyThatDocumentIsCreatedWithMissingRights(errorMessage, DOCUMENT_CREATION_ACCESS_DENIED.content);
     }
+
+    @Test
+    @AllureId("34151")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Создать документ c методом get")
+    @Description("Проверить, что создаётся документ c методом get")
+    void createDocumentWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.createDocumentWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatDocumentIsCreatedWithTheGetMethod(errorMessage, DOCUMENT_NOT_FOUND_ADDRESSES.content);
+    }
+
+    @Test
+    @AllureId("34152")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Получить документ по идентификаторам с одним пустым полем \"globalIds\"")
+    @Description("Проверить, что получаем документ по идентификаторам с одним пустым полем \"globalIds\"")
+    void getDocumentByIdsWithOneEmptyQlobalIdsField() {
+        ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithOneEmptyQlobalIdsField(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreReceivingDocumentByIdentifiersWithOneEmptyGlobalIdsField(errorMessage, DOCUMENT_NULL_ADDRESSES.content);
+    }
 }
 

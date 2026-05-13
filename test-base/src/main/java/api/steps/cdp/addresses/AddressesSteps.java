@@ -971,6 +971,61 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData createDocumentWithTheGetMethod(int httpStatusCode) {
+        return step("Создать документ c методом get", () -> {
+            String url = String.format("%s/", ADDRESSES_ADDRESS_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void verifyThatDocumentIsCreatedWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ c методом get" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentByIdsWithOneEmptyQlobalIdsField(int httpStatusCode) {
+        return step("Получить документ по идентификаторам с одним пустым полем \"globalIds\"", () -> {
+            String url = String.format("%s/", ADDRESSES_FIND_BY_GLOBAL_IDS.getUrl());
+            String requestBody = "{}";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void verifyThatWeAreReceivingDocumentByIdentifiersWithOneEmptyGlobalIdsField(ErknmData errorMessage,
+                                                                               String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ по идентификаторам с одним пустым полем \"globalIds\": " + expectedErrorUserMessage, () -> {
+            String fullMessage = errorMessage.getMessage(); // Полное сообщение исключения
+            // Удаляем динамическую часть: " at [Source: ...]" и всё после
+            String cleanedMessage = fullMessage.replaceAll("\\s+at \\[Source:.*$", "").trim();
+            // Нормализуем пробелы (убираем множественные пробелы и переводы строк)
+            String actualMessage = cleanedMessage.replaceAll("\\s+", " ").trim();
+            String expectedMessage = expectedErrorUserMessage.trim();
+            assertThat(actualMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedMessage, actualMessage)
+                    .isEqualTo(expectedMessage);
+        });
+    }
 }
 
 
