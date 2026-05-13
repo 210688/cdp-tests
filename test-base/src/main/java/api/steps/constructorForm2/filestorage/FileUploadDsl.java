@@ -3,6 +3,7 @@ package api.steps.constructorForm2.filestorage;
 import api.model.response.file.ErrorResponse;
 import helpers.constructorForm.UploadHttpClient;
 import io.qameta.allure.Step;
+import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
 
 import java.nio.file.Path;
@@ -40,13 +41,8 @@ public class FileUploadDsl {
 
     @Step("Загрузка файла в хранилище")
     public FileUploadResult execute() {
-
-        FileStorageRequest request = buildRequest();
-
-        String url = FileStorageUrlResolver.resolve(request);
-
         return UploadHttpClient.upload(
-                url,
+                resolveUrl(),
                 file,
                 expectedStatus,
                 FileUploadResult.class
@@ -55,25 +51,48 @@ public class FileUploadDsl {
 
     @Step("Загрузка файла с ожиданием ошибки")
     public ErrorResponse executeExpectError() {
-
-        FileStorageRequest request = buildRequest();
-
-        String url = FileStorageUrlResolver.resolve(request);
-
-        var response = UploadHttpClient.uploadWithoutFile(
-                url,
+        Response response = UploadHttpClient.upload(
+                resolveUrl(),
+                file,
                 expectedStatus
         );
 
         return response.as(ErrorResponse.class);
     }
 
+    @Step("Загрузка без файла с ожиданием ошибки")
+    public ErrorResponse executeExpectErrorWithoutFile() {
+        Response response = UploadHttpClient.uploadWithoutFile(
+                resolveUrl(),
+                expectedStatus
+        );
+
+        return response.as(ErrorResponse.class);
+    }
+
+    @Step("Загрузка файла с ожиданием ошибки и возвратом raw response")
+    public Response executeExpectErrorResponse() {
+        return UploadHttpClient.upload(
+                resolveUrl(),
+                file,
+                expectedStatus
+        );
+    }
+
+    private String resolveUrl() {
+        return FileStorageUrlResolver.resolve(buildRequest());
+    }
+
     private FileStorageRequest buildRequest() {
+        String fileName = file != null
+                ? file.getFileName().toString()
+                : null;
+
         return new FileStorageRequest(
                 storageType,
                 fileId,
                 file,
-                file != null ? file.getFileName().toString() : null
+                fileName
         );
     }
 }

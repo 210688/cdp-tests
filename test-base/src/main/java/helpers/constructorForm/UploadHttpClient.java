@@ -53,4 +53,25 @@ public class UploadHttpClient {
 
         return response;
     }
+
+    public static Response upload(
+            String url,
+            Path file,
+            int expectedStatusCode
+    ) {
+
+        String mimeType = resolve(file);
+
+        Response response = givenAs()
+                .contentType(MULTIPART)
+                .multiPart("formFile", file.toFile(), mimeType)
+                .post(url)
+                .then()
+                .extract()
+                .response();
+
+        checkStatusCode(response.statusCode(), expectedStatusCode);
+
+        return response;
+    }
 }

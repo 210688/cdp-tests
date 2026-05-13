@@ -1,5 +1,6 @@
 package data.endpoints;
 
+import groovyjarjarantlr4.v4.runtime.misc.Nullable;
 import helpers.EnvironmentHelper;
 import helpers.EnvironmentHelper.Environment;
 import lombok.Getter;
@@ -219,8 +220,8 @@ public enum ConstructorFormEndpoint {
             STAGE, "stage/values/%s",
             PREPROD, "preprod/values/%s",
             PROD, "prod/values/%s",
-            PREPRODCDPV2, "filestorage/api/File/%s/",
-            PRODCDPV2, "filestorage/api/File/%s/"
+            PREPRODCDPV2, "filestorage/api/File/%s",
+            PRODCDPV2, "filestorage/api/File/%s"
     )),
 
     GET_ELEMENT_DICTIONARY(Map.of(
@@ -506,12 +507,67 @@ public enum ConstructorFormEndpoint {
                     PROD, "app/cdpmain/navigator/#/home",
                     PREPRODCDPV2, "subjects/api/RoleMappings/DeleteRolesFromUser?userId=%s",
                     PRODCDPV2, "subjects/api/RoleMappings/DeleteRolesFromUser?userId=%s"
-            ));
+            )),
+
+    ADD_FILE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/AddFile/%s/%s",
+                    PRODCDPV2, "filestorage/api/File/AddFile/%s/%s"
+            ),
+            "Добавление файла."
+    ),
+
+    ADD_FILE_WITH_ID_NEW(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/AddFileWithId/%s/%s/%s",
+                    PRODCDPV2, "filestorage/api/File/AddFileWithId/%s/%s/%s"
+            ),
+            "Добавление файла с заданием его идентификатора явно снаружи."
+    ),
+
+    ADD_FILE_WITH_DEFAULT_STORAGE_TYPE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/AddFileWithDefaultStorageType/%s",
+                    PRODCDPV2, "filestorage/api/File/AddFileWithDefaultStorageType/%s"
+            ),
+            "Добавление файла с дефолтным типом файлового хранилища."
+    ),
+
+    ADD_FILE_WITH_ID_WITH_DEFAULT_STORAGE_TYPE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/AddFileWithIdWithDefaultStorageType/%s/%s",
+                    PRODCDPV2, "filestorage/api/File/AddFileWithIdWithDefaultStorageType/%s/%s"
+            ),
+            "Добавление файла с заданием его идентификатора явно снаружи с дефолтным типом файлового хранилища."
+    );
 
     private final Map<Environment, String> urlsByEnv;
+    private final String description;
 
     ConstructorFormEndpoint(Map<Environment, String> urlsByEnv) {
+        this(urlsByEnv, null);
+    }
+
+    ConstructorFormEndpoint(Map<Environment, String> urlsByEnv, String description) {
         this.urlsByEnv = urlsByEnv;
+        this.description = description;
+    }
+
+    @Nullable
+    public String getDescription() {
+        return description;
     }
 
     /**

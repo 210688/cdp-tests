@@ -34,8 +34,12 @@ public class FilestorageErrorAssertions {
         softly.assertAll();
     }
 
-    @Step("Проверить ошибку невалидного UUID")
-    public static void assertInvalidUuidError(ErrorResponse response, String field, String expectedMessage) {
+    @Step("Проверить сообщение ошибки поля {field}")
+    public static void assertInvalidUuidError(
+            ErrorResponse response,
+            String field,
+            String expectedMessage
+    ) {
 
         SoftAssertions softly = new SoftAssertions();
 

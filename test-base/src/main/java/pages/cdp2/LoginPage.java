@@ -2,14 +2,15 @@ package pages.cdp2;
 
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
+import utils.TextUtils;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrl;
 import static config.ConfigHelper.getWebUrlCdpV2;
 import static io.qameta.allure.Allure.step;
 import static java.time.Duration.ofSeconds;
+import static utils.TextUtils.normalize;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class LoginPage {
@@ -33,7 +34,7 @@ public class LoginPage {
     @Step("Открыть страницу авторизации Войти как госслужащий")
     public LoginPage openAutorizationPageWithGosSudirCdp2() {
         String url = getWebUrlCdpV2();
-        open(getWebUrlCdpV2());
+        open(url);
         return this;
     }
 
@@ -84,7 +85,16 @@ public class LoginPage {
 
     @Step("Проверка наличия ссылки 'Порядок регистрации' на странице авторизации")
     public LoginPage checkRegistrationProcedureButton() {
-        registrationProcedureButton.shouldHave(text("Порядок регистрации")).shouldBe(visible);
+
+        String actual = normalize(
+                registrationProcedureButton
+                        .shouldBe(visible)
+                        .getText()
+        );
+
+        assert actual.equals("Порядок регистрации")
+                : "Expected: Порядок регистрации, but was: [" + actual + "]";
+
         return this;
     }
 

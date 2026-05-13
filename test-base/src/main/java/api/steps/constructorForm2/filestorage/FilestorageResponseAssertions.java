@@ -58,4 +58,37 @@ public class FilestorageResponseAssertions {
     public void assertAll() {
         softly.assertAll();
     }
+
+    @Step("Проверить content-type: {expectedContentType}")
+    public FilestorageResponseAssertions hasContentType(String expectedContentType) {
+        softly.assertThat(response.contentType())
+                .contains(expectedContentType);
+
+        return this;
+    }
+
+    @Step("Проверить имя файла в content-disposition: {expectedFileName}")
+    public FilestorageResponseAssertions hasContentDispositionFileName(String expectedFileName) {
+        softly.assertThat(response.header("content-disposition"))
+                .contains("attachment")
+                .contains("filename=" + expectedFileName);
+
+        return this;
+    }
+
+    @Step("Проверить содержимое файла")
+    public FilestorageResponseAssertions hasBody(String expectedBody) {
+        softly.assertThat(response.asString())
+                .isEqualTo(expectedBody);
+
+        return this;
+    }
+
+    @Step("Проверить status code: {expectedStatusCode}")
+    public FilestorageResponseAssertions hasStatusCode(int expectedStatusCode) {
+        softly.assertThat(response.statusCode())
+                .isEqualTo(expectedStatusCode);
+
+        return this;
+    }
 }
