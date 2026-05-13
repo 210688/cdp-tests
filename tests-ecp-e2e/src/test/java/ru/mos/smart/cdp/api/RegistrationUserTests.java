@@ -13,10 +13,10 @@ import org.junit.jupiter.api.Test;
 import static api.steps.cdp.userProfile.UserProfileSteps.checkRegisterWithRequiredField;
 import static api.steps.cdp.userProfile.UserProfileSteps.errorMessageCreateUser;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
-import static utils.DataUtils.*;
+import static utils.DataUtils.generateRandomEmailAddressEn;
+import static utils.DataUtils.generateRuPhoneNumber;
 import static utils.ErrorMessageApi.*;
 import static utils.RandomSnils.generateRandomSnils;
-
 
 @Epic("OASI")
 @Feature("CDP")
@@ -35,8 +35,8 @@ public class RegistrationUserTests {
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ldap"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Регистрация пользователя без обязательного поля \"ФИО\"")
     @Description("Проверить отображение сообщения \"Не указано ФИО пользователя\"")
-    void checkRegisterWithRequiredFieldFio() {
-        UserAttributes registrationAttributes = new UserAttributes()
+    void shouldFailWhenFioIsMissing() {
+        UserAttributes attributes = new UserAttributes()
                 .setUid(login)
                 .setCn(displayName)
                 .setSn(displayName)
@@ -46,7 +46,7 @@ public class RegistrationUserTests {
                 .setMail(generateRandomEmailAddressEn())
                 .setTelephoneNumber(generateRuPhoneNumber())
                 .setOrgDn(organization);
-        MessageErrorUserRegistration fioList = errorMessageCreateUser(registrationAttributes, SC_BAD_REQUEST);
+        MessageErrorUserRegistration fioList = errorMessageCreateUser(attributes, SC_BAD_REQUEST);
         checkRegisterWithRequiredField(fioList, CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_FIO.content);
     }
 
