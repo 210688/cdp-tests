@@ -890,7 +890,31 @@ public class AddressesSteps {
                     .isEqualTo(expectedFileOdopmDatasetIdSend);
         });
     }
+    public static ErknmData createDocumentWithOneEmptyDocumentField(int httpStatusCode) {
+        return step("Создать документ с одним пустым полем \"document\"", () -> {
+            String url = String.format("%s/", ADDRESSES_ADDRESS_CREATE.getUrl());
+            String requestBody = "{}";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
+    public static void verifyThatDocumentIsCreatedWithOneEmptyDocumentField(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ с одним пустым полем \"document\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
