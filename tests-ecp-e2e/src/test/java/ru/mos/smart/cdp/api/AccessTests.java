@@ -2229,7 +2229,7 @@ public class AccessTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2565")
-    @AllureId("34054")
+    @AllureId("34058")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2282,7 +2282,7 @@ public class AccessTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2573")
-    @AllureId("34058")
+    @AllureId("34066")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2347,11 +2347,11 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("34070")
+    @AllureId("34055")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("defect")})
+            @Tag("platform")})
     @DisplayName("Получить описание типа документа \"REQUEST\" с методом POST")
     @Description("Проверить, что получаем описание типа документа \"REQUEST\" с методом POST")
     void getDescriptionOfTheDocumentTypeRequestWithThePostMethod() {
@@ -2361,7 +2361,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("34056")
+    @AllureId("34070")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2413,11 +2413,128 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("34066")
+    @AllureId("34080")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа на неподдерживаемую роль")
+    @Description("Проверить, что получаем списки ролей для предоставления прав доступа на неподдерживаемую роль")
+    void getListsOfRolesToGrantAccessRightsToAnUnsupportedRole() {
+        Response response = AccessSteps.getListsOfRolesToGrantAccessRightsToAnUnsupportedRole("^", SC_BAD_REQUEST);
+        verifyThatWeReceiveListsOfRolesForGrantingAccessRightsToAnUnsupportedRole(response);
+    }
+
+    @Test
+    @AllureId("34081")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки ролей для предоставления прав доступа с методом POST")
+    @Description("Проверить, что получаем списки ролей для предоставления прав доступа с методом POST")
+    void getListsOfRolesToGrantAccessRightsWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getListsOfRolesToGrantAccessRightsWithThePostMethod("Район", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34082")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
+    @DisplayName("Получить списки пользователей для предоставления прав доступа c полным ФИО")
+    @Description("Проверить, что получаем списки пользователей для предоставления прав доступа c полным ФИО")
+    void obtainListsOfUsersToGrantAccessRightsWithFullNames() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSES"));
+        Response response = AccessSteps.obtainListsOfUsersToGrantAccessRightsWithFullNames(getDocumentValue("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_FIO"), SC_OK);
+        checkJsonEquality("Проверить, что получаем списки пользователей для предоставления прав доступа c полным ФИО",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34083")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки пользователей для предоставления прав доступа с несколькими ФИО")
+    @Description("Проверить, что получаем списки пользователей для предоставления прав доступа с несколькими ФИО")
+    void obtainListsOfUsersToGrantAccessRightsWithSeveralNames() {
+        RolesListItem[] document = AccessSteps.obtainListsOfUsersToGrantAccessRightsWithSeveralNames("Тестовый", "Тестовый", SC_OK);
+        verifyThatWeReceiveListsOfUsersForGrantingAccessRightsWithMultipleNames(document);
+    }
+
+    @Test
+    @AllureId("34084")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки пользователей для предоставления прав доступа с одним пустым полем \"fio\"")
+    @Description("Проверить, что получаем списки пользователей для предоставления прав доступа с одним пустым полем \"fio\"")
+    void obtainListsOfUsersToGrantAccessRightsWithOneEmptyFieldFio() {
+        RolesListItem[] document = AccessSteps.obtainListsOfUsersToGrantAccessRightsWithOneEmptyFieldFio("NULL", SC_OK);
+        verifyThatWeReceiveListsOfUsersForGrantingAccessRightsWithOneEmptyFieldFio(document);
+    }
+
+    @Test
+    @AllureId("34085")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки пользователей для предоставления прав доступа из спецсимволов")
+    @Description("Проверить, что получаем списки пользователей для предоставления прав доступа из спецсимволов")
+    void obtainListsOfUsersToGrantAccessRightsFromSpecialCharacters() {
+        Response response = AccessSteps.obtainListsOfUsersToGrantAccessRightsFromSpecialCharacters("%", SC_INTERNAL_SERVER_ERROR);
+        verifyThatWeReceiveListsOfUsersForGrantingAccessRightsFromSpecialCharacters(response);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2581")
+    @AllureId("34086")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить списки пользователей для предоставления прав доступа с недостающими правами")
+    @Description("Проверить, что получаем списки пользователей для предоставления прав доступа с недостающими правами")
+    void obtainListsOfUsersToGrantAccessRightsWithMissingRights() {
+        Response response = AccessSteps.obtainListsOfUsersToGrantAccessRightsWithMissingRights("Тестовый", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34087")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки пользователей для предоставления прав доступа на неподдерживаемую ФИО")
+    @Description("Проверить, что получаем списки пользователей для предоставления прав доступа на неподдерживаемую ФИО")
+    void obtainListsOfUsersToGrantAccessRightsToAnUnsupportedFullName() {
+        Response response = AccessSteps.obtainListsOfUsersToGrantAccessRightsToAnUnsupportedFullName("^", SC_BAD_REQUEST);
+        verifyThatWeReceiveListsOfRolesForGrantingAccessRightsToAnUnsupportedFullName(response);
+    }
+
+    @Test
+    @AllureId("34088")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Получить списки пользователей для предоставления прав доступа с методом POST")
+    @Description("Проверить, что получаем списки пользователей для предоставления прав доступа с методом POST")
+    void obtainListsOfUsersToGrantAccessRightsWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.obtainListsOfUsersToGrantAccessRightsWithThePostMethod("Тестовый", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithThePostMethods(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34056")
+    @Owner("Gordienko")
+    @Layer("api")
     @DisplayName("Получить описание типа документа \"MAIL\"")
     @Description("Проверить, что получаем описание типа документа \"MAIL\"")
     void getDescriptionOfTheDocumentTypeMail() throws IOException {
