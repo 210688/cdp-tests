@@ -164,7 +164,7 @@ public class DownloadLoadFilesFromDictionaryTests {
     void createAndDownloadFileToCellDictionary(FormRegistry formRegistry) {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_TXT, EXPECTED_FILE_SIZE, "xml");
         String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.xml";
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "testFile.txt");
+        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
 
         FormSetupResult result = setupTestDictionaryWithCleanup(
                 formRegistry,
@@ -201,7 +201,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         savePivotChanges(pivotInstanceGuid, 200);
         validateFileUploadResponse(response, expectedPattern);
         Response resp = getDownloadFileById(fileId, 200);
-        fileDownloadManager.downloadAndValidateFile(resp);
+        fileDownloadManager.downloadAndValidate(resp);
         clearTempDirectory(TEMP_PATH);
     }
 

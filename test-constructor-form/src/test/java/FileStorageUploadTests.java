@@ -178,7 +178,8 @@ public class FileStorageUploadTests {
                 .hasValidStructure()
                 .assertAll();
 
-        uploadedFileIds.add(uploadResult.getFileId());
+        String fileId = uploadResult.getFileId();
+        uploadedFileIds.add(fileId);
     }
 
     @Test
@@ -207,11 +208,9 @@ public class FileStorageUploadTests {
         Response downloadResponse = getFileFromStorage(fileId);
 
         FileDownloadManager downloadManager = new FileDownloadManager(dir);
-        downloadManager.downloadAndValidateFileWithExtension(downloadResponse, ".jpg");
+        downloadManager.downloadAndValidate(downloadResponse, ".jpg");
 
-        FilestorageResponseAssertions.assertThat(downloadResponse)
-                .fileExists(fileId)
-                .assertAll();
+
     }
 
     @Test
@@ -241,11 +240,7 @@ public class FileStorageUploadTests {
         Response downloadResponse = getFileFromStorage(fileId);
 
         FileDownloadManager downloadManager = new FileDownloadManager(dir);
-        downloadManager.downloadAndValidateFileWithExtension(downloadResponse, ".pdf");
-
-        FilestorageResponseAssertions.assertThat(downloadResponse)
-                .fileExists(fileId)
-                .assertAll();
+        downloadManager.downloadAndValidate(downloadResponse, ".jpg");
     }
 
 

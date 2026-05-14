@@ -31,20 +31,6 @@ public class FilestorageResponseAssertions {
         return this;
     }
 
-/*    @Step("Проверить, что файл не найден")
-    public FilestorageResponseAssertions fileNotFound() {
-
-        softly.assertThat(response.statusCode())
-                .as("Код ответа")
-                .isEqualTo(404);
-
-        softly.assertThat(response.jsonPath().getString("Message"))
-                .as("Сообщение")
-                .contains("не найден");
-
-        return this;
-    }*/
-
     @Step("Проверить, что файл не найден")
     public FilestorageResponseAssertions fileNotFound() {
 
