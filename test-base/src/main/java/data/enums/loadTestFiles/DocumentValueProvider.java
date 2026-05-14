@@ -1752,6 +1752,7 @@ public class DocumentValueProvider {
         prodValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_FIO", "тестовая учетная запись для автотестов по платформе");
         prodValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSES", "filesForTests/access/access_list_fio/prod/response.json");
         prodValues.put("ACCESS_DOCUMENT_TYPES_MAIL_RESPONSE", "filesForTests/access/access_document_types_mail/response.json");
+        prodValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
