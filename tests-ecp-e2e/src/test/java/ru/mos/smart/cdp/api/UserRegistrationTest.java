@@ -24,7 +24,7 @@ public class UserRegistrationTest {
     String job = userData.getJob();
     String organization = userData.getOrganization();
     String snils = userData.getSnils();
-    String mail = userData.getMail();
+    String mail = userData.getEmail();
     String telephone = userData.getTelephone();
     private String blockedUserDn;
 

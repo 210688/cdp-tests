@@ -36,25 +36,15 @@ public class RandomUtils {
 
     private static final Random RANDOM = new Random();
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
-
     private static final Pattern FILE_NAME_REGEX = compile("^[^<>:\"/|?*]+$");
-
-    private static final char[] RUSSIAN_LETTERS =
-            "абвгдеёжзийклмнопрстуфхцчшщъыьэюя".toCharArray();
-    private static final char[] ENGLISH_LETTERS =
-            "abcdefghijklmnopqrstuvwxyz".toCharArray();
-    private static final char[] SPECIAL_CHARS =
-            "!@#$%^&*()_-+=[]{}|;:,.<>?/".toCharArray();
-
-    private static final String ALPHANUMERIC_CHARACTERS =
-            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    private static final String ALPHA_CHARACTERS =
-            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    private static final char[] RUSSIAN_LETTERS = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя".toCharArray();
+    private static final char[] ENGLISH_LETTERS = "abcdefghijklmnopqrstuvwxyz".toCharArray();
+    private static final char[] SPECIAL_CHARS = "!@#$%^&*()_-+=[]{}|;:,.<>?/".toCharArray();
+    private static final String ALPHANUMERIC_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    private static final String ALPHA_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     private static final String SPECIAL_SYMBOLS = "!@#$%^&*№?";
-    private static final String DEFAULT_CHARSET =
-            "abcdefghijklmnopqrstuvwxyz";
-    private static final String UPPERCASE_AND_DIGITS =
-            "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+    private static final String DEFAULT_CHARSET = "abcdefghijklmnopqrstuvwxyz";
+    private static final String UPPERCASE_AND_DIGITS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
 
     private static final String AUTOTEST_SUFFIX = "auto_";
 
@@ -305,7 +295,6 @@ public class RandomUtils {
     }
 
 
-
     private static String randomFromCharset(String charset, int length, Random random) {
         validatePositiveLength(length);
 
@@ -359,15 +348,14 @@ public class RandomUtils {
         return fileExtension.startsWith(".") ? fileExtension : "." + fileExtension;
     }
 
-    public static String getRandomStringTextUi(int length) {
-        String DEFAULT_CHARSET = "abcdefghijklmnopqrstuvwxyz";
-        StringBuilder result = new StringBuilder(length);
-        int saltCharsLength = DEFAULT_CHARSET.length();
+    public static String generateRandomLogin(int length) {
+        StringBuilder stringBuilder = new StringBuilder(AUTOTEST_SUFFIX);
 
         for (int i = 0; i < length; i++) {
-            int index = current().nextInt(saltCharsLength);
-            result.append(DEFAULT_CHARSET.charAt(index));
+            stringBuilder.append(DEFAULT_CHARSET.charAt(
+                    ThreadLocalRandom.current().nextInt(DEFAULT_CHARSET.length())
+            ));
         }
-        return result.append("auto_").toString();
+        return stringBuilder.toString();
     }
 }

@@ -10,12 +10,15 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
-import static api.steps.cdp.userProfile.UserProfileSteps.checkRegisterWithRequiredField;
-import static api.steps.cdp.userProfile.UserProfileSteps.errorMessageCreateUser;
+import static api.steps.cdp.userProfile.UserProfileSteps.*;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
+import static org.apache.http.HttpStatus.SC_OK;
+import static pages.cdp.UserPage.checkAccountState;
+import static pages.cdp.UserPage.checkMessageBlockAccountUser;
 import static utils.DataUtils.generateRandomEmailAddressEn;
 import static utils.DataUtils.generateRuPhoneNumber;
 import static utils.ErrorMessageApi.*;
+import static utils.ProfileMessage.LOCK_CODE;
 import static utils.RandomSnils.generateRandomSnils;
 
 @Epic("OASI")
@@ -23,10 +26,62 @@ import static utils.RandomSnils.generateRandomSnils;
 @Story("IDP-REG")
 public class RegistrationUserTests {
     UserData userData = new UserData();
-    String login = userData.getLogin();
-    String displayName = userData.getDisplayName();
-    String job = userData.getJob();
-    String organization = userData.getOrganization();
+
+    private final String login = userData.getLogin();
+    private final String displayName = userData.getDisplayName();
+    private final String job = userData.getJob();
+    private final String organization = userData.getOrganization();
+    private final String snils = userData.getSnils();
+    private final String email = userData.getEmail();
+    private final String telephone = userData.getTelephone();
+
+    @Test
+    @AllureId("22018")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("ldap"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Регистрация пользователя в системе")
+    @Description("Проверить, что пользователь успешно зарегистрирован в системе")
+    void registerUserAndBlockAccount() {
+        UserAttributes regRequestData = new UserAttributes()
+                .setUid(login)
+                .setDisplayName(displayName)
+                .setCn(displayName)
+                .setGivenName(displayName)
+                .setSn(displayName)
+                .setTitle(job)
+                .setSnils(snils)
+                .setMail(email)
+                .setTelephoneNumber(telephone)
+                .setOrgDn(organization);
+
+        createUser(regRequestData, SC_OK);
+
+        UserAttributes createdUser  = requestUserInfo(login, SC_OK);
+
+        checkUserData(
+                createdUser,
+                login,
+                displayName,
+                email,
+                job,
+                snils,
+                telephone,
+                "Автотесты (AUTOTEST_REG)"
+        );
+        UserAttributes blockedUser = new UserAttributes()
+                .setDn(createdUser.getDn())
+                .setLockCode(LOCK_CODE);
+
+        blockUserAccount(blockedUser, SC_OK);
+
+        UserAttributes blockUserInfo = requestUserInfo(login, SC_OK);
+
+        checkAccountState(blockUserInfo, true);
+        checkMessageBlockAccountUser(blockUserInfo, "Учетная запись заблокирована");
+
+
+    }
 
     @Test
     @AllureId("22053")
