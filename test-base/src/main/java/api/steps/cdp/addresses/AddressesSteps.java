@@ -906,6 +906,17 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+    public static ErknmData getDocumentWithOneEmptyIdField(String id, int httpStatusCode) {
+        return step("Получить документ с одним пустым полем \"id\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
     public static void verifyThatDocumentIsCreatedWithOneEmptyDocumentField(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что создаётся документ с одним пустым полем \"document\"" + expectedErrorUserMessage, () -> {
@@ -917,7 +928,16 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
-
+    public static void checkThatWeReceiveDocumentWithOneEmptyIdField(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static ErknmData createDocumentWithInvalidFieldTypeDocument(int httpStatusCode) {
         return step("Создать документ c неправильным типом поля \"document\"", () -> {
             String url = String.format("%s/", ADDRESSES_ADDRESS_CREATE.getUrl());
@@ -925,6 +945,17 @@ public class AddressesSteps {
             Response response = givenServiceUser()
                     .body(requestBody)
                     .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static ErknmData getDocumentFromSpecialCharacters(String id, int httpStatusCode) {
+        return step("Получить документ из спецсимволов", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id)
                     .then()
                     .extract()
                     .response();
@@ -953,6 +984,75 @@ public class AddressesSteps {
             Response response = givenAuthUser()
                     .body(requestBody)
                     .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ из спецсимволов" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentTwoIds(String id, String s, int httpStatusCode) {
+        return step("Получить документ c двумя id", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id + "," + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentTwoIds(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ c двумя id" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentToAnUnsupportedId(String id, int httpStatusCode) {
+        return step("Получить документ на неподдерживаемый id", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentToAnUnsupportedId(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ на неподдерживаемый id" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentWithMissingRights(String id, int httpStatusCode) {
+        return step("Получить документ с недостающими правами", () -> {
+            Response response = givenAuthUser()
+                    .get(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id)
                     .then()
                     .extract()
                     .response();
@@ -1089,6 +1189,29 @@ public class AddressesSteps {
     public static void verifyThatWeAreReceivingDocumentByIdentifiersWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документ по идентификаторам c методом get" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+    public static ErknmData getDocumentWithThePostMethod(String id, int httpStatusCode) {
+        return step("Получить документ c методом post", () -> {
+            Response response = givenServiceUser()
+                    .post(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithThePostMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Получить документ c методом post" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
