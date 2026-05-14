@@ -15,6 +15,7 @@ import models.cdp.unom.UnomDoc;
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.AssertionsForClassTypes;
 
+import java.util.Collections;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
@@ -973,6 +974,30 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response.as(UnomDoc[].class);
+        });
+    }
+
+    public static ErknmData searchForDocumentsByBtiNumberWithThePostMethod(String unom, int expectedHttpStatusCode) {
+        return step("Поиск документов по номеру БТИ c методом post", () -> {
+            Response response = givenServiceUser()
+                    .post(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreFindingDocumentByBtiNumberWithThePostMethod(ErknmData
+                                                                                                                errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что находим документ по номеру БТИ c методом post" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

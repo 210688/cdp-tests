@@ -588,5 +588,19 @@ public class AddressesTests {
         UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberWithMissingRights
                 ("67205", SC_FORBIDDEN);
     }
+
+    @Test
+    @AllureId("34161")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов по номеру БТИ c методом post")
+    @Description("Проверить, что находим документ по номеру БТИ c методом post")
+    void searchForDocumentsByBtiNumberWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsByBtiNumberWithThePostMethod
+                ("67205", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeAreFindingDocumentByBtiNumberWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
 }
 
