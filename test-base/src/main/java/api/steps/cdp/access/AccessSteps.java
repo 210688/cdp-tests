@@ -21,6 +21,7 @@ import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static io.restassured.http.Method.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.softAssertions;
 
@@ -3554,6 +3555,17 @@ public class AccessSteps {
         });
     }
 
+    public static Response getDescriptionsOfAllDocumentTypesWithMissingPermissions(int httpStatusCode) {
+        return step("Получить описания всех типов документов с недостающими правами", () -> {
+            Response response = givenAuthUser()
+                    .get(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
     public static ErknmData getDescriptionOfTheDocumentTypeRequestFromSpecialCharacters(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить описание типа документа \"REQUEST\" из спецсимволов", () -> {
             Response response = givenServiceUser()
@@ -3565,9 +3577,68 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
+    public static void verifyThatWeReceiveDescriptionsOfAllDocumentTypesWithThePostMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POS" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 
+    public static ErknmData grantAccessRightsForRequestWithOneEmptyRequestIdField(String requestId, int httpStatusCode) {
+        return step("Предоставить права доступа по заявке с одним пустым полем \"requestId\"", () -> {
+            String url = String.format("%s%s/", ACCESS_REQUEST_ASSIGN_AUTHORITY.getUrl(), requestId);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingAccessRightsForRequestWithOneEmptyRequestIdField
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем права доступа по заявке с одним пустым полем \"requestId\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static void verifyThatWeReceiveRequestDocumentTypeDescriptionFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем описание типа документа \"REQUEST\" из спецсимволов" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+    public static ErknmData grantAccessRightsForRequestFromSpecialCharacters(String requestId, int httpStatusCode) {
+        return step("Предоставить права доступа по заявке из спецсимволов", () -> {
+            String url = String.format("%s%s/", ACCESS_REQUEST_ASSIGN_AUTHORITY.getUrl(), requestId);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingAccessRightsForRequestFromSpecialCharacters
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем права доступа по заявке из спецсимволов" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -3588,6 +3659,19 @@ public class AccessSteps {
         });
     }
 
+    public static ErknmData grantAccessRightsForRequestWithMissingRights(String requestId, int httpStatusCode) {
+        return step("Предоставить права доступа по заявке с недостающими правами", () -> {
+            String url = String.format("%s%s/", ACCESS_REQUEST_ASSIGN_AUTHORITY.getUrl(), requestId);
+            Response response = givenAuthUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
     public static ErknmData getDescriptionOfTheDocumentTypeRequestWithMissingRights(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить описание типа документа \"REQUEST\" с недостающими правами", () -> {
             Response response = givenAuthUser()
@@ -3599,19 +3683,18 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
-
-    public static void verifyThatWeReceiveDescriptionsOfAllDocumentTypesWithThePostMethod
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POST" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
-            String expectedErrorMessage = expectedErrorUserMessage.trim();
-            assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
-                    .isEqualTo(expectedErrorMessage);
+    public static ErknmData grantAccessRightsForRequestToAnUnsupportedId(String requestId, int httpStatusCode) {
+        return step("Предоставить права доступа по заявке на неподдерживаемый id", () -> {
+            String url = String.format("%s%s/", ACCESS_REQUEST_ASSIGN_AUTHORITY.getUrl(), requestId);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
         });
     }
-
     public static ErknmData getDescriptionOfTheDocumentTypeRequestWithThePostMethod(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить описание типа документа \"REQUEST\" с методом POST", () -> {
             Response response = givenServiceUser()
@@ -3623,9 +3706,43 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
+    public static void verifyThatWeAreReceivingAccessRightsForRequestToAnUnsupportedId
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем права доступа по заявке на неподдерживаемый id" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 
-    public static void verifyThatWeReceiveRequestDocumentTypeDescriptionWithThePostMethod(ErknmData
-                                                                                                  errorMessage, String expectedErrorUserMessage) {
+    public static ErknmData grantAccessRightsForRequestWithTheGetMethod(String requestId, int httpStatusCode) {
+        return step("Предоставить права доступа по заявке с методом GET", () -> {
+            String url = String.format("%s%s/", ACCESS_REQUEST_ASSIGN_AUTHORITY.getUrl(), requestId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingAccessRightsForRequestWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем права доступа по заявке с методом GET" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static void verifyThatWeReceiveRequestDocumentTypeDescriptionWithThePostMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем описание типа документа \"REQUEST\" с методом POST" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -3636,6 +3753,17 @@ public class AccessSteps {
         });
     }
 
+    public static RolesListItem[] getListsOfRolesToGrantAccessRightsToMultipleRoles(String roleName, String s, int httpStatusCode) {
+        return step("Получить списки ролей для предоставления прав доступа с несколькими ролями", () -> {
+            Response response = givenServiceUser()
+                    .get(ROLES_LIST.getUrl() + roleName + "," + roleName)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RolesListItem[].class);
+        });
+    }
     public static ErknmData getDescriptionsOfAllDocumentTypesWithThePostMethod(int httpStatusCode) {
         return step("Получить описания всех типов документов с методом POST", () -> {
             Response response = givenServiceUser()
@@ -3645,6 +3773,89 @@ public class AccessSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingRoleListsToGrantAccessRightsToMultipleRoles(RolesListItem[] document) {
+        step("Проверить, что получаем списки ролей для предоставления прав доступа с несколькими ролями", () -> {
+            assertThat(document).isEqualTo(new RolesListItem[0]);
+        });
+    }
+
+    public static RolesListItem[] getListsOfRolesToGrantAccessRightsWithFullRole(String roleName, int httpStatusCode) {
+        return step("Получить списки ролей для предоставления прав доступа с полной ролью", () -> {
+            Response response = givenServiceUser()
+                    .get(ROLES_LIST.getUrl() + roleName)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RolesListItem[].class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingRoleListsToGrantAccessRightsWithTheFullRole(RolesListItem[] actualRoleList, String expectedName,
+                                                                                           String expectedCode) {
+        step("Проверить, что получаем списки ролей для предоставления прав доступа с полной ролью" + expectedName + ", код роли " + expectedCode, () -> {
+            RolesListItem foundRoles = Arrays.stream(actualRoleList)
+                    .filter(roles -> roles.name().equals(expectedName))
+                    .findFirst()
+                    .orElseThrow(() -> new AssertionError("Роль доступа '" + expectedName + "' не найдена в списке"));
+            softAssertions()
+                    .assertThat(foundRoles.code())
+                    .as("Ожидаемое имя роли для кода %s - %s, фактическая роль - %s", expectedCode, expectedName,
+                            foundRoles.code())
+                    .isEqualTo(expectedCode);
+        });
+    }
+
+    public static RolesListItem[] getListsOfRolesToGrantAccessRightsWithOneEmptyFieldRoleName(String roleName, int httpStatusCode) {
+        return step("Получить списки ролей для предоставления прав доступа с одним пустым полем \"roleName\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ROLES_LIST.getUrl() + roleName)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RolesListItem[].class);
+        });
+    }
+
+    public static void verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithOneEmptyRoleNameField(RolesListItem[] document) {
+        step("Проверить, что получаем списки ролей для предоставления прав доступа с одним пустым полем \"roleName\"", () -> {
+            assertThat(document).isEqualTo(new RolesListItem[0]);
+        });
+    }
+
+    public static Response getListsOfRolesToGrantAccessRightsFromSpecialCharacters(String roleName, int httpStatusCode) {
+        return step("Получить списки ролей для предоставления прав доступа из спецсимволов", () -> {
+            Response response = givenServiceUser()
+                    .get(ROLES_LIST.getUrl() + roleName)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeReceiveListsOfRolesForGrantingAccessRightsFromSpecialCharacters(Response response) {
+        step("Проверить, что получаем списки ролей для предоставления прав доступа из спецсимволов", () -> {
+            String responseBody = response.getBody().asString();
+            assertTrue(responseBody.contains("HTTP Status 500 – Internal Server Error"),
+                    "Ожидался текст 'HTTP Status 500' в ответе");
+        });
+    }
+
+    public static Response getListsOfRolesToGrantAccessRightsWithMissingRights(String roleName, int httpStatusCode) {
+        return step("Получить списки ролей для предоставления прав доступа с недостающими правами", () -> {
+            Response response = givenAuthUser()
+                    .get(ROLES_LIST.getUrl() + roleName)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 
