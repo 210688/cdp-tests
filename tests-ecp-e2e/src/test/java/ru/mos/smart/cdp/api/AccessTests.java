@@ -2212,7 +2212,6 @@ public class AccessTests {
                 ("NULL", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND.content);
     }
-
     @Test
     @AllureId("34053")
     @Owner("Gordienko")
@@ -2229,7 +2228,7 @@ public class AccessTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2565")
-    @AllureId("34054")
+    @AllureId("34058")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2282,7 +2281,7 @@ public class AccessTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2573")
-    @AllureId("34058")
+    @AllureId("34066")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2346,12 +2345,11 @@ public class AccessTests {
         verifyThatWeAreReceivingRoleListsToGrantAccessRightsToMultipleRoles(errorMessage);
     }
 
-    @Test
-    @AllureId("34070")
+    @AllureId("34055")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("defect")})
+            @Tag("platform")})
     @DisplayName("Получить описание типа документа \"REQUEST\" с методом POST")
     @Description("Проверить, что получаем описание типа документа \"REQUEST\" с методом POST")
     void getDescriptionOfTheDocumentTypeRequestWithThePostMethod() {
@@ -2361,7 +2359,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("34056")
+    @AllureId("34070")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("positive"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2532,7 +2530,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("34066")
+    @AllureId("34056")
     @Owner("Gordienko")
     @Layer("api")
     @DisplayName("Получить описание типа документа \"MAIL\"")
