@@ -66,7 +66,9 @@ public enum ErrorMessageApi {
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
-
+    SEND_NOTIFICATION_OF_THE_RESULTS_OF_THE_REVIEW("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа:" +
+            " ресурс не найден, Ошибка отправки уведомления о результатах рассмотрения заявки на предоставление прав доступа.," +
+            " Ошибка получения документа Заявка на предоставление прав доступа., Документ не найден."),
     GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST("Получение описания типа документа: ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     RESOURCE_NOT_FOUND_DOCUMENT("Получение документа заданного типа по идентификатору: ресурс не найден, " +
