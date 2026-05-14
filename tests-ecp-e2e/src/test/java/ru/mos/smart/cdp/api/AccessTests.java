@@ -2214,6 +2214,18 @@ public class AccessTests {
     }
 
     @Test
+    @AllureId("34059")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить описания всех типов документов с методом POST")
+    @Description("Проверить, что получаем описания всех типов документов с методом POST")
+    void getDescriptionsOfAllDocumentTypesWithThePostMethod() {
+        ErknmData errorMessage = AccessSteps.getDescriptionsOfAllDocumentTypesWithThePostMethod(SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveDescriptionsOfAllDocumentTypesWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+    @Test
     @AllureId("34053")
     @Owner("Gordienko")
     @Layer("api")
@@ -2239,6 +2251,7 @@ public class AccessTests {
     void getDescriptionOfTheDocumentTypeRequestWithMissingRights() {
         ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithMissingRights
                 ("REQUEST", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithMissingRights(errorMessage, CURRENT_USER_DOES_NOT_HAVE_RECEIPT_ACCESS.content);
     }
 
     @Test

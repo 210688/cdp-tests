@@ -40,18 +40,18 @@ public class AccessSteps {
         });
     }
 
-        public static ErknmData sendRequests(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
-            return step(stepName, () -> {
-                Response response = givenServiceUser()
-                        .body(requestBody)
-                        .request(method, url)
-                        .then()
-                        .extract()
-                        .response();
-                checkStatusCode(response.statusCode(), httpStatusCode);
-                return response.as(ErknmData.class);
-            });
-        }
+    public static ErknmData sendRequests(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
+        return step(stepName, () -> {
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .request(method, url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
     public static ErknmData sendRequestAuth(String stepName, Method method, String url, String requestBody, int httpStatusCode) {
         return step(stepName, () -> {
@@ -2868,6 +2868,7 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static void checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithOneEmptyFieldAnyDocumentTypeCode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
@@ -2994,7 +2995,7 @@ public class AccessSteps {
     }
 
     public static void checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithThePostMethod(ErknmData
-                                                                                                            errorMessage, String expectedErrorUserMessage) {
+                                                                                                                errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с методом POST" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -3020,7 +3021,7 @@ public class AccessSteps {
     }
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes(ErknmData
-                                                                                                                errorMessage, String expectedErrorUserMessage) {
+                                                                                                                   errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -3032,7 +3033,7 @@ public class AccessSteps {
     }
 
     public static ErknmData getPageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty(String anyDocumentTypeCode, String pageNum,
-                                                                                                String pageSize, int httpStatusCode) {
+                                                                                              String pageSize, int httpStatusCode) {
         return step("Получить постраничные документы заданного типа \"REQUEST\" со всеми пустыми полями", () -> {
             String url = String.format("%s%s/%s/%s/%s/%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum", pageNum, "/pageSize", pageSize);
             Response response = givenServiceUser()
@@ -3046,7 +3047,7 @@ public class AccessSteps {
     }
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty(ErknmData
-                                                                                                                   errorMessage, String expectedErrorUserMessage) {
+                                                                                                                 errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -3058,7 +3059,7 @@ public class AccessSteps {
     }
 
     public static ErknmData getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode(String anyDocumentTypeCode, String pageNum,
-                                                                                              String pageSize, int httpStatusCode) {
+                                                                                                                String pageSize, int httpStatusCode) {
         return step("Получить постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"", () -> {
             String url = String.format("%s%s/%s/%s/%s/%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum", pageNum, "/pageSize", pageSize);
             Response response = givenServiceUser()
@@ -3084,7 +3085,7 @@ public class AccessSteps {
     }
 
     public static ErknmData getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum(String anyDocumentTypeCode, String pageNum,
-                                                                                                                String pageSize, int httpStatusCode) {
+                                                                                                    String pageSize, int httpStatusCode) {
         return step("Получить постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageNum\"", () -> {
             String url = String.format("%s%s/%s/%s/%s/%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum", pageNum, "/pageSize", pageSize);
             Response response = givenServiceUser()
@@ -3098,7 +3099,7 @@ public class AccessSteps {
     }
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum(ErknmData
-                                                                                                                 errorMessage, String expectedErrorUserMessage) {
+                                                                                                                       errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageNum\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -3110,7 +3111,7 @@ public class AccessSteps {
     }
 
     public static ErknmData getPageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize(String anyDocumentTypeCode, String pageNum,
-                                                                                                    String pageSize, int httpStatusCode) {
+                                                                                                     String pageSize, int httpStatusCode) {
         return step("Получить постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageSize\"", () -> {
             String url = String.format("%s%s/%s/%s/%s/%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum", pageNum, "/pageSize", pageSize);
             Response response = givenServiceUser()
@@ -3124,7 +3125,7 @@ public class AccessSteps {
     }
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize(ErknmData
-                                                                                                                       errorMessage, String expectedErrorUserMessage) {
+                                                                                                                        errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageSize\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -3136,7 +3137,7 @@ public class AccessSteps {
     }
 
     public static ErknmData getPageByPageDocumentsOfTheSpecifiedRequestTypeFromSpecialCharacters(String anyDocumentTypeCode, String pageNum,
-                                                                                                     String pageSize, int httpStatusCode) {
+                                                                                                 String pageSize, int httpStatusCode) {
         return step("Получить постраничные документы заданного типа \"REQUEST\" из спецсимволов", () -> {
             String url = String.format("%s%s/%s/%s/%s/%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum", pageNum, "/pageSize", pageSize);
             Response response = givenServiceUser()
@@ -3162,7 +3163,7 @@ public class AccessSteps {
     }
 
     public static ErknmData getPageByPageDocumentsOfTheSpecifiedRequestTypeWithMissingRights(String anyDocumentTypeCode, String pageNum,
-                                                                                                 String pageSize, int httpStatusCode) {
+                                                                                             String pageSize, int httpStatusCode) {
         return step("Получить постраничные документы заданного типа \"REQUEST\" с недостающими правами", () -> {
             String url = String.format("%s%s/%s/%s/%s/%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum", pageNum, "/pageSize", pageSize);
             Response response = givenAuthUser()
@@ -3176,7 +3177,7 @@ public class AccessSteps {
     }
 
     public static ErknmData getPageByPageDocumentsOfTheSpecifiedRequestTypeToAnUnsupportedDocument(String anyDocumentTypeCode, String pageNum,
-                                                                                             String pageSize, int httpStatusCode) {
+                                                                                                   String pageSize, int httpStatusCode) {
         return step("Получить постраничные документы заданного типа \"REQUEST\" на неподдерживаемый документ", () -> {
             String url = String.format("%s%s/%s/%s/%s/%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum", pageNum, "/pageSize", pageSize);
             Response response = givenServiceUser()
@@ -3202,7 +3203,7 @@ public class AccessSteps {
     }
 
     public static ErknmData getPageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod(String anyDocumentTypeCode, String pageNum,
-                                                                                                   String pageSize, int httpStatusCode) {
+                                                                                             String pageSize, int httpStatusCode) {
         return step("Получить постраничные документы заданного типа \"REQUEST\" с методом POST", () -> {
             String url = String.format("%s%s/%s/%s/%s/%s/", ACCESS_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum", pageNum, "/pageSize", pageSize);
             Response response = givenServiceUser()
@@ -3488,6 +3489,7 @@ public class AccessSteps {
         return sendRequests("Поиск идентификатора документов заданного типа \"REQUEST\" с методом GET",
                 GET, url, filePath, httpStatusCode);
     }
+
     public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
@@ -3575,6 +3577,17 @@ public class AccessSteps {
         });
     }
 
+    public static void verifyThatWeReceiveRequestDocumentTypeDescriptionWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание типа документа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static ErknmData getDescriptionOfTheDocumentTypeRequestWithMissingRights(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить описание типа документа \"REQUEST\" с недостающими правами", () -> {
             Response response = givenAuthUser()
@@ -3584,6 +3597,18 @@ public class AccessSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveDescriptionsOfAllDocumentTypesWithThePostMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POST" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 
@@ -3600,7 +3625,7 @@ public class AccessSteps {
     }
 
     public static void verifyThatWeReceiveRequestDocumentTypeDescriptionWithThePostMethod(ErknmData
-                                                                                                                errorMessage, String expectedErrorUserMessage) {
+                                                                                                  errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем описание типа документа \"REQUEST\" с методом POST" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -3608,6 +3633,18 @@ public class AccessSteps {
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDescriptionsOfAllDocumentTypesWithThePostMethod(int httpStatusCode) {
+        return step("Получить описания всех типов документов с методом POST", () -> {
+            Response response = givenServiceUser()
+                    .post(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
         });
     }
 
