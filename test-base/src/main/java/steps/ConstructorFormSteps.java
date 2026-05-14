@@ -2,7 +2,6 @@ package steps;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import helpers.junit.annotations.cdp_2.AsServiceUser;
 import io.restassured.response.Response;
 import models.cdp_2.UserDto;
 import models.constructorForm.*;
@@ -34,7 +33,6 @@ import static io.restassured.http.ContentType.MULTIPART;
 import static java.lang.String.format;
 import static utils.FileUtils.readStringFromFile;
 
-@AsServiceUser
 public class ConstructorFormSteps {
 
     private SuccessObjectDto createFormData(String stepName, SuccessObjectDto formData) {
@@ -280,6 +278,7 @@ public class ConstructorFormSteps {
             Response response = givenAs()
                     .get(url)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(DictionaryItem.class);

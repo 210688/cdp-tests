@@ -16,7 +16,6 @@ import static io.qameta.allure.Allure.step;
 public class ObjectSteps {
 
     private ObjectSteps() {
-        // utility class
     }
 
     /**

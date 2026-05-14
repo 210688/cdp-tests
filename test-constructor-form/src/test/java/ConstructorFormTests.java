@@ -29,7 +29,7 @@ import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
+import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.FORM_REPORT;
 import static steps.AssertionService.*;
@@ -39,6 +39,7 @@ import static utils.JsonUtils.checkFixJsonResponseFromServer;
 import static utils.constructorFormUtils.AttributeUtils.*;
 
 @ServiceUser
+@DeleteObjectFromCreate
 public class ConstructorFormTests {
 
     @Test
@@ -73,40 +74,6 @@ public class ConstructorFormTests {
         validateResponseSchema(response, "getAllObjectPlatform.json");
     }
 
-/*    @ParameterizedTest(name = "Заполнение факта {0}")
-    @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("FileStorage")
-    @Component("Скачивание файла")
-    @AllureId("21854")
-    @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Скачать файл с расширение .jpg")
-    @Description("Проверить, что файл с расширением '.jpg' скачивается")
-    public void checkDownloadFileWithExtensionJpg() {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "1.jpg");
-        Response response = getDownloadImage(200);
-        fileDownloadManager.downloadAndValidateFile(response);
-    }*/
-
-/*    @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("FileStorage")
-    @Component("Скачивание файла")
-    @AllureId("21847")
-    @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Скачать файл с расширение .pdf")
-    @Description("Проверить, что файл с расширением .pdf скачивается")
-    public void checkDownloadFileWithExtensionPdf() {
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "test.pdf");
-        Response response = getDownloadPdf(200);
-        fileDownloadManager.downloadAndValidateFile(response);
-    }*/
-
-
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения справочника")
@@ -115,13 +82,14 @@ public class ConstructorFormTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить в ячейку справочника тестовые данные с разными типовыми значениями")
     @Description("Проверить, что в ячейку справочника добавляются заполненные тестовые данные с разными типами данных")
-    //@MethodSource("dataProvider")
     @Test
-    void testAddDataInIndicatorWithSave() {
+    void testAddDataInIndicatorWithSave(FormRegistry formRegistry) {
         List<TestElementData> testData = List.of(
                 new TestElementData(1, "Тестовый элемент", 1)
         );
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY,
+        FormSetupResult result = setupTestDictionaryWithCleanup(
+                formRegistry,
+                DICTIONARY,
                 testData,
                 DEFAULT_ATTRIBUTES,
                 LONG_TEXT,

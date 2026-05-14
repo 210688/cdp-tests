@@ -1,5 +1,7 @@
 package steps;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.qameta.allure.Param;
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -471,6 +473,8 @@ public class AssertionService {
         });
     }
 
+    private static final ObjectMapper objectMapper = new ObjectMapper();
+
     public static void verifyTypedValues(String stepName,
                                          Response response,
                                          List<ExpectedTypedValue> expectedValues) {
@@ -492,21 +496,23 @@ public class AssertionService {
                 Object actualValue = response.jsonPath().get("columnsData[" + i + "].data[0]");
                 String actualDataType = response.jsonPath().getString("stylesData[" + i + "].dataType");
 
-                assertThat(normalizeType(actualDataType))
+                String normalizedActualType = normalizeType(actualDataType);
+                String normalizedExpectedType = normalizeType(expected.dataType());
+
+                assertThat(normalizedActualType)
                         .as("stylesData[%s].dataType", i)
-                        .isEqualTo(normalizeType(expected.dataType()));
+                        .isEqualTo(normalizedExpectedType);
 
-                assertValueType(actualValue, actualDataType, i);
-
-                assertValue(actualValue, expected.value(), actualDataType, i);
+                assertValueType(actualValue, normalizedActualType, i);
+                assertValue(actualValue, expected.value(), normalizedActualType, i);
             }
         });
     }
 
     private static void assertValueType(Object actualValue,
-                                        String expectedDataType,
+                                        String normalizedDataType,
                                         int index) {
-        switch (normalizeType(expectedDataType)) {
+        switch (normalizedDataType) {
             case "STRING", "UUID", "DATE" ->
                     assertThat(actualValue)
                             .as("columnsData[%s].data[0] should be String", index)
@@ -535,33 +541,48 @@ public class AssertionService {
             case "JSON" ->
                     assertThat(actualValue)
                             .as("columnsData[%s].data[0] should be JSON", index)
-                            .isInstanceOfAny(Map.class, String.class);
+                            .isInstanceOfAny(Map.class, List.class, String.class);
 
             default ->
-                    throw new IllegalArgumentException("Unsupported dataType: " + expectedDataType);
+                    throw new IllegalArgumentException("Unsupported dataType: " + normalizedDataType);
         }
     }
 
-    private static void assertJsonEquals(Object actualValue,
-                                         Object expectedValue,
-                                         int index) {
-        ObjectMapper mapper = new ObjectMapper();
+    private static void assertValue(Object actualValue,
+                                    Object expectedValue,
+                                    String normalizedDataType,
+                                    int index) {
+        Object actual = normalizeValue(actualValue, normalizedDataType);
+        Object expected = normalizeValue(expectedValue, normalizedDataType);
 
+        assertThat(actual)
+                .as("columnsData[%s].data[0]", index)
+                .isEqualTo(expected);
+    }
+
+    private static Object normalizeValue(Object value, String normalizedDataType) {
+        if (value == null) {
+            return null;
+        }
+
+        return switch (normalizedDataType) {
+            case "INTEGER" -> ((Number) value).intValue();
+            case "LONG" -> ((Number) value).longValue();
+            case "DOUBLE" -> ((Number) value).doubleValue();
+            case "JSON" -> toJsonNode(value);
+            default -> value;
+        };
+    }
+
+    private static JsonNode toJsonNode(Object value) {
         try {
-            Object actualJson = actualValue instanceof String
-                    ? mapper.readValue((String) actualValue, Object.class)
-                    : actualValue;
+            if (value instanceof String jsonString) {
+                return objectMapper.readTree(jsonString);
+            }
 
-            Object expectedJson = expectedValue instanceof String
-                    ? mapper.readValue((String) expectedValue, Object.class)
-                    : expectedValue;
-
-            assertThat(actualJson)
-                    .as("columnsData[%s].data[0] JSON", index)
-                    .isEqualTo(expectedJson);
-
-        } catch (Exception e) {
-            throw new AssertionError("Ошибка при сравнении JSON в columnsData[" + index + "].data[0]", e);
+            return objectMapper.valueToTree(value);
+        } catch (JsonProcessingException e) {
+            throw new AssertionError("Invalid JSON value: " + value, e);
         }
     }
 
@@ -575,34 +596,124 @@ public class AssertionService {
         };
     }
 
-    private static void assertValue(Object actualValue,
-                                    Object expectedValue,
-                                    String dataType,
-                                    int index) {
 
-        switch (dataType.toUpperCase()) {
 
-            case "LONG" ->
-                    assertThat(((Number) actualValue).longValue())
-                            .as("columnsData[%s].data[0]", index)
-                            .isEqualTo(((Number) expectedValue).longValue());
 
-            case "INTEGER" ->
-                    assertThat(((Number) actualValue).intValue())
-                            .as("columnsData[%s].data[0]", index)
-                            .isEqualTo(((Number) expectedValue).intValue());
 
-            case "DOUBLE", "REAL", "FLOAT" ->
-                    assertThat(((Number) actualValue).doubleValue())
-                            .as("columnsData[%s].data[0]", index)
-                            .isEqualTo(((Number) expectedValue).doubleValue());
 
-            default ->
-                    assertThat(actualValue)
-                            .as("columnsData[%s].data[0]", index)
-                            .isEqualTo(expectedValue);
-        }
-    }
+
+
+
+
+//    public static void verifyTypedValues(String stepName,
+//                                         Response response,
+//                                         List<ExpectedTypedValue> expectedValues) {
+//        step(stepName, () -> {
+//            List<Map<String, Object>> columnsData = response.jsonPath().getList("columnsData");
+//            List<Map<String, Object>> stylesData = response.jsonPath().getList("stylesData");
+//
+//            assertThat(columnsData)
+//                    .as("Количество колонок")
+//                    .hasSize(expectedValues.size());
+//
+//            assertThat(stylesData)
+//                    .as("Количество стилей")
+//                    .hasSize(expectedValues.size());
+//
+//            for (int i = 0; i < expectedValues.size(); i++) {
+//                ExpectedTypedValue expected = expectedValues.get(i);
+//
+//                Object actualValue = response.jsonPath().get("columnsData[" + i + "].data[0]");
+//                String actualDataType = response.jsonPath().getString("stylesData[" + i + "].dataType");
+//
+//                assertThat(normalizeType(actualDataType))
+//                        .as("stylesData[%s].dataType", i)
+//                        .isEqualTo(normalizeType(expected.dataType()));
+//
+//                assertValueType(actualValue, actualDataType, i);
+//
+//                assertValue(actualValue, expected.value(), actualDataType, i);
+//            }
+//        });
+//    }
+//
+//    private static void assertValueType(Object actualValue,
+//                                        String expectedDataType,
+//                                        int index) {
+//        switch (normalizeType(expectedDataType)) {
+//            case "STRING", "UUID", "DATE" ->
+//                    assertThat(actualValue)
+//                            .as("columnsData[%s].data[0] should be String", index)
+//                            .isInstanceOf(String.class);
+//
+//            case "INTEGER" ->
+//                    assertThat(actualValue)
+//                            .as("columnsData[%s].data[0] should be Integer", index)
+//                            .isInstanceOf(Integer.class);
+//
+//            case "LONG" ->
+//                    assertThat(actualValue)
+//                            .as("columnsData[%s].data[0] should be Long", index)
+//                            .isInstanceOfAny(Integer.class, Long.class);
+//
+//            case "DOUBLE" ->
+//                    assertThat(actualValue)
+//                            .as("columnsData[%s].data[0] should be Double", index)
+//                            .isInstanceOfAny(Float.class, Double.class);
+//
+//            case "BOOLEAN" ->
+//                    assertThat(actualValue)
+//                            .as("columnsData[%s].data[0] should be Boolean", index)
+//                            .isInstanceOf(Boolean.class);
+//
+//            case "JSON" ->
+//                    assertThat(actualValue)
+//                            .as("columnsData[%s].data[0] should be JSON", index)
+//                            .isInstanceOfAny(Map.class, String.class);
+//
+//            default ->
+//                    throw new IllegalArgumentException("Unsupported dataType: " + expectedDataType);
+//        }
+//    }
+//
+//    private static String normalizeType(String type) {
+//        return switch (type.toUpperCase()) {
+//            case "DATETIME", "TIMESTAMP" -> "DATE";
+//            case "CLOB", "TEXT" -> "STRING";
+//            case "GUID" -> "UUID";
+//            case "REAL", "FLOAT" -> "DOUBLE";
+//            default -> type.toUpperCase();
+//        };
+//    }
+//
+//    private static void assertValue(Object actualValue,
+//                                    Object expectedValue,
+//                                    String dataType,
+//                                    int index) {
+//
+//        switch (dataType.toUpperCase()) {
+//
+//            case "LONG" ->
+//                    assertThat(((Number) actualValue).longValue())
+//                            .as("columnsData[%s].data[0]", index)
+//                            .isEqualTo(((Number) expectedValue).longValue());
+//
+//            case "INTEGER" ->
+//                    assertThat(((Number) actualValue).intValue())
+//                            .as("columnsData[%s].data[0]", index)
+//                            .isEqualTo(((Number) expectedValue).intValue());
+//
+//            case "DOUBLE", "REAL", "FLOAT" ->
+//                    assertThat(((Number) actualValue).doubleValue())
+//                            .as("columnsData[%s].data[0]", index)
+//                            .isEqualTo(((Number) expectedValue).doubleValue());
+//
+//            default ->
+//                    assertThat(actualValue)
+//                            .as("columnsData[%s].data[0]", index)
+//                            .isEqualTo(expectedValue);
+//        }
+//    }
 
     public static void verifyTypedValue(String stepName, Response response, String expectedValue, String expectedDataType) {
         step(stepName, () -> {

@@ -117,7 +117,7 @@ public class UploadFileInFilestorageFromConstructorFormTests {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(dir);
         Response response = getFileFromStorage(fileId, 200);
 
-        fileDownloadManager.downloadAndValidateFileWithExtension(response, ".jpg");
+        fileDownloadManager.downloadAndValidate(response, ".jpg");
 
         removeFileInStorage(fileId, 200);
         getFileFromStorage(fileId, 404);
@@ -141,7 +141,7 @@ public class UploadFileInFilestorageFromConstructorFormTests {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(dir);
         Response response = getFileFromStorage(fileId, 200);
 
-        fileDownloadManager.downloadAndValidateFileWithExtension(response, ".pdf");
+        fileDownloadManager.downloadAndValidate(response, ".pdf");
 
         removeFileInStorage(fileId, 200);
         getFileFromStorage(fileId, 404);

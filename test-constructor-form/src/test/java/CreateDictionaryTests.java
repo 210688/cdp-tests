@@ -261,7 +261,7 @@ public class CreateDictionaryTests {
                 .description("Файл обновления с данными")
                 .build();
         Response response = createUpdate(dto, 200);
-        fileDownloadManager.downloadAndValidateFile(response, "dataUpdate.3vu", ".3vu");
+        fileDownloadManager.downloadAndValidate(response, ".3vu");
         clearTempDirectory(TEMP_PATH);
     }
 
@@ -289,7 +289,7 @@ public class CreateDictionaryTests {
                 .name("updateNotData")
                 .build();
         Response response = createUpdate(dto, 200);
-        fileDownloadManager.downloadAndValidateFile(response, "updateNotData.3vu", ".3vu");
+        fileDownloadManager.downloadAndValidate(response, ".3vu");
         clearTempDirectory(TEMP_PATH);
     }
 }

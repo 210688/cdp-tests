@@ -57,7 +57,7 @@ public class UserInfoTests {
     @Owner("Soldatov")
     @AllureId("31117")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Получение пользователя по идентификатору")
+    @DisplayName("Получить пользователя по идентификатору")
     @Description("Проверить соответствие данных пользователя ожидаемым значениям")
     public void userInfoByIdentificatorTest() {
         String userIdentificator = stringValue(USER_IDENTIFICATOR);
@@ -70,7 +70,6 @@ public class UserInfoTests {
                 userData.displayName,
                 userData.firstName,
                 userData.lastName);
-
     }
 
     @Test

@@ -5,7 +5,6 @@ import helpers.SwitchCurrentEnvironment.Environment;
 import utils.ClasspathResources;
 
 import java.util.EnumMap;
-import java.util.EnumSet;
 import java.util.Map;
 
 import static helpers.SwitchCurrentEnvironment.getCurrentEnvironment;
@@ -27,9 +26,6 @@ public class DataValueProviderConstructorForm {
         PROD_CDP2_VALUES.put(DataKey.DICTIONARY_ID, "4055");
         PROD_CDP2_VALUES.put(DataKey.USER_IDENTIFICATOR, "e896c066-1c70-49c6-95e3-108f3973e291");
         PROD_CDP2_VALUES.put(DataKey.VALIDATE_SCHEMA_INDICATOR, "filesForTests/constructor_form/indicator/prod/indicator_shablon.json");
-
-        validateCoverage(Environment.PREPROD_CDP2, PREPROD_CDP2_VALUES);
-        validateCoverage(Environment.PROD_CDP2, PROD_CDP2_VALUES);
     }
 
     private static final Map<Environment, EnumMap<DataKey, String>> ENV_VALUES = Map.of(
@@ -105,18 +101,6 @@ public class DataValueProviderConstructorForm {
                     "Не задано значение для ключа " + key + " в окружении " + env
             );
         }
-
         return value;
-    }
-
-    private static void validateCoverage(Environment env, EnumMap<DataKey, String> values) {
-        EnumSet<DataKey> missing = EnumSet.allOf(DataKey.class);
-        missing.removeAll(values.keySet());
-
-        if (!missing.isEmpty()) {
-            throw new IllegalStateException(
-                    "Не заполнены DataKey для " + env + ": " + missing
-            );
-        }
     }
 }

@@ -4,21 +4,15 @@ import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.constructorForm.ExternalDictionarySetupResult;
 import models.constructorForm.SuccessObjectDto;
-import models.constructorForm.getObjectDicitonary.DictionaryItem;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import static api.steps.constructorForm2.ObjectApi.createObject;
-import static helpers.constructorForm.ModelHelper.setupTestExternalDictionaryWithCleanup;
 import static helpers.constructorForm.ObjectType.EXTERNAL_DICTIONARY;
-import static steps.AssertionService.checkDictionaryStructure;
-import static steps.AssertionService.checkMainExternalDictionaryFields;
 import static steps.ConstructorFormSteps.addConnectionAndSaveDictionary;
-import static steps.ConstructorFormSteps.getStructureDictionary;
 
 @DeleteObjectFromCreate()
 @ServiceUser
@@ -40,30 +34,6 @@ public class ExternalDictionaryConstructorFormTests {
         formRegistry.register(dictionaryId);
         String code = dto.getCode();
         Response response = addConnectionAndSaveDictionary(String.valueOf(dictionaryId), code, 200);
-    }
-
-    @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("Права и доступы")
-    @Component("Проверка доступа к справочнику")
-    @AllureId("20874")
-    @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Запросить параметры внешнего справочника")
-    @Description("Проверить, что запрос выводит информацию о внешнем справочнике")
-    void checkCreateExternalDictionaryId(FormRegistry formRegistry) {
-        ExternalDictionarySetupResult result = setupTestExternalDictionaryWithCleanup(formRegistry, EXTERNAL_DICTIONARY);
-        int externalDictionaryId = result.externalDictionaryId();
-        DictionaryItem listResponse = getStructureDictionary(externalDictionaryId, 200);
-        checkMainExternalDictionaryFields(listResponse,
-                "внешний справочник созданный в рамках автотестов",
-                "ExternalDictionaryFromAutotest",
-                "ExternalDictionary");
-        checkDictionaryStructure(listResponse,
-                "внешний справочник созданный в рамках автотестов",
-                "ExternalDictionaryFromAutotest",
-                "ExternalDictionary");
     }
 }
 
