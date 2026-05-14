@@ -607,6 +607,53 @@ public class AddressesTests {
         AddressesSteps.verifyThatTheDocumentDataIsUpdatedToAnUnsupportedIdAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
     }
 
+    @AllureId("34117")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Получить документ с одним пустым полем \"id\"")
+    @Description("Проверить, что получаем документ с одним пустым полем \"id\"")
+    void getDocumentWithOneEmptyIdField() {
+        ErknmData errorMessage = AddressesSteps.getDocumentWithOneEmptyIdField("NULL", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveDocumentWithOneEmptyIdField(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34118")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Получить документ из спецсимволов")
+    @Description("Проверить, что получаем документ из спецсимволов")
+    void getDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.getDocumentFromSpecialCharacters("!", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveDocumentFromSpecialCharacters(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34119")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Получить документ c двумя id")
+    @Description("Проверить, что получаем документ c двумя id")
+    void getDocumentTwoIds() {
+        ErknmData errorMessage = AddressesSteps.getDocumentTwoIds("02c57a02-86ac-424b-a839-3004642788e5", "02c57a02-86ac-424b-a839-3004642788e5", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveDocumentTwoIds(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34120")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Получить документ на неподдерживаемый id")
+    @Description("Проверить, что получаем документ на неподдерживаемый id")
+    void getDocumentToAnUnsupportedId() {
+        ErknmData errorMessage = AddressesSteps.getDocumentToAnUnsupportedId("02c57a02-86ac-424b-a839-3004642788e5!", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS.content);
+    }
+
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2623")
     @AllureId("34136")
@@ -630,6 +677,29 @@ public class AddressesTests {
     void updateDocumentDataWithThePostMethodAddresses() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataWithThePostMethodAddresses("1262964122", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatTheDocumentDataWithThePostMethodAddresses(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2627")
+    @AllureId("34154")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Получить документ с недостающими правами")
+    @Description("Проверить, что получаем документ с недостающими правами")
+    void getDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getDocumentWithMissingRights("02c57a02-86ac-424b-a839-3004642788e5", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34122")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Получить документ c методом post")
+    @Description("Проверить, что получаем документ c методом post")
+    void getDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getDocumentWithThePostMethod("02c57a02-86ac-424b-a839-3004642788e5", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
 }
 
