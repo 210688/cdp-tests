@@ -17,6 +17,7 @@ import org.assertj.core.api.AssertionsForClassTypes;
 
 import java.util.List;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.AddressesEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
@@ -960,6 +961,18 @@ public class AddressesSteps {
     public static void verifyThatWeAreFindingDocumentByBtiNumberToTheUnsupportedUnom(UnomDoc[] document) {
         step("Проверить, что находим документ по номеру БТИ на неподдерживаемый \"unom\"в", () -> {
             assertThat(document).isEqualTo(new UnomDoc[0]);
+        });
+    }
+
+    public static UnomDoc[] searchForDocumentsByBtiNumberWithMissingRights(String unom, int expectedHttpStatusCode) {
+        return step("Поиск документов по номеру БТИ с недостающими правами", () -> {
+            Response response = givenAuthUser()
+                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(UnomDoc[].class);
         });
     }
 }

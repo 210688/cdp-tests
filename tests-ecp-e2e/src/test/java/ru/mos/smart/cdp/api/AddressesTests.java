@@ -3,6 +3,7 @@ package ru.mos.smart.cdp.api;
 import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
+import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
@@ -26,8 +27,7 @@ import java.io.IOException;
 
 import static api.steps.cdp.addresses.AddressesSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_NOT_FOUND;
-import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessageApi.*;
@@ -573,6 +573,20 @@ public class AddressesTests {
         UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberFromSpecialCharacters
                 ("67!", SC_OK);
         verifyThatWeAreFindingDocumentByBtiNumberToTheUnsupportedUnom(document);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2641")
+    @AllureId("34160")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск документов по номеру БТИ с недостающими правами")
+    @Description("Проверить, что находим документ по номеру БТИ с недостающими правами")
+    void searchForDocumentsByBtiNumberWithMissingRights() {
+        UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberWithMissingRights
+                ("67205", SC_FORBIDDEN);
     }
 }
 
