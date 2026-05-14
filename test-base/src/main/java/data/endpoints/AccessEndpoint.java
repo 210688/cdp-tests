@@ -7,6 +7,7 @@ public enum AccessEndpoint {
     ACCESS_DOCUMENT_TYPES_ALL("app/sys/access/documentTypes/all"),
     ACCESS_DOCUMENT_TYPES_REQUEST("/app/sys/access/documentTypes/REQUEST"),
     ACCESS_DOCUMENT_TYPES("/app/sys/access/documentTypes/"),
+    ACCESS_REQUST_SEND_NOTIFICATION_ACCESS("/app/sys/access/request/sendNotificationAccess/"),
     ACCESS_REQUEST_NOTIFY_REQUEST_AUTHOR("/app/sys/access/request/notifyRequestAuthor/"),
     ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST("app/sys/access/request/availableForTSUserList/"),
     ACCESS_LOG_DOC_ID("app/sys/access/log/"),

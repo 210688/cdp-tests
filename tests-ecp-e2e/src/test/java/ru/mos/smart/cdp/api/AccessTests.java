@@ -2212,6 +2212,7 @@ public class AccessTests {
                 ("NULL", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND.content);
     }
+
     @Test
     @AllureId("34053")
     @Owner("Gordienko")
@@ -2544,7 +2545,21 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("34091")
+    @AllureId("34104")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Отправить уведомление о предоставлении прав доступа в соответствии с заявкой с одним пустым полем \"documentId\"")
+    @Description("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с одним пустым полем \"documentId\"")
+    void sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithOneEmptyDocumentIdField() {
+        ErknmData errorMessage = AccessSteps.sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithOneEmptyDocumentIdField
+                ("NULL", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithOneEmptyDocumentIdField(errorMessage, SUBMIT_NOTIFICATION_OF_ACCESS_RIGHTS_GRANTED.content);
+    }
+
+    @Test
+    @AllureId("34105")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2563,12 +2578,40 @@ public class AccessTests {
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
+    @DisplayName("Отправить уведомление о предоставлении прав доступа в соответствии с заявкой из спецсимволов")
+    @Description("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой из спецсимволов")
+    void sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestFromSpecialCharacters() {
+        ErknmData errorMessage = AccessSteps.sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestFromSpecialCharacters
+                ("!", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestFromSpecialCharacters(errorMessage, SUBMIT_NOTIFICATION_OF_ACCESS_RIGHTS_GRANTED.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2597")
+    @AllureId("34106")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
     @DisplayName("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа из спецсимволов")
     @Description("Проверить, что получаем уведомление о результатах рассмотрения заявки на предоставление прав доступа из спецсимволов")
     void sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsFromSpecialCharacters() {
         ErknmData errorMessage = AccessSteps.sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsFromSpecialCharacters
                 ("!", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceiveNotificationAboutTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsFromSpecialCharacters(errorMessage, SEND_NOTIFICATION_OF_THE_RESULTS_OF_THE_REVIEW.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2599")
+    @AllureId("34106")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Отправить уведомление о предоставлении прав доступа в соответствии с заявкой с недостающими правами")
+    @Description("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с недостающими правами")
+    void sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithMissingRights() {
+        ErknmData errorMessage = AccessSteps.sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithMissingRights("a6d9bad2-07d4-424c-9e8f-d72a7088e3d8", SC_FORBIDDEN);
     }
 
     @Test
@@ -2586,7 +2629,21 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("34094")
+    @AllureId("34107")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Отправить уведомление о предоставлении прав доступа в соответствии с заявкой на неподдерживаемый документ")
+    @Description("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой на неподдерживаемый документ")
+    void sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestToAnUnsupportedDocument() {
+        ErknmData errorMessage = AccessSteps.sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestToAnUnsupportedDocument
+                ("a6d9bad2-07d4-424c-9e8f-d72a7088e3d8!", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestToAnUnsupportedDocument(errorMessage, SUBMIT_NOTIFICATION_OF_ACCESS_RIGHTS_GRANTED.content);
+    }
+
+    @Test
+    @AllureId("34108")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2605,12 +2662,40 @@ public class AccessTests {
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
             @Tag("platform")})
+    @DisplayName("Отправить уведомление о предоставлении прав доступа в соответствии с заявкой с методом GET")
+    @Description("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с методом GET")
+    void sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithTheGetMethod() {
+        ErknmData errorMessage = AccessSteps.sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithTheGetMethod
+                ("a6d9bad2-07d4-424c-9e8f-d72a7088e3d8!", SC_INTERNAL_SERVER_ERROR);
+        AccessSteps.verifyThatWeReceiveNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34095")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
     @DisplayName("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа с методом GET")
     @Description("Проверить, что получаем уведомление о результатах рассмотрения заявки на предоставление прав доступа с методом GET")
     void sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithTheGetMethod() {
         ErknmData errorMessage = AccessSteps.sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithTheGetMethod
                 ("a6d9bad2-07d4-424c-9e8f-d72a7088e3d8", SC_INTERNAL_SERVER_ERROR);
         AccessSteps.verifyThatWeReceiveNotificationAboutTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34109")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
+            @Tag("platform")})
+    @DisplayName("Отправить уведомление о предоставлении прав доступа в соответствии с заявкой с двумя документами")
+    @Description("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с двумя документами")
+    void sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithTwoDocuments() {
+        ErknmData errorMessage = AccessSteps.sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithTwoDocuments
+                ("a6d9bad2-07d4-424c-9e8f-d72a7088e3d8", "a6d9bad2-07d4-424c-9e8f-d72a7088e3d8", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeReceiveNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithTwoDocuments(errorMessage, SUBMIT_NOTIFICATION_OF_ACCESS_RIGHTS_GRANTED.content);
     }
 
     @Test
