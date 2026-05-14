@@ -560,5 +560,19 @@ public class AddressesTests {
                 ("!", SC_OK);
         verifyThatWeAreFindingDocumentByBtiNumberFromSpecialCharacters(document);
     }
+
+    @Test
+    @AllureId("34159")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов по номеру БТИ на неподдерживаемый \"unom\"")
+    @Description("Проверить, что находим документ по номеру БТИ на неподдерживаемый \"unom\"")
+    void searchForDocumentsByBtiNumberToTheUnsupportedUnom() {
+        UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberFromSpecialCharacters
+                ("67", SC_OK);
+        verifyThatWeAreFindingDocumentByBtiNumberToTheUnsupportedUnom(document);
+    }
 }
 

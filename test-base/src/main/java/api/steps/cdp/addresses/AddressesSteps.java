@@ -931,7 +931,6 @@ public class AddressesSteps {
             Response response = givenServiceUser()
                     .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -941,6 +940,25 @@ public class AddressesSteps {
 
     public static void verifyThatWeAreFindingDocumentByBtiNumberFromSpecialCharacters(UnomDoc[] document) {
         step("Проверить, что находим документ по номеру БТИ из спецсимволов", () -> {
+            assertThat(document).isEqualTo(new UnomDoc[0]);
+        });
+    }
+
+    public static UnomDoc[] searchForDocumentsByBtiNumberToTheUnsupportedUnom(String unom, int expectedHttpStatusCode) {
+        return step("Поиск документов по номеру БТИ на неподдерживаемый \"unom\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(UnomDoc[].class);
+        });
+    }
+
+    public static void verifyThatWeAreFindingDocumentByBtiNumberToTheUnsupportedUnom(UnomDoc[] document) {
+        step("Проверить, что находим документ по номеру БТИ на неподдерживаемый \"unom\"в", () -> {
             assertThat(document).isEqualTo(new UnomDoc[0]);
         });
     }
