@@ -890,7 +890,60 @@ public class AddressesSteps {
                     .isEqualTo(expectedFileOdopmDatasetIdSend);
         });
     }
+    public static UnomDoc[] searchForDocumentsByBtiNumberWithOneEmptyFieldUnom(String unom, int expectedHttpStatusCode) {
+        return step("Поиск документов по номеру БТИ с одним пустым полем \"unom\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(UnomDoc[].class);
+        });
+    }
 
+    public static void verifyThatWeAreFindingDocumentByBtiNumberWithOneEmptyFieldUnom(UnomDoc[] document) {
+        step("Проверить, что находим документ по номеру БТИ с одним пустым полем \"unom\"", () -> {
+            assertThat(document).isEqualTo(new UnomDoc[0]);
+        });
+    }
+
+    public static UnomDoc[] searchForDocumentsByBtiNumberWithTwoUnom(String unom, String s, int expectedHttpStatusCode) {
+        return step("Поиск документов по номеру БТИ c двумя \"unom\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom + "," + unom)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(UnomDoc[].class);
+        });
+    }
+
+    public static void verifyThatWeAreFindingDocumentByBtiNumberWithTwoUnom(UnomDoc[] document) {
+        step("Проверить, что находим документ по номеру БТИ c двумя \"unom\"", () -> {
+            assertThat(document).isEqualTo(new UnomDoc[0]);
+        });
+    }
+
+    public static UnomDoc[] searchForDocumentsByBtiNumberFromSpecialCharacters(String unom, int expectedHttpStatusCode) {
+        return step("Поиск документов по номеру БТИ из спецсимволов", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(UnomDoc[].class);
+        });
+    }
+
+    public static void verifyThatWeAreFindingDocumentByBtiNumberFromSpecialCharacters(UnomDoc[] document) {
+        step("Проверить, что находим документ по номеру БТИ из спецсимволов", () -> {
+            assertThat(document).isEqualTo(new UnomDoc[0]);
+        });
+    }
 }
 
 
