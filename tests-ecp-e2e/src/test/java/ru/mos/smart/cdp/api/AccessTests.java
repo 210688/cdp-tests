@@ -2212,7 +2212,6 @@ public class AccessTests {
                 ("NULL", SC_NOT_FOUND);
         AccessSteps.verifyThatWeReceiveRequestDocumentTypeDescriptionWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND.content);
     }
-
     @Test
     @AllureId("34053")
     @Owner("Gordienko")
@@ -2351,7 +2350,7 @@ public class AccessTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
-            @Tag("platform"), @Tag("defect")})
+            @Tag("platform")})
     @DisplayName("Получить описание типа документа \"REQUEST\" с методом POST")
     @Description("Проверить, что получаем описание типа документа \"REQUEST\" с методом POST")
     void getDescriptionOfTheDocumentTypeRequestWithThePostMethod() {

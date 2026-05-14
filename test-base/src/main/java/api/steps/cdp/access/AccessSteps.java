@@ -2869,6 +2869,7 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static void checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithOneEmptyFieldAnyDocumentTypeCode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
@@ -3489,6 +3490,7 @@ public class AccessSteps {
         return sendRequests("Поиск идентификатора документов заданного типа \"REQUEST\" с методом GET",
                 GET, url, filePath, httpStatusCode);
     }
+
     public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
@@ -3564,18 +3566,6 @@ public class AccessSteps {
             return response;
         });
     }
-
-    public static ErknmData getDescriptionsOfAllDocumentTypesWithThePostMethod(int httpStatusCode) {
-        return step("Получить описания всех типов документов с методом POST", () -> {
-            Response response = givenServiceUser()
-                    .post(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(ErknmData.class);
-        });
-    }
     public static ErknmData getDescriptionOfTheDocumentTypeRequestFromSpecialCharacters(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить описание типа документа \"REQUEST\" из спецсимволов", () -> {
             Response response = givenServiceUser()
@@ -3587,7 +3577,6 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
-
     public static void verifyThatWeReceiveDescriptionsOfAllDocumentTypesWithThePostMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POS" + expectedErrorUserMessage, () -> {
@@ -3624,7 +3613,6 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
-
     public static void verifyThatWeReceiveRequestDocumentTypeDescriptionFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем описание типа документа \"REQUEST\" из спецсимволов" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -3635,7 +3623,6 @@ public class AccessSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
-
     public static ErknmData grantAccessRightsForRequestFromSpecialCharacters(String requestId, int httpStatusCode) {
         return step("Предоставить права доступа по заявке из спецсимволов", () -> {
             String url = String.format("%s%s/", ACCESS_REQUEST_ASSIGN_AUTHORITY.getUrl(), requestId);
@@ -3661,6 +3648,17 @@ public class AccessSteps {
         });
     }
 
+    public static void verifyThatWeReceiveRequestDocumentTypeDescriptionWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание типа документа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static ErknmData grantAccessRightsForRequestWithMissingRights(String requestId, int httpStatusCode) {
         return step("Предоставить права доступа по заявке с недостающими правами", () -> {
             String url = String.format("%s%s/", ACCESS_REQUEST_ASSIGN_AUTHORITY.getUrl(), requestId);
@@ -3673,6 +3671,7 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static ErknmData getDescriptionOfTheDocumentTypeRequestWithMissingRights(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить описание типа документа \"REQUEST\" с недостающими правами", () -> {
             Response response = givenAuthUser()
@@ -3684,7 +3683,6 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
-
     public static ErknmData grantAccessRightsForRequestToAnUnsupportedId(String requestId, int httpStatusCode) {
         return step("Предоставить права доступа по заявке на неподдерживаемый id", () -> {
             String url = String.format("%s%s/", ACCESS_REQUEST_ASSIGN_AUTHORITY.getUrl(), requestId);
@@ -3708,7 +3706,6 @@ public class AccessSteps {
             return response.as(ErknmData.class);
         });
     }
-
     public static void verifyThatWeAreReceivingAccessRightsForRequestToAnUnsupportedId
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем права доступа по заявке на неподдерживаемый id" + expectedErrorUserMessage, () -> {
@@ -3765,6 +3762,17 @@ public class AccessSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(RolesListItem[].class);
+        });
+    }
+    public static ErknmData getDescriptionsOfAllDocumentTypesWithThePostMethod(int httpStatusCode) {
+        return step("Получить описания всех типов документов с методом POST", () -> {
+            Response response = givenServiceUser()
+                    .post(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
         });
     }
 
@@ -3850,6 +3858,7 @@ public class AccessSteps {
             return response;
         });
     }
+
     public static Response getDescriptionOfTheDocumentTypeMail(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить описание типа документа \"MAIL\"", () -> {
             Response response = givenServiceUser()
