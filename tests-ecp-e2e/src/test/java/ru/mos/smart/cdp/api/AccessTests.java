@@ -2136,6 +2136,7 @@ public class AccessTests {
     void searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode() throws IOException {
         ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode
                 ("REQUEST", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentIdentifierOfTheSpecifiedTypeRequestWithOneEmptyFieldQueryNode(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
