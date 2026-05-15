@@ -5,10 +5,7 @@ import helpers.junit.annotations.cdp_2.ServiceUser;
 import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.constructorForm.ErrorResponseDto;
-import models.constructorForm.FormSetupResult;
-import models.constructorForm.SuccessObjectDto;
-import models.constructorForm.TestElementData;
+import models.constructorForm.*;
 import models.constructorForm.update.ObjectFormResponse;
 import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.DisplayName;
@@ -16,6 +13,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.FileDownloadManager;
+import utils.testBase.ConstructorFormTestBase;
 
 import java.util.List;
 
@@ -23,6 +21,7 @@ import static api.steps.constructorForm2.BaseSteps.deleteObjects;
 import static api.steps.constructorForm2.DictionaryAsserts.*;
 import static api.steps.constructorForm2.DictionaryRowsSteps.deleteRowsByPivot;
 import static api.steps.constructorForm2.ObjectApi.createObject;
+import static api.steps.constructorForm2.ObjectDeletionSteps.deleteOneAndVerify;
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.*;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
@@ -45,7 +44,7 @@ import static utils.RandomUtils.generateEnglishStringMixed;
 @UseTestFiles
 @Epic("SMART")
 @Feature("LCS")
-public class CreateDictionaryTests {
+public class CreateDictionaryTests extends ConstructorFormTestBase {
     private static final String result = generateEnglishStringMixed(201);
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
 
@@ -57,15 +56,16 @@ public class CreateDictionaryTests {
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать справочник")
-    @Description("Проверить, что создается справочник с тестовыми данными")
+    @Description("Проверить, что справочник успешно удаляется")
     void checkCreateDictionaryTest() {
         SuccessObjectDto createdDto = createObject(DICTIONARY, d -> d
                 .setObjectType("Dictionary")
                 .setCode("dictionary_autotest")
                 .setName("Справочник в рамках автотеста")
                 .setAuthor("autotest")
-                .setParentId(2729)
+                .setParentId(folderId)
         );
+
         int createDictionaryId = createdDto.getId();
 
         try {
@@ -73,12 +73,34 @@ public class CreateDictionaryTests {
                     createdDto,
                     "dictionary_autotest",
                     "Справочник в рамках автотеста",
-                    2729,
+                    folderId,
                     "autotest");
 
         } finally {
             deleteObjects(List.of(createDictionaryId));
         }
+    }
+
+    @Test
+    @Story("Изменения справочника")
+    @Component("История изменений / Добавление атрибута")
+    @AllureId("34162")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @DisplayName("Удаление ранее созданного справочника")
+    @Description("Проверить, что созданный справочник успешно удаляется")
+    void checkDeleteDictionaryTest() {
+
+        SuccessObjectDto createdDto = createObject(DICTIONARY, d -> d
+                .setObjectType("Dictionary")
+                .setCode("dictionary_delete_autotest")
+                .setName("Справочник для удаления")
+                .setAuthor("autotest")
+                .setParentId(folderId)
+        );
+
+        deleteOneAndVerify(createdDto.getId());
     }
 
     @Test

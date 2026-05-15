@@ -150,14 +150,14 @@ public class ReportConstructorFormTests {
     @AllureId("20715")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавление фильтров И")
+    @DisplayName("Добавление фильтра И в справочник")
     @Description("Проверить, что в справочник добавляется фильтр 'И' ")
-    public void checkAddFiltersAnd() {
-        FormSetupResult dictionary = setupTestDictionaryWithoutCleanup(DICTIONARY);
+    public void checkAddFiltersAnd(FormRegistry formRegistry) {
+        FormSetupResult dictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictId = dictionary.getDictionaryId();
-        FormSetupResult saveDictionary = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        FormSetupResult saveDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int saveDictionaryId = saveDictionary.getDictionaryId();
-        ReportSetupResult persistentReport = setupTestReportWithoutCleanup(FORM_REPORT, dictId);
+        ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictId);
         addFiltersAnd(dictId, saveDictionaryId, 200);
     }
 

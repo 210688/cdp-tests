@@ -11,7 +11,6 @@ import static org.assertj.core.api.Fail.fail;
 
 public class FolderHelper {
     protected static final AssertionService lcs = new AssertionService();
-    protected static final ConstructorFormSteps lcsSteps = new ConstructorFormSteps();
 
     public static int createFolderAndGetId() {
         return step("Создать папку и получить ее идентификатор", () -> {
