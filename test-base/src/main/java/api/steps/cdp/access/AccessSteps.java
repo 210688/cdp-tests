@@ -1988,6 +1988,18 @@ public class AccessSteps {
         });
     }
 
+    public static void verifyThatWeAreReceivingSearchForTheIdentifierOfDocumentsOfTheSpecifiedTypeRequestWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static void verifyThatWeAreGettingSearchForDocumentIdentifierOfTheSpecifiedTypeRequestWithOneEmptyFieldQueryNode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"queryNode\"" + expectedErrorUserMessage, () -> {
@@ -3675,7 +3687,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response getDescriptionsOfAllDocumentTypesWithMissingPermissions(int httpStatusCode) {
+    public static ErknmData getDescriptionsOfAllDocumentTypesWithMissingPermissions(int httpStatusCode) {
         return step("Получить описания всех типов документов с недостающими правами", () -> {
             Response response = givenAuthUser()
                     .get(ACCESS_DOCUMENT_TYPES_ALL.getUrl())
@@ -3683,7 +3695,7 @@ public class AccessSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(ErknmData.class);
         });
     }
 
@@ -4410,6 +4422,18 @@ public class AccessSteps {
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем списки пользователей для предоставления прав доступа с методом POST" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static void verifyThatWeReceiveDescriptionsOfAllTypesOfDocumentsWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описания всех типов документов с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)

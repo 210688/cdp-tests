@@ -2193,6 +2193,7 @@ public class AccessTests {
     void searchForDocumentIdentifierOfTheGivenTypeRequestWithMissingRights() throws IOException {
         ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithMissingRights
                 ("REQUEST", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeAreReceivingSearchForTheIdentifierOfDocumentsOfTheSpecifiedTypeRequestWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2260,7 +2261,8 @@ public class AccessTests {
     @DisplayName("Получить описания всех типов документов с недостающими правами")
     @Description("Проверить, что получаем описания всех типов документов с недостающими правами")
     void getDescriptionsOfAllDocumentTypesWithMissingPermissions() {
-        AccessSteps.getDescriptionsOfAllDocumentTypesWithMissingPermissions(SC_FORBIDDEN);
+        ErknmData errorMessage = AccessSteps.getDescriptionsOfAllDocumentTypesWithMissingPermissions(SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveDescriptionsOfAllTypesOfDocumentsWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
