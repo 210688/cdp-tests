@@ -2517,7 +2517,8 @@ public class AccessTests {
     @DisplayName("Получить списки пользователей для предоставления прав доступа с недостающими правами")
     @Description("Проверить, что получаем списки пользователей для предоставления прав доступа с недостающими правами")
     void obtainListsOfUsersToGrantAccessRightsWithMissingRights() {
-        Response response = AccessSteps.obtainListsOfUsersToGrantAccessRightsWithMissingRights("Тестовый", SC_FORBIDDEN);
+        ErknmData errorMessage = AccessSteps.obtainListsOfUsersToGrantAccessRightsWithMissingRights("Тестовый", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveListsOfUsersToGrantAccessRightsWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test

@@ -1988,6 +1988,18 @@ public class AccessSteps {
         });
     }
 
+    public static void verifyThatWeReceiveListsOfUsersToGrantAccessRightsWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем списки пользователей для предоставления прав доступа с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static void verifyThatWeReceiveListsOfRolesToGrantAccessRightsWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем списки ролей для предоставления прав доступа с недостающими правами" + expectedErrorUserMessage, () -> {
@@ -4387,7 +4399,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response obtainListsOfUsersToGrantAccessRightsWithMissingRights(String fio, int httpStatusCode) {
+    public static ErknmData obtainListsOfUsersToGrantAccessRightsWithMissingRights(String fio, int httpStatusCode) {
         return step("Получить списки пользователей для предоставления прав доступа с недостающими правами", () -> {
             Response response = givenAuthUser()
                     .get(ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST.getUrl() + fio)
@@ -4395,7 +4407,7 @@ public class AccessSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(ErknmData.class);
         });
     }
 
