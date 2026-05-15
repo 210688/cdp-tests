@@ -892,6 +892,20 @@ public class AddressesSteps {
                     .isEqualTo(expectedFileOdopmDatasetIdSend);
         });
     }
+    public static ErknmData updateDocumentDataWithAllEmptyFields(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа со всеми пустыми полями", () -> {
+            String requestMessage = "{}";
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
     public static ErknmData getDocumentWithOneEmptyIdField(String id, int httpStatusCode) {
         return step("Получить документ с одним пустым полем \"id\"", () -> {
             Response response = givenServiceUser()
@@ -904,6 +918,42 @@ public class AddressesSteps {
         });
     }
 
+    public static void verifyThatTheDocumentDataIsUpdatedWithAllEmptyFields(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData updateDocumentDataWithOneEmptyIdFieldInAddresses(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа с одним пустым полем \"id\" в addresses", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheDocumentDataIsUpdatedWithOneEmptyIdFieldInAddresses(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа с одним пустым полем \"id\" в addresses" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static void checkThatWeReceiveDocumentWithOneEmptyIdField(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документ с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -915,6 +965,21 @@ public class AddressesSteps {
         });
     }
 
+
+    public static ErknmData updateDocumentDataWithOneEmptyFieldJsonPatchAddresses(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа с одним пустым полем \"jsonPatch\" в addresses", () -> {
+            String requestMessage = "{}";
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
     public static ErknmData getDocumentFromSpecialCharacters(String id, int httpStatusCode) {
         return step("Получить документ из спецсимволов", () -> {
             Response response = givenServiceUser()
@@ -927,6 +992,72 @@ public class AddressesSteps {
         });
     }
 
+    public static void verifyThatTheDocumentWithOneEmptyFieldJsonPatchAddresses(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа с одним пустым полем \"jsonPatch\" в addresses" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static Response updateDocumentDataWithTrueFlagsAddresses(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа с флагами true в addresses", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
+            String url = String.format("%s/%s?reindex=true&skipUnchanged=true", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response updateDocumentDataWithEmptyFlagsAddresses(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа с флагами -- в addresses", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
+            String url = String.format("%s/%s", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
+
+    public static ErknmData updateDocumentDataWithTwoIdsAddresses(String id, String s, int expectedHttpStatusCode) {
+        return step("Обновить данные документа c двумя id в addresses", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id + "," + id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheDocumentDataIsUpdatedWithTwoIdsAddresses(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа c двумя id в addresses" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static void checkThatWeReceiveDocumentFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документ из спецсимволов" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -938,6 +1069,20 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData updateDocumentDataToAnUnsupportedIdAddresses(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа на неподдерживаемый id в addresses", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
     public static ErknmData getDocumentTwoIds(String id, String s, int httpStatusCode) {
         return step("Получить документ c двумя id", () -> {
             Response response = givenServiceUser()
@@ -949,7 +1094,16 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
-
+    public static void verifyThatTheDocumentDataIsUpdatedToAnUnsupportedIdAddresses(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа на неподдерживаемый id в addresses" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static void checkThatWeReceiveDocumentTwoIds(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документ c двумя id" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -960,7 +1114,20 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
-
+    public static ErknmData updateDocumentDataWithMissingRightsAddresses(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа с недостающими правами в addresses", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenAuthUser()
+                    .body(requestMessage)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
     public static ErknmData getDocumentToAnUnsupportedId(String id, int httpStatusCode) {
         return step("Получить документ на неподдерживаемый id", () -> {
             Response response = givenServiceUser()
@@ -996,6 +1163,20 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData updateDocumentDataWithThePostMethodAddresses(String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа c методом get в addresses", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+            }
     public static ErknmData getDocumentWithThePostMethod(String id, int httpStatusCode) {
         return step("Получить документ c методом post", () -> {
             Response response = givenServiceUser()
@@ -1008,9 +1189,153 @@ public class AddressesSteps {
         });
     }
 
+
+    public static void verifyThatTheDocumentDataWithThePostMethodAddresses(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа c методом post в addresses" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static void verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithThePostMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Получить документ c методом post" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData deleteDocumentWithOneEmptyIdField(String id, int httpStatusCode) {
+        return step("Удалить документ с одним пустым полем \"id\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void makeSureWeAreDeletingDocumentWithOneEmptyIdField(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляем документ с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData deleteDocumentFromSpecialCharacters(String id, int httpStatusCode) {
+        return step("Удалить документ из спецсимволов", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void makeSureWeAreDeletingDocumentFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляем документ из спецсимволов" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+    public static ErknmData deleteDocumentWithTwoIds(String id, String s, int httpStatusCode) {
+        return step("Удалить документ c двумя id", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id + "," + id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void makeSureWeAreDeletingDocumentWithTwoIds(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляем документ c двумя id" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData deleteDocumentToAnUnsupportedId(String id, int httpStatusCode) {
+        return step("Удалить документ c двумя id", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void makeSureWeAreDeletingDocumentToAnUnsupportedId(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляем документ на неподдерживаемый id" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData deleteDocumentWithMissingRights(String id, int httpStatusCode) {
+        return step("Удалить документ с недостающими правами", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id);
+            Response response = givenAuthUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static ErknmData deleteDocumentWithThePostMethod(String id, int httpStatusCode) {
+        return step("Удалить документ c методом post", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreDeletingDocumentUsingThePostMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляем документ c методом post" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();

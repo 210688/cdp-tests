@@ -53,6 +53,8 @@ public enum ErrorMessageApi {
     DOCUMENTS_TYPE_IS_NOT_SUPPORTED("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Тип документа не поддерживается."),
     DOCUMENT_NOT_FOUND("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Ошибка патча документа Заявка на предоставление прав доступа.," +
             " Документ не найден."),
+    UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND("Обновление данных документа: ресурс не найден, Ошибка патча документа Адрес.," +
+            " Документ не найден."),
     JSON_PARSE_ERROR("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot" +
             " deserialize instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT" +
             " token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize" +
@@ -125,6 +127,7 @@ public enum ErrorMessageApi {
     IDEENTIFIERS_INVALID_REQUEST("Получение документов заданного типа по массиву идентификаторов: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     ERROR_UPDATING_DOCUMENT("Ошибка обновления документа Заявка на предоставление прав доступа."),
     ERROR_RECEIVING_DOCUMENT_ADDRESS("Получение документа: ресурс не найден, Ошибка получения документа Адрес., Документ не найден."),
+    ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE("Удаление документа: ресурс не найден, Ошибка удаления документа Адрес., Ошибка получения документа Адрес., Документ не найден."),
     GETTING_NUMBER_OF_DOCUMENTS("Получение количества документов заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     SEARCH_FOR_DOCUMENTS_OF_GIVEN_TYPE_BY_NODES("Поиск документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT("Получение количества документов заданного типа: ресурс не найден, Тип документа не поддерживается."),
