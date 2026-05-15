@@ -1810,6 +1810,7 @@ public class AccessTests {
     void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithMissingRights() {
         ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithMissingRights
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
