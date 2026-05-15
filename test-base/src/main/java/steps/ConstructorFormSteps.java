@@ -125,7 +125,6 @@ public class ConstructorFormSteps {
                         .body(filledJson)
                         .post(url)
                         .then()
-                        .log().all()
                         .extract()
                         .response();
 
@@ -278,7 +277,6 @@ public class ConstructorFormSteps {
             Response response = givenAs()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(DictionaryItem.class);

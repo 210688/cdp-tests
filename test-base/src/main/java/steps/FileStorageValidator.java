@@ -26,7 +26,6 @@ public class FileStorageValidator {
                     .multiPart("formFile", request.getFormFile(), "application/text/plain")
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);

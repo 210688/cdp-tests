@@ -64,10 +64,8 @@ public abstract class BaseSteps {
     static String createObjectData(SuccessObjectDto requestBody, int expectedStatus) {
         Response response = givenAs()
                 .body(requestBody)
-                .log().body()
                 .post(META_OBJECT_ENDPOINT.getUrl())
                 .then()
-                .log().all()
                 .extract()
                 .response();
         checkStatusCode(response.statusCode(), expectedStatus);
