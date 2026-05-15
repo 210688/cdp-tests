@@ -79,7 +79,6 @@ public class UploadFileInFilestorageFromConstructorFormTests {
     //TODO методы УДАЛЕНИЯ
 
     @Test
-    @Disabled
     @AllureId("31122")
     @Epic("SMART")
     @Feature("LCS")
@@ -98,6 +97,7 @@ public class UploadFileInFilestorageFromConstructorFormTests {
                 .isValid()
                 .all();
     }
+    //TODO Перенести в параметризированый тест после принятия мерджа !20
 
     @Test
     @Component("Скачивание файла")
