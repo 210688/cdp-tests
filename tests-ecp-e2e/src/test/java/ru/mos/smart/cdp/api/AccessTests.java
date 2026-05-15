@@ -2643,6 +2643,7 @@ public class AccessTests {
     void sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithMissingRights() {
         ErknmData errorMessage = AccessSteps.sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithMissingRights
                 ("a6d9bad2-07d4-424c-9e8f-d72a7088e3d8", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveNotificationOfTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
