@@ -1655,6 +1655,7 @@ public class AccessTests {
     @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с недостающими правами")
     void getFullLogEntryInformationForVirtualEntityDocumentWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.getFullLogEntryInformationForVirtualEntityDocumentWithMissingPermissions(getDocumentValue("ACCESS_LOG_ID"), SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
