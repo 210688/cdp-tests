@@ -614,6 +614,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_USERS_ALL_RESPONSE", "filesForTests/mdm/mdm_users_all/stage/response.json");
         stageValues.put("MDM_USERS_ALL_SNILS", "112-233-445 95");
         stageValues.put("ADDRESSES_ADDRESS_CREATE_ERROR_REQUEST", "filesForTests/addresses/addresses_address_create/error_request/request.json");
+        stageValues.put("ADDRESSES_UPDATE_ID_TRUE_RESPONSE", "filesForTests/addresses/addresses_update_true_flags/response.json");
         stageValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSES", "filesForTests/access/access_list_fio/stage/response.json");
         stageValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_FIO", "тестовый автотест");
         stageValues.put("ACCESS_DOCUMENT_TYPES_MAIL_RESPONSE", "filesForTests/access/access_document_types_mail/response.json");
@@ -1211,6 +1212,7 @@ public class DocumentValueProvider {
         preProdValues.put("MDM_USERS_ALL_SNILS", "112-233-445 95");
         preProdValues.put("ADDRESSES_ADDRESS_CREATE_ERROR_REQUEST", "filesForTests/addresses/addresses_address_create/error_request/request.json");
         preProdValues.put("ADDRESSES_FIND_BY_GLOBAL_IDS_ERROR_REQUEST", "filesForTests/addresses/addresses_find_by_global_ids/request/error_ids/request.json");
+        preProdValues.put("ADDRESSES_UPDATE_ID_TRUE_RESPONSE", "filesForTests/addresses/addresses_update_true_flags/response.json");
         preProdValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_FIO", "тестовый автотест");
         preProdValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSES", "filesForTests/access/access_list_fio/preprod/response.json");
         preProdValues.put("ACCESS_DOCUMENT_TYPES_MAIL_RESPONSE", "filesForTests/access/access_document_types_mail/response.json");
@@ -1749,6 +1751,7 @@ public class DocumentValueProvider {
         prodValues.put("MDM_USERS_ALL_SNILS", "00000075637");
         prodValues.put("ADDRESSES_ADDRESS_CREATE_ERROR_REQUEST", "filesForTests/addresses/addresses_address_create/error_request/request.json");
         prodValues.put("ADDRESSES_FIND_BY_GLOBAL_IDS_ERROR_REQUEST", "filesForTests/addresses/addresses_find_by_global_ids/request/error_ids/request.json");
+        prodValues.put("ADDRESSES_UPDATE_ID_TRUE_RESPONSE", "filesForTests/addresses/addresses_update_true_flags/response.json");
         prodValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_FIO", "тестовая учетная запись для автотестов по платформе");
         prodValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSES", "filesForTests/access/access_list_fio/prod/response.json");
         prodValues.put("ACCESS_DOCUMENT_TYPES_MAIL_RESPONSE", "filesForTests/access/access_document_types_mail/response.json");

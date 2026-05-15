@@ -592,6 +592,94 @@ public class AddressesTests {
     }
 
     @Test
+    @AllureId("34129")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Обновить данные документа со всеми пустыми полями в addresses")
+    @Description("Проверить, что обновляются данные документа со всеми пустыми полями в addresses")
+    void updateDocumentDataWithAllEmptyFieldsAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataWithAllEmptyFields("NULL", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithAllEmptyFields(errorMessage, JSON_PARSE_ERROR.content);
+    }
+
+    @Test
+    @AllureId("34130")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Обновить данные документа с одним пустым полем \"id\" в addresses")
+    @Description("Проверить, что обновляются данные документа с одним пустым полем \"id\" в addresses")
+    void updateDocumentDataWithOneEmptyIdFieldInAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataWithOneEmptyIdFieldInAddresses("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithOneEmptyIdFieldInAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("34131")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Обновить данные документа с одним пустым полем \"jsonPatch\" в addresses")
+    @Description("Проверить, что обновляются данные документа с одним пустым полем \"jsonPatch\" в addresses")
+    void updateDocumentDataWithOneEmptyFieldJsonPatchAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataWithOneEmptyFieldJsonPatchAddresses("1262964122", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheDocumentWithOneEmptyFieldJsonPatchAddresses(errorMessage, JSON_PARSE_ERROR.content);
+    }
+
+    @Test
+    @AllureId("34132")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Обновить данные документа с флагами true в addresses")
+    @Description("Проверить, что обновляются данные документа с флагами true в addresses")
+    void updateDocumentDataWithTrueFlagsAddresses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_TRUE_RESPONSE"));
+        Response response = AddressesSteps.updateDocumentDataWithTrueFlagsAddresses("1262964122", SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа с флагами true в addresses",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34133")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform")})
+    @DisplayName("Обновить данные документа с флагами -- в addresses")
+    @Description("Проверить, что обновляются данные документа с флагами -- в addresses")
+    void updateDocumentDataWithEmptyFlagsAddresses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_TRUE_RESPONSE"));
+        Response response = AddressesSteps.updateDocumentDataWithEmptyFlagsAddresses("1262964122", SC_OK);
+        checkJsonEquality("Проверить, что обновляются данные документа с флагами -- в addresses",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34134")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Обновить данные документа c двумя id в addresses")
+    @Description("Проверить, что обновляются данные документа c двумя id в addresses")
+    void updateDocumentDataWithTwoIdsAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataWithTwoIdsAddresses("1262964122", "1262964122", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithTwoIdsAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("34135")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Обновить данные документа на неподдерживаемый id в addresses")
+    @Description("Проверить, что обновляются данные документа на неподдерживаемый id в addresses")
+    void updateDocumentDataToAnUnsupportedIdAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataToAnUnsupportedIdAddresses("1262964122!", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedToAnUnsupportedIdAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+    }
+
+    @Test
     @AllureId("34117")
     @Owner("Gordienko")
     @Layer("api")
@@ -636,12 +724,12 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ на неподдерживаемый id")
     void getDocumentToAnUnsupportedId() {
         ErknmData errorMessage = AddressesSteps.getDocumentToAnUnsupportedId("02c57a02-86ac-424b-a839-3004642788e5!", SC_NOT_FOUND);
-        AddressesSteps.checkThatWeReceiveDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS.content);
+        AddressesSteps.checkThatWeReceiveDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
     }
 
     @Test
-    @Defect("https://itpm.mos.ru/browse/CDP-2604")
-    @AllureId("34121")
+    @Defect("https://itpm.mos.ru/browse/CDP-2623")
+    @AllureId("34136")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -666,12 +754,37 @@ public class AddressesTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2623")
+    @AllureId("34136")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Обновить данные документа с недостающими правами в addresses")
+    @Description("Проверить, что обновляются данные документа с недостающими правами в addresses")
+    void updateDocumentDataWithMissingRightsAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataWithMissingRightsAddresses("1262964122", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34137")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Обновить данные документа c методом post в addresses")
+    @Description("Проверить, что обновляются данные документа c методом post в addresses")
+    void updateDocumentDataWithThePostMethodAddresses() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataWithThePostMethodAddresses("1262964122", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatTheDocumentDataWithThePostMethodAddresses(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2627")
     @AllureId("34154")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить документ с недостающими правами")
     @Description("Проверить, что получаем документ с недостающими правами")
     void getDocumentWithMissingRights() {
@@ -688,6 +801,83 @@ public class AddressesTests {
     void getDocumentWithThePostMethod() {
         ErknmData errorMessage = AddressesSteps.getDocumentWithThePostMethod("02c57a02-86ac-424b-a839-3004642788e5", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34123")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ с одним пустым полем \"id\"")
+    @Description("Проверить, что удаляем документ с одним пустым полем \"id\"")
+    void deleteDocumentWithOneEmptyIdField() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithOneEmptyIdField("NULL", SC_NOT_FOUND);
+        AddressesSteps.makeSureWeAreDeletingDocumentWithOneEmptyIdField(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+    }
+
+    @Test
+    @AllureId("34124")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ из спецсимволов")
+    @Description("Проверить, что удаляем документ из спецсимволов")
+    void deleteDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentFromSpecialCharacters("!", SC_NOT_FOUND);
+        AddressesSteps.makeSureWeAreDeletingDocumentFromSpecialCharacters(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+    }
+
+    @Test
+    @AllureId("34125")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ c двумя id")
+    @Description("Проверить, что удаляем документ c двумя id")
+    void deleteDocumentWithTwoIds() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithTwoIds("02c57a02-86ac-424b-a839-3004642788e5",
+                "02c57a02-86ac-424b-a839-3004642788e5", SC_NOT_FOUND);
+        AddressesSteps.makeSureWeAreDeletingDocumentWithTwoIds(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+    }
+
+    @Test
+    @AllureId("34126")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ на неподдерживаемый id")
+    @Description("Проверить, что удаляем документ на неподдерживаемый id")
+    void deleteDocumentToAnUnsupportedId() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentToAnUnsupportedId("02c57a02-86ac-424b-a839-3004642788e5!",
+                SC_NOT_FOUND);
+        AddressesSteps.makeSureWeAreDeletingDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2614")
+    @AllureId("34127")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Удалить документ с недостающими правами")
+    @Description("Проверить, что удаляем документ с недостающими правами")
+    void deleteDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithMissingRights("02c57a02-86ac-424b-a839-3004642788e5!",
+                SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34128")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ c методом post")
+    @Description("Проверить, что удаляем документ c методом post")
+    void deleteDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithThePostMethod("02c57a02-86ac-424b-a839-3004642788e5!",
+                SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeAreDeletingDocumentUsingThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
 }
 
