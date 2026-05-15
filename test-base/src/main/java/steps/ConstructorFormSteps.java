@@ -98,6 +98,7 @@ public class ConstructorFormSteps {
 
                 Response response = givenAs()
                         .body(filledJson)
+                        .log().body()
                         .put(formModelUrl)
                         .then()
                         .extract()
@@ -125,6 +126,7 @@ public class ConstructorFormSteps {
                         .body(filledJson)
                         .post(url)
                         .then()
+                        .log().all()
                         .extract()
                         .response();
 
@@ -228,6 +230,7 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(REVOKE_SUBJECT_PERMISSIONS.getUrl())
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
