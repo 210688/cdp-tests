@@ -2342,6 +2342,7 @@ public class AccessTests {
     @Description("Проверить, что получаем права доступа по заявке с недостающими правами")
     void grantAccessRightsForRequestWithMissingRights() {
         ErknmData errorMessage = AccessSteps.grantAccessRightsForRequestWithMissingRights(getDocumentValue("ACCESS_LOG_ID_DOC"), SC_FORBIDDEN);
+        AccessSteps.verifyThatWeAreReceivingAccessRightsForRequestWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
