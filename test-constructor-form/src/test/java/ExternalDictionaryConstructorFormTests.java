@@ -11,7 +11,12 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.ConstructorFormTestBase;
 
+import java.util.List;
+
+import static api.steps.constructorForm2.BaseSteps.deleteObjects;
+import static api.steps.constructorForm2.DictionaryAsserts.checkDictionaryCreated;
 import static api.steps.constructorForm2.ObjectApi.createObject;
+import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.EXTERNAL_DICTIONARY;
 import static steps.ConstructorFormSteps.addConnectionAndSaveDictionary;
 
@@ -30,11 +35,25 @@ public class ExternalDictionaryConstructorFormTests extends ConstructorFormTestB
     @DisplayName("Добавить элементы в тестовый справочник")
     @Description("Проверить успешное добавление связей и сохранение справочника")
     void checkAddConnectionAndSaveExternalDictionary(FormRegistry formRegistry) {
-        SuccessObjectDto dto = createObject(EXTERNAL_DICTIONARY);
-        int dictionaryId = dto.getId();
+        SuccessObjectDto createdDto = createObject(EXTERNAL_DICTIONARY, d -> d
+                .setAuthor("autotest")
+                .setParentId(folderId)
+        );
+
+        int dictionaryId = createdDto.getId();
         formRegistry.register(dictionaryId);
-        String code = dto.getCode();
+
+        String code = createdDto.getCode();
         Response response = addConnectionAndSaveDictionary(String.valueOf(dictionaryId), code, 200);
+
+        checkDictionaryCreated(
+                createdDto,
+                EXTERNAL_DICTIONARY,
+                createdDto.getCode(),
+                EXTERNAL_DICTIONARY.getName(),
+                folderId,
+                "autotest"
+        );
     }
 }
 

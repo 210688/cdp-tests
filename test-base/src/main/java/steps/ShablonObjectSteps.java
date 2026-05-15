@@ -89,7 +89,6 @@ public class ShablonObjectSteps {
                     try {
                         String url = SAVE_OBJECT_INDICATOR.getUrlWithParams(indicatorId);
                         String template = jsonShablon(VALIDATE_SCHEMA_INDICATOR);
-                        //String template = readStringFromFile(getDocumentValueCF("VALIDATE_SCHEMA_INDICATOR"));
                         String filledJson = template
                                 .replace("{{indicatorId}}", indicatorId)
                                 .replace("{{dictId}}", dictId)

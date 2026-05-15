@@ -56,12 +56,9 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать справочник")
-    @Description("Проверить, что справочник успешно удаляется")
+    @Description("Проверить, что справочник успешно создается")
     void checkCreateDictionaryTest() {
         SuccessObjectDto createdDto = createObject(DICTIONARY, d -> d
-                .setObjectType("Dictionary")
-                .setCode("dictionary_autotest")
-                .setName("Справочник в рамках автотеста")
                 .setAuthor("autotest")
                 .setParentId(folderId)
         );
@@ -71,11 +68,12 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
         try {
             checkDictionaryCreated(
                     createdDto,
-                    "dictionary_autotest",
-                    "Справочник в рамках автотеста",
+                    DICTIONARY,
+                    createdDto.getCode(),
+                    DICTIONARY.getName(),
                     folderId,
-                    "autotest");
-
+                    "autotest"
+            );
         } finally {
             deleteObjects(List.of(createDictionaryId));
         }

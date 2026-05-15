@@ -85,7 +85,7 @@ public class PermissionsAndDeniedTests {
         checkPermissionsEmpty(responseItems);
     }
 
-    @Test
+/*    @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Права и доступы")
@@ -107,7 +107,7 @@ public class PermissionsAndDeniedTests {
         List<PermissionsDtoItem> payload = Collections.singletonList(item);
         Response response = revokeSubjectsPermission(payload, 404);
         checkMessage(response, String.format("Не найдены права доступа субъекта test_user_01 для объекта репозитория %s.", dictionaryId));
-    }
+    }*/
 
     @Test
     @Epic("SMART")

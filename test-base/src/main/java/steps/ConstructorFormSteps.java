@@ -24,9 +24,10 @@ import java.util.Map;
 
 import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.*;
-import static data.enums.constructorForm2.DataKey.MODEL_REQUEST;
+import static data.enums.constructorForm2.DataKey.*;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
+import static helpers.constructorForm.DataValueProviderConstructorForm.jsonShablon;
 import static helpers.constructorForm.DataValueProviderConstructorForm2.json;
 import static io.qameta.allure.Allure.step;
 import static io.restassured.http.ContentType.MULTIPART;
@@ -116,26 +117,24 @@ public class ConstructorFormSteps {
 
     public static Response addConnectionAndSaveDictionary(String dictId, String code, int httpStatusCode) {
         return step("Добавить соединение и сохранить справочник", () -> {
-            try {
-                String url = SAVE_OBJECT_ENDPOINT.getUrlWithParams(dictId);
-                String template = readStringFromFile(getDocumentValueCF("CONNECTION_RESPONSE"));
-                String filledJson = template
-                        .replace("{{code}}", code)
-                        .replace("{{dictId}}", dictId);
-                Response response = givenAs()
-                        .body(filledJson)
-                        .post(url)
-                        .then()
-                        .log().all()
-                        .extract()
-                        .response();
 
-                checkStatusCode(response.statusCode(), httpStatusCode);
-                return response;
+            String template = json(CONNECTION_RESPONSE);
 
-            } catch (IOException e) {
-                throw new RuntimeException("Ошибка при чтении или парсинге JSON шаблона", e);
-            }
+            String filledJson = template
+                    .replace("{{code}}", code)
+                    .replace("{{dictId}}", dictId);
+
+            Response response = givenAs()
+                    .body(filledJson)
+                    .post(SAVE_OBJECT_ENDPOINT.getUrlWithParams(dictId))
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+
+            return response;
         });
     }
 

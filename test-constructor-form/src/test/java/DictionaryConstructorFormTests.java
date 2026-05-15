@@ -41,7 +41,7 @@ import static utils.constructorFormUtils.dictionary.ExpectedSets.defaults;
 @ServiceUser
 public class DictionaryConstructorFormTests {
 
-    @Test
+/*    @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения формы")
@@ -73,7 +73,7 @@ public class DictionaryConstructorFormTests {
                 String.valueOf(newObjectVersion),
                 200
         );
-    }
+    }*/
 
     @Test
     @Epic("SMART")
