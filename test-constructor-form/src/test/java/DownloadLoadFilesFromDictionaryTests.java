@@ -61,8 +61,8 @@ public class DownloadLoadFilesFromDictionaryTests {
     @Component("Загрузка файла в справочник")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Загрузить и скачать тестовый файл с расширением .txt из справочника")
-    @Description("Проверить, что можно загрузить и скачать файл с расширением .txt из справочника")
+    @DisplayName("Загрузить и скачать файл .txt из справочника")
+    @Description("Проверить, что сервис поддерживает загрузку и скачивание файлов .txt из справочника")
     void createAndAddFileToCellDictionary(FormRegistry formRegistry, @TestDir Path dir) {
         Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
 
@@ -165,7 +165,7 @@ public class DownloadLoadFilesFromDictionaryTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Скачать файл из тестового справочника")
-    @Description("Проверить, что тестовый файл успешно скачивается после загрузки в справочник")
+    @Description("Проверить, что файл успешно скачивается после загрузки в справочник")
     void createAndDownloadFileToCellDictionary(FormRegistry formRegistry, @TestDir Path dir) {
         Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
         FileDownloadManager downloadManager = new FileDownloadManager(dir);

@@ -88,8 +88,8 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Удаление ранее созданного справочника")
-    @Description("Проверить, что созданный справочник успешно удаляется")
+    @DisplayName("Удалить ранее созданный справочник")
+    @Description("Проверить, что справочник успешно удаляется")
     void checkDeleteDictionaryTest() {
 
         SuccessObjectDto createdDto = createObject(DICTIONARY, d -> d

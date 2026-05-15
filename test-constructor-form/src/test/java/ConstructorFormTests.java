@@ -80,8 +80,8 @@ public class ConstructorFormTests {
     @AllureId("21616")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавить в ячейку справочника тестовые данные с разными типовыми значениями")
-    @Description("Проверить, что в ячейку справочника добавляются заполненные тестовые данные с разными типами данных")
+    @DisplayName("Добавить в ячейку справочника данные разных типов")
+    @Description("Проверить, что в ячейку справочника успешно добавляются данные разных типов")
     @Test
     void testAddDataInIndicatorWithSave(FormRegistry formRegistry) {
         List<TestElementData> testData = List.of(

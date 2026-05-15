@@ -93,8 +93,8 @@ public class PermissionsAndDeniedTests {
     @AllureId("31629")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Отзыв прав")
-    @Description("Проверить, что тестовый пользователь удаляется из прав доступа на объект")
+    @DisplayName("Удалить пользователя из прав доступа к элементам справочника")
+    @Description("Проверить, что у тестового пользователя отзываются права доступа к элементам справочника")
     void revokeAccessDictionaryUser(FormRegistry formRegistry) {
         FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictionaryId = result.getDictionaryId();

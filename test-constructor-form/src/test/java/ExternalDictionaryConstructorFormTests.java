@@ -28,7 +28,7 @@ public class ExternalDictionaryConstructorFormTests extends ConstructorFormTestB
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить элементы в тестовый справочник")
-    @Description("Проверить добавление соединения и сохранения справочника")
+    @Description("Проверить успешное добавление связей и сохранение справочника")
     void checkAddConnectionAndSaveExternalDictionary(FormRegistry formRegistry) {
         SuccessObjectDto dto = createObject(EXTERNAL_DICTIONARY);
         int dictionaryId = dto.getId();

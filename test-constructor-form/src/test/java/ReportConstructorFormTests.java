@@ -150,8 +150,8 @@ public class ReportConstructorFormTests {
     @AllureId("20715")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавление фильтра И в справочник")
-    @Description("Проверить, что в справочник добавляется фильтр 'И' ")
+    @DisplayName("Добавить фильтр «И» в справочник")
+    @Description("Проверить, что фильтр «И» успешно добавляется в справочник")
     public void checkAddFiltersAnd(FormRegistry formRegistry) {
         FormSetupResult dictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictId = dictionary.getDictionaryId();
