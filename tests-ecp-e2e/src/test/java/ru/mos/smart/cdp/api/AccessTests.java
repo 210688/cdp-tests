@@ -1264,6 +1264,7 @@ public class AccessTests {
     void getLogEntriesOfDocumentVirtualEntityOfSpecificRequestTypeWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityOfSpecificRequestTypeWithMissingPermissions
                 ("REQUEST", getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithMissingPermissions(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -1459,6 +1460,7 @@ public class AccessTests {
     void getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions(
                 getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
