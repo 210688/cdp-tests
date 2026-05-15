@@ -564,7 +564,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ на неподдерживаемый id")
     void getDocumentToAnUnsupportedId() {
         ErknmData errorMessage = AddressesSteps.getDocumentToAnUnsupportedId("02c57a02-86ac-424b-a839-3004642788e5!", SC_NOT_FOUND);
-        AddressesSteps.checkThatWeReceiveDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS.content);
+        AddressesSteps.checkThatWeReceiveDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
     }
 
     @Test
@@ -590,6 +590,83 @@ public class AddressesTests {
     void getDocumentWithThePostMethod() {
         ErknmData errorMessage = AddressesSteps.getDocumentWithThePostMethod("02c57a02-86ac-424b-a839-3004642788e5", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34123")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ с одним пустым полем \"id\"")
+    @Description("Проверить, что удаляем документ с одним пустым полем \"id\"")
+    void deleteDocumentWithOneEmptyIdField() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithOneEmptyIdField("NULL", SC_NOT_FOUND);
+        AddressesSteps.makeSureWeAreDeletingDocumentWithOneEmptyIdField(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+    }
+
+    @Test
+    @AllureId("34124")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ из спецсимволов")
+    @Description("Проверить, что удаляем документ из спецсимволов")
+    void deleteDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentFromSpecialCharacters("!", SC_NOT_FOUND);
+        AddressesSteps.makeSureWeAreDeletingDocumentFromSpecialCharacters(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+    }
+
+    @Test
+    @AllureId("34125")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ c двумя id")
+    @Description("Проверить, что удаляем документ c двумя id")
+    void deleteDocumentWithTwoIds() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithTwoIds("02c57a02-86ac-424b-a839-3004642788e5",
+                "02c57a02-86ac-424b-a839-3004642788e5", SC_NOT_FOUND);
+        AddressesSteps.makeSureWeAreDeletingDocumentWithTwoIds(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+    }
+
+    @Test
+    @AllureId("34126")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ на неподдерживаемый id")
+    @Description("Проверить, что удаляем документ на неподдерживаемый id")
+    void deleteDocumentToAnUnsupportedId() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentToAnUnsupportedId("02c57a02-86ac-424b-a839-3004642788e5!",
+                SC_NOT_FOUND);
+        AddressesSteps.makeSureWeAreDeletingDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2614")
+    @AllureId("34127")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Удалить документ с недостающими правами")
+    @Description("Проверить, что удаляем документ с недостающими правами")
+    void deleteDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithMissingRights("02c57a02-86ac-424b-a839-3004642788e5!",
+                SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34128")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Удалить документ c методом post")
+    @Description("Проверить, что удаляем документ c методом post")
+    void deleteDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithThePostMethod("02c57a02-86ac-424b-a839-3004642788e5!",
+                SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeAreDeletingDocumentUsingThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
 }
 
