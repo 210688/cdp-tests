@@ -1988,6 +1988,30 @@ public class AccessSteps {
         });
     }
 
+    public static void verifyThatWeReceiveListsOfRolesToGrantAccessRightsWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем списки ролей для предоставления прав доступа с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static void verifyThatWeReceiveDescriptionOfTheRequestDocumentTypeWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание типа документа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static void verifyThatWeAreReceivingAccessRightsForRequestWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем права доступа по заявке с недостающими правами" + expectedErrorUserMessage, () -> {
@@ -3998,7 +4022,7 @@ public class AccessSteps {
         });
     }
 
-    public static Response getListsOfRolesToGrantAccessRightsWithMissingRights(String roleName, int httpStatusCode) {
+    public static ErknmData getListsOfRolesToGrantAccessRightsWithMissingRights(String roleName, int httpStatusCode) {
         return step("Получить списки ролей для предоставления прав доступа с недостающими правами", () -> {
             Response response = givenAuthUser()
                     .get(ROLES_LIST.getUrl() + roleName)
@@ -4006,7 +4030,7 @@ public class AccessSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
+            return response.as(ErknmData.class);
         });
     }
 

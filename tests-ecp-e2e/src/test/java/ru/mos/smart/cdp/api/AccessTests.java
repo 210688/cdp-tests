@@ -2357,6 +2357,7 @@ public class AccessTests {
     void getDescriptionOfTheDocumentTypeRequestWithMissingRights() {
         ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithMissingRights
                 ("REQUEST", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveDescriptionOfTheRequestDocumentTypeWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2396,7 +2397,8 @@ public class AccessTests {
     @DisplayName("Получить списки ролей для предоставления прав доступа с недостающими правами")
     @Description("Проверить, что получаем списки ролей для предоставления прав доступа с недостающими правами")
     void getListsOfRolesToGrantAccessRightsWithMissingRights() {
-        Response response = AccessSteps.getListsOfRolesToGrantAccessRightsWithMissingRights("Район", SC_FORBIDDEN);
+        ErknmData errorMessage = AccessSteps.getListsOfRolesToGrantAccessRightsWithMissingRights("Район", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveListsOfRolesToGrantAccessRightsWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
