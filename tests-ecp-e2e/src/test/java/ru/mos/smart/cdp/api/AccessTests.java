@@ -1531,6 +1531,7 @@ public class AccessTests {
     void getTheNumberOfDocumentsOfTheSpecifiedRequestTypeWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedRequestTypeWithMissingPermissions(
                 "REQUEST", SC_FORBIDDEN);
+        AccessSteps.checkThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedRequestTypeWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
