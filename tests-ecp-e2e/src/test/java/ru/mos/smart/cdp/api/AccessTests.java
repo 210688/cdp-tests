@@ -2628,6 +2628,7 @@ public class AccessTests {
     @Description("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с недостающими правами")
     void sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithMissingRights() {
         ErknmData errorMessage = AccessSteps.sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithMissingRights("a6d9bad2-07d4-424c-9e8f-d72a7088e3d8", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveNotificationAboutTheGrantingOfAccessRightsInAccordanceWithTheRequestWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
