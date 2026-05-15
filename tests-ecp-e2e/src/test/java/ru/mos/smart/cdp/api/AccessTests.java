@@ -1725,6 +1725,7 @@ public class AccessTests {
     void getDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithMissingRights() {
         ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithMissingRights(
                 "REQUEST", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByTheArrayOfIdentifiersWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
