@@ -4,6 +4,7 @@ import io.qameta.allure.Param;
 import io.qameta.allure.internal.shadowed.jackson.databind.JsonNode;
 import io.qameta.allure.internal.shadowed.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
+import models.cdp.access.RolesList;
 import models.cdp.addresses.AddressesBuildingRoot;
 import models.cdp.addresses.AddressesLandRoot;
 import models.cdp.addresses.AddressRoot;
@@ -776,6 +777,7 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что документ действительно удалился для заданного типа \"BUILDING\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -892,6 +894,7 @@ public class AddressesSteps {
                     .isEqualTo(expectedFileOdopmDatasetIdSend);
         });
     }
+
     public static ErknmData updateDocumentDataWithAllEmptyFields(String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа со всеми пустыми полями", () -> {
             String requestMessage = "{}";
@@ -906,6 +909,7 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static ErknmData getDocumentWithOneEmptyIdField(String id, int httpStatusCode) {
         return step("Получить документ с одним пустым полем \"id\"", () -> {
             Response response = givenServiceUser()
@@ -954,6 +958,7 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static void checkThatWeReceiveDocumentWithOneEmptyIdField(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документ с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -980,6 +985,7 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static ErknmData getDocumentFromSpecialCharacters(String id, int httpStatusCode) {
         return step("Получить документ из спецсимволов", () -> {
             Response response = givenServiceUser()
@@ -1058,6 +1064,7 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static void checkThatWeReceiveDocumentFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документ из спецсимволов" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -1083,6 +1090,7 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static ErknmData getDocumentTwoIds(String id, String s, int httpStatusCode) {
         return step("Получить документ c двумя id", () -> {
             Response response = givenServiceUser()
@@ -1094,6 +1102,7 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static void verifyThatTheDocumentDataIsUpdatedToAnUnsupportedIdAddresses(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что обновляются данные документа на неподдерживаемый id в addresses" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -1104,6 +1113,7 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static void checkThatWeReceiveDocumentTwoIds(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документ c двумя id" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -1114,6 +1124,7 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static ErknmData updateDocumentDataWithMissingRightsAddresses(String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа с недостающими правами в addresses", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
@@ -1128,6 +1139,7 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static ErknmData getDocumentToAnUnsupportedId(String id, int httpStatusCode) {
         return step("Получить документ на неподдерживаемый id", () -> {
             Response response = givenServiceUser()
@@ -1176,7 +1188,8 @@ public class AddressesSteps {
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response.as(ErknmData.class);
         });
-            }
+    }
+
     public static ErknmData getDocumentWithThePostMethod(String id, int httpStatusCode) {
         return step("Получить документ c методом post", () -> {
             Response response = givenServiceUser()
@@ -1200,6 +1213,7 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static void verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithThePostMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Получить документ c методом post" + expectedErrorUserMessage, () -> {
@@ -1259,6 +1273,7 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static ErknmData deleteDocumentWithTwoIds(String id, String s, int httpStatusCode) {
         return step("Удалить документ c двумя id", () -> {
             String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id + "," + id);
@@ -1451,6 +1466,29 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static RolesList.RolesListItem[] obtainDocumentsByBtiNumbersFromSpecialCharacters(int httpStatusCode) {
+        return step("Получить документы по номерам БТИ из спецсимволов", () -> {
+            String url = String.format("%s/", ADDRESSES_ADDRESS_FIND_BY_UNOMS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RolesList.RolesListItem[].class);
+        });
+    }
+
+    public static void verifyThatWeReceiveDocumentsByBtiNumbersFromSpecialCharacters(RolesList.RolesListItem[] document) {
+        step("Проверить, что получаем документы по номерам БТИ из спецсимволов", () -> {
+            assertThat(document).isEqualTo(new RolesList.RolesListItem[0]);
+        });
+    }
 }
+
 
 

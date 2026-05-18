@@ -8,6 +8,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.access.RolesList;
 import models.cdp.addresses.AddressRoot;
 import models.cdp.addresses.AddressesBuildingRoot;
 import models.cdp.addresses.AddressesLandRoot;
@@ -830,6 +831,19 @@ public class AddressesTests {
     void obtainDocumentsByBtiNumbersWithTheGetMethod() {
         ErknmData errorMessage = AddressesSteps.obtainDocumentsByBtiNumbersWithTheGetMethod(SC_NOT_FOUND);
         AddressesSteps.verifyThatWeReceiveDocumentsByBtiNumbersWithTheGetMethod(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34182")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ из спецсимволов")
+    @Description("Проверить, что получаем документы по номерам БТИ из спецсимволов")
+    void obtainDocumentsByBtiNumbersFromSpecialCharacters() {
+        RolesList.RolesListItem[] document = AddressesSteps.obtainDocumentsByBtiNumbersFromSpecialCharacters(SC_OK);
+        verifyThatWeReceiveDocumentsByBtiNumbersFromSpecialCharacters(document);
     }
 }
 
