@@ -1,12 +1,19 @@
 package ru.mos.newsmart.cdp2;
 
+import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.SelenideElement;
 import helpers.junit.annotations.*;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
 import org.junit.jupiter.api.*;
+import utils.PdfComparison;
 import utils.testBase.Cdp2TestBase;
 
+import java.io.IOException;
+
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
 import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
 import static data.enums.NavigatorPageCdp2.*;
@@ -455,6 +462,7 @@ public class CdpTests extends Cdp2TestBase {
                 .backToMainPage()
                 .compareActualCounterOfFavouriteActionsBlock();
     }
+
     @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
@@ -530,7 +538,7 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldVisibleFormAddingGf()
                 .createTestGf()
                 .checkOfCreateGf()
-                .getListOfNameGfInDictionary(SC_OK,String.valueOf(NEW_CREATED_GF));
+                .getListOfNameGfInDictionary(SC_OK, String.valueOf(NEW_CREATED_GF));
         formGfRegisterPage
                 .openFormGfRegisterPage()
                 .shouldVisibleFormGfRegister()
@@ -1256,7 +1264,7 @@ public class CdpTests extends Cdp2TestBase {
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile();
-                //.openPreviewOfTrainingFile(); дженкинс не может увидеть библиотеку ru.yandex.qatools.ashot
+        //.openPreviewOfTrainingFile(); //дженкинс не может увидеть библиотеку ru.yandex.qatools.ashot
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -1286,7 +1294,7 @@ public class CdpTests extends Cdp2TestBase {
     @Description("Проверить функцию скачивания файла с материалами в формате pdf-презентации для нового пользователя")
     void checkDownloadFileWithTrainingMaterialsInPDFPresentationFormat() {
         mainPage
-                .downloadTheTrainingPDFFile(TRAINING_FILE_NAME.toString(), String.valueOf(TRAINING_PDF_FILE_ID),30, 30);
+                .downloadTheTrainingPDFFile(TRAINING_FILE_NAME.toString(), String.valueOf(TRAINING_PDF_FILE_ID), 30, 30);
     }
 
     @Test
@@ -1296,7 +1304,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33663")
-    @Disabled //в настройке
+    //@Disabled //в настройке
     @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
@@ -2096,5 +2104,26 @@ public class CdpTests extends Cdp2TestBase {
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
                 .deleteNewUserAccount(newUser.getLogin());
+    }
+
+    @Test
+    @Owner("Soldatov")
+    @Tag("screenshot")
+    @DisplayName("Обучение ЕЦП 2.0")
+    @Description("Проверить, что файл обучения скачивается и скриншоты сравниваются")
+    public void checkNews() throws IOException {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        open("https://newsmart-stage.mos.ru/app/#/forms/Form_Hello_Message");
+        sleep(10000);
+        SelenideElement pdfArea = $(".bs-html");
+
+        pdfArea.shouldBe(visible);
+
+        PdfComparison.pdfComparee(
+                pdfArea,
+                "news_expected"
+        );
     }
 }
