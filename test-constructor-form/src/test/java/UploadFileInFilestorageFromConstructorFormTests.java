@@ -8,7 +8,7 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
 import org.junit.jupiter.api.*;
-import utils.FileDownloadManager;
+import utils.download.FileDownloadManager;
 import utils.TestFileFactory;
 
 import java.io.IOException;

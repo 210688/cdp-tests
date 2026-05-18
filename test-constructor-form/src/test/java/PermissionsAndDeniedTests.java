@@ -146,7 +146,7 @@ public class PermissionsAndDeniedTests {
     @Component("Отзыв группы")
     @AllureId("32685")
     @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить группу доступа пользователю")
     @Description("Проверить, что тестовому пользователя назначается группа доступа 'Внешний пользователь' ")
     void checkUserAccessAddGroup() {

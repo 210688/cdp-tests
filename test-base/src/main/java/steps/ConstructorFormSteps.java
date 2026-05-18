@@ -272,6 +272,19 @@ public class ConstructorFormSteps {
         });
     }
 
+    public static Response getDownloadFileByIdForServiceUser(String fileId, int httpStatusCode) {
+        return step("Скачать 'pdf' файл", () -> {
+            Response response = givenAs()
+                    .get(DOWNLOAD_FILE_ENDPOINT.getUrl() + fileId)
+                    .then()
+                    .extract()
+                    .response();
+
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
 
     public static DictionaryItem getStructureDictionary(int dictionaryId, int httpStatusCode) {
         return step("Получить структуру справочника", () -> {

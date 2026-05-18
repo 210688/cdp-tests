@@ -20,14 +20,12 @@ import static utils.ErrorMessage.*;
 public class RegistrationTest extends CdpTestBase {
     private final UserData userData = new UserData();
 
-    private final String login = userData.getLoginUi();
+    private final String login = userData.getLogin();
     private final String displayName = userData.getDisplayName();
     private final String job = userData.getJob();
-    private final String otdel = userData.getJob();
-    private final String cabinet = userData.getJob();
-    private final String organization = "Кронверк Лаб";
+    private final String organization = "Автотесты (AUTOTEST_REG)";
     private final String snils = userData.getSnils();
-    private final String mail = userData.getMail();
+    private final String email = userData.getEmail();
     private final String telephone = userData.getTelephone();
     private final String invalidValue = "25";
 
@@ -41,21 +39,23 @@ public class RegistrationTest extends CdpTestBase {
     @DisplayName("Регистрация пользователя с обязательными полями")
     @Description("Проверить, что пользователь успешно зарегистрирован в системе с обязательными полями " +
             "(Учетное имя, ФИО, СНИЛС, Должность, Электронная почта, Телефон, Организация)")
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform")})
-    void RegisterUserWithRequiredFields() {
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"), @Tag("platform")})
+    void registerUserWithRequiredFields() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
                 .goToSubMenu(SETTINGS, USER)
                 .checkUserPageLoad(USER);
+
         generalPage
                 .clickCreateUser()
                 .checkRegistrationPage();
+
         registrationPage
-                .setRequiredFields(login, displayName, snils, job, mail, telephone, organization)
+                .setRequiredFields(login, displayName, snils, job, email, telephone, organization)
                 .clickSaveButton()
                 .checkLoginUserInProfile(login)
                 .checkFioUserInProfile(displayName);
+
         userPage
                 .blockUser()
                 .checkBlockUser(MESSAGE_BLOCK_USER.content);
@@ -97,8 +97,8 @@ public class RegistrationTest extends CdpTestBase {
     @Description("Проверить, что при нажатии кнопки сохранить при не заполнении всех полях на странице регистрации пользователя " +
             "появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля\"")
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-    @Tag("platform")})
-    void RegisterUserProfileWithEmptyFields() {
+            @Tag("platform")})
+    void registerUserProfileWithEmptyFields() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
                 .goToSubMenu(SETTINGS, USER)
@@ -120,9 +120,11 @@ public class RegistrationTest extends CdpTestBase {
     @UserParameter(47)
     @DisplayName("Регистрация пользователя со всеми полями")
     @Description("Проверить, что пользователь успешно зарегистрирован в системе со всеми полями")
-    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-            @Tag("platform")})
-    void RegisterUserWithAllFields() {
+    @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"), @Tag("platform")})
+    void registerUserWithAllFields() {
+        String cabinet = "25";
+        String department = "Автотесты";
+
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
                 .goToSubMenu(SETTINGS, USER)
@@ -131,7 +133,7 @@ public class RegistrationTest extends CdpTestBase {
                 .clickCreateUser()
                 .checkRegistrationPage();
         registrationPage
-                .setAllFields(login, displayName,otdel, snils, job, mail, telephone, telephone, telephone, cabinet, organization)
+                .setAllFields(login, displayName, department, snils, job, email, telephone, telephone, telephone, cabinet, organization)
                 .clickSaveButton()
                 .checkLoginUserInProfile(login)
                 .checkFioUserInProfile(displayName);
@@ -151,7 +153,7 @@ public class RegistrationTest extends CdpTestBase {
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Логин\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Логин\" на странице регистрации пользователя " +
             "появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля\"")
-    void RegisterWithRequiredLogin() {
+    void registerWithRequiredLogin() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
                 .goToSubMenu(SETTINGS, USER)
@@ -160,7 +162,7 @@ public class RegistrationTest extends CdpTestBase {
                 .clickCreateUser()
                 .checkRegistrationPage();
         registrationPage
-                .setRequiredFields("", invalidValue, snils, job, mail, telephone, organization)
+                .setRequiredFields("", invalidValue, snils, job, email, telephone, organization)
                 .clickSaveButton()
                 .checkErrorMessage(CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_FIELD.content);
     }
@@ -176,7 +178,7 @@ public class RegistrationTest extends CdpTestBase {
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"ФИО\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"ФИО\" на странице регистрации пользователя " +
             "появляется всплывающее сообщение с ошибкой \"Некорректное ФИО!\"")
-    void checkRegisterWithRequiredFio() {
+    void registerWithRequiredFio() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
                 .goToSubMenu(SETTINGS, USER)
@@ -185,7 +187,7 @@ public class RegistrationTest extends CdpTestBase {
                 .clickCreateUser()
                 .checkRegistrationPage();
         registrationPage
-                .setRequiredFields(login, invalidValue, snils, job, mail, telephone, organization)
+                .setRequiredFields(login, invalidValue, snils, job, email, telephone, organization)
                 .clickSaveButton()
                 .checkErrorMessage(CAN_NOT_CREATE_USER_WITHOUT_FIO.content);
     }
@@ -201,7 +203,7 @@ public class RegistrationTest extends CdpTestBase {
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Снилс\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Снилс\" на странице регистрации пользователя " +
             "появляется всплывающее сообщение с ошибкой \"Не валидное значение поля СНИЛС!\"")
-    void checkRegisterWithRequiredFieldSnils() {
+    void registerWithRequiredFieldSnils() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
                 .goToSubMenu(SETTINGS, USER)
@@ -211,7 +213,7 @@ public class RegistrationTest extends CdpTestBase {
                 .checkRegistrationPage();
 
         registrationPage
-                .setRequiredFields(login, displayName, invalidValue, job, mail, telephone, organization)
+                .setRequiredFields(login, displayName, invalidValue, job, email, telephone, organization)
                 .clickSaveButton()
                 .checkErrorMessage(CAN_NOT_CREATE_USER_WITHOUT_SNILS.content);
     }
@@ -227,7 +229,7 @@ public class RegistrationTest extends CdpTestBase {
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Должность\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Должность\" " +
             "на странице регистрации пользователя появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля\"")
-    void checkRegisterWithRequiredFieldJob() {
+    void registerWithRequiredFieldJob() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
                 .goToSubMenu(SETTINGS, USER)
@@ -236,7 +238,7 @@ public class RegistrationTest extends CdpTestBase {
                 .clickCreateUser()
                 .checkRegistrationPage();
         registrationPage
-                .setRequiredFields(login, displayName, snils, "", mail, telephone, organization)
+                .setRequiredFields(login, displayName, snils, "", email, telephone, organization)
                 .clickSaveButton()
                 .checkErrorMessage(CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_FIELD.content);
     }
@@ -253,7 +255,7 @@ public class RegistrationTest extends CdpTestBase {
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Электронная почта\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Электронная почта\" " +
             "на странице регистрации пользователя появляется всплывающее сообщение с ошибкой \"Некорректная электронная почта\"")
-    void checkRegisterWithRequiredFieldEmail() {
+    void registerWithRequiredFieldEmail() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
                 .goToSubMenu(SETTINGS, USER)
@@ -276,11 +278,11 @@ public class RegistrationTest extends CdpTestBase {
     @Layer("ui")
     @UserParameter(53)
     @Tags({@Tag("registration"), @Tag("stage"), @Tag("preprod"), @Tag("ldap"), @Tag("cdp"), @Tag("onlyStageAndPreprod"),
-    @Tag("platform")})
+            @Tag("platform")})
     @DisplayName("Регистрация пользователя без заполнения обязательного поля \"Телефон\"")
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Телефон\" " +
             "на странице регистрации пользователя появляется всплывающее сообщение с ошибкой \"Не заполнены обязательные поля\"")
-    void checkRegisterWithRequiredFieldPhone() {
+    void registerWithRequiredFieldPhone() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
                 .goToSubMenu(SETTINGS, USER)
@@ -289,7 +291,7 @@ public class RegistrationTest extends CdpTestBase {
                 .clickCreateUser()
                 .checkRegistrationPage();
         registrationPage
-                .setRequiredFields(login, displayName, snils, job, mail, "", organization)
+                .setRequiredFields(login, displayName, snils, job, email, "", organization)
                 .clickSaveButton()
                 .checkErrorMessage(CAN_NOT_CREATE_USER_WITHOUT_REQUIRED_FIELD.content);
     }
@@ -306,7 +308,7 @@ public class RegistrationTest extends CdpTestBase {
     @Description("Проверить, что при нажатии кнопки сохранить при не заполненном обязательном поле \"Организации\" " +
             "на странице регистрации пользователя появляется всплывающее сообщение с ошибкой " +
             "\"Невозможно сохранить пользователя без привязки к организации\"")
-    void checkRegisterWithRequiredFieldOrganization() {
+    void registerWithRequiredFieldOrganization() {
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
                 .goToSubMenu(SETTINGS, USER)
@@ -315,7 +317,7 @@ public class RegistrationTest extends CdpTestBase {
                 .clickCreateUser()
                 .checkRegistrationPage();
         registrationPage
-                .setRequiredFields(login, displayName, snils, job, mail, telephone, "")
+                .setRequiredFields(login, displayName, snils, job, email, telephone, "")
                 .clickSaveButton()
                 .checkErrorMessage(CAN_NOT_CREATE_USER_WITHOUT_ORGANIZATION.content);
     }
@@ -331,7 +333,7 @@ public class RegistrationTest extends CdpTestBase {
             @Tag("platform")})
     @DisplayName("Ввод латинских символов в поле \"Должность\" на странице регистрации пользователя")
     @Description("Проверить,что при регистрации пользователя поле должность  может содержать латинские буквы")
-    void checkRegisterWithFieldJob() {
+    void registerWithFieldJob() {
         String job = "test";
         sidebarPage
                 .clickSidebarMenu(SETTINGS)
@@ -341,7 +343,7 @@ public class RegistrationTest extends CdpTestBase {
                 .clickCreateUser()
                 .checkRegistrationPage();
         registrationPage
-                .setRequiredFields(login, displayName, snils, job, mail, telephone, organization)
+                .setRequiredFields(login, displayName, snils, job, email, telephone, organization)
                 .clickSaveButton()
                 .checkLoginUserInProfile(login)
                 .checkFioUserInProfile(displayName);

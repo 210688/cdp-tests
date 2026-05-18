@@ -1,8 +1,10 @@
-package utils;
+package utils.download;
 
+import io.qameta.allure.Allure;
 import io.restassured.response.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import utils.SoftAssertUtils;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -388,7 +390,7 @@ public class FileDownloadManager {
     }
 
     public void assertAll() {
-        step("Выполнить все проверки", SoftAssertUtils::assertAll);
+        Allure.step("Выполнить все проверки", SoftAssertUtils::assertAll);
     }
 
     public Path downloadAndValidate(Response response) {

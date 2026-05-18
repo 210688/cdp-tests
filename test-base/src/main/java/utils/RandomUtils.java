@@ -20,7 +20,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Pattern;
 
@@ -34,18 +33,38 @@ import static java.util.regex.Pattern.compile;
 public class RandomUtils {
 
     private static final Logger logger = LoggerFactory.getLogger(RandomUtils.class);
+
     private static final Random RANDOM = new Random();
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final Pattern FILE_NAME_REGEX = compile("^[^<>:\"/|?*]+$");
-    private static final char[] RUSSIAN_LETTERS = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя" .toCharArray();
-    private static final char[] ENGLISH_LETTERS = "abcdefghijklmnopqrstuvwxyz" .toCharArray();
-    private static final char[] SPECIAL_CHARS = "!@#$%^&*()_-+=[]{}|;:,.<>?/" .toCharArray();
+    private static final char[] RUSSIAN_LETTERS = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя".toCharArray();
+    private static final char[] ENGLISH_LETTERS = "abcdefghijklmnopqrstuvwxyz".toCharArray();
+    private static final char[] SPECIAL_CHARS = "!@#$%^&*()_-+=[]{}|;:,.<>?/".toCharArray();
     private static final String ALPHANUMERIC_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     private static final String ALPHA_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     private static final String SPECIAL_SYMBOLS = "!@#$%^&*№?";
-    private static final DateTimeFormatter TIMESTAMP_FORMATTER = ofPattern("yyyyMMdd_HHmmss");
+    private static final String DEFAULT_CHARSET = "abcdefghijklmnopqrstuvwxyz";
+    private static final String UPPERCASE_AND_DIGITS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+
+    private static final String AUTOTEST_SUFFIX = "auto_";
+
+    private static final DateTimeFormatter TIMESTAMP_FORMATTER =
+            ofPattern("yyyyMMdd_HHmmss");
+
+    private static final Map<String, List<String>> WORDS_BY_GENDER = Map.of(
+            "feminine", List.of("книга", "кошка", "гитара", "картина"),
+            "men", List.of("стол", "мужчина", "компьютер", "телефон"),
+            "average", List.of("окно", "поле", "яблоко", "письмо"),
+            "multiple", List.of("ножницы", "очки", "часы", "брюки")
+    );
+
+    private RandomUtils() {
+    }
 
     public static String generateEnglishStringMixed(int length) {
-        if (length <= 0) return "";
+        if (length <= 0) {
+            return "";
+        }
 
         char[] result = new char[length];
         for (int i = 0; i < length; i++) {
@@ -56,77 +75,53 @@ public class RandomUtils {
     }
 
     public static String getRandomString(int length) {
-        String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
-        StringBuilder result = new StringBuilder();
-        while (result.length() < length) {
-            int index = (int) (RANDOM.nextFloat() * SALTCHARS.length());
-            result.append(SALTCHARS.charAt(index));
-        }
-
-        return result.toString();
+        validatePositiveLength(length);
+        return randomFromCharset(UPPERCASE_AND_DIGITS, length);
     }
 
     public static String getRandomSpecSymbol(int length) {
-        StringBuilder result = new StringBuilder();
-        while (result.length() < length) {
-            int index = RANDOM.nextInt(SPECIAL_SYMBOLS.length());
-            result.append(SPECIAL_SYMBOLS.charAt(index));
-        }
-        return result.toString();
+        validatePositiveLength(length);
+        return randomFromCharset(SPECIAL_SYMBOLS, length);
     }
 
     public static String getRandomLatinsCharacters(int length) {
-        StringBuilder result = new StringBuilder();
-        while (result.length() < length) {
-            int index = RANDOM.nextInt(ALPHA_CHARACTERS.length());
-            result.append(ALPHA_CHARACTERS.charAt(index));
-        }
-        return result.toString();
+        validatePositiveLength(length);
+        return randomFromCharset(ALPHA_CHARACTERS, length);
     }
 
     /**
      * Возвращаем строку из N цифр, например "047193"
      */
     public static String randomDigits(int length) {
-        if (length <= 0) {
-            throw new IllegalArgumentException("длина должна быть > 0");
-        }
+        validatePositiveLength(length);
 
         StringBuilder sb = new StringBuilder(length);
-
         for (int i = 0; i < length; i++) {
-            sb.append(ThreadLocalRandom.current().nextInt(10));
+            sb.append(current().nextInt(10));
         }
         return sb.toString();
     }
 
-
     public static String generateRandomString(int length) {
-        char[] chars = ALPHANUMERIC_CHARACTERS.toCharArray();
-        SecureRandom random = new SecureRandom();
-        StringBuilder stringBuilder = new StringBuilder(length);
-
-        for (int i = 0; i < length; i++) {
-            int randomIndex = random.nextInt(chars.length);
-            stringBuilder.append(chars[randomIndex]);
-        }
-
-        return stringBuilder.append("_autotest").toString();
+        validatePositiveLength(length);
+        return randomFromCharset(ALPHANUMERIC_CHARACTERS, length, SECURE_RANDOM) + "_autotest";
     }
 
-
     public static String getRandomMessage(int min, int max) {
-        String[] words = {"and", "or", "but", "because",
+        String[] words = {
+                "and", "or", "but", "because",
                 "red", "white", "Jane", "John", "Bobby",
                 "man", "woman", "fish", "elephant", "unicorn",
                 "a", "the", "every", "some", "any", "all",
                 "big", "tiny", "pretty", "bald", "small",
                 "runs", "jumps", "talks", "sleeps", "walks",
                 "loves", "hates", "sees", "knows", "looks for", "finds",
-                ", ", ", ", ", ", ". ", ". "};
+                ", ", ", ", ", ", ". ", ". "
+        };
 
-        StringBuilder message = new StringBuilder();
         int messageLength = randomDigits(min, max);
+        StringBuilder message = new StringBuilder(messageLength);
+
         while (message.length() < messageLength) {
             int wordIndex = randomDigits(0, words.length - 1);
             message.append(words[wordIndex]).append(" ");
@@ -135,53 +130,29 @@ public class RandomUtils {
         String readyMessage = StringUtils.capitalize(message.toString())
                 .replace("  ", " ")
                 .replace(" ,", ",")
-                .replace(" .", ".").trim();
+                .replace(" .", ".")
+                .trim();
 
-        logger.info("Generated message: " + readyMessage);
-
+        logger.info("Generated message: {}", readyMessage);
         return readyMessage;
     }
 
     public static int randomDigits(int min, int max) {
+        if (min > max) {
+            throw new IllegalArgumentException("min не может быть больше max");
+        }
         return RANDOM.nextInt((max - min) + 1) + min;
     }
 
     public static String randomUUIDGenerator() {
-        UUID randomUUID = randomUUID();
-        return randomUUID.toString();
+        return randomUUID().toString();
     }
 
     public static String getRandomStringText(int length) {
-        String DEFAULT_CHARSET = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        StringBuilder result = new StringBuilder(length);
-        int saltCharsLength = DEFAULT_CHARSET.length();
+        validatePositiveLength(length);
 
-        for (int i = 0; i < length; i++) {
-            int index = current().nextInt(saltCharsLength);
-            result.append(DEFAULT_CHARSET.charAt(index));
-        }
-        return result.append("_FromAutotest").toString();
+        return randomFromCharset(DEFAULT_CHARSET, length);
     }
-
-    public static String getRandomStringTextUi(int length) {
-        String DEFAULT_CHARSET = "abcdefghijklmnopqrstuvwxyz";
-        StringBuilder result = new StringBuilder(length);
-        int saltCharsLength = DEFAULT_CHARSET.length();
-
-        for (int i = 0; i < length; i++) {
-            int index = current().nextInt(saltCharsLength);
-            result.append(DEFAULT_CHARSET.charAt(index));
-        }
-        return result.append("_autotest").toString();
-    }
-
-    private static final Map<String, List<String>> WORDS_BY_GENDER = Map.of(
-            "feminine", List.of("книга", "кошка", "гитара", "картина"),
-            "men", List.of("стол", "мужчина", "компьютер", "телефон"),
-            "average", List.of("окно", "поле", "яблоко", "письмо"),
-            "multiple", List.of("ножницы", "очки", "часы", "брюки")
-    );
-
 
     public static String getRandomMenWord() {
         return getRandomWordByGender("men");
@@ -195,49 +166,28 @@ public class RandomUtils {
         return words.get(RANDOM.nextInt(words.size()));
     }
 
-    public static File createNewRandomFile(String directoryPath, String fileName, int expectedFileSize, String fileExtension) {
-
-        if (!FILE_NAME_REGEX.matcher(fileName).matches()) {
-            throw new IllegalArgumentException("В имени файла содержатся недопустимые символы, создание файла невозможно: " + fileName);
-        }
-
-        // Проверить размер файла
+    public static File createNewRandomFile(
+            String directoryPath,
+            String fileName,
+            int expectedFileSize,
+            String fileExtension
+    ) {
         if (expectedFileSize <= 0) {
             throw new IllegalArgumentException("Файл должен иметь размер больше 0: " + expectedFileSize);
         }
 
-        // Проверить существование директории если её нет то создаем
-        File directory = new File(directoryPath);
-        if (!directory.exists()) {
-            try {
-                Files.createDirectories(directory.toPath());
-                logger.info("Директория создана");
-            } catch (IOException e) {
-                throw new IllegalStateException("Не удалось создать директорию: " + directoryPath);
-            }
-        } else if (!directory.isDirectory()) {
-            throw new IllegalArgumentException("Путь не является директорией: " + directoryPath);
-        }
-
-        // Проверить расширение файла, если нет точки, то добавляем её
-        if (!fileExtension.startsWith(".")) {
-            fileExtension = "." + fileExtension;
-        }
-
-        // Полный  путь до файла
-        Path filePath = Paths.get(directoryPath, fileName + fileExtension);
+        Path filePath = prepareFilePath(directoryPath, fileName, fileExtension);
         File file = filePath.toFile();
 
         try {
             if (file.createNewFile()) {
                 logger.info("Файл успешно создан: {}", filePath);
-                // Запись случайных данных файл
                 RandomDataWriteToFile(file, expectedFileSize);
             } else {
-                logger.error("Не удалось создать файл: {}", filePath);
+                logger.warn("Файл уже существует: {}", filePath);
             }
         } catch (IOException e) {
-            logger.error("Произошла ошибка при создании файла: {}", filePath, e);
+            throw new RuntimeException("Не удалось создать файл: " + filePath, e);
         }
 
         return file;
@@ -245,7 +195,7 @@ public class RandomUtils {
 
     private static void RandomDataWriteToFile(File file, int fileSizeInBytes) throws IOException {
         byte[] data = new byte[fileSizeInBytes];
-        new SecureRandom().nextBytes(data);
+        SECURE_RANDOM.nextBytes(data);
         Files.write(file.toPath(), data);
     }
 
@@ -258,39 +208,20 @@ public class RandomUtils {
     public static File createUploadFile(String extension) throws IOException {
         Path dir = Paths.get("build/uploads");
         Files.createDirectories(dir);
-
         return Files.createTempFile(dir, "autotest_", extension).toFile();
     }
 
-    public static File createTextFileWithContent(String directoryPath, String fileName, String content, String fileExtension) {
-        if (!FILE_NAME_REGEX.matcher(fileName).matches()) {
-            throw new IllegalArgumentException("В имени файла содержатся недопустимые символы, создание файла невозможно: " + fileName);
-        }
-
+    public static File createTextFileWithContent(
+            String directoryPath,
+            String fileName,
+            String content,
+            String fileExtension
+    ) {
         if (content == null || content.isEmpty()) {
             throw new IllegalArgumentException("Текст для записи в файл не должен быть пустым");
         }
 
-        // Создание директории, если её нет
-        File directory = new File(directoryPath);
-        if (!directory.exists()) {
-            try {
-                Files.createDirectories(directory.toPath());
-                logger.info("Директория создана: {}", directoryPath);
-            } catch (IOException e) {
-                throw new IllegalStateException("Не удалось создать директорию: " + directoryPath, e);
-            }
-        } else if (!directory.isDirectory()) {
-            throw new IllegalArgumentException("Указанный путь не является директорией: " + directoryPath);
-        }
-
-        //Проверяем расширение файла
-        if (!fileExtension.startsWith(".")) {
-            fileExtension = "." + fileExtension;
-        }
-
-        //Полный путь до файла
-        Path filePath = Paths.get(directoryPath, fileName + fileExtension);
+        Path filePath = prepareFilePath(directoryPath, fileName, fileExtension);
         File file = filePath.toFile();
 
         try {
@@ -309,29 +240,20 @@ public class RandomUtils {
         return file;
     }
 
-    public static File createPdfFileWithText(String directoryPath, String fileName, String text, String fileExtension) {
-        validatePdfExtension(fileExtension);
-        validateFileName(fileName);
+    public static File createPdfFileWithText(
+            String directoryPath,
+            String fileName,
+            String text,
+            String fileExtension
+    ) {
+        if (fileExtension == null ||
+                !(fileExtension.equalsIgnoreCase("pdf") || fileExtension.equalsIgnoreCase(".pdf"))) {
+            throw new IllegalArgumentException("Расширение файла должно быть PDF (.pdf)");
+        }
 
-        Path dir = Path.of(directoryPath);
-        createDirectory(dir);
+        Path filePath = prepareFilePath(directoryPath, fileName, fileExtension);
+        File file = filePath.toFile();
 
-        String normalizedExtension = normalizePdfExtension(fileExtension);
-        Path filePath = dir.resolve(fileName + normalizedExtension);
-
-        createPdf(filePath, text);
-        return filePath.toFile();
-    }
-
-    public static Path createTestPdf(Path dir, String fileName, String text) {
-        String normalizedFileName = fileName.endsWith(".pdf") ? fileName : fileName + ".pdf";
-        Path filePath = dir.resolve(normalizedFileName);
-
-        createPdf(filePath, text);
-        return filePath;
-    }
-
-    private static void createPdf(Path filePath, String text) {
         System.setProperty("pdfbox.fontcache", "false");
 
         try (PDDocument document = new PDDocument()) {
@@ -359,43 +281,81 @@ public class RandomUtils {
                 }
             }
 
-            document.save(filePath.toFile());
+            document.save(file);
             logger.info("PDF файл успешно создан: {}", filePath);
         } catch (IOException e) {
             throw new RuntimeException("Ошибка при создании PDF файла: " + filePath, e);
         }
+
+        return file;
     }
 
-    private static void validatePdfExtension(String fileExtension) {
-        if (fileExtension == null ||
-                !(fileExtension.equalsIgnoreCase("pdf") || fileExtension.equalsIgnoreCase(".pdf"))) {
-            throw new IllegalArgumentException("Расширение файла должно быть PDF (.pdf)");
+    private static String randomFromCharset(String charset, int length) {
+        return randomFromCharset(charset, length, RANDOM);
+    }
+
+
+    private static String randomFromCharset(String charset, int length, Random random) {
+        validatePositiveLength(length);
+
+        StringBuilder result = new StringBuilder(length);
+        for (int i = 0; i < length; i++) {
+            result.append(charset.charAt(random.nextInt(charset.length())));
+        }
+        return result.toString();
+    }
+
+    private static void validatePositiveLength(int length) {
+        if (length <= 0) {
+            throw new IllegalArgumentException("Длина должна быть больше нуля");
         }
     }
 
-    private static String normalizePdfExtension(String fileExtension) {
-        return fileExtension.startsWith(".") ? fileExtension : "." + fileExtension;
+    private static Path prepareFilePath(String directoryPath, String fileName, String fileExtension) {
+        validateFileName(fileName);
+        ensureDirectoryExists(directoryPath);
+        String normalizedExtension = normalizeExtension(fileExtension);
+        return Paths.get(directoryPath, fileName + normalizedExtension);
     }
 
     private static void validateFileName(String fileName) {
         if (!FILE_NAME_REGEX.matcher(fileName).matches()) {
-            throw new IllegalArgumentException("Недопустимые символы в имени файла: " + fileName);
+            throw new IllegalArgumentException(
+                    "В имени файла содержатся недопустимые символы, создание файла невозможно: " + fileName
+            );
         }
     }
 
-    private static void createDirectory(Path dir) {
-        if (Files.exists(dir)) {
-            if (!Files.isDirectory(dir)) {
-                throw new IllegalArgumentException("Путь не является директорией: " + dir);
-            }
-            return;
-        }
+    private static void ensureDirectoryExists(String directoryPath) {
+        File directory = new File(directoryPath);
 
-        try {
-            Files.createDirectories(dir);
-        } catch (IOException e) {
-            throw new IllegalStateException("Не удалось создать директорию: " + dir, e);
+        if (!directory.exists()) {
+            try {
+                Files.createDirectories(directory.toPath());
+                logger.info("Директория создана: {}", directoryPath);
+            } catch (IOException e) {
+                throw new IllegalStateException("Не удалось создать директорию: " + directoryPath, e);
+            }
+        } else if (!directory.isDirectory()) {
+            throw new IllegalArgumentException("Путь не является директорией: " + directoryPath);
         }
+    }
+
+    private static String normalizeExtension(String fileExtension) {
+        if (fileExtension == null || fileExtension.isBlank()) {
+            throw new IllegalArgumentException("Расширение файла не должно быть пустым");
+        }
+        return fileExtension.startsWith(".") ? fileExtension : "." + fileExtension;
+    }
+
+    public static String generateRandomLogin(int length) {
+        StringBuilder stringBuilder = new StringBuilder(AUTOTEST_SUFFIX);
+
+        for (int i = 0; i < length; i++) {
+            stringBuilder.append(DEFAULT_CHARSET.charAt(
+                    ThreadLocalRandom.current().nextInt(DEFAULT_CHARSET.length())
+            ));
+        }
+        return stringBuilder.toString();
     }
 }
-
