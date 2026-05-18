@@ -1266,7 +1266,7 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getDocumentByIdsWithOneEmptyQlobalIdsField(int httpStatusCode) {
+    public static ErknmData getDocumentByIdsWithOneEmptyGlobalIdsField(int httpStatusCode) {
         return step("Получить документ по идентификаторам с одним пустым полем \"globalIds\"", () -> {
             String url = String.format("%s/", ADDRESSES_FIND_BY_GLOBAL_IDS.getUrl());
             String requestBody = "{}";

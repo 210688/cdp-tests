@@ -574,8 +574,8 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
     @DisplayName("Получить документ по идентификаторам с одним пустым полем \"globalIds\"")
     @Description("Проверить, что получаем документ по идентификаторам с одним пустым полем \"globalIds\"")
-    void getDocumentByIdsWithOneEmptyQlobalIdsField() {
-        ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithOneEmptyQlobalIdsField(SC_BAD_REQUEST);
+    void getDocumentByIdsWithOneEmptyGlobalIdsField() {
+        ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithOneEmptyGlobalIdsField(SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeAreReceivingDocumentByIdentifiersWithOneEmptyGlobalIdsField(errorMessage, DOCUMENT_NULL_ADDRESSES.content);
     }
 
@@ -780,7 +780,7 @@ public class AddressesTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2627")
-    @AllureId("34154")
+    @AllureId("34121")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
