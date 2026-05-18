@@ -850,7 +850,7 @@ public class AddressesTests {
     @AllureId("34184")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
             @Tag("platform")})
     @DisplayName("Получить документы по номерам БТИ в addresses")
     @Description("Проверить, что получаем документы по номерам БТИ в addresses")
