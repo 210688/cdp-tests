@@ -1425,6 +1425,32 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData obtainDocumentsByBtiNumbersWithTheGetMethod(int httpStatusCode) {
+        return step("Получить документы по номерам БТИ c методом get", () -> {
+            String url = String.format("%s/", ADDRESSES_ADDRESS_FIND_BY_UNOMS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_FIND_BY_UNOMS_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveDocumentsByBtiNumbersWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ c методом get" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

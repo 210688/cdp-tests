@@ -818,5 +818,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.obtainDocumentsByBtiNumbersWithMissingRights(SC_FORBIDDEN);
         AddressesSteps.verifyThatWeReceiveDocumentsByBtiNumbersWithMissingRights(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
     }
+
+    @Test
+    @AllureId("34181")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ c методом get")
+    @Description("Проверить, что получаем документы по номерам БТИ c методом get")
+    void obtainDocumentsByBtiNumbersWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.obtainDocumentsByBtiNumbersWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveDocumentsByBtiNumbersWithTheGetMethod(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS.content);
+    }
 }
 
