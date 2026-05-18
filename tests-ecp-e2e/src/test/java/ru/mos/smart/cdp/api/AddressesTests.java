@@ -729,7 +729,7 @@ public class AddressesTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2623")
-    @AllureId("34136")
+    @AllureId("34154")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
