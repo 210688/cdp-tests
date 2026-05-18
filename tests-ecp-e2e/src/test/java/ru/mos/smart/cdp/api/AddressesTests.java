@@ -523,7 +523,7 @@ public class AddressesTests {
     @AllureId("34156")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Поиск документов по номеру БТИ с одним пустым полем \"unom\"")
     @Description("Проверить, что находим документ по номеру БТИ с одним пустым полем \"unom\"")
@@ -537,7 +537,7 @@ public class AddressesTests {
     @AllureId("34157")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Поиск документов по номеру БТИ c двумя \"unom\"")
     @Description("Проверить, что находим документ по номеру БТИ c двумя \"unom\"")
@@ -551,7 +551,7 @@ public class AddressesTests {
     @AllureId("34158")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Поиск документов по номеру БТИ из спецсимволов")
     @Description("Проверить, что находим документ по номеру БТИ из спецсимволов")
@@ -565,7 +565,7 @@ public class AddressesTests {
     @AllureId("34159")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Поиск документов по номеру БТИ на неподдерживаемый \"unom\"")
     @Description("Проверить, что находим документ по номеру БТИ на неподдерживаемый \"unom\"")
@@ -580,7 +580,7 @@ public class AddressesTests {
     @AllureId("34160")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform"), @Tag("defect")})
     @DisplayName("Поиск документов по номеру БТИ с недостающими правами")
     @Description("Проверить, что находим документ по номеру БТИ с недостающими правами")
@@ -593,7 +593,7 @@ public class AddressesTests {
     @AllureId("34161")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Поиск документов по номеру БТИ c методом post")
     @Description("Проверить, что находим документ по номеру БТИ c методом post")
