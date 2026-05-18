@@ -778,5 +778,18 @@ public class AddressesTests {
                 SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeAreDeletingDocumentUsingThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34178")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ с одним пустым полем \"unoms\"")
+    @Description("Проверить, что получаем документы по номерам БТИ с одним пустым полем \"unoms\"")
+    void obtainDocumentsByBtiNumbersWithOneEmptyUnomsField() {
+        ErknmData errorMessage = AddressesSteps.obtainDocumentsByBtiNumbersWithOneEmptyUnomsField(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveDocumentsByBtiNumbersWithOneEmptyUnomsField(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
 }
 
