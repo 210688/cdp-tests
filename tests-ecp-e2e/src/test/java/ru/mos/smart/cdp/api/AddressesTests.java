@@ -520,6 +520,90 @@ public class AddressesTests {
     }
 
     @Test
+    @AllureId("34156")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов по номеру БТИ с одним пустым полем \"unom\"")
+    @Description("Проверить, что находим документ по номеру БТИ с одним пустым полем \"unom\"")
+            void searchForDocumentsByBtiNumberWithOneEmptyFieldUnom() {
+        UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberWithOneEmptyFieldUnom
+                ("NULL", SC_OK);
+        verifyThatWeAreFindingDocumentByBtiNumberWithOneEmptyFieldUnom(document);
+    }
+
+    @Test
+    @AllureId("34157")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов по номеру БТИ c двумя \"unom\"")
+    @Description("Проверить, что находим документ по номеру БТИ c двумя \"unom\"")
+    void searchForDocumentsByBtiNumberWithTwoUnom() {
+        UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberWithTwoUnom
+                ("67205", "67205", SC_OK);
+        verifyThatWeAreFindingDocumentByBtiNumberWithTwoUnom(document);
+    }
+
+    @Test
+    @AllureId("34158")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов по номеру БТИ из спецсимволов")
+    @Description("Проверить, что находим документ по номеру БТИ из спецсимволов")
+    void searchForDocumentsByBtiNumberFromSpecialCharacters() {
+        UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberFromSpecialCharacters
+                ("!", SC_OK);
+        verifyThatWeAreFindingDocumentByBtiNumberFromSpecialCharacters(document);
+    }
+
+    @Test
+    @AllureId("34159")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов по номеру БТИ на неподдерживаемый \"unom\"")
+    @Description("Проверить, что находим документ по номеру БТИ на неподдерживаемый \"unom\"")
+    void searchForDocumentsByBtiNumberToTheUnsupportedUnom() {
+        UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberFromSpecialCharacters
+                ("67!", SC_OK);
+        verifyThatWeAreFindingDocumentByBtiNumberToTheUnsupportedUnom(document);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2641")
+    @AllureId("34160")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск документов по номеру БТИ с недостающими правами")
+    @Description("Проверить, что находим документ по номеру БТИ с недостающими правами")
+    void searchForDocumentsByBtiNumberWithMissingRights() {
+        UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberWithMissingRights
+                ("67205", SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34161")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов по номеру БТИ c методом post")
+    @Description("Проверить, что находим документ по номеру БТИ c методом post")
+    void searchForDocumentsByBtiNumberWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsByBtiNumberWithThePostMethod
+                ("67205", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeAreFindingDocumentByBtiNumberWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
     @AllureId("34129")
     @Owner("Gordienko")
     @Layer("api")
