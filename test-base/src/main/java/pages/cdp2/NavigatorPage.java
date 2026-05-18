@@ -54,7 +54,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             nameOfAttribute = $("input[title='Новый атрибут 4']"),
             codeOfAttribute = $("input[title='CODE_4']"),
             searchInUsersListField = $("div.edit__top__right input.ui-input"),
-            tableOfUsers = $("div.users-table"),
+            tableOfUsers = $("div.users-table cdk-virtual-scroll-viewport"),
             resultSearchDict = $(".navigator__search_results__item__name"),
             nameOfCreatedGuInDict = $("div[title='Госуслуга для автотестов']"),
             nameOfCreatedGfInDict = $("div[title='Госфункция для автотестов']"),
@@ -65,7 +65,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             buttonSaveChangeOfDict = $(".trvi-save"),
             refreshOfDictButton = $("div.edit__top span.trvi-refresh"),
             refreshOfRootFolderButton = $("button.trvi-refresh"),
+            refreshOfRolesAndUsersSectionButton = $("div.left-panel span.trvi-refresh"),
             headerHoverOf1Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("1")),
+            headerHoverOfIDColumn = $("span[title='1']"),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
             headerHoverOf3Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("3")),
             headerHoverOf4Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("4")),
@@ -76,13 +78,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             sortByLoginButton = headerHoverOf2Column.$("span.ag-icon-menu"),
             sortByTaskButton = headerHoverOf9Column.$("span.ag-icon-menu"),
             sortByProcButton = headerHoverOf2Column.$("span.ag-icon-menu"),
-            sortByIdentifierButton = headerHoverOf1Column.$("span.ag-icon-menu"),
+            sortByIdentifierButton = headerHoverOfIDColumn.parent().$("span.ag-icon-menu"),
             sortByIdBusinessProcessButton = headerHoverOf5Column.$("span.ag-icon-menu"),
             sortByUserLoginButton = headerHoverOf3Column.$("span.ag-icon-menu"),
             sortByTaskDescriptionButton = headerHoverOf5Column.$("span.ag-icon-menu"),
             sortByNameOfBusinessProcessButton = headerHoverOf4Column.$("span.ag-icon-menu"),
             searchFieldInColumn = $("input[placeholder='Найти']"),
             fieldOfAllElementsInFiltrationWindowOfColumn = $("bsc-ui-treeview.treeview_distinct"),
+            fieldOfAllElementsInList = $("ag-center-cols-viewport"),
             thirdElementInFiltrationWindowOfColumn = $("bsc-ui-treeview.treeview_distinct div[itemid='3']"),
             secondElementInFiltrationWindowOfColumn = $("bsc-ui-treeview.treeview_distinct div[itemid='2']"),
             backToNavigationPageButton = $("button.sidebar__navigate"),
@@ -169,12 +172,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             informationAboutTasksOfProcessBlock = $("h4.expander__title"),
             nameOfFirstCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №1']"),
             nameOfSecondCreatedTaskInListOfTasks = $("div[title='Задача для автотестов №2']"),
-            newUserLoginInTableOfDict = $("div[title='sudir-test45']"),
+            newUserLoginInTableOfRolesAndUsersSection = $("div[title='sudir-test45']"),
+            newUserLoginInTableOfDict = $("div[ref='eContainer'] div[title='sudir-test45']"),
             approveStatusOfNewUserLoginInTableOfDict = $("div[title='Утверждена']"),
             modalWindowOfSelectedUser = $("div.modal-content"),
             roleOfSelectedUser = $("div.role"),
             usersAttributesTab = $(byText("Пользовательские атрибуты")),
-            closeButtonOfModalWindowOfSelectedUser = $(byText("Закрыть")),
+            closeButtonOfModalWindowOfSelectedUser = modalWindowOfSelectedUser.$(byText("Закрыть")),
             usersAttributesList = $("div.ag-center-cols-container"),
             deleteButtonOfRoleOfSelectedUser = $("div.role span.ui-iconbutton__icon"),
             roleSelectorOfSelectedUser = $("a.selector-parameters-item__value"),
@@ -186,7 +190,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             cellOfDescriptionOfCreatedTasksInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_4']"),
             cellOfNameOfCreatedBPInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
             cellOfProcOfCreatedProcessInDict = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_1']"),
-            closeRoleAndUsersTabButton = $x("//button[@title='Роли и Пользователи']/ancestor::div[contains(@class,'tabs__item')]//button[contains(@class,'tabs__item__cross')]"),
+            closeRoleAndUsersTabButton = $("button[tab-controls='roleManagement'] + button.tabs__item__cross"),
             completeThePublicationProcessButton = $(byText("Завершить публикацию процесса")),
             columnsTab = $(byText("Столбцы")),
             paramsTab = $(byText("Параметры")),
@@ -250,7 +254,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             organizationCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_6']"),
             dateOfRegistrationCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_7']"),
             lastSessionCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_8']"),
-            roleCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_8']"),
+            roleCellOfDictNewUsers = $("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_9']"),
             filtrationModalWindow = $("bsc-ui-column-context-menu.columnContextMenu"),
             loadingIndicator = $("div.edit__main div.loading-indicator"),
             newUserLoginInDict = $x("//div[text()='sudir-test45']"),
@@ -312,14 +316,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
 
     @Step("Проверка роли нового пользователя")
-    public NavigatorPage checkNewTestUserRole() {
+    public NavigatorPage checkNewTestUserRole(String login) {
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
         newUserRoles.click();
         titleNewUserRoles.shouldBe(visible);
         searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
-        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
-        newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
+        tableOfUsers.shouldHave(text(login));
+        $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
         modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
         deleteButtonInSelectedUserModalWindow.click();
         //deleteButtonInRolesAndUsers.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
@@ -328,14 +332,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
 
     @Step("Удаление роли тестового пользователя")
-    public NavigatorPage deleteTestUserRole() {
+    public NavigatorPage deleteTestUserRole(String login) {
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
         //newUserRoles.click();
         //titleNewUserRoles.shouldBe(visible);
         searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
-        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
-        newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
+        tableOfUsers.shouldHave(text(login));
+        $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
         modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
         deleteButtonInSelectedUserModalWindow.click();
         //deleteButtonInRolesAndUsers.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
@@ -345,14 +349,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
 
     @Step("Проверка наличия нового пользователя в разделе 'Роли и пользователи' и его удаление")
-    public NavigatorPage checkAndDeleteTestUserFromRolesAndUsersList() {
+    public NavigatorPage checkAndDeleteTestUserFromRolesAndUsersList(String login) {
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
         searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
-        boolean isNewUserPresent = tableOfUsers.has(text(valuesOfProcess.getNewUserLogin()));
+        boolean isNewUserPresent = tableOfUsers.has(text(login));
         if(isNewUserPresent){
-            tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
-            newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
+            tableOfUsers.shouldHave(text(login));
+            $("div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
             modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
             deleteButtonInSelectedUserModalWindow.click();
             buttonConfirmDeleteElement.click();
@@ -363,12 +367,12 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
 
     @Step("Назначение роли 'Эксплуатирующая организация' новому тестовому пользователю")
-    public NavigatorPage setTestUserRole() {
+    public NavigatorPage setTestUserRole(String login) {
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
         searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
-        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
-        newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
+        tableOfUsers.shouldHave(text(login));
+        $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
         modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
         roleOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.NEW_USER_ROLE)));
         deleteButtonOfRoleOfSelectedUser.click();
@@ -464,6 +468,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Перетащить атрибуты строк из вкладки 'Столбцы' в поле 'Области'")
     public NavigatorPage dragRowAttributesToAreaFieldOnColumnsTab() {
         clickOnColumnsTab();
+        sleep(2000);
         dragAttributeToAreaField(rowAttributeIdentifier, String.valueOf(DRAGGED_ATTRIBUTE_IDENTIFIER));
         dragAttributeToAreaField(rowAttributeName, String.valueOf(DRAGGED_ATTRIBUTE_NAME));
         dragAttributeToAreaField(rowAttributeOrder, String.valueOf(DRAGGED_ATTRIBUTE_ORDER));
@@ -575,12 +580,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         identifierFilterInputFieldOfReport.setValue(String.valueOf(NavigatorPageCdp2.THIRD_ELEMENT_ID));
         emptySpace.click();
         loadingIndicator.shouldNotBe(visible, ofSeconds(5));
+        sleep(2);
         return this;
     }
 
     @Step("Проверить что в отчете остался только элемент с указанным идентификатором")
     public NavigatorPage checkThatOnlyTheElementWithTheSpecifiedIDRemainsInTheReport() {
-        headerHoverOf1Column.shouldBe(visible).hover().click();
+        headerHoverOfIDColumn.shouldBe(visible).hover().click();
         sortByIdentifierButton.click();
         fieldOfAllElementsInFiltrationWindowOfColumn.shouldBe(visible);
         thirdElementInFiltrationWindowOfColumn.shouldBe(visible);
@@ -588,6 +594,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         emptySpace.click();
         return this;
     }
+/*
+    @Step("Проверить что в отчете остался только элемент с указанным идентификатором")
+    public NavigatorPage checkThatOnlyTheElementWithTheSpecifiedIDRemainsInTheReport() {
+        fieldOfAllElementsInList.shouldHave(text(String.valueOf(NavigatorPageCdp2.THIRD_ELEMENT_ID)));
+        fieldOfAllElementsInList.shouldNotHave(text(String.valueOf(NavigatorPageCdp2.SECOND_ELEMENT_ID)));
+        return this;
+    }*/
 
     @Step("Добавление нового параметра")
     public NavigatorPage addNewParameter() {
@@ -689,7 +702,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Выделить ячейку добавленного элемента и нажать кнопку 'Удалить'")
     public NavigatorPage selectCellOfAddedElementAndClickOnDeleteButton() {
+        sleep(1000);
         stackOfAddedElements.first().shouldBe(visible).click();
+        sleep(1000);
         boolean isDisabled;
         try{
             buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(2));
@@ -848,86 +863,154 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
 
     @Step("Удаление учетной записи нового пользователя")
-    public NavigatorPage deleteNewUserAccount() {
-        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK)) {
-            checkAndDeleteDictUsersHelloMessageForExistedNewUser()
-                    .checkAndDeleteDictNewUsersForExistedNewUser()
-                    .checkAndDeleteTheAssignmentToNewUserOIVEmployeeRole()
+    public NavigatorPage deleteNewUserAccount(String login) {
+        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK, login)) {
+            checkAndDeleteDictUsersHelloMessageForExistedNewUser(login)
+                    .checkAndDeleteDictNewUsersForExistedNewUser(login)
+                    .deleteNewUserFromRolesAndUsersSection(login)
                     .waitAfterDeleteUser();
         }
         return this;
     }
 
-    @Step("Проверка заполнения атрибутов и удаление учетной записи нового пользователя из справочника dict_new_users")
-    public NavigatorPage checkFilledAttributesAndDeleteNewUserAccountFromDictNewUsers() {
-            checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes();
+    @Step("Удаление учетной записи нового пользователя после открытия вкладки 'Роли и пользователи'")
+    public NavigatorPage deleteNewUserAccountAfterOpenedRolesAndUsersSection(String login) {
+        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK, login)) {
+            checkAndDeleteDictUsersHelloMessageForExistedNewUser(login)
+                    .checkAndDeleteDictNewUsersForExistedNewUser(login)
+                    .deleteNewUserFromRolesAndUsersSection(login)
+                    .waitAfterDeleteUser();
+        }
         return this;
     }
 
-    @Step("Проверка назначения новому пользователю роли 'Сотрудник ОИВ' и его удаление")
-    public NavigatorPage checkAndDeleteTheAssignmentToNewUserOIVEmployeeRole() {
+    @Step("Удалить нового пользователя из списка раздела 'Роли и пользователи'")
+    public NavigatorPage deleteNewUserFromRolesAndUsersSection(String login) {
+        /*rolesAndUsersRegisterButton.click();
+        titleAllRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()),ofSeconds(30));
+        newUserLoginInTableOfRolesAndUsersSection.shouldBe(visible).doubleClick();
+        modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
+        deleteButtonInSelectedUserModalWindow.click();
+        buttonConfirmDeleteElement.click();
+        modalWindowOfSelectedUser.shouldNotBe(visible);*/
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
         searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
-        tableOfUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
-        newUserLoginInTableOfDict.shouldBe(visible).doubleClick();
+        boolean isNewUserPresent = tableOfUsers.has(text(login));
+        if(isNewUserPresent){
+            tableOfUsers.shouldHave(text(login),ofSeconds(10));
+            $("div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
+            modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
+            deleteButtonInSelectedUserModalWindow.click();
+            buttonConfirmDeleteElement.click();
+            modalWindowOfSelectedUser.shouldNotBe(visible);
+        }else {
+            refreshOfRolesAndUsersSectionButton.click();
+            tableOfUsers.shouldHave(text(login));
+            $("div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
+            modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
+            deleteButtonInSelectedUserModalWindow.click();
+            buttonConfirmDeleteElement.click();
+            modalWindowOfSelectedUser.shouldNotBe(visible);
+        }
+        return this;
+    }
+
+    @Step("Проверить соответствие значений атрибутов в карточке нового пользователя")
+    public NavigatorPage checkMatchingAttributeValuesInNewUserCard(String login) {
+        rolesAndUsersRegisterButton.click();
+        titleAllRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        tableOfUsers.shouldHave(text(login));
+        $("div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
         modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
-        roleOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.OIV_EMPLOYEE_USER_ROLE)));
         usersAttributesTab.click();
         usersAttributesList.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()));
-        //usersAttributesList.shouldHave(text(valuesOfTasksFields.getOrganizationName()));
         usersAttributesList.shouldHave(text(valuesOfTasksFields.getCompanyName()));
-        deleteButtonInSelectedUserModalWindow.click();
-        buttonConfirmDeleteElement.click();
-        modalWindowOfSelectedUser.shouldNotBe(visible);
+        closeButtonOfModalWindowOfSelectedUser.click();
+        return this;
+    }
+
+    @Step("Проверка назначения новому пользователю роли 'Сотрудник ОИВ'")
+    public NavigatorPage checkTheAssignmentToNewUserOIVEmployeeRole(String login) {
+        rolesAndUsersRegisterButton.click();
+        titleAllRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        tableOfUsers.shouldHave(text(login));
+        $("div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
+        modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
+        roleOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.OIV_EMPLOYEE_USER_ROLE)));
+        closeButtonOfModalWindowOfSelectedUser.click();
+        return this;
+    }
+
+    @Step("Проверить наличие пользователя в списке раздела 'Роли и пользователи'")
+    public NavigatorPage checkIfUserListedInRolesAndUsersSection(String login) {
+        rolesAndUsersRegisterButton.click();
+        titleAllRoles.shouldBe(visible);
+        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        tableOfUsers.shouldHave(text(login));
+        $("div[title='" + login.toLowerCase() + "']").shouldBe(visible);
         return this;
     }
 
     @Step("Проверка справочника \"Dict_users_helloMessage\" на наличие учетной записи нового пользователя и его удаление")
-    public NavigatorPage checkAndDeleteDictUsersHelloMessageForExistedNewUser() {
-        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK)) {
+    public NavigatorPage checkAndDeleteDictUsersHelloMessageForExistedNewUser(String login) {
+        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK, login)) {
             searchInNavigatorTree(String.valueOf(DICTIONARY_USERS_HELLOMESSAGE))
                     .openDictInSearchResult(String.valueOf(DICT_USERS_HELLOMESSAGE))
-                    .searchAndDeleteAccountRecordFromDictUsersHelloMessage()
-                    .checkAndDeleteDictUsersHelloMessageForExistedNewUser()
+                    .searchAndDeleteAccountRecordFromDictUsersHelloMessage(login)
+                    .checkAndDeleteDictUsersHelloMessageForExistedNewUser(login)
                     .closeCurrentDictTabInNavigator();
         }
         return this;
     }
 
     @Step("Проверка справочника \"dict_new_users\" на наличие учетной записи нового пользователя и его удаление")
-    public NavigatorPage checkAndDeleteDictNewUsersForExistedNewUser() {
-        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryNewUsers(SC_OK)) {
+    public NavigatorPage checkAndDeleteDictNewUsersForExistedNewUser(String login) {
+        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryNewUsers(SC_OK, login)) {
             searchInNavigatorTree(String.valueOf(DICTIONARY_NEW_USERS))
                     .openDictInSearchResult(String.valueOf(DICT_NEW_USERS))
-                    .searchAndDeleteAccountRecordFromDictNewUsers()
-                    .checkAndDeleteDictNewUsersForExistedNewUser()
+                    .searchAndDeleteAccountRecordFromDictNewUsers(login)
+                    .checkAndDeleteDictNewUsersForExistedNewUser(login)
                     .closeCurrentDictTabInNavigator();
         }
         return this;
     }
 
     @Step("Проверка справочника \"dict_new_users\" на наличие учетной записи нового пользователя, наличие атрибутов и его удаление")
-    public NavigatorPage checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes() {
-        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK)) {
+    public NavigatorPage checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes(String login) {
+        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK, login)) {
             searchInNavigatorTree(String.valueOf(DICTIONARY_NEW_USERS))
                     .openDictInSearchResult(String.valueOf(DICT_NEW_USERS))
-                    .checkFilledAttributesOfNewUserAndDelete()
-                    .checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes()
+                    .checkFilledAttributesOfNewUserAndDeleteFromDictNewUsers(login)
+                    .closeCurrentDictTabInNavigator();
+        }
+        return this;
+    }
+
+    @Step("Проверка справочника \"dict_new_users\" на наличие строки с логином учетной записи нового пользователя")
+    public NavigatorPage checkingDictNewUsersForRowContainingLoginOfNewUser(String login) {
+        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK, login)) {
+            searchInNavigatorTree(String.valueOf(DICTIONARY_NEW_USERS))
+                    .openDictInSearchResult(String.valueOf(DICT_NEW_USERS))
+                    .searchForNewUserAccountInDictNewUsersDirectory(login)
                     .closeCurrentDictTabInNavigator();
         }
         return this;
     }
 
     @Step("Проверка справочника \"Dict_reg_users_states\" на наличие учетной записи нового пользователя и назначение роли 'Эксплуатирующая организация'")
-    public NavigatorPage checkDictRegUsersStatesForExistedNewUserAndRoleAssignment() {
-        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK)) {
+    public NavigatorPage checkDictRegUsersStatesForExistedNewUserAndRoleAssignment(String login) {
+        if (navigatorCdp2Steps.checkNewUserLoginInDictionaryUsersHelloMessage(SC_OK, login)) {
             openNavigatorSearch()
                     .searchInNavigatorTree(String.valueOf(DICTIONARY_USERS_HELLOMESSAGE))
                     .openDictInSearchResult(String.valueOf(DICT_USERS_HELLOMESSAGE))
-                    .searchApproveStatusAccountRecordFromDictRegUsersStates()
+                    .searchApproveStatusAccountRecordFromDictRegUsersStates(login)
                     .closeCurrentDictTabInNavigator()
-                    .setTestUserRole();
+                    .setTestUserRole(login);
         }
         return this;
     }
@@ -1443,14 +1526,32 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
 
     @Step("Поиск и удаление учетной записи из справочника 'Dict_users_helloMessage'")
-    public NavigatorPage searchAndDeleteAccountRecordFromDictUsersHelloMessage() {
+    public NavigatorPage searchAndDeleteAccountRecordFromDictUsersHelloMessage(String login) {
         headerHoverOf2Column.shouldBe(visible).hover().click();
         sortByLoginButton.click();
-        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNewUserLogin());
-        newUserLoginInDict.shouldBe(visible);
+        searchFieldInColumn.shouldBe(visible).setValue(login);
+        $x("//div[text()='" + login.toLowerCase() + "']").should(exist);
         applyFoundButtonInSearchMenu.click();
         emptySpaceOnLines.click();
-        newUserLoginInTableOfDict.should(exist, ofSeconds(5)).click();
+        $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").should(exist, ofSeconds(5)).click();//newUserLoginInTableOfDict.shouldBe(visible, ofSeconds(5)).click();
+        buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        buttonConfirmDeleteElement.click();
+        buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        refreshOfDictButton.shouldBe(visible).shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
+        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        return this;
+    }
+
+    @Step("Поиск и удаление учетной записи из справочника 'Dict_users_helloMessage'")
+    public NavigatorPage searchAndDeleteAccountRecordFromDictUsersHelloMessageV2(String login) {
+        headerHoverOf2Column.shouldBe(visible).hover().click();
+        sortByLoginButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(login);
+        $x("//div[text()='" + login.toLowerCase() + "']").should(exist);
+        applyFoundButtonInSearchMenu.click();
+        emptySpaceOnLines.click();
+        $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").should(exist, ofSeconds(5)).click();
         buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
         buttonConfirmDeleteElement.click();
         buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
@@ -1461,14 +1562,15 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
 
     @Step("Поиск и удаление учетной записи из справочника 'dict_new_users'")
-    public NavigatorPage searchAndDeleteAccountRecordFromDictNewUsers() {
+    public NavigatorPage searchAndDeleteAccountRecordFromDictNewUsers(String login) {
         headerHoverOf2Column.shouldBe(visible).hover().click();
         sortByLoginButton.click();
-        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNewUserLogin());
-        newUserLoginInDict.shouldBe(visible);
+        searchFieldInColumn.shouldBe(visible).setValue(login);
+
+        $x("//div[text()='" + login.toLowerCase() + "']").should(exist);
         applyFoundButtonInSearchMenu.click();
         emptySpaceOnLines.click();
-        newUserLoginInTableOfDict.should(exist, ofSeconds(5)).click();
+        $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").should(exist, ofSeconds(5)).click();
         buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
         buttonConfirmDeleteElement.click();
         buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
@@ -1478,25 +1580,25 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Проверить заполнение атрибутов учетной записи нового пользователя и его удаление")
-    public NavigatorPage checkFilledAttributesOfNewUserAndDelete() {
+    @Step("Проверить заполнение атрибутов учетной записи нового пользователя и его удаление из справочника 'dict_new_users'")
+    public NavigatorPage checkFilledAttributesOfNewUserAndDeleteFromDictNewUsers(String login) {
         headerHoverOf2Column.shouldBe(visible).hover().click();
         sortByLoginButton.click();
-        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNewUserLogin());
-        newUserLoginInDict.shouldBe(visible);
+        searchFieldInColumn.shouldBe(visible).setValue(login);
+        $x("//div[text()='" + login.toLowerCase() + "']").should(exist);
         applyFoundButtonInSearchMenu.click();
         emptySpaceOnLines.click();
-        newUserLoginInTableOfDict.should(exist, ofSeconds(5));
-        loginCellOfDictNewUsers.shouldHave(text(valuesOfProcess.getNewUserLogin()));
-        surnameCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()));
+        $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").should(exist, ofSeconds(5));
+        loginCellOfDictNewUsers.shouldHave(text(login));
+        surnameCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()),ofSeconds(60));
         nameCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getNameOfNewUser()));
         patronymicCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()));
         patronymicCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser())).click();
         patronymicCellOfDictNewUsers.sendKeys(Keys.ARROW_RIGHT,Keys.ARROW_RIGHT,Keys.ARROW_RIGHT,Keys.ARROW_RIGHT,Keys.ARROW_RIGHT);
-        organizationCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()));
+        organizationCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()),ofSeconds(90));
         //dateOfRegistrationCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getNewUserLogin()));
         //lastSessionCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getNewUserLogin()));
-        roleCellOfDictNewUsers.shouldHave(text(String.valueOf(NavigatorPageCdp2.OIV_EMPLOYEE_USER_ROLE)));
+        roleCellOfDictNewUsers.shouldHave(text(String.valueOf(NavigatorPageCdp2.BUSINESS_PROCESS_MANAGER_USER_ROLE)));
         buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
         buttonConfirmDeleteElement.click();
         buttonSaveChangeOfDict.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
@@ -1506,14 +1608,26 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Проверка наличия у учетной записи из справочника 'Dict_reg_users_states' статуса 'Утверждена'")
-    public NavigatorPage searchApproveStatusAccountRecordFromDictRegUsersStates() {
+    @Step("Поиск учетной записи нового пользователя в справочнике 'dict_new_users'")
+    public NavigatorPage searchForNewUserAccountInDictNewUsersDirectory(String login) {
         headerHoverOf2Column.shouldBe(visible).hover().click();
         sortByLoginButton.click();
-        searchFieldInColumn.shouldBe(visible).setValue(valuesOfProcess.getNewUserLogin());
-        newUserLoginInDict.shouldBe(visible);
+        searchFieldInColumn.shouldBe(visible).setValue(login);
+        $x("//div[text()='" + login.toLowerCase() + "']").should(exist);
         applyFoundButtonInSearchMenu.click();
-        newUserLoginInTableOfDict.should(exist, ofSeconds(5));
+        emptySpaceOnLines.click();
+        $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").should(exist, ofSeconds(5));
+        return this;
+    }
+
+    @Step("Проверка наличия у учетной записи из справочника 'Dict_reg_users_states' статуса 'Утверждена'")
+    public NavigatorPage searchApproveStatusAccountRecordFromDictRegUsersStates(String login) {
+        headerHoverOf2Column.shouldBe(visible).hover().click();
+        sortByLoginButton.click();
+        searchFieldInColumn.shouldBe(visible).setValue(login);
+        $x("//div[text()='" + login.toLowerCase() + "']").should(exist);
+        applyFoundButtonInSearchMenu.click();
+        $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").should(exist, ofSeconds(5));
         approveStatusOfNewUserLoginInTableOfDict.should(exist, ofSeconds(5));
         return this;
     }

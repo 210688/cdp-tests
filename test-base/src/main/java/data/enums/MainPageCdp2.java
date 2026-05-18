@@ -16,6 +16,7 @@ public enum MainPageCdp2 {
     WELCOME_MESSAGE("Добро пожаловать на Единую цифровую платформу градостроительной деятельности"),
     DESCRIPTION_WELCOME_MESSAGE("ЕЦП ГД - это новый шаг в цифровизации градостроительной сферы города Москвы, инструмент для автоматизации бизнес-процессов, связанных с предоставлением государственных услуг и функций"),
     TRAINING_FILE_NAME("Обучение ЕЦП ГД.pdf"),
+    TRAINING_PDF_FILE_ID("52b0b4e1-3d3d-4819-928b-e39decb472da"),
     ACTIONS("Возможности"),
     PUBLICATE_NEWS("Опубликовать новость"),
     FILTER_VALUE("изменить"),
@@ -24,6 +25,8 @@ public enum MainPageCdp2 {
     NEWS_AND_NOTIFICATIONS("Новости и уведомления"),
     SUCCESSFULLY("  Вы успешно "),
     REGISTERED(" зарегистрировались "),
+    THE_NOTIFICATION_INCLUDES(" В уведомлении приложены "),
+    TRAINING_MATERIALS(" обучающие материалы "),
     HEADER_OF_SUCCESSFUL_REGISTRATION_CARD(" Вы успешно прошли регистрацию на платформе  "),
     DESCRIPTION_OF_SUCCESSFUL_REGISTRATION_CARD("Ниже приложен файл, если вы захотите вернуться к обучению по работе с платформой"),
     ALL_NEWS("Все новости");

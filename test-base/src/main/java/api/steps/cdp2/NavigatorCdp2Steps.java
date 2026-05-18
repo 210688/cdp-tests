@@ -69,31 +69,31 @@ public class NavigatorCdp2Steps {
     }
 
     @Step("Проверка на наличие в списке логина нового пользователя в справочнике 'Dict_users_helloMessage'")
-    public boolean checkNewUserLoginInDictionaryUsersHelloMessage(int httpStatusCode) {
+    public boolean checkNewUserLoginInDictionaryUsersHelloMessage(int httpStatusCode, String login) {
          Response response = givenAs()
                 .get(DICT_USERS_HELLOMESSAGE.getUrl());
         checkStatusCode(response.statusCode(), httpStatusCode);
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
-        return allValues.contains("sudir-test45");
+        return allValues.contains(login);
     }
 
     @Step("Проверка на наличие в списке логина нового пользователя в справочнике 'dict_new_users'")
-    public boolean checkNewUserLoginInDictionaryNewUsers(int httpStatusCode) {
+    public boolean checkNewUserLoginInDictionaryNewUsers(int httpStatusCode, String login) {
          Response response = givenAs()
                 .get(DICT_NEW_USERS.getUrl());
         checkStatusCode(response.statusCode(), httpStatusCode);
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
-        return allValues.contains("sudir-test45");
+        return allValues.contains(login);
     }
 
 
     @Step("Проверка на наличие в списке логина нового пользователя в справочнике 'Dict_reg_users_states'")
-    public boolean checkNewUserLoginInDictionary(int httpStatusCode) {
+    public boolean checkNewUserLoginInDictionary(int httpStatusCode, String login) {
          Response response = givenAs()
                 .get(DICT_REG_USERS_STATES.getUrl());
         checkStatusCode(response.statusCode(), httpStatusCode);
         List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
-        return allValues.contains("sudir-test45");
+        return allValues.contains(login);
     }
 
     @Step("Проверка отсутствия в списке наименований созданных госфункций в справочнике DICT_GU '{gfName}'")

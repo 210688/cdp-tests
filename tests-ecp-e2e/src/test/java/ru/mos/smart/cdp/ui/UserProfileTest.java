@@ -21,11 +21,11 @@ import static utils.DataUtils.*;
 public class UserProfileTest extends CdpTestBase {
     private final UserData userData = new UserData();
 
-    private final String login = userData.getLoginUi();
+    private final String login = userData.getLogin();
     private final String displayName = userData.getDisplayName();
     private final String job = userData.getJob();
     private final String snils = userData.getSnils();
-    private final String mail$ = userData.getMail$();
+    private final String mail$ = userData.getMailMask();
     private final String telephone = userData.getTelephone();
     private final String processCode = generateRandomProcessCode(LOCALE_EN);
     private final String processCodes = generateRandomProcessCodes(LOCALE_EN);
