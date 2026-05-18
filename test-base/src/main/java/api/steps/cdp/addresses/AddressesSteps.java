@@ -906,6 +906,17 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+    public static UnomDoc[] searchForDocumentsByBtiNumberWithOneEmptyFieldUnom(String unom, int expectedHttpStatusCode) {
+        return step("Поиск документов по номеру БТИ с одним пустым полем \"unom\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(UnomDoc[].class);
+        });
+    }
     public static ErknmData updateDocumentDataWithAllEmptyFields(String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа со всеми пустыми полями", () -> {
             String requestMessage = "{}";
@@ -918,6 +929,102 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreFindingDocumentByBtiNumberWithOneEmptyFieldUnom(UnomDoc[] document) {
+        step("Проверить, что находим документ по номеру БТИ с одним пустым полем \"unom\"", () -> {
+            assertThat(document).isEqualTo(new UnomDoc[0]);
+        });
+    }
+
+    public static UnomDoc[] searchForDocumentsByBtiNumberWithTwoUnom(String unom, String s, int expectedHttpStatusCode) {
+        return step("Поиск документов по номеру БТИ c двумя \"unom\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom + "," + unom)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(UnomDoc[].class);
+        });
+    }
+
+    public static void verifyThatWeAreFindingDocumentByBtiNumberWithTwoUnom(UnomDoc[] document) {
+        step("Проверить, что находим документ по номеру БТИ c двумя \"unom\"", () -> {
+            assertThat(document).isEqualTo(new UnomDoc[0]);
+        });
+    }
+
+    public static UnomDoc[] searchForDocumentsByBtiNumberFromSpecialCharacters(String unom, int expectedHttpStatusCode) {
+        return step("Поиск документов по номеру БТИ из спецсимволов", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(UnomDoc[].class);
+        });
+    }
+
+    public static void verifyThatWeAreFindingDocumentByBtiNumberFromSpecialCharacters(UnomDoc[] document) {
+        step("Проверить, что находим документ по номеру БТИ из спецсимволов", () -> {
+            assertThat(document).isEqualTo(new UnomDoc[0]);
+        });
+    }
+
+    public static UnomDoc[] searchForDocumentsByBtiNumberToTheUnsupportedUnom(String unom, int expectedHttpStatusCode) {
+        return step("Поиск документов по номеру БТИ на неподдерживаемый \"unom\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(UnomDoc[].class);
+        });
+    }
+
+    public static void verifyThatWeAreFindingDocumentByBtiNumberToTheUnsupportedUnom(UnomDoc[] document) {
+        step("Проверить, что находим документ по номеру БТИ на неподдерживаемый \"unom\"в", () -> {
+            assertThat(document).isEqualTo(new UnomDoc[0]);
+        });
+    }
+
+    public static UnomDoc[] searchForDocumentsByBtiNumberWithMissingRights(String unom, int expectedHttpStatusCode) {
+        return step("Поиск документов по номеру БТИ с недостающими правами", () -> {
+            Response response = givenAuthUser()
+                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(UnomDoc[].class);
+        });
+    }
+
+    public static ErknmData searchForDocumentsByBtiNumberWithThePostMethod(String unom, int expectedHttpStatusCode) {
+        return step("Поиск документов по номеру БТИ c методом post", () -> {
+            Response response = givenServiceUser()
+                    .post(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreFindingDocumentByBtiNumberWithThePostMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что находим документ по номеру БТИ c методом post" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
     public static ErknmData getDocumentWithOneEmptyIdField(String id, int httpStatusCode) {

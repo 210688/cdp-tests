@@ -11,6 +11,7 @@ import models.cdp.mdm.MessageErrorUserRegistration;
 import models.cdp.profileUser.UserAccountGroups;
 import models.cdp.profileUser.UserAttributes;
 import models.cdp.profileUser.UserGroups;
+import org.assertj.core.api.SoftAssertions;
 
 import java.io.IOException;
 import java.util.List;
@@ -45,6 +46,7 @@ public class UserProfileSteps {
             Response response = givenServiceUser()
                     .get(MDM_USER.getUrl() + user)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(UserAttributes.class);
@@ -206,6 +208,7 @@ public class UserProfileSteps {
                     .body(registrationAttributes)
                     .post(MDM_SAVE_USER.getUrl())
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -225,71 +228,124 @@ public class UserProfileSteps {
         }));
     }
 
-    public static void checkUserData(UserAttributes userAttributes, String expectedDisplayName, String expectedAccountName,
-                                     String expectedMail, String expectedTitle, String expectedSnils) {
-        step("Проверить данные пользователя", () -> {
-            checkDisplayNameUser(userAttributes, expectedDisplayName);
-            checkAccountNameUser(userAttributes, expectedAccountName);
-            checkMailUser(userAttributes, expectedMail);
-            checkTitleUser(userAttributes, expectedTitle);
-            checkSnilsUser(userAttributes, expectedSnils);
-        });
+    public static void checkChangedUserData(
+            UserAttributes userAttributes,
+            String expectedLogin,
+            String expectedDisplayName,
+            String expectedMail,
+            String expectedTitle,
+            String expectedSnils
+    ) {
+        step("Проверить изменённые данные пользователя", () ->
+                SoftAssertions.assertSoftly(softly -> {
+
+                    softly.assertThat(userAttributes.getUid())
+                            .as("Проверить логин пользователя")
+                            .isEqualTo(expectedLogin);
+
+                    softly.assertThat(userAttributes.getDisplayName())
+                            .as("Проверить отображаемое ФИО")
+                            .isEqualTo(expectedDisplayName);
+
+                    softly.assertThat(userAttributes.getCn())
+                            .as("Проверить CN пользователя")
+                            .isEqualTo(expectedDisplayName);
+
+                    softly.assertThat(userAttributes.getSn())
+                            .as("Проверить SN пользователя")
+                            .isEqualTo(expectedDisplayName);
+
+                    softly.assertThat(userAttributes.getGivenName())
+                            .as("Проверить GivenName пользователя")
+                            .isEqualTo(expectedDisplayName);
+
+                    softly.assertThat(userAttributes.getTitle())
+                            .as("Проверить место работы пользователя")
+                            .isEqualTo(expectedTitle);
+
+                    softly.assertThat(userAttributes.getSnils())
+                            .as("Проверить СНИЛС пользователя")
+                            .isEqualTo(expectedSnils);
+
+                    softly.assertThat(userAttributes.getMail())
+                            .as("Проверить эл. почту пользователя")
+                            .isEqualTo(expectedMail);
+                }));
     }
 
+    public static void checkUserData(
+            UserAttributes userAttributes,
+            String expectedLogin,
+            String expectedDisplayName,
+            String expectedMail,
+            String expectedTitle,
+            String expectedSnils,
+            String expectedTelephone,
+            String expectedOrganization
+    ) {
+        step("Проверить данные пользователя", () ->
+                SoftAssertions.assertSoftly(softly -> {
 
-    public static void checkDisplayNameUser(UserAttributes userAttributes, String expectedDisplayName) {
-        step("Проверить, что отображаемое ФИО пользователя соответствует ожидаемому значению: " + expectedDisplayName, () -> {
-            String actualDisplayName = userAttributes.getDisplayName();
-            softAssertions()
-                    .assertThat(actualDisplayName)
-                    .as("Проверить отображаемое ФИО")
-                    .withFailMessage(format("Ожидаемое отображаемое ФИО - %s, Фактическое - %s", expectedDisplayName, actualDisplayName))
-                    .isEqualTo(expectedDisplayName);
-        });
-    }
+                    softly.assertThat(userAttributes.getUid())
+                            .as("Проверить логин пользователя")
+                            .isEqualTo(expectedLogin);
 
-    public static void checkAccountNameUser(UserAttributes userAttributes, String expectedAccountName) {
-        step("Проверить, что отображаемое имя аккаунта пользователя соответствует ожидаемому значению: " + expectedAccountName, () -> {
-            String actualAccountName = userAttributes.getUid();
-            softAssertions()
-                    .assertThat(actualAccountName)
-                    .as("Проверить отображаемое имя аккаунта")
-                    .withFailMessage(format("Ожидаемое отображаемое имя аккаунта - %s, Фактическое - %s", expectedAccountName, actualAccountName))
-                    .isEqualTo(expectedAccountName);
-        });
-    }
+                    softly.assertThat(userAttributes.getDisplayName())
+                            .as("Проверить отображаемое ФИО")
+                            .isEqualTo(expectedDisplayName);
 
-    public static void checkMailUser(UserAttributes userAttributes, String expectedMail) {
-        step("Проверить, что отображаемая эл. почта пользователя соответствует ожидаемому значению: " + expectedMail, () -> {
-            String actualMail = userAttributes.getMail();
-            softAssertions()
-                    .assertThat(actualMail)
-                    .as("Проверить отображаемую эл. почту")
-                    .withFailMessage(format("Ожидаемая отображаемая эл. почта - %s, Фактическая - %s", expectedMail, actualMail))
-                    .isEqualTo(expectedMail);
-        });
-    }
+                    softly.assertThat(userAttributes.getCn())
+                            .as("Проверить CN пользователя")
+                            .isEqualTo(expectedDisplayName);
 
-    public static void checkTitleUser(UserAttributes userAttributes, String expectedTitle) {
-        step("Проверить, что отображаемое место работы пользователя соответствует ожидаемому значению: " + expectedTitle, () -> {
-            String actualTitle = userAttributes.getTitle();
-            softAssertions()
-                    .assertThat(actualTitle)
-                    .as("Проверить отображаемое место работы")
-                    .withFailMessage(format("Ожидаемое отображаемое место работы - %s, Фактическое - %s", expectedTitle, actualTitle))
-                    .isEqualTo(expectedTitle);
-        });
-    }
+                    softly.assertThat(userAttributes.getSn())
+                            .as("Проверить SN пользователя")
+                            .isEqualTo(expectedDisplayName);
 
-    public static void checkSnilsUser(UserAttributes actualSnils, String expectedSnils) {
-        step("Проверить что отображаемый номер СНИЛС пользователя соответствует ожидаемому значению: " + expectedSnils, () -> {
-            String actualSnilsValue = actualSnils.getSnils();
-            softAssertions()
-                    .assertThat(actualSnilsValue)
-                    .as("Проверить отображаемый СНИЛС")
-                    .withFailMessage("Ожидаемый номер снилс - %s, фактический номер снилс - %s", expectedSnils, actualSnilsValue)
-                    .isEqualTo(expectedSnils);
-        });
+                    softly.assertThat(userAttributes.getGivenName())
+                            .as("Проверить GivenName пользователя")
+                            .isEqualTo(expectedDisplayName);
+
+                    softly.assertThat(userAttributes.getTitle())
+                            .as("Проверить место работы пользователя")
+                            .isEqualTo(expectedTitle);
+
+                    softly.assertThat(userAttributes.getSnils())
+                            .as("Проверить СНИЛС пользователя")
+                            .isEqualTo(expectedSnils);
+
+                    softly.assertThat(userAttributes.getMail())
+                            .as("Проверить эл. почту пользователя")
+                            .isEqualTo(expectedMail);
+
+                    softly.assertThat(userAttributes.getTelephoneNumber())
+                            .as("Проверить телефон пользователя")
+                            .isEqualTo(expectedTelephone);
+
+                    softly.assertThat(userAttributes.getDn())
+                            .as("Проверить DN пользователя")
+                            .contains(expectedLogin, expectedOrganization);
+
+                    softly.assertThat(userAttributes.getFullDn())
+                            .as("Проверить полный DN пользователя")
+                            .contains(expectedLogin, expectedOrganization);
+
+                    softly.assertThat(userAttributes.isDeleted())
+                            .as("Проверить, что пользователь не удалён")
+                            .isFalse();
+
+                    softly.assertThat(userAttributes.isLock())
+                            .as("Проверить, что пользователь не заблокирован")
+                            .isFalse();
+
+                    softly.assertThat(userAttributes.getLockString())
+                            .as("Проверить строковый статус блокировки")
+                            .isEqualTo("FALSE");
+
+                    softly.assertThat(userAttributes.getGroups())
+                            .as("Проверить, что группы пользователя пустые")
+                            .isEmpty();
+                }));
     }
 
     public static void getListsOfRolesToGrantAccessRights(String roleName, int httpStatusCode) {

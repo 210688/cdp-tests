@@ -428,6 +428,24 @@ public class FileDownloadManager {
         });
     }
 
+
+    // Проверить что размер PDF файла не превышает 30 МВ
+    private void checkPdfFileSizeCompliance(String fileName, long maxFileSizeInMB) {
+        step(String.format("Проверить что размер PDF файла '%s' не превышает %d МВ", fileName, maxFileSizeInMB), () -> {
+            Path filePath = downloadDir.resolve(fileName);
+            try {
+                long maxFileSizeInBytes = maxFileSizeInMB * 1024 * 1024;
+                long actualSize = Files.size(filePath);
+                if (actualSize > maxFileSizeInBytes) {
+                    throw new IllegalStateException("PDF-файл слишком большой: " + actualSize + " байт (> "+ maxFileSizeInMB +"MB)");
+                }
+            } catch (IOException e) {
+                throw new RuntimeException("Ошибка при получении размера файла: " + fileName, e);
+            }
+        });
+    }
+
+    // Метод для проверки всей книги (всех страниц)
     public void checkPdfFileContent(String fileName, String expectedContent) {
         Path filePath = downloadDir.resolve(fileName);
 
@@ -441,6 +459,10 @@ public class FileDownloadManager {
 
     public void checkPdfFileContentOnPage(String fileName, int pageNumber, String expectedContent) {
         checkPdfContentInPageRange(fileName, pageNumber, pageNumber, expectedContent);
+    }
+    // Метод для проверки конкретной страницы без проверки на размер файла
+    public void checkPdfFileSize(String fileName, long maxFileSizeInMB) {
+        checkPdfFileSizeCompliance(fileName, maxFileSizeInMB);
     }
 
     public void checkPdfPageCount(String fileName, int expectedPageCount) {
