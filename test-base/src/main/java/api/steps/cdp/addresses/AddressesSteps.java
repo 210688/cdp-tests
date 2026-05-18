@@ -1487,6 +1487,21 @@ public class AddressesSteps {
             assertThat(document).isEqualTo(new RolesList.RolesListItem[0]);
         });
     }
+
+    public static Response obtainDocumentsByBtiNumbersInAddresses(int httpStatusCode) {
+        return step("Получить документы по номерам БТИ в addresses ", () -> {
+            String url = String.format("%s/", ADDRESSES_ADDRESS_FIND_BY_UNOMS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_FIND_BY_UNOMS_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

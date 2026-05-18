@@ -619,6 +619,7 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request/request.json");
         stageValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_ERROR_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_error/request.json");
         stageValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_characters/request.json");
+        stageValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1218,6 +1219,7 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request/request.json");
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_ERROR_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_error/request.json");
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_characters/request.json");
+        preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1758,6 +1760,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request/request.json");
         prodValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_ERROR_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_error/request.json");
         prodValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_characters/request.json");
+        prodValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

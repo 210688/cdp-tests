@@ -686,7 +686,7 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
     @DisplayName("Получить документ с недостающими правами")
-    @Description("Проверить, что получаем документ с недостающими правами")
+    @Description("Пров'ерить, что получаем документ с недостающими правами")
     void getDocumentWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.getDocumentWithMissingRights("02c57a02-86ac-424b-a839-3004642788e5", SC_FORBIDDEN);
     }
@@ -844,6 +844,21 @@ public class AddressesTests {
     void obtainDocumentsByBtiNumbersFromSpecialCharacters() {
         RolesList.RolesListItem[] document = AddressesSteps.obtainDocumentsByBtiNumbersFromSpecialCharacters(SC_OK);
         verifyThatWeReceiveDocumentsByBtiNumbersFromSpecialCharacters(document);
+    }
+
+    @Test
+    @AllureId("34184")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ в addresses")
+    @Description("Проверить, что получаем документы по номерам БТИ в addresses")
+    void obtainDocumentsByBtiNumbersInAddresses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE"));
+        Response response = AddressesSteps.obtainDocumentsByBtiNumbersInAddresses(SC_OK);
+        checkJsonEquality("Проверить, что получаем документы по номерам БТИ в addresses",
+                expectedResponse, response);
     }
 }
 
