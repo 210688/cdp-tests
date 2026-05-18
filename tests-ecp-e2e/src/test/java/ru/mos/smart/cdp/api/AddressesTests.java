@@ -791,5 +791,32 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.obtainDocumentsByBtiNumbersWithOneEmptyUnomsField(SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeReceiveDocumentsByBtiNumbersWithOneEmptyUnomsField(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
     }
+
+    @Test
+    @AllureId("34179")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ c неправильным типом поля \"unoms\"")
+    @Description("Проверить, что получаем документы по номерам БТИ c неправильным типом поля \"unoms\"")
+    void obtainDocumentsByBtiNumbersWithInvalidFieldTypeUnoms() {
+        ErknmData errorMessage = AddressesSteps.obtainDocumentsByBtiNumbersWithInvalidFieldTypeUnoms(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveDocumentsByBtiNumbersWithInvalidFieldTypeUnoms(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2665")
+    @AllureId("34180")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документы по номерам БТИ с недостающими правами")
+    @Description("Проверить, что получаем документы по номерам БТИ с недостающими правами")
+    void obtainDocumentsByBtiNumbersWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.obtainDocumentsByBtiNumbersWithMissingRights(SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveDocumentsByBtiNumbersWithMissingRights(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
 }
 
