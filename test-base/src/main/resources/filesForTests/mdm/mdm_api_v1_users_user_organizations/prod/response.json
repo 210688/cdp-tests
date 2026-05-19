@@ -1,8 +1,1 @@
-{
-        "dn": "ou=Технологические аккаунты,dc=cdp,dc=local",
-        "name": "Технологические аккаунты",
-        "description": "TECH_ACCOUNTS",
-        "orgINN": null,
-        "orgOGRN": null,
-        "orgName": null
-    }
+{"dn":"ou=Правительство Москвы,ou=Организация,ou=Пользователи,dc=cdp,dc=local","name":"Правительство Москвы","description":"PRAVITELSTVO_MOSKVY","orgINN":"7710489036","orgOGRN":"1027739813507","orgName":"Правительство Москвы"}
