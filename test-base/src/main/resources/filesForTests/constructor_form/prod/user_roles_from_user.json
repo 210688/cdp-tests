@@ -1,9 +1,16 @@
 [
   {
-    "name":"Эксплуатирующая организация (ЭО)",
-    "displayName":"Эксплуатирующая организация (ЭО)",
-    "description":null,
-    "id":"39177281-8338-4dea-98de-b3cefc0308bf",
-    "discriminator":"RoleDto"
+    "name": "Administrator",
+    "displayName": "Administrator",
+    "description": null,
+    "id": "dbc893d9-81a5-4213-99a5-636e97646b85",
+    "discriminator": "RoleDto"
+  },
+  {
+    "name": "Эксплуатирующая организация (ЭО)",
+    "displayName": "Эксплуатирующая организация (ЭО)",
+    "description": null,
+    "id": "39177281-8338-4dea-98de-b3cefc0308bf",
+    "discriminator": "RoleDto"
   }
 ]

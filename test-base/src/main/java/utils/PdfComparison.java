@@ -4,6 +4,9 @@ import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.WebDriverRunner;
 import io.qameta.allure.Allure;
 import org.openqa.selenium.WebDriver;
+import ru.yandex.qatools.ashot.AShot;
+import ru.yandex.qatools.ashot.comparison.ImageDiff;
+import ru.yandex.qatools.ashot.comparison.ImageDiffer;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -11,6 +14,7 @@ import java.io.*;
 import java.net.URL;
 
 import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 public class PdfComparison {
 
@@ -76,6 +80,81 @@ public class PdfComparison {
         File diffFile = new File("test-cdp2/build/screenshot-diffs/diff.png");
         if (diffFile.exists()) {
             diffFile.delete(); // Удаляем старый diff каждый раз перед получением нового
+        }
+    }
+
+    public static void pdfComparee(SelenideElement pdfArea, String imageName) throws IOException {
+
+        pdfArea.shouldBe(visible);
+
+        WebDriver driver = getWebDriver();
+
+        BufferedImage actualImage = new AShot()
+                .takeScreenshot(driver, pdfArea)
+                .getImage();
+
+        String expectedPath =
+                "filesForTests/cdp2/screenshots/" + imageName + ".png";
+
+        InputStream inputStream = PdfComparison.class
+                .getClassLoader()
+                .getResourceAsStream(expectedPath);
+
+        if (inputStream == null) {
+            throw new FileNotFoundException(
+                    "Эталонный скриншот не найден: " + expectedPath
+            );
+        }
+
+        BufferedImage expectedImage = ImageIO.read(inputStream);
+
+        ImageDiff diff = new ImageDiffer()
+                .makeDiff(expectedImage, actualImage);
+
+        if (diff.hasDiff()) {
+
+            File diffDir = new File("build/screenshot-diffs");
+
+            if (!diffDir.exists() && !diffDir.mkdirs()) {
+                throw new IOException(
+                        "Не удалось создать папку: " + diffDir.getAbsolutePath()
+                );
+            }
+
+            File diffFile = new File(
+                    diffDir,
+                    imageName + "_diff.png"
+            );
+
+            File actualFile = new File(
+                    diffDir,
+                    imageName + "_actual.png"
+            );
+
+            ImageIO.write(diff.getMarkedImage(), "PNG", diffFile);
+            ImageIO.write(actualImage, "PNG", actualFile);
+
+            try (FileInputStream fis = new FileInputStream(diffFile)) {
+                Allure.addAttachment(
+                        "Visual Diff: " + imageName,
+                        "image/png",
+                        fis,
+                        "png"
+                );
+            }
+
+            try (FileInputStream fis = new FileInputStream(actualFile)) {
+                Allure.addAttachment(
+                        "Actual Screenshot: " + imageName,
+                        "image/png",
+                        fis,
+                        "png"
+                );
+            }
+
+            throw new AssertionError(
+                    "Скриншот отличается от эталона: " + imageName
+            );
         }
     }
 }

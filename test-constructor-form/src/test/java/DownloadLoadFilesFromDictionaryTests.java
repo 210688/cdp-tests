@@ -1,8 +1,10 @@
 import api.steps.constructorForm2.FormRegistry;
 import api.steps.constructorForm2.PivotInstanceSteps;
+import api.steps.constructorForm2.filestorage.FileUploadResultAssertions;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.cdp_2.ServiceUser;
+import helpers.junit.annotations.cdp_2.TestDir;
 import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -18,9 +20,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import utils.FileDownloadManager;
+import utils.download.FileDownloadManager;
+import utils.TestFileFactory;
 
 import java.io.File;
+import java.nio.file.Path;
 import java.util.List;
 
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
@@ -34,7 +38,6 @@ import static java.nio.file.Paths.get;
 import static steps.ConstructorFormSteps.*;
 import static steps.DynamicFileValidator.validateFileUploadResponse;
 import static steps.FileStorageValidator.loadFileInDictionaryCell;
-import static steps.FileStorageValidator.validateUploadResponse;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
 import static utils.constructorFormUtils.AttributeFixtures.file;
@@ -58,13 +61,13 @@ public class DownloadLoadFilesFromDictionaryTests {
     @Component("Загрузка файла в справочник")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Загрузить и скачать тестовый файл с расширением .txt из справочника")
-    @Description("Проверить, что можно загрузить и скачать файл с расширением .txt из справочника")
-    void createAndAddFileToCellDictionary(FormRegistry formRegistry) {
-        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_TXT, EXPECTED_FILE_SIZE, "txt");
-        String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.txt";
+    @DisplayName("Загрузить и скачать файл .txt из справочника")
+    @Description("Проверить, что сервис поддерживает загрузку и скачивание файлов .txt из справочника")
+    void createAndAddFileToCellDictionary(FormRegistry formRegistry, @TestDir Path dir) {
+        Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
 
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(
+        FormSetupResult result = setupTestDictionaryWithCleanup(
+                formRegistry,
                 DICTIONARY,
                 testData,
                 DEFAULT_ATTRIBUTES,
@@ -80,23 +83,26 @@ public class DownloadLoadFilesFromDictionaryTests {
                 .attributeId(20)
                 .metaObjectId(dictionaryId)
                 .metaObjectType("Dictionary")
-                .formFile(file)
+                .formFile(file.toFile())
                 .discriminator("DictionaryFileLinkInfoDto")
                 .build();
 
         FileUploadResult uploadResponse = loadFileInDictionaryCell("S3", "testFile.txt", request, 200);
-        validateUploadResponse(uploadResponse);
+
+        FileUploadResultAssertions.assertThat(uploadResponse)
+                .hasValidStructure()
+                .assertAll();
 
         List<CellPayload> payload = CellPayloadBuilder.newPayload()
                 .withColumn(3)
                 .withRowIndex(0)
-                .withFile(uploadResponse, file)
+                .withFile(uploadResponse, file.toFile())
                 .buildList();
 
         PivotInstanceDataDto response = writeFileToCell(pivotInstanceGuid, payload, 200);
         savePivotChanges(pivotInstanceGuid, 200);
-        validateFileUploadResponse(response, expectedPattern);
-        clearTempDirectory(TEMP_PATH);
+        validateFileUploadResponse(response, "test.txt");
+        //clearTempDirectory(TEMP_PATH);
     }
 
 
@@ -159,11 +165,10 @@ public class DownloadLoadFilesFromDictionaryTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Скачать файл из тестового справочника")
-    @Description("Проверить, что тестовый файл успешно скачивается после загрузки в справочник")
-    void createAndDownloadFileToCellDictionary(FormRegistry formRegistry) {
-        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_TXT, EXPECTED_FILE_SIZE, "xml");
-        String expectedPattern = "autotest_[a-f0-9]{4}_\\d{8}_\\d{6}\\.xml";
-        FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH, "testFile.txt");
+    @Description("Проверить, что файл успешно скачивается после загрузки в справочник")
+    void createAndDownloadFileToCellDictionary(FormRegistry formRegistry, @TestDir Path dir) {
+        Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
+        FileDownloadManager downloadManager = new FileDownloadManager(dir);
 
         FormSetupResult result = setupTestDictionaryWithCleanup(
                 formRegistry,
@@ -182,26 +187,28 @@ public class DownloadLoadFilesFromDictionaryTests {
                 .attributeId(20)
                 .metaObjectId(dictionaryId)
                 .metaObjectType("Dictionary")
-                .formFile(file)
+                .formFile(file.toFile())
                 .discriminator("DictionaryFileLinkInfoDto")
                 .build();
 
-        FileUploadResult uploadResponse = loadFileInDictionaryCell("Local", "testFile.txt", request, 200);
-        validateUploadResponse(uploadResponse);
+        FileUploadResult uploadResponse = loadFileInDictionaryCell("S3", "testFile.txt", request, 200);
+        FileUploadResultAssertions.assertThat(uploadResponse)
+                .hasValidStructure()
+                .assertAll();
+
         String fileId = uploadResponse.getFileId();
 
         List<CellPayload> payload = CellPayloadBuilder.newPayload()
                 .withColumn(3)
                 .withRowIndex(0)
-                .withFile(uploadResponse, file)
+                .withFile(uploadResponse, file.toFile())
                 .buildList();
 
         PivotInstanceDataDto response = writeFileToCell(pivotInstanceGuid, payload, 200);
         savePivotChanges(pivotInstanceGuid, 200);
-        validateFileUploadResponse(response, expectedPattern);
+        validateFileUploadResponse(response, "test.txt");
         Response resp = getDownloadFileById(fileId, 200);
-        fileDownloadManager.downloadAndValidateFile(resp);
-        clearTempDirectory(TEMP_PATH);
+        downloadManager.downloadAndValidate(resp, ".txt");
     }
 
 }

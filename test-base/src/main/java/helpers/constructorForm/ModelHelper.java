@@ -221,7 +221,7 @@ public class ModelHelper {
     }
 
     /**
-     * Создает словарь с очисткой - без дополнительных атрибутов с кастомными данными в словаре
+     * Создает словарь без очистки - без дополнительных атрибутов с кастомными данными в словаре
      */
     public static FormSetupResult setupTestDictionaryWithoutCleanup(
             ObjectType objectType, List<TestElementData> elementsData, List<String> attributes) {

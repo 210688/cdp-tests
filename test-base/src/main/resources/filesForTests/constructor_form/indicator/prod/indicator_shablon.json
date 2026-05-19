@@ -1,0 +1,96 @@
+{
+  "virtualTable": {
+    "name": "ind_{{indicatorId}}",
+    "columns": [
+      {
+        "id": 0,
+        "dataType": "String",
+        "isArray": false,
+        "name": "fact_1"
+      },
+      {
+        "id": 1,
+        "dataType": "Integer",
+        "isArray": false,
+        "name": "fact_2"
+      },
+      {
+        "id": 2,
+        "dataType": "Double",
+        "isArray": false,
+        "name": "fact_3"
+      },
+      {
+        "id": 3,
+        "dataType": "DateTime",
+        "isArray": false,
+        "name": "fact_4"
+      },
+      {
+        "id": 4,
+        "dataType": "Boolean",
+        "isArray": false,
+        "name": "fact_5"
+      },
+      {
+        "id": 5,
+        "dataType": "Clob",
+        "isArray": false,
+        "name": "fact_6"
+      },
+      {
+        "id": 6,
+        "dataType": "Integer",
+        "name": "d_{{dictId}}_id",
+        "defaultValueExpression": "1"
+      }
+    ]
+  },
+  "factColumnId": 0,
+  "discriminator": "DataIndicatorDto",
+  "indicatorDictionaries": [
+    {
+      "mappings": [
+        {
+          "elementId": 1,
+          "columnId": 0
+        },
+        {
+          "elementId": 2,
+          "columnId": 1
+        },
+        {
+          "elementId": 3,
+          "columnId": 2
+        },
+        {
+          "elementId": 4,
+          "columnId": 3
+        },
+        {
+          "elementId": 5,
+          "columnId": 4
+        },
+        {
+          "elementId": 6,
+          "columnId": 5
+        }
+      ],
+      "discriminator": "DataIndicatorFactDictionaryDto",
+      "dictionaryId": "{{linkedAttributeDict}}"
+  },
+    {
+      "mappings": [
+        {
+          "attributeId": 1,
+          "columnId": 6
+        }
+      ],
+      "discriminator": "DataIndicatorDictionaryDto",
+      "dictionaryId": "{{dictId}}"
+  }
+  ],
+  "code": "autoIndicator",
+  "id": "{{indicatorId}}",
+"name": "Показатель из автотеста"
+}
