@@ -380,7 +380,7 @@ public class UserPage {
 
     @Step("Ввести пароль из прописных букв")
     public UserPage enterAPasswordInUppercaseLetters() {
-        lettersInThePasswordField.setValue("QWERTY1234");
+        lettersInThePasswordField.setValue("QWERTY1234").shouldBe(visible, longestTimeout());
         return this;
     }
 
