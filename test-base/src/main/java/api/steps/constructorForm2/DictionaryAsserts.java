@@ -1,5 +1,6 @@
 package api.steps.constructorForm2;
 
+import helpers.constructorForm.ObjectType;
 import io.qameta.allure.Param;
 import models.constructorForm.SuccessObjectDto;
 import models.dictionary.DictionaryModel;
@@ -84,10 +85,11 @@ public class DictionaryAsserts {
 
     public static void checkDictionaryCreated(
             @Param(mode = HIDDEN) SuccessObjectDto actual,
-            String expectedCode,
-            String expectedName,
-            Integer expectedParentId,
-            String expectedAuthor
+            @Param(mode = HIDDEN) ObjectType expectedType,
+            @Param(mode = HIDDEN) String expectedCode,
+            @Param(mode = HIDDEN) String expectedName,
+            @Param(mode = HIDDEN) Integer expectedParentId,
+            @Param(mode = HIDDEN) String expectedAuthor
     ) {
 
         step(String.format("Проверить, что справочник '%s' создан корректно", expectedName), () -> {
@@ -121,8 +123,10 @@ public class DictionaryAsserts {
                     .isGreaterThan(0);
 
             softly.assertThat(actual.getObjectType())
-                    .as("objectType должен быть 'Dictionary', фактический: %s", actual.getObjectType())
-                    .isEqualTo("Dictionary");
+                    .as("objectType должен быть '%s', фактический: %s",
+                            expectedType.getObjectType(),
+                            actual.getObjectType())
+                    .isEqualTo(expectedType.getObjectType());
 
             softly.assertThat(actual.getObjectVersion())
                     .as("objectVersion должен быть 0, фактический: %s", actual.getObjectVersion())

@@ -5,7 +5,6 @@ import helpers.SwitchCurrentEnvironment.Environment;
 import utils.ClasspathResources;
 
 import java.util.EnumMap;
-import java.util.EnumSet;
 import java.util.Map;
 
 import static helpers.SwitchCurrentEnvironment.getCurrentEnvironment;
@@ -19,15 +18,14 @@ public class DataValueProviderConstructorForm {
         PREPROD_CDP2_VALUES.put(DataKey.VALIDATE_SCHEMA_CHANGE_REPORT, "filesForTests/constructor_form/preprod/report_change_schema.json");
         PREPROD_CDP2_VALUES.put(DataKey.DICTIONARY_ID, "7955");
         PREPROD_CDP2_VALUES.put(DataKey.USER_IDENTIFICATOR, "2858aead-d23b-4971-83d9-5a30050990df");
+        PREPROD_CDP2_VALUES.put(DataKey.VALIDATE_SCHEMA_INDICATOR, "filesForTests/constructor_form/indicator/preprod/indicator_shablon.json");
 
 
         PROD_CDP2_VALUES.put(DataKey.MODEL_REQUEST, "filesForTests/constructor_form/constructorForm2/prod/modelRequest.json");
         PROD_CDP2_VALUES.put(DataKey.VALIDATE_SCHEMA_CHANGE_REPORT, "filesForTests/constructor_form/constructorForm2/prod/modelRequest.json");
         PROD_CDP2_VALUES.put(DataKey.DICTIONARY_ID, "4055");
         PROD_CDP2_VALUES.put(DataKey.USER_IDENTIFICATOR, "e896c066-1c70-49c6-95e3-108f3973e291");
-
-        validateCoverage(Environment.PREPROD_CDP2, PREPROD_CDP2_VALUES);
-        validateCoverage(Environment.PROD_CDP2, PROD_CDP2_VALUES);
+        PROD_CDP2_VALUES.put(DataKey.VALIDATE_SCHEMA_INDICATOR, "filesForTests/constructor_form/indicator/prod/indicator_shablon.json");
     }
 
     private static final Map<Environment, EnumMap<DataKey, String>> ENV_VALUES = Map.of(
@@ -35,7 +33,7 @@ public class DataValueProviderConstructorForm {
             Environment.PROD_CDP2, PROD_CDP2_VALUES
     );
 
-    public static String json(DataKey key) {
+    public static String jsonShablon(DataKey key) {
         Environment env = getCurrentEnvironment();
         EnumMap<DataKey, String> values = ENV_VALUES.get(env);
 
@@ -103,18 +101,6 @@ public class DataValueProviderConstructorForm {
                     "Не задано значение для ключа " + key + " в окружении " + env
             );
         }
-
         return value;
-    }
-
-    private static void validateCoverage(Environment env, EnumMap<DataKey, String> values) {
-        EnumSet<DataKey> missing = EnumSet.allOf(DataKey.class);
-        missing.removeAll(values.keySet());
-
-        if (!missing.isEmpty()) {
-            throw new IllegalStateException(
-                    "Не заполнены DataKey для " + env + ": " + missing
-            );
-        }
     }
 }

@@ -19,10 +19,13 @@ public class DataValueProviderConstructorForm2 {
         PREPROD_VALUES.put(DataKey.MODEL_REQUEST, "filesForTests/constructor_form/constructorForm2/preprod/modelRequest.json");
         PREPROD_VALUES.put(DataKey.DICTIONARY_ID, "7955");
         PREPROD_VALUES.put(DataKey.USER_SCHEMA, "filesForTests/constructor_form/constructorForm2/preprod/user_schema.json");
+        PREPROD_VALUES.put(DataKey.CONNECTION_RESPONSE, "filesForTests/constructor_form/add_connection/preprod/addConnectionExternalDictionaryShablon.json");
+
 
         PROD_VALUES.put(DataKey.MODEL_REQUEST, "filesForTests/constructor_form/constructorForm2/prod/modelRequest.json");
         PROD_VALUES.put(DataKey.DICTIONARY_ID, "4055");
         PROD_VALUES.put(DataKey.USER_SCHEMA, "filesForTests/constructor_form/constructorForm2/prod/user_schema.json");
+        PROD_VALUES.put(DataKey.CONNECTION_RESPONSE, "filesForTests/constructor_form/add_connection/prod/addConnectionExternalDictionaryShablon.json");
 
         validateAllFilesExist(Environment.PREPROD_CDP2, PREPROD_VALUES);
         validateAllFilesExist(Environment.PROD_CDP2, PROD_VALUES);

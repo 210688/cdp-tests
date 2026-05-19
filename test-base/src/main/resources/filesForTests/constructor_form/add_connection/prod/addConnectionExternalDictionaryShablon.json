@@ -7,13 +7,13 @@
   "discriminator": "ExternalDictionary",
   "dictionaryStructure": {
     "id": "{{dictId}}",
-    "name": "Новый внешний справочник",
+    "name": "Внешний справочник в рамках автотеста",
     "code": "{{code}}",
     "description": null,
     "type": "ExternalDictionary",
     "tableName": "AuditingAction",
     "sequenceName": "",
-    "databaseId": 17,
+    "databaseId": 16,
     "attributes": [
       {
         "id": 1,
@@ -33,7 +33,8 @@
         "parentAttributeId": null,
         "locale": null,
         "isUnique": false,
-        "enableBackValues": false
+        "enableBackValues": false,
+        "isHiddenInConstructors": null
       },
       {
         "id": 2,
@@ -53,20 +54,42 @@
         "parentAttributeId": null,
         "locale": null,
         "isUnique": false,
-        "enableBackValues": false
+        "enableBackValues": false,
+        "isHiddenInConstructors": null
+      },
+      {
+        "id": 20,
+        "name": "Code",
+        "code": "Code",
+        "description": "",
+        "dataType": "String",
+        "type": "Custom",
+        "isNullable": true,
+        "hasMultipleValues": false,
+        "isVisible": true,
+        "isReadOnly": true,
+        "tableName": "",
+        "defaultValue": null,
+        "defaultValueExpression": null,
+        "component": null,
+        "parentAttributeId": null,
+        "locale": null,
+        "isUnique": false,
+        "enableBackValues": false,
+        "isHiddenInConstructors": null
       }
     ],
     "indexes": []
   },
   "id": "{{dictId}}",
-  "name": "Новый внешний справочник",
+  "name": "Внешний справочник в рамках автотеста",
   "code": "{{code}}",
   "author": null,
   "description": null,
   "dictionaryType": "ExternalDictionary",
   "tableName": "AuditingAction",
   "isHistoryEnabled": false,
-  "databaseId": 17,
+  "databaseId": 16,
   "isAccessRightsEnabled": false,
   "isNotificationDisabled": false,
   "viewOptions": {

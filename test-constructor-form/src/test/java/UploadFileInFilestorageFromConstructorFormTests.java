@@ -8,7 +8,7 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.constructorForm.FileUploadResult;
 import org.junit.jupiter.api.*;
-import utils.FileDownloadManager;
+import utils.download.FileDownloadManager;
 import utils.TestFileFactory;
 
 import java.io.IOException;
@@ -79,7 +79,6 @@ public class UploadFileInFilestorageFromConstructorFormTests {
     //TODO методы УДАЛЕНИЯ
 
     @Test
-    @Disabled
     @AllureId("31122")
     @Epic("SMART")
     @Feature("LCS")
@@ -98,6 +97,7 @@ public class UploadFileInFilestorageFromConstructorFormTests {
                 .isValid()
                 .all();
     }
+    //TODO Перенести в параметризированый тест после принятия мерджа !20
 
     @Test
     @Component("Скачивание файла")
@@ -117,7 +117,7 @@ public class UploadFileInFilestorageFromConstructorFormTests {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(dir);
         Response response = getFileFromStorage(fileId, 200);
 
-        fileDownloadManager.downloadAndValidateFileWithExtension(response, ".jpg");
+        fileDownloadManager.downloadAndValidate(response, ".jpg");
 
         removeFileInStorage(fileId, 200);
         getFileFromStorage(fileId, 404);
@@ -141,7 +141,7 @@ public class UploadFileInFilestorageFromConstructorFormTests {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(dir);
         Response response = getFileFromStorage(fileId, 200);
 
-        fileDownloadManager.downloadAndValidateFileWithExtension(response, ".pdf");
+        fileDownloadManager.downloadAndValidate(response, ".pdf");
 
         removeFileInStorage(fileId, 200);
         getFileFromStorage(fileId, 404);

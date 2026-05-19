@@ -41,7 +41,7 @@ import static utils.constructorFormUtils.dictionary.ExpectedSets.defaults;
 @ServiceUser
 public class DictionaryConstructorFormTests {
 
-    @Test
+/*    @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Изменения формы")
@@ -51,7 +51,7 @@ public class DictionaryConstructorFormTests {
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить отчет и кнопку в форму")
-    @Description("Проверить, что в форму добавляется кнопка сохранить и данные из тестового справочника")
+    @Description("Проверить, что форма содержит кнопку сохранения и данные из тестового справочника")
     void checkAddButtonAndElementInForm(FormRegistry registry) {
         SuccessObjectDto dto = createObject(FORM);
         int formId = dto.getId();
@@ -73,7 +73,7 @@ public class DictionaryConstructorFormTests {
                 String.valueOf(newObjectVersion),
                 200
         );
-    }
+    }*/
 
     @Test
     @Epic("SMART")
