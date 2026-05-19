@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.api;
 
-import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
@@ -735,7 +734,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ на неподдерживаемый id")
     void getDocumentToAnUnsupportedId() {
         ErknmData errorMessage = AddressesSteps.getDocumentToAnUnsupportedId("02c57a02-86ac-424b-a839-3004642788e5!", SC_NOT_FOUND);
-        AddressesSteps.checkThatWeReceiveDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+        AddressesSteps.checkThatWeReceiveDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS.content);
     }
 
     @Test
