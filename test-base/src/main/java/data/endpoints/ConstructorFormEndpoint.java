@@ -551,6 +551,50 @@ public enum ConstructorFormEndpoint {
                     PRODCDPV2, "filestorage/api/File/AddFileWithIdWithDefaultStorageType/%s/%s"
             ),
             "Добавление файла с заданием его идентификатора явно снаружи с дефолтным типом файлового хранилища."
+    ),
+
+    UPDATE_FILE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/%s",
+                    PRODCDPV2, "filestorage/api/File/%s"
+            ),
+            "Обновление файла."
+    ),
+
+    GET_FILE_AS_BASE64(
+            Map.of(
+            STAGE, "app/cdpmain/navigator/#/home",
+            PREPROD, "app/cdpmain/navigator/#/home",
+            PROD, "app/cdpmain/navigator/#/home",
+            PREPRODCDPV2, "filestorage/api/File/GetFileAsBase64?fileId=%s",
+            PRODCDPV2, "filestorage/api/File/GetFileAsBase64?fileId=%s"
+    ),
+            "Получение файла в виде base64 строки."
+                    ),
+
+    GET_FILE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/%s",
+                    PRODCDPV2, "filestorage/api/File/%s"
+            ),
+            "Получение файла."
+    ),
+
+    GET_DEFAULT_STORAGE_TYPE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/GetDefaultStorageType",
+                    PRODCDPV2, "filestorage/api/File/GetDefaultStorageType"
+            ),
+            "Получение файла."
     );
 
     private final Map<Environment, String> urlsByEnv;

@@ -8,6 +8,8 @@ import models.constructorForm.FileUploadResult;
 
 import java.nio.file.Path;
 
+import static helpers.constructorForm.UploadHttpClient.upload;
+
 public class FileUploadDsl {
 
     private String storageType;
@@ -41,7 +43,7 @@ public class FileUploadDsl {
 
     @Step("Загрузка файла в хранилище")
     public FileUploadResult execute() {
-        return UploadHttpClient.upload(
+        return upload(
                 resolveUrl(),
                 file,
                 expectedStatus,
@@ -51,7 +53,7 @@ public class FileUploadDsl {
 
     @Step("Загрузка файла с ожиданием ошибки")
     public ErrorResponse executeExpectError() {
-        Response response = UploadHttpClient.upload(
+        Response response = upload(
                 resolveUrl(),
                 file,
                 expectedStatus
@@ -72,8 +74,17 @@ public class FileUploadDsl {
 
     @Step("Загрузка файла с ожиданием ошибки и возвратом raw response")
     public Response executeExpectErrorResponse() {
-        return UploadHttpClient.upload(
+        return upload(
                 resolveUrl(),
+                file,
+                expectedStatus
+        );
+    }
+
+    @Step("Обновление файла")
+    public Response executeUpdate() {
+        return upload(
+                resolveUpdateUrl(),
                 file,
                 expectedStatus
         );
@@ -81,6 +92,10 @@ public class FileUploadDsl {
 
     private String resolveUrl() {
         return FileStorageUrlResolver.resolve(buildRequest());
+    }
+
+    private String resolveUpdateUrl() {
+        return FileStorageUrlResolver.resolveUpdate(buildRequest());
     }
 
     private FileStorageRequest buildRequest() {

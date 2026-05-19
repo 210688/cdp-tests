@@ -4,6 +4,9 @@ import io.qameta.allure.Step;
 import models.constructorForm.FileUploadResult;
 import org.assertj.core.api.SoftAssertions;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.UUID;
 
 public class FileUploadResultAssertions {
