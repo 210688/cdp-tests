@@ -130,9 +130,7 @@ public class BpmTests {
     void updateListOfAllowedBpPrefixesFromMdm() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_BP_DEFINITIONS_PREFIXES_RELOAD_RESPONSE"));
         Response response = BpmApiSteps.updateListOfAllowedBpPrefixesFromMdm(SC_OK);
-        checkJsonEquality("Проверить, что обновляется список разрешенных префиксов БП из МДМ",
-                expectedResponse,
-                response);
+        checkThatTheListOfAllowedBpPrefixesFromMdmIsUpdated(response, expectedResponse);
     }
 
     @Test
