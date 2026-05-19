@@ -22,14 +22,15 @@ public class UserData {
 
     public UserData() {
         this.login = generateRandomLogin(5);
+
         this.displayName = generateRandomFullName(LOCALE_RU);
 
         this.job = "Тестовый пользователь, созданный в рамках автотестов для проверки регистрации";
 
-
-        this.organization = "ou=Автотесты (AUTOTEST_REG),ou=Подрядные организации,ou=Пользователи";
+        this.organization = "ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи";
 
         this.snils = generateRandomSnils();
+
         this.email = generateRandomEmailAddressEn();
 
         this.mailMask = "#$$##";
