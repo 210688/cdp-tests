@@ -1,4 +1,4 @@
-package helpers.junit.annotations;
+/*package helpers.junit.annotations;
 
 import helpers.junit.extension.DictionaryExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,5 +14,6 @@ import java.lang.annotation.Target;
 public @interface CreateDictionary {
     String name() default "Тестовый справочник";
     String prefix() default "dict_autotest_";
-}
+}*/
 
+// TODO: Перевести создание тестовых данных на JUnit Extension

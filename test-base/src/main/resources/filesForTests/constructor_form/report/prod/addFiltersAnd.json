@@ -11,45 +11,45 @@
           "groupingMethod": "Default",
           "virtualElements": [],
           "dictionaryId": "{{dictId}}",
-        "filter": {
-          "type": "And",
-          "filters": [
-            {
-              "value": {
-                "code": null,
-                "id": 1,
-                "name": null
+          "filter": {
+            "type": "And",
+            "filters": [
+              {
+                "value": {
+                  "code": null,
+                  "id": 1,
+                  "name": null
+                },
+                "skipIfValueNull": true,
+                "attribute": {
+                  "discriminator": "OwnAttributeDefinitionDto",
+                  "id": 1
+                },
+                "conditionType": "AttributeEqualConstant",
+                "discriminator": "ParameterConditionalDictionaryFilterDto",
+                "inversion": false
               },
-              "skipIfValueNull": true,
-              "attribute": {
-                "discriminator": "OwnAttributeDefinitionDto",
-                "id": 1
-              },
-              "conditionType": "AttributeEqualConstant",
-              "discriminator": "ParameterConditionalDictionaryFilterDto",
-              "inversion": false
-            },
-            {
-              "value": {
-                "code": null,
-                "id": 2,
-                "name": null
-              },
-              "skipIfValueNull": true,
-              "attribute": {
-                "discriminator": "OwnAttributeDefinitionDto",
-                "id": 2
-              },
-              "conditionType": "ContainsStringIgnoreCase",
-              "discriminator": "ParameterConditionalDictionaryFilterDto",
-              "inversion": false
-            }
-          ],
-          "discriminator": "CompoundDictionaryFilterDto",
-          "inversion": false
-        },
-        "hierarchyId": null,
-        "limit": 10000
+              {
+                "value": {
+                  "code": null,
+                  "id": 2,
+                  "name": null
+                },
+                "skipIfValueNull": true,
+                "attribute": {
+                  "discriminator": "OwnAttributeDefinitionDto",
+                  "id": 2
+                },
+                "conditionType": "ContainsStringIgnoreCase",
+                "discriminator": "ParameterConditionalDictionaryFilterDto",
+                "inversion": false
+              }
+            ],
+            "discriminator": "CompoundDictionaryFilterDto",
+            "inversion": false
+          },
+          "hierarchyId": null,
+          "limit": 10000
         }
       ],
       "compoundBlocks": [],
@@ -75,21 +75,21 @@
           "dictionaryAttributes": [
             {
               "dictionaryId": "{{dictId}}",
-            "attribute": {
-              "discriminator": "OwnAttributeDefinitionDto",
-              "id": 1
-            },
-            "attributeId": 1,
-            "displayAttributeType": "AttributeName",
-            "displayAttributeName": null,
-            "addFirstElementValue": false,
-            "overwriteNotFirstElementValues": true,
-            "delimiter": ", ",
-            "hideAttributeNameInHeader": false,
-            "headerNameDelimiter": " / ",
-            "duplicateValuesForNextDictionaries": true,
-            "duplicateValuesForNextRows": true,
-            "skippedFilterAttributesByLink": []
+              "attribute": {
+                "discriminator": "OwnAttributeDefinitionDto",
+                "id": 1
+              },
+              "attributeId": 1,
+              "displayAttributeType": "AttributeName",
+              "displayAttributeName": null,
+              "addFirstElementValue": false,
+              "overwriteNotFirstElementValues": true,
+              "delimiter": ", ",
+              "hideAttributeNameInHeader": false,
+              "headerNameDelimiter": " / ",
+              "duplicateValuesForNextDictionaries": true,
+              "duplicateValuesForNextRows": true,
+              "skippedFilterAttributesByLink": []
             }
           ],
           "settings": {
@@ -125,21 +125,21 @@
           "dictionaryAttributes": [
             {
               "dictionaryId": "{{dictId}}",
-            "attribute": {
-              "discriminator": "OwnAttributeDefinitionDto",
-              "id": 2
-            },
-            "attributeId": 2,
-            "displayAttributeType": "AttributeName",
-            "displayAttributeName": null,
-            "addFirstElementValue": false,
-            "overwriteNotFirstElementValues": true,
-            "delimiter": ", ",
-            "hideAttributeNameInHeader": false,
-            "headerNameDelimiter": " / ",
-            "duplicateValuesForNextDictionaries": true,
-            "duplicateValuesForNextRows": true,
-            "skippedFilterAttributesByLink": []
+              "attribute": {
+                "discriminator": "OwnAttributeDefinitionDto",
+                "id": 2
+              },
+              "attributeId": 2,
+              "displayAttributeType": "AttributeName",
+              "displayAttributeName": null,
+              "addFirstElementValue": false,
+              "overwriteNotFirstElementValues": true,
+              "delimiter": ", ",
+              "hideAttributeNameInHeader": false,
+              "headerNameDelimiter": " / ",
+              "duplicateValuesForNextDictionaries": true,
+              "duplicateValuesForNextRows": true,
+              "skippedFilterAttributesByLink": []
             }
           ],
           "settings": {
@@ -175,21 +175,21 @@
           "dictionaryAttributes": [
             {
               "dictionaryId": "{{dictId}}",
-            "attribute": {
-              "discriminator": "OwnAttributeDefinitionDto",
-              "id": 3
-            },
-            "attributeId": 3,
-            "displayAttributeType": "AttributeName",
-            "displayAttributeName": null,
-            "addFirstElementValue": false,
-            "overwriteNotFirstElementValues": true,
-            "delimiter": ", ",
-            "hideAttributeNameInHeader": false,
-            "headerNameDelimiter": " / ",
-            "duplicateValuesForNextDictionaries": true,
-            "duplicateValuesForNextRows": true,
-            "skippedFilterAttributesByLink": []
+              "attribute": {
+                "discriminator": "OwnAttributeDefinitionDto",
+                "id": 3
+              },
+              "attributeId": 3,
+              "displayAttributeType": "AttributeName",
+              "displayAttributeName": null,
+              "addFirstElementValue": false,
+              "overwriteNotFirstElementValues": true,
+              "delimiter": ", ",
+              "hideAttributeNameInHeader": false,
+              "headerNameDelimiter": " / ",
+              "duplicateValuesForNextDictionaries": true,
+              "duplicateValuesForNextRows": true,
+              "skippedFilterAttributesByLink": []
             }
           ],
           "settings": {
@@ -225,71 +225,21 @@
           "dictionaryAttributes": [
             {
               "dictionaryId": "{{dictId}}",
-            "attribute": {
-              "discriminator": "OwnAttributeDefinitionDto",
-              "id": 4
-            },
-            "attributeId": 4,
-            "displayAttributeType": "AttributeName",
-            "displayAttributeName": null,
-            "addFirstElementValue": false,
-            "overwriteNotFirstElementValues": true,
-            "delimiter": ", ",
-            "hideAttributeNameInHeader": false,
-            "headerNameDelimiter": " / ",
-            "duplicateValuesForNextDictionaries": true,
-            "duplicateValuesForNextRows": true,
-            "skippedFilterAttributesByLink": []
-            }
-          ],
-          "settings": {
-            "showExpanders": false,
-            "showHierarchyIndent": false,
-            "allowsMultipleValues": false,
-            "useAsOperandName": null,
-            "aggregationType": "None",
-            "recalcAggregationsOnAutoFilter": false,
-            "transformAggregationType": "None"
-          },
-          "hasImage": false,
-          "discriminator": "AttributeHeaderItemDto",
-          "columnOptions": {
-            "width": null,
-            "format": null,
-            "dataControlOptions": {
-              "format": null,
-              "mask": null,
-              "min": null,
-              "max": null,
-              "component": null
-            },
-            "isReadOnly": null,
-            "displayDuplicatedValues": null,
-            "duplicateValueOptions": "Undefined",
-            "allowChangeColumnValue": null,
-            "singleValueColumn": null,
-            "imageType": "None"
-          }
-        },
-        {
-          "dictionaryAttributes": [
-            {
-              "dictionaryId": "{{dictId}}",
-            "attribute": {
-              "discriminator": "OwnAttributeDefinitionDto",
-              "id": 21
-            },
-            "attributeId": 21,
-            "displayAttributeType": "AttributeName",
-            "displayAttributeName": null,
-            "addFirstElementValue": false,
-            "overwriteNotFirstElementValues": true,
-            "delimiter": ", ",
-            "hideAttributeNameInHeader": false,
-            "headerNameDelimiter": " / ",
-            "duplicateValuesForNextDictionaries": true,
-            "duplicateValuesForNextRows": true,
-            "skippedFilterAttributesByLink": []
+              "attribute": {
+                "discriminator": "OwnAttributeDefinitionDto",
+                "id": 4
+              },
+              "attributeId": 4,
+              "displayAttributeType": "AttributeName",
+              "displayAttributeName": null,
+              "addFirstElementValue": false,
+              "overwriteNotFirstElementValues": true,
+              "delimiter": ", ",
+              "hideAttributeNameInHeader": false,
+              "headerNameDelimiter": " / ",
+              "duplicateValuesForNextDictionaries": true,
+              "duplicateValuesForNextRows": true,
+              "skippedFilterAttributesByLink": []
             }
           ],
           "settings": {
@@ -480,7 +430,7 @@
     },
     "code": "Report_autoDictionary_saved_as",
     "id": "{{savedAsDictId}}",
-"name": "Справочник из автотеста сохраненный как"
-},
-"pivotOptionsDto": {}
+    "name": "Справочник из автотеста сохраненный как"
+  },
+  "pivotOptionsDto": {}
 }

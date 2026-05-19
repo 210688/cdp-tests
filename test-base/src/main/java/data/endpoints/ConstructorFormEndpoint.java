@@ -551,6 +551,16 @@ public enum ConstructorFormEndpoint {
                     PRODCDPV2, "filestorage/api/File/AddFileWithIdWithDefaultStorageType/%s/%s"
             ),
             "Добавление файла с заданием его идентификатора явно снаружи с дефолтным типом файлового хранилища."
+    ),
+
+    DELETE_FILE_FROM_FILESTORE(Map.of(
+            STAGE, "stage/values/%s",
+            PREPROD, "preprod/values/%s",
+            PROD, "prod/values/%s",
+            PREPRODCDPV2, "filestorage/api/File/%s",
+            PRODCDPV2, "filestorage/api/File/%s"
+    ),
+            "Удаление файла из filestore."
     );
 
     private final Map<Environment, String> urlsByEnv;

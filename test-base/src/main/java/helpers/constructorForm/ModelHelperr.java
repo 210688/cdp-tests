@@ -14,9 +14,9 @@ import static steps.ShablonObjectSteps.*;
 /**
  * Вспомогательный класс для создания тестовых форм в конструкторе форм с различными настройками
  */
-public class ModelHelperr {
+public final class ModelHelperr {
 
-    private static final int HTP_OK = 200;
+    private static final int HTTP_OK = 200;
 
     /**
      * Атрибуты словаря по умолчанию
@@ -194,7 +194,7 @@ public class ModelHelperr {
         int reportId = object.getId();
         String code = object.getCode();
 
-        createModelReport(String.valueOf(reportId), code, dictionaryId, HTP_OK);
+        createModelReport(String.valueOf(reportId), code, dictionaryId, HTTP_OK);
         return new ReportSetupResult(reportId, code);
     }
 
@@ -237,11 +237,11 @@ public class ModelHelperr {
     }
 
     private static void createDictionaryAttributes(int dictionaryId, String code, String name, Attribute... attrs) {
-        createModelDictionaryAttributes(String.valueOf(dictionaryId), code, name, HTP_OK, safeVarargs(attrs));
+        createModelDictionaryAttributes(String.valueOf(dictionaryId), code, name, HTTP_OK, safeVarargs(attrs));
     }
 
     private static ExternalDictionarySetupResult setupExternalDictionaryInternal(int externalDictionaryId) {
-        createExternalDictionary(String.valueOf(externalDictionaryId), HTP_OK);
+        createExternalDictionary(String.valueOf(externalDictionaryId), HTTP_OK);
         return new ExternalDictionarySetupResult(externalDictionaryId);
     }
 

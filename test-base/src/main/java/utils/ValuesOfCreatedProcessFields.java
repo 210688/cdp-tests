@@ -29,7 +29,7 @@ public class ValuesOfCreatedProcessFields {
     private final String dITSystemOperatorRoleOwner = "Сорокшесть";
     private final String operatingOrganizationRoleOwner = "Сороквосемь";
     private final String operatingOrganizationRoleOwnerLogin = "sudir-test48";
-    private final String newUserLogin = "sudir-test45";
+    //private final String newUserLogin = "sudir-test45";
     private final String nameOfFolder = "Папка для автотестов";
     private final String versionOfCreatedProcess = " Версия: 1 ";
     private final String informationAboutTasksOfProcess = " Информация о задачах процесса ";

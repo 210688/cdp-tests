@@ -45,7 +45,7 @@ public class UserAttributes {
     @JsonProperty("organization")
     private String organization;
     @JsonProperty("lock")
-    private Boolean lock;
+    private boolean lock;
     @JsonProperty("lockDescription")
     private String lockDescription;
     @JsonProperty("lockCode")
@@ -54,6 +54,12 @@ public class UserAttributes {
     private String departmentCode;
     @JsonProperty("groups")
     private String[] groups;
+    @JsonProperty("deleted")
+    private boolean  deleted;
+    @JsonProperty("fullDn")
+    private String fullDn;
+    @JsonProperty("lockString")
+    private String lockString;
 
 
     public UserAttributes setLogin(String login) {

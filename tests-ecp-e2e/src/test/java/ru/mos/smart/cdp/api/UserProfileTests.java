@@ -37,7 +37,7 @@ public class UserProfileTests {
 
     UserData userData = new UserData();
     String displayName = userData.getDisplayName();
-    String mail = userData.getMail();
+    String mail = userData.getEmail();
     String job = userData.getJob();
     String snils = userData.getSnils();
     String telephone = userData.getTelephone();
@@ -69,8 +69,14 @@ public class UserProfileTests {
                 .setTelephoneNumber(telephone);
         changeUserInformationInProfile(changedUserData, SC_OK);
         UserAttributes userAttributes = requestUserInfo(userLogin, SC_OK);
-        checkUserData(userAttributes, displayName, userLogin, mail, job, snils);
-        assertAll();
+        checkChangedUserData(
+                userAttributes,
+                userLogin,
+                displayName,
+                mail,
+                job,
+                snils
+        );
     }
 
     @Test
