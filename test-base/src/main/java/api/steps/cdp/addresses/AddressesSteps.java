@@ -892,6 +892,20 @@ public class AddressesSteps {
                     .isEqualTo(expectedFileOdopmDatasetIdSend);
         });
     }
+    public static ErknmData createDocumentWithOneEmptyDocumentField(int httpStatusCode) {
+        return step("Создать документ с одним пустым полем \"document\"", () -> {
+            String url = String.format("%s/", ADDRESSES_ADDRESS_CREATE.getUrl());
+            String requestBody = "{}";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
     public static UnomDoc[] searchForDocumentsByBtiNumberWithOneEmptyFieldUnom(String unom, int expectedHttpStatusCode) {
         return step("Поиск документов по номеру БТИ с одним пустым полем \"unom\"", () -> {
             Response response = givenServiceUser()
@@ -1025,6 +1039,16 @@ public class AddressesSteps {
         });
     }
 
+    public static void verifyThatDocumentIsCreatedWithOneEmptyDocumentField(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ с одним пустым полем \"document\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static void verifyThatTheDocumentDataIsUpdatedWithAllEmptyFields(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что обновляются данные документа со всеми пустыми полями" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
@@ -1071,6 +1095,20 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+    public static ErknmData createDocumentWithInvalidFieldTypeDocument(int httpStatusCode) {
+        return step("Создать документ c неправильным типом поля \"document\"", () -> {
+            String url = String.format("%s/", ADDRESSES_ADDRESS_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_ERROR_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
 
     public static ErknmData updateDocumentDataWithOneEmptyFieldJsonPatchAddresses(String id, int expectedHttpStatusCode) {
@@ -1091,6 +1129,34 @@ public class AddressesSteps {
         return step("Получить документ из спецсимволов", () -> {
             Response response = givenServiceUser()
                     .get(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void verifyThatDocumentIsCreatedWithInvalidFieldTypeDocument(ErknmData errorMessage,
+            String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ с неправильным типом поля \"document\": " + expectedErrorUserMessage, () -> {
+            String fullMessage = errorMessage.getMessage(); // Полное сообщение исключения
+            // Удаляем динамическую часть: " at [Source: ...]" и всё после
+            String cleanedMessage = fullMessage.replaceAll("\\s+at \\[Source:.*$", "").trim();
+            // Нормализуем пробелы (убираем множественные пробелы и переводы строк)
+            String actualMessage = cleanedMessage.replaceAll("\\s+", " ").trim();
+            String expectedMessage = expectedErrorUserMessage.trim();
+            assertThat(actualMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedMessage, actualMessage)
+                    .isEqualTo(expectedMessage);
+        });
+    }
+    public static ErknmData createDocumentWithMissingRights(int httpStatusCode) {
+        return step("Создать документ с недостающими правами", () -> {
+            String url = String.format("%s/", ADDRESSES_ADDRESS_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
                     .then()
                     .extract()
                     .response();
@@ -1270,6 +1336,57 @@ public class AddressesSteps {
         });
     }
 
+    public static void verifyThatDocumentIsCreatedWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData createDocumentWithTheGetMethod(int httpStatusCode) {
+        return step("Создать документ c методом get", () -> {
+            String url = String.format("%s/", ADDRESSES_ADDRESS_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void verifyThatDocumentIsCreatedWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ c методом get" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentByIdsWithOneEmptyGlobalIdsField(int httpStatusCode) {
+        return step("Получить документ по идентификаторам с одним пустым полем \"globalIds\"", () -> {
+            String url = String.format("%s/", ADDRESSES_FIND_BY_GLOBAL_IDS.getUrl());
+            String requestBody = "{}";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
     public static ErknmData updateDocumentDataWithThePostMethodAddresses(String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа c методом get в addresses", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
@@ -1283,7 +1400,92 @@ public class AddressesSteps {
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response.as(ErknmData.class);
         });
-            }
+    }
+    public static void verifyThatWeAreReceivingDocumentByIdentifiersWithOneEmptyGlobalIdsField(ErknmData errorMessage,
+                                                                               String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ по идентификаторам с одним пустым полем \"globalIds\": " + expectedErrorUserMessage, () -> {
+            String fullMessage = errorMessage.getMessage(); // Полное сообщение исключения
+            // Удаляем динамическую часть: " at [Source: ...]" и всё после
+            String cleanedMessage = fullMessage.replaceAll("\\s+at \\[Source:.*$", "").trim();
+            // Нормализуем пробелы (убираем множественные пробелы и переводы строк)
+            String actualMessage = cleanedMessage.replaceAll("\\s+", " ").trim();
+            String expectedMessage = expectedErrorUserMessage.trim();
+            assertThat(actualMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedMessage, actualMessage)
+                    .isEqualTo(expectedMessage);
+        });
+    }
+
+    public static ErknmData getDocumentByIdsWithInvalidFieldTypeGlobalIds(int httpStatusCode) {
+        return step("Получить документ по идентификаторам c неправильным типом поля \"globalIds\"", () -> {
+            String url = String.format("%s/", ADDRESSES_FIND_BY_GLOBAL_IDS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_FIND_BY_GLOBAL_IDS_ERROR_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingDocumentByIdentifiersWithInvalidFieldTypeGlobalIds(ErknmData errorMessage,
+                                                                                               String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ по идентификаторам c неправильным типом поля \"globalIds\": " + expectedErrorUserMessage, () -> {
+            String fullMessage = errorMessage.getMessage(); // Полное сообщение исключения
+            // Удаляем динамическую часть: " at [Source: ...]" и всё после
+            String cleanedMessage = fullMessage.replaceAll("\\s+at \\[Source:.*$", "").trim();
+            // Нормализуем пробелы (убираем множественные пробелы и переводы строк)
+            String actualMessage = cleanedMessage.replaceAll("\\s+", " ").trim();
+            String expectedMessage = expectedErrorUserMessage.trim();
+            assertThat(actualMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedMessage, actualMessage)
+                    .isEqualTo(expectedMessage);
+        });
+    }
+    public static ErknmData getDocumentByIdsWithMissingRights(int httpStatusCode) {
+        return step("Получить документ по идентификаторам с недостающими правами", () -> {
+            String url = String.format("%s/", ADDRESSES_FIND_BY_GLOBAL_IDS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_FIND_BY_GLOBAL_IDS_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static ErknmData getDocumentByIdsWithTheGetMethod(int httpStatusCode) {
+        return step("Получить документ по идентификаторам c методом get", () -> {
+            String url = String.format("%s/", ADDRESSES_FIND_BY_GLOBAL_IDS.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_FIND_BY_GLOBAL_IDS_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingDocumentByIdentifiersWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ по идентификаторам c методом get" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static ErknmData getDocumentWithThePostMethod(String id, int httpStatusCode) {
         return step("Получить документ c методом post", () -> {
             Response response = givenServiceUser()
