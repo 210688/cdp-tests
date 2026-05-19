@@ -1212,7 +1212,6 @@ public class DocumentValueProvider {
         preProdValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_FIO", "тестовый автотест");
         preProdValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSES", "filesForTests/access/access_list_fio/preprod/response.json");
         preProdValues.put("ACCESS_DOCUMENT_TYPES_MAIL_RESPONSE", "filesForTests/access/access_document_types_mail/response.json");
-        preProdValues.put("MDM_API_V1_USERS_DEVELOPER_ORGANIZATIONS_DN", "ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи,dc=cdp,dc=local");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();

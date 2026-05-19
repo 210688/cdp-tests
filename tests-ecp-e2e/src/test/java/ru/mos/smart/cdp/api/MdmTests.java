@@ -537,13 +537,9 @@ public class MdmTests {
     void obtainContractorsAndSubordinateOrganizations() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_API_V1_USERS_DEVELOPER_ORGANIZATIONS_RESPONSE"));
         Response response = UsersCountApiSteps.obtainContractorsAndSubordinateOrganizations(SC_OK);
-        checkJsonBlockEquality("Проверить, что получаем организации подрядчиков и подведомственных организаций",
-                expectedResponse,
-                response,
-                "dn",
-                getDocumentValue("MDM_API_V1_USERS_DEVELOPER_ORGANIZATIONS_DN"));
+        checkJsonEquality("Проверить, что получаем организации подрядчиков и подведомственных организаций",
+                expectedResponse, response);
     }
-
 
     @Test
     @AllureId("24389")
