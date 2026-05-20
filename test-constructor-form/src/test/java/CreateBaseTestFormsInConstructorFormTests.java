@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import utils.testBase.ConstructorFormTestBase;
 
-
 @Epic("SMART")
 @Feature("LCS")
 @Story("Создать объекты")
@@ -95,7 +94,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать форму показателя в папке")
     @Description("Проверить, что создается форма показателя в папке")
-    public void  checkCreateIndicator() {
+    public void checkCreateIndicator() {
         SuccessObjectDto indicatorData = new SuccessObjectDto()
                 .setCode("New_Auto_Indicator")
                 .setName("Показатель из автотеста")
@@ -110,7 +109,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать форму методики расчета в папке")
     @Description("Проверить, что создается форма методики расчета в папке")
-    public void  checkCreateCalculationMethod() {
+    public void checkCreateCalculationMethod() {
         SuccessObjectDto calculationMethodData = new SuccessObjectDto()
                 .setCode("New_Auto_CalculationMethod")
                 .setName("методика расчета для автотеста")
@@ -125,7 +124,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать форму ресурсов в папке")
     @Description("Проверить, что создается форма ресурсов в папке")
-    public void  checkCreateResource() {
+    public void checkCreateResource() {
         SuccessObjectDto resourceData = new SuccessObjectDto()
                 .setCode("New_Auto_Resource")
                 .setName("Форма ресурсов для автотеста")
@@ -140,7 +139,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать новое соединение с источником в папке")
     @Description("Проверить, что создается новое соединение с источником в папке")
-    public void  checkCreateSourceConnection() {
+    public void checkCreateSourceConnection() {
         SuccessObjectDto sourceConnectionData = new SuccessObjectDto()
                 .setCode("New_Auto_Connection")
                 .setName("Новое соединение с источником для автотеста")
@@ -155,7 +154,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать уведомления в папке")
     @Description("Проверить, что создаются уведомления в папке")
-    public void  checkCreateEventflow() {
+    public void checkCreateEventflow() {
         SuccessObjectDto eventflowData = new SuccessObjectDto()
                 .setCode("New_Auto_Eventflow")
                 .setName("Новые уведомления для автотеста")
@@ -170,7 +169,7 @@ public class CreateBaseTestFormsInConstructorFormTests extends ConstructorFormTe
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Создать Граф в папке")
     @Description("Проверить, что создается граф в папке")
-    public void  checkCreateGraph() {
+    public void checkCreateGraph() {
         SuccessObjectDto graphData = new SuccessObjectDto()
                 .setCode("New_Auto_Graph")
                 .setName("Новый граф для автотеста")

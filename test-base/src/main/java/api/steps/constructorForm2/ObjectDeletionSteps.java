@@ -1,17 +1,15 @@
 package api.steps.constructorForm2;
 
-import io.restassured.response.Response;
+import models.constructorForm.DeleteMetaObjectStateDto;
 
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 import static api.steps.constructorForm2.BaseSteps.deleteObjects;
 import static io.qameta.allure.Allure.step;
-import static utils.SoftAssertUtils.softAssertions;
+import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Шаги для удаления тестовых объектов (словарей/форм/отчетов), созданных через Object API.
+ * Шаги для удаления тестовых объектов, созданных через Object API.
  */
 public final class ObjectDeletionSteps {
 
@@ -22,72 +20,75 @@ public final class ObjectDeletionSteps {
      * Удалить объекты пачкой.
      *
      * @param objectIds ids объектов для удаления
-     * @return HTTP response
+     * @return список результатов удаления
      */
-    public static Response deleteMany(List<Integer> objectIds) {
-        return step("Удалить объекты: " + objectIds, () -> {
-            Response response = deleteObjects(objectIds);
-
-            int statusCode = response.statusCode();
-            if (statusCode != 200) {
-                throw new AssertionError("Не удалось выполнить массовое удаление. Статус=" + statusCode
-                        + " ids=" + objectIds);
-            }
-
-            return response;
-        });
-    }
-
-    /**
-     * Удалить один объект.
-     */
-    public static Response deleteOne(int objectId) {
-        return step("Удалить объект: " + objectId, () ->
-                deleteMany(Collections.singletonList(objectId))
+    public static List<DeleteMetaObjectStateDto> deleteMany(List<Integer> objectIds) {
+        return step("Удалить объекты: " + objectIds, () ->
+                deleteObjects(objectIds)
         );
     }
 
     /**
-     * Проверить, что удаление прошло успешно.
-     * В теле ответа ожидается JSON array, где у каждого элемента status == "Success".
+     * Удалить один объект.
+     *
+     * @param objectId id объекта для удаления
+     * @return список результатов удаления
      */
-    public static void assertDeletedSuccessfully(Response response) {
-        step("Проверить успешность удаления объектов", () -> {
+    public static List<DeleteMetaObjectStateDto> deleteOne(int objectId) {
+        return step("Удалить объект: " + objectId, () ->
+                deleteMany(List.of(objectId))
+        );
+    }
 
-            Object root = response.jsonPath().get();
-            if (!(root instanceof List<?>)) {
-                throw new AssertionError(
-                        "Неожиданный формат ответа. Ожидаемый массив JSON. Исходный текст: " + response.asString()
-                );
-            }
+    /**
+     * Проверить, что удаление объектов прошло успешно.
+     */
+    public static void verifyObjectsDeletedSuccessfully(
+            List<DeleteMetaObjectStateDto> deleteResult,
+            List<Integer> expectedObjectIds
+    ) {
+        step("Проверить успешное удаление объектов: " + expectedObjectIds, () -> {
 
-            List<Map<String, Object>> resultList = response.jsonPath().getList("");
+            assertThat(deleteResult)
+                    .as("Ответ удаления не должен быть пустым")
+                    .isNotEmpty();
 
-            if (resultList.isEmpty()) {
-                throw new AssertionError("Удаление вернуло пустой список. Тело ответа: " + response.asString());
-            }
+            assertThat(deleteResult)
+                    .as("Количество удалённых объектов должно совпадать с количеством переданных ids")
+                    .hasSize(expectedObjectIds.size());
 
-            var softly = softAssertions();
+            List<Integer> actualDeletedIds = deleteResult.stream()
+                    .map(DeleteMetaObjectStateDto::getMetaObject)
+                    .toList();
 
-            for (Map<String, Object> item : resultList) {
-                Object metaObject = item.get("metaObject");
-                Object status = item.get("status");
+            assertThat(actualDeletedIds)
+                    .as("В ответе должны быть ids удалённых объектов")
+                    .containsExactlyInAnyOrderElementsOf(expectedObjectIds);
 
-                softly.assertThat(status)
-                        .as("metaObject=%s должен иметь статус 'Success', но был '%s'. Item=%s",
-                                metaObject, status, item)
+            deleteResult.forEach(deletedObject -> {
+                assertThat(deletedObject.getStatus())
+                        .as("Объект %s должен быть удалён успешно", deletedObject.getMetaObject())
                         .isEqualTo("Success");
-            }
-            softly.assertAll();
+
+                assertThat(deletedObject.getException())
+                        .as("У объекта %s exception должен быть null", deletedObject.getMetaObject())
+                        .isNull();
+            });
         });
     }
 
     /**
      * Удалить объекты массово и сразу проверить успешность.
-     * Удобно для в cleanup.
      */
-    public static void deleteManyAndAssert(List<Integer> objectIds) {
-        Response response = deleteMany(objectIds);
-        assertDeletedSuccessfully(response);
+    public static void deleteManyAndVerify(List<Integer> objectIds) {
+        List<DeleteMetaObjectStateDto> deleteResult = deleteMany(objectIds);
+        verifyObjectsDeletedSuccessfully(deleteResult, objectIds);
+    }
+
+    /**
+     * Удалить один объект и сразу проверить успешность.
+     */
+    public static void deleteOneAndVerify(int objectId) {
+        deleteManyAndVerify(List.of(objectId));
     }
 }

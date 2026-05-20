@@ -2,10 +2,14 @@ package pages.cdp2;
 
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
+import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
-import utils.FileDownloadManager;
+import utils.download.FileDownloadManager;
 import utils.testBase.Cdp2TestBaseForPages;
+import utils.validators.PdfValidator;
+
+import java.nio.file.Path;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -27,6 +31,7 @@ import static steps.ConstructorFormSteps.*;
 import static utils.PdfComparison.pdfCompare;
 import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
+@UseTestFiles
 public class MainPage extends Cdp2TestBaseForPages {
 
     private static final SelenideElement
@@ -128,17 +133,33 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-
     @Step("Скачать обучающий PDF файл")
-    public MainPage downloadTheTrainingPDFFile(String fileName, String fileID, int pageCount, long maxFileSizeInMB) {
-        clearTempDirectory(TEMP_PATH);
-        FileDownloadManager downloadManager = new FileDownloadManager(TEMP_PATH, fileName);
-        Response response = getDownloadFileByIdForServiceUser(fileID,200);
-        downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkPdfPageCount(fileName, pageCount);
-        downloadManager.checkPdfFileSize(fileName, maxFileSizeInMB);
-        clearTempDirectory(TEMP_PATH);
-        return this;
+    public MainPage downloadTheTrainingPDFFile(
+            String fileName,
+            String fileID,
+            int pageCount,
+            long maxFileSizeInMB
+    ) {
+        try {
+            FileDownloadManager fileDownloadManager =
+                    new FileDownloadManager(Path.of(TEMP_PATH), fileName);
+
+            Response response =
+                    getDownloadFileByIdForServiceUser(fileID, 200);
+
+            Path downloadedFile =
+                    fileDownloadManager.downloadAndValidate(response, ".pdf");
+
+            PdfValidator pdfValidator = new PdfValidator();
+
+            pdfValidator.checkPdfPageCount(downloadedFile, pageCount);
+            pdfValidator.checkPdfFileSize(downloadedFile, maxFileSizeInMB);
+
+            return this;
+
+        } finally {
+            clearTempDirectory(TEMP_PATH);
+        }
     }
 
     @Step("Закрыть модальное окно")

@@ -12,7 +12,10 @@ import models.constructorForm.TestElementData;
 import models.constructorForm.filter.ApplyFilterResponse;
 import models.constructorForm.filter.ValueParametersItem;
 import models.dictionary.DictionaryModel;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
 import steps.ShablonObjectSteps;
 
 import java.util.List;
@@ -140,7 +143,6 @@ public class ReportConstructorFormTests {
     }
 
     @Test
-    @Disabled
     @Comment(description = "не понятно что за аттрибут 20 разбор теста")
     @Epic("SMART")
     @Feature("LCS")
@@ -148,14 +150,14 @@ public class ReportConstructorFormTests {
     @AllureId("20715")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Добавление фильтров И")
-    @Description("Проверить, что в справочник добавляется фильтр 'И' ")
-    public void checkAddFiltersAnd() {
-        FormSetupResult dictionary = setupTestDictionaryWithoutCleanup(DICTIONARY);
+    @DisplayName("Добавить фильтр «И» в справочник")
+    @Description("Проверить, что фильтр «И» успешно добавляется в справочник")
+    public void checkAddFiltersAnd(FormRegistry formRegistry) {
+        FormSetupResult dictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int dictId = dictionary.getDictionaryId();
-        FormSetupResult saveDictionary = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        FormSetupResult saveDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
         int saveDictionaryId = saveDictionary.getDictionaryId();
-        ReportSetupResult persistentReport = setupTestReportWithoutCleanup(FORM_REPORT, dictId);
+        ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictId);
         addFiltersAnd(dictId, saveDictionaryId, 200);
     }
 

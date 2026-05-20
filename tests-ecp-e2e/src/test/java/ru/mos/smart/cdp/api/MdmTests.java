@@ -16,7 +16,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import utils.FileDownloadManager;
+import utils.download.FileDownloadManager;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -306,19 +306,19 @@ public class MdmTests {
         Path tempPath = Path.of(TEMP_PATH);
         FileDownloadManager fileDownloadManager = new FileDownloadManager(tempPath);
 
-        String fileName = "autotests24.xlsx";
-
         try {
-            Response response = UsersCountApiSteps.getExcelOfTheAutotests24Directory("autotests24", SC_OK);
+            Response response =
+                    UsersCountApiSteps.getExcelOfTheAutotests24Directory(
+                            "autotests24",
+                            SC_OK
+                    );
 
-            fileDownloadManager.downloadAndValidateFile(response, fileName, ".xlsx");
+            Path downloadedFile =
+                    fileDownloadManager.downloadAndValidate(response, ".xlsx");
 
-            Path savedFile = tempPath.resolve(fileName);
-
-            assertThat(savedFile)
-                    .as("Файл должен быть сохранен")
-                    .exists()
-                    .isRegularFile();
+            assertThat(downloadedFile.getFileName().toString())
+                    .endsWith(".xlsx")
+                    .isEqualTo("autotests24.xlsx");
 
         } finally {
             clearTempDirectory(TEMP_PATH);

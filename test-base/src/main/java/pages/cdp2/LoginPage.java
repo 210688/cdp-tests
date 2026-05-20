@@ -2,18 +2,15 @@ package pages.cdp2;
 
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
+import utils.TextUtils;
 
-import java.time.Duration;
-
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selectors.byName;
-import static com.codeborne.selenide.Selectors.byText;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getWebUrl;
 import static config.ConfigHelper.getWebUrlCdpV2;
 import static io.qameta.allure.Allure.step;
 import static java.time.Duration.ofSeconds;
+import static utils.TextUtils.normalize;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
@@ -38,7 +35,7 @@ public class LoginPage {
     @Step("Открыть страницу авторизации Войти как госслужащий")
     public LoginPage openAutorizationPageWithGosSudirCdp2() {
         String url = getWebUrlCdpV2();
-        open(getWebUrlCdpV2());
+        open(url);
         return this;
     }
 
@@ -56,9 +53,8 @@ public class LoginPage {
     @Step("Проверить доступность страницы авторизации 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkNewAuthorizationPageSudir() {
         try {
-            newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"),uiTimeout());
-        }
-        catch (AssertionError e) {
+            newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"), uiTimeout());
+        } catch (AssertionError e) {
             open("https://sudir-test.mos.ru/blitz/login/methods/password");
             newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"));
         }
@@ -67,9 +63,8 @@ public class LoginPage {
     @Step("Проверить доступность кнопки 'Войти' на странице 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkButtonEnter() {
         try {
-            submitButton.shouldHave(text("Войти"),uiTimeout());
-        }
-        catch (AssertionError e) {
+            submitButton.shouldHave(text("Войти"), uiTimeout());
+        } catch (AssertionError e) {
             open("https://sudir-test.mos.ru/blitz/login/methods/password");
             submitButton.shouldHave(text("Войти"));
         }
@@ -92,7 +87,6 @@ public class LoginPage {
         registrationProcedureButton.shouldHave(text("Порядок регистрации"), uiTimeout()).shouldBe(visible);
         return this;
     }
-
 
     @Step("Ввести логин")
     private void enterLogin(String login) {

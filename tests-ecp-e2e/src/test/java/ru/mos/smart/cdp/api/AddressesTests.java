@@ -7,6 +7,7 @@ import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.OnPreprodAndStageAndLcsOnly;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.access.RolesList;
 import models.cdp.addresses.AddressRoot;
 import models.cdp.addresses.AddressesBuildingRoot;
 import models.cdp.addresses.AddressesLandRoot;
@@ -519,6 +520,78 @@ public class AddressesTests {
     }
 
     @Test
+    @AllureId("34148")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Создать документ с одним пустым полем \"document\"")
+    @Description("Проверить, что создаётся документ с одним пустым полем \"document\"")
+    void createDocumentWithOneEmptyDocumentField() {
+        ErknmData errorMessage = AddressesSteps.createDocumentWithOneEmptyDocumentField(SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatDocumentIsCreatedWithOneEmptyDocumentField(errorMessage, CREATING_DOCUMENT_INTERNAL_SERVER_ERROR.content);
+    }
+
+    @Test
+    @AllureId("34149")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Создать документ c неправильным типом поля \"document\"")
+    @Description("Проверить, что создаётся документ c неправильным типом поля \"document\"")
+    void createDocumentWithInvalidFieldTypeDocument() {
+        ErknmData errorMessage = AddressesSteps.createDocumentWithInvalidFieldTypeDocument(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatDocumentIsCreatedWithInvalidFieldTypeDocument(errorMessage, INVALID_TYPE_IN_DOCUMENT_STRING.content);
+    }
+
+    @Test
+    @AllureId("34150")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Создать документ с недостающими правами")
+    @Description("Проверить, что создаётся документ с недостающими правами")
+    void createDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.createDocumentWithMissingRights(SC_FORBIDDEN);
+        AddressesSteps.verifyThatDocumentIsCreatedWithMissingRights(errorMessage, DOCUMENT_CREATION_ACCESS_DENIED.content);
+    }
+
+    @Test
+    @AllureId("34151")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Создать документ c методом get")
+    @Description("Проверить, что создаётся документ c методом get")
+    void createDocumentWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.createDocumentWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatDocumentIsCreatedWithTheGetMethod(errorMessage, DOCUMENT_NOT_FOUND_ADDRESSES.content);
+    }
+
+    @Test
+    @AllureId("34152")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Получить документ по идентификаторам с одним пустым полем \"globalIds\"")
+    @Description("Проверить, что получаем документ по идентификаторам с одним пустым полем \"globalIds\"")
+    void getDocumentByIdsWithOneEmptyGlobalIdsField() {
+        ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithOneEmptyGlobalIdsField(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreReceivingDocumentByIdentifiersWithOneEmptyGlobalIdsField(errorMessage, DOCUMENT_NULL_ADDRESSES.content);
+    }
+
+    @Test
+    @AllureId("34153")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @DisplayName("Получить документ по идентификаторам c неправильным типом поля \"globalIds\"")
+    @Description("Проверить, что получаем документ по идентификаторам c неправильным типом поля \"globalIds\"")
+    void getDocumentByIdsWithInvalidFieldTypeGlobalIds() {
+        ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithInvalidFieldTypeGlobalIds(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreReceivingDocumentByIdentifiersWithInvalidFieldTypeGlobalIds(errorMessage, DOCUMENT_NULL_ADDRESSES.content);
+    }
+
+    @Test
     @AllureId("34156")
     @Owner("Gordienko")
     @Layer("api")
@@ -526,7 +599,7 @@ public class AddressesTests {
             @Tag("platform")})
     @DisplayName("Поиск документов по номеру БТИ с одним пустым полем \"unom\"")
     @Description("Проверить, что находим документ по номеру БТИ с одним пустым полем \"unom\"")
-            void searchForDocumentsByBtiNumberWithOneEmptyFieldUnom() {
+    void searchForDocumentsByBtiNumberWithOneEmptyFieldUnom() {
         UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberWithOneEmptyFieldUnom
                 ("NULL", SC_OK);
         verifyThatWeAreFindingDocumentByBtiNumberWithOneEmptyFieldUnom(document);
@@ -690,6 +763,7 @@ public class AddressesTests {
         AddressesSteps.verifyThatTheDocumentDataIsUpdatedToAnUnsupportedIdAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
     }
 
+    @Test
     @AllureId("34117")
     @Owner("Gordienko")
     @Layer("api")
@@ -739,6 +813,32 @@ public class AddressesTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2623")
+    @AllureId("34154")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документ по идентификаторам с недостающими правами")
+    @Description("Проверить, что получаем документ по идентификаторам с недостающими правами")
+    void getDocumentByIdsWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithMissingRights(SC_FORBIDDEN);
+    }
+
+    @Test
+    @AllureId("34155")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ по идентификаторам c методом get")
+    @Description("Проверить, что получаем документ по идентификаторам c методом get")
+    void getDocumentByIdsWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.getDocumentByIdsWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeAreReceivingDocumentByIdentifiersWithTheGetMethod(errorMessage, DOCUMENT_NOT_FOUND_ADDRESSES.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2623")
     @AllureId("34136")
     @Owner("Gordienko")
     @Layer("api")
@@ -764,11 +864,13 @@ public class AddressesTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2627")
-    @AllureId("34154")
+    @AllureId("34121")
+    @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить документ с недостающими правами")
-    @Description("Проверить, что получаем документ с недостающими правами")
+    @Description("Пров'ерить, что получаем документ с недостающими правами")
     void getDocumentWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.getDocumentWithMissingRights("02c57a02-86ac-424b-a839-3004642788e5", SC_FORBIDDEN);
     }
@@ -860,6 +962,87 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.deleteDocumentWithThePostMethod("02c57a02-86ac-424b-a839-3004642788e5!",
                 SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeAreDeletingDocumentUsingThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34178")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ с одним пустым полем \"unoms\"")
+    @Description("Проверить, что получаем документы по номерам БТИ с одним пустым полем \"unoms\"")
+    void obtainDocumentsByBtiNumbersWithOneEmptyUnomsField() {
+        ErknmData errorMessage = AddressesSteps.obtainDocumentsByBtiNumbersWithOneEmptyUnomsField(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveDocumentsByBtiNumbersWithOneEmptyUnomsField(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("34179")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ c неправильным типом поля \"unoms\"")
+    @Description("Проверить, что получаем документы по номерам БТИ c неправильным типом поля \"unoms\"")
+    void obtainDocumentsByBtiNumbersWithInvalidFieldTypeUnoms() {
+        ErknmData errorMessage = AddressesSteps.obtainDocumentsByBtiNumbersWithInvalidFieldTypeUnoms(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveDocumentsByBtiNumbersWithInvalidFieldTypeUnoms(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2665")
+    @AllureId("34180")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документы по номерам БТИ с недостающими правами")
+    @Description("Проверить, что получаем документы по номерам БТИ с недостающими правами")
+    void obtainDocumentsByBtiNumbersWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.obtainDocumentsByBtiNumbersWithMissingRights(SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveDocumentsByBtiNumbersWithMissingRights(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("34181")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ c методом get")
+    @Description("Проверить, что получаем документы по номерам БТИ c методом get")
+    void obtainDocumentsByBtiNumbersWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.obtainDocumentsByBtiNumbersWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveDocumentsByBtiNumbersWithTheGetMethod(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34182")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ из спецсимволов")
+    @Description("Проверить, что получаем документы по номерам БТИ из спецсимволов")
+    void obtainDocumentsByBtiNumbersFromSpecialCharacters() {
+        RolesList.RolesListItem[] document = AddressesSteps.obtainDocumentsByBtiNumbersFromSpecialCharacters(SC_OK);
+        verifyThatWeReceiveDocumentsByBtiNumbersFromSpecialCharacters(document);
+    }
+
+    @Test
+    @AllureId("34184")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить документы по номерам БТИ в addresses")
+    @Description("Проверить, что получаем документы по номерам БТИ в addresses")
+    void obtainDocumentsByBtiNumbersInAddresses() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE"));
+        Response response = AddressesSteps.obtainDocumentsByBtiNumbersInAddresses(SC_OK);
+        checkJsonEquality("Проверить, что получаем документы по номерам БТИ в addresses",
+                expectedResponse, response);
     }
 }
 

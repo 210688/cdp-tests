@@ -2,8 +2,11 @@ package api.steps.constructorForm2.dictionary;
 
 import api.model.request.dictionary.DictionaryRequest;
 import io.restassured.response.Response;
+import models.constructorForm.DeleteMetaObjectStateDto;
 import models.constructorForm.ErrorResponseDto;
 import models.dictionary.DictionaryModel;
+
+import java.util.List;
 
 import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.DICTIONARY_ENDPOINT;
@@ -107,26 +110,33 @@ public class DictionarySteps {
         });
     }
 
-    private static String extractMessageText(ErrorResponseDto dto) {
-        if (dto == null) {
-            return null;
-        }
+    public static void verifyDictionaryDeleted(
+            List<DeleteMetaObjectStateDto> deleteResult,
+            Integer expectedDictionaryId
+    ) {
+        step(String.format(
+                "Проверить успешное удаление справочника с ID: %s",
+                expectedDictionaryId
+        ), () -> {
 
-        ErrorResponseDto.InnerException level1 = dto.getInnerException();
-        if (level1 == null) {
-            return dto.getMessage(); // fallback
-        }
+            assertThat(deleteResult)
+                    .as("Ответ удаления не должен быть пустым")
+                    .hasSize(1);
 
-        ErrorResponseDto.InnerException level2 = level1.getInnerException();
-        if (level2 == null) {
-            return level1.getMessage(); // fallback
-        }
+            DeleteMetaObjectStateDto deletedObject = deleteResult.get(0);
 
-        if (level2.getData() != null && level2.getData().getMessageText() != null) {
-            return level2.getData().getMessageText();
-        }
+            assertThat(deletedObject.getMetaObject())
+                    .as("ID удалённого объекта должен совпадать")
+                    .isEqualTo(expectedDictionaryId);
 
-        return level2.getMessage(); // последний fallback
+            assertThat(deletedObject.getStatus())
+                    .as("Статус удаления должен быть Success")
+                    .isEqualTo("Success");
+
+            assertThat(deletedObject.getException())
+                    .as("Exception при успешном удалении должен быть null")
+                    .isNull();
+        });
     }
 }
 

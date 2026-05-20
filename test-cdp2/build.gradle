@@ -13,6 +13,7 @@ buildscript {
         lombokVersion = '1.18.30'
         awaitilityVersion = '4.2.0'
         selenideVersion = '6.19.0'
+        ashot = "1.5.4"
     }
 }
 
@@ -61,6 +62,7 @@ dependencies {
     testImplementation "com.github.javafaker:javafaker:${javafakerVersion}"
     testImplementation "org.jsoup:jsoup:${jsoupVersion}"
     testImplementation "org.awaitility:awaitility:${awaitilityVersion}"
+    testImplementation "ru.yandex.qatools.ashot:ashot:${ashot}"
     // Lombok
     testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
     testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
@@ -103,8 +105,13 @@ tasks.register('prodCdpV2', Test) {
 
 
 tasks.register('debug', Test) {
-        useJUnitPlatform {
-            includeTags 'debug'
-        }
+    useJUnitPlatform {
+        includeTags 'debug'
+    }
 }
 
+tasks.register('screenshot', Test) {
+    useJUnitPlatform {
+        includeTags 'screenshot'
+    }
+}
