@@ -1835,6 +1835,30 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getBuildingDocumentWithNonExistentId(String id, int httpStatusCode) {
+        return step("Получить документ building c несуществующим \"id\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING_ID.getUrl(), id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveBuildingDocumentWithNonExistentId(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ building c несуществующим \"id\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

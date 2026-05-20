@@ -1057,5 +1057,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithOneEmptyIdField("NULL", SC_NOT_FOUND);
         AddressesSteps.checkThatWeReceiveBuildingDocumentWithOneEmptyIdField(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
     }
+
+    @Test
+    @AllureId("34208")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ building c несуществующим \"id\"")
+    @Description("Проверить, что получаем документ building c несуществующим \"id\"")
+    void getBuildingDocumentWithNonExistentId() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithNonExistentId("40df6d67-44af-422a-8fde-84f5d7123886!", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveBuildingDocumentWithNonExistentId(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
+    }
 }
 
