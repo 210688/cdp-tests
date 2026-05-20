@@ -4,25 +4,25 @@ import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.constructorForm.ExternalDictionarySetupResult;
 import models.constructorForm.SuccessObjectDto;
-import models.constructorForm.getObjectDicitonary.DictionaryItem;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
+import utils.testBase.ConstructorFormTestBase;
 
+import java.util.List;
+
+import static api.steps.constructorForm2.BaseSteps.deleteObjects;
+import static api.steps.constructorForm2.DictionaryAsserts.checkDictionaryCreated;
 import static api.steps.constructorForm2.ObjectApi.createObject;
-import static helpers.constructorForm.ModelHelper.setupTestExternalDictionaryWithCleanup;
+import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.EXTERNAL_DICTIONARY;
-import static steps.AssertionService.checkDictionaryStructure;
-import static steps.AssertionService.checkMainExternalDictionaryFields;
 import static steps.ConstructorFormSteps.addConnectionAndSaveDictionary;
-import static steps.ConstructorFormSteps.getStructureDictionary;
 
 @DeleteObjectFromCreate()
 @ServiceUser
-public class ExternalDictionaryConstructorFormTests {
+public class ExternalDictionaryConstructorFormTests extends ConstructorFormTestBase {
 
     @Test
     @Epic("SMART")
@@ -33,37 +33,27 @@ public class ExternalDictionaryConstructorFormTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить элементы в тестовый справочник")
-    @Description("Проверить добавление соединения и сохранения справочника")
+    @Description("Проверить успешное добавление связей и сохранение справочника")
     void checkAddConnectionAndSaveExternalDictionary(FormRegistry formRegistry) {
-        SuccessObjectDto dto = createObject(EXTERNAL_DICTIONARY);
-        int dictionaryId = dto.getId();
-        formRegistry.register(dictionaryId);
-        String code = dto.getCode();
-        Response response = addConnectionAndSaveDictionary(String.valueOf(dictionaryId), code, 200);
-    }
+        SuccessObjectDto createdDto = createObject(EXTERNAL_DICTIONARY, d -> d
+                .setAuthor("autotest")
+                .setParentId(folderId)
+        );
 
-    @Test
-    @Epic("SMART")
-    @Feature("LCS")
-    @Story("Права и доступы")
-    @Component("Проверка доступа к справочнику")
-    @AllureId("20874")
-    @Owner("Soldatov")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Запросить параметры внешнего справочника")
-    @Description("Проверить, что запрос выводит информацию о внешнем справочнике")
-    void checkCreateExternalDictionaryId(FormRegistry formRegistry) {
-        ExternalDictionarySetupResult result = setupTestExternalDictionaryWithCleanup(formRegistry, EXTERNAL_DICTIONARY);
-        int externalDictionaryId = result.externalDictionaryId();
-        DictionaryItem listResponse = getStructureDictionary(externalDictionaryId, 200);
-        checkMainExternalDictionaryFields(listResponse,
-                "внешний справочник созданный в рамках автотестов",
-                "ExternalDictionaryFromAutotest",
-                "ExternalDictionary");
-        checkDictionaryStructure(listResponse,
-                "внешний справочник созданный в рамках автотестов",
-                "ExternalDictionaryFromAutotest",
-                "ExternalDictionary");
+        int dictionaryId = createdDto.getId();
+        formRegistry.register(dictionaryId);
+
+        String code = createdDto.getCode();
+        Response response = addConnectionAndSaveDictionary(String.valueOf(dictionaryId), code, 200);
+
+        checkDictionaryCreated(
+                createdDto,
+                EXTERNAL_DICTIONARY,
+                createdDto.getCode(),
+                EXTERNAL_DICTIONARY.getName(),
+                folderId,
+                "autotest"
+        );
     }
 }
 

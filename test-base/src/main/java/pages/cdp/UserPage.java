@@ -299,7 +299,7 @@ public class UserPage {
 
     public static void checkBlockAccountUser(UserAttributes actualLockCode, Boolean expectedLockCode) {
         step("Проверить, что тело ответа содержит ожидаемый код блокировки аккаунта " + expectedLockCode, () -> {
-            Boolean actualLockCodeValue = (actualLockCode != null) ? actualLockCode.getLock() : null;
+            Boolean actualLockCodeValue = (actualLockCode != null) ? actualLockCode.isLock() : null;
             assertThat(actualLockCodeValue).as("Ожидаемый код блокировки аккаунта - %s, фактический - %s", expectedLockCode, actualLockCodeValue).isEqualTo(expectedLockCode);
 
         });
@@ -307,7 +307,7 @@ public class UserPage {
 
     public static void checkAccountState(UserAttributes actualAccountInfo, Boolean expectedState) {
         step("Проверить, что аккаунт в ожидаемом состоянии " + (expectedState ? "заблокирован" : "разблокирован"), () -> {
-            Boolean actualState = (actualAccountInfo != null) ? actualAccountInfo.getLock() : null;
+            Boolean actualState = (actualAccountInfo != null) ? actualAccountInfo.isLock() : null;
             assertThat(actualState).as("Ожидаемое состояние аккаунта - %s, фактическое состояние - %s", expectedState, actualState).isEqualTo(expectedState);
         });
     }

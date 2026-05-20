@@ -1264,6 +1264,7 @@ public class AccessTests {
     void getLogEntriesOfDocumentVirtualEntityOfSpecificRequestTypeWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityOfSpecificRequestTypeWithMissingPermissions
                 ("REQUEST", getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithMissingPermissions(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -1459,6 +1460,7 @@ public class AccessTests {
     void getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.getLogEntriesOfDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions(
                 getDocumentValue("ACCESS_LOG_ID_DOC"), "ASC", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -1529,6 +1531,7 @@ public class AccessTests {
     void getTheNumberOfDocumentsOfTheSpecifiedRequestTypeWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.getTheNumberOfDocumentsOfTheSpecifiedRequestTypeWithMissingPermissions(
                 "REQUEST", SC_FORBIDDEN);
+        AccessSteps.checkThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedRequestTypeWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -1652,6 +1655,7 @@ public class AccessTests {
     @Description("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с недостающими правами")
     void getFullLogEntryInformationForVirtualEntityDocumentWithMissingPermissions() {
         ErknmData errorMessage = AccessSteps.getFullLogEntryInformationForVirtualEntityDocumentWithMissingPermissions(getDocumentValue("ACCESS_LOG_ID"), SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -1721,6 +1725,7 @@ public class AccessTests {
     void getDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithMissingRights() {
         ErknmData errorMessage = AccessSteps.getDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithMissingRights(
                 "REQUEST", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByTheArrayOfIdentifiersWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -1805,6 +1810,7 @@ public class AccessTests {
     void getDocumentOfTheSpecifiedTypeRequestByIdentifierWithMissingRights() {
         ErknmData errorMessage = AccessSteps.getDocumentOfTheSpecifiedTypeRequestByIdentifierWithMissingRights
                 ("REQUEST", getDocumentValue("ACCESS_CRUD_FETCH_ID"), SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -1931,6 +1937,7 @@ public class AccessTests {
     void getPageByPageDocumentsOfTheSpecifiedRequestTypeWithMissingRights() {
         ErknmData errorMessage = AccessSteps.getPageByPageDocumentsOfTheSpecifiedRequestTypeWithMissingRights
                 ("REQUEST", "0", "16", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithTheMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2015,6 +2022,7 @@ public class AccessTests {
     void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldQueryNode() throws IOException {
         ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldQueryNode
                 ("REQUEST", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyQueryNodeField(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2043,6 +2051,7 @@ public class AccessTests {
     void searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithMissingRights() throws IOException {
         ErknmData errorMessage = AccessSteps.searchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithMissingRights
                 ("REQUEST", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithMissingPermissions(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2127,6 +2136,7 @@ public class AccessTests {
     void searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode() throws IOException {
         ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithOneEmptyFieldQueryNode
                 ("REQUEST", SC_NOT_FOUND);
+        AccessSteps.verifyThatWeAreGettingSearchForDocumentIdentifierOfTheSpecifiedTypeRequestWithOneEmptyFieldQueryNode(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2183,6 +2193,7 @@ public class AccessTests {
     void searchForDocumentIdentifierOfTheGivenTypeRequestWithMissingRights() throws IOException {
         ErknmData errorMessage = AccessSteps.searchForDocumentIdentifierOfTheGivenTypeRequestWithMissingRights
                 ("REQUEST", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeAreReceivingSearchForTheIdentifierOfDocumentsOfTheSpecifiedTypeRequestWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2242,7 +2253,7 @@ public class AccessTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2565")
-    @AllureId("34054")
+    @AllureId("34058")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2250,7 +2261,8 @@ public class AccessTests {
     @DisplayName("Получить описания всех типов документов с недостающими правами")
     @Description("Проверить, что получаем описания всех типов документов с недостающими правами")
     void getDescriptionsOfAllDocumentTypesWithMissingPermissions() {
-        AccessSteps.getDescriptionsOfAllDocumentTypesWithMissingPermissions(SC_FORBIDDEN);
+        ErknmData errorMessage = AccessSteps.getDescriptionsOfAllDocumentTypesWithMissingPermissions(SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveDescriptionsOfAllTypesOfDocumentsWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2330,6 +2342,7 @@ public class AccessTests {
     @Description("Проверить, что получаем права доступа по заявке с недостающими правами")
     void grantAccessRightsForRequestWithMissingRights() {
         ErknmData errorMessage = AccessSteps.grantAccessRightsForRequestWithMissingRights(getDocumentValue("ACCESS_LOG_ID_DOC"), SC_FORBIDDEN);
+        AccessSteps.verifyThatWeAreReceivingAccessRightsForRequestWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2344,6 +2357,7 @@ public class AccessTests {
     void getDescriptionOfTheDocumentTypeRequestWithMissingRights() {
         ErknmData errorMessage = AccessSteps.getDescriptionOfTheDocumentTypeRequestWithMissingRights
                 ("REQUEST", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveDescriptionOfTheRequestDocumentTypeWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2383,7 +2397,8 @@ public class AccessTests {
     @DisplayName("Получить списки ролей для предоставления прав доступа с недостающими правами")
     @Description("Проверить, что получаем списки ролей для предоставления прав доступа с недостающими правами")
     void getListsOfRolesToGrantAccessRightsWithMissingRights() {
-        Response response = AccessSteps.getListsOfRolesToGrantAccessRightsWithMissingRights("Район", SC_FORBIDDEN);
+        ErknmData errorMessage = AccessSteps.getListsOfRolesToGrantAccessRightsWithMissingRights("Район", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveListsOfRolesToGrantAccessRightsWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2502,7 +2517,8 @@ public class AccessTests {
     @DisplayName("Получить списки пользователей для предоставления прав доступа с недостающими правами")
     @Description("Проверить, что получаем списки пользователей для предоставления прав доступа с недостающими правами")
     void obtainListsOfUsersToGrantAccessRightsWithMissingRights() {
-        Response response = AccessSteps.obtainListsOfUsersToGrantAccessRightsWithMissingRights("Тестовый", SC_FORBIDDEN);
+        ErknmData errorMessage = AccessSteps.obtainListsOfUsersToGrantAccessRightsWithMissingRights("Тестовый", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveListsOfUsersToGrantAccessRightsWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2559,7 +2575,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("34105")
+    @AllureId("34091")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2573,7 +2589,7 @@ public class AccessTests {
     }
 
     @Test
-    @AllureId("34092")
+    @AllureId("34105")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2587,8 +2603,7 @@ public class AccessTests {
     }
 
     @Test
-    @Defect("https://itpm.mos.ru/browse/CDP-2597")
-    @AllureId("34106")
+    @AllureId("34092")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("access"),
@@ -2612,6 +2627,7 @@ public class AccessTests {
     @Description("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с недостающими правами")
     void sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithMissingRights() {
         ErknmData errorMessage = AccessSteps.sendNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithMissingRights("a6d9bad2-07d4-424c-9e8f-d72a7088e3d8", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveNotificationAboutTheGrantingOfAccessRightsInAccordanceWithTheRequestWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test
@@ -2626,6 +2642,7 @@ public class AccessTests {
     void sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithMissingRights() {
         ErknmData errorMessage = AccessSteps.sendNotificationAboutTheResultsOfReviewingAnApplicationForGrantingAccessRightsWithMissingRights
                 ("a6d9bad2-07d4-424c-9e8f-d72a7088e3d8", SC_FORBIDDEN);
+        AccessSteps.verifyThatWeReceiveNotificationOfTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsWithMissingRights(errorMessage, ERROR_UPDATING_DOCUMENT_REQUEST.content);
     }
 
     @Test

@@ -1,6 +1,7 @@
 package api.steps.constructorForm2;
 
 import io.restassured.response.Response;
+import models.constructorForm.DeleteMetaObjectStateDto;
 import models.constructorForm.RequestBodyModel;
 import models.constructorForm.SuccessObjectDto;
 
@@ -26,13 +27,18 @@ public abstract class BaseSteps {
         return response;
     }
 
-    public static Response deleteObjects(List<Integer> objectIds) {
-        return givenAs()
-                .body(objectIds)
-                .delete(DELETE_OBJECTS_ENDPOINT.getUrl())
-                .then()
-                .extract()
-                .response();
+    public static List<DeleteMetaObjectStateDto> deleteObjects(List<Integer> objectIds) {
+        return step("Удалить объекты: " + objectIds, () ->
+                givenAs()
+                        .body(objectIds)
+                        .delete(DELETE_OBJECTS_ENDPOINT.getUrl())
+                        .then()
+                        .statusCode(200)
+                        .extract()
+                        .body()
+                        .jsonPath()
+                        .getList(".", DeleteMetaObjectStateDto.class)
+        );
     }
 
     public static Response deleteObjectsAsService(List<Integer> objectIds) {
