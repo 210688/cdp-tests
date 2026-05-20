@@ -20,7 +20,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import utils.download.FileDownloadManager;
+import utils.FileDownloadManager;
 import utils.TestFileFactory;
 
 import java.io.File;
@@ -29,7 +29,6 @@ import java.util.List;
 
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
-import static api.steps.constructorForm2.filestorage.FilestorageSteps.assertFileUploaded;
 import static helpers.constructorForm.ModelHelper.*;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
@@ -40,6 +39,7 @@ import static steps.DynamicFileValidator.validateFileUploadResponse;
 import static steps.FileStorageValidator.loadFileInDictionaryCell;
 import static utils.RandomUtils.createNewRandomFile;
 import static utils.RandomUtils.generateUniqueFileNameForAutotest;
+import static utils.TestFileFactory.txt;
 import static utils.constructorFormUtils.AttributeFixtures.file;
 
 @UseTestFiles
@@ -64,7 +64,7 @@ public class DownloadLoadFilesFromDictionaryTests {
     @DisplayName("Загрузить и скачать файл .txt из справочника")
     @Description("Проверить, что сервис поддерживает загрузку и скачивание файлов .txt из справочника")
     void createAndAddFileToCellDictionary(FormRegistry formRegistry, @TestDir Path dir) {
-        Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
+        Path file = txt(dir, "test", "Тест загрузки файла в хранилище");
 
         FormSetupResult result = setupTestDictionaryWithCleanup(
                 formRegistry,
@@ -142,7 +142,8 @@ public class DownloadLoadFilesFromDictionaryTests {
                 .build();
 
         FileUploadResult uploadResponse = loadFileInDictionaryCell("Local", "testFile.xml", request, 200);
-        assertFileUploaded(uploadResponse);
+        FileUploadResultAssertions.assertThat(uploadResponse)
+                .hasValidStructure();
 
         List<CellPayload> payload = CellPayloadBuilder.newPayload()
                 .withColumn(3)
@@ -167,7 +168,7 @@ public class DownloadLoadFilesFromDictionaryTests {
     @DisplayName("Скачать файл из тестового справочника")
     @Description("Проверить, что файл успешно скачивается после загрузки в справочник")
     void createAndDownloadFileToCellDictionary(FormRegistry formRegistry, @TestDir Path dir) {
-        Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
+        Path file = txt(dir, "test", "Тест загрузки файла в хранилище");
         FileDownloadManager downloadManager = new FileDownloadManager(dir);
 
         FormSetupResult result = setupTestDictionaryWithCleanup(
@@ -208,7 +209,7 @@ public class DownloadLoadFilesFromDictionaryTests {
         savePivotChanges(pivotInstanceGuid, 200);
         validateFileUploadResponse(response, "test.txt");
         Response resp = getDownloadFileById(fileId, 200);
-        downloadManager.downloadAndValidate(resp, ".txt");
+        downloadManager.downloadAndValidate(resp);
+        clearTempDirectory(TEMP_PATH);
     }
-
 }

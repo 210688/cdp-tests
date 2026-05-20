@@ -365,28 +365,24 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response getFileFromStorage(String fileId, int httpStatusCode) {
-        String url = FILES_STORAGE_ENDPOINT.getUrlWithParams(fileId);
-        return step("Получить файл из хранилище", () -> {
-            Response response = givenAs()
-                    .get(url)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
+    public static Response getFileFromStorage(String fileId) {
+        return step("Получить файл из хранилища", () ->
+                givenAs()
+                        .get(GET_FILES_STORAGE_ENDPOINT.getUrlWithParams(fileId))
+                        .then()
+                        .extract()
+                        .response()
+        );
     }
 
-    public static void removeFileInStorage(String fileId, int expectedHttpStatusCode) {
-        step("Удалить созданный файл в хранилище", () -> {
-            String url = FILES_STORAGE_ENDPOINT.getUrlWithParams(fileId);
-            Response response = givenAs()
-                    .delete(url)
-                    .then()
-                    .extract().response();
-            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
-        });
+    public static Response removeFileFromStorage(String fileId) {
+        return step("Удалить файл в хранилище", () ->
+                givenAs()
+                        .delete(DELETE_FILE_FROM_FILESTORE.getUrlWithParams(fileId))
+                        .then()
+                        .extract()
+                        .response()
+        );
     }
 
     public static void removeFileInStoragee(int expectedHttpStatusCode) {
