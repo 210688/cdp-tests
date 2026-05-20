@@ -1097,5 +1097,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithMissingRights("40df6d67-44af-422a-8fde-84f5d7123886", SC_FORBIDDEN);
         AddressesSteps.checkThatWeReceiveBuildingDocumentWithMissingRights(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
     }
+
+    @Test
+    @AllureId("34211")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ building c методом post")
+    @Description("Проверить, что получаем документ building c методом post")
+    void getBuildingDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithThePostMethod("40df6d67-44af-422a-8fde-84f5d7123886", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatWeReceiveBuildingDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
 }
 
