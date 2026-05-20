@@ -1044,5 +1044,18 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем документы по номерам БТИ в addresses",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("34207")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ building с одним пустым полем \"id\"")
+    @Description("Проверить, что получаем документ building с одним пустым полем \"id\"")
+    void getBuildingDocumentWithOneEmptyIdField() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithOneEmptyIdField("NULL", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveBuildingDocumentWithOneEmptyIdField(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
+    }
 }
 
