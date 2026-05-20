@@ -1083,5 +1083,19 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithSpecialCharacter("!", SC_NOT_FOUND);
         AddressesSteps.checkThatWeReceiveBuildingDocumentWithSpecialCharacter(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2678")
+    @AllureId("34210")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документ building с недостающими правами")
+    @Description("Проверить, что получаем документ building с недостающими правами")
+    void getBuildingDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithMissingRights("40df6d67-44af-422a-8fde-84f5d7123886", SC_FORBIDDEN);
+        AddressesSteps.checkThatWeReceiveBuildingDocumentWithMissingRights(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
+    }
 }
 
