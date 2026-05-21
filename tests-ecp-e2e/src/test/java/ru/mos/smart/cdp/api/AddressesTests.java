@@ -1136,5 +1136,19 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.createBuildingDocumentWithAnInvalidFormatForTheDocumentFieldBody(SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheBuildingDocumentIsCreatedWithAnInvalidFormatForTheDocumentFieldBody(errorMessage, JSON_PARSE_ERROR_BUILDING.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2686")
+    @AllureId("34230")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Создать документ building с недостающими правами")
+    @Description("Проверить, что создается документ building с недостающими правами")
+    void createBuildingDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.createBuildingDocumentWithMissingRights(SC_FORBIDDEN);
+        AddressesSteps.verifyThatTheBuildingDocumentIsCreatedWithMissingRights(errorMessage, JSON_PARSE_ERROR_BUILDING.content);
+    }
 }
 
