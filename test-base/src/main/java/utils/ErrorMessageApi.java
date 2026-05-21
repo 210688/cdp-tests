@@ -131,6 +131,9 @@ public enum ErrorMessageApi {
     INVALID_TYPE_IN_DOCUMENT_STRING("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot construct instance of `generated.Address` (although at least one Creator exists): no String-argument constructor/factory method to deserialize from String value ('город Москва, внутригородская территория поселение Щаповское, квартал № 3, дом 159, строение 3'); nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot construct instance of `generated.Address` (although at least one Creator exists): no String-argument constructor/factory method to deserialize from String value ('город Москва, внутригородская территория поселение Щаповское, квартал № 3, дом 159, строение 3')"),
     INVALID_DOCUMET_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
             " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
+    DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING("Удаление документа: ресурс не найден, Ошибка удаления" +
+            " документа Характеристики здания, строения, сооружения., Ошибка получения документа Характеристики здания," +
+            " строения, сооружения., Документ не найден."),
     IDEENTIFIERS_INVALID_REQUEST("Получение документов заданного типа по массиву идентификаторов: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     ERROR_UPDATING_DOCUMENT("Ошибка обновления документа Заявка на предоставление прав доступа."),
     ERROR_RECEIVING_DOCUMENT_ADDRESS("Получение документа: ресурс не найден, Ошибка получения документа Адрес., Документ не найден."),
