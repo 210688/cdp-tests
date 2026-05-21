@@ -45,7 +45,6 @@ public class UserProfileSteps {
             Response response = givenServiceUser()
                     .get(MDM_USER.getUrl() + user)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(UserAttributes.class);
