@@ -1110,5 +1110,19 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.deleteTheBuildingDocumentWithThePostMethod("40df6d67-44af-422a-8fde-84f5d7123886", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatTheBuildingDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
+
+    @Test
+    @AllureId("34228")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Создать документ building с одним пустым полем \"document\"")
+    @Description("Проверить, что создается документ building с одним пустым полем \"document\"")
+    void createBuildingDocumentWithOneEmptyDocumentField() {
+        ErknmData errorMessage = AddressesSteps.createBuildingDocumentWithOneEmptyDocumentField(SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatTheBuildingDocumentIsCreatedWithOneEmptyDocumentField(errorMessage, CREATING_DOCUMENT_INTERNAL_SERVER_ERRORS.content);
+
+    }
 }
 
