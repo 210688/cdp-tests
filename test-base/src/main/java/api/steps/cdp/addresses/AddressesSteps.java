@@ -983,7 +983,6 @@ public class AddressesSteps {
             Response response = givenServiceUser()
                     .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -1367,7 +1366,6 @@ public class AddressesSteps {
                     .body(requestBody)
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

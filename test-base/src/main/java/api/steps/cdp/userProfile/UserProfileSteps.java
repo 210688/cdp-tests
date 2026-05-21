@@ -29,7 +29,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.jsonStringToListObjects;
-import static utils.SoftAssertUtils.softAssertions;
 
 
 public class UserProfileSteps {
@@ -46,7 +45,6 @@ public class UserProfileSteps {
             Response response = givenServiceUser()
                     .get(MDM_USER.getUrl() + user)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(UserAttributes.class);
@@ -208,7 +206,6 @@ public class UserProfileSteps {
                     .body(registrationAttributes)
                     .post(MDM_SAVE_USER.getUrl())
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
