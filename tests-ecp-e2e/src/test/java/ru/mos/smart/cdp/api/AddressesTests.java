@@ -1097,5 +1097,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.deleteTheBuildingDocumentWithMissingRights("40df6d67-44af-422a-8fde-84f5d7123886", SC_FORBIDDEN);
         AddressesSteps.verifyThatTheBuildingDocumentWithMissingRights(errorMessage, DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING.content);
     }
+
+    @Test
+    @AllureId("34227")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Удалить документ building c методом post")
+    @Description("Проверить, что удаляется документ building c методом post")
+    void deleteTheBuildingDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.deleteTheBuildingDocumentWithThePostMethod("40df6d67-44af-422a-8fde-84f5d7123886", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatTheBuildingDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
 }
 
