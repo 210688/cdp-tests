@@ -1150,5 +1150,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.createBuildingDocumentWithMissingRights(SC_FORBIDDEN);
         AddressesSteps.verifyThatTheBuildingDocumentIsCreatedWithMissingRights(errorMessage, JSON_PARSE_ERROR_BUILDING.content);
     }
+
+    @Test
+    @AllureId("34231")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Создать документ building c методом get")
+    @Description("Проверить, что создается документ building c методом get")
+    void createBuildingDocumentWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.createBuildingDocumentWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheBuildingDocumentIsCreatedWithTheGetMethod(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+    }
 }
 
