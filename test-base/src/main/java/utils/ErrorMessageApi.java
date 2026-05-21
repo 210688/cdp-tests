@@ -60,6 +60,12 @@ public enum ErrorMessageApi {
             " token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize" +
             " instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 2]"),
+
+    JSON_PARSE_ERROR_BUILDING("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
+            " Cannot deserialize instance of `ru.reinform.cdp.addresses.model.BuildingDocument` out of START_ARRAY token;" +
+            " nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance" +
+            " of `ru.reinform.cdp.addresses.model.BuildingDocument` out of START_ARRAY token\n" +
+            " at [Source: (PushbackInputStream); line: 1, column: 1]"),
     JSON_PARSE_ERROR_REQUEST("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
             " Cannot deserialize instance of `java.util.ArrayList<java.lang.Object>` out of START_OBJECT token; nested exception" +
             " is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of" +
