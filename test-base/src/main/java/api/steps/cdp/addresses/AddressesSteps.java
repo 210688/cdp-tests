@@ -1825,8 +1825,32 @@ public class AddressesSteps {
         });
     }
 
-    public static void deleteTheBuildingDocumentWithOneEmptyIdField(ErknmData errorMessage, String expectedErrorUserMessage) {
+    public static void verifyThatTheBuildingDocumentWithOneEmptyIdField(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Удалить документ building с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData deleteTheBuildingDocumentWithNonExistentId(String id, int httpStatusCode) {
+        return step("Удалить документ building c несуществующим \"id\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheBuildingDocumentWithNonExistentIdIsBeingDeleted(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляется документ building c несуществующим \"id\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();

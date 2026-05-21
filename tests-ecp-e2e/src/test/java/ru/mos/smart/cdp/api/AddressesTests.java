@@ -1055,7 +1055,21 @@ public class AddressesTests {
     @Description("Проверить, что удаляется документ building с одним пустым полем \"id\"")
     void deleteTheBuildingDocumentWithOneEmptyIdField() {
         ErknmData errorMessage = AddressesSteps.deleteTheBuildingDocumentWithOneEmptyIdField("NULL", SC_NOT_FOUND);
-        AddressesSteps.deleteTheBuildingDocumentWithOneEmptyIdField(errorMessage, DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING.content);
+        AddressesSteps.verifyThatTheBuildingDocumentWithOneEmptyIdField(errorMessage, DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING.content);
+    }
+
+    @Test
+    @AllureId("34224")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Удалить документ building c несуществующим \"id\"")
+    @Description("Проверить, что удаляется документ building c несуществующим \"id\"")
+    void deleteTheBuildingDocumentWithNonExistentId() {
+        ErknmData errorMessage = AddressesSteps.deleteTheBuildingDocumentWithNonExistentId("40df6d67-44af-422a-8fde-84f5d7123886!", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheBuildingDocumentWithNonExistentIdIsBeingDeleted(errorMessage, DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING.content);
+
     }
 }
 
