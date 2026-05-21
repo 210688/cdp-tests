@@ -1069,7 +1069,19 @@ public class AddressesTests {
     void deleteTheBuildingDocumentWithNonExistentId() {
         ErknmData errorMessage = AddressesSteps.deleteTheBuildingDocumentWithNonExistentId("40df6d67-44af-422a-8fde-84f5d7123886!", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheBuildingDocumentWithNonExistentIdIsBeingDeleted(errorMessage, DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING.content);
+    }
 
+    @Test
+    @AllureId("34225")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Удалить документ building c cпецсимволом")
+    @Description("Проверить, что удаляется документ building c cпецсимволом")
+    void deleteTheBuildingDocumentWithSpecialCharacter() {
+        ErknmData errorMessage = AddressesSteps.deleteTheBuildingDocumentWithSpecialCharacter("!", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheBuildingDocumentWithSpecialCharacter(errorMessage, DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING.content);
     }
 }
 
