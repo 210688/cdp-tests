@@ -1083,5 +1083,19 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.deleteTheBuildingDocumentWithSpecialCharacter("!", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheBuildingDocumentWithSpecialCharacter(errorMessage, DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2684")
+    @AllureId("34226")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Удалить документ building с недостающими правами")
+    @Description("Проверить, что удаляется документ building с недостающими правами")
+    void deleteTheBuildingDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.deleteTheBuildingDocumentWithMissingRights("40df6d67-44af-422a-8fde-84f5d7123886", SC_FORBIDDEN);
+        AddressesSteps.verifyThatTheBuildingDocumentWithMissingRights(errorMessage, DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING.content);
+    }
 }
 
