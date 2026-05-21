@@ -6,6 +6,7 @@ import javax.annotation.Nonnull;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Random;
 
 public class DataUtils {
 
@@ -29,8 +30,15 @@ public class DataUtils {
 
     @Nonnull
     public static String generateRandomUsernameEn() {
-        String randomWord = faker(LOCALE_EN).lorem().word().toLowerCase().replaceAll("[^a-z]", "");
-        return randomWord + "_autotestUser";
+        String randomWord = faker(LOCALE_EN)
+                .lorem()
+                .word()
+                .toLowerCase()
+                .replaceAll("[^a-z]", "");
+
+        int suffix = new Random().nextInt(9000) + 1000;
+
+        return randomWord + "_autotestuser_" + suffix;
     }
 
     @Nonnull

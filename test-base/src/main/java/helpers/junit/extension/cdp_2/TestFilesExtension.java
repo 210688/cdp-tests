@@ -24,7 +24,6 @@ public class TestFilesExtension implements BeforeEachCallback, AfterEachCallback
 
         String safeName = safeName(context.getDisplayName());
         Path dir = Files.createTempDirectory(ROOT, safeName + "_");
-
         context.getStore(NS).put(KEY_DIR, dir);
     }
 

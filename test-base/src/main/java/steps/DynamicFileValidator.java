@@ -1,3 +1,4 @@
+/*
 package steps;
 
 import io.qameta.allure.Step;
@@ -41,4 +42,5 @@ public class DynamicFileValidator {
                 .as("downloadLink должен содержать UUID")
                 .contains(uploadedFile.getFileId());
     }
-}
+}*/
+//TODO DELETE 20/05/26!!!

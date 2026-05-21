@@ -102,22 +102,24 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     }
 
     @Test
+    @Defect({"https://itpm.mos.ru/browse/CDP-2685",})
+    @Comment(description = "[PROD] При создании справочника с name > 200 символов API возвращает HTML 500 вместо JSON ошибки")
     @Story("Изменения справочника")
     @Component("История изменений / Добавление атрибута")
     @AllureId("32681")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создать справочник превышающий разрешенное количество символов в имени")
-    @Description("Проверить, что справочник не создается, если превышен лимит символов на создание в количестве 201 символа")
+    @DisplayName("Создать справочник превышающий 200 символов в имени")
+    @Description("Проверить, что справочник не создан, если превышен лимит символов в имени в количестве 201 символа")
     void checkLimitSymbolCreateDictionary() {
         ErrorResponseDto errorDto = createObject(DICTIONARY, d -> d
                         .setObjectType("Dictionary")
                         .setCode("dictionary_autotest")
                         .setName(result)
                         .setAuthor("autotest")
-                        .setParentId(2729),
-                SC_INTERNAL_SERVER_ERROR
+                        .setParentId(folderId),
+                500
         );
         verifyDictionaryNameValidationError(errorDto, "value too long for type character varying(200)");
     }

@@ -16,6 +16,7 @@ public class UserSteps {
          Response response = givenAs()
                 .get(GET_USER_BY_USER_NAME.getUrlWithParams(username))
                 .then()
+                 .log().all()
                 .extract().response();
         checkStatusCode(response.statusCode(), expectedStatusCode);
         return response.as(UserDto.class);
@@ -26,6 +27,7 @@ public class UserSteps {
          Response response = givenAs()
                 .get(GET_USER_BY_ID.getUrlWithParams(username))
                 .then()
+                 .log().all()
                 .extract().response();
         checkStatusCode(response.statusCode(), expectedStatusCode);
         return response.as(UserDto.class);

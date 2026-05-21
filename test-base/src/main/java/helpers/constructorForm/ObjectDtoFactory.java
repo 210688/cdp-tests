@@ -15,7 +15,6 @@ public class ObjectDtoFactory {
 
     /** База: данные из enum */
     public static SuccessObjectDto buildFormData(ObjectType type) {
-        return step("Формирование данных для " + type.name().toLowerCase(), () -> {
             SuccessObjectDto dto = new SuccessObjectDto()
                     .setObjectType(type.objectType)
                     .setCode(type.code + "_" + randomDigits(4))
@@ -26,15 +25,15 @@ public class ObjectDtoFactory {
                 dto.setAuthor(type.author);
             }
             return dto;
-        });
     }
 
     /** Перегрузка: данные из enum + возможность переопределить любые поля в тесте */
-    public static SuccessObjectDto buildFormData(ObjectType type, Consumer<SuccessObjectDto> customizer) {
-        return step("Формирование кастомных данных для " + type.name().toLowerCase(), () -> {
+    public static SuccessObjectDto buildFormData(
+            ObjectType type,
+            Consumer<SuccessObjectDto> customizer
+    ) {
             SuccessObjectDto dto = buildFormData(type);
             customizer.accept(dto);
             return dto;
-        });
     }
 }
