@@ -187,6 +187,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку \"Добавить/изменить\" для создания госуслуги")
     public FormAddingGuPage clickAddingChangeGuButton() {
+        sleep(2000);
         addOrChangeButton.click();
         return this;
     }
