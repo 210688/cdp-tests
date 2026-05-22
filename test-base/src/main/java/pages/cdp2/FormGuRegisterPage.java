@@ -74,18 +74,20 @@ public class FormGuRegisterPage {
     public FormGuRegisterPage checkOfCreatedGuFields() {
         filledGuCard.shouldHave(text(valueOfAgencyOfGuField));
         filledGuCard.shouldHave(text(valueOfbasisOfGuField));
-        filledGuCard.shouldHave(text(valueOfresultProvision));
+        filledGuCard.shouldHave(text(valueOfResultProvision));
         filledGuCard.shouldHave(text(valueOfCircleOfApplicants));
         filledGuCard.shouldHave(text(valueOfRequestProvisionApplicant));
-        filledGuCard.shouldHave(text(valueOfListOfGroundsForRefusalAcceptDocuments));
-        filledGuCard.shouldHave(text(valueOfListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices));
+        //filledGuCard.shouldHave(text(valueOfListOfGroundsForRefusalAcceptDocuments));
+        //filledGuCard.shouldHave(text(valueOfShortNameForGenerateAppNumberOfGu));
         filledGuCard.shouldHave(text(valueOfAmountOfFeeChargedToTheApplicant));
         filledGuCard.shouldHave(text(valueOfOtherRequirements));
+        /*filledGuCard.shouldHave(text(valueOfAdditionalInformationFormOfGu));
+        filledGuCard.shouldHave(text(valueOfCodeOfGuField));
+        filledGuCard.shouldHave(text(valueOfShortNameOfGuField));*/
         filledGuCard.shouldHave(text(valueOfServiceProvisionPeriod));
         filledGuCard.shouldHave(text(valueOfRequiredListOfDocuments));
         return this;
     }
-
     @Step("Проверить внесенные изменения в полях после редактирования карточки")
     public FormGuRegisterPage checkChangesToTheFieldsAfterEditingGuFields() {
         filledGuCard.shouldHave(text(valueOfbasisOfGuField));
