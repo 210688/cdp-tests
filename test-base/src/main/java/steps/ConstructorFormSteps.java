@@ -24,10 +24,10 @@ import java.util.Map;
 
 import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.*;
-import static data.enums.constructorForm2.DataKey.*;
+import static data.enums.constructorForm2.DataKey.CONNECTION_RESPONSE;
+import static data.enums.constructorForm2.DataKey.MODEL_REQUEST;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.BaseApiSteps.checkStatusCode;
-import static helpers.constructorForm.DataValueProviderConstructorForm.jsonShablon;
 import static helpers.constructorForm.DataValueProviderConstructorForm2.json;
 import static io.qameta.allure.Allure.step;
 import static io.restassured.http.ContentType.MULTIPART;
@@ -128,7 +128,6 @@ public class ConstructorFormSteps {
                     .body(filledJson)
                     .post(SAVE_OBJECT_ENDPOINT.getUrlWithParams(dictId))
                     .then()
-                    .log().all()
                     .extract()
                     .response();
 
@@ -229,7 +228,6 @@ public class ConstructorFormSteps {
                     .body(payload)
                     .post(REVOKE_SUBJECT_PERMISSIONS.getUrl())
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;

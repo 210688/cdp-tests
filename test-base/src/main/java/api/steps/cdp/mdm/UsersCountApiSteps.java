@@ -23,6 +23,7 @@ import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -646,7 +647,57 @@ public class UsersCountApiSteps {
             return response;
         });
     }
+    public static void checkThatWeAreGettingTheNamesOfTheCacheAreas(Response actualResponse, String expectedJson) {
+        step("Проверить, что получаем имена областей кэш", () -> {
+            io.qameta.allure.internal.shadowed.jackson.databind.ObjectMapper mapper = new io.qameta.allure.internal.shadowed.jackson.databind.ObjectMapper();
+            try {
+                // Парсим ожидаемый JSON
+                io.qameta.allure.internal.shadowed.jackson.databind.JsonNode expectedRoot = mapper.readTree(expectedJson);
+                if (!expectedRoot.isArray()) {
+                    fail("Ожидаемый ответ должен быть JSON-массивом, но получен: " + expectedRoot.getNodeType());
+                }
+                io.qameta.allure.internal.shadowed.jackson.databind.JsonNode expectedArray = expectedRoot;
 
+                // Парсим фактический ответ
+                io.qameta.allure.internal.shadowed.jackson.databind.JsonNode actualRoot = mapper.readTree(actualResponse.getBody().asString());
+                if (!actualRoot.isArray()) {
+                    fail("Фактический ответ должен быть JSON-массивом, но получен: " + actualRoot.getNodeType());
+                }
+                io.qameta.allure.internal.shadowed.jackson.databind.JsonNode actualArray = actualRoot;
+
+                // Проверяем размеры
+                if (expectedArray.size() < 10 || actualArray.size() < 10) {
+                    fail("Ожидается как минимум 10 элементов в массиве, но получено: " +
+                            "expected=" + expectedArray.size() + ", actual=" + actualArray.size());
+                }
+
+                // Сравниваем первые 10 элементов
+                for (int i = 0; i < 10; i++) {
+                    String expectedPrefix = expectedArray.get(i).asText();
+                    String actualPrefix = actualArray.get(i).asText();
+
+                    if (!expectedPrefix.equals(actualPrefix)) {
+                        fail("Элемент #" + (i + 1) + " не совпадает: ожидается '" + expectedPrefix + "', получено '" + actualPrefix + "'");
+                    }
+                }
+
+                System.out.println("✅ Успешно проверены первые 10 префиксов: " +
+                        expectedArray.get(0).asText() + ", " +
+                        expectedArray.get(1).asText() + ", " +
+                        expectedArray.get(2).asText() + ", " +
+                        expectedArray.get(3).asText() + ", " +
+                        expectedArray.get(4).asText() + ", " +
+                        expectedArray.get(5).asText() + ", " +
+                        expectedArray.get(6).asText() + ", " +
+                        expectedArray.get(7).asText() + ", " +
+                        expectedArray.get(8).asText() + ", " +
+                        expectedArray.get(9).asText());
+
+            } catch (Exception e) {
+                fail("Ошибка парсинга JSON: " + e.getMessage());
+            }
+        });
+    }
     public static Response getLogEntriesOfDocumentTypeUser(String docId, String docType, String sort, int httpStatusCode) {
         return step("Получить записи лога документа типа \"USER\"", () -> {
             String url = String.format("%s%s/%s/%s/", MDM_LOG_DOC_ID_DOC_TYPE_SORT.getUrl(), docId, docType, sort);

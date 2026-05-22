@@ -1,5 +1,7 @@
 package api.steps.cdp.bpm;
 
+import io.qameta.allure.internal.shadowed.jackson.databind.JsonNode;
+import io.qameta.allure.internal.shadowed.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.filestore.FilestoreData;
 
@@ -109,6 +111,60 @@ public class BpmApiSteps {
                     .isEqualTo(expectedUserMessage);
         });
     }
+
+    public static void checkThatTheListOfAllowedBpPrefixesFromMdmIsUpdated(Response actualResponse, String expectedJson) {
+        step("Проверить, что обновляется список разрешенных префиксов БП из МДМ", () -> {
+            ObjectMapper mapper = new ObjectMapper();
+            try {
+                // Парсим ожидаемый JSON
+                JsonNode expectedRoot = mapper.readTree(expectedJson);
+                if (!expectedRoot.isArray()) {
+                    fail("Ожидаемый ответ должен быть JSON-массивом, но получен: " + expectedRoot.getNodeType());
+                }
+                JsonNode expectedArray = expectedRoot;
+
+                // Парсим фактический ответ
+                JsonNode actualRoot = mapper.readTree(actualResponse.getBody().asString());
+                if (!actualRoot.isArray()) {
+                    fail("Фактический ответ должен быть JSON-массивом, но получен: " + actualRoot.getNodeType());
+                }
+                JsonNode actualArray = actualRoot;
+
+                // Проверяем размеры
+                if (expectedArray.size() < 10 || actualArray.size() < 10) {
+                    fail("Ожидается как минимум 10 элементов в массиве, но получено: " +
+                            "expected=" + expectedArray.size() + ", actual=" + actualArray.size());
+                }
+
+                // Сравниваем первые 10 элементов
+                for (int i = 0; i < 10; i++) {
+                    String expectedPrefix = expectedArray.get(i).asText();
+                    String actualPrefix = actualArray.get(i).asText();
+
+                    if (!expectedPrefix.equals(actualPrefix)) {
+                        fail("Элемент #" + (i + 1) + " не совпадает: ожидается '" + expectedPrefix + "', получено '" + actualPrefix + "'");
+                    }
+                }
+
+                System.out.println("✅ Успешно проверены первые 10 префиксов: " +
+                        expectedArray.get(0).asText() + ", " +
+                        expectedArray.get(1).asText() + ", " +
+                        expectedArray.get(2).asText() + ", " +
+                        expectedArray.get(3).asText() + ", " +
+                        expectedArray.get(4).asText() + ", " +
+                        expectedArray.get(5).asText() + ", " +
+                        expectedArray.get(6).asText() + ", " +
+                        expectedArray.get(7).asText() + ", " +
+                        expectedArray.get(8).asText() + ", " +
+                        expectedArray.get(9).asText());
+
+            } catch (Exception e) {
+                fail("Ошибка парсинга JSON: " + e.getMessage());
+            }
+        });
+    }
+
+
     public static Response getTheBpmApplicationServerVersion(int httpStatusCode) {
         return step("Получить версию сервера BPM-приложения", () -> {
             String endpoint = BPM_INFO_SERVER_VERSION.getUrl();
