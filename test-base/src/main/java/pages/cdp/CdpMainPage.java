@@ -1,6 +1,5 @@
 package pages.cdp;
 
-import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.Selectors;
 import com.codeborne.selenide.SelenideElement;
@@ -10,18 +9,18 @@ import lombok.NonNull;
 import models.cdp.lcs.ObjectCreator;
 import utils.TimeoutProviderForDifferentEnvironments;
 
-import java.time.Duration;
 import java.util.Map;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
-import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.Condition.interactable;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.$$;
 import static config.ConfigHelper.getEnvironment;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
-import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
-import static utils.TimeoutProviderForDifferentEnvironments.*;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class CdpMainPage {
     private final SelenideElement
@@ -109,7 +108,7 @@ public class CdpMainPage {
 
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
     public CdpMainPage enterLatinLettersInTheFindTaskField(String value) {
-        specialInTheFieldSymbols.shouldBe(visible, defaultTimeout())
+        specialInTheFieldSymbols.shouldBe(visible, uiTimeout())
                 .setValue(value)
                 .pressEnter();
         return this;

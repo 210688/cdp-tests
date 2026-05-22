@@ -616,8 +616,7 @@ public class MdmTests {
     void getCacheAreaNames() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("MDM_CACHE_NAMES_RESPONSE"));
         Response response = UsersCountApiSteps.getCacheAreaNames(SC_OK);
-        checkJsonEquality("Проверить, что получаем имена областей кэш",
-                expectedResponse, response);
+        checkThatWeAreGettingTheNamesOfTheCacheAreas(response, expectedResponse);
     }
 
     @Test
