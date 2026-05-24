@@ -808,7 +808,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ на неподдерживаемый id")
     void getDocumentToAnUnsupportedId() {
         ErknmData errorMessage = AddressesSteps.getDocumentToAnUnsupportedId("02c57a02-86ac-424b-a839-3004642788e5!", SC_NOT_FOUND);
-        AddressesSteps.checkThatWeReceiveDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
+        AddressesSteps.checkThatWeReceiveDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS.content);
     }
 
     @Test
@@ -1046,7 +1046,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34222")
+    @AllureId("34224")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1056,6 +1056,15 @@ public class AddressesTests {
     void deleteTheBuildingDocumentWithOneEmptyIdField() {
         ErknmData errorMessage = AddressesSteps.deleteTheBuildingDocumentWithOneEmptyIdField("NULL", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheBuildingDocumentWithOneEmptyIdField(errorMessage, DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING.content);
+    }
+
+    @Test
+    @AllureId("34208")
+    @DisplayName("Получить документ building с одним пустым полем \"id\"")
+    @Description("Проверить, что получаем документ building с одним пустым полем \"id\"")
+    void getBuildingDocumentWithOneEmptyIdField() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithOneEmptyIdField("NULL", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveBuildingDocumentWithOneEmptyIdField(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
     }
 
     @Test
@@ -1069,6 +1078,15 @@ public class AddressesTests {
     void deleteTheBuildingDocumentWithNonExistentId() {
         ErknmData errorMessage = AddressesSteps.deleteTheBuildingDocumentWithNonExistentId("40df6d67-44af-422a-8fde-84f5d7123886!", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheBuildingDocumentWithNonExistentIdIsBeingDeleted(errorMessage, DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING.content);
+    }
+
+    @Test
+    @AllureId("34208")
+    @DisplayName("Получить документ building c несуществующим \"id\"")
+    @Description("Проверить, что получаем документ building c несуществующим \"id\"")
+    void getBuildingDocumentWithNonExistentId() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithNonExistentId("40df6d67-44af-422a-8fde-84f5d7123886!", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveBuildingDocumentWithNonExistentId(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
     }
 
     @Test
@@ -1086,6 +1104,18 @@ public class AddressesTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2684")
+    @AllureId("34209")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документ building c cпецсимволом")
+    @Description("Проверить, что получаем документ building c cпецсимволом")
+    void getBuildingDocumentWithSpecialCharacter() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithSpecialCharacter("!", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveBuildingDocumentWithSpecialCharacter(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2678")
     @AllureId("34226")
     @Owner("Gordienko")
     @Layer("api")
@@ -1096,6 +1126,17 @@ public class AddressesTests {
     void deleteTheBuildingDocumentWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.deleteTheBuildingDocumentWithMissingRights("40df6d67-44af-422a-8fde-84f5d7123886", SC_FORBIDDEN);
         AddressesSteps.verifyThatTheBuildingDocumentWithMissingRights(errorMessage, DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING.content);
+    }
+
+    @Test
+    @AllureId("34210")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ building с недостающими правами")
+    @Description("Проверить, что получаем документ building с недостающими правами")
+    void getBuildingDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithMissingRights("40df6d67-44af-422a-8fde-84f5d7123886", SC_FORBIDDEN);
+        AddressesSteps.checkThatWeReceiveBuildingDocumentWithMissingRights(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
     }
 
     @Test
@@ -1162,6 +1203,19 @@ public class AddressesTests {
     void createBuildingDocumentWithTheGetMethod() {
         ErknmData errorMessage = AddressesSteps.createBuildingDocumentWithTheGetMethod(SC_NOT_FOUND);
         AddressesSteps.verifyThatTheBuildingDocumentIsCreatedWithTheGetMethod(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+    }
+
+    @Test
+    @AllureId("34211")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ building c методом post")
+    @Description("Проверить, что получаем документ building c методом post")
+    void getBuildingDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithThePostMethod("40df6d67-44af-422a-8fde-84f5d7123886", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatWeReceiveBuildingDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
 }
 
