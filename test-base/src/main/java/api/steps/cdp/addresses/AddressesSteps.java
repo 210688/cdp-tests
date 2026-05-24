@@ -1521,6 +1521,18 @@ public class AddressesSteps {
         });
     }
 
+    public static void checkThatWeReceiveDocumentWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static void verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithThePostMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Получить документ c методом post" + expectedErrorUserMessage, () -> {

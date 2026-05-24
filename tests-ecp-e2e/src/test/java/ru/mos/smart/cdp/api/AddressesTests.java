@@ -870,9 +870,10 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить документ с недостающими правами")
-    @Description("Пров'ерить, что получаем документ с недостающими правами")
+    @Description("Проверить, что получаем документ с недостающими правами")
     void getDocumentWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.getDocumentWithMissingRights("02c57a02-86ac-424b-a839-3004642788e5", SC_FORBIDDEN);
+        AddressesSteps.checkThatWeReceiveDocumentWithMissingRights(errorMessage, REQUEST_METHOD_POST.content);
     }
 
     @Test
@@ -1046,7 +1047,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34224")
+    @AllureId("34222")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
