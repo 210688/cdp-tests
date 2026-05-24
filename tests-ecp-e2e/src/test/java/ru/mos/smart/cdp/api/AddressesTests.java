@@ -950,6 +950,7 @@ public class AddressesTests {
     void deleteDocumentWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.deleteDocumentWithMissingRights("02c57a02-86ac-424b-a839-3004642788e5!",
                 SC_FORBIDDEN);
+        AddressesSteps.makeSureYouAreDeletingTheDocumentWithMissingPermissions(errorMessage, REQUEST_METHOD_POST.content);
     }
 
     @Test
