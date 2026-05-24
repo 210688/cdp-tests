@@ -1061,7 +1061,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34208")
+    @AllureId("34207")
     @DisplayName("Получить документ building с одним пустым полем \"id\"")
     @Description("Проверить, что получаем документ building с одним пустым полем \"id\"")
     void getBuildingDocumentWithOneEmptyIdField() {
@@ -1084,6 +1084,10 @@ public class AddressesTests {
 
     @Test
     @AllureId("34208")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Получить документ building c несуществующим \"id\"")
     @Description("Проверить, что получаем документ building c несуществующим \"id\"")
     void getBuildingDocumentWithNonExistentId() {
@@ -1105,10 +1109,9 @@ public class AddressesTests {
     }
 
     @Test
-    @Defect("https://itpm.mos.ru/browse/CDP-2684")
     @AllureId("34209")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-            @Tag("platform"), @Tag("defect")})
+            @Tag("platform")})
     @DisplayName("Получить документ building c cпецсимволом")
     @Description("Проверить, что получаем документ building c cпецсимволом")
     void getBuildingDocumentWithSpecialCharacter() {
@@ -1131,6 +1134,7 @@ public class AddressesTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2678")
     @AllureId("34210")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
