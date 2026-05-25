@@ -1176,5 +1176,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithMissingRights("1", SC_FORBIDDEN);
         AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithMissingRights(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
     }
+
+    @Test
+    @AllureId("")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ building по номеру БТИ c методом post")
+    @Description("Проверить, что получаем документ building по номеру БТИ c методом post")
+    void obtainBuildingDocumentByBtiNumberWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithThePostMethod("1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
 }
 
