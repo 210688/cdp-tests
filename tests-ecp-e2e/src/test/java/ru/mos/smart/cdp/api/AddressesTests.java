@@ -1136,5 +1136,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithTwoUnom("1", "1", SC_NOT_FOUND);
         AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithTwoUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
     }
+
+    @Test
+    @AllureId("")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ building по номеру БТИ из спецсимволов")
+    @Description("Проверить, что получаем документ building по номеру БТИ из спецсимволов")
+    void obtainBuildingDocumentByBtiNumberFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberFromSpecialCharacters("!", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberFromSpecialCharacters(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+    }
 }
 
