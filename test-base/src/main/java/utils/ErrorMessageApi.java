@@ -164,6 +164,7 @@ public enum ErrorMessageApi {
     REQUEST_METHOD_POST_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported"),
     RETRIEVING_DOCUMENTS_OF_GIVEN_TYPES("Получение документов заданного типа по массиву идентификаторов: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY("Получение документов заданного типа по массиву идентификаторов: ресурс не найден, Тип документа не поддерживается."),
+    DOCUMENT_NOT_FOUND_BUILDING("Получение документа по номеру БТИ: ресурс не найден, Ошибка получения документа БТИ по номеру., Документ не найден."),
     PAGE_BY_PAGE_DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY("Постраничное получение документов заданного типа: ресурс не найден, Тип документа не поддерживается."),
 
     ERROR_UPDATING_DOCUMENT_REQUEST("Ошибка обновления документа Заявка на предоставление прав доступа., " +
