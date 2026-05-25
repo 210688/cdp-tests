@@ -4,6 +4,8 @@ import api.model.response.file.ErrorResponse;
 import io.qameta.allure.Allure;
 import org.assertj.core.api.SoftAssertions;
 
+import java.util.List;
+
 public final class FilestorageErrorAssertions {
 
     private FilestorageErrorAssertions() {
@@ -23,6 +25,8 @@ public final class FilestorageErrorAssertions {
     ) {
         SoftAssertions softly = new SoftAssertions();
 
+        List<String> fieldErrors = response.getErrors().get(field);
+
         Allure.step(
                 "Проверить наличие ошибки для поля '" + field + "'",
                 () -> softly.assertThat(response.getErrors())
@@ -31,7 +35,8 @@ public final class FilestorageErrorAssertions {
 
         Allure.step(
                 "Проверить, что поле '" + field + "' содержит сообщение об ошибке",
-                () -> softly.assertThat(response.getErrors().get(field))
+                () -> softly.assertThat(fieldErrors)
+                        .isNotNull()
                         .isNotEmpty()
         );
 
@@ -45,6 +50,8 @@ public final class FilestorageErrorAssertions {
     ) {
         SoftAssertions softly = new SoftAssertions();
 
+        List<String> fieldErrors = response.getErrors().get(field);
+
         Allure.step(
                 "Проверить наличие ошибки для поля '" + field + "'",
                 () -> softly.assertThat(response.getErrors())
@@ -54,7 +61,8 @@ public final class FilestorageErrorAssertions {
         Allure.step(
                 "Проверить, что сообщение ошибки поля '" + field +
                         "' содержит '" + expectedMessage + "'",
-                () -> softly.assertThat(response.getErrors().get(field))
+                () -> softly.assertThat(fieldErrors)
+                        .isNotNull()
                         .anyMatch(message -> message.contains(expectedMessage))
         );
 

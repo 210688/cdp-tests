@@ -26,6 +26,7 @@ import java.util.UUID;
 
 import static api.steps.constructorForm2.filestorage.FileUploadDsl.uploadFile;
 import static api.steps.constructorForm2.filestorage.FilestorageErrorAssertions.*;
+import static api.steps.constructorForm2.filestorage.FilestorageResponseAssertions.assertThat;
 import static java.util.UUID.randomUUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -322,7 +323,7 @@ public class FileStorageUploadTests {
 
         Response response = getFileFromStorage(fileId);
 
-        FilestorageResponseAssertions.assertThat(response)
+        assertThat(response)
                 .fileNotFound()
                 .assertAll();
     }
@@ -382,7 +383,7 @@ public class FileStorageUploadTests {
 
         Response response = getFileFromStorage(uploadResult.getFileId());
 
-        FilestorageResponseAssertions.assertThat(response)
+        assertThat(response)
                 .hasStatusCode(200)
                 .hasContentType("text/plain")
                 .hasContentDispositionFileName("test.txt")
@@ -408,7 +409,7 @@ public class FileStorageUploadTests {
 
         Response response = removeFileFromStorage(uploadResult.getFileId());
 
-        FilestorageResponseAssertions.assertThat(response)
+        assertThat(response)
                 .deleted()
                 .assertAll();
     }
@@ -431,13 +432,13 @@ public class FileStorageUploadTests {
 
         Response deleteResponse = removeFileFromStorage(uploadResult.getFileId());
 
-        FilestorageResponseAssertions.assertThat(deleteResponse)
+        assertThat(deleteResponse)
                 .deleted()
                 .assertAll();
 
         Response getResponse = getFileFromStorage(uploadResult.getFileId());
 
-        FilestorageResponseAssertions.assertThat(getResponse)
+        assertThat(getResponse)
                 .fileNotFound()
                 .assertAll();
     }

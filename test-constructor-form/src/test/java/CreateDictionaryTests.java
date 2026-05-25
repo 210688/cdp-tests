@@ -50,7 +50,7 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
 
     @Test
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("32680")
     @Owner("Soldatov")
     @Layer("api")
@@ -81,7 +81,7 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
 
     @Test
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("34162")
     @Owner("Soldatov")
     @Layer("api")
@@ -102,10 +102,10 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     }
 
     @Test
-    @Defect({"https://itpm.mos.ru/browse/CDP-2685",})
-    @Comment(description = "[PROD] При создании справочника с name > 200 символов API возвращает HTML 500 вместо JSON ошибки")
+    @Comment(description = "[PROD] При создании справочника с name > 200 символов API возвращает HTML 500 вместо JSON ошибки",
+            issue = "https://itpm.mos.ru/browse/CDP-2685")
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("32681")
     @Owner("Soldatov")
     @Layer("api")
@@ -126,7 +126,7 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
 
     @Test
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("21759")
     @Owner("Soldatov")
     @Layer("api")
@@ -150,7 +150,7 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
 
     @Test
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("32684")
     @Owner("Soldatov")
     @Layer("api")
@@ -175,7 +175,7 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     }
 
     @Test
-    @Story("Изменения отчета")
+    @Story("Изменения отчётаа")
     @Component("Строки")
     @Action("Переместить строку")
     @Modules("Переместить строку")
@@ -242,7 +242,7 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
 
     @Test
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("21758")
     @Owner("Soldatov")
     @Layer("api")

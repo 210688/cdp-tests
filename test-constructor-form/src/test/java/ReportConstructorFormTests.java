@@ -41,7 +41,7 @@ public class ReportConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения отчета")
+    @Story("Изменения отчётаа")
     @AllureId("31389")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -61,7 +61,7 @@ public class ReportConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения отчета")
+    @Story("Изменения отчётаа")
     @AllureId("31390")
     @Owner("Soldatov")
     @Layer("api")
@@ -88,7 +88,7 @@ public class ReportConstructorFormTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @Story("Изменения отчета")
+    @Story("Изменения отчётаа")
     @DisplayName("Вырезать строку из отчета")
     @Description("Проверить, что вырезается строка с текстом из справочника созданного в отчете")
     void cutRowsFromDictionaryFromReport(FormRegistry formRegistry) {
@@ -110,7 +110,7 @@ public class ReportConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения отчета")
+    @Story("Изменения отчётаа")
     @Layer("api")
     @AllureId("21541")
     @Owner("Soldatov")
@@ -146,7 +146,7 @@ public class ReportConstructorFormTests {
     @Comment(description = "не понятно что за аттрибут 20 разбор теста")
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения отчета")
+    @Story("Изменения отчётаа")
     @AllureId("20715")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -165,7 +165,7 @@ public class ReportConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения отчета")
+    @Story("Изменения отчётаа")
     @AllureId("20746")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -207,7 +207,7 @@ public class ReportConstructorFormTests {
     @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения отчета")
+    @Story("Изменения отчётаа")
     @AllureId("20815")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
