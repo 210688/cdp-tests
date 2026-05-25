@@ -1164,7 +1164,7 @@ public class AddressesTests {
     }
 
     @Test
-    @Defect("")
+    @Defect("https://itpm.mos.ru/browse/CDP-2690")
     @AllureId("")
     @Owner("Gordienko")
     @Layer("api")
