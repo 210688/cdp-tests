@@ -12,13 +12,14 @@ import static io.qameta.allure.Allure.step;
 import static java.time.Duration.ofSeconds;
 import static utils.TextUtils.normalize;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class LoginPage {
     private static final SelenideElement
             gosSudir = $("#social-oidc"),
             header = $(".system-name"),
             submitButton = $("button#bind"),
-            techSupportButton = $("a[href='mailto:smart_support@mos.ru']"),
+            techSupportButton = $("[class='login-page-footer__mail']"),
             registrationProcedureButton = $(".login-page-footer__reg"),
             pageTitle = $(".page-title"),
             newPageTitle = $("h2.system-header__h1"),
@@ -52,9 +53,8 @@ public class LoginPage {
     @Step("Проверить доступность страницы авторизации 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkNewAuthorizationPageSudir() {
         try {
-            newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"),ofSeconds(5));
-        }
-        catch (AssertionError e) {
+            newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"), uiTimeout());
+        } catch (AssertionError e) {
             open("https://sudir-test.mos.ru/blitz/login/methods/password");
             newPageTitle.shouldHave(text("Доступ к внутренним информационным ресурсам города Москвы"));
         }
@@ -63,9 +63,8 @@ public class LoginPage {
     @Step("Проверить доступность кнопки 'Войти' на странице 'Вход в Единую Цифровую Платформу 2.0' ")
     public static void checkButtonEnter() {
         try {
-            submitButton.shouldHave(text("Войти"),ofSeconds(5));
-        }
-        catch (AssertionError e) {
+            submitButton.shouldHave(text("Войти"), uiTimeout());
+        } catch (AssertionError e) {
             open("https://sudir-test.mos.ru/blitz/login/methods/password");
             submitButton.shouldHave(text("Войти"));
         }
@@ -73,35 +72,19 @@ public class LoginPage {
 
     @Step("Нажать на кнопку 'Войти как госслужащий' на странице авторизации Единой Цифровой платформы 2.0 ")
     public static void loginSudir() {
-        gosSudir.shouldBe(visible, defaultTimeout());
+        gosSudir.shouldBe(visible, uiTimeout());
         gosSudir.click();
     }
 
     @Step("Проверка наличия ссылки 'Техподдержка' на странице авторизации")
     public LoginPage checkTechSupportButton() {
-        techSupportButton.shouldHave(text("Техподдержка")).shouldBe(visible);
+        techSupportButton.shouldHave(text("Техподдержка"), uiTimeout()).shouldBe(visible);
         return this;
     }
 
     @Step("Проверка наличия ссылки 'Порядок регистрации' на странице авторизации")
-    public LoginPage checkRegistrationProcedureButton() {
-
-        String actual = normalize(
-                registrationProcedureButton
-                        .shouldBe(visible)
-                        .getText()
-        );
-
-        assert actual.equals("Порядок регистрации")
-                : "Expected: Порядок регистрации, but was: [" + actual + "]";
-
-        return this;
-    }
-
-    @Step("Проверка наличия наличия базовых кнопок и ссылок на странице авторизации")
-    public LoginPage checkBasicButtonsAndLinksOnLoginPage() {
-        checkTechSupportButton()
-                .checkRegistrationProcedureButton();
+    public LoginPage checkRegistrationProcedureLink() {
+        registrationProcedureButton.shouldHave(text("Порядок регистрации"), uiTimeout()).shouldBe(visible);
         return this;
     }
 

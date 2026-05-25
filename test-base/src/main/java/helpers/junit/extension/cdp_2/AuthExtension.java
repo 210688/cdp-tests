@@ -1,25 +1,23 @@
 package helpers.junit.extension.cdp_2;
 
-import data.enums.cdp_2.TestUser;
 import helpers.constructorForm.TestUserContext;
 import helpers.junit.annotations.cdp_2.AuthorizedAs;
-import org.junit.jupiter.api.extension.AfterEachCallback;
-import org.junit.jupiter.api.extension.BeforeEachCallback;
-import org.junit.jupiter.api.extension.ExtensionContext;
+import org.junit.jupiter.api.extension.*;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
-import java.lang.reflect.Method;
 import java.util.Optional;
 
-public class AuthExtension implements BeforeEachCallback, AfterEachCallback {
+public class AuthExtension implements BeforeAllCallback, BeforeEachCallback, AfterEachCallback, AfterAllCallback {
+
+    @Override
+    public void beforeAll(ExtensionContext context) {
+        setUser(context);
+    }
 
     @Override
     public void beforeEach(ExtensionContext context) {
-        AuthorizedAs auth = findAuthorizedAs(context);
-
-        TestUser user = auth.value();
-        TestUserContext.set(user);
+        setUser(context);
     }
 
     @Override
@@ -27,11 +25,23 @@ public class AuthExtension implements BeforeEachCallback, AfterEachCallback {
         TestUserContext.clear();
     }
 
+    @Override
+    public void afterAll(ExtensionContext context) {
+        TestUserContext.clear();
+    }
+
+    private void setUser(ExtensionContext context) {
+        AuthorizedAs auth = findAuthorizedAs(context);
+        TestUserContext.set(auth.value());
+    }
+
     private AuthorizedAs findAuthorizedAs(ExtensionContext context) {
-        Method testMethod = context.getRequiredTestMethod();
         Class<?> testClass = context.getRequiredTestClass();
 
-        return findOnElement(testMethod)
+        Optional<AuthorizedAs> methodAuth = context.getTestMethod()
+                .flatMap(this::findOnElement);
+
+        return methodAuth
                 .or(() -> findOnElement(testClass))
                 .orElseThrow(() -> new RuntimeException("""
                         Нет аннотации @AuthorizedAs на методе или классе в тестах.

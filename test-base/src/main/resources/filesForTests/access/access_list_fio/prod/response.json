@@ -1,8 +1,1 @@
-[
-    {
-        "login": "test_regression",
-        "mail": "auto@krlb.ru",
-        "organization": "Кронверк Лаб",
-        "fio": "тестовый автотест"
-    }
-]
+[{"login":"test_regression","mail":"auto@krlb.ru","organization":"Кронверк Лаб","fio":"тестовая учетная запись для автотестов по платформе"},{"login":"block_test_user","mail":"ae@krlb.ru","organization":"Кронверк Лаб","fio":"Тестовая учетная запись для блокировки и разблокировки пользователя"}]

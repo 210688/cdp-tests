@@ -65,7 +65,7 @@ public class FileStorageUploadTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Загрузка файла в файловое хранилище")
+    @DisplayName("Загрузить файл в файловое хранилище")
     @Description("Проверить успешную загрузку файла в указанное файловое хранилище")
     @ParameterizedTest(name = "Хранилище: {0}")
     @EnumSource(StorageType.class)
@@ -90,9 +90,9 @@ public class FileStorageUploadTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Загрузка файла с заданным fileId в хранилище по умолчанию")
-    @Description("Проверить использование файлового хранилища по умолчанию при загрузке файла с заданным fileId")
-    void shouldAddFileWithCustomIdToDefaultStorage(@TestDir Path dir) {
+    @DisplayName("Загрузить файл с заданным fileId в хранилище по умолчанию")
+    @Description("Проверить, что сервис использует файловое хранилище по умолчанию при загрузке файла с заданным fileId")
+    void uploadFileToDefaultStorageWithCustomId(@TestDir Path dir) {
         String expectedFileId = randomUUID().toString();
         Path file = txt(dir, "test", "Тест загрузки файла в хранилище");
 
@@ -115,10 +115,10 @@ public class FileStorageUploadTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Сервис использует файловое хранилище по умолчанию при отсутствии storageType")
-    @Description("Проверить, что сервис использует файловое хранилище по умолчанию при отсутствии storageType")
-    void shouldAddFileToDefaultStorage(@TestDir Path dir) {
-        Path file = txt(dir, "test", "Тест загрузки файла в хранилище");
+    @DisplayName("Загрузить файл в хранилище по умолчанию при отсутствии storageType")
+    @Description("Проверить, что при отсутствии storageType сервис загружает файл в хранилище по умолчанию")
+    void addFileToDefaultStorageWhenStorageTypeIsMissing(@TestDir Path dir) {
+        Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
 
         FileUploadResult uploadResponse = uploadFile()
                 .withFile(file)
@@ -137,9 +137,9 @@ public class FileStorageUploadTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Сервис успешно загружает файл с заданным fileId в S3-хранилище")
-    @Description("Проверить загрузку файла с заданным fileId в S3-хранилище")
-    void shouldAddFileWithCustomIdToS3Storage(@TestDir Path dir) {
+    @DisplayName("Загрузить файл с заданным UUID в S3-хранилище")
+    @Description("Проверить, что файл с заданным fileId загружается в S3-хранилище")
+    void addFileWithCustomIdToS3Storage(@TestDir Path dir) {
         String expectedFileId = randomUUID().toString();
         Path file = txt(dir, "test", "Тест загрузки файла в хранилище");
 
@@ -169,9 +169,9 @@ public class FileStorageUploadTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Загрузить файл в хранилище Nginx")
-    @Description("Проверить, что файл успешно загружается в хранилище Nginx и возвращается статус 200")
-    void shouldUploadFileToNginxStorage(@TestDir Path dir) {
-        Path file = txt(dir, "test", "Тест загрузки файла в хранилище");
+    @Description("Проверить, что файл загружается в Nginx-хранилище")
+    void uploadFileToNginxStorage(@TestDir Path dir) {
+        Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
 
         FileUploadResult uploadResponse = uploadFile()
                 .toStorage("nginx")
@@ -192,13 +192,13 @@ public class FileStorageUploadTests {
     @AllureId("21854")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Скачать JPG-файл из локального хранилища")
-    @Description("Проверить, что JPG-файл успешно скачивается из локального хранилища, удаляется и становится недоступен")
-    void shouldDownloadJpgFileFromLocalStorage(@TestDir Path dir) {
+    @DisplayName("Скачать ранее загруженный JPG-файл из S3-хранилища")
+    @Description("Проверить, что после успешного скачивания ранее загруженный файл удаляется из S3-хранилища и становится недоступен")
+    void downloadJpgFileFromLocalStorage(@TestDir Path dir) {
         Path file = TestFileFactory.jpg(dir, "photo");
 
         FileUploadResult uploadResponse = uploadFile()
-                .toStorage("local")
+                .toStorage("S3")
                 .withFile(file)
                 .expectStatus(200)
                 .execute();
@@ -221,9 +221,10 @@ public class FileStorageUploadTests {
     @AllureId("33960")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Скачать PDF-файл из хранилища S3")
-    @Description("Проверить, что PDF-файл успешно скачивается из хранилища S3, удаляется и становится недоступен")
+    @DisplayName("Скачать ранее загруженный PDF-файл из S3-хранилища")
+    @Description("Проверить, что после успешного скачивания ранее загруженный файл удаляется из S3-хранилища и становится недоступен")
     void shouldDownloadPdfFileFromS3Storage(@TestDir Path dir) throws IOException {
+
         Path file = pdf(dir, "upload_test", "Тест pdf контента");
 
         FileUploadResult uploadResponse = uploadFile()
@@ -251,10 +252,10 @@ public class FileStorageUploadTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Сервис возвращает ошибку валидации при передаче некорректного storageType")
-    @Description("Проверить обработку некорректного значения storageType")
-    void shouldReturnErrorWhenStorageTypeIsInvalid(@TestDir Path dir) {
-        Path file = txt(dir, "test", "Тест загрузки файла в хранилище");
+    @DisplayName("Получить ошибку при указании некорректного storageType")
+    @Description("Проверить, что при передаче некорректного значения storageType сервис возвращает ошибку валидации")
+    void returnValidationErrorWhenStorageTypeIsInvalid(@TestDir Path dir) {
+        Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
 
         ErrorResponse response = uploadFile()
                 .toStorage("INVALID_STORAGE")
@@ -273,10 +274,10 @@ public class FileStorageUploadTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Вернуть ошибку при загрузке без файла")
-    @Description("Проверить, что возвращается ошибка, если при загрузке файла не передано multipart-поле formFile")
-    void shouldReturnErrorWhenFileIsMissing(@TestDir Path dir) {
-        Path file = txt(dir, "test", "Тест загрузки файла в хранилище");
+    @DisplayName("Получить ошибку при загрузке файла без multipart-поля formFile")
+    @Description("Проверить, что при загрузке файла без multipart-поля formFile сервис возвращает ошибку")
+    void returnErrorWhenFileIsMissing(@TestDir Path dir) {
+        Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
 
         ErrorResponse response = uploadFile()
                 .toStorage("S3")
@@ -292,10 +293,10 @@ public class FileStorageUploadTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Сервис возвращает ошибку Bad Request при передаче некорректного fileId")
-    @Description("Проверить, что сервис возвращает 400 Bad Request при передаче невалидного fileId")
-    void shouldReturnErrorWhenFileIdIsInvalid(@TestDir Path dir) {
-        Path file = txt(dir, "test", "Тест загрузки файла в хранилище");
+    @DisplayName("Запросить файл с некорректным UUID")
+    @Description("Проверить, что при запросе файла с некорректным UUID сервис возвращает ошибку 400 Bad Request")
+    void returnBadRequestWhenFileIdIsInvalid(@TestDir Path dir) {
+        Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
 
         ErrorResponse response = uploadFile()
                 .toStorage("S3")
@@ -316,9 +317,9 @@ public class FileStorageUploadTests {
     @Component("Загрузка файлов")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Запрос несуществующего файла возвращает Not Found")
-    @Description("Проверить, что сервис возвращает Not Found при запросе несуществующего файла")
-    void shouldReturnNotFoundWhenFileDoesNotExist() {
+    @DisplayName("Запросить файл по несуществующему UUID")
+    @Description("Проверить, что при запросе файла по несуществующему UUID сервис возвращает ошибку 404 Not Found")
+    void returnNotFoundWhenFileDoesNotExist() {
         String fileId = UUID.randomUUID().toString();
 
         Response response = getFileFromStorage(fileId);
@@ -336,8 +337,8 @@ public class FileStorageUploadTests {
     @Comment(description = "API возвращает 500 Internal Server Error вместо 409 Conflict при повторной загрузке файла с существующим fileId.",
             issue = "https://itpm.mos.ru/browse/CDP-2626"
     )
-    @DisplayName("Сервис запрещает повторное использование существующего fileId")
-    @Description("Проверить, что сервис запрещает загрузку файла с уже существующим fileId и возвращает 409 Conflict")
+    @DisplayName("Загрузить файл с уже существующим UUID")
+    @Description("Проверить, что при загрузке файла с уже существующим UUID сервис возвращает ошибку")
     void shouldReturnConflictWhenFileIdAlreadyExists(@TestDir Path dir) {
         String duplicatedFileId = randomUUID().toString();
 
@@ -366,9 +367,9 @@ public class FileStorageUploadTests {
     @AllureId("34147")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Сервис возвращает загруженный файл по fileId")
-    @Description("Проверить получение загруженного файла по fileId")
-    void shouldGetUploadedFile(@TestDir Path dir) {
+    @DisplayName("Запросить ранее загруженный файл по UUID")
+    @Description("Проверить, что сервис возвращает файл по UUID")
+    void getUploadedFileByUuid(@TestDir Path dir) {
         String content = "Download file";
 
         Path file = txt(dir, "test", content);
@@ -396,14 +397,10 @@ public class FileStorageUploadTests {
     @AllureId("34145")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Сервис успешно удаляет загруженный файл")
-    @Description("Проверить успешное удаление загруженного файла")
-    void shouldDeleteUploadedFile(@TestDir Path dir) {
-        Path file = txt(
-                dir,
-                "test",
-                "Тест загрузки файла в хранилище"
-        );
+    @DisplayName("Удалить ранее загруженный файл по UUID")
+    @Description("Проверить, что сервис успешно удаляет файл по UUID")
+    void deleteUploadedFileByUuid(@TestDir Path dir) {
+        Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
 
         FileUploadResult uploadResponse = uploadFile()
                 .toStorage("S3")
@@ -434,8 +431,8 @@ public class FileStorageUploadTests {
     @AllureId("34143")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Сервис возвращает Not Found при запросе удаленного файла")
-    @Description("Проверить, что сервис возвращает Not Found при попытке получить удаленный файл")
+    @DisplayName("Запросить ранее удаленный файл")
+    @Description("Проверить, что при запросе ранее удаленного файла сервис возвращает ошибку")
     void shouldReturnNotFoundAfterDelete(@TestDir Path dir) {
         Path file = txt(dir, "test", "Тест загрузки файла в хранилище");
 
@@ -463,9 +460,9 @@ public class FileStorageUploadTests {
     @AllureId("34146")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Загрузка пустого файла")
-    @Description("Проверить загрузку пустого файла")
-    void shouldUploadEmptyFile(@TestDir Path dir) throws IOException {
+    @DisplayName("Загрузить пустой файл в файловое хранилище")
+    @Description("Проверить загрузку пустого файла в файловое хранилище")
+    void uploadEmptyFile(@TestDir Path dir) throws IOException {
         Path file = fileMb(dir, 0, "empty.txt");
 
         FileUploadResult uploadResponse = uploadFile()
@@ -487,9 +484,9 @@ public class FileStorageUploadTests {
     @AllureId("34144")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Загрузка файла размером 50 MB")
-    @Description("Проверить поведение сервиса при загрузке файла размером 50 MB")
-    void shouldUploadLargeFile(@TestDir Path dir) throws IOException {
+    @DisplayName("Загрузить файл размером 50 MB в файловое хранилище")
+    @Description("Проверить загрузку файла размером 50 MB в файловое хранилище")
+    void upload50MbFile(@TestDir Path dir) throws IOException {
         Path file = fileMb(dir, 50, "large.txt");
 
         FileUploadResult uploadResponse = uploadFile()
