@@ -1112,7 +1112,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("")
+    @AllureId("34239")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1125,7 +1125,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("")
+    @AllureId("34240")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1138,7 +1138,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("")
+    @AllureId("34241")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1151,7 +1151,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("")
+    @AllureId("34242")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1165,7 +1165,7 @@ public class AddressesTests {
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2690")
-    @AllureId("")
+    @AllureId("34243")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1178,7 +1178,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("")
+    @AllureId("34244")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
