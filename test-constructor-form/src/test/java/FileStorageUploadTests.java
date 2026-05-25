@@ -508,8 +508,8 @@ public class FileStorageUploadTests {
     @AllureId("34191")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Сервис успешно обновляет файл по fileId")
-    @Description("Проверить успешное обновление файла по fileId")
+    @DisplayName("Сервис успешно обновляет загруженный файл по fileId")
+    @Description("Проверить успешное обновление загруженного файла")
     void shouldUpdateFileById(@TestDir Path dir) throws IOException {
         String expectedFileId = randomUUID().toString();
 
@@ -582,7 +582,7 @@ public class FileStorageUploadTests {
     @AllureId("34192")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Получение storageType по умолчанию")
+    @DisplayName("Получить storageType по умолчанию")
     @Description("Проверить, что сервис возвращает storageType по умолчанию")
     void shouldGetDefaultStorageType() {
         String storageType = getDefaultStorageType()
