@@ -5,9 +5,9 @@ import io.qameta.allure.internal.shadowed.jackson.databind.JsonNode;
 import io.qameta.allure.internal.shadowed.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.access.RolesList;
+import models.cdp.addresses.AddressRoot;
 import models.cdp.addresses.AddressesBuildingRoot;
 import models.cdp.addresses.AddressesLandRoot;
-import models.cdp.addresses.AddressRoot;
 import models.cdp.addresses.AddressesModel;
 import models.cdp.addresses.addressesUpdate.AddressesAtribut;
 import models.cdp.addresses.doc.CreateAddressDocument;
@@ -2078,8 +2078,29 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData obtainBuildingDocumentsUsingBtiNumbersWithOneEmptyUnomsField(int httpStatusCode) {
+    public static RolesList.RolesListItem[] obtainBuildingDocumentsUsingBtiNumbersWithOneEmptyUnomsField(int httpStatusCode) {
         return step("Проверить, что получаем документы building по номерам БТИ с одним пустым полем \"unoms\"", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_UNOM.getUrl());
+            String requestBody = "[]";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RolesList.RolesListItem[].class);
+        });
+    }
+
+    public static void verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithOneEmptyUnomsField(RolesList.RolesListItem[] document) {
+        step("Проверить, что получаем документы building по номерам БТИ с одним пустым полем \"unoms\"", () -> {
+            assertThat(document).isEqualTo(new RolesList.RolesListItem[0]);
+        });
+    }
+
+    public static ErknmData obtainBuildingDocumentsUsingBtiNumbersWithAnInvalidRequestBodyFormat(int httpStatusCode) {
+        return step("Проверить, что получаем документы building по номерам БТИ c неверным форматом тела запроса", () -> {
             String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_UNOM.getUrl());
             String requestBody = "{}";
             Response response = givenServiceUser()
@@ -2093,9 +2114,36 @@ public class AddressesSteps {
         });
     }
 
-    public static void verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithOneEmptyUnomsField
+    public static void verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithAnInvalidRequestBodyFormat
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документы building по номерам БТИ с одним пустым полем \"unoms\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документы building по номерам БТИ c неверным форматом тела запроса" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData obtainBuildingDocumentsUsingBtiNumbersWithMissingRights(int httpStatusCode) {
+        return step("Проверить, что получаем документы building по номерам БТИ с недостающими правами", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_UNOM.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_UNOM_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документы building по номерам БТИ с недостающими правами" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
