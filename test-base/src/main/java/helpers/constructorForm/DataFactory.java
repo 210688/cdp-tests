@@ -1,6 +1,5 @@
 package helpers.constructorForm;
 
-
 import models.constructorForm.update.Attribute;
 import models.constructorForm.update.Filter;
 import models.constructorForm.update.MetaObjectSettingsItem;
@@ -53,5 +52,6 @@ public class DataFactory {
                 .id(attributeId);
     }
 }
+
 
 
