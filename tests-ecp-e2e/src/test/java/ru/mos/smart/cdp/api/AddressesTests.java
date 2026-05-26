@@ -1189,5 +1189,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithThePostMethod("1", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34246")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по номерам БТИ с одним пустым полем \"unoms\"")
+    @Description("Проверить, что получаем документы building по номерам БТИ с одним пустым полем \"unoms\"")
+    void obtainBuildingDocumentsUsingBtiNumbersWithOneEmptyUnomsField() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentsUsingBtiNumbersWithOneEmptyUnomsField(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithOneEmptyUnomsField(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
 }
 
