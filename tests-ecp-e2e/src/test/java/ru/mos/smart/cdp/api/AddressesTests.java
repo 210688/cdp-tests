@@ -1273,7 +1273,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ building по номеру БТИ на неподдерживаемый \"unom\"")
     void obtainBuildingDocumentByBtiNumberToTheUnsupportedUnom() {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberToTheUnsupportedUnom("1!", SC_NOT_FOUND);
-        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberToTheUnsupportedUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberToTheUnsupportedUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
     }
 
     @Test
