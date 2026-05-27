@@ -1521,6 +1521,29 @@ public class AddressesSteps {
         });
     }
 
+    public static void makeSureYouAreDeletingTheDocumentWithMissingPermissions(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляем документ с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static void verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithThePostMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Получить документ c методом post" + expectedErrorUserMessage, () -> {
@@ -1810,6 +1833,219 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData deleteTheBuildingDocumentWithOneEmptyIdField(String id, int httpStatusCode) {
+        return step("Удалить документ building с одним пустым полем \"id\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheBuildingDocumentWithOneEmptyIdField(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Удалить документ building с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData deleteTheBuildingDocumentWithNonExistentId(String id, int httpStatusCode) {
+        return step("Удалить документ building c несуществующим \"id\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheBuildingDocumentWithNonExistentIdIsBeingDeleted(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляется документ building c несуществующим \"id\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData deleteTheBuildingDocumentWithSpecialCharacter(String id, int httpStatusCode) {
+        return step("Удалить документ building c cпецсимволом", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheBuildingDocumentWithSpecialCharacter(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляется документ building c cпецсимволом" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData deleteTheBuildingDocumentWithMissingRights(String id, int httpStatusCode) {
+        return step("Удалить документ building с недостающими правами", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING.getUrl(), id);
+            Response response = givenAuthUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheBuildingDocumentWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляется документ building с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData deleteTheBuildingDocumentWithThePostMethod(String id, int httpStatusCode) {
+        return step("Удалить документ building c методом post", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING.getUrl(), id);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheBuildingDocumentWithThePostMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что удаляется документ building c методом post" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData createBuildingDocumentWithOneEmptyDocumentField(int httpStatusCode) {
+        return step("Создать документ building с одним пустым полем \"document\"", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_CREATE.getUrl());
+            String requestBody = "{}";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheBuildingDocumentIsCreatedWithOneEmptyDocumentField
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создается документ building с одним пустым полем \"document\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData createBuildingDocumentWithAnInvalidFormatForTheDocumentFieldBody(int httpStatusCode) {
+        return step("Создать документ building c неверным форматом тела поля \"document\"", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_CREATE.getUrl());
+            String requestBody = "[]";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheBuildingDocumentIsCreatedWithAnInvalidFormatForTheDocumentFieldBody(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создается документ building c неверным форматом тела поля \"document\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData createBuildingDocumentWithMissingRights(int httpStatusCode) {
+        return step("Создать документ building с недостающими правами", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_CREATE_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheBuildingDocumentIsCreatedWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создается документ building с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData createBuildingDocumentWithTheGetMethod(int httpStatusCode) {
+        return step("Создать документ building c методом get", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
     public static ErknmData getBuildingDocumentWithOneEmptyIdField(String id, int httpStatusCode) {
         return step("Получить документ building с одним пустым полем \"id\"", () -> {
             String url = String.format("%s/%s/", ADDRESSES_BUILDING_ID.getUrl(), id);
@@ -1823,6 +2059,16 @@ public class AddressesSteps {
         });
     }
 
+    public static void verifyThatTheBuildingDocumentIsCreatedWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создается документ building c методом get" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static void checkThatWeReceiveBuildingDocumentWithOneEmptyIdField(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документ building с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
@@ -1833,7 +2079,6 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
-
     public static ErknmData getBuildingDocumentWithNonExistentId(String id, int httpStatusCode) {
         return step("Получить документ building c несуществующим \"id\"", () -> {
             String url = String.format("%s/%s/", ADDRESSES_BUILDING_ID.getUrl(), id);

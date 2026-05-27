@@ -23,6 +23,7 @@ import static java.time.Duration.ofSeconds;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static pages.cdp2.ModellerPage.deployId;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 
 public class NavigatorPage extends Cdp2TestBaseForPages {
@@ -288,7 +289,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить приветственное сообщение после успешного входа в навигатор авторизованным пользователем")
     public NavigatorPage checkVisibleMessageOnNavigatorHomePage() {
-        welcomeMessage.shouldHave(text("Добро пожаловать"), ofSeconds(15));
+        welcomeMessage.shouldHave(text("Добро пожаловать"), uiTimeout());
         return this;
     }
 
@@ -321,7 +322,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         titleAllRoles.shouldBe(visible);
         newUserRoles.click();
         titleNewUserRoles.shouldBe(visible);
-        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        searchInUsersListField.setValue(login);
         tableOfUsers.shouldHave(text(login));
         $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
         modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
@@ -337,7 +338,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         titleAllRoles.shouldBe(visible);
         //newUserRoles.click();
         //titleNewUserRoles.shouldBe(visible);
-        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        searchInUsersListField.setValue(login);
         tableOfUsers.shouldHave(text(login));
         $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
         modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
@@ -352,7 +353,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage checkAndDeleteTestUserFromRolesAndUsersList(String login) {
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
-        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        searchInUsersListField.setValue(login);
+        sleep(3000);
         boolean isNewUserPresent = tableOfUsers.has(text(login));
         if(isNewUserPresent){
             tableOfUsers.shouldHave(text(login));
@@ -370,7 +372,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage setTestUserRole(String login) {
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
-        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        searchInUsersListField.setValue(login);
         tableOfUsers.shouldHave(text(login));
         $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
         modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
@@ -506,7 +508,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage openFilterSettingsMenuOnLinesTab() {
         clickOnLinesTab();
         addedDictInAreasOfLinesTab.shouldBe(visible).click();
-        loadingIndicatorInLinesTab.shouldNotBe(visible, ofSeconds(10));
+        loadingIndicatorInLinesTab.shouldNotBe(visible, uiTimeout());
         checkDictIsSelected();
         return this;
     }
@@ -569,7 +571,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить отображение фильтра 'Идентификатор' и элементов справочника")
     public NavigatorPage checkDisplayOfIdentifierFilterAndElementsOfDict() {
-        loadingIndicator.shouldNotBe(visible, ofSeconds(10));
+        loadingIndicator.shouldNotBe(visible, uiTimeout());
         identifierFilterOfReport.shouldBe(visible).shouldHave(text(String.valueOf(NavigatorPageCdp2.NAME_OF_PARAMETER)));
         checkTheReportDisplaysElementsAndAttributesOfTestDict();
         return this;
@@ -897,10 +899,10 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         modalWindowOfSelectedUser.shouldNotBe(visible);*/
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
-        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        searchInUsersListField.setValue(login);
         boolean isNewUserPresent = tableOfUsers.has(text(login));
         if(isNewUserPresent){
-            tableOfUsers.shouldHave(text(login),ofSeconds(10));
+            tableOfUsers.shouldHave(text(login),uiTimeout());
             $("div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
             modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
             deleteButtonInSelectedUserModalWindow.click();
@@ -922,7 +924,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage checkMatchingAttributeValuesInNewUserCard(String login) {
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
-        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        searchInUsersListField.setValue(login);
         tableOfUsers.shouldHave(text(login));
         $("div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
         modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
@@ -937,7 +939,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage checkTheAssignmentToNewUserOIVEmployeeRole(String login) {
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
-        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        searchInUsersListField.setValue(login);
         tableOfUsers.shouldHave(text(login));
         $("div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
         modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
@@ -950,7 +952,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage checkIfUserListedInRolesAndUsersSection(String login) {
         rolesAndUsersRegisterButton.click();
         titleAllRoles.shouldBe(visible);
-        searchInUsersListField.setValue(String.valueOf(NEW_USER_NAME));
+        searchInUsersListField.setValue(login);
         tableOfUsers.shouldHave(text(login));
         $("div[title='" + login.toLowerCase() + "']").shouldBe(visible);
         return this;
