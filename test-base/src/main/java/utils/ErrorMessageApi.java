@@ -60,6 +60,12 @@ public enum ErrorMessageApi {
             " token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize" +
             " instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 2]"),
+
+    JSON_PARSE_ERROR_BUILDING("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
+            " Cannot deserialize instance of `ru.reinform.cdp.addresses.model.BuildingDocument` out of START_ARRAY token;" +
+            " nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance" +
+            " of `ru.reinform.cdp.addresses.model.BuildingDocument` out of START_ARRAY token\n" +
+            " at [Source: (PushbackInputStream); line: 1, column: 1]"),
     JSON_PARSE_ERROR_REQUEST("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
             " Cannot deserialize instance of `java.util.ArrayList<java.lang.Object>` out of START_OBJECT token; nested exception" +
             " is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of" +
@@ -68,6 +74,9 @@ public enum ErrorMessageApi {
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
+
+    DOCUMENT_NOT_FOUND_BUILDING("Получение документа: ресурс не найден, " +
+            "Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден."),
     SEND_NOTIFICATION_OF_THE_RESULTS_OF_THE_REVIEW("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа:" +
             " ресурс не найден, Ошибка отправки уведомления о результатах рассмотрения заявки на предоставление прав доступа.," +
             " Ошибка получения документа Заявка на предоставление прав доступа., Документ не найден."),
@@ -131,6 +140,9 @@ public enum ErrorMessageApi {
     INVALID_TYPE_IN_DOCUMENT_STRING("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot construct instance of `generated.Address` (although at least one Creator exists): no String-argument constructor/factory method to deserialize from String value ('город Москва, внутригородская территория поселение Щаповское, квартал № 3, дом 159, строение 3'); nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot construct instance of `generated.Address` (although at least one Creator exists): no String-argument constructor/factory method to deserialize from String value ('город Москва, внутригородская территория поселение Щаповское, квартал № 3, дом 159, строение 3')"),
     INVALID_DOCUMET_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
             " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
+    DELETING_DOCUMENT_RESOURCE_NOT_FOUND_BUILDING("Удаление документа: ресурс не найден, Ошибка удаления" +
+            " документа Характеристики здания, строения, сооружения., Ошибка получения документа Характеристики здания," +
+            " строения, сооружения., Документ не найден."),
     IDEENTIFIERS_INVALID_REQUEST("Получение документов заданного типа по массиву идентификаторов: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     ERROR_UPDATING_DOCUMENT("Ошибка обновления документа Заявка на предоставление прав доступа."),
     ERROR_RECEIVING_DOCUMENT_ADDRESS("Получение документа: ресурс не найден, Ошибка получения документа Адрес., Документ не найден."),
@@ -154,6 +166,7 @@ public enum ErrorMessageApi {
     INCCORECT_SHORT_CODE_FOR_DOCUMENT_TYPE_RECEIVED("Получение количества документов заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     PAGE_BY_PAGE_RETRIEVAL_OF_DOCUMENTS_OF_GIVEN_TYPE("Постраничное получение документов заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     GRANT_ACCESS_RIGHTS_FOR_REQUEST_RESOURCE_NOT_FOUND("Предоставить права доступа по заявке: ресурс не найден, Ошибка исполнения заявки на предоставление прав., Ошибка получения документа Заявка на предоставление прав доступа., Документ не найден."),
+    CREATING_DOCUMENT_INTERNAL_SERVER_ERRORS("Создание документа: внутренняя ошибка сервера, Ошибка создания документа Характеристики здания, строения, сооружения."),
     SUBMIT_NOTIFICATION_OF_ACCESS_RIGHTS_GRANTED("Отправить уведомление о предоставлении прав доступа в соответствии с заявкой: ресурс не найден, Ошибка рассылки уведомлений о предоставлении прав доступа., Ошибка получения документа Заявка на предоставление прав доступа., Документ не найден."),
     REQUEST_METHOD_POST("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported"),
     ACCESS_DENIES_UPDATE("Обновление данных документа заданного типа через JSON Patch (частичное): отказ в доступе, " +
@@ -164,7 +177,7 @@ public enum ErrorMessageApi {
     REQUEST_METHOD_POST_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported"),
     RETRIEVING_DOCUMENTS_OF_GIVEN_TYPES("Получение документов заданного типа по массиву идентификаторов: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY("Получение документов заданного типа по массиву идентификаторов: ресурс не найден, Тип документа не поддерживается."),
-    DOCUMENT_NOT_FOUND_BUILDING("Получение документа по номеру БТИ: ресурс не найден, Ошибка получения документа БТИ по номеру., Документ не найден."),
+    DOCUMENT_NOT_FOUND_BUILDINGS("Получение документа по номеру БТИ: ресурс не найден, Ошибка получения документа БТИ по номеру., Документ не найден."),
     PAGE_BY_PAGE_DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY("Постраничное получение документов заданного типа: ресурс не найден, Тип документа не поддерживается."),
     ERROR_UPDATING_DOCUMENT_REQUEST("Ошибка обновления документа Заявка на предоставление прав доступа., " +
             "Ошибка переиндексации документов, " +
