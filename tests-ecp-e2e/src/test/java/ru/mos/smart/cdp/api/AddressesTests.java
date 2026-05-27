@@ -1242,5 +1242,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentsUsingBtiNumbersWithTheGetMethod(SC_NOT_FOUND);
         AddressesSteps.verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithTheGetMethod(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
     }
+
+    @Test
+    @AllureId("34254")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по назначениям с одним пустым полем \"uses\"")
+    @Description("Проверить, что получаем документы building с одним пустым полем \"uses\"")
+    void getBuildingDocumentsByPurposeWithOneEmptyUsesField() {
+        RolesList.RolesListItem[] document = AddressesSteps.getBuildingDocumentsByPurposeWithOneEmptyUsesField(SC_OK);
+        verifyThatWeReceiveBuildingDocumentsWithOneEmptyUsesField(document);
+    }
 }
 

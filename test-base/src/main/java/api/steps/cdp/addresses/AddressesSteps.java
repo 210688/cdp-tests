@@ -2178,6 +2178,27 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static RolesList.RolesListItem[] getBuildingDocumentsByPurposeWithOneEmptyUsesField(int httpStatusCode) {
+        return step("Получить документы building по назначениям с одним пустым полем \"uses\"", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_USES.getUrl());
+            String requestBody = "[]";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RolesList.RolesListItem[].class);
+        });
+    }
+    public static void verifyThatWeReceiveBuildingDocumentsWithOneEmptyUsesField(RolesList.RolesListItem[] document) {
+        step("Проверить, что получаем документы building с одним пустым полем \"uses\"", () -> {
+            assertThat(document).isEqualTo(new RolesList.RolesListItem[0]);
+        });
+    }
 }
 
 
