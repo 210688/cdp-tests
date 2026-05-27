@@ -1268,5 +1268,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getBuildingDocumentsByPurposeWithAnInvalidRequestBodyFormat(SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeReceiveBuildingDocumentsWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
     }
+
+    @Test
+    @AllureId("34256")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по назначениям с недостающими правами")
+    @Description("Проверить, что получаем документы building с недостающими правами")
+    void getBuildingDocumentsByPurposeWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentsByPurposeWithMissingRights(SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsWithMissingRights(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
 }
 
