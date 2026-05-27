@@ -1287,7 +1287,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ building по номеру БТИ с недостающими правами")
     void obtainBuildingDocumentByBtiNumberWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithMissingRights("1", SC_FORBIDDEN);
-        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithMissingRights(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithMissingRights(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
     }
 
     @Test
