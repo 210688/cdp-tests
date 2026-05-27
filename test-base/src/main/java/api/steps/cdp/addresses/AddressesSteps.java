@@ -198,7 +198,7 @@ public class AddressesSteps {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_BUILDING_ID.getUrl() + "/" + id)
+                    .patch(ADDRESSES_BUILDING_ID.getUrl() + id)
                     .then()
                     .extract()
                     .response();
@@ -221,7 +221,7 @@ public class AddressesSteps {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_REQUEST_YEAR"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_BUILDING_ID.getUrl() + "/" + id + "?reindex=true&skipUnchanged=false")
+                    .patch(ADDRESSES_BUILDING_ID.getUrl() + id + "?reindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
