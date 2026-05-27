@@ -1255,5 +1255,18 @@ public class AddressesTests {
         RolesList.RolesListItem[] document = AddressesSteps.getBuildingDocumentsByPurposeWithOneEmptyUsesField(SC_OK);
         verifyThatWeReceiveBuildingDocumentsWithOneEmptyUsesField(document);
     }
+
+    @Test
+    @AllureId("34255")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по назначениям c неверным форматом тела запроса")
+    @Description("Проверить, что получаем документы building c неверным форматом тела запроса")
+    void getBuildingDocumentsByPurposeWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentsByPurposeWithAnInvalidRequestBodyFormat(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
 }
 
