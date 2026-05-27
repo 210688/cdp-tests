@@ -2278,6 +2278,36 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static AddressesBuildingRoot createBuildingDocumentOfTheGivenTypeWithTheFalseFlag(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ building заданного типа c флагом false", () -> {
+            String url = String.format("%s/%s?flagReindex=false", ADDRESSES_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressesBuildingRoot.class);
+        });
+    }
+
+    public static AddressesBuildingRoot createBuildingDocumentOfTheGivenTypeWithTheEmptyFlag(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ building заданного типа c флагом --", () -> {
+            String url = String.format("%s/%s", ADDRESSES_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressesBuildingRoot.class);
+        });
+    }
 }
 
 

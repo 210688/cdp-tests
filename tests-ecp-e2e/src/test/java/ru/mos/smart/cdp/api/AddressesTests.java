@@ -469,7 +469,7 @@ public class AddressesTests {
                 "деревянные", "3");
         String eventId = actualDocumentSend.getId();
         AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_OK);
-        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingDelete(actualDocumentSend, "жилое строение",
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingDelete(documentDelete, "жилое строение",
                 "деревянные", "3");
         ErknmData errorMessage = AddressesSteps.deleteAgainDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING_TYPE.content);
@@ -1295,5 +1295,51 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getBuildingDocumentsByPurposeWithTheGetMethod(SC_NOT_FOUND);
         AddressesSteps.verifyThatWeReceiveBuildingDocumentsWithTheGetMethod(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
     }
+
+    @Test
+    @Comment(description = "На проде нельзя создавать документы для addresses")
+    @OnPreprodAndStageAndLcsOnly
+    @AllureId("34258")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ building заданного типа c флагом false")
+    @Description("Проверить, что создаётся документ building заданного типа c флагом false")
+    void createBuildingDocumentOfTheGivenTypeWithTheFalseFlag() {
+        AddressesBuildingRoot actualDocumentSend = AddressesSteps.createBuildingDocumentOfTheGivenTypeWithTheFalseFlag("BUILDING", SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingCreated(actualDocumentSend, "жилое строение",
+                "деревянные", "3");
+        String eventId = actualDocumentSend.getId();
+        AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingDelete(documentDelete, "жилое строение",
+                "деревянные", "3");
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING_TYPE.content);
+    }
+
+    @Test
+    @Comment(description = "На проде нельзя создавать документы для addresses")
+    @OnPreprodAndStageAndLcsOnly
+    @AllureId("34259")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ building заданного типа c флагом --")
+    @Description("Проверить, что создаётся документ building заданного типа c флагом --")
+    void createBuildingDocumentOfTheGivenTypeWithTheEmptyFlag() {
+        AddressesBuildingRoot actualDocumentSend = AddressesSteps.createBuildingDocumentOfTheGivenTypeWithTheEmptyFlag("BUILDING", SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingCreated(actualDocumentSend, "жилое строение",
+                "деревянные", "3");
+        String eventId = actualDocumentSend.getId();
+        AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingDelete(documentDelete, "жилое строение",
+                "деревянные", "3");
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING_TYPE.content);
+    }
+
+
 }
 
