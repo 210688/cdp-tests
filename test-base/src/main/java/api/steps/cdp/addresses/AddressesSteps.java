@@ -2252,6 +2252,32 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getBuildingDocumentsByPurposeWithTheGetMethod(int httpStatusCode) {
+        return step("Получить документы building по назначениям c методом get", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_USES.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_USES_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveBuildingDocumentsWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документы building по номерам БТИ c методом get" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

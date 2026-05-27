@@ -1282,5 +1282,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getBuildingDocumentsByPurposeWithMissingRights(SC_FORBIDDEN);
         AddressesSteps.verifyThatWeReceiveBuildingDocumentsWithMissingRights(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
     }
+
+    @Test
+    @AllureId("34257")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по назначениям c методом get")
+    @Description("Проверить, что получаем документы building c методом get")
+    void getBuildingDocumentsByPurposeWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentsByPurposeWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsWithTheGetMethod(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
+    }
 }
 
