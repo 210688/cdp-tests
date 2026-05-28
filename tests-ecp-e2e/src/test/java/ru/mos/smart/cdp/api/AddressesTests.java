@@ -1234,7 +1234,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ building по номеру БТИ с одним пустым полем \"unom\"")
     void obtainBuildingDocumentByBtiNumberWithOneEmptyFieldUnom() {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithOneEmptyFieldUnom("NULL", SC_NOT_FOUND);
-        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithOneEmptyFieldUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithOneEmptyFieldUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
     }
 
     @Test
