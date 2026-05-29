@@ -34,7 +34,7 @@ public class RegistrationTests {
     @Layer("api")
     @AllureId("32689")
     @Tags({@Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Регистрация пользователя в системе 'ЕЦП 2.0'")
+    @DisplayName("Зарегистрировать нового пользователя в системе 'ЕЦП 2.0'")
     @Description("Проверить, что пользователь успешно зарегистрирован в системе 'ЕЦП 2.0' ")
     public void shouldRegisterUser() {
 
@@ -57,7 +57,7 @@ public class RegistrationTests {
                     .password(password)
                     .build();
 
-            Response response = registryUser(request, 200);
+            Response response = registryNewUser(request, 200);
 
             checkSuccessfulRegistration(response, 200);
 

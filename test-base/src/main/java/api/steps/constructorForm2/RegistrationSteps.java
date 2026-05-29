@@ -15,8 +15,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class RegistrationSteps {
 
-    public static Response registryUser(UserRegistrationRequest userDto, int expectedStatus) {
-        return step("Регистрация пользователя в Конструктор Форм", () -> {
+    public static Response registryNewUser(UserRegistrationRequest userDto, int expectedStatus) {
+        return step("Зарегистрировать нового  пользователя в Конструктор Форм", () -> {
             String url = CREATE_USER.getUrl();
 
             Response response = givenAs()
@@ -31,7 +31,7 @@ public class RegistrationSteps {
     }
 
     public static Boolean deleteUser(String userId, int expectedStatus) {
-        return step("Удаление пользователя в Конструктор Форм", () -> {
+        return step("Удалить пользователя", () -> {
             String url = DELETE_USER.getUrlWithParams(userId);
             Response response = givenAs()
                     .delete(url)
@@ -109,7 +109,7 @@ public class RegistrationSteps {
                 .isTrue();
     }
 
-    @Step("Проверить успешное удаление пользователя")
+    @Step("Проверить, что пользователь успешно удален из системы")
     public static void checkSuccessfulDelete(Boolean result) {
         assertThat(result)
                 .as("Пользователь должен быть удален")
