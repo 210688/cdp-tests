@@ -1284,10 +1284,10 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить документ building по номеру БТИ с недостающими правами")
-    @Description("Проверить, что получаем документ building по номеру БТИ с недостающими правами")
+    @Description("Проверить, что не приходит документ building по номеру БТИ с недостающими правами")
     void obtainBuildingDocumentByBtiNumberWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithMissingRights("1", SC_FORBIDDEN);
-        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithMissingRights(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
+        AddressesSteps.checkThatTheBuildingDocumentIsNotArrivingWithMissingRightsUsingTheBtiNumber(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
     }
 
     @Test

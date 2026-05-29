@@ -2287,9 +2287,9 @@ public class AddressesSteps {
         });
     }
 
-    public static void verifyThatWeReceiveBuildingDocumentByBtiNumberWithMissingRights
+    public static void checkThatTheBuildingDocumentIsNotArrivingWithMissingRightsUsingTheBtiNumber
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документ building по номеру БТИ с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что не приходит документ building по номеру БТИ с недостающими правами" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
