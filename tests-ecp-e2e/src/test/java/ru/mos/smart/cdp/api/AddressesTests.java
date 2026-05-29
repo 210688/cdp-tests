@@ -1247,7 +1247,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ building по номеру БТИ с двумя \"unom\"")
     void obtainBuildingDocumentByBtiNumberWithTwoUnom() {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithTwoUnom("1", "1", SC_NOT_FOUND);
-        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithTwoUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithTwoUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
     }
 
     @Test

@@ -2201,9 +2201,9 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData obtainBuildingDocumentByBtiNumberWithTwoUnom(String unom, String s, int httpStatusCode) {
+    public static ErknmData obtainBuildingDocumentByBtiNumberWithTwoUnom(String unom, String unom2, int httpStatusCode) {
         return step("Получить документ building по номеру БТИ с двумя \"unom\"", () -> {
-            String url = String.format("%s/%s/", ADDRESSES_BUILDING_FETCH_BY_UNOM.getUrl(), unom + "," + unom);
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING_FETCH_BY_UNOM.getUrl(), unom + "," + unom2);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
