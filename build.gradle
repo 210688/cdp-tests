@@ -1,0 +1,50 @@
+plugins {
+    id 'io.qameta.allure' version '2.9.6' apply false
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'io.qameta.allure'
+
+    group 'ru.mos.smart'
+    version = '1.0'
+
+    repositories {
+        maven {
+            url "https://repo-mirror.mos.ru/repository/maven-central/"
+        }
+    }
+
+    allure {
+        version.set(libs.versions.allure.get())
+
+        adapter {
+            aspectjVersion.set("1.9.19")
+            autoconfigure.set(true)
+            aspectjWeaver.set(true)
+        }
+    }
+
+    compileJava {
+        options.encoding = 'UTF-8'
+    }
+
+    compileTestJava {
+        options.encoding = 'UTF-8'
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+
+        if (System.getProperty("environment") == null) {
+            System.setProperty("environment", "preprod")
+        }
+
+        systemProperties(System.getProperties())
+
+        testLogging {
+            events "started", "skipped", "passed", "failed", "standard_error", "standard_out"
+            exceptionFormat "short"
+        }
+    }
+}
