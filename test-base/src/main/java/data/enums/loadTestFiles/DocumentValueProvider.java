@@ -623,6 +623,7 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_characters/request.json");
         stageValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         stageValues.put("ADDRESSES_BUILDING_ID", "6e59d20c-89a9-4d86-98ef-05f432beb28d");
+        stageValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1226,6 +1227,7 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_characters/request.json");
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         preProdValues.put("ADDRESSES_BUILDING_ID", "05e93d7f-1f86-4d65-84f6-32a24b884c13");
+        preProdValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI_PKR");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1772,6 +1774,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
         prodValues.put("ADDRESSES_BUILDING_CREATE_REQUEST", "filesForTests/addresses/addresses_building_create/request.json");
         prodValues.put("ADDRESSES_BUILDING_ID", "92a40690-cf0d-40b7-bcc7-e42f43177c60");
+        prodValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI_PKR");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
