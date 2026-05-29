@@ -1,1 +1,8 @@
-{"dn":"ou=БСА Лужники,ou=Организация,ou=Пользователи,dc=cdp,dc=local","name":"БСА Лужники","description":"BSA_LUZHNIKI","orgINN":"123456789","orgOGRN":"123456789012","orgName":"БСА Лужники"}
+{
+        "dn": "ou=управа Академического района города Москвы,ou=Организация,ou=Пользователи,dc=cdp,dc=local",
+        "name": "управа Академического района города Москвы",
+        "description": "UPRAVA_AKADEMICHESKOGO_RAYONA_GORODA_MOSKVY",
+        "orgINN": "7727233265",
+        "orgOGRN": "1027727017526",
+        "orgName": "управа Академического района города Москвы"
+    }
