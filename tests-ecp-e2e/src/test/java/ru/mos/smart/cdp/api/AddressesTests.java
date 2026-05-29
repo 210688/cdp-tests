@@ -1302,5 +1302,58 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithThePostMethod("1", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34246")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по номерам БТИ с одним пустым полем \"unoms\"")
+    @Description("Проверить, что получаем документы building по номерам БТИ с одним пустым полем \"unoms\"")
+    void obtainBuildingDocumentsUsingBtiNumbersWithOneEmptyUnomsField() {
+        RolesList.RolesListItem[] document = AddressesSteps.obtainBuildingDocumentsUsingBtiNumbersWithOneEmptyUnomsField(SC_OK);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithOneEmptyUnomsField(document);
+    }
+
+    @Test
+    @AllureId("34247")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по номерам БТИ c неверным форматом тела запроса")
+    @Description("Проверить, что получаем документы building по номерам БТИ c неверным форматом тела запроса")
+    void obtainBuildingDocumentsUsingBtiNumbersWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentsUsingBtiNumbersWithAnInvalidRequestBodyFormat(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2694")
+    @AllureId("34248")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документы building по номерам БТИ с недостающими правами")
+    @Description("Проверить, что получаем документы building по номерам БТИ с недостающими правами")
+    void obtainBuildingDocumentsUsingBtiNumbersWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentsUsingBtiNumbersWithMissingRights(SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithMissingRights(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("34249")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по номерам БТИ c методом get")
+    @Description("Проверить, что получаем документы building по номерам БТИ c методом get")
+    void obtainBuildingDocumentsUsingBtiNumbersWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentsUsingBtiNumbersWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithTheGetMethod(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
+    }
 }
 
