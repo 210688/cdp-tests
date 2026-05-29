@@ -1,8 +1,8 @@
 {
-        "dn": "ou=Технологические аккаунты,dc=cdp,dc=local",
-        "name": "Технологические аккаунты",
-        "description": "TECH_ACCOUNTS",
-        "orgINN": null,
-        "orgOGRN": null,
-        "orgName": null
+        "dn": "ou=Московская административная дорожная инспекция,ou=Организация,ou=Пользователи,dc=cdp,dc=local",
+        "name": "Московская административная дорожная инспекция",
+        "description": "MOSKOVSKAYA_ADMINISTRATIVNAYA_DOROZHNAYA_INSPEKTSIYA",
+        "orgINN": "7707821043",
+        "orgOGRN": "5137746161790",
+        "orgName": "Московская административная дорожная инспекция"
     }
