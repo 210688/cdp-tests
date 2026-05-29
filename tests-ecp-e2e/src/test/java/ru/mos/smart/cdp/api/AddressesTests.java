@@ -1223,5 +1223,84 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getBuildingDocumentWithThePostMethod("40df6d67-44af-422a-8fde-84f5d7123886", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatWeReceiveBuildingDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34239")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ building по номеру БТИ с одним пустым полем \"unom\"")
+    @Description("Проверить, что получаем документ building по номеру БТИ с одним пустым полем \"unom\"")
+    void obtainBuildingDocumentByBtiNumberWithOneEmptyFieldUnom() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithOneEmptyFieldUnom("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithOneEmptyFieldUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+    }
+
+    @Test
+    @AllureId("34240")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ building по номеру БТИ с двумя \"unom\"")
+    @Description("Проверить, что получаем документ building по номеру БТИ с двумя \"unom\"")
+    void obtainBuildingDocumentByBtiNumberWithTwoUnom() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithTwoUnom("1", "1", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithTwoUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
+    }
+
+    @Test
+    @AllureId("34241")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ building по номеру БТИ из спецсимволов")
+    @Description("Проверить, что получаем документ building по номеру БТИ из спецсимволов")
+    void obtainBuildingDocumentByBtiNumberFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberFromSpecialCharacters("!", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberFromSpecialCharacters(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+    }
+
+    @Test
+    @AllureId("34242")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ building по номеру БТИ на неподдерживаемый \"unom\"")
+    @Description("Проверить, что получаем документ building по номеру БТИ на неподдерживаемый \"unom\"")
+    void obtainBuildingDocumentByBtiNumberToTheUnsupportedUnom() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberToTheUnsupportedUnom("1!", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberToTheUnsupportedUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2690")
+    @AllureId("34243")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документ building по номеру БТИ с недостающими правами")
+    @Description("Проверить, что не приходит документ building по номеру БТИ с недостающими правами")
+    void obtainBuildingDocumentByBtiNumberWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithMissingRights("1", SC_FORBIDDEN);
+        AddressesSteps.checkThatTheBuildingDocumentIsNotArrivingWithMissingRightsUsingTheBtiNumber(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
+    }
+
+    @Test
+    @AllureId("34244")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ building по номеру БТИ c методом post")
+    @Description("Проверить, что получаем документ building по номеру БТИ c методом post")
+    void obtainBuildingDocumentByBtiNumberWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithThePostMethod("1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
 }
 
