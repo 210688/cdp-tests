@@ -27,21 +27,33 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
             requiredListOfDocumentsOfGuField = $("textarea[placeholder='Укажите перечень документов']"),
             amountOfFeeChargedToTheApplicantOfGuField = $("textarea[placeholder='Укажите размер платы']"),
             otherRequirementsOfGuField = $("textarea[placeholder='Укажите иные требования']"),
+            codeOfGuField = $x("//h5[contains(text(), 'Код госуслуги')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
+            shortNameOfGuField = $x("//h5[contains(text(), 'Краткое наименование')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
+            shortNameForGenerateAppNumberOfGuField = $x("//h5[contains(text(), 'Краткое наименование для формирования номера заявления')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
+            additionalInformationFormOfGuField = $x("//h5[contains(text(), 'Форма дополнительных сведений')]" +
+                    "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
             selectorOfGu = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
             buttonOfSelectorOfGu = $("div.parameters__item"),
             searchFieldOfGu = $("input.selector-parameters__search"),
             guSelector = $("div.selector-parameters__body"),
             selectPreCreateGu = $("div[title='Автогосуслуга']"),
             addOrChangeButton = $(byText("Добавить/изменить")),
-            listOfGroundsForRefusalAcceptDocumentsOfGuField = $$("textarea[placeholder='Укажите перечень оснований']").first(),
-            listOfGroundsForSuspensionOfProvisionOrRefusalPublicServicesOfGuField = $$("textarea[placeholder='Укажите перечень оснований']").last(),
+            addNewElementInListOfGroundsForRefusalAcceptDocumentsOfGuField = $("button.btn-type-text"),
+            newElementInListOfGroundsForRefusalAcceptDocumentsOfGuField = $("div[title='Новый элемент']"),
+            editWindowOfNewElementInListOfGroundsForRefusalAcceptDocumentsOfGuField = $("bsc-ui-agcell-editor.cellEditorComponent textarea.ng-star-inserted"),
             circleApplicantsOfGuField = $("textarea[placeholder='Укажите круг заявителей']");
     static String valueOfbasisOfGuField;
-    static String valueOfresultProvision;
+    static String valueOfResultProvision;
     static String valueOfCircleOfApplicants;
     static String valueOfRequestProvisionApplicant;
     static String valueOfListOfGroundsForRefusalAcceptDocuments;
-    static String valueOfListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices;
+    static String valueOfShortNameForGenerateAppNumberOfGu;
+    static String valueOfAdditionalInformationFormOfGu;
+    static String valueOfCodeOfGuField;
+    static String valueOfShortNameOfGuField;
     static String valueOfAmountOfFeeChargedToTheApplicant;
     static String valueOfOtherRequirements;
     static String valueOfServiceProvisionPeriod;
@@ -82,8 +94,8 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
 
     @Step("Ввести в поле \"Результат предоставления государственной услуги\" тестовое значение")
     public FormAddingGuPage enterResultProvisionOfGuField() {
-        valueOfresultProvision = valuesOfGu.getResultProvision();
-        resultProvisionOfGuField.setValue(valueOfresultProvision);
+        valueOfResultProvision = valuesOfGu.getResultProvision();
+        resultProvisionOfGuField.setValue(valueOfResultProvision);
         return this;
     }
 
@@ -101,17 +113,40 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Ввести в поле \"Перечень оснований для отказа в приеме документов, необходимых для предоставления государственной услуги\" тестовое значение")
+    @Step("Добавить в поле \"Перечень оснований для отказа в приеме документов, необходимых для предоставления государственной услуги\" тестовую причину")
     public FormAddingGuPage enterListOfGroundsForRefusalAcceptDocuments() {
+        addNewElementInListOfGroundsForRefusalAcceptDocumentsOfGuField.click();
+        newElementInListOfGroundsForRefusalAcceptDocumentsOfGuField.shouldBe(visible).doubleClick();
         valueOfListOfGroundsForRefusalAcceptDocuments = valuesOfGu.getListOfGrounds();
-        listOfGroundsForRefusalAcceptDocumentsOfGuField.setValue(valueOfListOfGroundsForRefusalAcceptDocuments);
+        editWindowOfNewElementInListOfGroundsForRefusalAcceptDocumentsOfGuField.setValue(valueOfListOfGroundsForRefusalAcceptDocuments).pressEnter();
         return this;
     }
 
-    @Step("Ввести в поле \"Перечень оснований для приостановления предоставления государственной услуги или отказа в предоставлении государственной услуги\" тестовое значение")
-    public FormAddingGuPage enterListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices() {
-        valueOfListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices = valuesOfGu.getListOfGroundsForSuspension();
-        listOfGroundsForSuspensionOfProvisionOrRefusalPublicServicesOfGuField.setValue(valueOfListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices);
+    @Step("Ввести в поле \"Код госуслуги\" тестовое значение")
+    public FormAddingGuPage enterCodeOfGu() {
+        valueOfCodeOfGuField = valuesOfGu.getCodeOfGu();
+        codeOfGuField.setValue(valueOfCodeOfGuField);
+        return this;
+    }
+
+    @Step("Ввести в поле \"Краткое наименование\" тестовое значение")
+    public FormAddingGuPage enterShortNameOfGu() {
+        valueOfShortNameOfGuField = valuesOfGu.getShortNameOfGu();
+        shortNameOfGuField.setValue(valueOfShortNameOfGuField);
+        return this;
+    }
+
+    @Step("Ввести в поле \"Краткое наименование для формирования номера заявления\" тестовое значение")
+    public FormAddingGuPage enterShortNameForGenerateAppNumberOfGu() {
+        valueOfShortNameForGenerateAppNumberOfGu = valuesOfGu.getShortNameForGenerateAppNumberOfGu();
+        shortNameForGenerateAppNumberOfGuField.setValue(valueOfShortNameForGenerateAppNumberOfGu);
+        return this;
+    }
+
+    @Step("Ввести в поле \"Форма дополнительных сведений\" тестовое значение")
+    public FormAddingGuPage enterAdditionalInformationFormOfGu() {
+        valueOfAdditionalInformationFormOfGu = valuesOfGu.getAdditionalInformationFormOfGu();
+        additionalInformationFormOfGuField.setValue(valueOfAdditionalInformationFormOfGu);
         return this;
     }
 
@@ -152,6 +187,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку \"Добавить/изменить\" для создания госуслуги")
     public FormAddingGuPage clickAddingChangeGuButton() {
+        sleep(2000);
         addOrChangeButton.click();
         return this;
     }
@@ -166,11 +202,14 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
                 .enterRequestProvisionApplicant()
                 .enterServiceProvisionPeriod()
                 .enterRequiredListOfDocuments()
-                .enterListOfGroundsForRefusalAcceptDocuments()
-                .enterListOfGroundsForSuspensionOfProvisionOrRefusalPublicServices()
                 .enterAmountOfFeeChargedToTheApplicant()
                 .enterOtherRequirements()
                 .enterStatusOfGuField()
+                .enterCodeOfGu()
+                .enterShortNameOfGu()
+                .enterShortNameForGenerateAppNumberOfGu()
+                .enterAdditionalInformationFormOfGu()
+                .enterListOfGroundsForRefusalAcceptDocuments()
                 .clickAddingChangeGuButton();
         return this;
     }
