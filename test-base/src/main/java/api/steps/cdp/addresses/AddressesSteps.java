@@ -2175,6 +2175,7 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static ErknmData obtainBuildingDocumentByBtiNumberWithOneEmptyFieldUnom(String unom, int httpStatusCode) {
         return step("Получить документ building по номеру БТИ с одним пустым полем \"unom\"", () -> {
             String url = String.format("%s/%s/", ADDRESSES_BUILDING_FETCH_BY_UNOM.getUrl(), unom);
@@ -2200,9 +2201,9 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData obtainBuildingDocumentByBtiNumberWithTwoUnom(String unom, String s, int httpStatusCode) {
+    public static ErknmData obtainBuildingDocumentByBtiNumberWithTwoUnom(String unom, String unom2, int httpStatusCode) {
         return step("Получить документ building по номеру БТИ с двумя \"unom\"", () -> {
-            String url = String.format("%s/%s/", ADDRESSES_BUILDING_FETCH_BY_UNOM.getUrl(), unom + "," + unom);
+            String url = String.format("%s/%s/", ADDRESSES_BUILDING_FETCH_BY_UNOM.getUrl(), unom + "," + unom2);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -2286,9 +2287,9 @@ public class AddressesSteps {
         });
     }
 
-    public static void verifyThatWeReceiveBuildingDocumentByBtiNumberWithMissingRights
+    public static void checkThatTheBuildingDocumentIsNotArrivingWithMissingRightsUsingTheBtiNumber
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документ building по номеру БТИ с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что не приходит документ building по номеру БТИ с недостающими правами" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -2322,7 +2323,6 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
-
     public static RolesList.RolesListItem[] obtainBuildingDocumentsUsingBtiNumbersWithOneEmptyUnomsField(int httpStatusCode) {
         return step("Проверить, что получаем документы building по номерам БТИ с одним пустым полем \"unoms\"", () -> {
             String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_UNOM.getUrl());
