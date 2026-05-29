@@ -35,11 +35,6 @@ subprojects {
 
     tasks.withType(Test).configureEach {
         useJUnitPlatform()
-
-        if (System.getProperty("environment") == null) {
-            System.setProperty("environment", "preprod")
-        }
-
         systemProperties(System.getProperties())
 
         testLogging {
