@@ -1768,6 +1768,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_characters/request.json");
         prodValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         prodValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
+        prodValues.put("ADDRESSES_BUILDING_CREATE_REQUEST", "filesForTests/addresses/addresses_building_create/request.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

@@ -41,7 +41,7 @@ public class FileUploadDsl {
         return this;
     }
 
-    @Step("Загрузка файла в хранилище")
+    @Step("Загрузить файл в хранилище")
     public FileUploadResult execute() {
         return upload(
                 resolveUrl(),

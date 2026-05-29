@@ -1,12 +1,1 @@
-{
-  "id": "40df6d67-44af-422a-8fde-84f5d7123886",
-  "building": {
-    "documentId": "40df6d67-44af-422a-8fde-84f5d7123886",
-    "documentDate": "2023-11-20",
-    "unom": "5125607",
-    "use": "жилое строение",
-    "floor": 2,
-    "constructionYear": 40,
-    "isDeleted": false
-  }
-}
+{"id":"05e93d7f-1f86-4d65-84f6-32a24b884c13","building":{"documentId":"05e93d7f-1f86-4d65-84f6-32a24b884c13","documentDate":"2023-11-20","unom":"5239800","use":"нежилое","floor":1,"constructionYear":40,"isDeleted":false}}
