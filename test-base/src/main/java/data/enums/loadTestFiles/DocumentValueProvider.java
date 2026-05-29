@@ -548,7 +548,7 @@ public class DocumentValueProvider {
         stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/stage/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "4bf638ea-c0d6-40b8-ba08-e49728460aa9");
         stageValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 456.");
-        stageValues.put("VERSION_DATA", "5.0.12");
+        stageValues.put("VERSION_DATA", "5.0.15");
         stageValues.put("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST", "filesForTests/erknm/erknm_crud_create/request/request.json");
         stageValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         stageValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
