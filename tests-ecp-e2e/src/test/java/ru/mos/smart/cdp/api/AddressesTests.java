@@ -139,10 +139,10 @@ public class AddressesTests {
     @Description("Проверить, что обновляются данные документы value дата через building")
     void updateDocumentDataViaBuilding() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE"));
-        Response response = AddressesSteps.updateDocumentDataViaBuilding("05e93d7f-1f86-4d65-84f6-32a24b884c13", SC_OK);
+        Response response = AddressesSteps.updateDocumentDataViaBuilding(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
         checkThatTheseDocumentsAreUpdatedValueDateViaBuilding(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE_YEAR"));
-        Response responses = refreshDocumentDataViaBuildingAgain("05e93d7f-1f86-4d65-84f6-32a24b884c13", SC_OK);
+        Response responses = refreshDocumentDataViaBuildingAgain(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
         checkThatTheseConstructionYearDocumentsAreUpdatedViaBuilding(expectedResponses, responses);
     }
 
@@ -371,8 +371,8 @@ public class AddressesTests {
     @DisplayName("Получить документ building")
     @Description("Проверить, что получаем документ building")
     void getTheBuildingDocument() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_RESPONSE"));
-        Response response = AddressesSteps.getTheBuildingDocument("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE_YEAR"));
+        Response response = AddressesSteps.getTheBuildingDocument(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ building", expectedResponse, response);
 
     }
@@ -1234,7 +1234,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ building по номеру БТИ с одним пустым полем \"unom\"")
     void obtainBuildingDocumentByBtiNumberWithOneEmptyFieldUnom() {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithOneEmptyFieldUnom("NULL", SC_NOT_FOUND);
-        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithOneEmptyFieldUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithOneEmptyFieldUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
     }
 
     @Test
@@ -1260,7 +1260,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ building по номеру БТИ из спецсимволов")
     void obtainBuildingDocumentByBtiNumberFromSpecialCharacters() {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberFromSpecialCharacters("!", SC_NOT_FOUND);
-        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberFromSpecialCharacters(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberFromSpecialCharacters(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
     }
 
     @Test

@@ -198,7 +198,7 @@ public class AddressesSteps {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_BUILDING_ID.getUrl() + "/" + id)
+                    .patch(ADDRESSES_BUILDING_ID.getUrl() + id)
                     .then()
                     .extract()
                     .response();
@@ -221,7 +221,7 @@ public class AddressesSteps {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_REQUEST_YEAR"));
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .patch(ADDRESSES_BUILDING_ID.getUrl() + "/" + id + "?reindex=true&skipUnchanged=false")
+                    .patch(ADDRESSES_BUILDING_ID.getUrl() + id + "?reindex=true&skipUnchanged=false")
                     .then()
                     .extract()
                     .response();
@@ -1044,7 +1044,7 @@ public class AddressesSteps {
 
     public static void verifyThatDocumentIsCreatedWithOneEmptyDocumentField(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что создаётся документ с одним пустым полем \"document\"" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1052,6 +1052,7 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static void verifyThatTheDocumentDataIsUpdatedWithAllEmptyFields(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что обновляются данные документа со всеми пустыми полями" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());

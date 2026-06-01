@@ -333,7 +333,7 @@ public class UserPage {
 
     @Step("Ввести в поле пароль русские и латинские буквы")
     public UserPage enterRussianAndLatinLettersInThePasswordField() {
-        lettersInThePasswordField.setValue("QwertyЦуке1");
+        lettersInThePasswordField.setValue("QwertyЦуке1").shouldBe(visible, longTimeout());
         return this;
     }
 

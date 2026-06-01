@@ -99,7 +99,6 @@ public class ConstructorFormSteps {
 
                 Response response = givenAs()
                         .body(filledJson)
-                        .log().body()
                         .put(formModelUrl)
                         .then()
                         .extract()
