@@ -2423,6 +2423,136 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static RolesList.RolesListItem[] getBuildingDocumentsByPurposeWithOneEmptyUsesField(int httpStatusCode) {
+        return step("Получить документы building по назначениям с одним пустым полем \"uses\"", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_USES.getUrl());
+            String requestBody = "[]";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RolesList.RolesListItem[].class);
+        });
+    }
+    public static void verifyThatWeReceiveBuildingDocumentsWithOneEmptyUsesField(RolesList.RolesListItem[] document) {
+        step("Проверить, что получаем документы building с одним пустым полем \"uses\"", () -> {
+            assertThat(document).isEqualTo(new RolesList.RolesListItem[0]);
+        });
+    }
+
+    public static ErknmData getBuildingDocumentsByPurposeWithAnInvalidRequestBodyFormat(int httpStatusCode) {
+        return step("Получить документы building по назначениям c неверным форматом тела запроса", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_USES.getUrl());
+            String requestBody = "{}";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveBuildingDocumentsWithAnInvalidRequestBodyFormat
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документы building c неверным форматом тела запроса" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getBuildingDocumentsByPurposeWithMissingRights(int httpStatusCode) {
+        return step("Получить документы building по назначениям с недостающими правами", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_USES.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_USES_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveBuildingDocumentsWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документы building с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getBuildingDocumentsByPurposeWithTheGetMethod(int httpStatusCode) {
+        return step("Получить документы building по назначениям c методом get", () -> {
+            String url = String.format("%s/", ADDRESSES_BUILDING_FIND_BY_USES.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_FIND_BY_USES_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveBuildingDocumentsWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документы building по номерам БТИ c методом get" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static AddressesBuildingRoot createBuildingDocumentOfTheGivenTypeWithTheFalseFlag(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ building заданного типа c флагом false", () -> {
+            String url = String.format("%s/%s?flagReindex=false", ADDRESSES_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressesBuildingRoot.class);
+        });
+    }
+
+    public static AddressesBuildingRoot createBuildingDocumentOfTheGivenTypeWithTheEmptyFlag(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Создать документ building заданного типа c флагом --", () -> {
+            String url = String.format("%s/%s", ADDRESSES_CRUD_CREATE.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(AddressesBuildingRoot.class);
+        });
+    }
 }
 
 

@@ -541,7 +541,6 @@ public class CatalogSteps {
                     .body(requestBody)
                     .post(CATALOGS_CRUD_FIND.getUrl() + anyDocumentTypeCode)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
