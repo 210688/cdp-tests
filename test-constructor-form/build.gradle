@@ -13,7 +13,8 @@ dependencies {
 
     testImplementation libs.owner
     testImplementation libs.assertj
-    testImplementation libs.javafaker
+    //testImplementation libs.javafaker
+    testImplementation libs.datafaker
     testImplementation libs.jsoup
     testImplementation libs.awaitility
     testImplementation libs.ashot
@@ -24,14 +25,14 @@ dependencies {
     implementation project(":test-base")
 }
 
-tasks.withType(Test).configureEach {
+/*tasks.withType(Test).configureEach {
     if (System.getProperty("environment") == null) {
         System.setProperty("environment", "preprodCdpV2")
         //System.setProperty("environment", "prodCdpV2")
     }
 
     systemProperties(System.getProperties())
-}
+}*/
 
 def testTags = [
         'prodCdpV2',

@@ -55,7 +55,8 @@ dependencies {
 
     implementation libs.owner
     implementation libs.assertj
-    implementation libs.javafaker
+    //implementation libs.javafaker
+    implementation libs.datafaker
     implementation libs.jsoup
     implementation libs.awaitility
     implementation libs.pdfbox

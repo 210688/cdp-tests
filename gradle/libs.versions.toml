@@ -9,7 +9,8 @@ owner = "1.0.12"
 assertj = "3.27.7"
 logback = "1.4.14"
 slf4j = "2.0.5"
-javafaker = "1.0.2"
+#javafaker = "1.0.2"
+datafaker = "2.5.4"
 lombok = "1.18.30"
 awaitility = "4.2.0"
 vault = "5.1.0"
@@ -44,7 +45,8 @@ allure-selenide = { module = "io.qameta.allure:allure-selenide", version.ref = "
 # Utils
 owner = { module = "org.aeonbits.owner:owner", version.ref = "owner" }
 assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }
-javafaker = { module = "com.github.javafaker:javafaker", version.ref = "javafaker" }
+#javafaker = { module = "com.github.javafaker:javafaker", version.ref = "javafaker" }
+datafaker = { module = "net.datafaker:datafaker", version.ref = "datafaker" }
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 awaitility = { module = "org.awaitility:awaitility", version.ref = "awaitility" }
 vault = { module = "com.bettercloud:vault-java-driver", version.ref = "vault" }

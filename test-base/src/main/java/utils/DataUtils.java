@@ -1,7 +1,6 @@
 package utils;
 
-import com.github.javafaker.Faker;
-
+import net.datafaker.Faker;
 import javax.annotation.Nonnull;
 import java.util.HashMap;
 import java.util.Locale;
@@ -25,7 +24,7 @@ public class DataUtils {
     // ---------- Username ----------
     @Nonnull
     public static String generateRandomUsername(Locale locale) {
-        return faker(locale).name().username();
+        return faker(locale).credentials().username();
     }
 
     @Nonnull
@@ -61,9 +60,11 @@ public class DataUtils {
     // ---------- Email ----------
     @Nonnull
     public static String generateRandomEmailAddress(Locale locale, String domain) {
-        String safeDomain = (domain == null || domain.isBlank()) ? "krlb.ru" : domain.trim();
-        String userName = faker(locale).name().username().replaceAll("\\W+", "");
-        return userName + "@" + safeDomain;
+        String safeDomain = (domain == null || domain.isBlank())
+                ? "krlb.ru"
+                : domain.trim();
+
+        return faker(locale).internet().emailAddress(safeDomain);
     }
 
     @Nonnull

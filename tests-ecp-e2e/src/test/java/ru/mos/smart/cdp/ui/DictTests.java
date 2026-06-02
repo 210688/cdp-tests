@@ -1,7 +1,7 @@
 package ru.mos.smart.cdp.ui;
 
 import com.codeborne.selenide.FileDownloadMode;
-import com.github.javafaker.Faker;
+import net.datafaker.Faker;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import models.cdp.dicts.DictionaryData;

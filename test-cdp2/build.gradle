@@ -16,7 +16,8 @@ dependencies {
 
     testImplementation libs.owner
     testImplementation libs.assertj
-    testImplementation libs.javafaker
+    //testImplementation libs.javafaker
+    testImplementation libs.datafaker
     testImplementation libs.jsoup
     testImplementation libs.awaitility
     testImplementation libs.ashot

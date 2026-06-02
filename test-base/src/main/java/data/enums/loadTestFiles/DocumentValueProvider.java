@@ -142,9 +142,9 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT", "filesForTests/addresses/update_id/request_by_default/request.json");
         stageValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/stage/response.json");
         stageValues.put("ADDRESSES_BUILDING_ID_REQUEST", "filesForTests/addresses/building_id/request.json");
-        stageValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/response.json");
+        stageValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/stage/response.json");
         stageValues.put("ADDRESSES_BUILDING_ID_REQUEST_YEAR", "filesForTests/addresses/building_id/request_year/request.json");
-        stageValues.put("ADDRESSES_BUILDING_ID_RESPONSE_YEAR", "filesForTests/addresses/building_id/response_year/response.json");
+        stageValues.put("ADDRESSES_BUILDING_ID_RESPONSE_YEAR", "filesForTests/addresses/building_id/response_year/stage/response.json");
         stageValues.put("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT", "filesForTests/addresses/request_wkt/request.json");
         stageValues.put("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKT", "filesForTests/addresses/request_wkt/response/response.json");
         stageValues.put("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKID", "filesForTests/addresses/request_wkid/request.json");
@@ -622,6 +622,7 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_ERROR_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_error/request.json");
         stageValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_characters/request.json");
         stageValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
+        stageValues.put("ADDRESSES_BUILDING_ID", "6e59d20c-89a9-4d86-98ef-05f432beb28d");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -748,9 +749,9 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT", "filesForTests/addresses/update_id/request_by_default/request.json");
         preProdValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/preprod/response.json");
         preProdValues.put("ADDRESSES_BUILDING_ID_REQUEST", "filesForTests/addresses/building_id/request.json");
-        preProdValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/response.json");
+        preProdValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/preprod/response.json");
         preProdValues.put("ADDRESSES_BUILDING_ID_REQUEST_YEAR", "filesForTests/addresses/building_id/request_year/request.json");
-        preProdValues.put("ADDRESSES_BUILDING_ID_RESPONSE_YEAR", "filesForTests/addresses/building_id/response_year/response.json");
+        preProdValues.put("ADDRESSES_BUILDING_ID_RESPONSE_YEAR", "filesForTests/addresses/building_id/response_year/preprod/response.json");
         preProdValues.put("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT", "filesForTests/addresses/request_wkt/request.json");
         preProdValues.put("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKT", "filesForTests/addresses/request_wkt/response/response.json");
         preProdValues.put("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKID", "filesForTests/addresses/request_wkid/request.json");
@@ -1224,6 +1225,7 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_ERROR_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_error/request.json");
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_characters/request.json");
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
+        preProdValues.put("ADDRESSES_BUILDING_ID", "05e93d7f-1f86-4d65-84f6-32a24b884c13");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1311,9 +1313,9 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT", "filesForTests/addresses/update_id/request_by_default/request.json");
         prodValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/prod/response.json");
         prodValues.put("ADDRESSES_BUILDING_ID_REQUEST", "filesForTests/addresses/building_id/request.json");
-        prodValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/response.json");
+        prodValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/prod/response.json");
         prodValues.put("ADDRESSES_BUILDING_ID_REQUEST_YEAR", "filesForTests/addresses/building_id/request_year/request.json");
-        prodValues.put("ADDRESSES_BUILDING_ID_RESPONSE_YEAR", "filesForTests/addresses/building_id/response_year/response.json");
+        prodValues.put("ADDRESSES_BUILDING_ID_RESPONSE_YEAR", "filesForTests/addresses/building_id/response_year/prod/response.json");
         prodValues.put("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT", "filesForTests/addresses/request_wkt/request.json");
         prodValues.put("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKT", "filesForTests/addresses/request_wkt/response/response.json");
         prodValues.put("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKID", "filesForTests/addresses/request_wkid/request.json");
@@ -1769,6 +1771,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         prodValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
         prodValues.put("ADDRESSES_BUILDING_CREATE_REQUEST", "filesForTests/addresses/addresses_building_create/request.json");
+        prodValues.put("ADDRESSES_BUILDING_ID", "92a40690-cf0d-40b7-bcc7-e42f43177c60");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
