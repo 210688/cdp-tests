@@ -28,17 +28,12 @@ dependencies {
 }
 
 tasks.withType(Test).configureEach {
-    if (System.getProperty("environment") == null) {
-        System.setProperty("environment", "stage")
-        //System.setProperty("environment", "preprod")
-        //System.setProperty("environment", "prod")
+    def env = System.getProperty("environment") ?: "stage" //preprod, prod
 
-    }
-
+    systemProperty "environment", env
     systemProperties(System.getProperties())
 }
 
-// Запуск только stage, исключая flaky
 tasks.register('stageExcludeFlaky', Test) {
     group = "regress"
     description = "Запуск тестов с тегом stage, исключая тесты с тегом flaky"
@@ -49,7 +44,6 @@ tasks.register('stageExcludeFlaky', Test) {
     }
 }
 
-// Запуск только preprod, исключая flaky
 tasks.register('preprodExcludeFlaky', Test) {
     group = "regress"
     description = "Запуск тестов с тегом preprod, исключая тесты с тегом flaky"
@@ -60,7 +54,6 @@ tasks.register('preprodExcludeFlaky', Test) {
     }
 }
 
-// Запуск только prod, исключая flaky
 tasks.register('prodExcludeFlaky', Test) {
     group = "regressions"
     description = "Запуск тестов с тегом prod, исключая тесты с тегом flaky"
