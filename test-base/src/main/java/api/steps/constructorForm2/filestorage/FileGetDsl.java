@@ -29,7 +29,7 @@ public class FileGetDsl {
         return this;
     }
 
-    @Step("Получение файла")
+    @Step("Получить файл")
     public void execute() {
         givenAs()
                 .when()
@@ -40,7 +40,7 @@ public class FileGetDsl {
                 .response();
     }
 
-    @Step("Получение файла в формате base64")
+    @Step("Получить файл в формате base64")
     public String executeBase64() {
         return givenAs()
                 .when()

@@ -24,6 +24,7 @@ public class FileStorageSettingsDsl {
                 .when()
                 .get(GET_DEFAULT_STORAGE_TYPE.getUrl())
                 .then()
+                .log().all()
                 .statusCode(expectedStatus)
                 .extract()
                 .asString();

@@ -1,7 +1,7 @@
 package api.steps.constructorForm2.filestorage;
 
+import data.enums.constructorForm2.StorageType;
 import io.qameta.allure.Step;
-import org.assertj.core.api.Assertions;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -47,11 +47,10 @@ public class FileStorageAssertions {
                 .isNotBlank();
     }
 
-    @Step("Проверить default storage type")
-    public static void assertDefaultStorageType(String storageType) {
-
-        assertThat(storageType)
-                .as("Default storage type не должен быть пустым")
-                .isNotBlank();
+    @Step("Проверить storage type")
+    public static void assertStorageType(String actualStorageType, StorageType expectedStorageType) {
+        assertThat(actualStorageType)
+                .as("Некорректный storage type")
+                .isEqualTo(expectedStorageType.value());
     }
 }

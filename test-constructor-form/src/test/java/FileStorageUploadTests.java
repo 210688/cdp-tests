@@ -589,6 +589,6 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
-        assertDefaultStorageType(storageType);
+        assertStorageType(storageType, StorageType.S3);
     }
 }

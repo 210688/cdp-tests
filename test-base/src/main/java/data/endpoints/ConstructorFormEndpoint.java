@@ -604,7 +604,7 @@ public enum ConstructorFormEndpoint {
                     PREPRODCDPV2, "filestorage/api/File/GetDefaultStorageType",
                     PRODCDPV2, "filestorage/api/File/GetDefaultStorageType"
             ),
-            "Получение файла."
+            "Получение файла из хранилища по умолчанию."
     );
 
     private final Map<Environment, String> urlsByEnv;
