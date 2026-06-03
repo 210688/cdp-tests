@@ -353,8 +353,8 @@ public enum ConstructorFormEndpoint {
                     STAGE, "app/cdpmain/navigator/#/home",
                     PREPROD, "app/cdpmain/navigator/#/home",
                     PROD, "app/cdpmain/navigator/#/home",
-                    PREPRODCDPV2, "subjects/api/Subjects/GetUsers",
-                    PRODCDPV2, "subjects/api/Subjects/GetUsers"
+                    PREPRODCDPV2, "subjects/api/Users/GetUsers",
+                    PRODCDPV2, "subjects/api/Users/GetUsers"
             )),
 
     GET_USERS_FOR_ROLE
@@ -510,7 +510,6 @@ public enum ConstructorFormEndpoint {
                     PREPRODCDPV2, "subjects/api/Users/GetUserById?userId=%s",
                     PRODCDPV2, "subjects/api/Users/GetUserById?userId=%s"
             )),
-
 
     DELETE_ROLES_FROM_USER
             (Map.of(

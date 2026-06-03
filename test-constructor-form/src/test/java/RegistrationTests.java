@@ -1,3 +1,4 @@
+import base.BaseRegistrationTest;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
@@ -9,13 +10,14 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
-import static api.steps.constructorForm2.RegistrationSteps.*;
+import static api.steps.constructorForm2.RegistrationSteps.checkSuccessfulRegistration;
+import static api.steps.constructorForm2.RegistrationSteps.registryNewUser;
 import static api.steps.constructorForm2.UserSteps.getUserByUserName;
 import static utils.DataUtils.*;
 import static utils.PasswordUtils.generateValidPassword;
 
 @ServiceUser
-public class RegistrationTests {
+public class RegistrationTests extends BaseRegistrationTest {
 
     private final String userName = generateRandomUsernameEn();
     private final String displayName = generateRandomUsername(LOCALE_RU);
@@ -24,7 +26,6 @@ public class RegistrationTests {
     private final String phoneNumber = generateRuPhoneNumber();
     private final String password = generateValidPassword();
     private final String email = generateRandomEmailAddressEn();
-
 
     @Test
     @Epic("SMART")
@@ -38,42 +39,29 @@ public class RegistrationTests {
     @Description("Проверить, что пользователь успешно зарегистрирован в системе 'ЕЦП 2.0' ")
     public void shouldRegisterUser() {
 
-        String userId = null;
+        UserDto user = UserDto.builder()
+                .discriminator("UserDto")
+                .userName(userName)
+                .email(email)
+                .firstName(firstName)
+                .lastName(lastName)
+                .phoneNumber(phoneNumber)
+                .isEnabled(true)
+                .build();
 
-        try {
+        UserRegistrationRequest request = UserRegistrationRequest.builder()
+                .user(user)
+                .password(password)
+                .build();
 
-            UserDto user = UserDto.builder()
-                    .discriminator("UserDto")
-                    .userName(userName)
-                    .email(email)
-                    .firstName(firstName)
-                    .lastName(lastName)
-                    .phoneNumber(phoneNumber)
-                    .isEnabled(true)
-                    .build();
+        Response response = registryNewUser(request, 200);
 
-            UserRegistrationRequest request = UserRegistrationRequest.builder()
-                    .user(user)
-                    .password(password)
-                    .build();
+        checkSuccessfulRegistration(response, 200);
 
-            Response response = registryNewUser(request, 200);
+        UserDto actualUser = getUserByUserName(userName, 200);
 
-            checkSuccessfulRegistration(response, 200);
+        checkSuccessfulRegistration(actualUser, user);
 
-            UserDto actualUser = getUserByUserName(userName, 200);
-
-            checkSuccessfulRegistration(actualUser, user);
-
-            userId = actualUser.getId();
-
-        } finally {
-
-            if (userId != null) {
-                Boolean deleted = deleteUser(userId, 200);
-                checkSuccessfulDelete(deleted);
-
-            }
-        }
+        userId = actualUser.getId();
     }
 }
