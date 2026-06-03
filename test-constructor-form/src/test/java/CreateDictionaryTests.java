@@ -175,7 +175,7 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     }
 
     @Test
-    @Story("Изменения отчётаа")
+    @Story("Изменения отчёта")
     @Component("Строки")
     @Action("Переместить строку")
     @Modules("Переместить строку")
