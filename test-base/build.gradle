@@ -51,11 +51,11 @@ dependencies {
 
     implementation libs.selenide.selenoid
 
+    implementation platform(libs.jackson.bom)
     implementation libs.jackson.dataformat.xml
 
     implementation libs.owner
     implementation libs.assertj
-    //implementation libs.javafaker
     implementation libs.datafaker
     implementation libs.jsoup
     implementation libs.awaitility

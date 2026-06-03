@@ -15,7 +15,6 @@ dependencies {
 
     testImplementation libs.owner
     testImplementation libs.assertj
-    //testImplementation libs.javafaker
     testImplementation libs.datafaker
     testImplementation libs.jsoup
     testImplementation libs.awaitility
@@ -28,13 +27,9 @@ dependencies {
 }
 
 tasks.withType(Test).configureEach {
-    if (System.getProperty("environment") == null) {
-        System.setProperty("environment", "stage")
-        //System.setProperty("environment", "preprod")
-        //System.setProperty("environment", "prod")
+    def env = System.getProperty("environment") ?: "stage" //preprod, prod
 
-    }
-
+    systemProperty "environment", env
     systemProperties(System.getProperties())
 }
 
