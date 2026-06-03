@@ -33,7 +33,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
             shortNameForGenerateAppNumberOfGuField = $x("//h5[contains(text(), 'Краткое наименование для формирования номера заявления')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
-            additionalInformationFormOfGuField = $x("//h5[contains(text(), 'Форма дополнительных сведений')]" +
+            additionalInformationFormOfGuField = $x("//h5[contains(text(), 'Код формы дополнительных сведений')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
             selectorOfGu = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
             buttonOfSelectorOfGu = $("div.parameters__item"),
