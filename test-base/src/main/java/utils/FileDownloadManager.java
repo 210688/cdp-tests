@@ -56,7 +56,6 @@ public class FileDownloadManager {
 
     private final Path downloadDir;
     private final String defaultFileName;
-    private final SoftAssertions softly = new SoftAssertions();
 
     public FileDownloadManager(Path downloadDir) {
         this(downloadDir, null);
@@ -77,12 +76,14 @@ public class FileDownloadManager {
 
     @Step("Скачать и проверить файл")
     public Path downloadAndValidate(Response response, String expectedExtension) {
-        validateDownloadResponse(response, expectedExtension);
+        SoftAssertions softly = new SoftAssertions();
+
+        validateDownloadResponse(response, expectedExtension, softly);
 
         String fileName = resolveFileName(response);
         Path downloadedFile = saveFile(response, fileName);
 
-        validateDownloadedFile(downloadedFile, expectedExtension);
+        validateDownloadedFile(downloadedFile, expectedExtension, softly);
 
         softly.assertAll();
 
@@ -95,7 +96,11 @@ public class FileDownloadManager {
     }
 
     @Step("Проверить HTTP-ответ скачивания файла")
-    private void validateDownloadResponse(Response response, String expectedExtension) {
+    private void validateDownloadResponse(
+            Response response,
+            String expectedExtension,
+            SoftAssertions softly
+    ) {
         response.then()
                 .statusCode(200)
                 .header("Content-Disposition", containsString("attachment"));
@@ -112,7 +117,7 @@ public class FileDownloadManager {
                         rawContentType, ALLOWED_CONTENT_TYPES)
                 .isIn(ALLOWED_CONTENT_TYPES);
 
-        validateContentLength(response.header("Content-Length"));
+        validateContentLength(response.header("Content-Length"), softly);
 
         String fileName = resolveFileName(response);
 
@@ -128,7 +133,7 @@ public class FileDownloadManager {
         }
     }
 
-    private void validateContentLength(String contentLength) {
+    private void validateContentLength(String contentLength, SoftAssertions softly) {
         if (isBlank(contentLength)) {
             return;
         }
@@ -171,8 +176,12 @@ public class FileDownloadManager {
     }
 
     @Step("Проверить сохранённый файл")
-    private void validateDownloadedFile(Path filePath, String expectedExtension) {
-        assertFileExistsAndReadable(filePath);
+    private void validateDownloadedFile(
+            Path filePath,
+            String expectedExtension,
+            SoftAssertions softly
+    ) {
+        assertFileExistsAndReadable(filePath, softly);
 
         if (!isBlank(expectedExtension)) {
             softly.assertThat(filePath.getFileName().toString())
@@ -184,28 +193,28 @@ public class FileDownloadManager {
                 .as("Файл не должен быть пустым")
                 .isGreaterThan(0);
 
-        checkFileByType(filePath);
+        checkFileByType(filePath, softly);
     }
 
-    private void checkFileByType(Path filePath) {
+    private void checkFileByType(Path filePath, SoftAssertions softly) {
         String fileName = filePath.getFileName().toString().toLowerCase();
 
         if (fileName.endsWith(".pdf")) {
-            checkPdfFile(filePath);
+            checkPdfFile(filePath, softly);
         } else if (fileName.endsWith(".csv")) {
-            checkCsvFile(filePath);
+            checkCsvFile(filePath, softly);
         } else if (fileName.endsWith(".zip")) {
-            checkZipFile(filePath);
+            checkZipFile(filePath, softly);
         } else if (fileName.endsWith(".jpg")
                 || fileName.endsWith(".jpeg")
                 || fileName.endsWith(".png")) {
-            checkImageFile(filePath);
+            checkImageFile(filePath, softly);
         } else if (fileName.endsWith(".txt")) {
-            checkTextFile(filePath);
+            checkTextFile(filePath, softly);
         }
     }
 
-    private void checkPdfFile(Path filePath) {
+    private void checkPdfFile(Path filePath, SoftAssertions softly) {
         try (InputStream inputStream = Files.newInputStream(filePath)) {
             byte[] header = inputStream.readNBytes(4);
 
@@ -217,7 +226,7 @@ public class FileDownloadManager {
         }
     }
 
-    private void checkCsvFile(Path filePath) {
+    private void checkCsvFile(Path filePath, SoftAssertions softly) {
         try {
             List<String> lines = Files.readAllLines(filePath);
 
@@ -233,15 +242,15 @@ public class FileDownloadManager {
         }
     }
 
-    private void checkZipFile(Path filePath) {
-        assertMinSize(filePath, MIN_ZIP_SIZE_BYTES, "ZIP файл слишком мал, чтобы быть валидным");
+    private void checkZipFile(Path filePath, SoftAssertions softly) {
+        assertMinSize(filePath, MIN_ZIP_SIZE_BYTES, "ZIP файл слишком мал, чтобы быть валидным", softly);
     }
 
-    private void checkImageFile(Path filePath) {
-        assertMinSize(filePath, MIN_IMAGE_SIZE_BYTES, "Изображение слишком маленькое");
+    private void checkImageFile(Path filePath, SoftAssertions softly) {
+        assertMinSize(filePath, MIN_IMAGE_SIZE_BYTES, "Изображение слишком маленькое", softly);
     }
 
-    private void checkTextFile(Path filePath) {
+    private void checkTextFile(Path filePath, SoftAssertions softly) {
         try {
             String content = Files.readString(filePath);
 
@@ -253,7 +262,12 @@ public class FileDownloadManager {
         }
     }
 
-    private void assertMinSize(Path filePath, long minSize, String message) {
+    private void assertMinSize(
+            Path filePath,
+            long minSize,
+            String message,
+            SoftAssertions softly
+    ) {
         softly.assertThat(getFileSize(filePath))
                 .as(message)
                 .isGreaterThan(minSize);
@@ -314,7 +328,7 @@ public class FileDownloadManager {
         }
     }
 
-    private void assertFileExistsAndReadable(Path filePath) {
+    private void assertFileExistsAndReadable(Path filePath, SoftAssertions softly) {
         softly.assertThat(Files.exists(filePath))
                 .as("Файл не найден: " + filePath.toAbsolutePath())
                 .isTrue();

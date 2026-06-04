@@ -35,7 +35,6 @@ subprojects {
 
     tasks.withType(Test).configureEach {
         useJUnitPlatform()
-        systemProperties(System.getProperties())
 
         testLogging {
             events "started", "skipped", "passed", "failed", "standard_error", "standard_out"

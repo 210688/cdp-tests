@@ -1,39 +1,3 @@
-/*import groovy.json.JsonSlurper
-
-def readEnvironment() {
-    def configFile = file("${rootDir}/test-base/src/main/resources/config/environment.json")
-
-    if (!configFile.exists()) {
-        throw new GradleException("Файл environment.json не найден: ${configFile}")
-    }
-
-    def json = new JsonSlurper().parseText(configFile.text) as Map
-
-    def available = (json["available"] ?: []) as List
-    if (available.isEmpty()) {
-        throw new GradleException("Список 'available' в environment.json пустой или отсутствует.")
-    }
-
-    def activeFromJson = (json["active"] ?: "stage").toString().trim()
-
-    def env = System.getProperty("environment") ?: activeFromJson
-
-    if (!available.contains(env)) {
-        throw new GradleException("Окружение '${env}' недопустимо! Доступные: ${available}")
-    }
-
-    return env
-}
-
-def env = readEnvironment()
-
-println "Используем environment: ${env}"
-
-System.setProperty("environment", env)
-
-tasks.withType(Test).configureEach {
-    systemProperty "environment", env
-}*/
 
 dependencies {
     implementation libs.logback
