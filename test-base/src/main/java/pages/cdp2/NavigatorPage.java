@@ -50,7 +50,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             headerOfReportTable = $("div.ag-header-container"),
             reportTable = $("div.ag-center-cols-clipper"),
             addedAttributeInColumn = $x("//span[text()='Тест']"),
-            constructorModalWindow = $("div.modal-content"),
+            constructorModalWindow = $("bsc-ui-modal-dialog-header.header label.flex-fill"),
             addNewAttributeString = $("div.dictionary-constructor__add"),
             nameOfAttribute = $("input[title='Новый атрибут 4']"),
             codeOfAttribute = $("input[title='CODE_4']"),
