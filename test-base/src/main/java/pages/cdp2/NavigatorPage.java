@@ -51,6 +51,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             reportTable = $("div.ag-center-cols-clipper"),
             addedAttributeInColumn = $x("//span[text()='Тест']"),
             constructorModalWindow = $("ngb-modal-window div.modal-content"),
+            constructorModalWindowInReport = $("div.modal-content"),
             addNewAttributeString = $("div.dictionary-constructor__add"),
             nameOfAttribute = $("input[title='Новый атрибут 4']"),
             codeOfAttribute = $("input[title='CODE_4']"),
@@ -449,7 +450,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Нажать на кнопку 'Конструктор' в созданном отчете")
     public NavigatorPage clickOnConstructorButtonInCreatedReport() {
         constructorButton.shouldBe(visible).click();
-        constructorModalWindow.shouldBe(visible).shouldHave(text(String.valueOf(REPORT_CONSTRUCTOR)));
+        constructorModalWindowInReport.shouldBe(visible).shouldHave(text(String.valueOf(REPORT_CONSTRUCTOR)));
         return this;
     }
 
