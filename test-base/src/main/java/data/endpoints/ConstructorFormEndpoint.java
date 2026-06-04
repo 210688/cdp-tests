@@ -593,7 +593,7 @@ public enum ConstructorFormEndpoint {
                     PREPRODCDPV2, "filestorage/api/File/%s",
                     PRODCDPV2, "filestorage/api/File/%s"
             ),
-            "Получение файла."
+            "Получение файла." //TODO посмотреть почему не обновилось
     ),
 
     GET_DEFAULT_STORAGE_TYPE(
