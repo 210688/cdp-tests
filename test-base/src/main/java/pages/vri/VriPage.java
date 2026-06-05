@@ -1,8 +1,8 @@
 package pages.vri;
 
 import com.codeborne.selenide.Selenide;
-import net.datafaker.Faker;;
 import io.qameta.allure.Step;
+import net.datafaker.Faker;
 
 import java.util.List;
 

@@ -6,7 +6,7 @@ public class FilterTests {
 /*    @Test
     @Epic("SMART")
     @Feature("LCS")
-    @Story("Изменения отчётаа")
+    @Story("Изменения отчёта")
     @AllureId("20815")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
