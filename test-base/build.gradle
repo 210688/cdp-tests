@@ -1,3 +1,4 @@
+
 dependencies {
     implementation libs.logback
     implementation libs.slf4j
@@ -30,7 +31,6 @@ dependencies {
     compileOnly libs.lombok
     annotationProcessor libs.lombok
 }
-
 
 def testTags = [
         'stage',
