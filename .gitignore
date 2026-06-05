@@ -24,7 +24,6 @@
 .allure/
 .gradle/
 allure-results/
-gradle/
 build/
 bin/
 out/
@@ -49,3 +48,4 @@ test-base/filesForTemp/
 !test-base/src/main/resources/webConfig/*.properties
 !/gradle.properties
 !tests-ecp-e2e/src/test/resources/junit-platform.properties
+!gradle/libs.versions.toml

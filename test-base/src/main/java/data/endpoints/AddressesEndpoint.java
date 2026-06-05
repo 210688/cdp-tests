@@ -11,7 +11,9 @@ public enum AddressesEndpoint {
     ADDRESSES_UPDATE_ID("app/sys/addresses/address/"),
     ADDRESSES_BUILDING_ID("app/sys/addresses/building/"),
     ADDRESSES_CRUD_PATCH_ID("app/sys/addresses/crud/patch/"),
+
     ADDRESS_ID("app/sys/addresses/address/"),
+
     ADDRESS_DOCUMENT_TYPES_ALL("app/sys/addresses/documentTypes/all"),
     ADDRESSES_ENDPOINT("app/sys/addresses/"),
     ADDRESSES_DOCUMENT_TYPES_BUILDING("/app/sys/addresses/documentTypes/BUILDING"),
