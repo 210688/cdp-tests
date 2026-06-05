@@ -1,7 +1,5 @@
 import api.model.response.file.ErrorResponse;
 import api.steps.constructorForm2.filestorage.FileStorageAssertions;
-import api.steps.constructorForm2.filestorage.FilestorageErrorAssertions;
-import api.steps.constructorForm2.filestorage.FilestorageResponseAssertions;
 import data.enums.constructorForm2.StorageType;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
@@ -24,13 +22,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import static api.steps.constructorForm2.filestorage.FileGetDsl.getFile;
 import static api.steps.constructorForm2.filestorage.FileGetDsl.getFileAsBase64;
 import static api.steps.constructorForm2.filestorage.FileStorageAssertions.*;
 import static api.steps.constructorForm2.filestorage.FileStorageSettingsDsl.getDefaultStorageType;
 import static api.steps.constructorForm2.filestorage.FileUploadDsl.uploadFile;
 import static api.steps.constructorForm2.filestorage.FileUploadResultAssertions.assertThat;
-import static api.steps.constructorForm2.filestorage.FilestorageErrorAssertions.assertValidationError;
+import static api.steps.constructorForm2.filestorage.FilestorageErrorAssertions.*;
+import static api.steps.constructorForm2.filestorage.FilestorageResponseAssertions.assertThat;
+import static io.qameta.allure.Allure.addAttachment;
+import static io.qameta.allure.Allure.step;
 import static java.util.UUID.randomUUID;
 import static steps.ConstructorFormSteps.getFileFromStorage;
 import static steps.ConstructorFormSteps.removeFileFromStorage;
@@ -46,19 +46,35 @@ import static utils.constructorFormUtils.TestFileFactory.fileMb;
 @Story("FileStorage")
 public class FileStorageUploadTests {
 
-    private final List<String> uploadedFileIds = new ArrayList<>();
+    private final List<String> uploadedFileIdsForCleanup = new ArrayList<>();
+
+    private void markFileForCleanup(String fileId) {
+        uploadedFileIdsForCleanup.add(fileId);
+    }
 
     @AfterEach
-    void cleanUploadedFileIds() {
-        for (String fileId : uploadedFileIds) {
-            try {
-                removeFileFromStorage(fileId);
-            } catch (Exception e) {
-                log.warn("Failed to remove file with id {}", fileId, e);
-            }
+    void cleanupUploadedFiles() {
+        if (uploadedFileIdsForCleanup.isEmpty()) {
+            return;
         }
+            uploadedFileIdsForCleanup.forEach(this::removeUploadedFileSafely);
+            uploadedFileIdsForCleanup.clear();
+    }
 
-        uploadedFileIds.clear();
+    private void removeUploadedFileSafely(String fileId) {
+        try {
+            step("Удалить загруженный файл: " + fileId, () -> {
+                removeFileFromStorage(fileId);
+            });
+        } catch (Exception e) {
+            log.warn("Failed to remove uploaded file with id {}", fileId, e);
+
+            addAttachment(
+                    "Ошибка удаления загруженного файла",
+                    "text/plain",
+                    "fileId: " + fileId + "\nerror: " + e.getMessage()
+            );
+        }
     }
 
     @AllureId("34142")
@@ -78,7 +94,7 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
-        uploadedFileIds.add(uploadResponse.getFileId());
+        markFileForCleanup(uploadResponse.getFileId());
 
         assertThat(uploadResponse)
                 .hasValidStructure()
@@ -102,7 +118,7 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
-        uploadedFileIds.add(uploadResponse.getFileId());
+        markFileForCleanup(uploadResponse.getFileId());
 
         assertThat(uploadResponse)
                 .hasValidStructure()
@@ -125,7 +141,7 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
-        uploadedFileIds.add(uploadResponse.getFileId());
+        markFileForCleanup(uploadResponse.getFileId());
 
         assertThat(uploadResponse)
                 .hasValidStructure()
@@ -140,21 +156,21 @@ public class FileStorageUploadTests {
     @DisplayName("Загрузить файл с заданным UUID в S3-хранилище")
     @Description("Проверить, что файл с заданным fileId загружается в S3-хранилище")
     void addFileWithCustomIdToS3Storage(@TestDir Path dir) {
-        String expectedFileId = randomUUID().toString();
-        Path file = txt(dir, "test", "Тест загрузки файла в хранилище");
+        String customFileId = randomUUID().toString();
+        Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
 
         FileUploadResult uploadResponse = uploadFile()
                 .toStorage("S3")
-                .withFileId(expectedFileId)
+                .withFileId(customFileId)
                 .withFile(file)
                 .expectStatus(200)
                 .execute();
 
-        uploadedFileIds.add(uploadResponse.getFileId());
+        markFileForCleanup(uploadResponse.getFileId());
 
         assertThat(uploadResponse)
                 .hasValidStructure()
-                .hasFileId(expectedFileId)
+                .hasFileId(customFileId)
                 .assertAll();
     }
 
@@ -184,7 +200,7 @@ public class FileStorageUploadTests {
                 .assertAll();
 
         String fileId = uploadResponse.getFileId();
-        uploadedFileIds.add(fileId);
+        markFileForCleanup(fileId);
     }
 
     @Test
@@ -194,7 +210,7 @@ public class FileStorageUploadTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Скачать ранее загруженный JPG-файл из S3-хранилища")
     @Description("Проверить, что после успешного скачивания ранее загруженный файл удаляется из S3-хранилища и становится недоступен")
-    void downloadJpgFileFromLocalStorage(@TestDir Path dir) {
+    void downloadJpgFileFromS3Storage(@TestDir Path dir) {
         Path file = TestFileFactory.jpg(dir, "photo");
 
         FileUploadResult uploadResponse = uploadFile()
@@ -203,12 +219,13 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
+        markFileForCleanup(uploadResponse.getFileId());
+
         assertThat(uploadResponse)
                 .hasValidStructure()
                 .assertAll();
 
         String fileId = uploadResponse.getFileId();
-        uploadedFileIds.add(fileId);
 
         Response downloadResponse = getFileFromStorage(fileId);
 
@@ -223,8 +240,7 @@ public class FileStorageUploadTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Скачать ранее загруженный PDF-файл из S3-хранилища")
     @Description("Проверить, что после успешного скачивания ранее загруженный файл удаляется из S3-хранилища и становится недоступен")
-    void shouldDownloadPdfFileFromS3Storage(@TestDir Path dir) throws IOException {
-
+    void downloadPdfFileFromS3Storage(@TestDir Path dir) {
         Path file = pdf(dir, "upload_test", "Тест pdf контента");
 
         FileUploadResult uploadResponse = uploadFile()
@@ -238,14 +254,13 @@ public class FileStorageUploadTests {
                 .assertAll();
 
         String fileId = uploadResponse.getFileId();
-        uploadedFileIds.add(fileId);
+        markFileForCleanup(fileId);
 
         Response downloadResponse = getFileFromStorage(fileId);
 
         FileDownloadManager downloadManager = new FileDownloadManager(dir);
         downloadManager.downloadAndValidate(downloadResponse, ".pdf");
     }
-
 
     @Test
     @AllureId("33330")
@@ -263,7 +278,7 @@ public class FileStorageUploadTests {
                 .expectStatus(400)
                 .executeExpectError();
 
-        FilestorageErrorAssertions.assertInvalidStorageType(response);
+        assertInvalidStorageType(response);
     }
 
     @Test
@@ -276,14 +291,14 @@ public class FileStorageUploadTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Получить ошибку при загрузке файла без multipart-поля formFile")
     @Description("Проверить, что при загрузке файла без multipart-поля formFile сервис возвращает ошибку")
-    void returnErrorWhenFileIsMissing(@TestDir Path dir) {
+    void shouldReturnErrorWhenFormFileMultipartFieldIsMissing(@TestDir Path dir) {
         Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
 
         ErrorResponse response = uploadFile()
                 .toStorage("S3")
                 .withFile(file)
                 .expectStatus(400)
-                .executeExpectErrorWithoutFile();
+                .executeWithoutFileExpectError();
 
         assertValidationError(response, "formFile");
     }
@@ -305,7 +320,7 @@ public class FileStorageUploadTests {
                 .expectStatus(400)
                 .executeExpectError();
 
-        FilestorageErrorAssertions.assertInvalidUuidError(
+        assertFieldErrorContains(
                 response,
                 "fileId",
                 "not valid"
@@ -324,7 +339,7 @@ public class FileStorageUploadTests {
 
         Response response = getFileFromStorage(fileId);
 
-        FilestorageResponseAssertions.assertThat(response)
+        assertThat(response)
                 .fileNotFound()
                 .assertAll();
     }
@@ -352,18 +367,18 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
-        uploadedFileIds.add(uploadResponse.getFileId());
+        markFileForCleanup(uploadResponse.getFileId());
 
         Response response = uploadFile()
                 .toStorage("S3")
                 .withFileId(duplicatedFileId)
                 .withFile(twoFile)
                 .expectStatus(409)
-                .executeExpectErrorResponse();
+                .executeRaw();
     }
 
     @Test
-    @Component("Скачивание файла")
+    @Component("Загрузка файлов")
     @AllureId("34147")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -380,11 +395,11 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
-        uploadedFileIds.add(uploadResponse.getFileId());
+        markFileForCleanup(uploadResponse.getFileId());
 
         Response response = getFileFromStorage(uploadResponse.getFileId());
 
-        FilestorageResponseAssertions.assertThat(response)
+        assertThat(response)
                 .hasStatusCode(200)
                 .hasContentType("text/plain")
                 .hasContentDispositionFileName("test.txt")
@@ -402,28 +417,17 @@ public class FileStorageUploadTests {
     void deleteUploadedFileByUuid(@TestDir Path dir) {
         Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
 
-        FileUploadResult uploadResponse = uploadFile()
+        FileUploadResult uploadResult = uploadFile()
                 .toStorage("S3")
                 .withFile(file)
                 .expectStatus(200)
                 .execute();
 
-        assertThat(uploadResponse)
-                .hasValidStructure()
-                .assertAll();
+        Response response = removeFileFromStorage(uploadResult.getFileId());
 
-        String fileId = uploadResponse.getFileId();
-
-        Response deleteResponse = removeFileFromStorage(fileId);
-
-        FilestorageResponseAssertions.assertThat(deleteResponse)
+        assertThat(response)
                 .deleted()
                 .assertAll();
-
-        getFile()
-                .withFileId(fileId)
-                .expectStatus(404)
-                .execute();
     }
 
     @Test
@@ -434,23 +438,23 @@ public class FileStorageUploadTests {
     @DisplayName("Запросить ранее удаленный файл")
     @Description("Проверить, что при запросе ранее удаленного файла сервис возвращает ошибку")
     void shouldReturnNotFoundAfterDelete(@TestDir Path dir) {
-        Path file = txt(dir, "test", "Тест загрузки файла в хранилище");
+        Path file = TestFileFactory.txt(dir, "test", "Тест загрузки файла в хранилище");
 
-        FileUploadResult uploadResponse = uploadFile()
+        FileUploadResult uploadResult = uploadFile()
                 .toStorage("S3")
                 .withFile(file)
                 .expectStatus(200)
                 .execute();
 
-        Response deleteResponse = removeFileFromStorage(uploadResponse.getFileId());
+        Response deleteResponse = removeFileFromStorage(uploadResult.getFileId());
 
-        FilestorageResponseAssertions.assertThat(deleteResponse)
+        assertThat(deleteResponse)
                 .deleted()
                 .assertAll();
 
-        Response getResponse = getFileFromStorage(uploadResponse.getFileId());
+        Response getResponse = getFileFromStorage(uploadResult.getFileId());
 
-        FilestorageResponseAssertions.assertThat(getResponse)
+        assertThat(getResponse)
                 .fileNotFound()
                 .assertAll();
     }
@@ -471,7 +475,7 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
-        uploadedFileIds.add(uploadResponse.getFileId());
+        markFileForCleanup(uploadResponse.getFileId());
 
         assertThat(uploadResponse)
                 .hasValidStructure()
@@ -495,7 +499,7 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
-        uploadedFileIds.add(uploadResponse.getFileId());
+        markFileForCleanup(uploadResponse.getFileId());
 
         assertThat(uploadResponse)
                 .hasValidStructure()
@@ -522,13 +526,13 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
+        String fileId = uploadResponse.getFileId();
+        markFileForCleanup(fileId);
+
         assertThat(uploadResponse)
                 .hasValidStructure()
                 .hasFileId(expectedFileId)
                 .assertAll();
-
-        String fileId = uploadResponse.getFileId();
-        uploadedFileIds.add(fileId);
 
         uploadFile()
                 .withFileId(fileId)
@@ -559,12 +563,12 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
+        String fileId = uploadResponse.getFileId();
+        markFileForCleanup(fileId);
+
         assertThat(uploadResponse)
                 .hasValidStructure()
                 .assertAll();
-
-        String fileId = uploadResponse.getFileId();
-        uploadedFileIds.add(fileId);
 
         String base64Content = getFileAsBase64()
                 .withFileId(fileId)

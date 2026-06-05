@@ -1,5 +1,6 @@
 package api.steps.constructorForm2;
 
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import models.constructorForm.DeleteMetaObjectStateDto;
 import models.constructorForm.RequestBodyModel;
@@ -63,11 +64,18 @@ public abstract class BaseSteps {
      */
     static String createObjectData(SuccessObjectDto requestBody, int expectedStatus) {
         Response response = givenAs()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
                 .body(requestBody)
                 .post(META_OBJECT_ENDPOINT.getUrl())
                 .then()
                 .extract()
                 .response();
+
+        System.out.println("STATUS = " + response.statusCode());
+        System.out.println("CONTENT-TYPE = " + response.contentType());
+        System.out.println("BODY = \n" + response.getBody().asString());
+
         checkStatusCode(response.statusCode(), expectedStatus);
 
         return response.getBody().asString();

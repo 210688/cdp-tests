@@ -18,7 +18,7 @@ public class FileStorageSettingsDsl {
         return this;
     }
 
-    @Step("Получение default storage type")
+    @Step("Получить default storage type")
     public String execute() {
         return givenAs()
                 .when()

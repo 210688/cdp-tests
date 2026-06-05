@@ -5,7 +5,8 @@ import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
-import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static config.ConfigHelper.getModellerUrlCdpV2;
@@ -111,7 +112,7 @@ public class ModellerPage {
         return this;
     }
 
-    @Step("Получение идентификатора версии деплоя")
+    @Step("Получить идентификатор версии деплоя")
     public ModellerPage getDeployId() {
         deployId = extractProcessPartFromFullMessage(processVersionID.getText());
         return this;

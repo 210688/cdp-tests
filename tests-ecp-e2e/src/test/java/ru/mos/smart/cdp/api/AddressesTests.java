@@ -139,10 +139,10 @@ public class AddressesTests {
     @Description("Проверить, что обновляются данные документы value дата через building")
     void updateDocumentDataViaBuilding() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE"));
-        Response response = AddressesSteps.updateDocumentDataViaBuilding("05e93d7f-1f86-4d65-84f6-32a24b884c13", SC_OK);
+        Response response = AddressesSteps.updateDocumentDataViaBuilding(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
         checkThatTheseDocumentsAreUpdatedValueDateViaBuilding(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE_YEAR"));
-        Response responses = refreshDocumentDataViaBuildingAgain("05e93d7f-1f86-4d65-84f6-32a24b884c13", SC_OK);
+        Response responses = refreshDocumentDataViaBuildingAgain(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
         checkThatTheseConstructionYearDocumentsAreUpdatedViaBuilding(expectedResponses, responses);
     }
 
@@ -371,8 +371,8 @@ public class AddressesTests {
     @DisplayName("Получить документ building")
     @Description("Проверить, что получаем документ building")
     void getTheBuildingDocument() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_RESPONSE"));
-        Response response = AddressesSteps.getTheBuildingDocument("40df6d67-44af-422a-8fde-84f5d7123886", SC_OK);
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE_YEAR"));
+        Response response = AddressesSteps.getTheBuildingDocument(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ building", expectedResponse, response);
 
     }
@@ -469,7 +469,7 @@ public class AddressesTests {
                 "деревянные", "3");
         String eventId = actualDocumentSend.getId();
         AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_OK);
-        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingDelete(actualDocumentSend, "жилое строение",
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingDelete(documentDelete, "жилое строение",
                 "деревянные", "3");
         ErknmData errorMessage = AddressesSteps.deleteAgainDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING_TYPE.content);
@@ -1234,7 +1234,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ building по номеру БТИ с одним пустым полем \"unom\"")
     void obtainBuildingDocumentByBtiNumberWithOneEmptyFieldUnom() {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithOneEmptyFieldUnom("NULL", SC_NOT_FOUND);
-        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithOneEmptyFieldUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithOneEmptyFieldUnom(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
     }
 
     @Test
@@ -1260,7 +1260,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ building по номеру БТИ из спецсимволов")
     void obtainBuildingDocumentByBtiNumberFromSpecialCharacters() {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberFromSpecialCharacters("!", SC_NOT_FOUND);
-        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberFromSpecialCharacters(errorMessage, DOCUMENT_NOT_FOUND_BUILDING.content);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberFromSpecialCharacters(errorMessage, DOCUMENT_NOT_FOUND_BUILDINGS.content);
     }
 
     @Test
@@ -1302,5 +1302,157 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentByBtiNumberWithThePostMethod("1", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeReceiveBuildingDocumentByBtiNumberWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34246")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по номерам БТИ с одним пустым полем \"unoms\"")
+    @Description("Проверить, что получаем документы building по номерам БТИ с одним пустым полем \"unoms\"")
+    void obtainBuildingDocumentsUsingBtiNumbersWithOneEmptyUnomsField() {
+        RolesList.RolesListItem[] document = AddressesSteps.obtainBuildingDocumentsUsingBtiNumbersWithOneEmptyUnomsField(SC_OK);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithOneEmptyUnomsField(document);
+    }
+
+    @Test
+    @AllureId("34247")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по номерам БТИ c неверным форматом тела запроса")
+    @Description("Проверить, что получаем документы building по номерам БТИ c неверным форматом тела запроса")
+    void obtainBuildingDocumentsUsingBtiNumbersWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentsUsingBtiNumbersWithAnInvalidRequestBodyFormat(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2694")
+    @AllureId("34248")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документы building по номерам БТИ с недостающими правами")
+    @Description("Проверить, что получаем документы building по номерам БТИ с недостающими правами")
+    void obtainBuildingDocumentsUsingBtiNumbersWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentsUsingBtiNumbersWithMissingRights(SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithMissingRights(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("34249")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по номерам БТИ c методом get")
+    @Description("Проверить, что получаем документы building по номерам БТИ c методом get")
+    void obtainBuildingDocumentsUsingBtiNumbersWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.obtainBuildingDocumentsUsingBtiNumbersWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsByBtiNumbersWithTheGetMethod(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
+    }
+
+    @Test
+    @AllureId("34254")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по назначениям с одним пустым полем \"uses\"")
+    @Description("Проверить, что получаем документы building с одним пустым полем \"uses\"")
+    void getBuildingDocumentsByPurposeWithOneEmptyUsesField() {
+        RolesList.RolesListItem[] document = AddressesSteps.getBuildingDocumentsByPurposeWithOneEmptyUsesField(SC_OK);
+        verifyThatWeReceiveBuildingDocumentsWithOneEmptyUsesField(document);
+    }
+
+    @Test
+    @AllureId("34255")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по назначениям c неверным форматом тела запроса")
+    @Description("Проверить, что получаем документы building c неверным форматом тела запроса")
+    void getBuildingDocumentsByPurposeWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentsByPurposeWithAnInvalidRequestBodyFormat(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2695")
+    @AllureId("34256")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документы building по назначениям с недостающими правами")
+    @Description("Проверить, что получаем документы building с недостающими правами")
+    void getBuildingDocumentsByPurposeWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentsByPurposeWithMissingRights(SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsWithMissingRights(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("34257")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы building по назначениям c методом get")
+    @Description("Проверить, что получаем документы building c методом get")
+    void getBuildingDocumentsByPurposeWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.getBuildingDocumentsByPurposeWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveBuildingDocumentsWithTheGetMethod(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS.content);
+    }
+
+    @Test
+    @Comment(description = "На проде нельзя создавать документы для addresses")
+    @OnPreprodAndStageAndLcsOnly
+    @AllureId("34258")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ building заданного типа c флагом false")
+    @Description("Проверить, что создаётся документ building заданного типа c флагом false")
+    void createBuildingDocumentOfTheGivenTypeWithTheFalseFlag() {
+        AddressesBuildingRoot actualDocumentSend = AddressesSteps.createBuildingDocumentOfTheGivenTypeWithTheFalseFlag("BUILDING", SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingCreated(actualDocumentSend, "жилое строение",
+                "деревянные", "3");
+        String eventId = actualDocumentSend.getId();
+        AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingDelete(documentDelete, "жилое строение",
+                "деревянные", "3");
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING_TYPE.content);
+    }
+
+    @Test
+    @Comment(description = "На проде нельзя создавать документы для addresses")
+    @OnPreprodAndStageAndLcsOnly
+    @AllureId("34259")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"),
+            @Tag("onPreprodAndStageOnly")})
+    @DisplayName("Создать документ building заданного типа c флагом --")
+    @Description("Проверить, что создаётся документ building заданного типа c флагом --")
+    void createBuildingDocumentOfTheGivenTypeWithTheEmptyFlag() {
+        AddressesBuildingRoot actualDocumentSend = AddressesSteps.createBuildingDocumentOfTheGivenTypeWithTheEmptyFlag("BUILDING", SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingCreated(actualDocumentSend, "жилое строение",
+                "деревянные", "3");
+        String eventId = actualDocumentSend.getId();
+        AddressesBuildingRoot documentDelete = AddressesSteps.deleteDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_OK);
+        AddressesSteps.verifyThatDocumentOfTheSpecifiedTypeBuildingIsBeingDelete(documentDelete, "жилое строение",
+                "деревянные", "3");
+        ErknmData errorMessage = AddressesSteps.deleteAgainDocumentOfSpecifiedBuildingType(eventId, "BUILDING", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING_TYPE.content);
+    }
+
+
 }
 

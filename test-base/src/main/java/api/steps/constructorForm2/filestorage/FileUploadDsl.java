@@ -36,58 +36,35 @@ public class FileUploadDsl {
         return this;
     }
 
-    public FileUploadDsl expectStatus(int status) {
-        this.expectedStatus = status;
+    public FileUploadDsl expectStatus(int expectedStatus) {
+        this.expectedStatus = expectedStatus;
         return this;
     }
 
-    @Step("Загрузить файл в хранилище")
+    @Step("Загрузить файл")
     public FileUploadResult execute() {
-        return upload(
-                resolveUrl(),
-                file,
-                expectedStatus,
-                FileUploadResult.class
-        );
+        return upload(resolveUrl(), file, expectedStatus, FileUploadResult.class);
     }
 
-    @Step("Загрузка файла с ожиданием ошибки")
+    @Step("Загрузить файл и получить ошибку")
     public ErrorResponse executeExpectError() {
-        Response response = upload(
-                resolveUrl(),
-                file,
-                expectedStatus
-        );
-
-        return response.as(ErrorResponse.class);
+        return executeRaw().as(ErrorResponse.class);
     }
 
-    @Step("Загрузка без файла с ожиданием ошибки")
-    public ErrorResponse executeExpectErrorWithoutFile() {
-        Response response = UploadHttpClient.uploadWithoutFile(
-                resolveUrl(),
-                expectedStatus
-        );
-
-        return response.as(ErrorResponse.class);
+    @Step("Загрузить файл и получить raw response")
+    public Response executeRaw() {
+        return upload(resolveUrl(), file, expectedStatus);
     }
 
-    @Step("Загрузка файла с ожиданием ошибки и возвратом raw response")
-    public Response executeExpectErrorResponse() {
-        return upload(
-                resolveUrl(),
-                file,
-                expectedStatus
-        );
+    @Step("Загрузить без файла и получить ошибку")
+    public ErrorResponse executeWithoutFileExpectError() {
+        return UploadHttpClient.uploadWithoutFile(resolveUrl(), expectedStatus)
+                .as(ErrorResponse.class);
     }
 
-    @Step("Обновление файла")
+    @Step("Обновить файл")
     public Response executeUpdate() {
-        return upload(
-                resolveUpdateUrl(),
-                file,
-                expectedStatus
-        );
+        return upload(resolveUpdateUrl(), file, expectedStatus);
     }
 
     private String resolveUrl() {
@@ -99,9 +76,7 @@ public class FileUploadDsl {
     }
 
     private FileStorageRequest buildRequest() {
-        String fileName = file != null
-                ? file.getFileName().toString()
-                : null;
+        String fileName = file == null ? null : file.getFileName().toString();
 
         return new FileStorageRequest(
                 storageType,

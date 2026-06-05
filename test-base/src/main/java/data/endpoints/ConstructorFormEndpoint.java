@@ -182,7 +182,10 @@ public enum ConstructorFormEndpoint {
             PROD, "prod/values/%s",
             PREPRODCDPV2, "filestorage/api/File/",
             PRODCDPV2, "filestorage/api/File/"
-    )),
+
+    ),
+            "Скачивание файла из filestore"
+    ),
 
     LOAD_FILE_IN_STORAGE_TYPE_ENDPOINT(Map.of(
             STAGE, "stage/values/%s",
@@ -481,6 +484,15 @@ public enum ConstructorFormEndpoint {
                     PRODCDPV2, "subjects/api/Users/CreateUser"
             )),
 
+    DELETE_USER
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "subjects/api/Users/DeleteUser?userId=%s",
+                    PRODCDPV2, "subjects/api/Users/DeleteUser?userId=%s"
+            )),
+
     GET_USER_BY_USER_NAME
             (Map.of(
                     STAGE, "app/cdpmain/navigator/#/home",
@@ -582,7 +594,7 @@ public enum ConstructorFormEndpoint {
             PREPRODCDPV2, "filestorage/api/File/GetFileAsBase64?fileId=%s",
             PRODCDPV2, "filestorage/api/File/GetFileAsBase64?fileId=%s"
     ),
-            "Получение файла в виде base64 строки."
+            "Получить файла в виде base64 строки."
                     ),
 
     GET_FILE(
@@ -593,7 +605,7 @@ public enum ConstructorFormEndpoint {
                     PREPRODCDPV2, "filestorage/api/File/%s",
                     PRODCDPV2, "filestorage/api/File/%s"
             ),
-            "Получение файла." //TODO посмотреть почему не обновилось
+            "Получить файл."
     ),
 
     GET_DEFAULT_STORAGE_TYPE(
@@ -604,8 +616,10 @@ public enum ConstructorFormEndpoint {
                     PREPRODCDPV2, "filestorage/api/File/GetDefaultStorageType",
                     PRODCDPV2, "filestorage/api/File/GetDefaultStorageType"
             ),
-            "Получение файла из хранилища по умолчанию."
+            "Получить файл из хранилища по умолчанию."
     );
+
+
 
     private final Map<Environment, String> urlsByEnv;
     private final String description;

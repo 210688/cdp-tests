@@ -16,7 +16,6 @@ import java.util.List;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.CREATING_AN_ACCRUAL;
 import static data.endpoints.RnipEndpoint.*;
-import static data.endpoints.SearchEndpoint.SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
@@ -156,7 +155,7 @@ public class RnipSteps {
     }
 
     public static void checkThatTheIdArrivesToReceiveTheService(RnipService actualServiceSend, String expectedIdSend) {
-        step("Проверить, что прихоит id на получение услуги" + expectedIdSend, () -> {
+        step("Проверить, что приходит id на получение услуги" + expectedIdSend, () -> {
             String actualSendIdValue = actualServiceSend.getId();
             assertThat(actualSendIdValue)
                     .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
@@ -167,7 +166,7 @@ public class RnipSteps {
 
     public static void checkThatTheCatalogIdIsReceivedToReceiveTheService(RnipService actualServiceSend, String
             expectedCatalogIdSend) {
-        step("Проверить, что прихоит catalogId на получение услуги" + expectedCatalogIdSend, () -> {
+        step("Проверить, что приходит catalogId на получение услуги" + expectedCatalogIdSend, () -> {
             String actualSendCatalogIdValue = actualServiceSend.getService().getCatalogId();
             assertThat(actualSendCatalogIdValue)
                     .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",
@@ -178,7 +177,7 @@ public class RnipSteps {
 
     public static void checkWhatDocumentStatusIsComingToReceiveTheService(RnipService actualServiceSend, String
             expectedDocumentStatusSend) {
-        step("Проверить, что прихоит catalogId на получение услуги" + expectedDocumentStatusSend, () -> {
+        step("Проверить, что приходит catalogId на получение услуги" + expectedDocumentStatusSend, () -> {
             String actualSendDocumentStatusValue = actualServiceSend.getService().getServiceCategory().getCode();
             assertThat(actualSendDocumentStatusValue)
                     .as("Ожидаемое код отправки - [%s], фактический код отправки - [%s]",

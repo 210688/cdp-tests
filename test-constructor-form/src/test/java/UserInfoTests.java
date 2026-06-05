@@ -33,6 +33,7 @@ public class UserInfoTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
+    @Component("Пользователи")
     @AllureId("20728")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -54,6 +55,7 @@ public class UserInfoTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
+    @Component("Пользователи")
     @Owner("Soldatov")
     @AllureId("31117")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -76,6 +78,7 @@ public class UserInfoTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
+    @Component("Пользователи")
     @Owner("Soldatov")
     @AllureId("20741")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -95,6 +98,7 @@ public class UserInfoTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
+    @Component("Пользователи")
     @Owner("Soldatov")
     @AllureId("32686")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -110,7 +114,7 @@ public class UserInfoTests {
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
-    @Component("Users")
+    @Component("Пользователи")
     @AllureId("33896")
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -130,10 +134,11 @@ public class UserInfoTests {
         );
     }
 
-   @Test
+    @Test
     @Epic("SMART")
     @Feature("LCS")
     @Story("Запросы к ecp-subjects")
+    @Component("Пользователи")
     @Owner("Soldatov")
     @AllureId("32691")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
@@ -141,7 +146,7 @@ public class UserInfoTests {
     @Description("Проверить, что структура ответа списка пользователей соответствует JSON Schema")
     public void validateSchemaUserTest() {
         Response resp = getAllUsersListWithSchema();
-       checkUserResponseSchema(resp);
+        checkUserResponseSchema(resp);
 
     }
 }
