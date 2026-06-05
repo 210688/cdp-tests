@@ -1,11 +1,11 @@
 package utils;
 
-import com.github.javafaker.Faker;
-
+import net.datafaker.Faker;
 import javax.annotation.Nonnull;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Random;
 
 public class DataUtils {
 
@@ -24,13 +24,20 @@ public class DataUtils {
     // ---------- Username ----------
     @Nonnull
     public static String generateRandomUsername(Locale locale) {
-        return faker(locale).name().username();
+        return faker(locale).credentials().username();
     }
 
     @Nonnull
     public static String generateRandomUsernameEn() {
-        String randomWord = faker(LOCALE_EN).lorem().word().toLowerCase().replaceAll("[^a-z]", "");
-        return randomWord + "_autotestUser";
+        String randomWord = faker(LOCALE_EN)
+                .lorem()
+                .word()
+                .toLowerCase()
+                .replaceAll("[^a-z]", "");
+
+        int suffix = new Random().nextInt(9000) + 1000;
+
+        return randomWord + "_autotestuser_" + suffix;
     }
 
     @Nonnull
@@ -53,9 +60,11 @@ public class DataUtils {
     // ---------- Email ----------
     @Nonnull
     public static String generateRandomEmailAddress(Locale locale, String domain) {
-        String safeDomain = (domain == null || domain.isBlank()) ? "krlb.ru" : domain.trim();
-        String userName = faker(locale).name().username().replaceAll("\\W+", "");
-        return userName + "@" + safeDomain;
+        String safeDomain = (domain == null || domain.isBlank())
+                ? "krlb.ru"
+                : domain.trim();
+
+        return faker(locale).internet().emailAddress(safeDomain);
     }
 
     @Nonnull

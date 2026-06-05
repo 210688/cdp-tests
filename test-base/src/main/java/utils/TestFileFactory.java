@@ -54,6 +54,18 @@ public final class TestFileFactory {
         return jpg(dir, fileName, 400, 200, "Test JPG");
     }
 
+    public static Path xml(Path dir, String fileName, String content) {
+        Path filePath = dir.resolve(withExtension(fileName, ".xml"));
+        validateFileName(filePath.getFileName().toString());
+
+        try {
+            Files.writeString(filePath, content, StandardCharsets.UTF_8);
+            return filePath;
+        } catch (IOException e) {
+            throw new UncheckedIOException("Ошибка при создании XML файла: " + filePath, e);
+        }
+    }
+
     private static void createPdf(Path filePath, String text) {
         System.setProperty("pdfbox.fontcache", "false");
 
