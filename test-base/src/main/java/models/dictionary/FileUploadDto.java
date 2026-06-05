@@ -1,4 +1,4 @@
-package models.dictionary;
+/*package models.dictionary;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -22,4 +22,5 @@ public class FileUploadDto {
 
     @JsonIgnore
     private File formFile;
-}
+}*/
+//TODO DEPRECATED

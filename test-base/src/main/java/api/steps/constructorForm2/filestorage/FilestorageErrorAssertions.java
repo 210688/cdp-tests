@@ -1,53 +1,70 @@
 package api.steps.constructorForm2.filestorage;
 
 import api.model.response.file.ErrorResponse;
-import io.qameta.allure.Step;
+import io.qameta.allure.Allure;
 import org.assertj.core.api.SoftAssertions;
 
-public class FilestorageErrorAssertions {
+import java.util.List;
 
-    @Step("Проверить ошибку storageType")
+public final class FilestorageErrorAssertions {
+
+    private FilestorageErrorAssertions() {
+    }
+
     public static void assertInvalidStorageType(ErrorResponse response) {
+        assertFieldErrorContains(
+                response,
+                "storageType",
+                "not valid"
+        );
+    }
 
+    public static void assertValidationError(
+            ErrorResponse response,
+            String field
+    ) {
         SoftAssertions softly = new SoftAssertions();
 
-        softly.assertThat(response.getErrors())
-                .containsKey("storageType");
+        List<String> fieldErrors = response.getErrors().get(field);
 
-        softly.assertThat(response.getErrors().get("storageType"))
-                .anyMatch(msg -> msg.contains("not valid"));
+        Allure.step(
+                "Проверить наличие ошибки для поля '" + field + "'",
+                () -> softly.assertThat(response.getErrors())
+                        .containsKey(field)
+        );
+
+        Allure.step(
+                "Проверить, что поле '" + field + "' содержит сообщение об ошибке",
+                () -> softly.assertThat(fieldErrors)
+                        .isNotNull()
+                        .isNotEmpty()
+        );
 
         softly.assertAll();
     }
 
-    @Step("Проверить ошибку поля {field}")
-    public static void assertValidationError(ErrorResponse response, String field) {
-
-        SoftAssertions softly = new SoftAssertions();
-
-        softly.assertThat(response.getErrors())
-                .containsKey(field);
-
-        softly.assertThat(response.getErrors().get(field))
-                .isNotEmpty();
-
-        softly.assertAll();
-    }
-
-    @Step("Проверить сообщение ошибки поля {field}")
-    public static void assertInvalidUuidError(
+    public static void assertFieldErrorContains(
             ErrorResponse response,
             String field,
             String expectedMessage
     ) {
-
         SoftAssertions softly = new SoftAssertions();
 
-        softly.assertThat(response.getErrors())
-                .containsKey(field);
+        List<String> fieldErrors = response.getErrors().get(field);
 
-        softly.assertThat(response.getErrors().get(field))
-                .anyMatch(message -> message.contains(expectedMessage));
+        Allure.step(
+                "Проверить наличие ошибки для поля '" + field + "'",
+                () -> softly.assertThat(response.getErrors())
+                        .containsKey(field)
+        );
+
+        Allure.step(
+                "Проверить, что сообщение ошибки поля '" + field +
+                        "' содержит '" + expectedMessage + "'",
+                () -> softly.assertThat(fieldErrors)
+                        .isNotNull()
+                        .anyMatch(message -> message.contains(expectedMessage))
+        );
 
         softly.assertAll();
     }

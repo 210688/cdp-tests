@@ -2,6 +2,7 @@ package api.steps.constructorForm2.filestorage;
 
 import io.qameta.allure.Step;
 import models.constructorForm.FileUploadResult;
+import org.assertj.core.api.Condition;
 import org.assertj.core.api.SoftAssertions;
 
 import java.util.UUID;
@@ -19,22 +20,35 @@ public class FileUploadResultAssertions {
         return new FileUploadResultAssertions(actual);
     }
 
-    @Step("Проверить структуру ответа загрузки файла")
+    @Step("Проверить корректность ответа загрузки файла")
     public FileUploadResultAssertions hasValidStructure() {
 
-        softly.assertThat(actual.getFileId())
-                .as("fileId должен быть не пустым")
-                .isNotBlank();
+        String fileId = actual.getFileId();
 
-        softly.assertThatCode(() -> UUID.fromString(actual.getFileId()))
-                .as("fileId должен быть валидным UUID")
-                .doesNotThrowAnyException();
+        softly.assertThat(fileId)
+                .as("fileId должен быть не пустым")
+                .isNotBlank()
+                .is(validUuid());
 
         softly.assertThat(actual.getFileUrl())
                 .as("fileUrl должен соответствовать контракту")
-                .isEqualTo("/api/file/" + actual.getFileId());
+                .isEqualTo("/api/file/" + fileId);
 
         return this;
+    }
+
+    private Condition<String> validUuid() {
+        return new Condition<>(
+                value -> {
+                    try {
+                        UUID.fromString(value);
+                        return true;
+                    } catch (Exception e) {
+                        return false;
+                    }
+                },
+                "валидный UUID"
+        );
     }
 
     @Step("Проверить, что fileId существует")

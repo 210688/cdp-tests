@@ -49,7 +49,7 @@ public class FileUploadDsl {
         );
     }
 
-    @Step("Загрузка файла с ожиданием ошибки")
+    @Step("Загрузка файла в хранилище с ожиданием ошибки")
     public ErrorResponse executeExpectError() {
         Response response = UploadHttpClient.upload(
                 resolveUrl(),
