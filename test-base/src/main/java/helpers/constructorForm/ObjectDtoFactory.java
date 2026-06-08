@@ -5,7 +5,6 @@ import models.constructorForm.SuccessObjectDto;
 
 import java.util.function.Consumer;
 
-import static io.qameta.allure.Allure.step;
 import static utils.RandomUtils.randomDigits;
 
 public class ObjectDtoFactory {

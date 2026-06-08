@@ -2,8 +2,6 @@ package helpers.constructorForm;
 
 import lombok.Getter;
 
-import static io.qameta.allure.Allure.step;
-
 @Getter
 public enum ObjectType {
 

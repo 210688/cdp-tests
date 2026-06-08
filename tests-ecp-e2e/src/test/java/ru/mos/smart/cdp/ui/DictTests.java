@@ -1,10 +1,10 @@
 package ru.mos.smart.cdp.ui;
 
 import com.codeborne.selenide.FileDownloadMode;
-import net.datafaker.Faker;
 import helpers.junit.annotations.*;
 import io.qameta.allure.*;
 import models.cdp.dicts.DictionaryData;
+import net.datafaker.Faker;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;

@@ -24,7 +24,7 @@ import static org.hamcrest.Matchers.containsString;
 
 /**
  * Актуальная версия
-*/
+ */
 public class FileDownloadManager {
 
     private static final Logger logger = LoggerFactory.getLogger(FileDownloadManager.class);

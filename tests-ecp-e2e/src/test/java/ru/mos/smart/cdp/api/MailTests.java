@@ -47,7 +47,7 @@ public class MailTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("mail"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("negative")})
-    @DisplayName("Получение документа заданного типа по идентификатору с несуществующими данными")
+    @DisplayName("Получить документ заданного типа по идентификатору с несуществующими данными")
     @Description("Проверить, что при запросе с несуществующими данными получаем код 400 c ошибкой: " +
             "error on RICodesUtils.briefDocumentTypeCode(systemCode: SYS, anySubsystemCode: SYS_MAIL," +
             " anyDocumentTypeCode: 1)")

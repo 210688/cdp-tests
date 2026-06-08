@@ -31,7 +31,7 @@ public class SmsVerificationPage {
 
 //path("[0].сode
 
-    @Step("Получение кода подтверждения по номеру телефона")
+    @Step("Получить код подтверждения по номеру телефона")
     public static Response getPhoneVerificationResponse(String phoneNumber) {
         return given()
                 .filter(filters().withCustomTemplates())

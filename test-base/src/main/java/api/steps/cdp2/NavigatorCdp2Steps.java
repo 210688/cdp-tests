@@ -14,7 +14,7 @@ import static org.hamcrest.Matchers.hasItem;
 
 public class NavigatorCdp2Steps {
     public void getListOfNameGuInDictionary(int httpStatusCode, String guName) {
-        step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на наличие в справочнике созданной госуслуги '{guName}'", () -> {
+        step("Получить список наименований госуслуг в справочнике DICT_GU и проверить на наличие в справочнике созданной госуслуги '{guName}'", () -> {
              Response response = givenAs()
                     .get(DICT_GU.getUrl());
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -24,9 +24,9 @@ public class NavigatorCdp2Steps {
         });
     }
 
-    @Step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции '{gfName}'")
+    @Step("Получить список наименований госфункций в справочнике DICT_GF и проверить на добавление в справочник созданной госфункции '{gfName}'")
     public void getListOfNameGfInDictionary(int httpStatusCode, String gfName) {
-        step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции '{gfName}'", () -> {
+        step("Получить список наименований госфункций в справочнике DICT_GF и проверить на добавление в справочник созданной госфункции '{gfName}'", () -> {
              Response response = givenAs()
                     .get(DICT_GF.getUrl());
             checkStatusCode(response.statusCode(), httpStatusCode);

@@ -4,7 +4,6 @@ import io.restassured.response.Response;
 import models.constructorForm.FileUploadDto;
 import models.constructorForm.FileUploadResult;
 
-
 import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
 import static data.endpoints.ConstructorFormEndpoint.ADD_FILE_FOR_DICTIONARY_ENDPOINT;
 import static helpers.BaseApiSteps.checkStatusCode;

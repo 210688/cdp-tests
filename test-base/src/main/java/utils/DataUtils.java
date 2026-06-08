@@ -1,6 +1,7 @@
 package utils;
 
 import net.datafaker.Faker;
+
 import javax.annotation.Nonnull;
 import java.util.HashMap;
 import java.util.Locale;

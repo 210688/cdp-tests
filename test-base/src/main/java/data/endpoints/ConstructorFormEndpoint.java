@@ -573,6 +573,50 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "filestorage/api/File/%s"
     ),
             "Удаление файла из filestore."
+    ),
+
+    UPDATE_FILE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/%s",
+                    PRODCDPV2, "filestorage/api/File/%s"
+            ),
+            "Обновление файла."
+    ),
+
+    GET_FILE_AS_BASE64(
+            Map.of(
+            STAGE, "app/cdpmain/navigator/#/home",
+            PREPROD, "app/cdpmain/navigator/#/home",
+            PROD, "app/cdpmain/navigator/#/home",
+            PREPRODCDPV2, "filestorage/api/File/GetFileAsBase64?fileId=%s",
+            PRODCDPV2, "filestorage/api/File/GetFileAsBase64?fileId=%s"
+    ),
+            "Получить файла в виде base64 строки."
+                    ),
+
+    GET_FILE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/%s",
+                    PRODCDPV2, "filestorage/api/File/%s"
+            ),
+            "Получить файл."
+    ),
+
+    GET_DEFAULT_STORAGE_TYPE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/GetDefaultStorageType",
+                    PRODCDPV2, "filestorage/api/File/GetDefaultStorageType"
+            ),
+            "Получить файл из хранилища по умолчанию."
     );
 
 
