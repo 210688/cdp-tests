@@ -21,6 +21,7 @@ public class RegistrationSteps {
 
             Response response = givenAs()
                     .body(userDto)
+                    .log().body()
                     .put(url)
                     .then()
                     .extract()
@@ -31,16 +32,27 @@ public class RegistrationSteps {
     }
 
     public static Boolean deleteUser(String userId, int expectedStatus) {
-        return step("Удалить пользователя", () -> {
+        return step("Удалить пользователя после регистрации", () -> {
             String url = DELETE_USER.getUrlWithParams(userId);
             Response response = givenAs()
                     .delete(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedStatus);
-            return response.as(Boolean.class);
+            return extractBooleanResponse(response);
         });
+    }
+
+    @Step("Удалить пользователя после регистрации")
+    public static void deleteUserIfExists(String userId) {
+        if (userId == null) {
+            return;
+        }
+
+        Boolean deleted = deleteUser(userId, 200);
+        checkSuccessfulDelete(deleted);
     }
 
     @Step("Проверить данные зарегистрированного пользователя")
@@ -102,7 +114,7 @@ public class RegistrationSteps {
 
         checkStatusCode(response.statusCode(), expectedStatus);
 
-        Boolean result = response.as(Boolean.class);
+        Boolean result = extractBooleanResponse(response);
 
         assertThat(result)
                 .as("Пользователь должен быть зарегистрирован")
@@ -114,5 +126,21 @@ public class RegistrationSteps {
         assertThat(result)
                 .as("Пользователь должен быть удален")
                 .isTrue();
+    }
+
+    private static Boolean extractBooleanResponse(Response response) {
+        String body = response.getBody().asString();
+
+        assertThat(body)
+                .as("Тело ответа не должно быть пустым")
+                .isNotBlank();
+
+        String normalizedBody = body.trim();
+
+        assertThat(normalizedBody)
+                .as("Ожидался boolean ответ. Фактическое тело ответа: %s", body)
+                .matches("true|false");
+
+        return Boolean.parseBoolean(normalizedBody);
     }
 }
