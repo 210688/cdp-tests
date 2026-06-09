@@ -13,8 +13,8 @@ import models.constructorForm.FileUploadResult;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
-import utils.FileDownloadManager;
 import utils.TestFileFactory;
+import utils.download.FileDownloadManager;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -46,7 +46,7 @@ import static utils.constructorFormUtils.TestFileFactory.fileMb;
 @Story("FileStorage")
 public class FileStorageUploadTests {
 
-    private final List<String> uploadedFileIdsForCleanup = new ArrayList<>();
+    private final List<String> uploadedFileIds = new ArrayList<>();
 
     private void markFileForCleanup(String fileId) {
         uploadedFileIdsForCleanup.add(fileId);

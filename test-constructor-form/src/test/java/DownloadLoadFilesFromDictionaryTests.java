@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-import utils.FileDownloadManager;
+import utils.download.FileDownloadManager;
 
 import java.nio.file.Path;
 import java.util.List;
