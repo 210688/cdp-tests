@@ -46,7 +46,7 @@ import static utils.RandomUtils.generateEnglishStringMixed;
 @Epic("SMART")
 @Feature("LCS")
 public class CreateDictionaryTests extends ConstructorFormTestBase {
-    private static final String result = generateEnglishStringMixed(201);
+    private static final String nameDictionary = generateEnglishStringMixed(201);
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
 
     @Test
@@ -117,7 +117,7 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
         ErrorResponseDto errorDto = createObject(DICTIONARY, d -> d
                         .setObjectType("Dictionary")
                         .setCode("dictionary_autotest")
-                        .setName(result)
+                        .setName(nameDictionary)
                         .setAuthor("autotest")
                         .setParentId(folderId),
                 500

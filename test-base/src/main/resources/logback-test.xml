@@ -18,6 +18,16 @@
         <appender-ref ref="console"/>
     </logger>
 
+    <!-- Настройка для RandomUtils -->
+    <logger name="utils.RandomUtils" level="WARN" additivity="false">
+        <appender-ref ref="console"/>
+    </logger>
+
+    <!-- AsyncHttpClient / WebSocket -->
+    <logger name="org.asynchttpclient.netty.handler.WebSocketHandler" level="ERROR" additivity="false">
+        <appender-ref ref="console"/>
+    </logger>
+
     <!-- Общий уровень логирования -->
     <root level="INFO">
         <appender-ref ref="console" />
