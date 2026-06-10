@@ -2,16 +2,12 @@ package pages.cdp2;
 
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
-import utils.TextUtils;
 
-import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
-import static config.ConfigHelper.getWebUrl;
 import static config.ConfigHelper.getWebUrlCdpV2;
 import static io.qameta.allure.Allure.step;
-import static java.time.Duration.ofSeconds;
-import static utils.TextUtils.normalize;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class LoginPage {
@@ -26,11 +22,6 @@ public class LoginPage {
             loginInput = $("#login"),
             passwordInput = $("#password");
 
-    @Step("Открыть страницу авторизации Войти как госслужащий")
-    public LoginPage openAutorizationPageWithGosSudir() {
-        open(getWebUrl());
-        return this;
-    }
 
     @Step("Открыть страницу авторизации Войти как госслужащий")
     public LoginPage openAutorizationPageWithGosSudirCdp2() {

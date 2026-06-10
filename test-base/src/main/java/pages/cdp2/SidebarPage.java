@@ -18,7 +18,6 @@ public class SidebarPage {
 
     private static final Logger log = LoggerFactory.getLogger(SidebarPage.class);
 
-    // Берутся только прямые потомки меню, чтобы избежать вложенных div
     private final SelenideElement
             bsText = $("h1.bs-text-ex__h1"),
             buttonFilter = $("button.btn-type-custom"),

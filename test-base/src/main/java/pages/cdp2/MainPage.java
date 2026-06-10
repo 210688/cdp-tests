@@ -45,7 +45,6 @@ public class MainPage extends Cdp2TestBaseForPages {
             modalWindowCloseButton = $("formly-field.btnClose-modal"),
             welcomeUserMessage = $("formly-field.surname"),
             notificationScreenForFirstEntrance = $("formly-field.FirstLog_text_ex"),
-            informationPlate = $("h1.bs-text-ex__h1"),
             returnToTrainingButton = $("button.btn-type-basic"),
             updateButton = $("button.btn-type-main"),
             currentDateOnMainPage = $(".align-items-end"),
@@ -60,7 +59,6 @@ public class MainPage extends Cdp2TestBaseForPages {
             uploadFileName = $("div.trv-file-upload__file-name"),
             previewTrainingFileButton = $("span[title='Предварительный просмотр']"),
             loadingIndicator = $("div.loading-indicator"),
-            downloadFileButton = $("span[title='Скачать']"),
             expandButton = $("button[title='Развернуть/свернуть']"),
             pdfViewer = $("pdf-viewer.pdf-viewer"),
             confirmButton = $("button.btn-type-main"),
@@ -76,7 +74,6 @@ public class MainPage extends Cdp2TestBaseForPages {
             moreNewsButton = $(byText("Больше новостей")),
             editAppButton = $("button[title='Редактировать приложение']"),
             backToMainPageButton = $("a.logo"),
-            alertMessage = $("div[role='alert']"),
             allNewsTitle = $("h3.bs-text-ex__h3");
     private static final ElementsCollection
             mainPageBlocks = $$("h3.bs-text-ex__h3"),
@@ -96,7 +93,7 @@ public class MainPage extends Cdp2TestBaseForPages {
         welcomeMessage.shouldHave(text("Добро пожаловать"));
     }
 
-    @Step("Проверить приветственное сообщение после успешной авторизации")
+    @Step("Проверить приветственное сообщение после успешной авторизации для тестового пользователя")
     public MainPage checkVisibleMessageForTestUser() {
         welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь"), uiTimeout());
         return this;
@@ -172,12 +169,6 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Проверить приветственное сообщение на главной странице")
     public MainPage checkWelcomeMessageOnMainPage() {
         welcomeUserMessage.shouldHave(text("Добро пожаловать, Сорокпять"), uiTimeout());
-        return this;
-    }
-
-    @Step("Проверить отсутствие приветственного сообщения на главной странице")
-    public MainPage checkThatNoVisibleMessageOnMainPage() {
-        welcomeUserMessage.shouldNotHave(text("Добро пожаловать"), uiTimeout());
         return this;
     }
 

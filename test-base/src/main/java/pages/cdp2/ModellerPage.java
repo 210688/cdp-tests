@@ -24,7 +24,6 @@ public class ModellerPage {
             modalWindowForEnteringDeployName = $("label[for='deploymentName']"),
             fieldForEnteringDeployName = $("input#deploymentName"),
             deployButton = $("button.btn-primary"),
-            deleteInListOfDiagramManagerButton = $("button.icon-delete"),
             confirmDeleteButton = $("button.btn-danger"),
             closeModalWindowOfDiagramManagerButton = $("button.icon-close"),
             openDiagramManagerButton = $("button[title = 'Открыть менеджер диаграмм']"),
@@ -148,7 +147,6 @@ public class ModellerPage {
 
     @Step("Удаление деплоя")
     public ModellerPage deleteDeploy() {
-        //deleteInListOfDiagramManagerButton.click();
         stackOfDeleteInListOfDiagramManagerButton.get(1).click();
         modalWindowOfDeployDelete.shouldBe(visible).shouldHave(text(String.valueOf(DELETE_DEPLOY)));
         confirmDeleteButton.shouldBe(visible).click();

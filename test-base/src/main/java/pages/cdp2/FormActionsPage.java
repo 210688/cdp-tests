@@ -2,17 +2,15 @@ package pages.cdp2;
 
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
-import com.codeborne.selenide.WebDriverRunner;
 import io.qameta.allure.Step;
 import utils.ValuesOfCreatedProcessFields;
-import utils.testBase.Cdp2TestBaseForPages;
-
-import java.util.Set;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
-import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.$$;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
 import static pages.cdp2.NavigatorPage.*;
@@ -118,7 +116,6 @@ public class FormActionsPage {
     @Step("Получаем количество избранных возможностей пользователя на форме \"Избранное\"")
     public int countFavouriteFormFavoriteActionsPage() {
         allActionsButton.shouldBe(visible, ofSeconds(5));
-        //favouriteActionsFormFavoriteActionsPage.shouldBe(visible, ofSeconds(5));
         favouriteRegistersBlockOfActionsPage.get(1).shouldBe(visible, ofSeconds(5));
         int countFavActions = countFavouriteInChosenBlock(favouriteRegistersBlockOfActionsPage, "div.checked");
         return countFavActions;
@@ -127,6 +124,7 @@ public class FormActionsPage {
     public int countFavouriteInBlock(SelenideElement block, String favourite) {
         return block.$$(favourite).size();
     }
+
     public int countFavouriteInChosenBlock(ElementsCollection block, String favourite) {
         return block.get(1).$$(favourite).size();
     }
