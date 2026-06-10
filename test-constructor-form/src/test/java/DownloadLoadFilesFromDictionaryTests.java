@@ -1,6 +1,7 @@
 import api.steps.constructorForm2.FormRegistry;
 import api.steps.constructorForm2.PivotInstanceDataAssertions;
 import helpers.constructorForm.FileUploadRequestFactory;
+import helpers.constructorForm.ModelHelper;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.cdp_2.ServiceUser;
@@ -29,13 +30,11 @@ import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
 import static api.steps.constructorForm2.filestorage.FileUploadResultAssertions.assertThat;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static steps.ConstructorFormSteps.getFileFromStorage;
 import static steps.FileStorageValidator.loadFileInDictionaryCell;
 import static utils.TestFileFactory.txt;
 import static utils.TestFileFactory.xml;
-import static utils.constructorFormUtils.AttributeFixtures.file;
 
 @UseTestFiles
 @DeleteObjectFromCreate
@@ -79,17 +78,23 @@ public class DownloadLoadFilesFromDictionaryTests {
             );
         };
 
-        FormSetupResult result = setupTestDictionaryWithCleanup(
+/*        FormSetupResult result = setupTestDictionaryWithCleanup(
                 formRegistry,
                 DICTIONARY,
                 testData,
                 DEFAULT_ATTRIBUTES,
                 file()
-        );
+        );*/
+
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .withElements(testData)
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .create();
 
         int dictionaryId = result.getDictionaryId();
 
-        addElement(dictionaryId, result.getDictionaryModel(), 200);
+        addElement(dictionaryId, result.getModel(), 200);
 
         String pivotInstanceGuid = getPivotInstanceId(
                 String.valueOf(dictionaryId)
@@ -138,17 +143,15 @@ public class DownloadLoadFilesFromDictionaryTests {
     ) {
         Path file = txt(dir, "testFile", "Тест загрузки файла в хранилище");
 
-        FormSetupResult result = setupTestDictionaryWithCleanup(
-                formRegistry,
-                DICTIONARY,
-                testData,
-                DEFAULT_ATTRIBUTES,
-                file()
-        );
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .withElements(testData)
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .create();
 
         int dictionaryId = result.getDictionaryId();
 
-        addElement(dictionaryId, result.getDictionaryModel(), 200);
+        addElement(dictionaryId, result.getModel(), 200);
 
         String pivotInstanceGuid = getPivotInstanceId(
                 String.valueOf(dictionaryId)

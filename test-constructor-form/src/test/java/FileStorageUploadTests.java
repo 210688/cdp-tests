@@ -46,7 +46,7 @@ import static utils.constructorFormUtils.TestFileFactory.fileMb;
 @Story("FileStorage")
 public class FileStorageUploadTests {
 
-    private final List<String> uploadedFileIds = new ArrayList<>();
+    private final List<String> uploadedFileIdsForCleanup = new ArrayList<>();
 
     private void markFileForCleanup(String fileId) {
         uploadedFileIdsForCleanup.add(fileId);
@@ -57,8 +57,8 @@ public class FileStorageUploadTests {
         if (uploadedFileIdsForCleanup.isEmpty()) {
             return;
         }
-            uploadedFileIdsForCleanup.forEach(this::removeUploadedFileSafely);
-            uploadedFileIdsForCleanup.clear();
+        uploadedFileIdsForCleanup.forEach(this::removeUploadedFileSafely);
+        uploadedFileIdsForCleanup.clear();
     }
 
     private void removeUploadedFileSafely(String fileId) {

@@ -1,3 +1,4 @@
+/*
 package helpers.constructorForm;
 
 import api.steps.constructorForm2.FormRegistry;
@@ -11,21 +12,27 @@ import java.util.List;
 import static api.steps.constructorForm2.ObjectApi.createObject;
 import static steps.ShablonObjectSteps.*;
 
+*/
 /**
  * Вспомогательный класс для создания тестовых форм в конструкторе форм с различными настройками
- */
+ *//*
+
 public final class ModelHelperr {
 
     private static final int HTTP_OK = 200;
 
-    /**
+    */
+/**
      * Атрибуты словаря по умолчанию
-     */
+     *//*
+
     public static final List<String> DEFAULT_ATTRIBUTES = List.of("ID", "NAME", "ORD");
 
-    /**
+    */
+/**
      * Элементы словаря по умолчанию
-     */
+     *//*
+
     public static final TestElementData DEFAULT_ELEMENT_1 =
             new TestElementData(1, "Тестовый элемент для проверки заполнения 1", 1);
 
@@ -41,9 +48,11 @@ public final class ModelHelperr {
     // EXTERNAL DICTIONARY (внешний справочник)
     // =========================================================================
 
-    /**
+    */
+/**
      * Создает внешний справочник с очисткой (регистрирует в FormRegistry)
-     */
+     *//*
+
     public static ExternalDictionarySetupResult setupTestExternalDictionaryWithCleanup(
             FormRegistry formRegistry,
             ObjectType objectType
@@ -52,9 +61,11 @@ public final class ModelHelperr {
         return setupExternalDictionaryInternal(dto.getId());
     }
 
-    /**
+    */
+/**
      * Создает внешний справочник без очистки (без регистрации в FormRegistry)
-     */
+     *//*
+
     public static ExternalDictionarySetupResult setupTestExternalDictionaryWithoutCleanup(ObjectType objectType) {
         SuccessObjectDto dto = createObject(objectType);
         return setupExternalDictionaryInternal(dto.getId());
@@ -64,23 +75,29 @@ public final class ModelHelperr {
     // DICTIONARY / FORM (обычный словарь)
     // =========================================================================
 
-    /**
+    */
+/**
      * Создает словарь с очисткой — минимальная версия (дефолтные элементы + дефолтные атрибуты)
-     */
+     *//*
+
     public static FormSetupResult setupTestDictionaryWithCleanup(FormRegistry formRegistry, ObjectType objectType) {
         return setupDictionary(formRegistry, objectType, null, DEFAULT_ELEMENTS, DEFAULT_ATTRIBUTES);
     }
 
-    /**
+    */
+/**
      * Создает словарь без очистки — минимальная версия (дефолтные элементы + дефолтные атрибуты)
-     */
+     *//*
+
     public static FormSetupResult setupTestDictionaryWithoutCleanup(ObjectType objectType) {
         return setupDictionary(null, objectType, null, DEFAULT_ELEMENTS, DEFAULT_ATTRIBUTES);
     }
 
-    /**
+    */
+/**
      * Создает словарь с очисткой — полная версия (кастомные элементы/атрибуты/доп. атрибуты)
-     */
+     *//*
+
     public static FormSetupResult setupTestDictionaryWithCleanup(
             FormRegistry formRegistry,
             ObjectType objectType,
@@ -91,9 +108,11 @@ public final class ModelHelperr {
         return setupDictionary(formRegistry, objectType, null, elementsData, attributes, additionalAttributes);
     }
 
-    /**
+    */
+/**
      * Создает словарь без очистки — полная версия (кастомные элементы/атрибуты/доп. атрибуты)
-     */
+     *//*
+
     public static FormSetupResult setupTestDictionaryWithoutCleanup(
             ObjectType objectType,
             List<TestElementData> elementsData,
@@ -103,9 +122,11 @@ public final class ModelHelperr {
         return setupDictionary(null, objectType, null, elementsData, attributes, additionalAttributes);
     }
 
-    /**
+    */
+/**
      * Создает словарь без очистки — с кастомным именем (полная версия)
-     */
+     *//*
+
     public static FormSetupResult setupTestDictionaryWithoutCleanup(
             ObjectType objectType,
             String dictionaryName,
@@ -120,10 +141,12 @@ public final class ModelHelperr {
     // REPORT
     // =========================================================================
 
-    /**
+    */
+/**
      * Создает отчет с очисткой (регистрирует в FormRegistry)
      * Использует переданный dictionaryId для привязки отчета к словарю
-     */
+     *//*
+
     public static ReportSetupResult setupTestReportWithCleanup(
             FormRegistry formRegistry,
             ObjectType reportType,
@@ -132,10 +155,12 @@ public final class ModelHelperr {
         return setupReport(formRegistry, reportType, dictionaryId);
     }
 
-    /**
+    */
+/**
      * Создает отчет без очистки (без регистрации в FormRegistry)
      * Использует переданный dictionaryId для привязки отчета к словарю
-     */
+     *//*
+
     public static ReportSetupResult setupTestReportWithoutCleanup(ObjectType reportType, int dictionaryId) {
         return setupReport(null, reportType, dictionaryId);
     }
@@ -144,9 +169,11 @@ public final class ModelHelperr {
     // INDICATOR (опционально)
     // =========================================================================
 
-    /**
+    */
+/**
      * Создает показатель без очистки
-     */
+     *//*
+
     public static SuccessObjectDto createIndicatorWithoutCleanup(ObjectType indicatorType) {
         return createObject(indicatorType);
     }
@@ -258,4 +285,4 @@ public final class ModelHelperr {
                 "Тестовый элемент для проверки заполнения 2"
         );
     }
-}
+}*/
