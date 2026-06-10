@@ -1,0 +1,58 @@
+[versions]
+junit = "5.14.4"
+junit-platform = "1.14.4"
+jsoup = "1.22.2"
+allure = "2.35.2"
+selenide = "6.19.0"
+rest-assured = "6.0.0"
+owner = "1.0.12"
+assertj = "3.27.7"
+logback = "1.5.34"
+slf4j = "2.0.18"
+datafaker = "2.5.4"
+lombok = "1.18.46"
+awaitility = "4.3.0"
+vault = "5.1.0"
+ashot = "1.5.4"
+fasterxml = "2.19.2"
+pdfbox = "3.0.7"
+poi-ooxml = "5.5.1"
+
+[libraries]
+
+# Logs
+logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+slf4j = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+
+# JUnit
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit-platform-engine = { module = "org.junit.platform:junit-platform-engine", version.ref = "junit-platform" }
+
+# REST
+rest-assured = { module = "io.rest-assured:rest-assured", version.ref = "rest-assured" }
+rest-assured-schema = { module = "io.rest-assured:json-schema-validator", version.ref = "rest-assured" }
+
+# WEB
+selenide = { module = "com.codeborne:selenide", version.ref = "selenide" }
+selenide-selenoid = { module = "com.codeborne:selenide-selenoid", version.ref = "selenide" }
+
+# Allure
+allure-junit5 = { module = "io.qameta.allure:allure-junit5", version.ref = "allure" }
+allure-rest-assured = { module = "io.qameta.allure:allure-rest-assured", version.ref = "allure" }
+allure-selenide = { module = "io.qameta.allure:allure-selenide", version.ref = "allure" }
+
+# Utils
+owner = { module = "org.aeonbits.owner:owner", version.ref = "owner" }
+assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+datafaker = { module = "net.datafaker:datafaker", version.ref = "datafaker" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
+awaitility = { module = "org.awaitility:awaitility", version.ref = "awaitility" }
+vault = { module = "com.bettercloud:vault-java-driver", version.ref = "vault" }
+ashot = { module = "ru.yandex.qatools.ashot:ashot", version.ref = "ashot" }
+jackson-dataformat-xml = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-xml", version.ref = "fasterxml" }
+jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version.ref = "fasterxml" }
+pdfbox = { module = "org.apache.pdfbox:pdfbox", version.ref = "pdfbox" }
+poi-ooxml = { module = "org.apache.poi:poi-ooxml", version.ref = "poi-ooxml" }
+
+# Lombok
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }

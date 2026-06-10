@@ -232,7 +232,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги")
+    @Step("Получить списк наименований госуслуг в справочнике DICT_GU и проверить на добавление в справочник созданной госуслуги")
     public FormAddingGuPage getListOfNameGuInDictionary(int httpStatusCode, String guName) {
         navigatorCdp2Steps
                 .getListOfNameGuInDictionary(httpStatusCode, guName);

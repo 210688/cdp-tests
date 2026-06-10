@@ -182,7 +182,10 @@ public enum ConstructorFormEndpoint {
             PROD, "prod/values/%s",
             PREPRODCDPV2, "filestorage/api/File/",
             PRODCDPV2, "filestorage/api/File/"
-    )),
+
+    ),
+            "Скачивание файла из filestore"
+    ),
 
     LOAD_FILE_IN_STORAGE_TYPE_ENDPOINT(Map.of(
             STAGE, "stage/values/%s",
@@ -350,8 +353,8 @@ public enum ConstructorFormEndpoint {
                     STAGE, "app/cdpmain/navigator/#/home",
                     PREPROD, "app/cdpmain/navigator/#/home",
                     PROD, "app/cdpmain/navigator/#/home",
-                    PREPRODCDPV2, "subjects/api/Subjects/GetUsers",
-                    PRODCDPV2, "subjects/api/Subjects/GetUsers"
+                    PREPRODCDPV2, "subjects/api/Users/GetUsers",
+                    PRODCDPV2, "subjects/api/Users/GetUsers"
             )),
 
     GET_USERS_FOR_ROLE
@@ -481,6 +484,15 @@ public enum ConstructorFormEndpoint {
                     PRODCDPV2, "subjects/api/Users/CreateUser"
             )),
 
+    DELETE_USER
+            (Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "subjects/api/Users/DeleteUser?userId=%s",
+                    PRODCDPV2, "subjects/api/Users/DeleteUser?userId=%s"
+            )),
+
     GET_USER_BY_USER_NAME
             (Map.of(
                     STAGE, "app/cdpmain/navigator/#/home",
@@ -498,7 +510,6 @@ public enum ConstructorFormEndpoint {
                     PREPRODCDPV2, "subjects/api/Users/GetUserById?userId=%s",
                     PRODCDPV2, "subjects/api/Users/GetUserById?userId=%s"
             )),
-
 
     DELETE_ROLES_FROM_USER
             (Map.of(
@@ -561,7 +572,53 @@ public enum ConstructorFormEndpoint {
             PRODCDPV2, "filestorage/api/File/%s"
     ),
             "Удаление файла из filestore."
+    ),
+
+    UPDATE_FILE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/%s",
+                    PRODCDPV2, "filestorage/api/File/%s"
+            ),
+            "Обновление файла."
+    ),
+
+    GET_FILE_AS_BASE64(
+            Map.of(
+            STAGE, "app/cdpmain/navigator/#/home",
+            PREPROD, "app/cdpmain/navigator/#/home",
+            PROD, "app/cdpmain/navigator/#/home",
+            PREPRODCDPV2, "filestorage/api/File/GetFileAsBase64?fileId=%s",
+            PRODCDPV2, "filestorage/api/File/GetFileAsBase64?fileId=%s"
+    ),
+            "Получить файла в виде base64 строки."
+                    ),
+
+    GET_FILE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/%s",
+                    PRODCDPV2, "filestorage/api/File/%s"
+            ),
+            "Получить файл."
+    ),
+
+    GET_DEFAULT_STORAGE_TYPE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/GetDefaultStorageType",
+                    PRODCDPV2, "filestorage/api/File/GetDefaultStorageType"
+            ),
+            "Получить файл из хранилища по умолчанию."
     );
+
+
 
     private final Map<Environment, String> urlsByEnv;
     private final String description;

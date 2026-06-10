@@ -132,7 +132,7 @@ public class FormAddingGfPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Получение списка наименований госфункций в справочнике DICT_GF и проверка на добавление в справочник созданной госфункции")
+    @Step("Получить список наименований госфункций в справочнике DICT_GF и проверить на добавление в справочник созданной госфункции")
     public FormAddingGfPage getListOfNameGfInDictionary(int httpStatusCode, String gfName) {
         navigatorCdp2Steps
                 .getListOfNameGfInDictionary(httpStatusCode, gfName);

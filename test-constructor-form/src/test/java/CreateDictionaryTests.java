@@ -5,7 +5,10 @@ import helpers.junit.annotations.cdp_2.ServiceUser;
 import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
-import models.constructorForm.*;
+import models.constructorForm.ErrorResponseDto;
+import models.constructorForm.FormSetupResult;
+import models.constructorForm.SuccessObjectDto;
+import models.constructorForm.TestElementData;
 import models.constructorForm.update.ObjectFormResponse;
 import models.dictionary.DictionaryModel;
 import org.junit.jupiter.api.DisplayName;
@@ -31,7 +34,6 @@ import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
-import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static steps.AssertionService.*;
 import static steps.ConstructorFormSteps.*;
@@ -45,12 +47,12 @@ import static utils.RandomUtils.generateEnglishStringMixed;
 @Epic("SMART")
 @Feature("LCS")
 public class CreateDictionaryTests extends ConstructorFormTestBase {
-    private static final String result = generateEnglishStringMixed(201);
+    private static final String nameDictionary = generateEnglishStringMixed(201);
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
 
     @Test
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("32680")
     @Owner("Soldatov")
     @Layer("api")
@@ -81,7 +83,7 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
 
     @Test
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("34162")
     @Owner("Soldatov")
     @Layer("api")
@@ -102,29 +104,31 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     }
 
     @Test
+    @Comment(description = "[PROD] При создании справочника с name > 200 символов API возвращает HTML 500 вместо JSON ошибки",
+            issue = "https://itpm.mos.ru/browse/CDP-2685")
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("32681")
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Создать справочник превышающий разрешенное количество символов в имени")
-    @Description("Проверить, что справочник не создается, если превышен лимит символов на создание в количестве 201 символа")
+    @DisplayName("Создать справочник превышающий 200 символов в имени")
+    @Description("Проверить, что справочник не создан, если превышен лимит символов в имени в количестве 201 символа")
     void checkLimitSymbolCreateDictionary() {
         ErrorResponseDto errorDto = createObject(DICTIONARY, d -> d
                         .setObjectType("Dictionary")
                         .setCode("dictionary_autotest")
-                        .setName(result)
+                        .setName(nameDictionary)
                         .setAuthor("autotest")
-                        .setParentId(2729),
-                SC_INTERNAL_SERVER_ERROR
+                        .setParentId(folderId),
+                500
         );
         verifyDictionaryNameValidationError(errorDto, "value too long for type character varying(200)");
     }
 
     @Test
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("21759")
     @Owner("Soldatov")
     @Layer("api")
@@ -148,7 +152,7 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
 
     @Test
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("32684")
     @Owner("Soldatov")
     @Layer("api")
@@ -173,7 +177,7 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     }
 
     @Test
-    @Story("Изменения отчета")
+    @Story("Изменения отчёта")
     @Component("Строки")
     @Action("Переместить строку")
     @Modules("Переместить строку")
@@ -240,7 +244,7 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
 
     @Test
     @Story("Изменения справочника")
-    @Component("История изменений / Добавление атрибута")
+    @Component("История изменений/Добавление атрибута")
     @AllureId("21758")
     @Owner("Soldatov")
     @Layer("api")
