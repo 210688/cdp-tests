@@ -35,6 +35,7 @@ import static steps.ConstructorFormSteps.getFileFromStorage;
 import static steps.FileStorageValidator.loadFileInDictionaryCell;
 import static utils.TestFileFactory.txt;
 import static utils.TestFileFactory.xml;
+import static utils.constructorFormUtils.AttributeFixtures.file;
 
 @UseTestFiles
 @DeleteObjectFromCreate
@@ -78,18 +79,11 @@ public class DownloadLoadFilesFromDictionaryTests {
             );
         };
 
-/*        FormSetupResult result = setupTestDictionaryWithCleanup(
-                formRegistry,
-                DICTIONARY,
-                testData,
-                DEFAULT_ATTRIBUTES,
-                file()
-        );*/
-
         FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
                 .registerForCleanup(formRegistry)
                 .withElements(testData)
                 .withAttributes(DEFAULT_ATTRIBUTES)
+                .withAdditionalAttributes(file())
                 .create();
 
         int dictionaryId = result.getDictionaryId();
@@ -147,6 +141,7 @@ public class DownloadLoadFilesFromDictionaryTests {
                 .registerForCleanup(formRegistry)
                 .withElements(testData)
                 .withAttributes(DEFAULT_ATTRIBUTES)
+                .withAdditionalAttributes(file())
                 .create();
 
         int dictionaryId = result.getDictionaryId();
