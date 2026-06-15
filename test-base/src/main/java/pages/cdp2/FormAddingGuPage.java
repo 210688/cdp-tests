@@ -143,7 +143,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Ввести в поле \"Форма дополнительных сведений\" тестовое значение")
+    @Step("Ввести в поле \"Код формы дополнительных сведений\" тестовое значение")
     public FormAddingGuPage enterAdditionalInformationFormOfGu() {
         valueOfAdditionalInformationFormOfGu = valuesOfGu.getAdditionalInformationFormOfGu();
         additionalInformationFormOfGuField.setValue(valueOfAdditionalInformationFormOfGu);

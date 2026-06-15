@@ -881,7 +881,7 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser333.getLogin(), newUser333.getLogin());
+                .authorizationInGovernmentEmployee(newUser333.getLogin(), newUser333.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
                 .clickEditAppButton();
@@ -1546,7 +1546,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
