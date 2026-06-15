@@ -1,5 +1,6 @@
 package utils.validators;
 
+import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import utils.SoftAssertUtils;
 
@@ -14,7 +15,7 @@ public class PdfValidator {
 
     public void checkPdfPageCount(Path filePath, int expectedPageCount) {
         step("Проверить количество страниц PDF", () -> {
-            try (PDDocument document = PDDocument.load(filePath.toFile())) {
+            try (PDDocument document = Loader.loadPDF(filePath.toFile())) {
 
                 softAssertions().assertThat(document.getNumberOfPages())
                         .as("Количество страниц PDF")

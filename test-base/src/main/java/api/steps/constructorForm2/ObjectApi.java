@@ -27,7 +27,7 @@ public class ObjectApi {
      */
     @SuppressWarnings("unchecked")
     public static <T> T createObject(ObjectType type, Consumer<SuccessObjectDto> customizer, int expectedStatus) {
-        return step("Создание " + type.name().toLowerCase() + " (ожидается статус " + expectedStatus + ")", () -> {
+        return step("Создать " + type.displayName, () -> {
 
             SuccessObjectDto requestBody = buildFormData(type, customizer);
 

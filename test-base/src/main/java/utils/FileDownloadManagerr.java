@@ -1,6 +1,7 @@
 package utils;
 
 import io.restassured.response.Response;
+import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.apache.poi.ss.usermodel.*;
@@ -432,7 +433,7 @@ public class FileDownloadManagerr {
                 throw new RuntimeException("Ошибка при получении размера файла: " + fileName, e);
             }
 
-            try (PDDocument document = PDDocument.load(filePath.toFile())) {
+            try (PDDocument document = Loader.loadPDF(filePath.toFile())) {
                 int totalPages = document.getNumberOfPages();
                 if (startPage < 1 || endPage > totalPages || startPage > endPage) {
                     throw new IllegalArgumentException("Неверный диапазон страниц: " + startPage + "-" + endPage);
@@ -468,7 +469,7 @@ public class FileDownloadManagerr {
 
     // Метод для проверки всей книги (всех страниц)
     public void checkPdfFileContent(String fileName, String expectedContent) {
-        try (PDDocument document = PDDocument.load(Path.of(downloadPath, fileName).toFile())) {
+        try (PDDocument document = Loader.loadPDF(Path.of(downloadPath, fileName).toFile())) {
             int totalPages = document.getNumberOfPages();
             checkPdfContentInPageRange(fileName, 1, totalPages, expectedContent);
         } catch (IOException e) {
@@ -485,7 +486,7 @@ public class FileDownloadManagerr {
         step("Проверить количество страниц в PDF файле " + fileName, () -> {
             Path filePath = Path.of(downloadPath, fileName);
 
-            try (PDDocument document = PDDocument.load(filePath.toFile())) {
+            try (PDDocument document = Loader.loadPDF(filePath.toFile())) {
                 int actualPageCount = document.getNumberOfPages();
                 if (actualPageCount != expectedPageCount) {
                     throw new AssertionError(

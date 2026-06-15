@@ -9,11 +9,12 @@ import java.util.Map;
 @Getter
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ErrorResponse {
-
     private Map<String, List<String>> errors;
 
-
-    public void setErrors(Map<String, List<String>> errors) {
-        this.errors = errors;
+    @Override
+    public String toString() {
+        return "ErrorResponse{" +
+                "errors=" + errors +
+                '}';
     }
 }

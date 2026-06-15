@@ -20,6 +20,7 @@ public class UserInfoSteps {
              Response response = givenAs()
                     .get(GET_ALL_USERS.getUrl())
                     .then()
+                     .log().all()
                     .statusCode(200)
                     .extract().response();
             return response.jsonPath().getObject("", new TypeRef<>() {

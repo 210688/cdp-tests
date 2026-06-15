@@ -90,7 +90,7 @@ public class AccessTests {
     }
 
     @Test
-    @Comment(description = "Получение списка пользователей")
+    @Comment(description = "Получить список пользователей")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("21192")
     @Owner("Soldatov")

@@ -55,40 +55,58 @@ public class FilestorageResponseAssertions {
         return this;
     }
 
-    public void assertAll() {
-        softly.assertAll();
+    @Step("Проверить скачанный файл")
+    public FilestorageResponseAssertions downloadedFile(
+            String expectedContentType,
+            String expectedFileName,
+            String expectedBody
+    ) {
+        hasStatusCode(200);
+        hasContentType(expectedContentType);
+        hasContentDispositionFileName(expectedFileName);
+        hasBody(expectedBody);
+
+        return this;
     }
 
-    @Step("Проверить content-type: {expectedContentType}")
     public FilestorageResponseAssertions hasContentType(String expectedContentType) {
+
         softly.assertThat(response.contentType())
+                .as("content-type")
                 .contains(expectedContentType);
 
         return this;
     }
 
-    @Step("Проверить имя файла в content-disposition: {expectedFileName}")
     public FilestorageResponseAssertions hasContentDispositionFileName(String expectedFileName) {
+
         softly.assertThat(response.header("content-disposition"))
+                .as("content-disposition")
                 .contains("attachment")
                 .contains("filename=" + expectedFileName);
 
         return this;
     }
 
-    @Step("Проверить содержимое файла")
     public FilestorageResponseAssertions hasBody(String expectedBody) {
+
         softly.assertThat(response.asString())
+                .as("body")
                 .isEqualTo(expectedBody);
 
         return this;
     }
 
-    @Step("Проверить status code: {expectedStatusCode}")
     public FilestorageResponseAssertions hasStatusCode(int expectedStatusCode) {
+
         softly.assertThat(response.statusCode())
+                .as("status code")
                 .isEqualTo(expectedStatusCode);
 
         return this;
+    }
+
+    public void assertAll() {
+        softly.assertAll();
     }
 }

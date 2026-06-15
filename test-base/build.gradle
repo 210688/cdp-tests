@@ -1,145 +1,35 @@
-import groovy.json.JsonSlurper
-
-// ------------------------
-// Чтение JSON с окружениями
-// ------------------------
-def readEnvironment() {
-    def configFile = file("${rootDir}/test-base/src/main/resources/config/environment.json")
-    if (!configFile.exists()) {
-        throw new GradleException("Файл environment.json не найден: ${configFile}")
-    }
-
-    def json = new JsonSlurper().parseText(configFile.text) as Map
-
-    def available = json["available"] as List ?: []
-    if (available.isEmpty()) {
-        throw new GradleException("Список 'available' в environment.json пустой или отсутствует.")
-    }
-
-    // чтение active
-    def activeFromJson = (json["active"] ?: "stage").toString().trim()
-    if (activeFromJson.isEmpty()) {
-        throw new GradleException("Поле 'active' в environment.json пустое.")
-    }
-
-    // -Denvironment имеет приоритет
-    def env = System.getProperty("environment") ?: activeFromJson
-
-    if (!available.contains(env)) {
-        throw new GradleException("Окружение '${env}' недопустимо! Доступные: ${available}")
-    }
-
-    return env
-}
-
-buildscript {
-    ext {
-        junitVersion = '5.9.3'
-        junitengineVersion = '1.9.2'
-        jsoupVersion = '1.15.4'
-        allureVersion = '2.17.2'
-        selenideVersion = '6.19.0'
-        restAssuredVersion = '5.4.0'
-        ownerVersion = '1.0.12'
-        assertjVersion = '3.24.2'
-        logbackVersion = '1.4.7'
-        slf4jVersion = '2.0.5'
-        javafakerVersion = '1.0.2'
-        lombokVersion = '1.18.30'
-        awaitilityVersion = '4.2.0'
-        postgresqlVersion = "42.7.3"
-        fasterxmlVersion = "2.14.0"
-        pdfboxVersion = "2.0.9"
-        poiOoxmlVersion = "5.3.0"
-        vaultVersion = "5.1.0"
-        ashot = "1.5.4"
-    }
-}
-
-plugins {
-    id 'java-library'
-    id 'io.qameta.allure' version '2.9.6'
-    id 'io.freefair.lombok' version '8.6'
-}
-
-group 'ru.mos.smart'
-version '1.0'
-
-repositories {
-    maven {
-        url "https://repo-mirror.mos.ru/repository/maven-central/"
-    }
-}
-
-allure {
-    version.set("${allureVersion}")
-    adapter {
-        aspectjVersion.set("1.9.19")
-        autoconfigure.set(true)
-        aspectjWeaver.set(true)
-    }
-}
 
 dependencies {
-    // Logs
-    implementation "ch.qos.logback:logback-classic:${logbackVersion}"
-    implementation "org.slf4j:slf4j-api:${slf4jVersion}"
-    // JUnit
-    implementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
-    implementation "org.junit.platform:junit-platform-engine:${junitengineVersion}"
-    // REST
-    implementation "io.rest-assured:rest-assured:${restAssuredVersion}"
-    implementation "io.rest-assured:json-schema-validator:${restAssuredVersion}"
-    // Allure
-    implementation "io.qameta.allure:allure-rest-assured:${allureVersion}"
-    implementation "io.qameta.allure:allure-junit5:${allureVersion}"
-    implementation "io.qameta.allure:allure-selenide:${allureVersion}"
-    // WEB
-    implementation "com.codeborne:selenide-selenoid:${selenideVersion}"
-    //XML
-    implementation "com.fasterxml.jackson.dataformat:jackson-dataformat-xml:${fasterxmlVersion}"
-    // Utils
-    implementation "org.aeonbits.owner:owner:${ownerVersion}"
-    implementation "org.assertj:assertj-core:${assertjVersion}"
-    implementation "com.github.javafaker:javafaker:${javafakerVersion}"
-    implementation "org.jsoup:jsoup:${jsoupVersion}"
-    implementation "org.awaitility:awaitility:${awaitilityVersion}"
-    implementation "org.apache.pdfbox:pdfbox:${pdfboxVersion}"
-    implementation "org.apache.poi:poi-ooxml:${poiOoxmlVersion}"
-    implementation "com.bettercloud:vault-java-driver:${vaultVersion}"
-    implementation "ru.yandex.qatools.ashot:ashot:${ashot}"
+    implementation libs.logback
+    implementation libs.slf4j
 
-    // Lombok
-    annotationProcessor  "org.projectlombok:lombok:${lombokVersion}"
-    compileOnly "org.projectlombok:lombok:${lombokVersion}"
-}
+    implementation libs.junit.jupiter
+    implementation libs.junit.platform.engine
 
-compileJava {
-    options.encoding = 'UTF-8'
-}
-compileTestJava {
-    options.encoding = 'UTF-8'
-}
-// ------------------------
-// Установка окружения и вывод
-// ------------------------
-def env = readEnvironment()
-System.setProperty("environment", env)
-println "Используем environment: ${env}"
+    implementation libs.rest.assured
+    implementation libs.rest.assured.schema
 
-// ------------------------
-// Настройка Test-тасок
-// ------------------------
-tasks.withType(Test).configureEach {
-    systemProperty "environment", env
+    implementation libs.allure.rest.assured
+    implementation libs.allure.junit5
+    implementation libs.allure.selenide
 
+    implementation libs.selenide.selenoid
 
-    useJUnitPlatform()
+    implementation platform(libs.jackson.bom)
+    implementation libs.jackson.dataformat.xml
 
-    testLogging {
-        events "started", "skipped", "passed", "failed", "standard_error", "standard_out"
-        exceptionFormat "short"
-    }
+    implementation libs.owner
+    implementation libs.assertj
+    implementation libs.datafaker
+    implementation libs.jsoup
+    implementation libs.awaitility
+    implementation libs.pdfbox
+    implementation libs.poi.ooxml
+    implementation libs.vault
+    implementation libs.ashot
+
+    compileOnly libs.lombok
+    annotationProcessor libs.lombok
 }
 
 def testTags = [
