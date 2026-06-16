@@ -1,0 +1,1 @@
+[{"name":"inn","type":"STRING","description":"ИНН","required":false,"parentName":"ServiceProperties","groupType":"SEQUENCE"},{"name":"ogrn","type":"STRING","description":"ОГРН","required":false,"parentName":"ServiceProperties","groupType":"SEQUENCE"}]

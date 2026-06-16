@@ -598,7 +598,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_ODOPM_MESSAGE_RESPONSE", "filesForTests/catalogs/catalogs_odopm_response/stage/response.json");
         stageValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
         stageValues.put("RNIP_SERVICE_CREATE_REQUEST", "filesForTests/rnip/rnip_service_create/request.json");
-        stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
+        stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/stage/response.json");
         stageValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         stageValues.put("CATALOGS_NOEMPTY_EHD_ID", "8028b136-e422-4bc8-937f-e11403a1d6f1");
         stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "6cb0a83d-6d93-49de-9a5e-7d4015c9faca");
@@ -1200,7 +1200,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_ODOPM_MESSAGE_RESPONSE", "filesForTests/catalogs/catalogs_odopm_response/preprod/response.json");
         preProdValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
         preProdValues.put("RNIP_SERVICE_CREATE_REQUEST", "filesForTests/rnip/rnip_service_create/request.json");
-        preProdValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
+        preProdValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/preprod/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "QSUNR");
         preProdValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         preProdValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/response.json");
@@ -1747,7 +1747,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_ODOPM_ODGECT_ID", "07ef7052-9345-455b-bc1a-be94fa1801a9");
         prodValues.put("CATALOGS_ODOPM_MESSAGE_RESPONSE", "filesForTests/catalogs/catalogs_odopm_response/prod/response.json");
         prodValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
-        prodValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
+        prodValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/prod/response.json");
         prodValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "3d9b5474-5dd7-4702-86b3-58a388dd3f77");
         prodValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "VPRWS");
         prodValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
