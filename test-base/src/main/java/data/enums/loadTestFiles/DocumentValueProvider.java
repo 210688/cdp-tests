@@ -422,7 +422,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_CRUD_FETCH_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch/response/stage/response.json");
         stageValues.put("CATALOGS_CRUD_FETCH_ID", "01b1920b-c52c-4319-add5-c935ed98a206");
         stageValues.put("CATALOGS_CRUD_FETCH_ID_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch_id/stage/response.json");
-        stageValues.put("ADDRESSES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_building_id/response.json");
+        stageValues.put("ADDRESSES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_building_id/stage/response.json");
         stageValues.put("MAIL_CRUD_FIND_ID", "00020246-4c10-4eda-b49b-9fa533a4a9fd");
         stageValues.put("MAIL_CRUD_FIND_ID_RESPONSE", "filesForTests/mail/mail_crud_fetch_id/stage/response.json");
         stageValues.put("MANAGEMENT_LOG_ID", "0269eab5-1612-42b4-8945-db15f477ddd3");
@@ -1024,7 +1024,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_CRUD_FETCH_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch/response/preprod/response.json");
         preProdValues.put("CATALOGS_CRUD_FETCH_ID", "01b1196d-2082-4bbe-9f54-56f4227ed12b");
         preProdValues.put("CATALOGS_CRUD_FETCH_ID_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch_id/preprod/response.json");
-        preProdValues.put("ADDRESSES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_building_id/response.json");
+        preProdValues.put("ADDRESSES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_building_id/preprod/response.json");
         preProdValues.put("MAIL_CRUD_FIND_ID", "00014c52-fcbc-4784-afc9-459e65b21e3c");
         preProdValues.put("MAIL_CRUD_FIND_ID_RESPONSE", "filesForTests/mail/mail_crud_fetch_id/preprod/response.json");
         preProdValues.put("MANAGEMENT_LOG_ID", "032f9d45-a115-445a-bea4-61ea09de6f90");
@@ -1589,7 +1589,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_CRUD_FETCH_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch/response/prod/response.json");
         prodValues.put("CATALOGS_CRUD_FETCH_ID", "023876b3-eb52-435b-be17-2166f190645d");
         prodValues.put("CATALOGS_CRUD_FETCH_ID_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch_id/prod/response.json");
-        prodValues.put("ADDRESSES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_building_id/response.json");
+        prodValues.put("ADDRESSES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_building_id/prod/response.json");
         prodValues.put("MAIL_CRUD_FIND_ID", "00005c10-4150-4def-a2bd-0887b16deab2");
         prodValues.put("MAIL_CRUD_FIND_ID_RESPONSE", "filesForTests/mail/mail_crud_fetch_id/prod/response.json");
         prodValues.put("MANAGEMENT_LOG_ID", "003e92c1-311a-4ce0-bc49-540af83b4142");
