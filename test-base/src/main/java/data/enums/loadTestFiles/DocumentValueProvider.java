@@ -1313,9 +1313,9 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT", "filesForTests/addresses/update_id/request_by_default/request.json");
         prodValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/prod/response.json");
         prodValues.put("ADDRESSES_BUILDING_ID_REQUEST", "filesForTests/addresses/building_id/request.json");
-        prodValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/response.json");
+        prodValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/prod/response.json");
         prodValues.put("ADDRESSES_BUILDING_ID_REQUEST_YEAR", "filesForTests/addresses/building_id/request_year/request.json");
-        prodValues.put("ADDRESSES_BUILDING_ID_RESPONSE_YEAR", "filesForTests/addresses/building_id/response_year/response.json");
+        prodValues.put("ADDRESSES_BUILDING_ID_RESPONSE_YEAR", "filesForTests/addresses/building_id/response_year/prod/response.json");
         prodValues.put("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT", "filesForTests/addresses/request_wkt/request.json");
         prodValues.put("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKT", "filesForTests/addresses/request_wkt/response/response.json");
         prodValues.put("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKID", "filesForTests/addresses/request_wkid/request.json");
