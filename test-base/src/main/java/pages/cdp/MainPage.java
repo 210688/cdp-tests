@@ -157,7 +157,7 @@ public class MainPage {
 
     @Step("Проверить отображение блока  Быстрые ссылки")
     public MainPage checkLoadBlockFormQuickLinks() {
-        $x("//h4[contains(text(),'Быстрые ссылки')]").shouldBe(visible, defaultTimeout());
+        $x("//h4[contains(text(),'Быстрые ссылки')]").shouldBe(visible, uiTimeout());
         return this;
     }
 
