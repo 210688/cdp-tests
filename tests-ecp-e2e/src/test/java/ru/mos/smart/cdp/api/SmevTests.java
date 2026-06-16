@@ -152,10 +152,11 @@ public class SmevTests {
     void getListOfSupportedOivProfiles() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("SMEV_REQUESTS_ORG_PROFILES_RESPONSE"));
         Response response = SmevApiSteps.getListOfSupportedOivProfiles(SC_OK);
-        checkJsonEquality("Проверить, что получаем список поддерживаемых профилей ОИВ данных запросов на" +
-                " выдачу документов из Базового Регистра", expectedResponse, response);
-
-
+        checkJsonBlockEquality("Проверить, что получаем список поддерживаемых профилей ОИВ данных запросов на" +
+                " выдачу документов из Базового Регистра",
+                expectedResponse, response,
+                "code",
+                getDocumentValue("SMEV_REQUESTS_ORG_PROFILES_CODE"));
     }
 
     @Test

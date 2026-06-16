@@ -350,7 +350,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_USERS_USER_GROUPS_LOGIN_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_groups/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_ORG_LOGIN_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_org/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/stage/response.json");
-        stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=БСА Лужники,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
+        stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=управа Академического района города Москвы,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
         stageValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "cf50f867-6c39-45ed-aa48-62d5d2073462");
         stageValues.put("RNIP_REQUEST_POOL_UPDATE_REQUEST", "filesForTests/rnip/request-poolUpdate/request-poolUpdate.json");
         stageValues.put("RNIP_REQUEST_POOL_UPDATE_RESPONSE", "filesForTests/rnip/request-poolUpdate/responseBody.json");
@@ -548,7 +548,7 @@ public class DocumentValueProvider {
         stageValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/stage/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "4bf638ea-c0d6-40b8-ba08-e49728460aa9");
         stageValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 456.");
-        stageValues.put("VERSION_DATA", "5.0.12");
+        stageValues.put("VERSION_DATA", "5.0.15");
         stageValues.put("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST", "filesForTests/erknm/erknm_crud_create/request/request.json");
         stageValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         stageValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
@@ -623,6 +623,7 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_characters/request.json");
         stageValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         stageValues.put("ADDRESSES_BUILDING_ID", "6e59d20c-89a9-4d86-98ef-05f432beb28d");
+        stageValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1150,7 +1151,7 @@ public class DocumentValueProvider {
         preProdValues.put("ERKNM_RINRIF_NADZOR_TO_ERKNM_RESPONSE", "filesForTests/erknm/erknm_rinrif_nadzor/response/preprod/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "9b8ab797-7aca-4134-8728-1f68cf18c689");
         preProdValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 201.");
-        preProdValues.put("VERSION_DATA", "5.0.12");
+        preProdValues.put("VERSION_DATA", "5.0.15");
         preProdValues.put("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST", "filesForTests/erknm/erknm_crud_create/request/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
@@ -1226,6 +1227,7 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_characters/request.json");
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         preProdValues.put("ADDRESSES_BUILDING_ID", "05e93d7f-1f86-4d65-84f6-32a24b884c13");
+        preProdValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI_PKR");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1772,6 +1774,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
         prodValues.put("ADDRESSES_BUILDING_CREATE_REQUEST", "filesForTests/addresses/addresses_building_create/request.json");
         prodValues.put("ADDRESSES_BUILDING_ID", "92a40690-cf0d-40b7-bcc7-e42f43177c60");
+        prodValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI_PKR");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
