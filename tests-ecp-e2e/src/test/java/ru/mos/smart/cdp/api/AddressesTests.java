@@ -139,10 +139,10 @@ public class AddressesTests {
     @Description("Проверить, что обновляются данные документы value дата через building")
     void updateDocumentDataViaBuilding() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE"));
-        Response response = AddressesSteps.updateDocumentDataViaBuilding("ADDRESSES_BUILDING_ID", SC_OK);
+        Response response = AddressesSteps.updateDocumentDataViaBuilding(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
         checkThatTheseDocumentsAreUpdatedValueDateViaBuilding(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE_YEAR"));
-        Response responses = refreshDocumentDataViaBuildingAgain("ADDRESSES_BUILDING_ID", SC_OK);
+        Response responses = refreshDocumentDataViaBuildingAgain(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
         checkThatTheseConstructionYearDocumentsAreUpdatedViaBuilding(expectedResponses, responses);
     }
 
