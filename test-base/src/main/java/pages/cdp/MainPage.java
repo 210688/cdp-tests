@@ -208,13 +208,13 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Сохранить\"")
     public MainPage clickTheSaveButton() {
-        saveButton.shouldBe(visible, defaultTimeout()).click();
+        saveButton.shouldBe(visible, uiTimeout()).click();
         return this;
     }
 
     @Step("Нажать кнопку \"Закрыть\"")
     public MainPage clickTheCloseButton() {
-        closeButton.shouldBe(visible, defaultTimeout()).click();
+        closeButton.shouldBe(visible, uiTimeout()).click();
 
         return this;
     }
