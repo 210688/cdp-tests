@@ -1,16 +1,2 @@
-<<<<<<< HEAD
 {"id":"05e93d7f-1f86-4d65-84f6-32a24b884c13","building":{"documentId":"05e93d7f-1f86-4d65-84f6-32a24b884c13","documentDate":"2023-11-20","unom":"5239800","use":"нежилое","floor":1,"constructionYear":0,"isDeleted":false}}
-=======
-{
-  "id": "05e93d7f-1f86-4d65-84f6-32a24b884c13",
-  "building": {
-    "documentId": "05e93d7f-1f86-4d65-84f6-32a24b884c13",
-    "documentDate": "2023-11-20",
-    "unom": "5239800",
-    "use": "нежилое",
-    "floor": 1,
-    "constructionYear": 0,
-    "isDeleted": false
-  }
-}
->>>>>>> 1b0e300373fb41cddf77a84698ed01402aa7e642
+

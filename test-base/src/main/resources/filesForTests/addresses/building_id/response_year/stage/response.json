@@ -1,16 +1,2 @@
-<<<<<<< HEAD
 {"id":"6e59d20c-89a9-4d86-98ef-05f432beb28d","building":{"documentId":"6e59d20c-89a9-4d86-98ef-05f432beb28d","documentDate":"2023-11-20","use":"жилое строение","wallMaterial":"деревянные","floor":3,"constructionYear":40,"isDeleted":false}}
-=======
-{
-  "id": "6e59d20c-89a9-4d86-98ef-05f432beb28d",
-  "building": {
-    "documentId": "6e59d20c-89a9-4d86-98ef-05f432beb28d",
-    "documentDate": "2023-11-20",
-    "use": "жилое строение",
-    "wallMaterial": "деревянные",
-    "floor": 3,
-    "constructionYear": 40,
-    "isDeleted": false
-  }
-}
->>>>>>> 1b0e300373fb41cddf77a84698ed01402aa7e642
+
