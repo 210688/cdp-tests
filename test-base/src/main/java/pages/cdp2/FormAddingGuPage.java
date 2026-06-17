@@ -143,8 +143,8 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Ввести в поле \"Форма дополнительных сведений\" тестовое значение")
-    public FormAddingGuPage enterAdditionalInformationFormOfGu() {
+    @Step("Ввести в поле \"Код формы дополнительных сведений\" тестовое значение")
+    public FormAddingGuPage enterAdditionalInformationFormCodeOfGu() {
         valueOfAdditionalInformationFormOfGu = valuesOfGu.getAdditionalInformationFormOfGu();
         additionalInformationFormOfGuField.setValue(valueOfAdditionalInformationFormOfGu);
         return this;
@@ -208,7 +208,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
                 .enterCodeOfGu()
                 .enterShortNameOfGu()
                 .enterShortNameForGenerateAppNumberOfGu()
-                .enterAdditionalInformationFormOfGu()
+                .enterAdditionalInformationFormCodeOfGu()
                 .enterListOfGroundsForRefusalAcceptDocuments()
                 .clickAddingChangeGuButton();
         return this;

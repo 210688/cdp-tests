@@ -6,7 +6,6 @@ import helpers.junit.annotations.cdp_2.ServiceUser;
 import org.junit.jupiter.api.*;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
-import org.junit.jupiter.api.*;
 import utils.PdfComparison;
 import utils.testBase.Cdp2TestBase;
 
@@ -25,15 +24,13 @@ import static org.apache.http.HttpStatus.SC_OK;
 public class CdpTests extends Cdp2TestBase {
     LoadTestUser user = new LoadTestUser(3);
     LoadTestUser newUser = new LoadTestUser(6);
-    LoadTestUser newUser305 = new LoadTestUser(7);
     LoadTestUser newUser333 = new LoadTestUser(8);
     LoadTestUser newUser347 = new LoadTestUser(9);
     LoadTestUser newUser350 = new LoadTestUser(10);
     LoadTestUser newUser359 = new LoadTestUser(11);
     LoadTestUser newUser460 = new LoadTestUser(12);
     LoadTestUser newUser461 = new LoadTestUser(13);
-    LoadTestUser newUser462 = new LoadTestUser(14);
-    LoadTestUser newUser463 = new LoadTestUser(15);
+
 
     @Test
     @Epic("ОАСИ")
@@ -1546,7 +1543,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
