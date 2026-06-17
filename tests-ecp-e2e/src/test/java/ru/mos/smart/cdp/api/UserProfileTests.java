@@ -27,7 +27,6 @@ import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
 import static utils.ProfileMessage.*;
-import static utils.SoftAssertUtils.assertAll;
 
 
 @Epic("OASI")
@@ -140,7 +139,6 @@ public class UserProfileTests {
                 .setDn(USER_LOGIN);
         UserAccountGroups userAddGroup = getUserGroups(getUserGroup, SC_OK);
         checkAddGroupsUser(userAddGroup, "Тестовая учетная запись для блокировки и разблокировки пользователя", "DEMO_VIEW");
-
         UserAccountGroups expectedRemoveUserGroup = new UserAccountGroups()
                 .setDn(USER_LOGIN)
                 .setGroups(new UserGroups[]{});

@@ -33,7 +33,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
             shortNameForGenerateAppNumberOfGuField = $x("//h5[contains(text(), 'Краткое наименование для формирования номера заявления')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
-            additionalInformationFormOfGuField = $x("//h5[contains(text(), 'Форма дополнительных сведений')]" +
+            additionalInformationFormOfGuField = $x("//h5[contains(text(), 'Код формы дополнительных сведений')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
             selectorOfGu = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
             buttonOfSelectorOfGu = $("div.parameters__item"),
@@ -143,7 +143,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Ввести в поле \"Форма дополнительных сведений\" тестовое значение")
+    @Step("Ввести в поле \"Код формы дополнительных сведений\" тестовое значение")
     public FormAddingGuPage enterAdditionalInformationFormOfGu() {
         valueOfAdditionalInformationFormOfGu = valuesOfGu.getAdditionalInformationFormOfGu();
         additionalInformationFormOfGuField.setValue(valueOfAdditionalInformationFormOfGu);
@@ -232,7 +232,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Получение списка наименований госуслуг в справочнике DICT_GU и проверка на добавление в справочник созданной госуслуги")
+    @Step("Получить списк наименований госуслуг в справочнике DICT_GU и проверить на добавление в справочник созданной госуслуги")
     public FormAddingGuPage getListOfNameGuInDictionary(int httpStatusCode, String guName) {
         navigatorCdp2Steps
                 .getListOfNameGuInDictionary(httpStatusCode, guName);

@@ -41,10 +41,41 @@ public class FileStorageUrlResolver {
         );
     }
 
+    public static String resolveUpdate(FileStorageRequest request) {
+        if (request == null) {
+            throw new IllegalArgumentException("Запрос на обновление файла не задан.");
+        }
+
+        if (request.fileId() == null) {
+            throw new IllegalArgumentException("fileId обязателен для обновления файла.");
+        }
+
+        return UPDATE_FILE.getUrlWithParams(
+                request.fileId()
+        );
+    }
+
+    public static String resolveGetFileAsBase64(String fileId) {
+        if (fileId == null || fileId.isBlank()) {
+            throw new IllegalArgumentException("fileId обязателен для получения файла в base64.");
+        }
+
+        return GET_FILE_AS_BASE64.getUrlWithParams(fileId);
+    }
+
+    public static String resolveGetFile(String fileId) {
+        if (fileId == null || fileId.isBlank()) {
+            throw new IllegalArgumentException("fileId обязателен для получения файла.");
+        }
+
+        return GET_FILE.getUrlWithParams(fileId);
+    }
+
     private static void validate(FileStorageRequest request) {
         if (request == null) {
             throw new IllegalArgumentException("Запрос на загрузку файла не задан.");
         }
+
 
         if (request.fileName() == null || request.fileName().isBlank()) {
             throw new IllegalArgumentException("Имя файла обязательно для загрузки.");

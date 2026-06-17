@@ -1,13 +1,11 @@
 package api.steps.cdp.bus;
 
-import com.github.javafaker.Faker;
+
 import io.qameta.allure.Param;
 import io.restassured.response.Response;
 import models.cdp.bus.BusData;
 import models.cdp.dicts.ErrorMessageResponse;
-
-import java.io.File;
-import java.nio.file.Files;
+import net.datafaker.Faker;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.BusEndpoint.*;

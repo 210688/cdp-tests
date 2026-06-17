@@ -20,7 +20,7 @@ public class GatekeeperRestApi {
     private static final String WEB_URL = getWebUrl();
 
     public static Response getExecuteARequestWithoutAuthorization(int httpStatusCode) {
-        return step("Получение статусов регистрации пользователей", () -> {
+        return step("Получить статусы регистрации пользователей", () -> {
             Response response = givenNoAuth()
                     .baseUri(WEB_URL)
                     .get(EXECUTIONG_A_REQUEST_WITHOUT_AUTHORIZATION.getUrl())

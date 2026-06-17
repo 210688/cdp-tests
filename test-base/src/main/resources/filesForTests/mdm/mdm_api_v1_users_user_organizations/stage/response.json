@@ -1,8 +1,17 @@
 {
+<<<<<<< HEAD
         "dn": "ou=Московская административная дорожная инспекция,ou=Организация,ou=Пользователи,dc=cdp,dc=local",
         "name": "Московская административная дорожная инспекция",
         "description": "MOSKOVSKAYA_ADMINISTRATIVNAYA_DOROZHNAYA_INSPEKTSIYA",
         "orgINN": "7707821043",
         "orgOGRN": "5137746161790",
         "orgName": "Московская административная дорожная инспекция"
+=======
+        "dn": "ou=управа Академического района города Москвы,ou=Организация,ou=Пользователи,dc=cdp,dc=local",
+        "name": "управа Академического района города Москвы",
+        "description": "UPRAVA_AKADEMICHESKOGO_RAYONA_GORODA_MOSKVY",
+        "orgINN": "7727233265",
+        "orgOGRN": "1027727017526",
+        "orgName": "управа Академического района города Москвы"
+>>>>>>> 1b0e300373fb41cddf77a84698ed01402aa7e642
     }

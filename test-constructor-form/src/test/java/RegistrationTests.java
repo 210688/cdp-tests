@@ -1,3 +1,4 @@
+import base.BaseRegistrationTest;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
@@ -10,13 +11,13 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 
 import static api.steps.constructorForm2.RegistrationSteps.checkSuccessfulRegistration;
-import static api.steps.constructorForm2.RegistrationSteps.registryUser;
+import static api.steps.constructorForm2.RegistrationSteps.registryNewUser;
 import static api.steps.constructorForm2.UserSteps.getUserByUserName;
 import static utils.DataUtils.*;
 import static utils.PasswordUtils.generateValidPassword;
 
 @ServiceUser
-public class RegistrationTests {
+public class RegistrationTests extends BaseRegistrationTest {
 
     private final String userName = generateRandomUsernameEn();
     private final String displayName = generateRandomUsername(LOCALE_RU);
@@ -26,7 +27,6 @@ public class RegistrationTests {
     private final String password = generateValidPassword();
     private final String email = generateRandomEmailAddressEn();
 
-
     @Test
     @Epic("SMART")
     @Feature("LCS")
@@ -35,7 +35,7 @@ public class RegistrationTests {
     @Layer("api")
     @AllureId("32689")
     @Tags({@Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
-    @DisplayName("Регистрация пользователя в системе 'ЕЦП 2.0' ")
+    @DisplayName("Зарегистрировать нового пользователя в системе 'ЕЦП 2.0'")
     @Description("Проверить, что пользователь успешно зарегистрирован в системе 'ЕЦП 2.0' ")
     public void shouldRegisterUser() {
 
@@ -43,7 +43,6 @@ public class RegistrationTests {
                 .discriminator("UserDto")
                 .userName(userName)
                 .email(email)
-                .displayName(displayName)
                 .firstName(firstName)
                 .lastName(lastName)
                 .phoneNumber(phoneNumber)
@@ -54,8 +53,15 @@ public class RegistrationTests {
                 .user(user)
                 .password(password)
                 .build();
-        Response response = registryUser(request, 200);
-        checkSuccessfulRegistration(response);
-        getUserByUserName(userName, 200);
+
+        Response response = registryNewUser(request, 200);
+
+        checkSuccessfulRegistration(response, 200);
+
+        UserDto actualUser = getUserByUserName(userName, 200);
+
+        checkSuccessfulRegistration(actualUser, user);
+
+        userId = actualUser.getId();
     }
 }

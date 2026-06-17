@@ -1,97 +1,38 @@
-buildscript {
-    ext {
-        junitVersion = '5.9.3'
-        junitengineVersion = '1.9.2'
-        jsoupVersion = '1.15.4'
-        allureVersion = '2.17.2'
-        selenideVersion = '6.19.0'
-        restAssuredVersion = '5.4.0'
-        ownerVersion = '1.0.12'
-        assertjVersion = '3.24.2'
-        logbackVersion = '1.4.7'
-        slf4jVersion = '2.0.5'
-        javafakerVersion = '1.0.2'
-        lombokVersion = '1.18.30'
-        awaitilityVersion = '4.2.0'
-        vaultVersion = "5.1.0"
-    }
-}
-
-plugins {
-    id 'java-library'
-    id 'io.qameta.allure' version '2.9.6'
-}
-
-group 'ru.mos.smart'
-version '1.0'
-
-repositories {
-    maven {
-        url "https://repo-mirror.mos.ru/repository/maven-central/"
-    }
-}
-
-allure {
-    version.set("${allureVersion}")
-    adapter {
-        aspectjVersion.set("1.9.19")
-        autoconfigure.set(true)
-        aspectjWeaver.set(true)
-    }
-}
-
 dependencies {
-    // Logs
-    testImplementation "ch.qos.logback:logback-classic:${logbackVersion}"
-    testImplementation "org.slf4j:slf4j-api:${slf4jVersion}"
-    // JUnit
-    testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
-    testImplementation "org.junit.platform:junit-platform-engine:${junitengineVersion}"
-    // REST
-    testImplementation "io.rest-assured:rest-assured:${restAssuredVersion}"
-    testImplementation "io.rest-assured:json-schema-validator:${restAssuredVersion}"
-    // WEB
-    testImplementation "com.codeborne:selenide-selenoid:${selenideVersion}"
-    // Allure
-    testImplementation "io.qameta.allure:allure-rest-assured:${allureVersion}"
-    testImplementation "io.qameta.allure:allure-junit5:${allureVersion}"
-    // Utils
-    testImplementation "org.aeonbits.owner:owner:${ownerVersion}"
-    testImplementation "org.assertj:assertj-core:${assertjVersion}"
-    testImplementation "com.github.javafaker:javafaker:${javafakerVersion}"
-    testImplementation "org.jsoup:jsoup:${jsoupVersion}"
-    testImplementation "org.awaitility:awaitility:${awaitilityVersion}"
-    testImplementation "com.bettercloud:vault-java-driver:${vaultVersion}"
-    // Lombok
-    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
-    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+    testImplementation libs.logback
+    testImplementation libs.slf4j
+
+    testImplementation libs.junit.jupiter
+    testImplementation libs.junit.platform.engine
+
+    testImplementation libs.rest.assured
+    testImplementation libs.rest.assured.schema
+
+    testImplementation libs.selenide.selenoid
+
+    testImplementation libs.allure.rest.assured
+    testImplementation libs.allure.junit5
+
+    testImplementation libs.owner
+    testImplementation libs.assertj
+    testImplementation libs.datafaker
+    testImplementation libs.jsoup
+    testImplementation libs.awaitility
+    testImplementation libs.vault
+
+    testCompileOnly libs.lombok
+    testAnnotationProcessor libs.lombok
+
     implementation project(":test-base")
 }
 
-compileJava {
-    options.encoding = 'UTF-8'
-}
-compileTestJava {
-    options.encoding = 'UTF-8'
-}
-tasks.withType(Test) {
-    if (System.getProperty("environment") == null) {
-        //System.setProperty("environment", "stage")
-        //System.setProperty("environment", "prod")
-        System.setProperty("environment", "preprod")
+tasks.withType(Test).configureEach {
+    def env = System.getProperty("environment") ?: "stage" //preprod, prod
 
-    }
-
+    systemProperty "environment", env
     systemProperties(System.getProperties())
-    useJUnitPlatform()
-
-    testLogging {
-        events "started", "skipped", "passed", "failed", "standard_error", "standard_out"
-        exceptionFormat "short"
-    }
 }
 
-// Запуск только stage, исключая flaky
 tasks.register('stageExcludeFlaky', Test) {
     group = "regress"
     description = "Запуск тестов с тегом stage, исключая тесты с тегом flaky"
@@ -102,7 +43,6 @@ tasks.register('stageExcludeFlaky', Test) {
     }
 }
 
-// Запуск только preprod, исключая flaky
 tasks.register('preprodExcludeFlaky', Test) {
     group = "regress"
     description = "Запуск тестов с тегом preprod, исключая тесты с тегом flaky"
@@ -113,7 +53,6 @@ tasks.register('preprodExcludeFlaky', Test) {
     }
 }
 
-// Запуск только prod, исключая flaky
 tasks.register('prodExcludeFlaky', Test) {
     group = "regressions"
     description = "Запуск тестов с тегом prod, исключая тесты с тегом flaky"
@@ -133,120 +72,34 @@ tasks.register('uploadFlakyTests', Test) {
     }
 }
 
-tasks.register('stage', Test) {
-    useJUnitPlatform {
-        includeTags 'stage'
-    }
-}
+def testTags = [
+        'stage',
+        'preprod',
+        'prod',
+        'onlyStageAndPreprod',
+        'regres',
+        'debug',
+        'ci',
+        'map2D',
+        'mapСD',
+        'mkaopugd',
+        'mkapmii',
+        'mkasdprv',
+        'rayon',
+        'mrgp',
+        'oasi',
+        'ossigmip',
+        'ugd',
+        'swagger',
+        'mydistrict',
+        'lcs',
+        'miss'
+]
 
-tasks.register('preprod', Test) {
-    useJUnitPlatform {
-        includeTags 'preprod'
-    }
-}
-
-tasks.register('prod', Test) {
-    useJUnitPlatform {
-        includeTags 'prod'
-    }
-}
-
-tasks.register('onlyStageAndPreprod', Test) {
-    useJUnitPlatform {
-        includeTags 'onlyStageAndPreprod'
-    }
-}
-
-tasks.register('regres', Test) {
-    useJUnitPlatform {
-        includeTags 'regres'
-    }
-}
-
-task debug(type: Test) {
-    useJUnitPlatform {
-        includeTags 'debug'
-    }
-}
-
-task ci(type: Test) {
-    useJUnitPlatform {
-        includeTags 'ci'
-    }
-}
-
-task map2D(type: Test) {
-    useJUnitPlatform {
-        includeTags 'map2D'
-    }
-}
-
-task mapСD(type: Test) {
-    useJUnitPlatform {
-        includeTags 'mapСD'
-    }
-}
-
-task mkaopugd(type: Test) {
-    useJUnitPlatform {
-        includeTags 'mkaopugd'
-    }
-}
-task mkapmii(type: Test) {
-    useJUnitPlatform {
-        includeTags 'mkapmii'
-    }
-}
-task mkasdprv(type: Test) {
-    useJUnitPlatform {
-        includeTags 'mkasdprv'
-    }
-}
-task rayon(type: Test) {
-    useJUnitPlatform {
-        includeTags 'rayon'
-    }
-}
-task mrgp(type: Test) {
-    useJUnitPlatform {
-        includeTags 'mrgp'
-    }
-}
-task oasi(type: Test) {
-    useJUnitPlatform {
-        includeTags 'oasi'
-    }
-}
-task ossigmip(type: Test) {
-    useJUnitPlatform {
-        includeTags 'ossigmip'
-    }
-}
-task ugd(type: Test) {
-    useJUnitPlatform {
-        includeTags 'ugd'
-    }
-}
-task swagger(type: Test) {
-    useJUnitPlatform {
-        includeTags 'swagger'
-    }
-}
-
-task mydistrict(type: Test) {
-    useJUnitPlatform {
-        includeTags 'mydistrict'
-    }
-}
-
-task lcs(type: Test) {
-    useJUnitPlatform {
-        includeTags 'lcs'
-    }
-}
-
-task miss(type: Test) {
-    useJUnitPlatform {
-        includeTags 'miss'
+testTags.each { tagName ->
+    tasks.register(tagName, Test) {
+        useJUnitPlatform {
+            includeTags tagName
+        }
     }
 }

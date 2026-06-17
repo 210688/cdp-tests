@@ -407,7 +407,7 @@ public class FileStoreSteps {
     }
 
     public static Response getListSignFiles(FileFolderData fileAttributes, int httpStatusCode) {
-        return step("Получение списка ЭП файла)", () -> {
+        return step("Получить список ЭП файла)", () -> {
             String endpoint = generateFullUrl(SIGN, GET_LIST_SIGN_FILE, fileAttributes);
             Response listSignFilesResponse = givenServiceUser()
                     .get(FILESTORE_ENDPOINT.getUrl() + endpoint)

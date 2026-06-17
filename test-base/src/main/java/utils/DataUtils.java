@@ -1,11 +1,12 @@
 package utils;
 
-import com.github.javafaker.Faker;
+import net.datafaker.Faker;
 
 import javax.annotation.Nonnull;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class DataUtils {
 
@@ -22,15 +23,23 @@ public class DataUtils {
     }
 
     // ---------- Username ----------
+
     @Nonnull
     public static String generateRandomUsername(Locale locale) {
-        return faker(locale).name().username();
+        return faker(locale).credentials().username();
     }
 
     @Nonnull
     public static String generateRandomUsernameEn() {
-        String randomWord = faker(LOCALE_EN).lorem().word().toLowerCase().replaceAll("[^a-z]", "");
-        return randomWord + "_autotestUser";
+        String randomWord = faker(LOCALE_EN)
+                .lorem()
+                .word()
+                .toLowerCase()
+                .replaceAll("[^a-z]", "");
+
+        int suffix = ThreadLocalRandom.current().nextInt(1000, 10000);
+
+        return randomWord + "_autotestuser_" + suffix;
     }
 
     @Nonnull
@@ -39,23 +48,31 @@ public class DataUtils {
     }
 
     // ---------- Password ----------
+
     public static String generateRandomNegativePassword(Locale locale) {
-        // пример: abc123
         return faker(locale).bothify("???###");
     }
 
     @Nonnull
     public static String generateRandomPositivePassword(Locale locale) {
-        // пример: AbcAAA123
         return faker(locale).bothify("???AAA###");
     }
 
     // ---------- Email ----------
+
     @Nonnull
     public static String generateRandomEmailAddress(Locale locale, String domain) {
-        String safeDomain = (domain == null || domain.isBlank()) ? "krlb.ru" : domain.trim();
-        String userName = faker(locale).name().username().replaceAll("\\W+", "");
-        return userName + "@" + safeDomain;
+        String safeDomain = (domain == null || domain.isBlank())
+                ? "krlb.ru"
+                : domain.trim();
+
+        String username = faker(locale)
+                .credentials()
+                .username()
+                .toLowerCase()
+                .replaceAll("[^a-z0-9._-]", "");
+
+        return username + "@" + safeDomain;
     }
 
     @Nonnull
@@ -64,6 +81,7 @@ public class DataUtils {
     }
 
     // ---------- Phone / Name ----------
+
     @Nonnull
     public static String generateRuPhoneNumber() {
         return "+7" + faker(LOCALE_RU).number().digits(10);
@@ -85,20 +103,21 @@ public class DataUtils {
     }
 
     // ---------- Numbers / Codes ----------
+
     public static long generateRandomNumber(Locale locale, int digits) {
         int safeDigits = Math.max(1, digits);
-        return faker(locale).number().randomNumber(safeDigits, false);
+        return faker(locale).number().randomNumber(safeDigits);
     }
 
     @Nonnull
     public static String generateRandomProcessCodes(Locale locale) {
-        long n = faker(locale).number().randomNumber(1, false);
+        long n = faker(locale).number().randomNumber(1);
         return "!autotest_" + n;
     }
 
     @Nonnull
     public static String generateRandomProcessCode(Locale locale) {
-        long n = faker(locale).number().randomNumber(3, false);
+        long n = faker(locale).number().randomNumber(3);
         return "autotest_" + n + "_test_system!";
     }
 
@@ -107,8 +126,3 @@ public class DataUtils {
         return faker(locale).lorem().word();
     }
 }
-
-
-
-
-
