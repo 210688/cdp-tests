@@ -878,7 +878,7 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser333.getLogin(), newUser333.getLogin());
+                .authorizationInGovernmentEmployee(newUser333.getLogin(), newUser333.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
                 .clickEditAppButton();
