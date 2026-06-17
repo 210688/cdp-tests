@@ -2554,6 +2554,31 @@ public class AddressesSteps {
             return response.as(AddressesBuildingRoot.class);
         });
     }
+
+    public static ErknmData updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses с одним пустым полем \"anyDocumentTypeCode\"", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) в addresses с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
