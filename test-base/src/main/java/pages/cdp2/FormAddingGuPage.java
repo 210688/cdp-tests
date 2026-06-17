@@ -39,12 +39,12 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
             buttonOfSelectorOfGu = $("div.parameters__item"),
             searchFieldOfGu = $("input.selector-parameters__search"),
             guSelector = $("div.selector-parameters__body"),
-            selectPreCreateGu = $("div[title='Автогосуслуга']"),
             addOrChangeButton = $(byText("Добавить/изменить")),
             addNewElementInListOfGroundsForRefusalAcceptDocumentsOfGuField = $("button.btn-type-text"),
             newElementInListOfGroundsForRefusalAcceptDocumentsOfGuField = $("div[title='Новый элемент']"),
             editWindowOfNewElementInListOfGroundsForRefusalAcceptDocumentsOfGuField = $("bsc-ui-agcell-editor.cellEditorComponent textarea.ng-star-inserted"),
             circleApplicantsOfGuField = $("textarea[placeholder='Укажите круг заявителей']");
+
     static String valueOfbasisOfGuField;
     static String valueOfResultProvision;
     static String valueOfCircleOfApplicants;
@@ -144,7 +144,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
     }
 
     @Step("Ввести в поле \"Код формы дополнительных сведений\" тестовое значение")
-    public FormAddingGuPage enterAdditionalInformationFormOfGu() {
+    public FormAddingGuPage enterAdditionalInformationFormCodeOfGu() {
         valueOfAdditionalInformationFormOfGu = valuesOfGu.getAdditionalInformationFormOfGu();
         additionalInformationFormOfGuField.setValue(valueOfAdditionalInformationFormOfGu);
         return this;
@@ -208,7 +208,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
                 .enterCodeOfGu()
                 .enterShortNameOfGu()
                 .enterShortNameForGenerateAppNumberOfGu()
-                .enterAdditionalInformationFormOfGu()
+                .enterAdditionalInformationFormCodeOfGu()
                 .enterListOfGroundsForRefusalAcceptDocuments()
                 .clickAddingChangeGuButton();
         return this;

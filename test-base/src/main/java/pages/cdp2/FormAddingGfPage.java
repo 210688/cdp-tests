@@ -28,7 +28,6 @@ public class FormAddingGfPage extends Cdp2TestBaseForPages {
             searchFieldOfGf = $("input.selector-parameters__search"),
             gfSelector = $("div.selector-parameters__body"),
             selectorOfGf = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
-            selectCreateGf = $("div[title='Госфункция для автотестов']"),
             addOrChangeButton = $(byText("Добавить/изменить"));
     static String valueOfListOfRegulatoryLegalActs;
     static String valueOfResultExecution;

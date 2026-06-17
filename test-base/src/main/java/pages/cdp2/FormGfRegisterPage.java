@@ -14,15 +14,11 @@ public class FormGfRegisterPage {
 
     private static final SelenideElement
             formGfRegisterText = $("h2.bs-text-ex__h2"),
-            createdGfInRegister = $$("span.hyperlinkText")
-                    .findBy(Condition.exactText("Госфункция для автотестов")),
             titleOfCreatedGf = $("h3.bs-text-ex__h3"),
             searchFieldInRegisterOfGf = $("input.formly-input-text__control"),
             filledGfCard = $("div.card-page-view__card");
     private static final ElementsCollection
-            listOfGfInRegister = $$("span.hyperlinkText"),
-            allCreatedGuInRegister = $$("span.hyperlinkText")
-            .filter(Condition.exactText("Госфункция для автотестов"));
+            listOfGfInRegister = $$("span.hyperlinkText");
 
 
     String valueOfAgencyOfGfField = "Правительство Москвы";

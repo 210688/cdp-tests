@@ -14,15 +14,11 @@ public class FormGuRegisterPage {
     private static final SelenideElement
 
             formGuRegisterText = $("h1.bs-text-ex__h1"),
-            createdGuInRegister = $$("span.hyperlinkText")
-                    .findBy(Condition.exactText("Госуслуга для автотестов")),
             titleOfCreatedGu = $("h3.bs-text-ex__h3"),
             searchFieldInRegisterOfGu = $("input.formly-input-text__control"),
             filledGuCard = $("div.card-page-view__card");
     private static final ElementsCollection
-            listOfGuInRegister = $$("span.hyperlinkText"),
-            allCreatedGuInRegister = $$("span.hyperlinkText")
-            .filter(Condition.exactText("Госуслуга для автотестов"));
+            listOfGuInRegister = $$("span.hyperlinkText");
 
     String valueOfAgencyOfGuField = "Правительство Москвы";
 
@@ -77,13 +73,8 @@ public class FormGuRegisterPage {
         filledGuCard.shouldHave(text(valueOfResultProvision));
         filledGuCard.shouldHave(text(valueOfCircleOfApplicants));
         filledGuCard.shouldHave(text(valueOfRequestProvisionApplicant));
-        //filledGuCard.shouldHave(text(valueOfListOfGroundsForRefusalAcceptDocuments));
-        //filledGuCard.shouldHave(text(valueOfShortNameForGenerateAppNumberOfGu));
         filledGuCard.shouldHave(text(valueOfAmountOfFeeChargedToTheApplicant));
         filledGuCard.shouldHave(text(valueOfOtherRequirements));
-        /*filledGuCard.shouldHave(text(valueOfAdditionalInformationFormOfGu));
-        filledGuCard.shouldHave(text(valueOfCodeOfGuField));
-        filledGuCard.shouldHave(text(valueOfShortNameOfGuField));*/
         filledGuCard.shouldHave(text(valueOfServiceProvisionPeriod));
         filledGuCard.shouldHave(text(valueOfRequiredListOfDocuments));
         return this;
