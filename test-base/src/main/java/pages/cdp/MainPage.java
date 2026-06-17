@@ -133,7 +133,7 @@ public class MainPage {
 
     @Step("Проверить отображение блока Реестры в избранном на главной странице")
     public void checkLoadBlockFormRegisterInFavorites() {
-        blockFormMainPage.should(visible, longTimeout());
+        blockFormMainPage.should(visible, longestTimeout());
     }
 
     @Step("Добавить реестры в блок Избранные реестры")
