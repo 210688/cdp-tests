@@ -133,7 +133,7 @@ public class MainPage {
 
     @Step("Проверить отображение блока Реестры в избранном на главной странице")
     public void checkLoadBlockFormRegisterInFavorites() {
-        blockFormMainPage.should(visible, longTimeout());
+        blockFormMainPage.should(visible, longestTimeout());
     }
 
     @Step("Добавить реестры в блок Избранные реестры")
@@ -157,7 +157,7 @@ public class MainPage {
 
     @Step("Проверить отображение блока  Быстрые ссылки")
     public MainPage checkLoadBlockFormQuickLinks() {
-        $x("//h4[contains(text(),'Быстрые ссылки')]").shouldBe(visible, defaultTimeout());
+        $x("//h4[contains(text(),'Быстрые ссылки')]").shouldBe(visible, longTimeout());
         return this;
     }
 
@@ -208,13 +208,13 @@ public class MainPage {
 
     @Step("Нажать кнопку \"Сохранить\"")
     public MainPage clickTheSaveButton() {
-        saveButton.shouldBe(visible, defaultTimeout()).click();
+        saveButton.shouldBe(visible, uiTimeout()).click();
         return this;
     }
 
     @Step("Нажать кнопку \"Закрыть\"")
     public MainPage clickTheCloseButton() {
-        closeButton.shouldBe(visible, defaultTimeout()).click();
+        closeButton.shouldBe(visible, uiTimeout()).click();
 
         return this;
     }

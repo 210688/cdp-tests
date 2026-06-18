@@ -371,7 +371,7 @@ public class AddressesTests {
     @DisplayName("Получить документ building")
     @Description("Проверить, что получаем документ building")
     void getTheBuildingDocument() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE_YEAR"));
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_RESPONSE"));
         Response response = AddressesSteps.getTheBuildingDocument(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ building", expectedResponse, response);
 

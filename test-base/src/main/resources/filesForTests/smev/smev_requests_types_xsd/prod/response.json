@@ -1,0 +1,16 @@
+[
+  {
+    "name": "inn",
+    "type": "STRING",
+    "description": "ИНН",
+    "required": false,
+    "parentName": "ServiceProperties"
+  },
+  {
+    "name": "ogrn",
+    "type": "STRING",
+    "description": "ОГРН",
+    "required": false,
+    "parentName": "ServiceProperties"
+  }
+]

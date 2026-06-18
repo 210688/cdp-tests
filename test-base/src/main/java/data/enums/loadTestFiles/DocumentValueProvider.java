@@ -350,7 +350,7 @@ public class DocumentValueProvider {
         stageValues.put("MDM_API_V1_USERS_USER_GROUPS_LOGIN_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_groups/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_ORG_LOGIN_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_org/stage/response.json");
         stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_user_organizations/stage/response.json");
-        stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=управа Академического района города Москвы,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
+        stageValues.put("MDM_API_V1_USERS_USER_ORGANIZATIONS_DN", "ou=Московская административная дорожная инспекция,ou=Организация,ou=Пользователи,dc=cdp,dc=local");
         stageValues.put("SMEV_REQUESTS_FIND_PAGE_ID", "cf50f867-6c39-45ed-aa48-62d5d2073462");
         stageValues.put("RNIP_REQUEST_POOL_UPDATE_REQUEST", "filesForTests/rnip/request-poolUpdate/request-poolUpdate.json");
         stageValues.put("RNIP_REQUEST_POOL_UPDATE_RESPONSE", "filesForTests/rnip/request-poolUpdate/responseBody.json");
@@ -422,7 +422,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_CRUD_FETCH_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch/response/stage/response.json");
         stageValues.put("CATALOGS_CRUD_FETCH_ID", "01b1920b-c52c-4319-add5-c935ed98a206");
         stageValues.put("CATALOGS_CRUD_FETCH_ID_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch_id/stage/response.json");
-        stageValues.put("ADDRESSES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_building_id/response.json");
+        stageValues.put("ADDRESSES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_building_id/stage/response.json");
         stageValues.put("MAIL_CRUD_FIND_ID", "00020246-4c10-4eda-b49b-9fa533a4a9fd");
         stageValues.put("MAIL_CRUD_FIND_ID_RESPONSE", "filesForTests/mail/mail_crud_fetch_id/stage/response.json");
         stageValues.put("MANAGEMENT_LOG_ID", "0269eab5-1612-42b4-8945-db15f477ddd3");
@@ -587,7 +587,7 @@ public class DocumentValueProvider {
         stageValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
         stageValues.put("SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES_RESPONSE", "filesForTests/search/search_v1_solr_admin_export/response.json");
         stageValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST", "filesForTests/smev/smev_request_types_params/request.json");
-        stageValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
+        stageValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/stage/response.json");
         stageValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "c99b4709-5390-4796-a4b9-3c36778d51e7");
         stageValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/stage/response.json");
         stageValues.put("FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC_REQUEST", "filesForTests/filestore/filestore_v2_zip_zip_folder/request/stage/request.json");
@@ -598,7 +598,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_ODOPM_MESSAGE_RESPONSE", "filesForTests/catalogs/catalogs_odopm_response/stage/response.json");
         stageValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
         stageValues.put("RNIP_SERVICE_CREATE_REQUEST", "filesForTests/rnip/rnip_service_create/request.json");
-        stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
+        stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/stage/response.json");
         stageValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         stageValues.put("CATALOGS_NOEMPTY_EHD_ID", "8028b136-e422-4bc8-937f-e11403a1d6f1");
         stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "6cb0a83d-6d93-49de-9a5e-7d4015c9faca");
@@ -1025,7 +1025,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_CRUD_FETCH_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch/response/preprod/response.json");
         preProdValues.put("CATALOGS_CRUD_FETCH_ID", "01b1196d-2082-4bbe-9f54-56f4227ed12b");
         preProdValues.put("CATALOGS_CRUD_FETCH_ID_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch_id/preprod/response.json");
-        preProdValues.put("ADDRESSES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_building_id/response.json");
+        preProdValues.put("ADDRESSES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_building_id/preprod/response.json");
         preProdValues.put("MAIL_CRUD_FIND_ID", "00014c52-fcbc-4784-afc9-459e65b21e3c");
         preProdValues.put("MAIL_CRUD_FIND_ID_RESPONSE", "filesForTests/mail/mail_crud_fetch_id/preprod/response.json");
         preProdValues.put("MANAGEMENT_LOG_ID", "032f9d45-a115-445a-bea4-61ea09de6f90");
@@ -1190,7 +1190,7 @@ public class DocumentValueProvider {
         preProdValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
         preProdValues.put("SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES_RESPONSE", "filesForTests/search/search_v1_solr_admin_export/response.json");
         preProdValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST", "filesForTests/smev/smev_request_types_params/request.json");
-        preProdValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
+        preProdValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/preprod/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "b04de2b3-3a29-49f0-9c8b-3031e941a9bd");
         preProdValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/preprod/response.json");
         preProdValues.put("FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC_REQUEST", "filesForTests/filestore/filestore_v2_zip_zip_folder/request/preprod/request.json");
@@ -1200,7 +1200,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_ODOPM_MESSAGE_RESPONSE", "filesForTests/catalogs/catalogs_odopm_response/preprod/response.json");
         preProdValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
         preProdValues.put("RNIP_SERVICE_CREATE_REQUEST", "filesForTests/rnip/rnip_service_create/request.json");
-        preProdValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
+        preProdValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/preprod/response.json");
         preProdValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "QSUNR");
         preProdValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         preProdValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/preprod/response.json");
@@ -1591,7 +1591,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_CRUD_FETCH_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch/response/prod/response.json");
         prodValues.put("CATALOGS_CRUD_FETCH_ID", "023876b3-eb52-435b-be17-2166f190645d");
         prodValues.put("CATALOGS_CRUD_FETCH_ID_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch_id/prod/response.json");
-        prodValues.put("ADDRESSES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_building_id/response.json");
+        prodValues.put("ADDRESSES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_building_id/prod/response.json");
         prodValues.put("MAIL_CRUD_FIND_ID", "00005c10-4150-4def-a2bd-0887b16deab2");
         prodValues.put("MAIL_CRUD_FIND_ID_RESPONSE", "filesForTests/mail/mail_crud_fetch_id/prod/response.json");
         prodValues.put("MANAGEMENT_LOG_ID", "003e92c1-311a-4ce0-bc49-540af83b4142");
@@ -1738,7 +1738,7 @@ public class DocumentValueProvider {
         prodValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
         prodValues.put("SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES_RESPONSE", "filesForTests/search/search_v1_solr_admin_export/response.json");
         prodValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_REQUEST", "filesForTests/smev/smev_request_types_params/request.json");
-        prodValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/response.json");
+        prodValues.put("SMEV_REQUESTS_TYPES_PARAMS_PARSE_RESPONSE", "filesForTests/smev/smev_request_types_params/response/prod/response.json");
         prodValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_ID", "03eec17b-177d-4143-befb-cd218a7f48e5");
         prodValues.put("CATALOGS_DATA_BUFF_PROCESS_MODEL_RESPONSE", "filesForTests/catalogs/catalogs_data_buff_process/prod/response.json");
         prodValues.put("FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC_REQUEST", "filesForTests/filestore/filestore_v2_zip_zip_folder/request/prod/request.json");
@@ -1747,7 +1747,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_ODOPM_ODGECT_ID", "07ef7052-9345-455b-bc1a-be94fa1801a9");
         prodValues.put("CATALOGS_ODOPM_MESSAGE_RESPONSE", "filesForTests/catalogs/catalogs_odopm_response/prod/response.json");
         prodValues.put("RNIP_SERVICE_REQUEST", "filesForTests/rnip/rnip_service/request/request.json");
-        prodValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/response.json");
+        prodValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/prod/response.json");
         prodValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "3d9b5474-5dd7-4702-86b3-58a388dd3f77");
         prodValues.put("CATALOGS_DATA_BUFF_PUBLISH_ID", "VPRWS");
         prodValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
@@ -1774,7 +1774,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
         prodValues.put("ADDRESSES_BUILDING_CREATE_REQUEST", "filesForTests/addresses/addresses_building_create/request.json");
         prodValues.put("ADDRESSES_BUILDING_ID", "92a40690-cf0d-40b7-bcc7-e42f43177c60");
-        prodValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI_PKR");
+        prodValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

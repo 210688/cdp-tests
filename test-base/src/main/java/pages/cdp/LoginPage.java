@@ -298,14 +298,14 @@ public class LoginPage {
 
     @Step("Нажать кнопку \"Восстановить\"")
     public LoginPage clickTheRestoreButton() {
-        restoreButton.click();
+        restoreButton.shouldBe(visible, defaultTimeout()).click();
         return this;
 
     }
 
     @Step("Проверить сообщение об ошибке: \"{error}\"")
     public void checkTheErrorMessage(String error) {
-        errorMessage.shouldHave(text(error));
+        errorMessage.shouldHave(text(error), defaultTimeout());
     }
 
     @Step("Проверить окно блокировки восстановления пароля")

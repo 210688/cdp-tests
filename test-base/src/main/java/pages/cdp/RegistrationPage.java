@@ -9,8 +9,7 @@ import static com.codeborne.selenide.Selectors.byName;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static io.qameta.allure.Allure.step;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 public class RegistrationPage {
 
@@ -137,7 +136,7 @@ public class RegistrationPage {
 
     @Step("Клик на кнопку Сохранить")
     public RegistrationPage clickSaveButton() {
-        saveButton.click();
+        saveButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
     @Step("Проверить ошибку \"Некорректная электронная почта!\"")
@@ -159,7 +158,7 @@ public class RegistrationPage {
 
     @Step("Проверить, что \"логин\" пользователя отображается в профиле пользователя")
     public RegistrationPage checkLoginUserInProfile(String login) {
-        $(byText(login)).should(visible, defaultTimeout());
+        $(byText(login)).should(visible, uiTimeout());
         return this;
     }
 
