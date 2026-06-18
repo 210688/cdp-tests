@@ -696,7 +696,7 @@ public class AddressesTests {
     @Description("Проверить, что обновляются данные документа с одним пустым полем \"id\" в addresses")
     void updateDocumentDataWithOneEmptyIdFieldInAddresses() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataWithOneEmptyIdFieldInAddresses("NULL", SC_NOT_FOUND);
-        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithOneEmptyIdFieldInAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithOneEmptyIdFieldInAddresses(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
     }
 
     @Test
@@ -748,7 +748,7 @@ public class AddressesTests {
     @Description("Проверить, что обновляются данные документа c двумя id в addresses")
     void updateDocumentDataWithTwoIdsAddresses() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataWithTwoIdsAddresses("1262964122", "1262964122", SC_NOT_FOUND);
-        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithTwoIdsAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithTwoIdsAddresses(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
     }
 
     @Test
@@ -760,7 +760,7 @@ public class AddressesTests {
     @Description("Проверить, что обновляются данные документа на неподдерживаемый id в addresses")
     void updateDocumentDataToAnUnsupportedIdAddresses() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataToAnUnsupportedIdAddresses("1262964122!", SC_NOT_FOUND);
-        AddressesSteps.verifyThatTheDocumentDataIsUpdatedToAnUnsupportedIdAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedToAnUnsupportedIdAddresses(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
     }
 
     @Test
@@ -1478,7 +1478,7 @@ public class AddressesTests {
     void updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithOneEmptyFieldId() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithOneEmptyFieldId
                 ("ADDRESS", "NULL", SC_NOT_FOUND);
-        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithOneEmptyFieldId(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_ADDRESS_NOT_FOUND.content);
+        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithOneEmptyFieldId(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_ADDRESS_NOT_FOUND.content);
     }
 
     @Test
