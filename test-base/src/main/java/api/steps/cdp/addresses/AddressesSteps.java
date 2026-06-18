@@ -2607,7 +2607,7 @@ public class AddressesSteps {
     }
 
     public static ErknmData updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithOneEmptyFieldJsonPatch(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
-        return step("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses с одним пустым полем \"id\"", () -> {
+        return step("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses с одним пустым полем \"jsonPatch\"", () -> {
             String requestMessage = "{}";
             Response response = givenServiceUser()
                     .body(requestMessage)
