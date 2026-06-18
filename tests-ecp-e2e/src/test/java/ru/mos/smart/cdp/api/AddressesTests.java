@@ -1464,7 +1464,7 @@ public class AddressesTests {
     void updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode
                 ("NULL", "645668116", SC_NOT_FOUND);
-        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENTS_TYPE_IS_NOT_SUPPORTED_UPDATE.content);
+        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENTS_TYPE_IS_NOT_SUPPORTED.content);
     }
 
     @Test
