@@ -48,12 +48,13 @@ public enum ErrorMessageApi {
             " Документ не найден."),
     VERIFY_DOCUMENT_ACCESS("Установить права доступа в соответствии с заявкой: ресурс не найден, Ошибка получения документа Заявка на предоставление прав доступа.," +
             " Документ не найден."),
-    DOCUMENTS_TYPE_IS_NOT_SUPPORTED_UPDATE("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Тип документа не поддерживается."),
-
     DOCUMENTS_TYPE_IS_NOT_SUPPORTED("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Тип документа не поддерживается."),
     DOCUMENT_NOT_FOUND("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Ошибка патча документа Заявка на предоставление прав доступа.," +
             " Документ не найден."),
-    UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND("Обновление данных документа: ресурс не найден, Ошибка патча документа Адрес.," +
+    UPDATEDOCUMENT_DATA_RESOURCE_ADDRESS_NOT_FOUND("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Ошибка патча документа Адрес.," +
+            " Документ не найден."),
+
+    UPDATEDOCUMENT_DATA_RESOURCE_NOT_FOUND("Обновление данных документа: ресурс не найден, Ошибка патча документа Адрес.," +
             " Документ не найден."),
     JSON_PARSE_ERROR("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot" +
             " deserialize instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT" +

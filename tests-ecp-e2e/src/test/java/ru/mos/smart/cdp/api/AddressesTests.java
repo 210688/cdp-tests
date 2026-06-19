@@ -696,7 +696,7 @@ public class AddressesTests {
     @Description("Проверить, что обновляются данные документа с одним пустым полем \"id\" в addresses")
     void updateDocumentDataWithOneEmptyIdFieldInAddresses() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataWithOneEmptyIdFieldInAddresses("NULL", SC_NOT_FOUND);
-        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithOneEmptyIdFieldInAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithOneEmptyIdFieldInAddresses(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
     }
 
     @Test
@@ -748,7 +748,7 @@ public class AddressesTests {
     @Description("Проверить, что обновляются данные документа c двумя id в addresses")
     void updateDocumentDataWithTwoIdsAddresses() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataWithTwoIdsAddresses("1262964122", "1262964122", SC_NOT_FOUND);
-        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithTwoIdsAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedWithTwoIdsAddresses(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
     }
 
     @Test
@@ -760,7 +760,7 @@ public class AddressesTests {
     @Description("Проверить, что обновляются данные документа на неподдерживаемый id в addresses")
     void updateDocumentDataToAnUnsupportedIdAddresses() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataToAnUnsupportedIdAddresses("1262964122!", SC_NOT_FOUND);
-        AddressesSteps.verifyThatTheDocumentDataIsUpdatedToAnUnsupportedIdAddresses(errorMessage, UPDATADOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
+        AddressesSteps.verifyThatTheDocumentDataIsUpdatedToAnUnsupportedIdAddresses(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_NOT_FOUND.content);
     }
 
     @Test
@@ -1453,6 +1453,60 @@ public class AddressesTests {
         AddressesSteps.verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeBuilding(errorMessage, DELETE_DOCUMENT_BUILDING_TYPE.content);
     }
 
+    @Test
+    @AllureId("34375")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses с одним пустым полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) в addresses с одним пустым полем \"anyDocumentTypeCode\"")
+    void updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode
+                ("NULL", "645668116", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENTS_TYPE_IS_NOT_SUPPORTED.content);
+    }
 
+    @Test
+    @AllureId("34376")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses с одним пустым полем \"id\"")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) в addresses с одним пустым полем \"id\"")
+    void updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithOneEmptyFieldId() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithOneEmptyFieldId
+                ("ADDRESS", "NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithOneEmptyFieldId(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_ADDRESS_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("34377")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses с одним пустым полем \"jsonPatch\"")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) в addresses с одним пустым полем \"jsonPatch\"")
+    void updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithOneEmptyFieldJsonPatch() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithOneEmptyFieldJsonPatch
+                ("ADDRESS", "645668116", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithOneEmptyFieldJsonPatch(errorMessage, JSON_PARSE_ERROR.content);
+    }
+
+    @Test
+    @AllureId("34378")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses со всеми пустыми полями")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) в addresses со всеми пустыми полями")
+    void updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithAllFieldsEmpty() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithAllFieldsEmpty
+                ("NULL", "NULL", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithAllFieldsEmpty(errorMessage, JSON_PARSE_ERROR.content);
+    }
 }
 
