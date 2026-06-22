@@ -1606,5 +1606,19 @@ public class AddressesTests {
                 ("ADDRESS", "645668116", SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithOneEmptyFieldJsonPatch(errorMessage, JSON_PARSE_ERROR.content);
     }
+
+    @Test
+    @AllureId("34431")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses со всеми пустыми полями")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses со всеми пустыми полями")
+    void updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithAllFieldsEmpty() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithAllFieldsEmpty
+                ("NULL", "NULL", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithAllFieldsEmpty(errorMessage, JSON_PARSE_ERROR.content);
+    }
 }
 
