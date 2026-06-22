@@ -1,5 +1,6 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
@@ -1549,6 +1550,21 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithTheGetMethod
                 ("ADDRESS", "645668116", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34423")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) в addresses с двумя типами \"anyDocumentTypeCode\"")
+    void updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithTwoTypesAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithTwoTypesAnyDocumentTypeCode
+                ("ADDRESS", "ADDRESS", "645668116", SC_BAD_REQUEST);
+        AccessSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithTwoDocumentTypes(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE.content);
+
     }
 }
 
