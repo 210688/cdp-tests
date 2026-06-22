@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.api;
 
-import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
@@ -1563,7 +1562,7 @@ public class AddressesTests {
     void updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithTwoTypesAnyDocumentTypeCode() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithTwoTypesAnyDocumentTypeCode
                 ("ADDRESS", "ADDRESS", "645668116", SC_BAD_REQUEST);
-        AccessSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithTwoDocumentTypes(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE.content);
+        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithTwoTypesAnyDocumentTypeCode(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS.content);
 
     }
 }
