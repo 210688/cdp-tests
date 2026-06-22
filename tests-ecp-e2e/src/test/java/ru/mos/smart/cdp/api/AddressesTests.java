@@ -1578,5 +1578,19 @@ public class AddressesTests {
                 ("NULL", "645668116", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENTS_TYPE_IS_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34427")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"id\"")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"id\"")
+    void updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldId() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldId
+                ("ADDRESS", "NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithOneEmptyFieldId(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_ADDRESS_NOT_FOUND.content);
+    }
 }
 
