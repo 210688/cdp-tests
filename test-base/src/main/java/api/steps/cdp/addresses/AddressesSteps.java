@@ -2655,6 +2655,30 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithAnInvalidRequestBodyFormat(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses c неверным форматом тела запроса", () -> {
+            String requestMessage = "()";
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithAnInvalidRequestBodyFormat(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) в addresses c неверным форматом тела запроса" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

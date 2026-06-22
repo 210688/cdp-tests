@@ -62,6 +62,12 @@ public enum ErrorMessageApi {
             " instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 2]"),
 
+    UNRECOGNIZED_TOKEN("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
+            " Unexpected character ('(' (code 40)): expected a valid value (JSON String, Number, Array, Object or token" +
+            " 'null', 'true' or 'false'); nested exception is com.fasterxml.jackson.core.JsonParseException: Unexpected" +
+            " character ('(' (code 40)): expected a valid value (JSON String, Number, Array, Object or token 'null'," +
+            " 'true' or 'false')\n at [Source: (PushbackInputStream); line: 1, column: 2]"),
+
     JSON_PARSE_ERROR_BUILDING("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
             " Cannot deserialize instance of `ru.reinform.cdp.addresses.model.BuildingDocument` out of START_ARRAY token;" +
             " nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance" +
