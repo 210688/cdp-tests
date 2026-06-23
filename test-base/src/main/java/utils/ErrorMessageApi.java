@@ -123,6 +123,7 @@ public enum ErrorMessageApi {
     INVALID_DOCUMENT_TYPE_REQUEST("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     ERROR_CREATING_DOCUMENT("Ошибка создания документа Заявка на предоставление прав доступа."),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED("Тип документа не поддерживается."),
+    UNABLE_TO_DESERIALIZE_JSON_STRING("unable to deserialize Json string"),
     ERROR_CALCULATING_SHORT_CODE_REQUEST("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, " +
             "Некорректный краткий код типа документа: REQUEST,REQUEST"),
