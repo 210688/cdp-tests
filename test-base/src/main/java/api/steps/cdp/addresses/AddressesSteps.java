@@ -2835,6 +2835,32 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData updateDocumentOfTheGivenTypeFullInAddressesWithAllFieldsEmpty(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) в addresses со всеми пустыми полями", () -> {
+            String requestMessage = "[]";
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_UPDATE.getUrl() + anyDocumentTypeCode + "/" + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithAllFieldsEmpty
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются документ заданного типа (полное) в addresses со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
