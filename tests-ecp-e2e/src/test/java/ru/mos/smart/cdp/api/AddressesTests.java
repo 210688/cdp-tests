@@ -1536,5 +1536,19 @@ public class AddressesTests {
                 ("ADDRESS", "645668116", SC_FORBIDDEN);
         AddressesSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPutPartialInAddressesWithMissingRights(errorMessage, ADDRESSES_DENIES_UPDATE.content);
     }
+
+    @Test
+    @AllureId("34443")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses c методом get")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses c методом get")
+    void updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithTheGetMethod
+                ("ADDRESS", "645668116", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPutPartialInAddressesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
 }
 
