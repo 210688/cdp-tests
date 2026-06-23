@@ -1520,6 +1520,7 @@ public class AddressesTests {
     void updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithAnInvalidRequestBodyFormat() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithAnInvalidRequestBodyFormat
                 ("ADDRESS", "645668116", SC_BAD_REQUEST);
+        AddressesSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPutPartialInAddressesWithAnIncorrectRequestBodyFormat(errorMessage, UNRECOGNIZED_TOKEN.content);
     }
 }
 

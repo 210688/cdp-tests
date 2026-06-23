@@ -184,6 +184,12 @@ public enum ErrorMessageApi {
             "Ошибка переиндексации документов, " +
             "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию"),
     ERROR_RETRIEVING_LOG_ENTRY("Получение полной информации записи лога документа/виртуальной сущности (включая состояние документа до и после внесения изменений): ресурс не найден, Ошибка получения записи лога."),
+
+    UNRECOGNIZED_TOKEN("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
+            " Unexpected character ('(' (code 40)): expected a valid value (JSON String, Number, Array, Object or token" +
+            " 'null', 'true' or 'false'); nested exception is com.fasterxml.jackson.core.JsonParseException: Unexpected" +
+            " character ('(' (code 40)): expected a valid value (JSON String, Number, Array, Object or token 'null'," +
+            " 'true' or 'false')\n at [Source: (PushbackInputStream); line: 1, column: 2]"),
     DOCUMENT_NOT_FOUND_ADDRESSES("Получение документа: ресурс не найден, Ошибка получения документа Адрес., Документ не найден.");
 
     public final String content;
