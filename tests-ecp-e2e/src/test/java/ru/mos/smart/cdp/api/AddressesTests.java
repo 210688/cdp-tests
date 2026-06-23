@@ -1562,6 +1562,7 @@ public class AddressesTests {
     void updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithTwoTypesAnyDocumentTypeCode() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithTwoTypesAnyDocumentTypeCode
                 ("ADDRESS", "ADDRESS", "645668116", SC_BAD_REQUEST);
+        AddressesSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPutPartialInAddressesWithTwoTypesAnyDocumentTypeCode(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS.content);
     }
 }
 

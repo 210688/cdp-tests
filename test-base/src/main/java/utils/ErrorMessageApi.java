@@ -72,6 +72,8 @@ public enum ErrorMessageApi {
             " is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of" +
             " `java.util.ArrayList<java.lang.Object>` out of START_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 1]"),
+    INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
+            "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,645668116"),
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
