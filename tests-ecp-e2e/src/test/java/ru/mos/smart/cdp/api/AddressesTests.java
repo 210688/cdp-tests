@@ -1534,6 +1534,7 @@ public class AddressesTests {
     void updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithMissingRights
                 ("ADDRESS", "645668116", SC_FORBIDDEN);
+        AddressesSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPutPartialInAddressesWithMissingRights(errorMessage, ADDRESSES_DENIES_UPDATE.content);
     }
 }
 
