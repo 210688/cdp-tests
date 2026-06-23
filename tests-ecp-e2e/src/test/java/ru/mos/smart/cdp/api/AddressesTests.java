@@ -1522,5 +1522,18 @@ public class AddressesTests {
                 ("ADDRESS", "645668116", SC_BAD_REQUEST);
         AddressesSteps.checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPutPartialInAddressesWithAnIncorrectRequestBodyFormat(errorMessage, UNRECOGNIZED_TOKEN.content);
     }
+
+    @Test
+    @AllureId("34442")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses с недостающими правами")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses с недостающими правами")
+    void updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithMissingRights
+                ("ADDRESS", "645668116", SC_FORBIDDEN);
+    }
 }
 
