@@ -1592,5 +1592,19 @@ public class AddressesTests {
                 ("ADDRESS","NULL", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithOneEmptyFieldId(errorMessage, UNABLE_TO_DESERIALIZE_JSON_STRING.content);
     }
+
+    @Test
+    @AllureId("34447")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа (полное) в addresses с одним пустым полем \"json\"")
+    @Description("Проверить, что обновляются документ заданного типа (полное) в addresses с одним пустым полем \"json\"")
+    void updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldJson() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldJson
+                ("ADDRESS","645668116", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithOneEmptyFieldJson(errorMessage, UNABLE_TO_DESERIALIZE_JSON_STRING.content);
+    }
 }
 
