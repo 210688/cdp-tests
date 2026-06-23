@@ -155,7 +155,7 @@ public class AddressesTests {
     @Description("Проверить, что обновляются документа заданного типа \"ADDRESS\" для wkt через JSON Patch (частичное) Patch")
     void updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAddresses() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKT"));
-        Response response = AddressesSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch("ADDRESS", "645668116", SC_OK);
+        Response response = AddressesSteps. updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch("ADDRESS", "645668116", SC_OK);
         checkThatDocumentsOfAGivenWktTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKID"));
         Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAgain("ADDRESS", "645668116", SC_OK);
@@ -1507,6 +1507,19 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithAllFieldsEmpty
                 ("NULL", "NULL", SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithAllFieldsEmpty(errorMessage, JSON_PARSE_ERROR.content);
+    }
+
+    @Test
+    @AllureId("34441")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses c неверным форматом тела запроса")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses c неверным форматом тела запроса")
+    void updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithAnInvalidRequestBodyFormat
+                ("ADDRESS", "645668116", SC_BAD_REQUEST);
     }
 }
 
