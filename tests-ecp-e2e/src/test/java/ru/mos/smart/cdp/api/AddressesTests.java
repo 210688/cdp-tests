@@ -206,6 +206,7 @@ public class AddressesTests {
         String unom2 = "5110928";
         updateBuildingDocumentAndCheck(documentId2, unom2, "ADDRESSES_CRUD_UPDATE_RESPONSE_RENAME",
                 "Проверить, что обновляется документ заданного типа \"BUILDING\" (полное) с другим телом запроса");
+
     }
 
     @Test
@@ -1521,6 +1522,21 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithAnInvalidRequestBodyFormat
                 ("ADDRESS", "645668116", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithAnIncorrectRequestBodyFormat(errorMessage, UNABLE_TO_DESERIALIZE_JSON_STRING.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2729")
+    @AllureId("34453")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Обновить документ заданного типа (полное) в addresses с недостающими правами")
+    @Description("Проверить, что обновляются документ заданного типа (полное) в addresses с недостающими правами")
+    void updateDocumentOfTheGivenTypeFullInAddressesWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithMissingRights
+                ("ADDRESS", "645668116", SC_FORBIDDEN);
+        AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithMissingRights(errorMessage, UNABLE_TO_DESERIALIZE_JSON_STRING.content);
     }
 }
 
