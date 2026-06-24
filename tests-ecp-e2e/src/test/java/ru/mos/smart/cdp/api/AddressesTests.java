@@ -1508,5 +1508,17 @@ public class AddressesTests {
                 ("NULL", "NULL", SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithAllFieldsEmpty(errorMessage, JSON_PARSE_ERROR.content);
     }
+
+    @Test
+    @AllureId("34452")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа (полное) в addresses c неверным форматом тела запроса")
+    @Description("Проверить, что обновляются документ заданного типа (полное) в addresses c неверным форматом тела запроса")
+    void updateDocumentOfTheGivenTypeFullInAddressesWithAnInvalidRequestBodyFormat() {
+
+    }
 }
 
