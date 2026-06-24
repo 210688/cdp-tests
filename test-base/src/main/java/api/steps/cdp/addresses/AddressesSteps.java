@@ -2655,6 +2655,21 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData updateDocumentOfTheGivenTypeFullInAddressesWithAnInvalidRequestBodyFormat(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) в addresses с одним пустым полем \"anyDocumentTypeCode\"", () -> {
+            String requestMessage = "()";
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_UPDATE.getUrl() + anyDocumentTypeCode + "/" + id)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 

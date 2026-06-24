@@ -1518,7 +1518,8 @@ public class AddressesTests {
     @DisplayName("Обновить документ заданного типа (полное) в addresses c неверным форматом тела запроса")
     @Description("Проверить, что обновляются документ заданного типа (полное) в addresses c неверным форматом тела запроса")
     void updateDocumentOfTheGivenTypeFullInAddressesWithAnInvalidRequestBodyFormat() {
-
+        ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithAnInvalidRequestBodyFormat
+                ("ADDRESS", "645668116", SC_INTERNAL_SERVER_ERROR);
     }
 }
 
