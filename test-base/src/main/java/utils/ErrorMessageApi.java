@@ -53,6 +53,8 @@ public enum ErrorMessageApi {
             " Документ не найден."),
     UPDATEDOCUMENT_DATA_RESOURCE_ADDRESS_NOT_FOUND("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Ошибка патча документа Адрес.," +
             " Документ не найден."),
+    UNABLE_TO_DESERIALIZE_JSON_STRING("unable to deserialize Json string"),
+
 
     UPDATEDOCUMENT_DATA_RESOURCE_NOT_FOUND("Обновление данных документа: ресурс не найден, Ошибка патча документа Адрес.," +
             " Документ не найден."),

@@ -1520,6 +1520,7 @@ public class AddressesTests {
     void updateDocumentOfTheGivenTypeFullInAddressesWithAnInvalidRequestBodyFormat() {
         ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithAnInvalidRequestBodyFormat
                 ("ADDRESS", "645668116", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithAnIncorrectRequestBodyFormat(errorMessage, UNABLE_TO_DESERIALIZE_JSON_STRING.content);
     }
 }
 
