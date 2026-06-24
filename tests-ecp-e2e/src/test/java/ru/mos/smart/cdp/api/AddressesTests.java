@@ -1538,5 +1538,19 @@ public class AddressesTests {
                 ("ADDRESS", "645668116", SC_FORBIDDEN);
         AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithMissingRights(errorMessage, UNABLE_TO_DESERIALIZE_JSON_STRING.content);
     }
+
+    @Test
+    @AllureId("34454")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа (полное) в addresses c методом get")
+    @Description("Проверить, что обновляются документ заданного типа (полное) в addresses c методом get")
+    void updateDocumentOfTheGivenTypeFullInAddressesWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithTheGetMethod
+                ("ADDRESS", "645668116", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
 }
 
