@@ -1552,5 +1552,19 @@ public class AddressesTests {
                 ("ADDRESS", "645668116", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34455")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа (полное) в addresses с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что обновляются документ заданного типа (полное) в addresses с двумя типами \"anyDocumentTypeCode\"")
+    void updateDocumentOfTheGivenTypeFullInAddressesWithTwoTypesAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithTwoTypesAnyDocumentTypeCode
+                ("ADDRESS", "ADDRESS", "645668116", SC_BAD_REQUEST);
+        AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithTwoTypesAnyDocumentTypeCode(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS.content);
+    }
 }
 
