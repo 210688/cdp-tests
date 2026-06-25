@@ -1577,7 +1577,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с одним пустым полем \"anyDocumentTypeCode\"")
     void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldAnyDocumentTypeCode() {
         ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldAnyDocumentTypeCode
-                ("NULL","765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_NOT_FOUND);
+                ("NULL", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_NOT_FOUND);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldAnyDocumentTypeCode(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
 
@@ -1591,7 +1591,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с одним пустым полем \"docId\"")
     void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldDocId() {
         RolesList.RolesListItem[] errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldDocId
-                ("BUILDING","NULL", "ASC", SC_OK);
+                ("BUILDING", "NULL", "ASC", SC_OK);
         verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldDocId(errorMessage);
     }
 
@@ -1605,7 +1605,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с одним пустым полем \"sort\"")
     void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldSort() {
         ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldSort
-                ("BUILDING","765bef38-49af-4d19-8dc8-4af2ffb69d9e", "NULL", SC_INTERNAL_SERVER_ERROR);
+                ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "NULL", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldSort(errorMessage, INVALID_VALUE_NULL.content);
     }
 
@@ -1619,7 +1619,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses со всеми пустыми полями")
     void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithAllFieldsEmpty() {
         ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithAllFieldsEmpty
-                ("NULL","NULL", "NULL", SC_NOT_FOUND);
+                ("NULL", "NULL", "NULL", SC_NOT_FOUND);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
 
@@ -1634,7 +1634,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с недостающими правами")
     void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldSort
-                ("BUILDING","765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_FORBIDDEN);
+                ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_FORBIDDEN);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithMissingRights(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
 
@@ -1648,7 +1648,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с методом post")
     void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithThePostMethod() {
         ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithThePostMethod
-                ("BUILDING","765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_INTERNAL_SERVER_ERROR);
+                ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
 
@@ -1664,6 +1664,20 @@ public class AddressesTests {
         Response response = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithTwoTypesAnyDocumentTypeCode
                 ("BUILDING", "BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_NOT_FOUND);
         verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithTwoTypesAnyDocumentTypeCode(response);
+    }
+
+    @Test
+    @AllureId("34467")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с одним пустым полем \"docId\"")
+    @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с одним пустым полем \"docId\"")
+    void getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithOneEmptyDocIdField() {
+        RolesList.RolesListItem[] errorMessage = AddressesSteps.getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithOneEmptyDocIdField
+                ("NULL", "ASC", SC_OK);
+        verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithOneEmptyDocIdField(errorMessage);
     }
 }
 
