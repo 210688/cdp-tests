@@ -1650,7 +1650,20 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithThePostMethod
                 ("BUILDING","765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
 
+    @Test
+    @AllureId("34466")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа в addresses с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с двумя типами \"anyDocumentTypeCode\"")
+    void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithTwoTypesAnyDocumentTypeCode() {
+        Response response = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithTwoTypesAnyDocumentTypeCode
+                ("BUILDING", "BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_NOT_FOUND);
+        verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithTwoTypesAnyDocumentTypeCode(response);
     }
 }
 
