@@ -18,9 +18,9 @@ public class RegistrationSteps {
     public static Response registryNewUser(UserRegistrationRequest userDto, int expectedStatus) {
         return step("Зарегистрировать нового  пользователя в Конструктор Форм", () -> {
             String url = CREATE_USER.getUrl();
-
             Response response = givenAs()
                     .body(userDto)
+                    .log().body()
                     .put(url)
                     .then()
                     .extract()
