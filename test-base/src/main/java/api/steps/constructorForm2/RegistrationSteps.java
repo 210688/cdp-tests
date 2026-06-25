@@ -36,6 +36,7 @@ public class RegistrationSteps {
             Response response = givenAs()
                     .delete(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedStatus);

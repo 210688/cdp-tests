@@ -16,10 +16,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class UserInfoSteps {
 
     public static List<Map<String, Object>> getAllUsersListFromConstructorForm() {
-       return step("Получить список всех пользователей в Конструкторе Форм", () -> {
-             Response response = givenAs()
+        return step("Получить список всех пользователей в Конструкторе Форм", () -> {
+            Response response = givenAs()
                     .get(GET_ALL_USERS.getUrl())
                     .then()
+                    .log().all()
                     .statusCode(200)
                     .extract().response();
             return response.jsonPath().getObject("", new TypeRef<>() {
