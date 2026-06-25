@@ -1618,7 +1618,7 @@ public class AddressesTests {
     @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа в addresses со всеми пустыми полями")
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses со всеми пустыми полями")
     void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithAllFieldsEmpty() {
-        ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldSort
+        ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithAllFieldsEmpty
                 ("NULL","NULL", "NULL", SC_NOT_FOUND);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
@@ -1636,6 +1636,21 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldSort
                 ("BUILDING","765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_FORBIDDEN);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithMissingRights(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34465")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа в addresses с методом post")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с методом post")
+    void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithThePostMethod
+                ("BUILDING","765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+
     }
 }
 
