@@ -1624,11 +1624,12 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("")
+    @Defect("https://itpm.mos.ru/browse/CDP-2730")
+    @AllureId("34464")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа в addresses с недостающими правами")
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с недостающими правами")
     void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithMissingRights() {
