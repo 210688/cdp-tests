@@ -1707,5 +1707,20 @@ public class AddressesTests {
                 ("NULL", "NULL", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithAllFieldsEmpty(errorMessage, INVALID_VALUE_NULL.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2731")
+    @AllureId("34470")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с недостающими правами")
+    @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с недостающими правами")
+    void getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithAllFieldsEmpty
+                ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithMissingRights(errorMessage, INVALID_VALUE_NULL.content);
+    }
 }
 
