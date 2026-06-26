@@ -1561,7 +1561,20 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithMissingRights
                 (getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_FORBIDDEN);
         AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithMissingRights(errorMessage, ERROR_RETRIEVING_LOG_ENTRY.content);
+    }
 
+    @Test
+    @AllureId("34484")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности с методом post")
+    @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с методом post")
+    void getFullLogEntryInformationForDocumentVirtualEntityWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithThePostMethod
+                (getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
 }
 
