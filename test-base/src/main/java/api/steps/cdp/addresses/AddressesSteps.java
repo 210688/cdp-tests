@@ -2696,7 +2696,7 @@ public class AddressesSteps {
         });
     }
 
-    public static void checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithAnIncorrectRequestBodyFormat(ErknmData errorMessage, String expectedErrorUserMessage) {
+    public static void checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithAnInvalidRequestBodyFormat(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что обновляются документ заданного типа (полное) в addresses c неверным форматом тела запроса" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
