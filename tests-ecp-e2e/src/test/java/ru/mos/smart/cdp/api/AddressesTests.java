@@ -1616,6 +1616,7 @@ public class AddressesTests {
     void getTheNumberOfDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode() {
         Response errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode
                 ("BUILDING", "BUILDING", SC_NOT_FOUND);
+        verifyThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode(errorMessage);
     }
 }
 
