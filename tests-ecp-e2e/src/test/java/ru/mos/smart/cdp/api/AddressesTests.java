@@ -1576,5 +1576,19 @@ public class AddressesTests {
                 (getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
+
+    @Test
+    @AllureId("34485")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности с двумя \"logId\"")
+    @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с двумя \"logId\"")
+    void getFullLogEntryInformationForDocumentVirtualEntityWithTwoLogId() {
+        ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithTwoLogId
+                (getDocumentValue("ADDRESSES_LOG_ROW_ID"), getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithTwoLogId(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS.content);
+    }
 }
 
