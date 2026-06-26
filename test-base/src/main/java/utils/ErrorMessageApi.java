@@ -64,6 +64,12 @@ public enum ErrorMessageApi {
             " instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 2]"),
 
+    UNRECOGNIZED_TOKEN("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
+            " Unexpected character ('(' (code 40)): expected a valid value (JSON String, Number, Array, Object or token" +
+            " 'null', 'true' or 'false'); nested exception is com.fasterxml.jackson.core.JsonParseException: Unexpected" +
+            " character ('(' (code 40)): expected a valid value (JSON String, Number, Array, Object or token 'null'," +
+            " 'true' or 'false')\n at [Source: (PushbackInputStream); line: 1, column: 2]"),
+
     JSON_PARSE_ERROR_BUILDING("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
             " Cannot deserialize instance of `ru.reinform.cdp.addresses.model.BuildingDocument` out of START_ARRAY token;" +
             " nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance" +
@@ -74,11 +80,11 @@ public enum ErrorMessageApi {
             " is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of" +
             " `java.util.ArrayList<java.lang.Object>` out of START_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 1]"),
+    INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
+            "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
-    INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Ошибка вычисления краткого кода типа документа, " +
-            "Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     DOCUMENT_NOT_FOUND_BUILDING("Получение документа: ресурс не найден, " +
             "Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден."),
     SEND_NOTIFICATION_OF_THE_RESULTS_OF_THE_REVIEW("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа:" +
@@ -108,6 +114,10 @@ public enum ErrorMessageApi {
             "Ошибка удаления документов из индекса, " +
             "Удаление документов по идентификатору: отказ в доступе => Ошибка подготовки данных для удаления документов" +
             " заданного типа с заданными идентификаторами => У текущего пользователя нет доступа к данному действию"),
+    ADDRESSES_DENIES_UPDATE("Обновление данных документа заданного типа через JSON Patch (частичное): отказ в доступе," +
+            " Ошибка патча документа Адрес., Ошибка обновления документа Адрес., Ошибка переиндексации документов," +
+            " Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr" +
+            " => У текущего пользователя нет доступа к данному действию"),
 
     CURRENT_USER_DOES_NOT_HAVE_RECEIPT_ACCESS("Получение документа: отказ в доступе, " +
             "Ошибка получения документа Заявка на предоставление прав доступа., " +
@@ -187,6 +197,7 @@ public enum ErrorMessageApi {
             "Ошибка переиндексации документов, " +
             "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию"),
     ERROR_RETRIEVING_LOG_ENTRY("Получение полной информации записи лога документа/виртуальной сущности (включая состояние документа до и после внесения изменений): ресурс не найден, Ошибка получения записи лога."),
+
     DOCUMENT_NOT_FOUND_ADDRESSES("Получение документа: ресурс не найден, Ошибка получения документа Адрес., Документ не найден.");
 
     public final String content;
