@@ -1604,5 +1604,18 @@ public class AddressesTests {
                 ("NULL", SC_NOT_FOUND);
         AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT.content);
     }
+
+    @Test
+    @AllureId("34487")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем количество документов заданного типа с двумя типами \"anyDocumentTypeCode\"")
+    void getTheNumberOfDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode() {
+        Response errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode
+                ("BUILDING", "BUILDING", SC_NOT_FOUND);
+    }
 }
 

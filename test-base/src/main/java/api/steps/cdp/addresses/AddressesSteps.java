@@ -2830,6 +2830,20 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static Response getTheNumberOfDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode(String anyDocumentTypeCode, String anyDocumentTypeCodes, int httpStatusCode) {
+        return step("Получить количество документов заданного типа с двумя типами \"anyDocumentTypeCode\"", () -> {
+            String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_COUNT.getUrl(), anyDocumentTypeCode, anyDocumentTypeCodes);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 
