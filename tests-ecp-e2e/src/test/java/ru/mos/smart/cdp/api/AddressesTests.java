@@ -1560,6 +1560,7 @@ public class AddressesTests {
     void getFullLogEntryInformationForDocumentVirtualEntityWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithMissingRights
                 (getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithMissingRights(errorMessage, ERROR_RETRIEVING_LOG_ENTRY.content);
 
     }
 }
