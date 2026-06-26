@@ -78,11 +78,11 @@ public enum ErrorMessageApi {
             " is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of" +
             " `java.util.ArrayList<java.lang.Object>` out of START_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 1]"),
+    INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
+            "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
-    INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
-            "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     DOCUMENT_NOT_FOUND_BUILDING("Получение документа: ресурс не найден, " +
             "Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден."),
     SEND_NOTIFICATION_OF_THE_RESULTS_OF_THE_REVIEW("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа:" +
@@ -132,6 +132,7 @@ public enum ErrorMessageApi {
     INVALID_DOCUMENT_TYPE_REQUEST("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     ERROR_CREATING_DOCUMENT("Ошибка создания документа Заявка на предоставление прав доступа."),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED("Тип документа не поддерживается."),
+    UNABLE_TO_DESERIALIZE_JSON_STRING("unable to deserialize Json string"),
     ERROR_CALCULATING_SHORT_CODE_REQUEST("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, " +
             "Некорректный краткий код типа документа: REQUEST,REQUEST"),
@@ -195,6 +196,7 @@ public enum ErrorMessageApi {
             "Ошибка переиндексации документов, " +
             "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию"),
     ERROR_RETRIEVING_LOG_ENTRY("Получение полной информации записи лога документа/виртуальной сущности (включая состояние документа до и после внесения изменений): ресурс не найден, Ошибка получения записи лога."),
+
     DOCUMENT_NOT_FOUND_ADDRESSES("Получение документа: ресурс не найден, Ошибка получения документа Адрес., Документ не найден.");
 
     public final String content;
