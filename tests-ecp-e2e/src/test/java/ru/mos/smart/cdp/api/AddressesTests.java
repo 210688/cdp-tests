@@ -1508,5 +1508,18 @@ public class AddressesTests {
                 ("NULL", "NULL", SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithAllFieldsEmpty(errorMessage, JSON_PARSE_ERROR.content);
     }
+
+    @Test
+    @AllureId("34480")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Добавить записи лога виртуальной сущности с пустым полем \"documentLogAppendRequest\"")
+    @Description("Проверить, что добавляются записи лога виртуальной сущности с пустым полем \"documentLogAppendRequest\"")
+    void addVirtualEntityLogEntriesWithAnEmptyDocumentLogAppendRequestField() {
+        ErknmData errorMessage = AddressesSteps.addVirtualEntityLogEntriesWithAnEmptyDocumentLogAppendRequestField(SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatVirtualEntityLogEntriesAreAddedWithAnEmptyDocumentLogAppendRequestField(errorMessage, ERROR_CALCULATING_SHORT_DOCUMENT_TYPE_CODE.content);
+    }
 }
 
