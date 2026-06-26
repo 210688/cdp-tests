@@ -1590,5 +1590,19 @@ public class AddressesTests {
                 (getDocumentValue("ADDRESSES_LOG_ROW_ID"), getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithTwoLogId(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS.content);
     }
+
+    @Test
+    @AllureId("34486")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем количество документов заданного типа с одним полем \"anyDocumentTypeCode\"")
+    void getTheNumberOfDocumentsOfGivenTypeWithSingleAnyDocumentTypeCodeField() {
+        ErknmData errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeWithSingleAnyDocumentTypeCodeField
+                ("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT.content);
+    }
 }
 
