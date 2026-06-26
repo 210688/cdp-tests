@@ -1534,5 +1534,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.addVirtualEntityLogEntriesWithTheGetMethod(SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatVirtualEntityLogEntriesAreAddedWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34482")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности с пустым полем \"logId\"")
+    @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с пустым полем \"logId\"")
+    void getFullLogEntryInformationForDocumentVirtualEntityWithAnEmptyLogIdField() {
+        ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithAnEmptyLogIdField("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithAnEmptyLogIdField(errorMessage, ERROR_RETRIEVING_LOG_ENTRY.content);
+    }
 }
 
