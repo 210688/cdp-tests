@@ -1587,7 +1587,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с двумя \"logId\"")
     void getFullLogEntryInformationForDocumentVirtualEntityWithTwoLogId() {
         ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithTwoLogId
-                (getDocumentValue("ADDRESSES_LOG_ROW_ID"), getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_BAD_REQUEST);
+                ("1", "1", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithTwoLogId(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS.content);
     }
 

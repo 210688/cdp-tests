@@ -172,7 +172,7 @@ public enum ErrorMessageApi {
     GRANT_ACCESS_RIGHTS_FOR_REQUEST_RESOURCE_NOT_FOUND("Предоставить права доступа по заявке: ресурс не найден, Ошибка исполнения заявки на предоставление прав., Ошибка получения документа Заявка на предоставление прав доступа., Документ не найден."),
     CREATING_DOCUMENT_INTERNAL_SERVER_ERRORS("Создание документа: внутренняя ошибка сервера, Ошибка создания документа Характеристики здания, строения, сооружения."),
     SUBMIT_NOTIFICATION_OF_ACCESS_RIGHTS_GRANTED("Отправить уведомление о предоставлении прав доступа в соответствии с заявкой: ресурс не найден, Ошибка рассылки уведомлений о предоставлении прав доступа., Ошибка получения документа Заявка на предоставление прав доступа., Документ не найден."),
-    INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: 194b807c-26e0-4c7b-a6e1-0962bf6e7ff1"),
+    INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: 1"),
 
     REQUEST_METHOD_POST("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported"),
     ACCESS_DENIES_UPDATE("Обновление данных документа заданного типа через JSON Patch (частичное): отказ в доступе, " +
