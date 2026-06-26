@@ -2680,6 +2680,32 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData addVirtualEntityLogEntriesWithTheGetMethod(int expectedHttpStatusCode) {
+        return step("Добавить записи лога виртуальной сущности с методом get", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .get(ADDRESSES_LOG_APPEND.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatVirtualEntityLogEntriesAreAddedWithTheGetMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что добавляются записи лога виртуальной сущности с методом get" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

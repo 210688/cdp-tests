@@ -1521,5 +1521,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.addVirtualEntityLogEntriesWithAnEmptyDocumentLogAppendRequestField(SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatVirtualEntityLogEntriesAreAddedWithAnEmptyDocumentLogAppendRequestField(errorMessage, ERROR_CALCULATING_SHORT_DOCUMENT_TYPE_CODE.content);
     }
+
+    @Test
+    @AllureId("34481")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Добавить записи лога виртуальной сущности с методом get")
+    @Description("Проверить, что добавляются записи лога виртуальной сущности с методом get")
+    void addVirtualEntityLogEntriesWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.addVirtualEntityLogEntriesWithTheGetMethod(SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatVirtualEntityLogEntriesAreAddedWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
 }
 
