@@ -83,8 +83,6 @@ public enum ErrorMessageApi {
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
-    INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
-            "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     DOCUMENT_NOT_FOUND_BUILDING("Получение документа: ресурс не найден, " +
             "Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден."),
     SEND_NOTIFICATION_OF_THE_RESULTS_OF_THE_REVIEW("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа:" +
@@ -197,18 +195,8 @@ public enum ErrorMessageApi {
     ERROR_UPDATING_DOCUMENT_REQUEST("Ошибка обновления документа Заявка на предоставление прав доступа., " +
             "Ошибка переиндексации документов, " +
             "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию"),
-
-    ADDRESSES_DENIES_UPDATE("Обновление данных документа заданного типа через JSON Patch (частичное): отказ в доступе," +
-            " Ошибка патча документа Адрес., Ошибка обновления документа Адрес., Ошибка переиндексации документов," +
-            " Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr" +
-            " => У текущего пользователя нет доступа к данному действию"),
     ERROR_RETRIEVING_LOG_ENTRY("Получение полной информации записи лога документа/виртуальной сущности (включая состояние документа до и после внесения изменений): ресурс не найден, Ошибка получения записи лога."),
 
-    UNRECOGNIZED_TOKEN("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
-            " Unexpected character ('(' (code 40)): expected a valid value (JSON String, Number, Array, Object or token" +
-            " 'null', 'true' or 'false'); nested exception is com.fasterxml.jackson.core.JsonParseException: Unexpected" +
-            " character ('(' (code 40)): expected a valid value (JSON String, Number, Array, Object or token 'null'," +
-            " 'true' or 'false')\n at [Source: (PushbackInputStream); line: 1, column: 2]"),
     DOCUMENT_NOT_FOUND_ADDRESSES("Получение документа: ресурс не найден, Ошибка получения документа Адрес., Документ не найден.");
 
     public final String content;
