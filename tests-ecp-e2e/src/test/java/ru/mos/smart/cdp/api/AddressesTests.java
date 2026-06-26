@@ -1758,7 +1758,7 @@ public class AddressesTests {
     @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа в addresses со всеми пустыми полями")
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses со всеми пустыми полями")
     void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithAllFieldsEmpty() {
-        ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldSort
+        ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithAllFieldsEmpty
                 ("NULL", "NULL", "NULL", SC_NOT_FOUND);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
