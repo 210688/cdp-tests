@@ -2731,6 +2731,19 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getFullLogEntryInformationForDocumentVirtualEntityWithMissingRights(String logId, int httpStatusCode) {
+        return step("Получить полную информацию записи лога документа/виртуальной сущности с недостающими правами", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LOG_ROW.getUrl(), logId);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 

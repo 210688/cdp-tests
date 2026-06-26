@@ -1547,5 +1547,20 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithAnEmptyLogIdField("NULL", SC_NOT_FOUND);
         AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithAnEmptyLogIdField(errorMessage, ERROR_RETRIEVING_LOG_ENTRY.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2732")
+    @AllureId("34483")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности с недостающими правами")
+    @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с недостающими правами")
+    void getFullLogEntryInformationForDocumentVirtualEntityWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithMissingRights
+                (getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_FORBIDDEN);
+
+    }
 }
 
