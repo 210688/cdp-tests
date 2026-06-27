@@ -1582,7 +1582,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34452")
+    @AllureId("34454")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
