@@ -33,7 +33,7 @@ public class SolrTest {
     void checkSearchSolrCoresTest() {
         SolrPage solrPage = new SolrPage();
         Response response = SolrSteps.getSolrCores(SC_OK);
-        solrPage.checkSolrNames(response);
+        solrPage.checkSolrNames();
     }
 
     @Test
