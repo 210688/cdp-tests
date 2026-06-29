@@ -311,6 +311,7 @@ public class FileStoreSteps {
                     .body(idsList)
                     .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return (response.as(FilesInfoWrapperResponse.class));
@@ -401,6 +402,7 @@ public class FileStoreSteps {
             Response response = givenServiceUser()
                     .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(SignAttrResponse.class);
