@@ -2669,9 +2669,102 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+    public static ErknmData updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithAnInvalidRequestBodyFormat(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Put (частичное) в addresses c неверным форматом тела запроса", () -> {
+            String requestMessage = "()";
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static ErknmData updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithAnInvalidRequestBodyFormat(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses c неверным форматом тела запроса", () -> {
+            String requestMessage = "()";
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
     public static void verifyThatVirtualEntityLogEntriesAreAddedWithAnEmptyDocumentLogAppendRequestField(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что добавляются записи лога виртуальной сущности с пустым полем \"documentLogAppendRequest\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }    public static void checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPutPartialInAddressesWithAnIncorrectRequestBodyFormat(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses c неверным форматом тела запроса" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+    public static void verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithAnInvalidRequestBodyFormat(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) в addresses c неверным форматом тела запроса" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithMissingRights(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Put (частичное) в addresses с недостающими правами", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            Response response = givenAuthUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static ErknmData updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithMissingRights(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses с недостающими правами", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            Response response = givenAuthUser()
+                    .body(requestMessage)
+                    .patch(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPutPartialInAddressesWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }    public static void verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses с недостающими правами" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -2694,10 +2787,57 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+    public static ErknmData updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithTheGetMethod(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Put (частичное) в addresses c методом get", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .get(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static ErknmData updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithTheGetMethod(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses c методом get", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .get(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
     public static void verifyThatVirtualEntityLogEntriesAreAddedWithTheGetMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что добавляются записи лога виртуальной сущности с методом get" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+    public static void checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPutPartialInAddressesWithTheGetMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses c методом get" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+    public static void verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) в addresses c методом get" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -2732,6 +2872,44 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithTwoTypesAnyDocumentTypeCode(String anyDocumentTypeCode, String anyDocumentTypeCodes, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Put (частичное) в addresses с двумя типами \"anyDocumentTypeCode\"", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "," + anyDocumentTypeCodes + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static ErknmData updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithTwoTypesAnyDocumentTypeCode(String anyDocumentTypeCode, String anyDocumentTypeCodes, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Patch (частичное) в addresses с двумя типами \"anyDocumentTypeCode\"", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .patch(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "," + anyDocumentTypeCodes + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPutPartialInAddressesWithTwoTypesAnyDocumentTypeCode
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses с двумя типами \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static ErknmData getFullLogEntryInformationForDocumentVirtualEntityWithMissingRights(String logId, int httpStatusCode) {
         return step("Получить полную информацию записи лога документа/виртуальной сущности с недостающими правами", () -> {
             String url = String.format("%s/%s/", ADDRESSES_LOG_ROW.getUrl(), logId);
@@ -2744,10 +2922,44 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+    public static void verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithTwoTypesAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) в addresses с двумя типами \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+    public static ErknmData updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"anyDocumentTypeCode\"", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
     public static void verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+    public static void verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -2770,8 +2982,82 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldAnyDocumentTypeCode(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) в addresses с одним пустым полем \"anyDocumentTypeCode\"", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_UPDATE.getUrl() + anyDocumentTypeCode + "/" + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
     public static void verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithThePostMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с методом post" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+    public static void checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithOneEmptyFieldAnyDocumentTypeCode
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются документ заданного типа (полное) в addresses с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+    public static ErknmData updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldId(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"id\"", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithOneEmptyFieldId(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldId(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) в addresses с одним пустым полем \"id\"", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_UPDATE.getUrl() + anyDocumentTypeCode + "/" + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithOneEmptyFieldId
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются документ заданного типа (полное) в addresses с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -2805,12 +3091,48 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+    public static ErknmData updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldJsonPatch(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"jsonPatch\"", () -> {
+            String requestMessage = "{}";
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static void verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithOneEmptyFieldJsonPatch(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"jsonPatch\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 
     public static ErknmData getTheNumberOfDocumentsOfGivenTypeWithSingleAnyDocumentTypeCodeField(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить количество документов заданного типа с одним полем \"anyDocumentTypeCode\"", () -> {
             String url = String.format("%s/%s/", ADDRESSES_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
             Response response = givenServiceUser()
                     .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+    public static ErknmData updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldJson(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) в addresses с одним пустым полем \"json\"", () -> {
+            String requestMessage = "[]";
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_UPDATE.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
                     .extract()
                     .response();
@@ -2830,6 +3152,41 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+    public static ErknmData updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithAllFieldsEmpty(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
+        return step("Обновить данные документа заданного типа через JSON Put (частичное) в addresses со всеми пустыми полями", () -> {
+            String requestMessage = "{}";
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithOneEmptyFieldJson
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются документ заданного типа (полное) в addresses с одним пустым полем \"json\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+    public static void verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithAllFieldsEmpty(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 
     public static Response getTheNumberOfDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode(String anyDocumentTypeCode, String anyDocumentTypeCodes, int httpStatusCode) {
         return step("Получить количество документов заданного типа с двумя типами \"anyDocumentTypeCode\"", () -> {
@@ -2841,6 +3198,19 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+    public static ErknmData updateDocumentOfTheGivenTypeFullInAddressesWithAllFieldsEmpty(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Обновить документ заданного типа (полное) в addresses со всеми пустыми полями", () -> {
+            String requestMessage = "[]";
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .put(ADDRESSES_CRUD_UPDATE.getUrl() + anyDocumentTypeCode + "/" + id)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
         });
     }
 
@@ -2862,6 +3232,19 @@ public class AddressesSteps {
             assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
             assertThat(response.header("Cache-Control")).contains("no-cache");
             assertThat(response.header("Content-Language")).isEqualTo("en");
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithAllFieldsEmpty
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются документ заданного типа (полное) в addresses со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }
