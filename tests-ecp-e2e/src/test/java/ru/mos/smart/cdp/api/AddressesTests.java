@@ -1634,7 +1634,7 @@ public class AddressesTests {
     void updateDocumentOfTheGivenTypeFullInAddressesWithTwoTypesAnyDocumentTypeCode() {
         ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithTwoTypesAnyDocumentTypeCode
                 ("ADDRESS", "ADDRESS", "645668116", SC_BAD_REQUEST);
-        AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithTwoTypesAnyDocumentTypeCode(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS.content);
+        AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithTwoTypesAnyDocumentTypeCode(errorMessage, INVALID_DOCUMENT_ADDRESS.content);
     }
 
     @Test
