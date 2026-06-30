@@ -1773,7 +1773,7 @@ public class AddressesTests {
     @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа в addresses с недостающими правами")
     @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с недостающими правами")
     void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithMissingRights() {
-        ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithOneEmptyFieldSort
+        ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithMissingRights
                 ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_FORBIDDEN);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithMissingRights(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
