@@ -1135,7 +1135,7 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_BP_STATS_VERSION_RESPONSE", "filesForTests/bpm/bpm_bp_stats_definitions_version/preprod/response.json");
         preProdValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_REQUEST", "filesForTests/bpm/bpm_bp_defenitions_query/request/preprod/request.json");
         preProdValues.put("BPM_BP_STATS_PROCESS_DEFINITIONS_QUERY_RESPONSE", "filesForTests/bpm/bpm_bp_defenitions_query/response/preprod/response.json");
-        preProdValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "5056c95c-b1fb-400e-8fb7-7e98ee2bb5e0");
+        preProdValues.put("FILE_ID_FOR_ADD_PDF_PREVIEWS", "ee7176ae-54f2-41f9-aa60-3f97fa145309");
         preProdValues.put("FILESTORE_V2_SIGN_ID", "c698aba5-5093-4a85-87f2-f4f28a42d372");
         preProdValues.put("FILESTORE_V2_SIGN_VERIFY_RESPONSE", "filesForTests/filestore/filestore_v2_sign_verify/preprod/response.json");
         preProdValues.put("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE", "filesForTests/mail/mail_crud_fetch_page_num/preprod/response.json");
