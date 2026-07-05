@@ -93,9 +93,9 @@ public class ActionsPage {
     @Step("Добавить возможность в блок \"Возможностей в избранном\"")
     public ActionsPage addFeaturesToTheBlock() {
         filterButton.click();
-        sleep(30000);
+        sleep(40000);
         clickOnTheStar.click();
-        sleep(15000);
+        sleep(20000);
         return this;
     }
 
