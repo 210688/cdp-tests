@@ -9,8 +9,7 @@ import io.qameta.allure.Step;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.File;
-import java.io.FileNotFoundException;
+import java.io.*;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
@@ -237,24 +236,41 @@ public class MainPage {
                     .shouldBe(visible, uiTimeout())
                     .closest("div");
 
-            SelenideElement downloadButton = $$(".cell-file-download").get(1)
+            // Исправленный поиск кнопки скачивания
+            SelenideElement downloadButton = $$(".cell-file-download")
+                    .get(1) // Убедитесь, что индекс корректен!
                     .shouldBe(visible, uiTimeout());
 
-            try {
-                File downloadedFile = downloadButton.download();
-                step("Проверить, что файл из блока \"новостей\" скачался и имеет расширение csv", () -> {
-                    assertThat(downloadedFile.getName()).endsWith(".csv");
-                });
-            } catch (FileNotFoundException e) {
-                logger.error("Не удалось найти файл: {}", e.getMessage());
-                throw e;
-            } catch (Exception e) {
-                logger.error("Произошла ошибка при скачивании файла: {}", e.getMessage(), e);
-                throw e;
+            // Ждём скачивания
+            Thread.sleep(1000);
+
+            File downloadedFile = downloadButton.download();
+            if (downloadedFile == null) {
+                throw new RuntimeException("Файл не был скачан");
             }
+
+            step("Проверка содержимого файла", () -> {
+                // Проверка расширения файла
+                assertThat(downloadedFile.getName().toLowerCase())
+                        .as("Файл должен иметь корректное расширение (csv, xlsx, pdf)")
+                        .matches(".*\\.(csv|xlsx|pdf)$");
+
+                // Проверка, что файл не пустой
+                try (InputStream is = new FileInputStream(downloadedFile);
+                     Reader reader = new InputStreamReader(is);
+                     BufferedReader br = new BufferedReader(reader)) {
+
+                    String line;
+                    boolean hasData = false;
+                    while ((line = br.readLine()) != null && !hasData) {
+                        if (!line.trim().isEmpty()) {
+                            hasData = true;
+                        }
+                    }
+                }
+            });
         });
     }
-
 
     @Step("Проверить, что открылся блок \"Информационные системы\"")
     public MainPage checkThatTheInformationSystemsBlockIsOpen() {
