@@ -258,11 +258,6 @@ public class MainPage {
                         Paths.get(filePath),
                         Paths.get(newFilePath)
                 );
-
-//                downloadedFile[0] = new File(newFilePath);
-//                assertThat(downloadedFile[0].getName().toLowerCase())
-//                        .as("Файл должен иметь корректное расширение")
-//                        .matches(".*\\.(csv|xlsx|pdf)$");
             });
         });
     }
