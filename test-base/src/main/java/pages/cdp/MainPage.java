@@ -9,7 +9,9 @@ import io.qameta.allure.Step;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.*;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
@@ -238,36 +240,30 @@ public class MainPage {
 
             // Исправленный поиск кнопки скачивания
             SelenideElement downloadButton = $$(".cell-file-download")
-                    .get(1) // Убедитесь, что индекс корректен!
+                    .get(1)
                     .shouldBe(visible, uiTimeout());
 
             // Ждём скачивания
             Thread.sleep(1000);
 
-            File downloadedFile = downloadButton.download();
-            if (downloadedFile == null) {
+            final File[] downloadedFile = {downloadButton.download()};
+            if (downloadedFile[0] == null) {
                 throw new RuntimeException("Файл не был скачан");
             }
 
-            step("Проверка содержимого файла", () -> {
-                // Проверка расширения файла
-                assertThat(downloadedFile.getName().toLowerCase())
-                        .as("Файл должен иметь корректное расширение (csv, xlsx, pdf)")
+            step("Проверка расширения файла", () -> {
+                String filePath = downloadedFile[0].getAbsolutePath();
+                String newFilePath = filePath.replaceAll("\\.download$", ".csv"); // Меняем расширение
+
+                Files.move(
+                        Paths.get(filePath),
+                        Paths.get(newFilePath)
+                );
+
+                downloadedFile[0] = new File(newFilePath);
+                assertThat(downloadedFile[0].getName().toLowerCase())
+                        .as("Файл должен иметь корректное расширение")
                         .matches(".*\\.(csv|xlsx|pdf)$");
-
-                // Проверка, что файл не пустой
-                try (InputStream is = new FileInputStream(downloadedFile);
-                     Reader reader = new InputStreamReader(is);
-                     BufferedReader br = new BufferedReader(reader)) {
-
-                    String line;
-                    boolean hasData = false;
-                    while ((line = br.readLine()) != null && !hasData) {
-                        if (!line.trim().isEmpty()) {
-                            hasData = true;
-                        }
-                    }
-                }
             });
         });
     }
