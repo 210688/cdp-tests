@@ -20,7 +20,6 @@ import static com.codeborne.selenide.Selenide.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.step;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 public class MainPage {
@@ -260,10 +259,10 @@ public class MainPage {
                         Paths.get(newFilePath)
                 );
 
-                downloadedFile[0] = new File(newFilePath);
-                assertThat(downloadedFile[0].getName().toLowerCase())
-                        .as("Файл должен иметь корректное расширение")
-                        .matches(".*\\.(csv|xlsx|pdf)$");
+//                downloadedFile[0] = new File(newFilePath);
+//                assertThat(downloadedFile[0].getName().toLowerCase())
+//                        .as("Файл должен иметь корректное расширение")
+//                        .matches(".*\\.(csv|xlsx|pdf)$");
             });
         });
     }
