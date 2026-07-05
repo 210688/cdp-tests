@@ -114,14 +114,14 @@ public class MainPage {
 
     @Step("Проверить отображение блока Новости")
     public MainPage checkLoadBlockFormNews() {
-        blockFormMainPage.should(visible, defaultTimeout())
+        blockFormMainPage.should(visible, uiTimeout())
                 .shouldHave(text("Новости"));
         return this;
     }
 
     @Step("Раскрыть список 'Все новости на главной странице'")
     public MainPage expandListAllNews() {
-        blockAllNews.click();
+        blockAllNews.shouldBe(visible, uiTimeout()).click();
         return this;
     }
 
@@ -234,11 +234,11 @@ public class MainPage {
     public void checkDownloadNews() {
         step("Проверка наличия новости и скачивание файла", () -> {
             SelenideElement newsBlock = $(byText("Новость для автотестов"))
-                    .shouldBe(visible)
+                    .shouldBe(visible, uiTimeout())
                     .closest("div");
 
             SelenideElement downloadButton = $$(".cell-file-download").get(1)
-                    .shouldBe(visible);
+                    .shouldBe(visible, uiTimeout());
 
             try {
                 File downloadedFile = downloadButton.download();
