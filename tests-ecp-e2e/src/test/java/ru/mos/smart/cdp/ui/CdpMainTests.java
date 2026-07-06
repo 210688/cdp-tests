@@ -141,7 +141,8 @@ public class CdpMainTests extends CdpTestBase {
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(71)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("main"), @Tag("positive"), @Tag("cdp"), @Tag("platform")})
+    @OnPreprodAndStageAndLcsOnly
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("main"), @Tag("positive"), @Tag("cdp"), @Tag("platform"), @Tag("onPreprodAndStageAndLcsOnly")})
     @DisplayName("Добавить возможности в блок \"Возможностей в избранном\"")
     @Description("Проверить добавление возможностей в блок \"Возможностей в избранном\"")
     void addOpportunitiesToTheOpportunitiesInFavoritesBlock() {
