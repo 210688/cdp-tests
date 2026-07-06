@@ -144,7 +144,7 @@ public class CdpMainTests extends CdpTestBase {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("main"), @Tag("positive"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Добавить возможности в блок \"Возможностей в избранном\"")
     @Description("Проверить добавление возможностей в блок \"Возможностей в избранном\"")
-    void AddOpportunitiesToTheOpportunitiesInFavoritesBlock() {
+    void addOpportunitiesToTheOpportunitiesInFavoritesBlock() {
         mainPage
                 .checkLoadBlockFormRegisterInFavorites();
         sidebarPage
