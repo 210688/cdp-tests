@@ -601,7 +601,7 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/stage/response.json");
         stageValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         stageValues.put("CATALOGS_NOEMPTY_EHD_ID", "8028b136-e422-4bc8-937f-e11403a1d6f1");
-        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "d9f71c08-2cb8-4b46-8aa6-62312cc54c96");
+        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "645615515");
         stageValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
         stageValues.put("CATALOGS_LOG_DOC", "75a19366-8eef-419b-8114-aeaa48ca8f5f");
         stageValues.put("ETP_CRUD_FIND_SERVICE", "065303");
@@ -1208,7 +1208,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_NOEMPTY_ID", "6e1b6e6b-c9b0-4dd5-9e6d-c317c196226f");
         preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "b59c13cb-bc57-4df1-8576-3b898a2f12db");
         preProdValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
-        preProdValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "82cc25eb-ec04-44c8-8e31-d31aba1b0bae");
+        preProdValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "645608230");
         preProdValues.put("UNIFED_ACCESS_SYSTEM", "Единая Цифровая Платформа SMART Предпрод");
         preProdValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "100dfc26-5b68-4016-ae1e-4669547c1694");
         preProdValues.put("MDM_API_V1_NSI_NICK_NAME", "name");
