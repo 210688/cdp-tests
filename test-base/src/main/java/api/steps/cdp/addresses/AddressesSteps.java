@@ -3122,6 +3122,75 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static Response getTheNumberOfDocumentsOfGivenTypeAddress(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"ADDRESS\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeAddress(Response response) {
+        step("Проверить, что получаем количество документов заданного типа \"ADDRESS\"", () -> {
+            Assertions.assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
+        });
+    }
+
+    public static Response getTheNumberOfDocumentsOfGivenTypeLand(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить количество документов заданного типа \"LAND\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeLand(Response response) {
+        step("Проверить, что получаем количество документов заданного типа \"LAND\"", () -> {
+            Assertions.assertThat(response)
+                    .as("В ответе должно приходить числовое значение")
+                    .isNotNull();
+        });
+    }
+
+    public static ErknmData getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldAnyDocumentTypeCode(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить документы заданного типа по массиву идентификаторов с одним полем \"anyDocumentTypeCode\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldAnyDocumentTypeCode
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документы заданного типа по массиву идентификаторов с одним полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

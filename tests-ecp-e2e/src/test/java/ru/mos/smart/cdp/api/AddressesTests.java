@@ -1775,5 +1775,45 @@ public class AddressesTests {
                 ("!",  SC_BAD_REQUEST);
         AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeFromSpecialCharacters(errorMessage, INCCORECT_SHORT_CODE_FOR_DOCUMENT_TYPE_RECEIVED.content);
     }
+
+    @Test
+    @AllureId("34534")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа \"ADDRESS\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"ADDRESS\"")
+    void getTheNumberOfDocumentsOfGivenTypeAddress() {
+        Response response = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeAddress("ADDRESS", SC_OK);
+        AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeAddress(response);
+    }
+
+    @Test
+    @AllureId("34535")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа \"LAND\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"LAND\"")
+    void getTheNumberOfDocumentsOfGivenTypeLand() {
+        Response response = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeAddress("LAND", SC_OK);
+        AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeLand(response);
+    }
+
+    @Test
+    @AllureId("34536")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов с одним полем \"anyDocumentTypeCode\"")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldAnyDocumentTypeCode
+                ("NULL",  SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldAnyDocumentTypeCode(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
+    }
 }
 
