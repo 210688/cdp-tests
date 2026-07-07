@@ -1747,5 +1747,33 @@ public class AddressesTests {
                 ("BUILDING",  SC_FORBIDDEN);
         AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithMissingRights(errorMessage, JSON_PARSE_ERROR.content);
     }
+
+    @Test
+    @AllureId("34532")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа с методом post")
+    @Description("Проверить, что получаем количество документов заданного типа с методом post")
+    void getTheNumberOfDocumentsOfGivenTypeWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeWithThePostMethod
+                ("BUILDING",  SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34533")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа из спецсимволов")
+    @Description("Проверить, что получаем количество документов заданного типа из спецсимволов")
+    void getTheNumberOfDocumentsOfGivenTypeFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeFromSpecialCharacters
+                ("!",  SC_BAD_REQUEST);
+        AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeFromSpecialCharacters(errorMessage, INCCORECT_SHORT_CODE_FOR_DOCUMENT_TYPE_RECEIVED.content);
+    }
 }
 
