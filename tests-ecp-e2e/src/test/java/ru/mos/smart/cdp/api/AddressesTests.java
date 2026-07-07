@@ -1829,5 +1829,19 @@ public class AddressesTests {
                 ("BUILDING",  SC_OK);
         AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneIdsField(errorMessage);
     }
+
+    @Test
+    @AllureId("34538")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов со всеми пустыми полями")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов со всеми пустыми полями")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAllFieldsEmpty() {
+        ErknmData errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAllFieldsEmpty
+                ("NULL",  SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAllFieldsEmpty(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
+    }
 }
 
