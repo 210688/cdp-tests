@@ -1857,5 +1857,19 @@ public class AddressesTests {
                 ("BUILDING", "BUILDING",  SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTwoTypesAnyDocumentTypeCode(errorMessage, REQUEST_METHOD_POST.content);
     }
+
+    @Test
+    @AllureId("34540")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов c неверным форматом тела запроса")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов c неверным форматом тела запроса")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAnInvalidRequestBodyFormat
+                ("BUILDING", SC_BAD_REQUEST);
+        AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
 }
 
