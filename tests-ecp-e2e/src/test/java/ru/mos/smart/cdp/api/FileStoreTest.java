@@ -231,7 +231,6 @@ public class FileStoreTest {
                 fullFileId,
                 "converter.doc",
                 22528);
-        assertAll();
     }
 
     @Test

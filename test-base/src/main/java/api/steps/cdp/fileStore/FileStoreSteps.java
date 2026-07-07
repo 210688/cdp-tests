@@ -424,6 +424,7 @@ public class FileStoreSteps {
             Response response = givenServiceUser()
                     .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(SignAttrResponse.class);
@@ -790,8 +791,7 @@ public class FileStoreSteps {
 
     public static void checkHashFile(String actualHashFile, String expectedHashFile) {
         assertThat(actualHashFile)
-                .withFailMessage("Ожидаемый хэш файла - %s, фактический - %s",
-                        expectedHashFile, actualHashFile)
+                .as("Хэш файла должен совпадать с ожидаемым")
                 .isEqualTo(expectedHashFile);
     }
 

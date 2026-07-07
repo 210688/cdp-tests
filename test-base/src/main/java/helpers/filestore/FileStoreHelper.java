@@ -26,7 +26,6 @@ public class FileStoreHelper {
 
     private static final Logger logger = LoggerFactory.getLogger(FileStoreHelper.class);
 
-    private static final int LENGTH = 5;
     private static final String DOC_TYPE_ID = "default";
     private static final String DEFAULT_SYSTEM_CODE = "AUTOTEST";
 
@@ -93,7 +92,7 @@ public class FileStoreHelper {
     public static void clearTempDirectory(String tempDirectoryPath) {
         Path directory = Paths.get(tempDirectoryPath);
 
-        logger.info("Проверяем директорию: " + tempDirectoryPath);
+        logger.info("Проверяем директорию: {}", tempDirectoryPath);
 
         if (!Files.exists(directory)) {
             logger.warn("Директория не существует: " + tempDirectoryPath);
