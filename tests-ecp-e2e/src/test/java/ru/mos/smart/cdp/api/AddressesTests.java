@@ -1732,5 +1732,20 @@ public class AddressesTests {
                 ("NULL", "NULL", SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithAllFieldsEmpty(errorMessage, JSON_PARSE_ERROR.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2748")
+    @AllureId("34531")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить количество документов заданного типа с недостающими правами")
+    @Description("Проверить, что получаем количество документов заданного типа с недостающими правами")
+    void getTheNumberOfDocumentsOfGivenTypeWithMissingPermissions() {
+        ErknmData errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeWithMissingPermissions
+                ("BUILDING",  SC_FORBIDDEN);
+        AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithMissingRights(errorMessage, JSON_PARSE_ERROR.content);
+    }
 }
 
