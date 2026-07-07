@@ -3191,6 +3191,27 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static RolesList.RolesListItem[] getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldIds(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить документы заданного типа по массиву идентификаторов с одним полем \"ids\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = "[]";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(RolesList.RolesListItem[].class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneIdsField(RolesList.RolesListItem[] document) {
+        step("Проверить, что получаем документы заданного типа по массиву идентификаторов с одним полем \"ids\"", () -> {
+            assertThat(document).isEqualTo(new RolesList.RolesListItem[0]);
+        });
+    }
 }
 
 

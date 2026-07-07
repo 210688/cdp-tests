@@ -1815,5 +1815,19 @@ public class AddressesTests {
                 ("NULL",  SC_NOT_FOUND);
         AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldAnyDocumentTypeCode(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
     }
+
+    @Test
+    @AllureId("34537")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов с одним полем \"ids\"")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов с одним полем \"ids\"")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldIds() {
+        RolesList.RolesListItem[] errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldIds
+                ("BUILDING",  SC_OK);
+        AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneIdsField(errorMessage);
+    }
 }
 
