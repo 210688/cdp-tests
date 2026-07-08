@@ -1785,8 +1785,8 @@ public class AddressesTests {
     @DisplayName("Получить документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"")
     @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"")
     void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeAddress() {
-        ErknmData errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeAddress
-                ("ADDRESS", SC_BAD_REQUEST);
+        Response response = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeAddress
+                ("ADDRESS", SC_OK);
     }
 }
 
