@@ -1761,5 +1761,19 @@ public class AddressesTests {
                 ("BUILDING", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatWeReceiveDocumentsOfTheSpecifiedTypeByTheArrayOfIdentifiersWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34560")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов из спецсимволов")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов из спецсимволов")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AddressesSteps.checkThatWeReceiveDocumentsOfTheSpecifiedTypeByTheArrayOfIdentifiersFromSpecialCharacters(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPES.content);
+    }
 }
 
