@@ -1780,13 +1780,16 @@ public class AddressesTests {
     @AllureId("34561")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
             @Tag("platform")})
     @DisplayName("Получить документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"")
     @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"")
-    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeAddress() {
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeAddress() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSE"));
         Response response = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeAddress
                 ("ADDRESS", SC_OK);
+        checkJsonEquality("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"",
+                expectedResponse, response);
     }
 }
 
