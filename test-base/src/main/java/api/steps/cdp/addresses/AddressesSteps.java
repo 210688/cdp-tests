@@ -3143,6 +3143,21 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static Response getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeLand(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"LAND\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_LAND_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

@@ -1791,5 +1791,21 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("34562")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов с типом \"LAND\"")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"LAND\"")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeLand() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_LAND_RESPONSE"));
+        Response response = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeLand
+                ("LAND", SC_OK);
+        checkJsonEquality("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"LAND\"",
+                expectedResponse, response);
+    }
 }
 
