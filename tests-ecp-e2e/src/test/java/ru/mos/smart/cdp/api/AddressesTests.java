@@ -1835,5 +1835,19 @@ public class AddressesTests {
                 ("BUILDING", "NULL", SC_NOT_FOUND);
         AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithOneFieldId(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS_ADDRESS.content);
     }
+
+    @Test
+    @AllureId("34565")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа по идентификатору со всеми пустыми полями")
+    @Description("Проверить, что получаем документ заданного типа по идентификатору со всеми пустыми полями")
+    void getDocumentOfGivenTypeByIdWithAllFieldsEmpty() {
+        ErknmData errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdWithAllFieldsEmpty
+                ("NULL", "NULL", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithAllFieldsEmpty(errorMessage, RESOURCE_NOT_FOUND_DOCUMENT.content);
+    }
 }
 
