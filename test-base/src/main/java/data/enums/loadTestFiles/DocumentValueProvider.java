@@ -1779,6 +1779,8 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_BUILDING_CREATE_REQUEST", "filesForTests/addresses/addresses_building_create/request.json");
         prodValues.put("ADDRESSES_BUILDING_ID", "92a40690-cf0d-40b7-bcc7-e42f43177c60");
         prodValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI");
+        prodValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_address/prod/request.json");
+        prodValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_address/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
