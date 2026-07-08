@@ -3075,6 +3075,32 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheGetMethod(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Проверить, что получаем документы заданного типа по массиву идентификаторов с методом get", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentsOfTheSpecifiedTypeByTheArrayOfIdentifiersWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документы заданного типа по массиву идентификаторов с методом get" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

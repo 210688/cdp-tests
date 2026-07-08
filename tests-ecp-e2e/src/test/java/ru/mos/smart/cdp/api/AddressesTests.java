@@ -1747,5 +1747,19 @@ public class AddressesTests {
                 ("BUILDING", SC_FORBIDDEN);
         AddressesSteps.checkThatWeReceiveDocumentsOfTheSpecifiedTypeByTheArrayOfIdentifiersWithMissingRights(errorMessage, JSON_PARSE_ERROR.content);
     }
+
+    @Test
+    @AllureId("34559")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов с методом get")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов с методом get")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheGetMethod
+                ("BUILDING", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatWeReceiveDocumentsOfTheSpecifiedTypeByTheArrayOfIdentifiersWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
 }
 
