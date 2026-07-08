@@ -1017,7 +1017,8 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_BUILDING_FIND_BY_USES_RESPONSE", "filesForTests/addresses/addresses_biuldind_uses/response/preprod/response.json");
         preProdValues.put("ADDRESSES_BUILDING_FIND_BY_USES_ID", "765bef38-49af-4d19-8dc8-4af2ffb69d9e");
         preProdValues.put("ADDRESSES_LOG_RESPONSE", "filesForTests/addresses/addresses_log/preprod/response.json");
-        preProdValues.put("ADDRESSES_CRUD_FETCH_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request/preprod/request.json");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_address/preprod/request.json");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request/preprod/request.json");
         preProdValues.put("ADDRESSES_CRUD_FETCH_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response/preprod/response.json");
         preProdValues.put("ADDRESSES_CRUD_FETCH_ID_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/response.json");
         preProdValues.put("MAIL_CRUD_FETCH_REQUEST", "filesForTests/mail/mail_crud_fetch/request/preprod/request.json");

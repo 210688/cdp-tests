@@ -1775,5 +1775,18 @@ public class AddressesTests {
                 ("!", SC_BAD_REQUEST);
         AddressesSteps.checkThatWeReceiveDocumentsOfTheSpecifiedTypeByTheArrayOfIdentifiersFromSpecialCharacters(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPES.content);
     }
+
+    @Test
+    @AllureId("34561")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeAddress() {
+        ErknmData errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeAddress
+                ("ADDRESS", SC_BAD_REQUEST);
+    }
 }
 
