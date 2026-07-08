@@ -1821,5 +1821,19 @@ public class AddressesTests {
                 ("NULL", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_NOT_FOUND);
         AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithOneFieldAnyDocumentTypeCode(errorMessage, RESOURCE_NOT_FOUND_DOCUMENT.content);
     }
+
+    @Test
+    @AllureId("34564")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа по идентификатору с одним полем \"id\"")
+    @Description("Проверить, что получаем документ заданного типа по идентификатору с одним полем \"id\"")
+    void getDocumentOfGivenTypeByIdWithOneFieldId() {
+        ErknmData errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdWithOneFieldId
+                ("BUILDING", "NULL", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithOneFieldId(errorMessage, ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS_ADDRESS.content);
+    }
 }
 
