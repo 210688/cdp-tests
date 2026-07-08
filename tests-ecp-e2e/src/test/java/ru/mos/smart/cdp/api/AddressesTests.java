@@ -1807,5 +1807,19 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"LAND\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("34563")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа по идентификатору с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем документ заданного типа по идентификатору с одним полем \"anyDocumentTypeCode\"")
+    void getDocumentOfGivenTypeByIdWithOneFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdWithOneFieldAnyDocumentTypeCode
+                ("NULL", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithOneFieldAnyDocumentTypeCode(errorMessage, RESOURCE_NOT_FOUND_DOCUMENT.content);
+    }
 }
 
