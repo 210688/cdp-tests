@@ -1849,5 +1849,33 @@ public class AddressesTests {
                 ("NULL", "NULL", SC_NOT_FOUND);
         AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithAllFieldsEmpty(errorMessage, RESOURCE_NOT_FOUND_DOCUMENT.content);
     }
+
+    @Test
+    @AllureId("34566")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа по идентификатору с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем документ заданного типа по идентификатору с двумя типами \"anyDocumentTypeCode\"")
+    void getDocumentOfGivenTypeByIdWithTwoTypesAnyDocumentTypeCode() {
+        Response errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdWithTwoTypesAnyDocumentTypeCode
+                ("BUILDING", "BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_NOT_FOUND);
+        checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithTwoTypesAnyDocumentTypeCode(errorMessage);
+    }
+
+    @Test
+    @AllureId("34567")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа по идентификатору из спецсимволов")
+    @Description("Проверить, что получаем документ заданного типа по идентификатору из спецсимволов")
+    void getDocumentOfGivenTypeByIdFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdFromSpecialCharacters
+                ("!", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_BAD_REQUEST);
+        AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierFromSpecialCharacters(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_RECEIVING.content);
+    }
 }
 
