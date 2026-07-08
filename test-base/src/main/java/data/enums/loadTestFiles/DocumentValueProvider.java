@@ -625,7 +625,9 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_BUILDING_ID", "6e59d20c-89a9-4d86-98ef-05f432beb28d");
         stageValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI");
         stageValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_address/stage/response.json");
+        stageValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_land/stage/response.json");
         stageValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_address/stage/request.json");
+        stageValues.put("ADDRESSES_CRUD_FETCH_LAND_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_land/stage/request.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
