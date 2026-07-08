@@ -1,23 +1,23 @@
 [
   {
-    "id": "1ae5968b-3dd3-498a-b239-7fac37a0c3ac",
+    "id": "0497ab36-5936-4bc2-99ef-f9b2be51c621",
     "land": {
-      "documentId": "1ae5968b-3dd3-498a-b239-7fac37a0c3ac",
+      "documentId": "0497ab36-5936-4bc2-99ef-f9b2be51c621",
       "odopm": {
         "odopmDatasetId": "30000",
-        "odopmId": "37793240"
+        "odopmId": "37866244"
       }
     }
   },
   {
-    "id": "1b04054a-a808-41d1-87d1-012b7c68398f",
+    "id": "049eb662-797a-469e-ac91-9924962834e4",
     "land": {
-      "documentId": "1b04054a-a808-41d1-87d1-012b7c68398f",
+      "documentId": "049eb662-797a-469e-ac91-9924962834e4",
       "odopm": {
         "odopmDatasetId": "30000",
-        "odopmId": "37939314"
+        "odopmId": "37894330"
       },
-      "utilization": [
+      "entitySpatial": [
         {}
       ]
     }
