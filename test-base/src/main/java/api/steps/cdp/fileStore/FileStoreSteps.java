@@ -8,6 +8,7 @@ import models.cdp.filestore.fileAttrs.DeltaFileAttrs;
 import models.cdp.filestore.fileAttrs.FileAttrsResponse;
 import models.cdp.filestore.fileInfo.FilesInfoListResponse;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
+import models.cdp.filestore.folders.FolderContentResponse;
 import models.cdp.filestore.historyChangeFile.VersionHistoryResponse;
 import models.cdp.filestore.sign.attributes.CertAttrsItem;
 import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
@@ -23,7 +24,7 @@ import java.util.*;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static authorization.spec.AuthSpec.givenServiceUserMultipart;
 import static data.endpoints.FilestoreEndpoint.*;
-import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
+import static data.endpoints.ReporterEndpoint.SEARCH_FILES;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static helpers.filestore.FilestoreEndpoints.Endpoints.*;
@@ -43,15 +44,20 @@ public class FileStoreSteps {
     private static final Logger logger = LoggerFactory.getLogger(FileStoreSteps.class);
 
 
-    public static void getFileModificationHistory(FileFolderData fileAttributes, int httpStatusCode) {
-        step("Получить историю изменения файла", () -> {
+    public static FilestoreData getFileModificationHistory(FileFolderData fileAttributes,
+                                                           int httpStatusCode) {
+       return step("Получить историю изменения файла", () -> {
             String endpoint = generateFullUrl(FILES, HISTORY_FILE, fileAttributes);
-            Response response = givenServiceUser()
-                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
-                    .then()
-                    .extract().response();
+
+           Response response = givenServiceUser()
+                   .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
+                   .then()
+                   .extract()
+                   .response();
+
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(FilestoreData.class);
+
+           return response.as(FilestoreData.class);
         });
     }
 
@@ -302,17 +308,23 @@ public class FileStoreSteps {
         });
     }
 
-    public static FilesInfoWrapperResponse getFileForIdentificator(FileFolderData fileAttributes, int expectedHttpStatusCode) {
-        List<String> idsList = List.of(getIdValue("FILES_ID_INFO"));
+    public static FilesInfoWrapperResponse getFileForIdentificator(
+            FileFolderData fileAttributes,
+            List<String> ids,
+            int expectedHttpStatusCode) {
+
         return step("Получить файл по идентификатору", () -> {
             String endpoint = generateFullUrl(FILES, FIND_FILES_BY_IDENTIFICATION, fileAttributes);
+
             Response response = givenServiceUser()
-                    .body(idsList)
+                    .body(ids)
                     .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
-                    .extract().response();
+                    .extract()
+                    .response();
+
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
-            return (response.as(FilesInfoWrapperResponse.class));
+            return response.as(FilesInfoWrapperResponse.class);
         });
     }
 
@@ -602,22 +614,33 @@ public class FileStoreSteps {
         });
     }
 
-    public static void checkErrorMessageFileNotFound(FilestoreData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = join(", ", actualErrorMessageList).trim();
-            String expectedErrorMessage = expectedErrorUserMessage.trim();
-            assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
-                    .isEqualTo(expectedErrorMessage);
+    public static void checkFileNotFoundError(FilestoreData errorResponse,
+                                              String expectedUserMessage,
+                                              String fileId) {
+        step("Проверить сообщение об ошибке, что файл не найден", () -> {
+            softAssertions()
+                    .assertThat(errorResponse.getUserMessages())
+                    .as("Проверить пользовательские сообщения ошибки")
+                    .contains(
+                            expectedUserMessage,
+                            "Файл не найден " + fileId
+                    );
+
+            softAssertions()
+                    .assertThat(errorResponse.getMessage())
+                    .as("Проверить техническое сообщение ошибки")
+                    .contains("File not found. FileId=" + fileId);
         });
     }
 
-    public static void checkViewFileNotDownload(Response response) {
-        step("Проверить, что в ответе приходит содержимое документа", () -> {
-            byte[] document = response.asByteArray();
-            assertThat(document)
-                    .as("Содержимое документа не должно быть пустым")
+    public static void checkFileContent(Response response) {
+        step("Проверить, что в ответе приходит содержимое файла", () -> {
+            byte[] content = response.asByteArray();
+
+            softAssertions()
+                    .assertThat(content)
+                    .as("Содержимое файла не должно быть пустым")
+                    .isNotNull()
                     .isNotEmpty();
         });
     }
@@ -1274,8 +1297,8 @@ public class FileStoreSteps {
         });
     }
 
-    public static Response getInformationAboutTheRunningArchivingProcess(String systemCode, String threadId, int expectedStatusCode) {
-        return step("Получить информацию о запущенном процессе архивирования", () -> {
+    public static void getInformationAboutTheRunningArchivingProcess(String systemCode, String threadId, int expectedStatusCode) {
+        step("Получить информацию о запущенном процессе архивирования", () -> {
             String url = format("%s/%s?systemCode=%s", FILESTORE_V2_ZIP_ZIP_PROCESS_INFO.getUrl(), threadId, systemCode);
             Response response = givenServiceUser()
                     .get(url)
@@ -1285,6 +1308,16 @@ public class FileStoreSteps {
             checkStatusCode(response.statusCode(), expectedStatusCode);
             return response;
         });
+    }
+
+    public static FolderContentResponse searchFilesInFolder(String folderId, int httpStatusCode) {
+        return step("Поиск файлов в папке " + folderId, () -> givenServiceUser()
+                .when()
+                .get(SEARCH_FILES.getUrl().replace("{id}", folderId))
+                .then()
+                .statusCode(httpStatusCode)
+                .extract()
+                .as(FolderContentResponse.class));
     }
 }
 

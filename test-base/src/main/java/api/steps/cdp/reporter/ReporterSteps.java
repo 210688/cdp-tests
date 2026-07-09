@@ -20,8 +20,6 @@ import java.util.Optional;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.ManagementEndpoint.MANAGEMENT_LOG_ROW;
-import static data.endpoints.MdmEndpoint.MDM_API_V1_NSI_DICT;
 import static data.endpoints.ReporterEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -131,18 +129,7 @@ public class ReporterSteps {
         });
     }
 
-    public static Response getFolderContentResponse(String folderId, int httpStatusCode) {
-        return step("Поиск файлов в папке " + folderId, () -> {
-            String urlWithId = SEARCH_FILES.getUrl().replace("{id}", folderId);
-            Response response = givenServiceUser()
-                    .get(urlWithId)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
+
 
     public static List<String> extractVersionSeriesIds(Response folderResponse) {
         return Optional.ofNullable(folderResponse.jsonPath().getList("files.versionSeriesId", String.class))

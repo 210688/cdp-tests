@@ -1,50 +1,71 @@
 package utils.filestore;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import io.restassured.response.Response;
 import models.cdp.filestore.FileFolderData;
+import models.cdp.filestore.folders.FileInfo;
+import models.cdp.filestore.folders.FolderContentResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
-import static api.steps.cdp.reporter.ReporterSteps.*;
+import static api.steps.cdp.fileStore.FileStoreSteps.searchFilesInFolder;
+import static api.steps.cdp.reporter.ReporterSteps.deleteFilesByIds;
+import static io.qameta.allure.Allure.step;
 
 public class FilestoreUtils {
     private static final Logger logger = LoggerFactory.getLogger(FilestoreUtils.class);
 
-    public static void printAllFiles(Response response) {
-        String jsonString = response.getBody().asString();
-        ObjectMapper mapper = new ObjectMapper();
-        try {
-            JsonNode root = mapper.readTree(jsonString);
-            JsonNode files = root.get("files");
+    public static List<String> getFileIdsByNamePrefix(String folderId, String fileNamePrefix) {
+        return step("Получение ID файлов с префиксом \"" + fileNamePrefix + "\" в папке " + folderId, () -> {
+            FolderContentResponse folderContent = searchFilesInFolder(folderId, 200);
 
-            if (files != null && files.isArray()) {
-                for (JsonNode file : files) {
-                    String name = file.get("name").asText("");
-                    if (name.startsWith("autotest_")) {
-                        String rawId = file.get("id").asText("");
-                        int sepIndex = rawId.indexOf(';');
-                        String trimmedId = (sepIndex != -1) ? rawId.substring(0, sepIndex) : rawId;
-                        System.out.println(trimmedId);
+            return folderContent.getFiles().stream()
+                    .filter(file -> file.getName().startsWith(fileNamePrefix))
+                    .map(FileInfo::getVersionSeriesId)
+                    .toList();
+        });
+    }
 
-                    }
-                }
-            } else {
-                logger.warn("Массив 'files' не найден или не является массивом.");
+    public static void deleteFilesByNamePrefix(String folderId, String fileNamePrefix) {
+        step("Удаление файлов с префиксом \"" + fileNamePrefix + "\" из папки " + folderId, () -> {
+            List<String> ids = getFileIdsByNamePrefix(folderId, fileNamePrefix);
+
+            if (!ids.isEmpty()) {
+                deleteFilesByIds(ids, 204);
             }
-        } catch (Exception e) {
-            logger.error("Ошибка при обработке JSON-ответа", e);
-        }
+        });
+    }
+
+    public static List<String> getVersionSeriesIds(FolderContentResponse folderContent) {
+        return folderContent.getFiles().stream()
+                        .map(FileInfo::getVersionSeriesId)
+                        .toList();
     }
 
     public static void deleteAllFilesFromFolder(FileFolderData folder, int expectedHttpStatusCode) {
-        Response response = getFolderContentResponse(folder.getFolderId(), expectedHttpStatusCode);
-        List<String> versionSeriesIds = extractVersionSeriesIds(response);
-        if (!versionSeriesIds.isEmpty()) {
-            deleteFilesByIds(versionSeriesIds, 204);
+        step("Удаление всех файлов из папки " + folder.getFolderId(), () -> {
+            FolderContentResponse folderContent =
+                    searchFilesInFolder(folder.getFolderId(), expectedHttpStatusCode);
+
+            List<String> versionSeriesIds = getVersionSeriesIds(folderContent);
+
+            if (!versionSeriesIds.isEmpty()) {
+                deleteFilesByIds(versionSeriesIds, 204);
+            }
+        });
+    }
+
+    public static void printFolderContent(String folderId) {
+        FolderContentResponse folderContent = searchFilesInFolder(folderId, 200);
+
+        if (folderContent.getFiles().isEmpty()) {
+            logger.info("Папка {} пуста", folderId);
+            return;
         }
+
+        logger.info("В папке {} осталось {} файлов:", folderId, folderContent.getFiles().size());
+
+        folderContent.getFiles().forEach(file ->
+                logger.info("{} -> {}", file.getName(), file.getVersionSeriesId()));
     }
 }
