@@ -1892,5 +1892,19 @@ public class AddressesTests {
                 ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_FORBIDDEN);
         AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithMissingRights(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_RECEIVING.content);
     }
+
+    @Test
+    @AllureId("34571")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа по идентификатору с методом post")
+    @Description("Проверить, что получаем документ заданного типа по идентификатору с методом post")
+    void getDocumentOfGivenTypeByIdWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdWithThePostMethod
+                ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
 }
 
