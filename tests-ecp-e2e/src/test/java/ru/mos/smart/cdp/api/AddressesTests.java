@@ -1936,6 +1936,21 @@ public class AddressesTests {
         Response response = AddressesSteps.getDocumentOfGivenTypeByIdWithTheTypeLand("LAND",
                 "0497ab36-5936-4bc2-99ef-f9b2be51c621", SC_OK);
         checkJsonEquality("Проверить, что получаем документ заданного типа по идентификатору с типом \"LAND\"",
-                expectedResponse, response);    }
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34574")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем постранично документы заданного типа с одним полем \"anyDocumentTypeCode\"")
+    void getPageByPageDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField
+                ("NULL", "1", "16", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField(errorMessage, PAGE_BY_PAGE_RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
+    }
 }
 
