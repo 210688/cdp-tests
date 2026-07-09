@@ -1980,5 +1980,19 @@ public class AddressesTests {
                 ("BUILDING", "1", "NULL", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithOnePageSizeField(errorMessage, FOR_INPUT_STRING_NULL.content);
     }
+
+    @Test
+    @AllureId("34577")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа со всеми пустыми полями")
+    @Description("Проверить, что получаем постранично документы заданного типа со всеми пустыми полями")
+    void getPageByPageDocumentsOfGivenTypeWithAllFieldsEmpty() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithAllFieldsEmpty
+                ("NULL", "NULL", "NULL", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithAllFieldsEmpty(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
 }
 
