@@ -3291,6 +3291,31 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getDocumentOfGivenTypeByIdWithMissingRights(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Получить документ заданного типа по идентификатору с недостающими правами", () -> {
+            String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ заданного типа по идентификатору с недостающими правами" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

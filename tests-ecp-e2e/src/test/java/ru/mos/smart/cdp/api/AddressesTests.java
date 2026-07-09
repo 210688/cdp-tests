@@ -1877,5 +1877,20 @@ public class AddressesTests {
                 ("!", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_BAD_REQUEST);
         AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierFromSpecialCharacters(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_RECEIVING.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2755")
+    @AllureId("34570")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документ заданного типа по идентификатору с недостающими правами")
+    @Description("Проверить, что получаем документ заданного типа по идентификатору с недостающими правами")
+    void getDocumentOfGivenTypeByIdWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdWithMissingRights
+                ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_FORBIDDEN);
+        AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithMissingRights(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_RECEIVING.content);
+    }
 }
 
