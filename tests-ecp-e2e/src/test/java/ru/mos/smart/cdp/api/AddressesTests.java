@@ -1962,9 +1962,23 @@ public class AddressesTests {
     @DisplayName("Получить постранично документы заданного типа с одним полем \"pageNum\"")
     @Description("Проверить, что получаем постранично документы заданного типа с одним полем \"pageNum\"")
     void getPageByPageDocumentsOfGivenTypeWithOnePageNumField() {
-        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithOnePageNumField
                 ("BUILDING", "NULL", "16", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithOnePageNumField(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
+
+    @Test
+    @AllureId("34576")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа с одним полем \"pageSize\"")
+    @Description("Проверить, что получаем постранично документы заданного типа с одним полем \"pageSize\"")
+    void getPageByPageDocumentsOfGivenTypeWithOnePageSizeField()  {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithOnePageSizeField
+                ("BUILDING", "1", "NULL", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithOnePageSizeField(errorMessage, FOR_INPUT_STRING_NULL.content);
     }
 }
 

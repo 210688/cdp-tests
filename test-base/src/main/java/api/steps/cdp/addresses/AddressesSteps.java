@@ -3419,6 +3419,32 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getPageByPageDocumentsOfGivenTypeWithOnePageSizeField(String anyDocumentTypeCode, String pageNum,
+                                                                                             String pageSize, int httpStatusCode) {
+        return step("Получить постранично документы заданного типа с одним полем \"pageSize\"", () -> {
+            String url = String.format("%s/%s/%s/%s/%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum/", pageNum, "/pageSize/", pageSize);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithOnePageSizeField(ErknmData
+                                                                                                    errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем постранично документы заданного типа с одним полем \"pageSize\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
