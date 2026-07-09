@@ -417,6 +417,7 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_CRUD_FETCH_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request/stage/request.json");
         stageValues.put("ADDRESSES_CRUD_FETCH_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response/stage/response.json");
         stageValues.put("ADDRESSES_CRUD_FETCH_ID_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/response.json");
+        stageValues.put("ADDRESSES_CRUD_FETCH_ID_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/address_response/response.json");
         stageValues.put("MAIL_CRUD_FETCH_REQUEST", "filesForTests/mail/mail_crud_fetch/request/stage/request.json");
         stageValues.put("MAIL_CRUD_FETCH_RESPONSE", "filesForTests/mail/mail_crud_fetch/response/stage/response.json");
         stageValues.put("CATALOGS_CRUD_FETCH_RESPONSE", "filesForTests/catalogs/catalogs_crud_fetch/response/stage/response.json");
@@ -1234,6 +1235,7 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         preProdValues.put("ADDRESSES_BUILDING_ID", "05e93d7f-1f86-4d65-84f6-32a24b884c13");
         preProdValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI_PKR");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_ID_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/address_response/response.json");
         preProdValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_land/preprod/response.json");
         preProdValues.put("ADDRESSES_CRUD_FETCH_LAND_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_land/preprod/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
@@ -1787,6 +1789,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_CRUD_FETCH_LAND_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_land/prod/request.json");
         prodValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_address/prod/response.json");
         prodValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_land/prod/response.json");
+        prodValues.put("ADDRESSES_CRUD_FETCH_ID_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/address_response/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

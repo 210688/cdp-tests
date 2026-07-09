@@ -1906,5 +1906,21 @@ public class AddressesTests {
                 ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34572")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа по идентификатору с типом \"ADDRESS\"")
+    @Description("Проверить, что получаем документ заданного типа по идентификатору с типом \"ADDRESS\"")
+    void getDocumentOfGivenTypeByIdWithTheTypeAddress() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ID_ADDRESS_RESPONSE"));
+        Response response = AddressesSteps.getDocumentOfGivenTypeByIdWithTheTypeAddress("ADDRESS",
+                "646372409", SC_OK);
+        checkJsonEquality("Проверить, что получаем документ заданного типа по идентификатору с типом \"ADDRESS\"",
+                expectedResponse, response);
+    }
 }
 
