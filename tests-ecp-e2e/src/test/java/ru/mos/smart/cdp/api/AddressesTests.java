@@ -1952,5 +1952,19 @@ public class AddressesTests {
                 ("NULL", "1", "16", SC_NOT_FOUND);
         AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField(errorMessage, PAGE_BY_PAGE_RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
     }
+
+    @Test
+    @AllureId("34575")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа с одним полем \"pageNum\"")
+    @Description("Проверить, что получаем постранично документы заданного типа с одним полем \"pageNum\"")
+    void getPageByPageDocumentsOfGivenTypeWithOnePageNumField() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField
+                ("BUILDING", "NULL", "16", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithOnePageNumField(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
 }
 
