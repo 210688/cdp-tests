@@ -1,5 +1,6 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
@@ -1993,6 +1994,34 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithAllFieldsEmpty
                 ("NULL", "NULL", "NULL", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithAllFieldsEmpty(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
+
+    @Test
+    @AllureId("34578")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем постранично документы заданного типа с двумя типами \"anyDocumentTypeCode\"")
+    void getPageByPageDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode() {
+        Response errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode
+                ("BUILDING", "BUILDING", "1", "16", SC_NOT_FOUND);
+        verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode(errorMessage);
+    }
+
+    @Test
+    @AllureId("34579")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа из спецсимволов")
+    @Description("Проверить, что получаем постранично документы заданного типа из спецсимволов")
+    void getPageByPageDocumentsOfGivenTypeFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeFromSpecialCharacters
+                ("!", "1", "16", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeFromSpecialCharacters(errorMessage, PAGE_BY_PAGE_RETRIEVAL_OF_DOCUMENTS_OF_GIVEN_TYPE.content);
     }
 }
 
