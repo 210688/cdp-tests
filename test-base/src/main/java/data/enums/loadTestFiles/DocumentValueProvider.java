@@ -1790,6 +1790,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_address/prod/response.json");
         prodValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_land/prod/response.json");
         prodValues.put("ADDRESSES_CRUD_FETCH_ID_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/address_response/response.json");
+        prodValues.put("ADDRESSES_CRUD_FETCH_ID_LAND_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/land_response/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);
