@@ -2152,5 +2152,19 @@ public class AddressesTests {
                 ("BUILDING", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_REQUEST_ADDRESS.content);
     }
+
+    @Test
+    @AllureId("34594")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON из спецсимволов")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON из спецсимволов")
+    void searchForDocumentsOfGivenTypeByJsonNodesFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesFromSpecialCharacters(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST.content);
+    }
 }
 
