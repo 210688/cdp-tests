@@ -1,5 +1,6 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
@@ -2081,6 +2082,20 @@ public class AddressesTests {
         Response response = AddressesSteps.getPageByPageDocumentsOfGivenTypeLand("LAND", "1", "16", SC_OK);
         checkJsonBlockEquality("Проверить, что получаем постранично документы заданного типа \"LAND\"",
                 expectedResponse, response, "id", getDocumentValue("ADDRESSES_CRUD_FETCH_LAND_ID"));
+    }
+
+    @Test
+    @AllureId("34589")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с одним полем \"anyDocumentTypeCode\"")
+    void searchForDocumentsOfGivenTypeByJsonNodesWithSingleAnyDocumentTypeCodeField() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithSingleAnyDocumentTypeCodeField
+                ("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithOneFieldAnyDocumentTypeCode(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED.content);
     }
 }
 
