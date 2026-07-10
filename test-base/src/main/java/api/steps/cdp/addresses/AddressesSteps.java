@@ -3639,12 +3639,12 @@ public class AddressesSteps {
 
     public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithSingleQueryNode(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа по узлам JSON с одним полем \"queryNode\"", () -> {
-            String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
-            String requestMessage = "{}";
+            String requestMessage = "{ }";
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(url)
+                    .post(ADDRESSES_CRUD_FIND.getUrl() + anyDocumentTypeCode)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -3693,10 +3693,9 @@ public class AddressesSteps {
     public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode(String anyDocumentTypeCode, String anyDocumentTypeCodes, int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_REQUEST"));
-            String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, anyDocumentTypeCodes);
             Response response = givenServiceUser()
                     .body(requestMessage)
-                    .post(url)
+                    .post(ADDRESSES_CRUD_FIND.getUrl() + anyDocumentTypeCode + "," + anyDocumentTypeCodes)
                     .then()
                     .extract()
                     .response();
@@ -3705,9 +3704,10 @@ public class AddressesSteps {
         });
     }
 
-    public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
+    public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
