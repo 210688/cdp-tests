@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.api;
 
-import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
@@ -2022,6 +2021,18 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeFromSpecialCharacters
                 ("!", "1", "16", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeFromSpecialCharacters(errorMessage, PAGE_BY_PAGE_RETRIEVAL_OF_DOCUMENTS_OF_GIVEN_TYPE.content);
+    }
+
+    @Test
+    @AllureId("34585")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа с недостающими правами")
+    @Description("Проверить, что получаем постранично документы заданного типа с недостающими правами")
+    void getPageByPageDocumentsOfGivenTypeWithMissingRights() {
+
     }
 }
 
