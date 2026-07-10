@@ -2124,5 +2124,19 @@ public class AddressesTests {
                 ("NULL", SC_NOT_FOUND);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithAllFieldsEmpty(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED.content);
     }
+
+    @Test
+    @AllureId("34592")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"")
+    void searchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode
+                ("BUILDING", "BUILDING", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode(errorMessage, REQUEST_METHOD_POST.content);
+    }
 }
 
