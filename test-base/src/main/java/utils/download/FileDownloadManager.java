@@ -2,7 +2,13 @@ package utils.download;
 
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.text.PDFTextStripper;
 import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xwpf.usermodel.XWPFDocument;
+import org.apache.poi.xwpf.usermodel.XWPFParagraph;
+import org.assertj.core.api.Assertions;
 import org.assertj.core.api.SoftAssertions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,7 +26,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 
 /**
@@ -296,6 +304,97 @@ public class FileDownloadManager {
                 .contains(expectedText);
 
         softly.assertAll();
+    }
+
+    @Step("Проверить количество страниц PDF")
+    public void checkPdfPageCount(String fileName, int expectedPageCount) {
+        Path filePath = downloadDir.resolve(fileName);
+
+        try (PDDocument document = Loader.loadPDF(filePath.toFile())) {
+            assertThat(document.getNumberOfPages())
+                    .as("Количество страниц PDF")
+                    .isEqualTo(expectedPageCount);
+        } catch (IOException e) {
+            throw new RuntimeException("Ошибка при чтении PDF: " + fileName, e);
+        }
+    }
+
+    @Step("Проверить содержимое PDF")
+    public void checkPdfFileContent(String fileName, String expectedText) {
+        Path filePath = downloadDir.resolve(fileName);
+
+        try (PDDocument document = Loader.loadPDF(filePath.toFile())) {
+            PDFTextStripper stripper = new PDFTextStripper();
+            String text = stripper.getText(document);
+
+            Assertions.assertThat(text)
+                    .as("PDF не содержит ожидаемый текст")
+                    .contains(expectedText);
+
+        } catch (IOException e) {
+            throw new RuntimeException("Ошибка при чтении PDF: " + fileName, e);
+        }
+    }
+
+    @Step("Проверить содержимое страницы PDF")
+    public void checkPdfFileContentOnPage(
+            String fileName,
+            int pageNumber,
+            String expectedText
+    ) {
+        Path filePath = downloadDir.resolve(fileName);
+
+        try (PDDocument document = Loader.loadPDF(filePath.toFile())) {
+            int totalPages = document.getNumberOfPages();
+
+            assertThat(pageNumber)
+                    .as("Номер страницы должен быть в диапазоне от 1 до %s", totalPages)
+                    .isBetween(1, totalPages);
+
+            PDFTextStripper stripper = new PDFTextStripper();
+            stripper.setStartPage(pageNumber);
+            stripper.setEndPage(pageNumber);
+
+            String pageText = stripper.getText(document);
+
+            assertThat(pageText)
+                    .as(
+                            "Страница %s PDF-файла '%s' не содержит ожидаемый текст",
+                            pageNumber,
+                            fileName
+                    )
+                    .contains(expectedText);
+
+        } catch (IOException e) {
+            throw new RuntimeException(
+                    "Ошибка при чтении страницы " + pageNumber +
+                            " PDF-файла: " + fileName,
+                    e
+            );
+        }
+    }
+
+    @Step("Проверить содержимое DOCX файла")
+    public void checkDocxFileContent(String fileName, String expectedText) {
+        Path filePath = downloadDir.resolve(fileName);
+
+        try (InputStream inputStream = Files.newInputStream(filePath);
+             XWPFDocument document = new XWPFDocument(inputStream)) {
+
+            String documentText = document.getParagraphs().stream()
+                    .map(XWPFParagraph::getText)
+                    .collect(Collectors.joining(System.lineSeparator()));
+
+            Assertions.assertThat(documentText)
+                    .as("DOCX файл '%s' не содержит ожидаемый текст", fileName)
+                    .contains(expectedText);
+
+        } catch (IOException e) {
+            throw new RuntimeException(
+                    "Ошибка при чтении DOCX файла: " + fileName,
+                    e
+            );
+        }
     }
 
     private void assertMinSize(

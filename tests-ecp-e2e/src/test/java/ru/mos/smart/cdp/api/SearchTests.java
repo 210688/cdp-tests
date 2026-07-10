@@ -12,9 +12,10 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import utils.FileDownloadManagerr;
+import utils.download.FileDownloadManager;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 
 import static api.steps.cdp.solr.SolrSteps.*;
@@ -151,13 +152,30 @@ public class SearchTests {
     @Tags({@Tag("ldap"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("platform"), @Tag("search"), @Tag("cdp"),
             @Tag("platform")})
     @DisplayName("Выгрузить отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
-    @Description("Проверить, что  выгружается отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
+    @Description("Проверить, что выгружается отчет по настройкам типа документа \"EXTRAS_MANAGEMENT_USER-REG-REQUEST\"")
     void downloadReportOnSettingsOfDocumentType() {
+        final String expectedHeader =
+                "Код поля Имя поля в SOLR Тип поля Множественность Индексировать";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         String sanitizedFileName = sanitize(SearchTests.FILE_NAME);
-        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, sanitizedFileName);
-        Response response = SolrSteps.downloadReportOnSettingsOfDocumentType("EXTRAS_MANAGEMENT_USER-REG-REQUEST", SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        fileDownloadManager.checkXlsxFileContent(sanitizedFileName, "Код поля Имя поля в SOLR Тип поля Множественность Индексировать");
+
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(downloadPath, sanitizedFileName);
+
+        Response response = SolrSteps.downloadReportOnSettingsOfDocumentType(
+                "EXTRAS_MANAGEMENT_USER-REG-REQUEST",
+                SC_OK
+        );
+
+        Path downloadedFile =
+                fileDownloadManager.downloadAndValidate(response, ".xlsx");
+
+        fileDownloadManager.checkXlsxFileContent(
+                downloadedFile.getFileName().toString(),
+                expectedHeader
+        );
+
         clearTempDirectory(TEMP_PATH);
     }
 
