@@ -1523,7 +1523,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34481")
+    @AllureId("34441")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1537,7 +1537,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34442")
+    @AllureId("34481")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1592,7 +1592,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34484")
+    @AllureId("34442")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1606,7 +1606,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34443")
+    @AllureId("34442")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1648,7 +1648,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34486")
+    @AllureId("34443")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1662,7 +1662,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34444")
+    @AllureId("34486")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
