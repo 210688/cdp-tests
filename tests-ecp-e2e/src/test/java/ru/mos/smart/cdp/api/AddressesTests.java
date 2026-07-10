@@ -1975,7 +1975,7 @@ public class AddressesTests {
             @Tag("platform")})
     @DisplayName("Получить постранично документы заданного типа с одним полем \"pageSize\"")
     @Description("Проверить, что получаем постранично документы заданного типа с одним полем \"pageSize\"")
-    void getPageByPageDocumentsOfGivenTypeWithOnePageSizeField()  {
+    void getPageByPageDocumentsOfGivenTypeWithOnePageSizeField() {
         ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithOnePageSizeField
                 ("BUILDING", "1", "NULL", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithOnePageSizeField(errorMessage, FOR_INPUT_STRING_NULL.content);
@@ -2037,6 +2037,35 @@ public class AddressesTests {
                 ("BUILDING", "1", "16", SC_FORBIDDEN);
         AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithMissingRights(errorMessage, PAGE_BY_PAGE_RETRIEVAL_OF_DOCUMENTS_OF_GIVEN_TYPE.content);
 
+    }
+
+    @Test
+    @AllureId("34586")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа с методом post")
+    @Description("Проверить, что получаем постранично документы заданного типа с методом post")
+    void getPageByPageDocumentsOfGivenTypeWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithThePostMethod
+                ("BUILDING", "1", "16", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34587")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа \"ADDRESS\"")
+    @Description("Проверить, что получаем постранично документы заданного типа \"ADDRESS\"")
+    void getPageByPageDocumentsOfGivenTypeAddress() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSES"));
+        Response response = AddressesSteps.getPageByPageDocumentsOfGivenTypeAddress("ADDRESS", "1", "16", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем постранично документы заданного типа \"ADDRESS\"",
+                expectedResponse, response, "id", getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_ID"));
     }
 }
 
