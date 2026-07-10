@@ -3644,7 +3644,6 @@ public class AddressesSteps {
                     .body(requestMessage)
                     .post(ADDRESSES_CRUD_FIND.getUrl() + anyDocumentTypeCode)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -3655,6 +3654,32 @@ public class AddressesSteps {
     public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithOneFieldQueryNode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON с одним полем \"queryNode\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithAllFieldsEmpty(String anyDocumentTypeCode, int expectedHttpStatusCode) {
+        return step("Поиск документов заданного типа по узлам JSON со всеми пустыми полями", () -> {
+            String requestMessage = "{}";
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .post(ADDRESSES_CRUD_FIND.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithAllFieldsEmpty
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем поиск документов заданного типа по узлам JSON со всеми пустыми полями" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
