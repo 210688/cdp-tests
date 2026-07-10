@@ -166,7 +166,7 @@ public class BusTest {
             @Tag("prod"), @Tag("cdp"), @Tag("ldap"), @Tag("notificationmanager"), @Tag("platform")})
     @DisplayName("Найти сообщения, отправленные подписчику за указанный период с полной информацией")
     @Description("Проверить, что получаем сообщения по подсистеме mkapidspp, отправленные подписчику за указанный период" +
-            " \"2024-08-10-00-00&2024-08-15-12-00\" с полной информацией")
+            " \"2024-08-10-00-00&2024-08-15-12-00\" с полной информацией ")
     void findMessagesSentToSubscriberDuringSpecifiedPeriod() {
         String expectedHeader =
                 "Тип сообщения Время отправки Тело сообщения Тип события Информация о событии";
