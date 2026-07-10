@@ -2024,14 +2024,18 @@ public class AddressesTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2758")
     @AllureId("34585")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить постранично документы заданного типа с недостающими правами")
     @Description("Проверить, что получаем постранично документы заданного типа с недостающими правами")
     void getPageByPageDocumentsOfGivenTypeWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithMissingRights
+                ("BUILDING", "1", "16", SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithMissingRights(errorMessage, PAGE_BY_PAGE_RETRIEVAL_OF_DOCUMENTS_OF_GIVEN_TYPE.content);
 
     }
 }
