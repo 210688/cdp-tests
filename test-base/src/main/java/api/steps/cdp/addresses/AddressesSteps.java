@@ -3639,12 +3639,11 @@ public class AddressesSteps {
 
     public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithSingleQueryNode(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа по узлам JSON с одним полем \"queryNode\"", () -> {
-            String requestMessage = "{ }";
+            String requestMessage = "{}";
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .post(ADDRESSES_CRUD_FIND.getUrl() + anyDocumentTypeCode)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
