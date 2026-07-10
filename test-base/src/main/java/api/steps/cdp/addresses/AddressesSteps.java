@@ -3596,6 +3596,21 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static Response getPageByPageDocumentsOfGivenTypeLand(String anyDocumentTypeCode, String pageNum,
+                                                                    String pageSize, int httpStatusCode) {
+        return step("Получить постранично документы заданного типа \"LAND\"", () -> {
+            String url = String.format("%s/%s/%s/%s/%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum/", pageNum, "/pageSize/", pageSize);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }
 
 

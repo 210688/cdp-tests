@@ -1503,7 +1503,9 @@ public class DocumentValueProvider {
         prodValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/response.json");
         prodValues.put("QUERY_SEARCH_SOLR_RESPONSE", "filesForTests/solr/qvery_search/response.json");
         prodValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_ID", "3aeb81c4-c36d-4bbf-bf05-63f2602bfb87");
+        prodValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSES", "filesForTests/addresses/addreses_crud_fetch_address/land_prod/response.json");
         prodValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_ID", "1006404021");
+        prodValues.put("ADDRESSES_CRUD_FETCH_LAND_ID", "17480fce-5926-459e-95e5-8a2e1eae0cc6");
         prodValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSES", "filesForTests/addresses/addreses_crud_fetch_address/prod/response.json");
         prodValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_RESPONSE", "filesForTests/filestore/v2_files_parent/response/prod/response.json");
         prodValues.put("FILESTORE_V2_SIGN_ALL_ID", "3aeb81c4-c36d-4bbf-bf05-63f2602bfb87");

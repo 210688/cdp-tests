@@ -2067,5 +2067,20 @@ public class AddressesTests {
         checkJsonBlockEquality("Проверить, что получаем постранично документы заданного типа \"ADDRESS\"",
                 expectedResponse, response, "id", getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_ID"));
     }
+
+    @Test
+    @AllureId("34588")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа \"LAND\"")
+    @Description("Проверить, что получаем постранично документы заданного типа \"LAND\"")
+    void getPageByPageDocumentsOfGivenTypeLand() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_LAND_RESPONSES"));
+        Response response = AddressesSteps.getPageByPageDocumentsOfGivenTypeLand("LAND", "1", "16", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем постранично документы заданного типа \"LAND\"",
+                expectedResponse, response, "id", getDocumentValue("ADDRESSES_CRUD_FETCH_LAND_ID"));
+    }
 }
 
