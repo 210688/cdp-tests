@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.api;
 
-import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
@@ -1935,7 +1934,7 @@ public class AddressesTests {
     void getDocumentOfGivenTypeByIdWithTheTypeLand() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ID_LAND_RESPONSE"));
         Response response = AddressesSteps.getDocumentOfGivenTypeByIdWithTheTypeLand("LAND",
-                "0497ab36-5936-4bc2-99ef-f9b2be51c621", SC_OK);
+                getDocumentValue("ADDRESSES_CRUD_FETCH_ID_LAND_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ заданного типа по идентификатору с типом \"LAND\"",
                 expectedResponse, response);
     }
