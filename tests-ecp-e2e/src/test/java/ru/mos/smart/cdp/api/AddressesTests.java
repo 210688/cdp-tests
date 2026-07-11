@@ -1798,7 +1798,7 @@ public class AddressesTests {
     @DisplayName("Получить количество документов заданного типа \"LAND\"")
     @Description("Проверить, что получаем количество документов заданного типа \"LAND\"")
     void getTheNumberOfDocumentsOfGivenTypeLand() {
-        Response response = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeAddress("LAND", SC_OK);
+        Response response = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeLand("LAND", SC_OK);
         AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeLand(response);
     }
 
