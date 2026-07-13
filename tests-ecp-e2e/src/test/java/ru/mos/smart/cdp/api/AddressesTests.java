@@ -2227,5 +2227,19 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем поиск документов заданного типа \"ADDRESS\" по узлам JSON",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("34621")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с одним полем \"anyDocumentTypeCode\"")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesWithSingleAnyDocumentTypeCodeField() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithSingleAnyDocumentTypeCodeField
+                ("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithSingleAnyDocumentTypeCodeField(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_JSON.content);
+    }
 }
 
