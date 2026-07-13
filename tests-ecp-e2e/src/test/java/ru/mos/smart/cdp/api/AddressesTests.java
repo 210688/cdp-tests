@@ -2211,5 +2211,21 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем поиск документов заданного типа \"LAND\" по узлам JSON",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("34620")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"ADDRESS\" по узлам JSON")
+    @Description("Проверить, что получаем поиск документов заданного типа \"ADDRESS\" по узлам JSON")
+    void searchForDocumentsOfTheSpecifiedTypeAddressByJsonNodes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_ADDRESS_RESPONSE"));
+        Response response = AddressesSteps.searchForDocumentsOfTheSpecifiedTypeAddressByJsonNodes
+                ("ADDRESS", SC_OK);
+        checkJsonEquality("Проверить, что получаем поиск документов заданного типа \"ADDRESS\" по узлам JSON",
+                expectedResponse, response);
+    }
 }
 

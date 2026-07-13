@@ -539,7 +539,9 @@ public class DocumentValueProvider {
         stageValues.put("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE", "filesForTests/mail/mail_crud_fetch_page_num/stage/response.json");
         stageValues.put("MAIL_CRUD_FIND_PAGE_NUM_ID", "00031c37-96ba-4760-a415-8663997a64cc");
         stageValues.put("ADDRESSES_CRUD_FIND_LAND_REQUEST", "filesForTests/addresses/crud_find/land_request/stage/request.json");
+        stageValues.put("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST", "filesForTests/addresses/crud_find/address_request/stage/request.json");
         stageValues.put("ADDRESSES_CRUD_FIND_LAND_RESPONSE", "filesForTests/addresses/crud_find/land_response/stage/response.json");
+        stageValues.put("ADDRESSES_CRUD_FIND_ADDRESS_RESPONSE", "filesForTests/addresses/crud_find/address_response/stage/response.json");
         stageValues.put("ORGPROFILE_CRUD_FETCH_ID_PAGE_NUM_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_page_nam/stage/response.json");
         stageValues.put("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID", "0232df10-4bc3-48c2-91c1-c7e324918664");
         stageValues.put("SMEV_REQUESTS_FIND_REQUEST", "filesForTests/smev/smev_request_find/request.json");
@@ -859,8 +861,10 @@ public class DocumentValueProvider {
         preProdValues.put("ORGPROFILE_CRUD_FIND_RESPONSE", "filesForTests/orgprofile/crud_find/response/preprod/response.json");
         preProdValues.put("ADDRESSES_CRUD_FIND_REQUEST", "filesForTests/addresses/crud_find/request.json");
         preProdValues.put("ADDRESSES_CRUD_FIND_LAND_REQUEST", "filesForTests/addresses/crud_find/land_request/preprod/request.json");
+        preProdValues.put("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST", "filesForTests/addresses/crud_find/address_request/preprod/request.json");
         preProdValues.put("ADDRESSES_CRUD_FIND_RESPONSE", "filesForTests/addresses/crud_find/response/response.json");
         preProdValues.put("ADDRESSES_CRUD_FIND_LAND_RESPONSE", "filesForTests/addresses/crud_find/land_response/preprod/response.json");
+        preProdValues.put("ADDRESSES_CRUD_FIND_ADDRESS_RESPONSE", "filesForTests/addresses/crud_find/address_response/preprod/response.json");
         preProdValues.put("USERPROFILE_CRUD_FIND_REQUEST", "filesForTests/userprofile/crud_find/request/preprod/request.json");
         preProdValues.put("USERPROFILE_CRUD_FIND_RESPONSE", "filesForTests/userprofile/crud_find/response/preprod/response.json");
         preProdValues.put("CATALOGS_CRUD_FIND_REQUEST", "filesForTests/catalogs/crud_find/request/preprod/request.json");
@@ -1567,7 +1571,9 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_SCHEMA_BY_XSD_RESPONSE", "filesForTests/catalogs/catalogs_schema_by_xsd/prod/response.json");
         prodValues.put("BPM_MY_TASKS_IDS_RESPONSE", "filesForTests/bpm/bpm_my_tasks_ids/prod/response.json");
         prodValues.put("ADDRESSES_CRUD_FIND_LAND_REQUEST", "filesForTests/addresses/crud_find/land_request/prod/request.json");
+        prodValues.put("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST", "filesForTests/addresses/crud_find/address_request/prod/request.json");
         prodValues.put("ADDRESSES_CRUD_FIND_LAND_RESPONSE", "filesForTests/addresses/crud_find/land_response/prod/response.json");
+        prodValues.put("ADDRESSES_CRUD_FIND_ADDRESS_RESPONSE", "filesForTests/addresses/crud_find/address_response/prod/response.json");
         prodValues.put("BPM_JAVA_DELEGATE_RESPONSE", "filesForTests/bpm/bpm_java_delegate/response.json");
         prodValues.put("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE", "filesForTests/bpm/bpm_java_delegate_listeners/response.json");
         prodValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_RESPONSE", "filesForTests/mdm/mdm_log/prod/response.json");
