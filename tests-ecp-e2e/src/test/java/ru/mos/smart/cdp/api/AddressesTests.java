@@ -2181,5 +2181,19 @@ public class AddressesTests {
                 ("BUILDING", SC_FORBIDDEN);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithMissingRights(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST.content);
     }
+
+    @Test
+    @AllureId("34618")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON с методом get")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с методом get")
+    void searchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod
+                ("BUILDING", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
 }
 
