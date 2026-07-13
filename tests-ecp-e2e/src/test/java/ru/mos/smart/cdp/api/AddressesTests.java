@@ -2166,5 +2166,20 @@ public class AddressesTests {
                 ("!", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesFromSpecialCharacters(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2760")
+    @AllureId("34617")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON с недостающими правами")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с недостающими правами")
+    void searchForDocumentsOfGivenTypeByJsonNodesWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithMissingRights
+                ("BUILDING", SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithMissingRights(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST.content);
+    }
 }
 
