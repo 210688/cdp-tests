@@ -3817,6 +3817,20 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static Response searchForDocumentsOfTheSpecifiedTypeLandByJsonNodes(String anyDocumentTypeCode, int expectedHttpStatusCode) {
+        return step("Поиск документов заданного типа \"LAND\" по узлам JSON", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_LAND_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .post(ADDRESSES_CRUD_FIND.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
 }
 
 

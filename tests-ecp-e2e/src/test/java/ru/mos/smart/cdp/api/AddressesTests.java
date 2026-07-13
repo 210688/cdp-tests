@@ -2195,5 +2195,21 @@ public class AddressesTests {
                 ("BUILDING", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34619")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"LAND\" по узлам JSON")
+    @Description("Проверить, что получаем поиск документов заданного типа \"LAND\" по узлам JSON")
+    void searchForDocumentsOfTheSpecifiedTypeLandByJsonNodes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_LAND_RESPONSE"));
+        Response response = AddressesSteps.searchForDocumentsOfTheSpecifiedTypeLandByJsonNodes
+                ("LAND", SC_OK);
+        checkJsonEquality("Проверить, что получаем поиск документов заданного типа \"LAND\" по узлам JSON",
+                expectedResponse, response);
+    }
 }
 
