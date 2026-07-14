@@ -4059,7 +4059,6 @@ public class AddressesSteps {
                     .body(requestMessage)
                     .post(ADDRESSES_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
