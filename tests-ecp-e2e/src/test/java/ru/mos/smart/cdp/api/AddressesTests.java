@@ -2135,7 +2135,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"")
     void searchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode() {
         ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode
-                ("BUILDING","BUILDING", SC_BAD_REQUEST);
+                ("BUILDING", "BUILDING", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode(errorMessage, SEARCH_FOR_DOCUMENTS_OF_GIVEN_TYPE_BY_NODES_BUILDING.content);
     }
 
@@ -2325,6 +2325,35 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithMissingRights
                 ("LAND", SC_FORBIDDEN);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodeWithMissingRights(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_INVALID_DOCUMENT.content);
+    }
+
+    @Test
+    @AllureId("34640")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON с методом get")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с методом get")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithTheGetMethod
+                ("LAND", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodeWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34641")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск идентификаторов документов заданного типа \"LAND\" по узлам JSON")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа \"LAND\" по узлам JSON")
+    void searchForDocumentIdentifiersOfTheSpecifiedTypeLandByJsonNodes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_LAND_IDS_RESPONSE"));
+        Response response = AddressesSteps.searchForDocumentIdentifiersOfTheSpecifiedTypeLandByJsonNodes("LAND", SC_OK);
+        checkJsonEquality("Проверить, что получаем поиск идентификаторов документов заданного типа \"LAND\" по узлам JSON",
+                expectedResponse, response);
     }
 }
 
