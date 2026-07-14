@@ -2,6 +2,11 @@ package utils.download;
 
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.text.PDFTextStripper;
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.assertj.core.api.SoftAssertions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,7 +24,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 
 /**
@@ -214,6 +222,187 @@ public class FileDownloadManager {
         }
     }
 
+    @Step("Проверить количество страниц PDF")
+    public void checkPdfPageCount(String fileName, int expectedPageCount) {
+        Path filePath = downloadDir.resolve(fileName);
+
+        try (PDDocument document = Loader.loadPDF(filePath.toFile())) {
+
+            assertThat(document.getNumberOfPages())
+                    .as("Количество страниц PDF '%s'", fileName)
+                    .isEqualTo(expectedPageCount);
+
+        } catch (IOException e) {
+            throw new RuntimeException(
+                    "Ошибка при чтении PDF: " + fileName,
+                    e
+            );
+        }
+    }
+
+    @Step("Проверить содержимое PDF")
+    public void checkPdfFileContent(String fileName, String expectedText) {
+        Path filePath = downloadDir.resolve(fileName);
+
+        try (PDDocument document = Loader.loadPDF(filePath.toFile())) {
+
+            PDFTextStripper stripper = new PDFTextStripper();
+            String text = stripper.getText(document);
+
+            assertThat(text)
+                    .as("PDF '%s' не содержит ожидаемый текст", fileName)
+                    .contains(expectedText);
+
+        } catch (IOException e) {
+            throw new RuntimeException(
+                    "Ошибка при чтении PDF: " + fileName,
+                    e
+            );
+        }
+    }
+
+    @Step("Проверить содержимое XLSX файла")
+    public void checkXlsxFileContent(String fileName, String expectedText) {
+        Path filePath = downloadDir.resolve(fileName);
+
+        try (InputStream inputStream = Files.newInputStream(filePath);
+             Workbook workbook = WorkbookFactory.create(inputStream)) {
+
+            DataFormatter formatter = new DataFormatter();
+            StringBuilder content = new StringBuilder();
+
+            for (Sheet sheet : workbook) {
+                for (Row row : sheet) {
+                    for (Cell cell : row) {
+                        content.append(formatter.formatCellValue(cell))
+                                .append(' ');
+                    }
+                    content.append(System.lineSeparator());
+                }
+            }
+
+            assertThat(content.toString())
+                    .as("XLSX файл '%s' не содержит ожидаемый текст", fileName)
+                    .contains(expectedText);
+
+        } catch (IOException e) {
+            throw new RuntimeException(
+                    "Ошибка при чтении XLSX файла: " + fileName,
+                    e
+            );
+        }
+    }
+
+    @Step("Проверить содержимое страницы PDF")
+    public void checkPdfFileContentOnPage(String fileName, int pageNumber, String expectedText) {
+        Path filePath = downloadDir.resolve(fileName);
+
+        try (PDDocument document = Loader.loadPDF(filePath.toFile())) {
+
+            assertThat(pageNumber)
+                    .as("Номер страницы")
+                    .isBetween(1, document.getNumberOfPages());
+
+            PDFTextStripper stripper = new PDFTextStripper();
+            stripper.setStartPage(pageNumber);
+            stripper.setEndPage(pageNumber);
+
+            String pageText = stripper.getText(document);
+
+            assertThat(pageText)
+                    .as("Страница %d PDF-файла '%s' не содержит ожидаемый текст",
+                            pageNumber, fileName)
+                    .contains(expectedText);
+
+        } catch (IOException e) {
+            throw new RuntimeException(
+                    "Ошибка при чтении страницы " + pageNumber +
+                            " PDF-файла: " + fileName,
+                    e
+            );
+        }
+    }
+
+    @Step("Проверить содержимое DOCX файла")
+    public void checkDocxFileContent(String fileName, String expectedText) {
+        Path filePath = downloadDir.resolve(fileName);
+
+        assertThat(filePath)
+                .as("DOCX файл должен существовать: %s", filePath.toAbsolutePath())
+                .exists()
+                .isRegularFile()
+                .isReadable();
+
+        validateDocxZipStructure(filePath);
+
+        try (InputStream inputStream = Files.newInputStream(filePath);
+             XWPFDocument document = new XWPFDocument(inputStream)) {
+
+            StringBuilder content = new StringBuilder();
+
+            document.getParagraphs().forEach(paragraph ->
+                    content.append(paragraph.getText())
+                            .append(System.lineSeparator())
+            );
+
+            document.getTables().forEach(table ->
+                    table.getRows().forEach(row ->
+                            row.getTableCells().forEach(cell ->
+                                    content.append(cell.getText()).append(' ')
+                            )
+                    )
+            );
+
+            assertThat(content.toString())
+                    .as("DOCX файл '%s' не содержит ожидаемый текст", fileName)
+                    .contains(expectedText);
+
+        } catch (IOException | RuntimeException e) {
+            throw new RuntimeException(
+                    String.format(
+                            "Ошибка при чтении DOCX файла '%s'. Путь: %s, размер: %d байт. Причина: %s",
+                            fileName,
+                            filePath.toAbsolutePath(),
+                            getFileSize(filePath),
+                            e.getMessage()
+                    ),
+                    e
+            );
+        }
+    }
+
+    private void validateDocxZipStructure(Path filePath) {
+        try (InputStream inputStream = Files.newInputStream(filePath);
+             ZipInputStream zipInputStream = new ZipInputStream(inputStream)) {
+
+            boolean hasContentTypes = false;
+            ZipEntry entry;
+
+            while ((entry = zipInputStream.getNextEntry()) != null) {
+                String entryName = entry.getName();
+
+                assertThat(entryName)
+                        .as("DOCX содержит ZIP-запись с пустым именем: %s", filePath.getFileName())
+                        .isNotBlank();
+
+                if ("[Content_Types].xml".equals(entryName)) {
+                    hasContentTypes = true;
+                }
+            }
+
+            assertThat(hasContentTypes)
+                    .as("Файл '%s' не является корректным DOCX: отсутствует [Content_Types].xml",
+                            filePath.getFileName())
+                    .isTrue();
+
+        } catch (IOException e) {
+            throw new RuntimeException(
+                    "Ошибка проверки структуры DOCX: " + filePath.getFileName(),
+                    e
+            );
+        }
+    }
+
     private void checkPdfFile(Path filePath, SoftAssertions softly) {
         try (InputStream inputStream = Files.newInputStream(filePath)) {
             byte[] header = inputStream.readNBytes(4);
@@ -362,15 +551,22 @@ public class FileDownloadManager {
                 : contentType.trim();
     }
 
+    private static final Set<String> TEXT_CONTENT_TYPES = Set.of(
+            "text/plain",
+            "text/xml",
+            "text/csv",
+            "application/xml",
+            "application/json"
+    );
+
     private boolean isTextContentType(String contentType) {
         if (contentType == null) {
             return false;
         }
 
-        return contentType.startsWith("text/")
-                || contentType.contains("xml")
-                || contentType.contains("json")
-                || contentType.contains("csv");
+        return TEXT_CONTENT_TYPES.contains(
+                normalizeContentType(contentType)
+        );
     }
 
     private boolean isBlank(String value) {
