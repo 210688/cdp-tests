@@ -2297,5 +2297,19 @@ public class AddressesTests {
                 ("LAND", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithMissingRights(errorMessage, JSON_PARSE_ERROR_REQUEST_ADDRESS.content);
     }
+
+    @Test
+    @AllureId("34638")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON из спецсимволов")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON из спецсимволов")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesFromSpecialCharacters(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_INVALID_DOCUMENT.content);
+    }
 }
 
