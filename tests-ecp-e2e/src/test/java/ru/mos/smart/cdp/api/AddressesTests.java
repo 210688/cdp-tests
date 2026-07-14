@@ -2283,5 +2283,19 @@ public class AddressesTests {
                 ("LAND", "LAND", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithTwoTypesAnyDocumentTypeCode(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_OF_GIVEN_TYPE_LAND.content);
     }
+
+    @Test
+    @AllureId("34637")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON c неверным форматом тела запроса")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON c неверным форматом тела запроса")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat
+                ("LAND", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithMissingRights(errorMessage, JSON_PARSE_ERROR_REQUEST_ADDRESS.content);
+    }
 }
 
