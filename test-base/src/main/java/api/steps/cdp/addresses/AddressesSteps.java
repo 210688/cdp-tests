@@ -337,10 +337,10 @@ public class AddressesSteps {
         });
     }
 
-    public static Response getDescriptionOfDocumentTypeAddresses(int expectedHttpStatusCode) {
+    public static Response getDescriptionOfDocumentTypeAddresses(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Получить описание типа документа \"BUILDING\" по приложению \"ADDRESSES\"", () -> {
             Response response = givenServiceUser()
-                    .get(ADDRESSES_DOCUMENT_TYPES_BUILDING.getUrl())
+                    .get(ADDRESSES_DOCUMENT_TYPES_BUILDING.getUrl() + anyDocumentTypeCode)
                     .then()
                     .extract()
                     .response();
@@ -4077,6 +4077,52 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response;
+        });
+    }
+
+    public static ErknmData getDocumentTypeDescriptionWithSingleFieldAnyDocumentTypeCode(String anyDocumentTypeCode, int expectedHttpStatusCode) {
+        return step("Получить описание типа документа с одним полем \"anyDocumentTypeCode\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_DOCUMENT_TYPES_BUILDING.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveDocumentTypeDescriptionWithOneFieldAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание типа документа с одним полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentTypeDescriptionWithTwoTypesAnyDocumentTypeCode(String anyDocumentTypeCode, String  anyDocumentTypeCodes, int expectedHttpStatusCode) {
+        return step("Получить описание типа документа с двумя типами \"anyDocumentTypeCode\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_DOCUMENT_TYPES_BUILDING.getUrl() + anyDocumentTypeCode + "," + anyDocumentTypeCodes)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveDocumentTypeDescriptionWithTwoTypesAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание типа документа с двумя типами \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }

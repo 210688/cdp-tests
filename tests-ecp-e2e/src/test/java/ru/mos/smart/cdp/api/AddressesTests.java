@@ -1,5 +1,6 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
@@ -217,7 +218,7 @@ public class AddressesTests {
     @Description("Проверить получение описания типа документа \"BUILDING\" по приложению \"ADDRESSES\"")
     void getDescriptionOfDocumentTypeAddresses() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_DOCUMENT_TYPES_BUILDING_RESPONSE"));
-        Response response = AddressesSteps.getDescriptionOfDocumentTypeAddresses(SC_OK);
+        Response response = AddressesSteps.getDescriptionOfDocumentTypeAddresses("BUILDING", SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"BUILDING\" по приложению \"ADDRESSES\"",
                 expectedResponse, response);
     }
@@ -2369,6 +2370,35 @@ public class AddressesTests {
         Response response = AddressesSteps.searchForDocumentIdentifiersOfTheSpecifiedTypeAddressByJsonNodes("ADDRESS", SC_OK);
         checkJsonEquality("Проверить, что получаем поиск идентификаторов документов заданного типа \"ADDRESS\" по узлам JSON",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34643")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем описание типа документа с одним полем \"anyDocumentTypeCode\"")
+    void getDocumentTypeDescriptionWithSingleFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.getDocumentTypeDescriptionWithSingleFieldAnyDocumentTypeCode
+                ("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveDocumentTypeDescriptionWithOneFieldAnyDocumentTypeCode(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("34644")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем описание типа документа с двумя типами \"anyDocumentTypeCode\"")
+    void getDocumentTypeDescriptionWithTwoTypesAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.getDocumentTypeDescriptionWithTwoTypesAnyDocumentTypeCode
+                ("LAND", "LAND", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveDocumentTypeDescriptionWithTwoTypesAnyDocumentTypeCode(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_LAND.content);
+
     }
 }
 
