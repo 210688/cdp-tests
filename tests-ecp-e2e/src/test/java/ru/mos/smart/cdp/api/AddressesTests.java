@@ -2311,5 +2311,20 @@ public class AddressesTests {
                 ("!", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesFromSpecialCharacters(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_INVALID_DOCUMENT.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2762")
+    @AllureId("34639")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON с недостающими правами")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с недостающими правами")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithMissingRights
+                ("LAND", SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodeWithMissingRights(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_INVALID_DOCUMENT.content);
+    }
 }
 
