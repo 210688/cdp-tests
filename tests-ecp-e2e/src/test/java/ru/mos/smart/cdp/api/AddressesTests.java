@@ -2332,7 +2332,7 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-            @Tag("platform"), @Tag("defect")})
+            @Tag("platform")})
     @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON с методом get")
     @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с методом get")
     void searchForDocumentIdsOfGivenTypeByJsonNodesWithTheGetMethod() {
@@ -2346,13 +2346,28 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
-            @Tag("platform"), @Tag("defect")})
+            @Tag("platform")})
     @DisplayName("Поиск идентификаторов документов заданного типа \"LAND\" по узлам JSON")
     @Description("Проверить, что получаем поиск идентификаторов документов заданного типа \"LAND\" по узлам JSON")
     void searchForDocumentIdentifiersOfTheSpecifiedTypeLandByJsonNodes() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_LAND_IDS_RESPONSE"));
         Response response = AddressesSteps.searchForDocumentIdentifiersOfTheSpecifiedTypeLandByJsonNodes("LAND", SC_OK);
         checkJsonEquality("Проверить, что получаем поиск идентификаторов документов заданного типа \"LAND\" по узлам JSON",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34642")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа \"ADDRESS\" по узлам JSON")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа \"ADDRESS\" по узлам JSON")
+    void searchForDocumentIdentifiersOfTheSpecifiedTypeAddressByJsonNodes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_ADDRESS_IDS_RESPONSE"));
+        Response response = AddressesSteps.searchForDocumentIdentifiersOfTheSpecifiedTypeAddressByJsonNodes("ADDRESS", SC_OK);
+        checkJsonEquality("Проверить, что получаем поиск идентификаторов документов заданного типа \"ADDRESS\" по узлам JSON",
                 expectedResponse, response);
     }
 }

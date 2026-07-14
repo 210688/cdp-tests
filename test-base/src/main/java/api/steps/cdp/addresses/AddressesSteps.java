@@ -4065,6 +4065,20 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static Response searchForDocumentIdentifiersOfTheSpecifiedTypeAddressByJsonNodes(String anyDocumentTypeCode, int expectedHttpStatusCode) {
+        return step("Поиск идентификаторов документов заданного типа \"ADDRESS\" по узлам JSON", () -> {
+            String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestMessage)
+                    .post(ADDRESSES_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
 }
 
 

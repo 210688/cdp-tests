@@ -322,6 +322,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/stage/response.json");
         stageValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc/stage/catalogDoc.json");
         stageValues.put("ADDRESSES_CRUD_FIND_LAND_IDS_RESPONSE", "filesForTests/addresses/crud_find/land_response/ids_stage/response.json");
+        stageValues.put("ADDRESSES_CRUD_FIND_ADDRESS_IDS_RESPONSE", "filesForTests/addresses/crud_find/address_response/ids_stage/response.json");
         stageValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         stageValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
         stageValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/catalogs/catalog_document_types_all/response.json");
@@ -674,6 +675,7 @@ public class DocumentValueProvider {
         preProdValues.put("EVENTMANAGER_СRUD_UPDATE_RESPONSE", "filesForTests/eventmanager/EVENTMANAGER_CRUD_UPDATE_RESPONSE_BODY/preprod/response.json");
         preProdValues.put("SEARCH_SOLR_ADMIN_LAST_UPDATE_DATA", "filesForTests/search/solr_admin/preprod/response.json");
         preProdValues.put("BPM_USER_TASKS", "filesForTests/bpm/preprod/response.json");
+        preProdValues.put("ADDRESSES_CRUD_FIND_ADDRESS_IDS_RESPONSE", "filesForTests/addresses/crud_find/address_response/ids_preprod/response.json");
         preProdValues.put("LIST_SIGN_ATTRIBUTES", "filesForTests/filestore/listSignFile/listSignFilesPreprod.json");
         preProdValues.put("SAVE_SIGN", "filesForTests/filestore/saveSign.json");
         preProdValues.put("RNIP_PAYMENT_CHARGE_UIN_RESPONSE", "filesForTests/rnip/payment-charge-uin/preprod/response.json");
@@ -1378,6 +1380,7 @@ public class DocumentValueProvider {
         prodValues.put("RNIP_PAYMENT_CONTROLLER_ID", "b0b0caf3-ea5e-4ee8-b3bb-0ce79e4cd508");
         prodValues.put("BPM_BP_DEFINITIONS_VERSIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_definitions_info/prod/response.json");
         prodValues.put("RNIP_ID_SENDING_STATUS", "162880a7-02c1-4e91-91bb-20d7bd8f49af");
+        prodValues.put("ADDRESSES_CRUD_FIND_ADDRESS_IDS_RESPONSE", "filesForTests/addresses/crud_find/address_response/ids_prod/response.json");
         prodValues.put("BPM_BP_DEFINITIONS_INFO_ID", "sysreg_Libs:1:47504");
         prodValues.put("BPM_BP_DEFINITIONS_INFO_ID_RESPONSE", "filesForTests/bpm/bpm_definitions_id/prod/response.json");
         prodValues.put("BPM_BP_DEFINITIONS_BPMN_ID", "sysreg_Libs:1:47504");
