@@ -820,7 +820,7 @@ public class AccessSteps {
 
     public static void verifyThatDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypesIsDeleted(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что удаляется документ заданного типа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
-            String actualErrorMessage = errorMessage.getMessage().trim();
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
@@ -1559,7 +1559,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithSpecialCharacter(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с спецсимволом" + expectedErrorUserMessage, () -> {
-            String actualErrorMessage = errorMessage.getMessage().trim();
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
