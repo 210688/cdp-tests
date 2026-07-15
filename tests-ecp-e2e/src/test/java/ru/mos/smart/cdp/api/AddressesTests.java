@@ -643,7 +643,7 @@ public class AddressesTests {
     @DisplayName("Поиск документов по номеру БТИ на неподдерживаемый \"unom\"")
     @Description("Проверить, что находим документ по номеру БТИ на неподдерживаемый \"unom\"")
     void searchForDocumentsByBtiNumberToTheUnsupportedUnom() {
-        UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberFromSpecialCharacters
+        UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberToTheUnsupportedUnom
                 ("67!", SC_OK);
         verifyThatWeAreFindingDocumentByBtiNumberToTheUnsupportedUnom(document);
     }
