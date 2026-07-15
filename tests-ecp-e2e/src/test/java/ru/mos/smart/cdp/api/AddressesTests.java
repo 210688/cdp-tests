@@ -108,7 +108,7 @@ public class AddressesTests {
     @Description("Проверить, что происходит импорт документов адресов из ресурса")
     void importingAddressDocumentsFromAResource() {
         Response response = AddressesSteps.importingAddressDocumentsFromAResource(SC_OK);
-        checkThatTheImportOfAddressDocumentsFromTheResourceIsInProgress(String.valueOf(response));
+        checkThatTheImportOfAddressDocumentsFromTheResourceIsInProgress(response.getBody().asString());
     }
 
     @Test
@@ -1928,7 +1928,7 @@ public class AddressesTests {
     @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с недостающими правами")
     @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с недостающими правами")
     void getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithMissingRights() {
-        ErknmData errorMessage = AddressesSteps.getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithAllFieldsEmpty
+        ErknmData errorMessage = AddressesSteps.getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithMissingRights
                 ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_FORBIDDEN);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithMissingRights(errorMessage, INVALID_VALUE_NULL.content);
     }
