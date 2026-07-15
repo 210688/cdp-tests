@@ -2732,7 +2732,7 @@ public class AddressesSteps {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
             Response response = givenAuthUser()
                     .body(requestMessage)
-                    .put(ADDRESSES_CRUD_PATCH_ID.getUrl() + anyDocumentTypeCode + "/" + id + "?flagReindex=true")
+                    .put(ADDRESSES_CRUD_UPDATE.getUrl() + anyDocumentTypeCode + "/" + id)
                     .then()
                     .extract()
                     .response();
@@ -2997,7 +2997,7 @@ public class AddressesSteps {
     }
 
     public static ErknmData updateDocumentOfTheGivenTypeFullInAddressesWithTwoTypesAnyDocumentTypeCode(String anyDocumentTypeCode, String anyDocumentTypeCodes, String id, int httpStatusCode) {
-        return step("Обновить документ заданного типа (полное) в addresses c методом get", () -> {
+        return step("Обновить документ заданного типа (полное) в addresses с двумя типами \"anyDocumentTypeCode\"", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKT"));
             Response response = givenServiceUser()
                     .body(requestMessage)
