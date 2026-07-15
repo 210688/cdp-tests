@@ -1172,7 +1172,7 @@ public class CatalogSteps {
 
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypePublish(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что документ действительно удалился для заданного типа \"PUBLISH\"" + expectedErrorUserMessage, () -> {
-            String actualErrorMessage = errorMessage.getUserMessages().trim();
+String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",

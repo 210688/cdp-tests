@@ -1220,7 +1220,7 @@ public class FileStoreSteps {
     public static void verifyThatTheFolderIsActuallyBeingDeleted(ErknmData errorMessage, String expectedErrorUserMessage,
                                                                  String eventId) {
         step("Проверить, что действительно удаляется папка" + expectedErrorUserMessage, () -> {
-            String actualErrorMessage = errorMessage.getUserMessages().trim();
+String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = String.format(expectedErrorUserMessage, eventId).trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)

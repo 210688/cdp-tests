@@ -214,7 +214,7 @@ public class ManagementApiSteps {
     }
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeAccess(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что документ действительно удалился для заданного типа \"ACCESS\"" + expectedErrorUserMessage, () -> {
-            String actualErrorMessage = errorMessage.getUserMessages().trim();
+String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
@@ -317,7 +317,7 @@ public class ManagementApiSteps {
 
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeUserRegRequest(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что документ действительно удалился для заданного типа \"USER-REG-REQUEST\"" + expectedErrorUserMessage, () -> {
-            String actualErrorMessage = errorMessage.getUserMessages().trim();
+String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
@@ -355,7 +355,7 @@ public class ManagementApiSteps {
 
     public static void verifyThatWeAreReceivingAccessRightsWithTheAccessType(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем права доступа с типом \"ACCESS\"" + expectedErrorUserMessage, () -> {
-            String actualErrorMessage = errorMessage.getUserMessages().trim();
+String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",

@@ -414,7 +414,7 @@ public class DssSignApiSteps {
 
     public static void checkThatTheDocumentHasActuallyBeenDeletedInTheSupplierController(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что документ действительно удалился в контроллере потсавщиков" + expectedErrorUserMessage, () -> {
-            String actualErrorMessage = errorMessage.getUserMessages().trim();
+String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",

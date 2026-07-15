@@ -15,7 +15,7 @@ public class ErknmData {
     private String exception;
 
     @JsonProperty("userMessages")
-    private String userMessages;
+    private List<String> userMessages;
 
     @JsonProperty("stackTrace")
     private List<String> stackTrace;
