@@ -14,7 +14,6 @@ import models.cdp.addresses.doc.CreateAddressDocument;
 import models.cdp.erknm.ErknmData;
 import models.cdp.unom.UnomDoc;
 import org.assertj.core.api.Assertions;
-import org.assertj.core.api.AssertionsForClassTypes;
 
 import java.util.Collections;
 import java.util.List;
@@ -156,10 +155,9 @@ public class AddressesSteps {
 
     public static void checkThatTheImportOfAddressDocumentsFromTheResourceIsInProgress(String response) {
         step("Проверить, что происходит импорт документов адресов из ресурса", () -> {
-            boolean isValid = response.matches("^[A-Z]{5}$");
-            AssertionsForClassTypes.assertThat(response)
-                    .as("В ответе должно приходить большие латинские буквы из пяти штук" + response, isValid)
-                    .isNotNull();
+            assertThat(response)
+                    .as("В ответе должно приходить большие латинские буквы из пяти штук, получено: " + response)
+                    .matches("^[A-Z]{5}$");
         });
     }
 
