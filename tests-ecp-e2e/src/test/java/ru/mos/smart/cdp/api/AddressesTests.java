@@ -933,8 +933,8 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
     @DisplayName("Удалить документ на неподдерживаемый id")
     @Description("Проверить, что удаляем документ на неподдерживаемый id")
-    void deleteDocumentToAnUnsupportedId() {
-        ErknmData errorMessage = AddressesSteps.deleteDocumentToAnUnsupportedId("02c57a02-86ac-424b-a839-3004642788e5!",
+    void deleteDocumentWithUnsupportedId() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithUnsupportedId("02c57a02-86ac-424b-a839-3004642788e5!",
                 SC_NOT_FOUND);
         AddressesSteps.makeSureWeAreDeletingDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
     }

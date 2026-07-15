@@ -1640,6 +1640,19 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData deleteDocumentWithUnsupportedId(String id, int httpStatusCode) {
+        return step("Удалить документ на неподдерживаемый id", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
     public static void makeSureWeAreDeletingDocumentToAnUnsupportedId(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что удаляем документ на неподдерживаемый id" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
