@@ -5,21 +5,17 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.qameta.allure.Param;
 import io.restassured.response.Response;
-import models.cdp.addresses.AddressesLandRoot;
 import models.cdp.catalog.CatalogDoc;
 import models.cdp.dssign.DssSignProfile;
 import models.cdp.dssign.DssignData;
 import models.cdp.dssign.UserAttributesResponse;
 import models.cdp.dssign.UserRegisterData;
 import models.cdp.erknm.ErknmData;
-import org.assertj.core.api.Assertions;
 
 import java.io.File;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.AddressesEndpoint.ADDRESSES_LAND_CREATE;
-import static data.endpoints.CatalogsEndpoint.CATALOGS_GEO_FIND;
 import static data.endpoints.DsssignEndpoint.*;
 import static data.enums.ResponseFromServer.DOCUMENT_INFO;
 import static data.enums.ResponseFromServer.OPERATION_NOT_FOUND;
@@ -418,11 +414,12 @@ public class DssSignApiSteps {
 
     public static void checkThatTheDocumentHasActuallyBeenDeletedInTheSupplierController(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что документ действительно удалился в контроллере потсавщиков" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String actualErrorMessage = errorMessage.getUserMessages().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
-            Assertions.assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
     }
