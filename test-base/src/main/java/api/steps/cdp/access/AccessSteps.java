@@ -1753,7 +1753,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatDocumentOfTheSpecifiedTypeIsUpdatedViaPutRequestWithAllFieldsEmpty(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
-            String actualErrorMessage = errorMessage.getMessage().trim();
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
