@@ -1072,7 +1072,7 @@ public class AccessTests {
     void updateDocumentOfGivenTypeViaPutRequestWithTwoDocumentTypes() {
         ErknmData errorMessage = AccessSteps.updateDocumentOfGivenTypeViaPutRequestWithTwoDocumentTypes
                 ("REQUEST", "REQUEST", getDocumentValue("ACCESS_CRUD_PATCH_ID_PATCH"), SC_BAD_REQUEST);
-        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaPutRequestWithTwoDocumentTypes(errorMessage, ERROE_CALCULATING_SHORT_DOCUMENT_TYPE_CODE.content);
+        AccessSteps.checkThatDocumentOfGivenTypeIsUpdatedViaPutRequestWithTwoDocumentTypes(errorMessage, ERROR_CALCULATING_SHORT_DOCUMENT_TYPE_CODE.content);
     }
 
     @Test

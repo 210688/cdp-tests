@@ -12,7 +12,7 @@ public enum ErrorMessageApi {
     PUBMESSAGE_NOT_FOUND("PubMessageType not found. SystemId=null, DocumentType=null"),
     AUTHENTICATION_REQUIRED("Full authentication is required to access this resource"),
     DELETE_DOCUMENT_LAND("Удаление документа: ресурс не найден, Ошибка удаления документа" +
-            " Кадастровыq участок., Ошибка получения документа Кадастровыq участок.," +
+            " Кадастровый участок., Ошибка получения документа Кадастровый участок.," +
             " Документ не найден."),
     DELETE_DOCUMENT_PROVIDER("Удаление провайдера: ресурс не найден, Провайдер УЦ не найден."),
 
@@ -146,7 +146,7 @@ public enum ErrorMessageApi {
     DOCUMENT_PATCH_ERROR("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, " +
             "Ошибка патча документа Заявка на предоставление прав доступа., " +
             "Документ не найден."),
-    ERROE_CALCULATING_SHORT_DOCUMENT_TYPE_CODE("Ошибка вычисления краткого кода типа документа, " +
+    ERROR_CALCULATING_SHORT_DOCUMENT_TYPE_CODE("Ошибка вычисления краткого кода типа документа, " +
             "Некорректный краткий код типа документа: REQUEST,REQUEST"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE_PATCH("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
             " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
