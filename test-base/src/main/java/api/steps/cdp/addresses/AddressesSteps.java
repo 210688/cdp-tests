@@ -1397,7 +1397,7 @@ public class AddressesSteps {
         });
     }
     public static ErknmData updateDocumentDataWithThePostMethodAddresses(String id, int expectedHttpStatusCode) {
-        return step("Обновить данные документа c методом get в addresses", () -> {
+        return step("Обновить данные документа c методом post в addresses", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
             String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id);
             Response response = givenServiceUser()
