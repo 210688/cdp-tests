@@ -1780,7 +1780,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
-            String actualErrorMessage = errorMessage.getMessage().trim();
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
@@ -1807,7 +1807,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldId(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
-            String actualErrorMessage = errorMessage.getMessage().trim();
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
