@@ -1,6 +1,5 @@
 import api.steps.constructorForm2.FormRegistry;
 import api.steps.constructorForm2.PermissionsSteps;
-import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.cdp_2.ServiceUser;
@@ -26,7 +25,8 @@ import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup
 import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static org.apache.http.HttpStatus.SC_OK;
-import static steps.AssertionService.*;
+import static steps.AssertionService.checkContainsPermission;
+import static steps.AssertionService.checkPermissionsEmpty;
 import static steps.ConstructorFormSteps.*;
 
 @ServiceUser
@@ -116,26 +116,64 @@ public class PermissionsAndDeniedTests {
     @Component("Отзыв группы")
     @AllureId("32682")
     @Owner("Soldatov")
-    @Comment(issue = "https://itpm.mos.ru/browse/CDP-2277")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Проверить снятие группы доступа с пользователя")
-    @Description("Проверить, что у пользователя 'autotest_test_user_add_group' удаляется группа доступа 'Внешний пользователь'")
+    @Description(
+            "Проверить, что у пользователя 'autotest_test_user_add_group' "
+                    + "удаляется группа доступа 'Внешний пользователь'"
+    )
     void checkUserAccessGroupRemoval() {
+        String userName = "autotest_test_user_add_group";
         String groupToRemove = "Внешний пользователь";
         String groupShouldRemain = "NEW_USER";
-        List<String> roles = List.of("Внешний пользователь");
+        List<String> roles = List.of(groupToRemove);
 
-        String userId = searchUserForLogin("autotest_test_user_add_group", SC_OK);
-        UserDto userAccessGroupAdd = getUserById(userId, 200);
-        checkGroupExistsForUser(userAccessGroupAdd, groupToRemove, groupShouldRemain);
-        Response response = deleteAccessGroupToUser(userId, roles, 200);
-        checkAccessGroupRemoved("autotest_test_user_add_group", "Внешний пользователь",  response);
-        UserDto userDeleteAccessGroup = getUserById(userId, 200);
-        checkAccessGroupRemovedForUserName(userDeleteAccessGroup, groupToRemove, groupShouldRemain);
-        addAccessGroupToUser(userId, roles, 200);
-        checkAccessGroupAdded("autotest_test_user_add_group", "Внешний пользователь",  response);
-        UserDto userAddAccessGroup = getUserById(userId, 200);
-        checkGroupExistsForUser(userAddAccessGroup, groupToRemove, groupShouldRemain);
+        String userId = getUserIdByLogin(userName);
+
+        UserDto userBeforeRemoval = getUserById(userId, SC_OK);
+        checkGroupExistsForUser(
+                userBeforeRemoval,
+                groupToRemove,
+                groupShouldRemain
+        );
+
+        Response deleteResponse = deleteAccessGroupToUser(
+                userId,
+                roles,
+                SC_OK
+        );
+
+        checkAccessGroupRemoved(
+                userName,
+                groupToRemove,
+                deleteResponse
+        );
+
+        UserDto userAfterRemoval = getUserById(userId, SC_OK);
+        checkAccessGroupRemovedForUserName(
+                userAfterRemoval,
+                groupToRemove,
+                groupShouldRemain
+        );
+
+        Response addResponse = addAccessGroupToUser(
+                userId,
+                roles,
+                SC_OK
+        );
+
+        checkAccessGroupAdded(
+                userName,
+                groupToRemove,
+                addResponse
+        );
+
+        UserDto userAfterRestoration = getUserById(userId, SC_OK);
+        checkGroupExistsForUser(
+                userAfterRestoration,
+                groupToRemove,
+                groupShouldRemain
+        );
     }
 
 
@@ -148,15 +186,33 @@ public class PermissionsAndDeniedTests {
     @Owner("Soldatov")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Добавить группу доступа пользователю")
-    @Description("Проверить, что тестовому пользователя назначается группа доступа 'Внешний пользователь' ")
+    @Description("Проверить, что тестовому пользователю назначается группа доступа 'Внешний пользователь'")
     void checkUserAccessAddGroup() {
-        List<String> roles = List.of("Внешний пользователь");
+        String userName = "autotest_test_user_addd_group";
+        String groupToAdd = "Внешний пользователь";
+        List<String> roles = List.of(groupToAdd);
 
-        String userId = searchUserForLogin("autotest_test_user_addd_group", SC_OK);
-        Response response = addAccessGroupToUser(userId, roles, 200);
-        checkAccessGroupAdded("autotest_test_user_addd_group", "Внешний пользователь",  response);
-        deleteAccessGroupToUser(userId, roles, 200);
-        UserDto userAddAccessGroup = getUserById(userId, 200);
-        checkGroupAddForUser(userAddAccessGroup);
+        String userId = getUserIdByLogin(userName);
+
+        Response addResponse = addAccessGroupToUser(
+                userId,
+                roles,
+                SC_OK
+        );
+
+        checkAccessGroupAdded(
+                userName,
+                groupToAdd,
+                addResponse
+        );
+
+        UserDto userAfterAddingGroup = getUserById(userId, SC_OK);
+        checkGroupAddedForUser(userAfterAddingGroup, groupToAdd);
+
+        deleteAccessGroupToUser(
+                userId,
+                roles,
+                SC_OK
+        );
     }
 }

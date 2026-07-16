@@ -16,13 +16,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class PermissionsSteps {
 
-
     public static String getUserIdByLogin(String userName) {
         return step(format("Получить id пользователя с логином '%s'", userName), () -> {
-            String url = SEARCH_USERS_FOR_LOGIN.getUrlWithParams(userName);
-
             Response response = givenAs()
-                    .get(url)
+                    .get(SEARCH_USERS_FOR_LOGIN.getUrlWithParams(userName))
                     .then()
                     .extract()
                     .response();
@@ -31,16 +28,15 @@ public class PermissionsSteps {
 
             List<ExtendedUserDto> users = response.as(new TypeRef<>() {});
 
-            ExtendedUserDto user = findUserByLogin(users, userName);
+            return findUserByLogin(users, userName).getId();
 
-            return user.getId();
         });
     }
 
     private static ExtendedUserDto findUserByLogin(List<ExtendedUserDto> users, String userName) {
         return step(format("Проверить, что найден пользователь с логином '%s'", userName), () -> {
             ExtendedUserDto user = users.stream()
-                    .filter(item -> userName.equals(item.getLogin()))
+                    .filter(item -> userName.equals(item.getUserName()))
                     .findFirst()
                     .orElse(null);
 
@@ -128,14 +124,36 @@ public class PermissionsSteps {
         });
     }
 
-    public static void checkGroupAddForUser(UserDto userDto) {
-
+    public static void checkUserHasNoAccessGroups(UserDto userDto) {
         String userName = userDto.getUserName();
         List<String> currentGroups = userDto.getRoles();
-        step(String.format("Проверить группы доступа пользователя %s", userName), () -> {
+
+        step(String.format("Проверить группы доступа у пользователя %s", userName), () -> {
             assertThat(currentGroups)
-                    .as("У пользователя %s должно быть ровно 0 групп", userName)
-                    .hasSize(0);
+                    .as("У пользователя '%s' не должно быть групп доступа", userName)
+                    .isEmpty();
+        });
+    }
+
+    public static void checkGroupAddedForUser(
+            UserDto userDto,
+            String expectedGroup
+    ) {
+        String userName = userDto.getUserName();
+        List<String> currentGroups = userDto.getRoles();
+
+        step(format(
+                "Проверить наличие группы '%s' у пользователя '%s'",
+                expectedGroup,
+                userName
+        ), () -> {
+            assertThat(currentGroups)
+                    .as(
+                            "У пользователя '%s' должна присутствовать группа '%s'",
+                            userName,
+                            expectedGroup
+                    )
+                    .contains(expectedGroup);
         });
     }
 }

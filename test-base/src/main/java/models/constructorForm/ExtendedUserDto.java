@@ -10,5 +10,5 @@ import lombok.Data;
 public class ExtendedUserDto {
 
     private String id;
-    private String login;
+    private String userName;
 }
