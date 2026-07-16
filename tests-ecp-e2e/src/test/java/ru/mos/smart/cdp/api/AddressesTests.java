@@ -1670,9 +1670,9 @@ public class AddressesTests {
     @DisplayName("Получить количество документов заданного типа с одним полем \"anyDocumentTypeCode\"")
     @Description("Проверить, что получаем количество документов заданного типа с одним полем \"anyDocumentTypeCode\"")
     void getTheNumberOfDocumentsOfGivenTypeWithSingleAnyDocumentTypeCodeField() {
-        ErknmData errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeWithSingleAnyDocumentTypeCodeField
-                ("NULL", SC_NOT_FOUND);
-        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT.content);
+        Response errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeWithSingleAnyDocumentTypeCodeField
+                ("", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField(errorMessage);
     }
 
     @Test

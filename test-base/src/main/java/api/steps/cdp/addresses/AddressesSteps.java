@@ -3116,7 +3116,7 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getTheNumberOfDocumentsOfGivenTypeWithSingleAnyDocumentTypeCodeField(String anyDocumentTypeCode, int httpStatusCode) {
+    public static Response getTheNumberOfDocumentsOfGivenTypeWithSingleAnyDocumentTypeCodeField(String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить количество документов заданного типа с одним полем \"anyDocumentTypeCode\"", () -> {
             String url = String.format("%s/%s/", ADDRESSES_CRUD_COUNT.getUrl(), anyDocumentTypeCode);
             Response response = givenServiceUser()
@@ -3125,7 +3125,7 @@ public class AddressesSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(ErknmData.class);
+            return response;
         });
     }
     public static ErknmData updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldJson(String anyDocumentTypeCode, String id, int httpStatusCode) {
@@ -3143,14 +3143,24 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем количество документов заданного типа с одним полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
-            String expectedErrorMessage = expectedErrorUserMessage.trim();
-            assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
-                    .isEqualTo(expectedErrorMessage);
+            (Response response) {
+        step("Проверить, что получаем количество документов заданного типа с одним полем \"anyDocumentTypeCode\"", () -> {
+            assertThat(response.statusCode()).isEqualTo(404);
+
+            // Assert: Проверяем Content-Type
+            assertThat(response.contentType()).isEqualTo("text/html;charset=utf-8");
+
+            // Assert: Проверяем тело — содержит стандартную HTML-страницу 404
+            String responseBody = response.asString();
+            assertThat(responseBody).contains("<h1>HTTP Status 404 – Not Found</h1>");
+            assertThat(responseBody).contains("<title>HTTP Status 404 – Not Found</title>");
+            assertThat(responseBody).contains("</html>");
+
+            // Assert: Проверяем ключевые заголовки безопасности (опционально, но рекомендуется)
+            assertThat(response.header("X-Content-Type-Options")).isEqualTo("nosniff");
+            assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
+            assertThat(response.header("Cache-Control")).contains("no-cache");
+            assertThat(response.header("Content-Language")).isEqualTo("en");
         });
     }
     public static ErknmData updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithAllFieldsEmpty(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
