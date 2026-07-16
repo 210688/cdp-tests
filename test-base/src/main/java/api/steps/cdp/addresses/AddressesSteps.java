@@ -3233,7 +3233,6 @@ public class AddressesSteps {
             assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
             assertThat(response.header("Cache-Control")).contains("no-cache");
             assertThat(response.header("Content-Language")).isEqualTo("en");
-            return response.as(ErknmData.class);
         });
     }
 
