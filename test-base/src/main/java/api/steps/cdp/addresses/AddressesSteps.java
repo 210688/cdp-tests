@@ -940,10 +940,10 @@ public class AddressesSteps {
         });
     }
 
-    public static UnomDoc[] searchForDocumentsByBtiNumberWithTwoUnom(String unom, String s, int expectedHttpStatusCode) {
+    public static UnomDoc[] searchForDocumentsByBtiNumberWithTwoUnom(String unom, String unoms, int expectedHttpStatusCode) {
         return step("Поиск документов по номеру БТИ c двумя \"unom\"", () -> {
             Response response = givenServiceUser()
-                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom + "," + unom)
+                    .get(ADDRESSES_FIND_BY_UNOM.getUrl() + unom + "," + unoms)
                     .then()
                     .extract()
                     .response();
@@ -1210,10 +1210,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData updateDocumentDataWithTwoIdsAddresses(String id, String s, int expectedHttpStatusCode) {
+    public static ErknmData updateDocumentDataWithTwoIdsAddresses(String id, String ids, int expectedHttpStatusCode) {
         return step("Обновить данные документа c двумя id в addresses", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT"));
-            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id + "," + id);
+            String url = String.format("%s/%s?reindex=false&skipUnchanged=false", ADDRESSES_UPDATE_ID.getUrl(), id + "," + ids);
             Response response = givenServiceUser()
                     .body(requestMessage)
                     .patch(url)
@@ -1262,10 +1262,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getDocumentTwoIds(String id, String s, int httpStatusCode) {
+    public static ErknmData getDocumentTwoIds(String id, String ids, int httpStatusCode) {
         return step("Получить документ c двумя id", () -> {
             Response response = givenServiceUser()
-                    .get(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id + "," + id)
+                    .get(ADDRESSES_ENDPOINT.getUrl() + "/address/" + id + "," + ids)
                     .then()
                     .extract()
                     .response();
@@ -1604,9 +1604,9 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData deleteDocumentWithTwoIds(String id, String s, int httpStatusCode) {
+    public static ErknmData deleteDocumentWithTwoIds(String id, String ids, int httpStatusCode) {
         return step("Удалить документ c двумя id", () -> {
-            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id + "," + id);
+            String url = String.format("%s/%s/", ADDRESSES_ADDRESS.getUrl(), id + "," + ids);
             Response response = givenServiceUser()
                     .delete(url)
                     .then()
