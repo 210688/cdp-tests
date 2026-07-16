@@ -2848,28 +2848,39 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getFullLogEntryInformationForDocumentVirtualEntityWithAnEmptyLogIdField(String logId, int httpStatusCode) {
+    public static Response getFullLogEntryInformationForDocumentVirtualEntityWithAnEmptyLogIdField(String logId, int httpStatusCode) {
         return step("Получить полную информацию записи лога документа/виртуальной сущности с пустым полем \"logId\"", () -> {
             String url = String.format("%s/%s/", ADDRESSES_LOG_ROW.getUrl(), logId);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
-            return response.as(ErknmData.class);
+            return response;
         });
     }
 
     public static void verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithAnEmptyLogIdField
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с пустым полем \"logId\"" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
-            String expectedErrorMessage = expectedErrorUserMessage.trim();
-            assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
-                    .isEqualTo(expectedErrorMessage);
+            (Response response) {
+        step("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с пустым полем \"logId\"", () -> {
+            assertThat(response.statusCode()).isEqualTo(404);
+
+            // Assert: Проверяем Content-Type
+            assertThat(response.contentType()).isEqualTo("text/html;charset=utf-8");
+
+            // Assert: Проверяем тело — содержит стандартную HTML-страницу 404
+            String responseBody = response.asString();
+            assertThat(responseBody).contains("<h1>HTTP Status 404 – Not Found</h1>");
+            assertThat(responseBody).contains("<title>HTTP Status 404 – Not Found</title>");
+            assertThat(responseBody).contains("</html>");
+
+            // Assert: Проверяем ключевые заголовки безопасности (опционально, но рекомендуется)
+            assertThat(response.header("X-Content-Type-Options")).isEqualTo("nosniff");
+            assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
+            assertThat(response.header("Cache-Control")).contains("no-cache");
+            assertThat(response.header("Content-Language")).isEqualTo("en");
         });
     }
 

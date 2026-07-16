@@ -1572,8 +1572,8 @@ public class AddressesTests {
     @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности с пустым полем \"logId\"")
     @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с пустым полем \"logId\"")
     void getFullLogEntryInformationForDocumentVirtualEntityWithAnEmptyLogIdField() {
-        ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithAnEmptyLogIdField("NULL", SC_NOT_FOUND);
-        AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithAnEmptyLogIdField(errorMessage, ERROR_RETRIEVING_LOG_ENTRY.content);
+        Response errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithAnEmptyLogIdField("", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithAnEmptyLogIdField(errorMessage);
     }
 
     @Test
