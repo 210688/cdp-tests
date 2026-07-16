@@ -723,7 +723,6 @@ public class AddressesSteps {
             Response response = givenServiceUser()
                     .delete(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);

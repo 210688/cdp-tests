@@ -477,13 +477,14 @@ public class AddressesTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2763")
     @Comment(description = "На проде нельзя создавать документы для addresses")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("25013")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"),
-            @Tag("onPreprodAndStageOnly")})
+            @Tag("onPreprodAndStageOnly"), @Tag("defect")})
     @DisplayName("Создать документ с типом \"LAND\"")
     @Description("Проверить, что создаётся документ с типом \"LAND\"")
     void createDocumentWithTheLandType() {
