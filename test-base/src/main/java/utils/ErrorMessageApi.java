@@ -53,6 +53,8 @@ public enum ErrorMessageApi {
             " Документ не найден."),
     UPDATEDOCUMENT_DATA_RESOURCE_ADDRESS_NOT_FOUND("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Ошибка патча документа Адрес.," +
             " Документ не найден."),
+    UNABLE_TO_DESERIALIZE_JSON_STRING("unable to deserialize Json string"),
+
 
     UPDATEDOCUMENT_DATA_RESOURCE_NOT_FOUND("Обновление данных документа: ресурс не найден, Ошибка патча документа Адрес.," +
             " Документ не найден."),
@@ -80,6 +82,7 @@ public enum ErrorMessageApi {
             " at [Source: (PushbackInputStream); line: 1, column: 1]"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
+    INVALID_DOCUMENT_ADDRESS("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
@@ -132,7 +135,6 @@ public enum ErrorMessageApi {
     INVALID_DOCUMENT_TYPE_REQUEST("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     ERROR_CREATING_DOCUMENT("Ошибка создания документа Заявка на предоставление прав доступа."),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED("Тип документа не поддерживается."),
-    UNABLE_TO_DESERIALIZE_JSON_STRING("unable to deserialize Json string"),
     ERROR_CALCULATING_SHORT_CODE_REQUEST("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, " +
             "Некорректный краткий код типа документа: REQUEST,REQUEST"),
