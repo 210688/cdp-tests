@@ -3434,6 +3434,18 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static Response getDescriptionOfTheDocumentTypeLand(String anyDocumentTypeCode, int expectedHttpStatusCode) {
+        return step("Получить описание типа документа \"LAND\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
 }
 
 

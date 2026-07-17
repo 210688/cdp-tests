@@ -327,6 +327,7 @@ public class DocumentValueProvider {
         stageValues.put("ACCESS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/access/access_document_types_all/response.json");
         stageValues.put("USERPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/userprofile/userprofile_document_types_all/response.json");
         stageValues.put("ADDRESSES_DOCUMENT_TYPES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_document_types_building/response.json");
+        stageValues.put("ADDRESSES_DOCUMENT_TYPES_LAND_RESPONSE", "filesForTests/addresses/addresses_document_types_building/land/response.json");
         stageValues.put("CATALOGS_DOCUMENT_TYPES_CATALOGSPEC_RESPONSE", "filesForTests/catalogs/catalogs_document_types_catalogspec/response.json");
         stageValues.put("ACCESS_DOCUMENT_TYPES_REQUEST_RESPONSE", "filesForTests/access/access_document_types_request/response.json");
         stageValues.put("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE", "filesForTests/userprofile/userprofile_document_types_userprofile/response.json");
@@ -909,6 +910,7 @@ public class DocumentValueProvider {
         preProdValues.put("EXEL_IMPORT_CRUD_FETCH_ID", "0002ecc5-3f53-421e-ab6b-0929e603cb58");
         preProdValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_REQUEST", "filesForTests/filestore/v2_folder_rename/request/request.json");
         preProdValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_ID", "dbc69d5d-a042-4107-b13d-214114d0a3fb");
+        preProdValues.put("ADDRESSES_DOCUMENT_TYPES_LAND_RESPONSE", "filesForTests/addresses/addresses_document_types_building/land/response.json");
         preProdValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_RESPONSE", "filesForTests/filestore/v2_folder_rename/response/preprod/response.json");
         preProdValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_REQUEST_RENAME", "filesForTests/filestore/v2_folder_rename/request_rename/request.json");
         preProdValues.put("FILESTORE_V2_FOLDER_RENAME_FOLDER_RESPONSE_RENAME", "filesForTests/filestore/v2_folder_rename/response_rename/preprod/response.json");
@@ -1315,6 +1317,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_UPDATE_ID_REQUEST_BY_DEFAULT", "filesForTests/addresses/update_id/request_by_default/request.json");
         prodValues.put("ADDRESSES_UPDATE_ID_RESPONSE_BY_DEFAULT", "filesForTests/addresses/update_id/response_by_default/prod/response.json");
         prodValues.put("ADDRESSES_BUILDING_ID_REQUEST", "filesForTests/addresses/building_id/request.json");
+        prodValues.put("ADDRESSES_DOCUMENT_TYPES_LAND_RESPONSE", "filesForTests/addresses/addresses_document_types_building/land/response.json");
         prodValues.put("ADDRESSES_BUILDING_ID_RESPONSE", "filesForTests/addresses/building_id/response/prod/response.json");
         prodValues.put("ADDRESSES_BUILDING_ID_REQUEST_YEAR", "filesForTests/addresses/building_id/request_year/request.json");
         prodValues.put("ADDRESSES_BUILDING_ID_RESPONSE_YEAR", "filesForTests/addresses/building_id/response_year/prod/response.json");

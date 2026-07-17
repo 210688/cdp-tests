@@ -1889,5 +1889,20 @@ public class AddressesTests {
                 ("LAND", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatWeAreGettingDocumentTypeDescriptionWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34666")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"LAND\"")
+    @Description("Проверить, что получаем описание типа документа \"LAND\"")
+    void getDescriptionOfTheDocumentTypeLand() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_DOCUMENT_TYPES_LAND_RESPONSE"));
+        Response response = AddressesSteps.getDescriptionOfTheDocumentTypeLand("LAND", SC_OK);
+        checkJsonEquality("Проверить, что получаем описание типа документа \"LAND\"",
+                expectedResponse, response);
+    }
 }
 
