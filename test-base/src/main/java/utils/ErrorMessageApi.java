@@ -12,7 +12,7 @@ public enum ErrorMessageApi {
     PUBMESSAGE_NOT_FOUND("PubMessageType not found. SystemId=null, DocumentType=null"),
     AUTHENTICATION_REQUIRED("Full authentication is required to access this resource"),
     DELETE_DOCUMENT_LAND("Удаление документа: ресурс не найден, Ошибка удаления документа" +
-            " Кадастровыq участок., Ошибка получения документа Кадастровыq участок.," +
+            " Кадастровый участок., Ошибка получения документа Кадастровый участок.," +
             " Документ не найден."),
     DELETE_DOCUMENT_PROVIDER("Удаление провайдера: ресурс не найден, Провайдер УЦ не найден."),
 
@@ -53,6 +53,8 @@ public enum ErrorMessageApi {
             " Документ не найден."),
     UPDATEDOCUMENT_DATA_RESOURCE_ADDRESS_NOT_FOUND("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, Ошибка патча документа Адрес.," +
             " Документ не найден."),
+    UNABLE_TO_DESERIALIZE_JSON_STRING("unable to deserialize Json string"),
+
 
     UPDATEDOCUMENT_DATA_RESOURCE_NOT_FOUND("Обновление данных документа: ресурс не найден, Ошибка патча документа Адрес.," +
             " Документ не найден."),
@@ -80,14 +82,19 @@ public enum ErrorMessageApi {
             " at [Source: (PushbackInputStream); line: 1, column: 1]"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
+    INVALID_DOCUMENT_ADDRESS("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_NOT_FOUND_BUILDING("Получение документа: ресурс не найден, " +
             "Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден."),
 
-    ERROR_CALCULATING_SHORT_DOCUMENT_TYPE_CODE("Добавление записи лога виртуальной сущности: внутренняя ошибка сервера, " +
+    ERROR_CALCULATING_SHORT_DOCUMENT_TYPE_CODES("Добавление записи лога виртуальной сущности: внутренняя ошибка сервера, " +
             "Ошибка вычисления краткого кода типа документа"),
+    DOCUMENT_NOT_FOUND_MISSING_RIGHTS("Получение документа: ресурс не найден, " +
+            "Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден.," +
+            "\"Получение документов : отказ в доступе => Ошибка подготовки данных для получения документов\" +\n" +
+            "            \"  => У текущего пользователя нет доступа к данному действию\"), "),
     SEND_NOTIFICATION_OF_THE_RESULTS_OF_THE_REVIEW("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа:" +
             " ресурс не найден, Ошибка отправки уведомления о результатах рассмотрения заявки на предоставление прав доступа.," +
             " Ошибка получения документа Заявка на предоставление прав доступа., Документ не найден."),
@@ -135,7 +142,6 @@ public enum ErrorMessageApi {
     INVALID_DOCUMENT_TYPE_REQUEST("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     ERROR_CREATING_DOCUMENT("Ошибка создания документа Заявка на предоставление прав доступа."),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED("Тип документа не поддерживается."),
-    UNABLE_TO_DESERIALIZE_JSON_STRING("unable to deserialize Json string"),
     ERROR_CALCULATING_SHORT_CODE_REQUEST("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, " +
             "Некорректный краткий код типа документа: REQUEST,REQUEST"),
@@ -144,7 +150,7 @@ public enum ErrorMessageApi {
     DOCUMENT_PATCH_ERROR("Обновление данных документа заданного типа через JSON Patch (частичное): ресурс не найден, " +
             "Ошибка патча документа Заявка на предоставление прав доступа., " +
             "Документ не найден."),
-    ERROE_CALCULATING_SHORT_DOCUMENT_TYPE_CODE("Ошибка вычисления краткого кода типа документа, " +
+    ERROR_CALCULATING_SHORT_DOCUMENT_TYPE_CODE("Ошибка вычисления краткого кода типа документа, " +
             "Некорректный краткий код типа документа: REQUEST,REQUEST"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE_PATCH("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос," +
             " Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
