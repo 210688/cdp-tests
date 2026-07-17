@@ -3515,7 +3515,6 @@ public class AddressesSteps {
             Response response = givenServiceUser()
                     .post(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
