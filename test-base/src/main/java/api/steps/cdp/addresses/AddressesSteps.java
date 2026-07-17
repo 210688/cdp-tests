@@ -3458,6 +3458,31 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static ErknmData getDescriptionsOfAllDocumentTypesWithMissingPermissions(int expectedHttpStatusCode) {
+        return step("Получить описания всех типов документов с недостающими правами", () -> {
+            Response response = givenAuthUser()
+                    .get(ADDRESS_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveDescriptionOfAllTypesOfDocumentsWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание всех типов документов с недостающими правами" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = errorMessage.getMessage().trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

@@ -9,11 +9,11 @@ public enum AddressesEndpoint {
     ADDRESSES_FIND_BY_UNOM("app/sys/addresses/address/findByUnom/"),
     ADDRESSES_CRUD_UPDATE("app/sys/addresses/crud/update/"),
     ADDRESSES_UPDATE_ID("app/sys/addresses/address/"),
+
     ADDRESSES_BUILDING_ID("app/sys/addresses/building/"),
     ADDRESSES_CRUD_PATCH_ID("app/sys/addresses/crud/patch/"),
 
     ADDRESS_ID("app/sys/addresses/address/"),
-
     ADDRESS_DOCUMENT_TYPES_ALL("app/sys/addresses/documentTypes/all"),
     ADDRESSES_ENDPOINT("app/sys/addresses/"),
     ADDRESSES_DOCUMENT_TYPES("/app/sys/addresses/documentTypes/"),

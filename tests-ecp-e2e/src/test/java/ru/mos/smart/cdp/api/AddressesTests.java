@@ -1919,5 +1919,19 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем описание типа документа \"ADDRESS\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2765")
+    @AllureId("34668")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить описания всех типов документов с недостающими правами")
+    @Description("Проверить, что получаем описание всех типов документов с недостающими правами")
+    void getDescriptionsOfAllDocumentTypesWithMissingPermissions() {
+        ErknmData errorMessage = AddressesSteps.getDescriptionsOfAllDocumentTypesWithMissingPermissions(SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveDescriptionOfAllTypesOfDocumentsWithMissingRights(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
 }
 
