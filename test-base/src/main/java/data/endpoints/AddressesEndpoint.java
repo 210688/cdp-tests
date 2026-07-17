@@ -9,6 +9,7 @@ public enum AddressesEndpoint {
     ADDRESSES_FIND_BY_UNOM("app/sys/addresses/address/findByUnom/"),
     ADDRESSES_CRUD_UPDATE("app/sys/addresses/crud/update/"),
     ADDRESSES_UPDATE_ID("app/sys/addresses/address/"),
+
     ADDRESSES_BUILDING_ID("app/sys/addresses/building/"),
     ADDRESSES_CRUD_PATCH_ID("app/sys/addresses/crud/patch/"),
 

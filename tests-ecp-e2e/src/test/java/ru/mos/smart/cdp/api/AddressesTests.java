@@ -108,7 +108,7 @@ public class AddressesTests {
     @Description("Проверить, что происходит импорт документов адресов из ресурса")
     void importingAddressDocumentsFromAResource() {
         Response response = AddressesSteps.importingAddressDocumentsFromAResource(SC_OK);
-        checkThatTheImportOfAddressDocumentsFromTheResourceIsInProgress(String.valueOf(response));
+        checkThatTheImportOfAddressDocumentsFromTheResourceIsInProgress(response.getBody().asString());
     }
 
     @Test
@@ -477,13 +477,14 @@ public class AddressesTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2763")
     @Comment(description = "На проде нельзя создавать документы для addresses")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("25013")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"), @Tag("platform"),
-            @Tag("onPreprodAndStageOnly")})
+            @Tag("onPreprodAndStageOnly"), @Tag("defect")})
     @DisplayName("Создать документ с типом \"LAND\"")
     @Description("Проверить, что создаётся документ с типом \"LAND\"")
     void createDocumentWithTheLandType() {
@@ -643,7 +644,7 @@ public class AddressesTests {
     @DisplayName("Поиск документов по номеру БТИ на неподдерживаемый \"unom\"")
     @Description("Проверить, что находим документ по номеру БТИ на неподдерживаемый \"unom\"")
     void searchForDocumentsByBtiNumberToTheUnsupportedUnom() {
-        UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberFromSpecialCharacters
+        UnomDoc[] document = AddressesSteps.searchForDocumentsByBtiNumberToTheUnsupportedUnom
                 ("67!", SC_OK);
         verifyThatWeAreFindingDocumentByBtiNumberToTheUnsupportedUnom(document);
     }
@@ -874,7 +875,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем документ с недостающими правами")
     void getDocumentWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.getDocumentWithMissingRights("02c57a02-86ac-424b-a839-3004642788e5", SC_FORBIDDEN);
-        AddressesSteps.checkThatWeReceiveDocumentWithMissingRights(errorMessage, REQUEST_METHOD_POST.content);
+        AddressesSteps.checkThatWeReceiveDocumentWithMissingRights(errorMessage, DOCUMENT_NOT_FOUND_MISSING_RIGHTS.content);
     }
 
     @Test
@@ -933,8 +934,8 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"), @Tag("platform")})
     @DisplayName("Удалить документ на неподдерживаемый id")
     @Description("Проверить, что удаляем документ на неподдерживаемый id")
-    void deleteDocumentToAnUnsupportedId() {
-        ErknmData errorMessage = AddressesSteps.deleteDocumentToAnUnsupportedId("02c57a02-86ac-424b-a839-3004642788e5!",
+    void deleteDocumentWithUnsupportedId() {
+        ErknmData errorMessage = AddressesSteps.deleteDocumentWithUnsupportedId("02c57a02-86ac-424b-a839-3004642788e5!",
                 SC_NOT_FOUND);
         AddressesSteps.makeSureWeAreDeletingDocumentToAnUnsupportedId(errorMessage, ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE.content);
     }
@@ -1762,88 +1763,218 @@ public class AddressesTests {
                 ("NULL", "NULL", "NULL", SC_NOT_FOUND);
         AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
-        @Test
-        @AllureId("34446")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-                @Tag("platform")})
-        @DisplayName("Обновить документ заданного типа (полное) в addresses с одним пустым полем \"id\"")
-        @Description("Проверить, что обновляются документ заданного типа (полное) в addresses с одним пустым полем \"id\"")
-        void updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldId () {
-            ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldId
-                    ("ADDRESS", "NULL", SC_INTERNAL_SERVER_ERROR);
-            AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithOneEmptyFieldId(errorMessage, UNABLE_TO_DESERIALIZE_JSON_STRING.content);
-        }
 
-        @Test
-        @AllureId("34427")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-                @Tag("platform")})
-        @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"id\"")
-        @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"id\"")
-        void updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldId () {
-            ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldId
-                    ("ADDRESS", "NULL", SC_NOT_FOUND);
-            AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithOneEmptyFieldId(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_ADDRESS_NOT_FOUND.content);
-        }
-
-        @Test
-        @AllureId("34447")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-                @Tag("platform")})
-        @DisplayName("Обновить документ заданного типа (полное) в addresses с одним пустым полем \"json\"")
-        @Description("Проверить, что обновляются документ заданного типа (полное) в addresses с одним пустым полем \"json\"")
-        void updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldJson () {
-            ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldJson
-                    ("ADDRESS", "645668116", SC_INTERNAL_SERVER_ERROR);
-            AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithOneEmptyFieldJson(errorMessage, UNABLE_TO_DESERIALIZE_JSON_STRING.content);
-        }
-
-        @Test
-        @AllureId("34429")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-                @Tag("platform")})
-        @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"jsonPatch\"")
-        @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"jsonPatch\"")
-        void updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldJsonPatch () {
-            ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldJsonPatch
-                    ("ADDRESS", "645668116", SC_BAD_REQUEST);
-            AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithOneEmptyFieldJsonPatch(errorMessage, JSON_PARSE_ERROR.content);
-        }
-
-        @Test
-        @AllureId("34448")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-                @Tag("platform")})
-        @DisplayName("Обновить документ заданного типа (полное) в addresses со всеми пустыми полями")
-        @Description("Проверить, что обновляются документ заданного типа (полное) в addresses со всеми пустыми полями")
-        void updateDocumentOfTheGivenTypeFullInAddressesWithAllFieldsEmpty () {
-            ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithAllFieldsEmpty
-                    ("NULL", "NULL", SC_NOT_FOUND);
-            AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
-        }
-
-        @Test
-        @AllureId("34431")
-        @Owner("Gordienko")
-        @Layer("api")
-        @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-                @Tag("platform")})
-        @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses со всеми пустыми полями")
-        @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses со всеми пустыми полями")
-        void updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithAllFieldsEmpty () {
-            ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithAllFieldsEmpty
-                    ("NULL", "NULL", SC_BAD_REQUEST);
-            AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithAllFieldsEmpty(errorMessage, JSON_PARSE_ERROR.content);
-        }
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2730")
+    @AllureId("34464")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа в addresses с недостающими правами")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с недостающими правами")
+    void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithMissingRights
+                ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithMissingRights(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34465")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа (полное) в addresses с одним пустым полем \"id\"")
+    @Description("Проверить, что обновляются документ заданного типа (полное) в addresses с одним пустым полем \"id\"")
+    void updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldId() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldId
+                ("ADDRESS", "NULL", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithOneEmptyFieldId(errorMessage, UNABLE_TO_DESERIALIZE_JSON_STRING.content);
+    }
+
+    @Test
+    @AllureId("34447")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа в addresses с методом post")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с методом post")
+    void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithThePostMethod
+                ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34429")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа/виртуальной сущности определенного типа в addresses с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с двумя типами \"anyDocumentTypeCode\"")
+    void getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithTwoTypesAnyDocumentTypeCode() {
+        Response response = AddressesSteps.getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithTwoTypesAnyDocumentTypeCode
+                ("BUILDING", "BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_NOT_FOUND);
+        verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithTwoTypesAnyDocumentTypeCode(response);
+    }
+
+    @Test
+    @AllureId("34467")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа (полное) в addresses с одним пустым полем \"json\"")
+    @Description("Проверить, что обновляются документ заданного типа (полное) в addresses с одним пустым полем \"json\"")
+    void updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldJson() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldJson
+                ("ADDRESS", "645668116", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithOneEmptyFieldJson(errorMessage, UNABLE_TO_DESERIALIZE_JSON_STRING.content);
+    }
+
+    @Test
+    @AllureId("34457")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с одним пустым полем \"docId\"")
+    @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с одним пустым полем \"docId\"")
+    void getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithOneEmptyDocIdField() {
+        RolesList.RolesListItem[] errorMessage = AddressesSteps.getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithOneEmptyDocIdField
+                ("NULL", "ASC", SC_OK);
+        verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithOneEmptyDocIdField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34468")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"jsonPatch\"")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"jsonPatch\"")
+    void updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldJsonPatch() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldJsonPatch
+                ("ADDRESS", "645668116", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithOneEmptyFieldJsonPatch(errorMessage, JSON_PARSE_ERROR.content);
+    }
+
+    @Test
+    @AllureId("34458")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с одним пустым полем \"sort\"")
+    @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с одним пустым полем \"sort\"")
+    void getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithOneEmptySortField() {
+        ErknmData errorMessage = AddressesSteps.getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithOneEmptySortField
+                ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", "NULL", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithOneEmptySortField(errorMessage, INVALID_VALUE_NULL.content);
+    }
+
+    @Test
+    @AllureId("34448")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить документ заданного типа (полное) в addresses со всеми пустыми полями")
+    @Description("Проверить, что обновляются документ заданного типа (полное) в addresses со всеми пустыми полями")
+    void updateDocumentOfTheGivenTypeFullInAddressesWithAllFieldsEmpty() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentOfTheGivenTypeFullInAddressesWithAllFieldsEmpty
+                ("NULL", "NULL", SC_NOT_FOUND);
+        AddressesSteps.checkThatTheDocumentOfTheSpecifiedTypeFullIsUpdatedInAddressesWithAllFieldsEmpty(errorMessage, DOCUMENT_TYPE_IS_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34469")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в addresses со всеми пустыми полями")
+    @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в addresses со всеми пустыми полями")
+    void getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithAllFieldsEmpty() {
+        ErknmData errorMessage = AddressesSteps.getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithAllFieldsEmpty
+                ("NULL", "NULL", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithAllFieldsEmpty(errorMessage, INVALID_VALUE_NULL.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2731")
+    @AllureId("34470")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с недостающими правами")
+    @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с недостающими правами")
+    void getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithMissingRights
+                ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithMissingRights(errorMessage, INVALID_VALUE_NULL.content);
+    }
+
+    @Test
+    @AllureId("34471")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с методом post")
+    @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с методом post")
+    void getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithThePostMethod
+                ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34472")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с двумя типами \"docId\"")
+    @Description("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с двумя типами \"docId\"")
+    void getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithTwoTypesOfDocId() {
+        Response response = AddressesSteps.getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithTwoTypesOfDocId
+                ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", "ASC", SC_NOT_FOUND);
+        verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithTwoTypesOfDocId(response);
+    }
+
+    @Test
+    @AllureId("34431")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses со всеми пустыми полями")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses со всеми пустыми полями")
+    void updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithAllFieldsEmpty() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithAllFieldsEmpty
+                ("NULL", "NULL", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithAllFieldsEmpty(errorMessage, JSON_PARSE_ERROR.content);
+    }
+
+    @Test
+    @AllureId("34427")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"id\"")
+    @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"id\"")
+    void updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldId() {
+        ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldId
+                ("ADDRESS", "NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithOneEmptyFieldId(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_ADDRESS_NOT_FOUND.content);
+    }
+}
+
 

@@ -1245,14 +1245,17 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
     public static void checkThatTheFileDoesNotHaveTheSpecifiedSignature(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что файл не имеет указанной подписи" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+           String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+
     public static Response startTheProcessOfArchivingFolderFiles(String systemCode, int expectedStatusCode) {
         return step("Запустить процесс архивирования файлов папки", () -> {
             String url = format("%s?systemCode=%s", FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC.getUrl(), systemCode);
