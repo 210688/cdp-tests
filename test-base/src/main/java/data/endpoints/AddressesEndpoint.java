@@ -17,6 +17,7 @@ public enum AddressesEndpoint {
 
     ADDRESS_DOCUMENT_TYPES_ALL("app/sys/addresses/documentTypes/all"),
     ADDRESSES_ENDPOINT("app/sys/addresses/"),
+    ADDRESSES_LOG_APPEND("app/sys/addresses/log/append/"),
     ADDRESSES_DOCUMENT_TYPES_BUILDING("/app/sys/addresses/documentTypes/BUILDING"),
     ADDRESSES_FIND_BY_GLOBAL_IDS("app/sys/addresses/address/findByGlobalIds"),
     ADDRESSES_BUILDING_FIND_BY_UNOM("app/sys/addresses/building/findByUnoms"),

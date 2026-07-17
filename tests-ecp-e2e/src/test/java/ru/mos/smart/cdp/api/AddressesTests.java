@@ -1512,7 +1512,20 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34452")
+    @AllureId("34480")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Добавить записи лога виртуальной сущности с пустым полем \"documentLogAppendRequest\"")
+    @Description("Проверить, что добавляются записи лога виртуальной сущности с пустым полем \"documentLogAppendRequest\"")
+    void addVirtualEntityLogEntriesWithAnEmptyDocumentLogAppendRequestField() {
+        ErknmData errorMessage = AddressesSteps.addVirtualEntityLogEntriesWithAnEmptyDocumentLogAppendRequestField(SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatVirtualEntityLogEntriesAreAddedWithAnEmptyDocumentLogAppendRequestField(errorMessage, ERROR_CALCULATING_SHORT_DOCUMENT_TYPE_CODES.content);
+    }
+
+    @Test
+    @AllureId("34441")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1555,6 +1568,19 @@ public class AddressesTests {
     }
 
     @Test
+    @AllureId("34481")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Добавить записи лога виртуальной сущности с методом get")
+    @Description("Проверить, что добавляются записи лога виртуальной сущности с методом get")
+    void addVirtualEntityLogEntriesWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.addVirtualEntityLogEntriesWithTheGetMethod(SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatVirtualEntityLogEntriesAreAddedWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
     @AllureId("34418")
     @Owner("Gordienko")
     @Layer("api")
@@ -1566,6 +1592,34 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPatchPartialInAddressesWithAnInvalidRequestBodyFormat
                 ("ADDRESS", "645668116", SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPatchPartialInAddressesWithAnInvalidRequestBodyFormat(errorMessage, UNRECOGNIZED_TOKEN.content);
+    }
+
+    @Test
+    @AllureId("34482")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности с пустым полем \"logId\"")
+    @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с пустым полем \"logId\"")
+    void getFullLogEntryInformationForDocumentVirtualEntityWithAnEmptyLogIdField() {
+        Response errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithAnEmptyLogIdField("", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithAnEmptyLogIdField(errorMessage);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2732")
+    @AllureId("34483")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности с недостающими правами")
+    @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с недостающими правами")
+    void getFullLogEntryInformationForDocumentVirtualEntityWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithMissingRights
+                (getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithMissingRights(errorMessage, ERROR_RETRIEVING_LOG_ENTRY.content);
     }
 
     @Test
@@ -1583,7 +1637,21 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34454")
+    @AllureId("34484")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности с методом post")
+    @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с методом post")
+    void getFullLogEntryInformationForDocumentVirtualEntityWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithThePostMethod
+                (getDocumentValue("ADDRESSES_LOG_ROW_ID"), SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34419")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1611,6 +1679,20 @@ public class AddressesTests {
     }
 
     @Test
+    @AllureId("34485")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить полную информацию записи лога документа/виртуальной сущности с двумя \"logId\"")
+    @Description("Проверить, что получаем полную информацию записи лога документа/виртуальной сущности с двумя \"logId\"")
+    void getFullLogEntryInformationForDocumentVirtualEntityWithTwoLogId() {
+        ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithTwoLogId
+                ("1", "1", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithTwoLogId(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS.content);
+    }
+
+    @Test
     @AllureId("34443")
     @Owner("Gordienko")
     @Layer("api")
@@ -1625,7 +1707,21 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34455")
+    @AllureId("34486")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем количество документов заданного типа с одним полем \"anyDocumentTypeCode\"")
+    void getTheNumberOfDocumentsOfGivenTypeWithSingleAnyDocumentTypeCodeField() {
+        Response errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeWithSingleAnyDocumentTypeCodeField
+                ("", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34442")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1653,6 +1749,20 @@ public class AddressesTests {
     }
 
     @Test
+    @AllureId("34487")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем количество документов заданного типа с двумя типами \"anyDocumentTypeCode\"")
+    void getTheNumberOfDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode() {
+        Response errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode
+                ("BUILDING", "BUILDING", SC_NOT_FOUND);
+        verifyThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode(errorMessage);
+    }
+
+    @Test
     @AllureId("34444")
     @Owner("Gordienko")
     @Layer("api")
@@ -1667,7 +1777,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34456")
+    @AllureId("34423")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1695,7 +1805,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34457")
+    @AllureId("34445")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1723,7 +1833,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34458")
+    @AllureId("34426")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1751,7 +1861,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34459")
+    @AllureId("34446")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1794,7 +1904,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34447")
+    @AllureId("34427")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1808,7 +1918,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34429")
+    @AllureId("34447")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1836,7 +1946,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34457")
+    @AllureId("34429")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
