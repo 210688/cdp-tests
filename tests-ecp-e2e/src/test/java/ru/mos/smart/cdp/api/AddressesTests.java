@@ -1904,7 +1904,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34427")
+    @AllureId("34456")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2070,6 +2070,145 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithAllFieldsEmpty
                 ("NULL", "NULL", SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithAllFieldsEmpty(errorMessage, JSON_PARSE_ERROR.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2748")
+    @AllureId("34531")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить количество документов заданного типа с недостающими правами")
+    @Description("Проверить, что получаем количество документов заданного типа с недостающими правами")
+    void getTheNumberOfDocumentsOfGivenTypeWithMissingPermissions() {
+        ErknmData errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeWithMissingPermissions
+                ("BUILDING", SC_FORBIDDEN);
+        AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithMissingRights(errorMessage, JSON_PARSE_ERROR.content);
+    }
+
+    @Test
+    @AllureId("34532")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа с методом post")
+    @Description("Проверить, что получаем количество документов заданного типа с методом post")
+    void getTheNumberOfDocumentsOfGivenTypeWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeWithThePostMethod
+                ("BUILDING", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34533")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа из спецсимволов")
+    @Description("Проверить, что получаем количество документов заданного типа из спецсимволов")
+    void getTheNumberOfDocumentsOfGivenTypeFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeFromSpecialCharacters(errorMessage, INCCORECT_SHORT_CODE_FOR_DOCUMENT_TYPE_RECEIVED.content);
+    }
+
+    @Test
+    @AllureId("34534")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа \"ADDRESS\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"ADDRESS\"")
+    void getTheNumberOfDocumentsOfGivenTypeAddress() {
+        Response response = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeAddress("ADDRESS", SC_OK);
+        AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeAddress(response);
+    }
+
+    @Test
+    @AllureId("34535")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить количество документов заданного типа \"LAND\"")
+    @Description("Проверить, что получаем количество документов заданного типа \"LAND\"")
+    void getTheNumberOfDocumentsOfGivenTypeLand() {
+        Response response = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeLand("LAND", SC_OK);
+        AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeLand(response);
+    }
+
+    @Test
+    @AllureId("34536")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов с одним полем \"anyDocumentTypeCode\"")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldAnyDocumentTypeCode
+                ("NULL", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldAnyDocumentTypeCode(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
+    }
+
+    @Test
+    @AllureId("34537")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов с одним полем \"ids\"")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов с одним полем \"ids\"")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldIds() {
+        RolesList.RolesListItem[] errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldIds
+                ("BUILDING", SC_OK);
+        AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneIdsField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34538")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов со всеми пустыми полями")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов со всеми пустыми полями")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAllFieldsEmpty() {
+        ErknmData errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAllFieldsEmpty
+                ("NULL", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAllFieldsEmpty(errorMessage, RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
+    }
+
+    @Test
+    @AllureId("34539")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов с двумя типами \"anyDocumentTypeCode\"")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTwoTypesAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTwoTypesAnyDocumentTypeCode
+                ("BUILDING", "BUILDING", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTwoTypesAnyDocumentTypeCode(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34540")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документы заданного типа по массиву идентификаторов c неверным форматом тела запроса")
+    @Description("Проверить, что получаем документы заданного типа по массиву идентификаторов c неверным форматом тела запроса")
+    void getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAnInvalidRequestBodyFormat
+                ("BUILDING", SC_BAD_REQUEST);
+        AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
     }
 
     @Test
