@@ -1867,13 +1867,27 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-            @Tag("platform"), @Tag("defect"))
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить описание типа документа с недостающими правами")
     @Description("Проверить, что получаем описание типа документа с недостающими правами")
     void getDocumentTypeDescriptionWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.getDocumentTypeDescriptionWithMissingRights
                 ("LAND", SC_FORBIDDEN);
         AddressesSteps.checkThatWeAreGettingDocumentTypeDescriptionWithMissingRights(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST_SHORT_CODE.content);
+    }
+
+    @Test
+    @AllureId("34665")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа с методом post")
+    @Description("Проверить, что получаем описание типа документа с методом post")
+    void getDocumentTypeDescriptionWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getDocumentTypeDescriptionWithThePostMethod
+                ("LAND", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatWeAreGettingDocumentTypeDescriptionWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
 }
 
