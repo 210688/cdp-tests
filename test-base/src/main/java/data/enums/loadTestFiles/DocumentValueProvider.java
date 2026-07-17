@@ -328,6 +328,7 @@ public class DocumentValueProvider {
         stageValues.put("USERPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/userprofile/userprofile_document_types_all/response.json");
         stageValues.put("ADDRESSES_DOCUMENT_TYPES_BUILDING_RESPONSE", "filesForTests/addresses/addresses_document_types_building/response.json");
         stageValues.put("ADDRESSES_DOCUMENT_TYPES_LAND_RESPONSE", "filesForTests/addresses/addresses_document_types_building/land/response.json");
+        stageValues.put("ADDRESSES_DOCUMENT_TYPES_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_document_types_building/address/response.json");
         stageValues.put("CATALOGS_DOCUMENT_TYPES_CATALOGSPEC_RESPONSE", "filesForTests/catalogs/catalogs_document_types_catalogspec/response.json");
         stageValues.put("ACCESS_DOCUMENT_TYPES_REQUEST_RESPONSE", "filesForTests/access/access_document_types_request/response.json");
         stageValues.put("USERPROFILE_DOCUMENT_TYPES_USERPROFILE_RESPONSE", "filesForTests/userprofile/userprofile_document_types_userprofile/response.json");
@@ -884,6 +885,7 @@ public class DocumentValueProvider {
         preProdValues.put("MANAGEMENT_CRUD_UODATE_ID", "85cf1425-e566-4b25-a283-81c5c5629f72");
         preProdValues.put("MANAGEMENT_CRUD_UODATE_NUMBER", "124");
         preProdValues.put("MANAGEMENT_CRUD_UODATE_NUMBER_RENAME", "1241");
+        preProdValues.put("ADDRESSES_DOCUMENT_TYPES_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_document_types_building/address/response.json");
         preProdValues.put("MANAGEMENT_CRUD_UODATE_RESPONSE_RENAME", "filesForTests/management/crud_update/response_rename/preprod/response.json");
         preProdValues.put("CATALOGS_CRUD_UPDATE_ID", "09e7c1f2-14af-4e46-9198-9bb8895c9a67");
         preProdValues.put("CATALOGS_CRUD_UPDATE_RESPONSE", "filesForTests/catalogs/crud_update/response/preprod/response.json");
@@ -1268,6 +1270,7 @@ public class DocumentValueProvider {
         prodValues.put("ELK_DOCUMENT_TYPES", "filesForTests/elk/elk_document_type/response.json");
         prodValues.put("RNIP_CHARGE_ID_PAYMENTS_RESPONSE", "filesForTests/rnip/charge-id-payments/prod/response.json");
         prodValues.put("RNIP_CHARGE_ID_PAYMENTS", "00011669-6d02-4846-9713-6ebfa1f21236");
+        prodValues.put("ADDRESSES_DOCUMENT_TYPES_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_document_types_building/address/response.json");
         prodValues.put("RNIP_PAYMENT_ID_RESPONSE", "filesForTests/rnip/payment-id/prod/response.json");
         prodValues.put("RNIP_PAYMENT_ID", "00010a56-1b38-46e9-a484-948ba08d932e");
         prodValues.put("RNIP_CATALOG_ID", "filesForTests/rnip/catalog-id/prod/response.json");

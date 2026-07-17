@@ -1904,5 +1904,20 @@ public class AddressesTests {
         checkJsonEquality("Проверить, что получаем описание типа документа \"LAND\"",
                 expectedResponse, response);
     }
+
+    @Test
+    @AllureId("34667")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"ADDRESS\"")
+    @Description("Проверить, что получаем описание типа документа \"ADDRESS\"")
+    void getDescriptionOfTheDocumentTypeAddress() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_DOCUMENT_TYPES_ADDRESS_RESPONSE"));
+        Response response = AddressesSteps.getDescriptionOfTheDocumentTypeAddress("ADDRESS", SC_OK);
+        checkJsonEquality("Проверить, что получаем описание типа документа \"ADDRESS\"",
+                expectedResponse, response);
+    }
 }
 

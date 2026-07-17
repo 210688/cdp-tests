@@ -3446,6 +3446,18 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static Response getDescriptionOfTheDocumentTypeAddress(String anyDocumentTypeCode, int expectedHttpStatusCode) {
+        return step("Получить описание типа документа \"ADDRESS\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
 }
 
 
