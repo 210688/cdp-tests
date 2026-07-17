@@ -3483,6 +3483,66 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getDescriptionsOfAllDocumentTypesWithThePostMethod(int expectedHttpStatusCode) {
+        return step("Получить описания всех типов документов с методом post", () -> {
+            Response response = givenServiceUser()
+                    .post(ADDRESS_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveDescriptionOfAllTypesOfDocumentsWithThePostMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание всех типов документов с методом post" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = errorMessage.getMessage().trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static Response importRecordsFromSpecificFileWithOneFileNameField(String fileName, String number, int expectedHttpStatusCode) {
+        return step("Импорт записей из конкретного файла c одним полем \"fileName\"", () -> {
+            String url = String.format("%s/%s?fileName=%s", ADDRESS_END_IMPORT.getUrl(), number, fileName);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatWeAreImportingRecordsFromSpecificFileWithOneFileNameField(Response response) {
+        step("Проверить, что получаем импорт записей из конкретного файла c одним полем \"fileName\"", () -> {
+            assertThat(response.statusCode()).isEqualTo(404);
+
+            // Assert: Проверяем Content-Type
+            assertThat(response.contentType()).isEqualTo("text/html;charset=utf-8");
+
+            // Assert: Проверяем тело — содержит стандартную HTML-страницу 404
+            String responseBody = response.asString();
+            assertThat(responseBody).contains("<h1>HTTP Status 404 – Not Found</h1>");
+            assertThat(responseBody).contains("<title>HTTP Status 404 – Not Found</title>");
+            assertThat(responseBody).contains("</html>");
+
+            // Assert: Проверяем ключевые заголовки безопасности (опционально, но рекомендуется)
+            assertThat(response.header("X-Content-Type-Options")).isEqualTo("nosniff");
+            assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
+            assertThat(response.header("Cache-Control")).contains("no-cache");
+            assertThat(response.header("Content-Language")).isEqualTo("en");
+        });
+    }
 }
 
 

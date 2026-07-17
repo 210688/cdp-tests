@@ -1933,5 +1933,31 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getDescriptionsOfAllDocumentTypesWithMissingPermissions(SC_FORBIDDEN);
         AddressesSteps.verifyThatWeReceiveDescriptionOfAllTypesOfDocumentsWithMissingRights(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
     }
+
+    @Test
+    @AllureId("34672")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить описания всех типов документов с методом post в address")
+    @Description("Проверить, что получаем описание всех типов документов с методом post в address")
+    void getDescriptionsOfAllDocumentTypesWithThePostMethodAddress() {
+        ErknmData errorMessage = AddressesSteps.getDescriptionsOfAllDocumentTypesWithThePostMethod(SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveDescriptionOfAllTypesOfDocumentsWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34670")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла c одним полем \"fileName\"")
+    @Description("Проверить, что получаем импорт записей из конкретного файла c одним полем \"fileName\"")
+    void importRecordsFromSpecificFileWithOneFileNameField() {
+        Response errorMessage = AddressesSteps.importRecordsFromSpecificFileWithOneFileNameField("1", "", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeAreImportingRecordsFromSpecificFileWithOneFileNameField(errorMessage);
+    }
 }
 
