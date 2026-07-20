@@ -2317,11 +2317,39 @@ public class AddressesTests {
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Импорт всех записей c одним пустым полем \"fileName\"")
-    @Description("Проверить, что приходит всех записей c одним пустым полем \"fileName\"")
+    @Description("Проверить, что приходят все записи c одним пустым полем \"fileName\"")
     void importAllRecordsWithOneEmptyFileNameField() {
         ErknmData errorMessage = AddressesSteps.importAllRecordsWithOneEmptyFileNameField
                 ("", SC_INTERNAL_SERVER_ERROR);
-        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithMissingRights(errorMessage, IMPORTING_ALL_RECORDS.content);
+        AddressesSteps.checkThatAllRecordsAreReceivedWithOneEmptyFileNameField(errorMessage, IMPORTING_ALL_RECORDS.content);
+    }
+
+    @Test
+    @AllureId("34704")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт всех записей с двумя файлами \"fileName\"")
+    @Description("Проверить, что приходят все записи с двумя файлами \"fileName\"")
+    void importAllRecordsWithTwoFilesFileName() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsWithTwoFilesFileName
+                ("1", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatAllRecordsAreReceivedWithTwoFilesFileName(errorMessage, IMPORTING_ALL_RECORDS.content);
+    }
+
+    @Test
+    @AllureId("34705")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт всех записей из спецсимволов")
+    @Description("Проверить, что приходят все записи из спецсимволов")
+    void importAllRecordsFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsFromSpecialCharacters
+                ("!", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatAllRecordsAreReceivedFromSpecialCharacters(errorMessage, IMPORTING_ALL_RECORDS.content);
     }
 }
 

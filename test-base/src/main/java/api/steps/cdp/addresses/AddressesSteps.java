@@ -4293,6 +4293,68 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+
+    public static ErknmData importAllRecordsWithTwoFilesFileName(String fileName, String fileNames, int expectedHttpStatusCode) {
+        return step("Импорт всех записей с двумя файлами \"fileName\"", () -> {
+            String url = String.format("%s?fileName=%s,%s", ADDRESS_END_IMPORT_ALL.getUrl(), fileName, fileNames);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatAllRecordsAreReceivedWithOneEmptyFileNameField(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что приходят все записи c одним пустым полем \"fileName\"" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static void checkThatAllRecordsAreReceivedWithTwoFilesFileName(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что приходят все записи с двумя файлами \"fileName\"" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData importAllRecordsFromSpecialCharacters(String fileName, int expectedHttpStatusCode) {
+        return step("Импорт всех записей из спецсимволов", () -> {
+            String url = String.format("%s?fileName=%s", ADDRESS_END_IMPORT_ALL.getUrl(), fileName);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatAllRecordsAreReceivedFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что приходят все записи из спецсимволов" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
