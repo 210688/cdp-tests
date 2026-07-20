@@ -2280,6 +2280,21 @@ public class AddressesTests {
                 ("!", "1", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileFromSpecialCharacters(errorMessage, IMPORTING_RECORDS_FROM_SPECIFIC_FILE.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2768")
+    @AllureId("34701")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Импорт записей из конкретного файла с недостающими правами")
+    @Description("Проверить, что приходит импорт записей из конкретного файла с недостающими правами")
+    void importRecordsFromSpecificFileWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileFromSpecialCharacters
+                ("ADDRESS", "1", SC_FORBIDDEN);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithMissingRights(errorMessage, IMPORTING_RECORDS_FROM_SPECIFIC_FILE.content);
+    }
 }
 
 
