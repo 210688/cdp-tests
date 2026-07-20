@@ -2266,6 +2266,20 @@ public class AddressesTests {
                 ("ADDRESS", "ADDRESS", "1", SC_NOT_FOUND);
         checkThatTheImportOfRecordsComesFromSpecificFileWithTwoFilesFileName(errorMessage);
     }
+
+    @Test
+    @AllureId("34700")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла из спецсимволов")
+    @Description("Проверить, что приходит импорт записей из конкретного файла из спецсимволов")
+    void importRecordsFromSpecificFileFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileFromSpecialCharacters
+                ("!", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileFromSpecialCharacters(errorMessage, IMPORTING_RECORDS_FROM_SPECIFIC_FILE.content);
+    }
 }
 
 

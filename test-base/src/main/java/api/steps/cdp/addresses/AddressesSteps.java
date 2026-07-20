@@ -4204,6 +4204,31 @@ public class AddressesSteps {
             assertThat(response.header("Content-Language")).isEqualTo("en");
         });
     }
+
+    public static ErknmData importRecordsFromSpecificFileFromSpecialCharacters(String fileName, String number, int expectedHttpStatusCode) {
+        return step("Импорт записей из конкретного файла из спецсимволов", () -> {
+            String url = String.format("%s/%s?fileName=%s", ADDRESS_END_IMPORT.getUrl(), number, fileName);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatTheImportOfRecordsComesFromSpecificFileFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что приходит импорт записей из конкретного файла из спецсимволов" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
