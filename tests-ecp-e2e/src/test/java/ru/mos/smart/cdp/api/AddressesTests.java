@@ -1525,7 +1525,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34441")
+    @AllureId("34452")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1558,7 +1558,7 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-            @Tag("platform"), @Tag("defect")})
+            @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses c неверным форматом тела запроса")
     @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses c неверным форматом тела запроса")
     void updateDocumentDataOfTheSpecifiedTypeViaJsonPutPartialToAddressesWithAnInvalidRequestBodyFormat() {
@@ -1651,7 +1651,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34419")
+    @AllureId("34454")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1721,7 +1721,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34442")
+    @AllureId("34455")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1777,7 +1777,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34423")
+    @AllureId("34456")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1805,7 +1805,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34445")
+    @AllureId("34457")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1823,7 +1823,7 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-            @Tag("platform"), @Tag("defect")})
+            @Tag("platform")})
     @DisplayName("Обновить документ заданного типа (полное) в addresses с одним пустым полем \"anyDocumentTypeCode\"")
     @Description("Проверить, что обновляются документ заданного типа (полное) в addresses с одним пустым полем \"anyDocumentTypeCode\"")
     void updateDocumentOfTheGivenTypeFullInAddressesWithOneEmptyFieldAnyDocumentTypeCode() {
@@ -1833,7 +1833,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34426")
+    @AllureId("34458")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1851,7 +1851,7 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-            @Tag("platform"), @Tag("defect")})
+            @Tag("platform")})
     @DisplayName("Обновить данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"anyDocumentTypeCode\"")
     @Description("Проверить, что обновляются данные документа заданного типа через JSON Put (частичное) в addresses с одним пустым полем \"anyDocumentTypeCode\"")
     void updateDocumentDataOfTheGivenTypeViaJsonPutPartialInAddressesWithOneEmptyFieldAnyDocumentTypeCode() {
@@ -1861,7 +1861,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34446")
+    @AllureId("34459")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1890,7 +1890,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34465")
+    @AllureId("34446")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1904,7 +1904,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34456")
+    @AllureId("34465")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1918,7 +1918,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34447")
+    @AllureId("34466")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1932,7 +1932,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34467")
+    @AllureId("34447")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1946,7 +1946,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34429")
+    @AllureId("34467")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1960,7 +1960,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34468")
+    @AllureId("34429")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -1974,7 +1974,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34458")
+    @AllureId("34468")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2088,11 +2088,12 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34559")
+    @Defect("https://itpm.mos.ru/browse/CDP-2748")
+    @AllureId("34531")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить количество документов заданного типа с недостающими правами")
     @Description("Проверить, что получаем количество документов заданного типа с недостающими правами")
     void getTheNumberOfDocumentsOfGivenTypeWithMissingPermissions() {
@@ -2102,7 +2103,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34532")
+    @AllureId("34559")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2116,7 +2117,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34560")
+    @AllureId("34532")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2130,7 +2131,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34533")
+    @AllureId("34560")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2144,7 +2145,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34561")
+    @AllureId("34533")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2158,7 +2159,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34534")
+    @AllureId("34561")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
@@ -2174,7 +2175,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34562")
+    @AllureId("34534")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2187,7 +2188,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34535")
+    @AllureId("34562")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
@@ -2203,7 +2204,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34563")
+    @AllureId("34535")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2216,7 +2217,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34536")
+    @AllureId("34563")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2230,7 +2231,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34564")
+    @AllureId("34536")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2244,7 +2245,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34537")
+    @AllureId("34564")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2258,7 +2259,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34565")
+    @AllureId("34537")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2272,7 +2273,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34538")
+    @AllureId("34565")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2286,7 +2287,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34566")
+    @AllureId("34538")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2300,7 +2301,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34539")
+    @AllureId("34566")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2314,7 +2315,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34567")
+    @AllureId("34539")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
