@@ -4355,6 +4355,31 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData importAllRecordsWithMissingRights(String fileName, int expectedHttpStatusCode) {
+        return step("Импорт всех записей с недостающими правами", () -> {
+            String url = String.format("%s?fileName=%s", ADDRESS_END_IMPORT_ALL.getUrl(), fileName);
+            Response response = givenAuthUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatAllRecordsAreReceivedWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что приходят все записи с недостающими правами" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

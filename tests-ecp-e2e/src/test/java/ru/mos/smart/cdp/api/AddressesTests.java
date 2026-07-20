@@ -2351,6 +2351,22 @@ public class AddressesTests {
                 ("!", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatAllRecordsAreReceivedFromSpecialCharacters(errorMessage, IMPORTING_ALL_RECORDS.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2769")
+    @AllureId("34706")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Импорт всех записей с недостающими правами")
+    @Description("Проверить, что приходят все записи с недостающими правами")
+    void importAllRecordsWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsWithMissingRights
+                ("!", SC_FORBIDDEN);
+        AddressesSteps.checkThatAllRecordsAreReceivedWithMissingRights(errorMessage, IMPORTING_ALL_RECORDS.content);
+
+    }
 }
 
 
