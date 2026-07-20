@@ -15,10 +15,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.slf4j.Logger;
-import utils.FileDownloadManagerr;
+import utils.download.FileDownloadManager;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 
 import static api.steps.cdp.fileStore.CheckSignFilesAttributes.*;
 import static api.steps.cdp.fileStore.FileStoreSteps.*;
@@ -157,19 +158,32 @@ public class CreateAndCheckSignTests {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
     @DisplayName("Получить ссылку на скачивание ЭП файла")
     @Description("Проверить, что приходит ЭП файла и подпись скачивается")
-    void getLinkToDownloadSignPresentFolder()  {
-        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, FILE_NAME);
-        log.info("Старт скачивания файла с ID: {}, Sign ID: {}",
+    void getLinkToDownloadSignPresentFolder() {
+        final Path downloadPath = Path.of(TEMP_PATH);
+
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(downloadPath, FILE_NAME);
+
+        log.info(
+                "Старт скачивания файла с ID: {}, Sign ID: {}",
                 getIdValue("SIGN_DOWNLOAD"),
-                getIdValue("SIGN_ID_DOWNLOAD"));
+                getIdValue("SIGN_ID_DOWNLOAD")
+        );
 
         FileFolderData fileFolderDataInfoData = createFileRequest();
 
-        Response response = getLinkSignDownloading(fileFolderDataInfoData, SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
+        Response response =
+                getLinkSignDownloading(fileFolderDataInfoData, SC_OK);
+
+        fileDownloadManager.downloadAndValidate(response);
+
         clearTempDirectory(TEMP_PATH);
 
-        log.info("Файл {} успешно скачен и сохранен в папке {}.", FILE_NAME, TEMP_PATH);
+        log.info(
+                "Файл {} успешно скачан и сохранён в папке {}.",
+                FILE_NAME,
+                TEMP_PATH
+        );
     }
 
     private FileFolderData createFileRequest() {

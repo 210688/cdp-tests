@@ -1,5 +1,6 @@
 import api.steps.constructorForm2.FormRegistry;
 import api.steps.constructorForm2.PivotInstanceSteps;
+import helpers.constructorForm.ModelHelper;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
@@ -24,7 +25,7 @@ import static api.steps.constructorForm2.DictionaryAsserts.checkDictionaryConten
 import static api.steps.constructorForm2.ObjectSteps.deleteObjectAndVerify;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.getElements;
-import static helpers.constructorForm.ModelHelper.*;
+import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.FORM_REPORT;
 import static java.lang.String.valueOf;
@@ -48,9 +49,18 @@ public class ReportConstructorFormTests {
     @DisplayName("Форма отчета со справочником")
     @Description("Проверить, что создается тестовая форма отчета с добавленным справочником")
     public void checkCreateReportForm(FormRegistry formRegistry) {
-        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .create();
+
         int dictionaryId = result.getDictionaryId();
-        ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictionaryId);
+
+        ReportSetupResult persistentReport = ModelHelper.report(FORM_REPORT)
+                .registerForCleanup(formRegistry)
+                .forDictionary(dictionaryId)
+                .create();
+
         int reportId = persistentReport.getReportId();
         String code = persistentReport.getReportCode();
         createModelReport(valueOf(reportId), valueOf(code), dictionaryId, 200);
@@ -69,11 +79,19 @@ public class ReportConstructorFormTests {
     @DisplayName("Добавить строки в справочник добавленный в отчет")
     @Description("Проверить, что в справочник добавленный к отчету добавляются строки")
     void checkAddElementReportFormTest(FormRegistry formRegistry) {
-        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .create();
+
         int dictionaryId = result.getDictionaryId();
-        DictionaryModel model = result.getDictionaryModel();
+        DictionaryModel model = result.getModel();
+
         addElement(dictionaryId, model, 200);
-        ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictionaryId);
+
+        ReportSetupResult persistentReport = ModelHelper.report(FORM_REPORT)
+                .registerForCleanup(formRegistry)
+                .forDictionary(dictionaryId)
+                .create();
         int reportId = persistentReport.getReportId();
         PivotInstanceSteps.getPivotInstanceId(valueOf(reportId));
         DictionaryModel listElementDictionary = getElements(dictionaryId, 200);
@@ -98,9 +116,19 @@ public class ReportConstructorFormTests {
                         "Тестовый элемент для проверки вырезания строки из справочника",
                         1)
         );
-        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY, customElements, DEFAULT_ATTRIBUTES);
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .withElements(customElements)
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .create();
+
         setupDictionaryData(result);
-        ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, result.getDictionaryId());
+
+        ReportSetupResult persistentReport = ModelHelper.report(FORM_REPORT)
+                .registerForCleanup(formRegistry)
+                .forDictionary(result.getDictionaryId())
+                .create();
+
         int reportId = persistentReport.getReportId();
         String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(valueOf(reportId));
         Response response = cutRowsInDictionary(pivotInstanceGuid, new int[]{0}, 200);
@@ -124,7 +152,11 @@ public class ReportConstructorFormTests {
                 new TestElementData(3, "Тестовый элемент для проверки удаления 3", 3)
         );
 
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY, customElements, DEFAULT_ATTRIBUTES);
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .withElements(customElements)
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .create();
+
         setupDictionaryData(result);
 
         String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(valueOf(result.getDictionaryId()));
@@ -138,7 +170,7 @@ public class ReportConstructorFormTests {
 
     private void setupDictionaryData(FormSetupResult result) {
         int dictionaryId = result.getDictionaryId();
-        DictionaryModel model = result.getDictionaryModel();
+        DictionaryModel model = result.getModel();
         addElement(dictionaryId, model, 200);
     }
 
@@ -153,11 +185,24 @@ public class ReportConstructorFormTests {
     @DisplayName("Добавить фильтр «И» в справочник")
     @Description("Проверить, что фильтр «И» успешно добавляется в справочник")
     public void checkAddFiltersAnd(FormRegistry formRegistry) {
-        FormSetupResult dictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+
+        FormSetupResult dictionary = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .create();
+
         int dictId = dictionary.getDictionaryId();
-        FormSetupResult saveDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+
+        FormSetupResult saveDictionary = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .create();
+
         int saveDictionaryId = saveDictionary.getDictionaryId();
-        ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictId);
+
+        ReportSetupResult persistentReport = ModelHelper.report(FORM_REPORT)
+                .registerForCleanup(formRegistry)
+                .forDictionary(dictId)
+                .create();
+
         addFiltersAnd(dictId, saveDictionaryId, 200);
     }
 
@@ -172,20 +217,39 @@ public class ReportConstructorFormTests {
     @DisplayName("Создать фильтр для отчета")
     @Description("Проверить, что создается фильтр для отчета")
     public void CreateFilterForTheReport(FormRegistry formRegistry) {
+
         List<TestElementData> elementFromDictionary = List.of(
                 new TestElementData(1, "Тестовый элемент", 1),
                 new TestElementData(2, "Тестовый элемент", 2),
                 new TestElementData(3, "фильтр", 3)
         );
 
-        FormSetupResult mainDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY, elementFromDictionary, DEFAULT_ATTRIBUTES);
+        FormSetupResult mainDictionary = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .withElements(elementFromDictionary)
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .create();
+
         int dictionaryId = mainDictionary.getDictionaryId();
-        addElement(dictionaryId, mainDictionary.getDictionaryModel(), 200);
-        ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictionaryId);
+
+        addElement(dictionaryId, mainDictionary.getModel(), 200);
+
+        ReportSetupResult persistentReport = ModelHelper.report(FORM_REPORT)
+                .registerForCleanup(formRegistry)
+                .forDictionary(dictionaryId)
+                .create();
+
         int reportId = persistentReport.getReportId();
         String code = persistentReport.getReportCode();
-        ShablonObjectSteps.createModelReportFromFilter(valueOf(reportId), valueOf(code), dictionaryId, 200);
-        String reportIdStr = valueOf(reportId);
+
+        ShablonObjectSteps.createModelReportFromFilter(
+                String.valueOf(reportId),
+                String.valueOf(code),
+                dictionaryId,
+                200
+        );
+
+        String reportIdStr = String.valueOf(reportId);
 
         filterApplication(reportIdStr,
                 new ApplyFilterResponse()
@@ -214,42 +278,58 @@ public class ReportConstructorFormTests {
     @DisplayName("Запрос фильтров")
     @Description("Проверить, что в ответе содержатся добавленные фильтры")
     public void RequestFilters(FormRegistry formRegistry) {
+
         String customParam = """
-                    {
-                      "dataType": "Integer",
-                      "discriminator": "TypedValueParameterDto",
-                      "defaultValue": null,
-                      "value": null,
-                      "isMultiselect": false,
-                      "isEmptyValuePossible": true,
-                      "isDisableable": true,
-                      "isDisabled": false,
-                      "isHidden": false,
-                      "code": "null",
-                      "id": 2,
-                      "name": "Идентификатор"
-                    }
-                """;
+            {
+              "dataType": "Integer",
+              "discriminator": "TypedValueParameterDto",
+              "defaultValue": null,
+              "value": null,
+              "isMultiselect": false,
+              "isEmptyValuePossible": true,
+              "isDisableable": true,
+              "isDisabled": false,
+              "isHidden": false,
+              "code": "null",
+              "id": 2,
+              "name": "Идентификатор"
+            }
+            """;
 
         Integer reportId = null;
 
         try {
-            FormSetupResult mainDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+
+            FormSetupResult mainDictionary = ModelHelper.dictionary(DICTIONARY)
+                    .registerForCleanup(formRegistry)
+                    .create();
+
             int dictionaryId = mainDictionary.getDictionaryId();
 
-            ReportSetupResult persistentReport = setupTestReportWithoutCleanup(FORM_REPORT, dictionaryId);
+            ReportSetupResult persistentReport = ModelHelper.report(FORM_REPORT)
+                    .forDictionary(dictionaryId)
+                    .create();
+
             reportId = persistentReport.getReportId();
 
             String code = persistentReport.getReportCode();
 
-            createModelReportFromFilter(valueOf(reportId), valueOf(code), dictionaryId, 200, customParam);
+            createModelReportFromFilter(
+                    String.valueOf(reportId),
+                    code,
+                    dictionaryId,
+                    200,
+                    customParam
+            );
 
-            Response response = requestFilters(valueOf(reportId), 200);
+            Response response = requestFilters(String.valueOf(reportId), 200);
+
             verifyAllParameterNames(response, "Наименование", "Идентификатор");
 
         } finally {
-            if (reportId != null)
+            if (reportId != null) {
                 deleteObjectAndVerify(reportId);
+            }
         }
     }
 }
