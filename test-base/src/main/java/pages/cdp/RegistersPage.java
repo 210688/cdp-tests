@@ -21,6 +21,7 @@ import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class RegistersPage {
     private static final Logger logger = LoggerFactory.getLogger(RinrifPage.class);
@@ -42,7 +43,7 @@ public class RegistersPage {
 
     @Step("Проверить наличие списка реестров на странице реестров")
     public RegistersPage checkRegistryListNotEmpty() {
-        $$(".ag-center-cols-container div").shouldHave(sizeGreaterThanOrEqual(1), defaultTimeout());
+        $$(".ag-center-cols-container div").shouldHave(sizeGreaterThanOrEqual(1), uiTimeout());
         return this;
     }
 

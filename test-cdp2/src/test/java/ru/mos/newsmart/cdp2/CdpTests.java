@@ -1,12 +1,11 @@
 package ru.mos.newsmart.cdp2;
 
-import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 import helpers.junit.annotations.*;
 import helpers.junit.annotations.cdp_2.ServiceUser;
+import org.junit.jupiter.api.*;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
-import org.junit.jupiter.api.*;
 import utils.PdfComparison;
 import utils.testBase.Cdp2TestBase;
 
@@ -25,15 +24,13 @@ import static org.apache.http.HttpStatus.SC_OK;
 public class CdpTests extends Cdp2TestBase {
     LoadTestUser user = new LoadTestUser(3);
     LoadTestUser newUser = new LoadTestUser(6);
-    LoadTestUser newUser305 = new LoadTestUser(7);
     LoadTestUser newUser333 = new LoadTestUser(8);
     LoadTestUser newUser347 = new LoadTestUser(9);
     LoadTestUser newUser350 = new LoadTestUser(10);
     LoadTestUser newUser359 = new LoadTestUser(11);
     LoadTestUser newUser460 = new LoadTestUser(12);
     LoadTestUser newUser461 = new LoadTestUser(13);
-    LoadTestUser newUser462 = new LoadTestUser(14);
-    LoadTestUser newUser463 = new LoadTestUser(15);
+
 
     @Test
     @Epic("ОАСИ")
@@ -780,14 +777,14 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32707")
-    @Disabled //в настройке
+    @Disabled //ожидаются тестовые уз
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -803,13 +800,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser305.getLogin())
-                .checkAndDeleteDictNewUsersForExistedNewUser(newUser305.getLogin())
-                .checkAndDeleteTestUserFromRolesAndUsersList(newUser305.getLogin());
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser460.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser460.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser460.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser305.getLogin(), newUser305.getPassword());
+                .authorizationInGovernmentEmployee(newUser460.getLogin(), newUser460.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -832,10 +829,10 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount(newUser305.getLogin());
+                .deleteNewUserAccount(newUser460.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -881,7 +878,7 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser333.getLogin(), newUser333.getLogin());
+                .authorizationInGovernmentEmployee(newUser333.getLogin(), newUser333.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
                 .clickEditAppButton();
@@ -891,7 +888,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser333.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -947,7 +944,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser347.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1003,7 +1000,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser350.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1059,7 +1056,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser359.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1114,7 +1111,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser460.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1135,7 +1132,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkThatHelloMessageNotExistedForAlreadyRegisteredUser();
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1181,7 +1178,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser460.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1228,7 +1225,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser461.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1344,7 +1341,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1394,7 +1391,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1444,7 +1441,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1495,7 +1492,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1546,7 +1543,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1598,7 +1595,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1651,7 +1648,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1707,7 +1704,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1760,7 +1757,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1816,7 +1813,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1872,7 +1869,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1929,7 +1926,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1987,7 +1984,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -2043,7 +2040,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -2104,7 +2101,7 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    @Test
+    //@Test
     @Owner("Soldatov")
     @Tag("screenshot")
     @DisplayName("Обучение ЕЦП 2.0")

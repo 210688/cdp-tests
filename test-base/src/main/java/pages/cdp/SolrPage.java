@@ -29,7 +29,7 @@ public class SolrPage {
 
     @Step("Перейти на вкладку \"Выгрузка отчета\"")
     public SolrPage goToDownloadingReport() {
-        downloadingReportBlock.click();
+        downloadingReportBlock.shouldBe(visible, longestTimeout()).click();
         return this;
     }
 

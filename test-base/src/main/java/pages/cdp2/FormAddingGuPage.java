@@ -33,18 +33,18 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
             shortNameForGenerateAppNumberOfGuField = $x("//h5[contains(text(), 'Краткое наименование для формирования номера заявления')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
-            additionalInformationFormOfGuField = $x("//h5[contains(text(), 'Форма дополнительных сведений')]" +
+            additionalInformationFormOfGuField = $x("//h5[contains(text(), 'Код формы дополнительных сведений')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
             selectorOfGu = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
             buttonOfSelectorOfGu = $("div.parameters__item"),
             searchFieldOfGu = $("input.selector-parameters__search"),
             guSelector = $("div.selector-parameters__body"),
-            selectPreCreateGu = $("div[title='Автогосуслуга']"),
             addOrChangeButton = $(byText("Добавить/изменить")),
             addNewElementInListOfGroundsForRefusalAcceptDocumentsOfGuField = $("button.btn-type-text"),
             newElementInListOfGroundsForRefusalAcceptDocumentsOfGuField = $("div[title='Новый элемент']"),
             editWindowOfNewElementInListOfGroundsForRefusalAcceptDocumentsOfGuField = $("bsc-ui-agcell-editor.cellEditorComponent textarea.ng-star-inserted"),
             circleApplicantsOfGuField = $("textarea[placeholder='Укажите круг заявителей']");
+
     static String valueOfbasisOfGuField;
     static String valueOfResultProvision;
     static String valueOfCircleOfApplicants;
@@ -143,8 +143,8 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Ввести в поле \"Форма дополнительных сведений\" тестовое значение")
-    public FormAddingGuPage enterAdditionalInformationFormOfGu() {
+    @Step("Ввести в поле \"Код формы дополнительных сведений\" тестовое значение")
+    public FormAddingGuPage enterAdditionalInformationFormCodeOfGu() {
         valueOfAdditionalInformationFormOfGu = valuesOfGu.getAdditionalInformationFormOfGu();
         additionalInformationFormOfGuField.setValue(valueOfAdditionalInformationFormOfGu);
         return this;
@@ -208,7 +208,7 @@ public class FormAddingGuPage extends Cdp2TestBaseForPages {
                 .enterCodeOfGu()
                 .enterShortNameOfGu()
                 .enterShortNameForGenerateAppNumberOfGu()
-                .enterAdditionalInformationFormOfGu()
+                .enterAdditionalInformationFormCodeOfGu()
                 .enterListOfGroundsForRefusalAcceptDocuments()
                 .clickAddingChangeGuButton();
         return this;

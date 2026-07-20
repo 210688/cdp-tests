@@ -86,16 +86,6 @@ public class NavigatorCdp2Steps {
         return allValues.contains(login);
     }
 
-
-    @Step("Проверка на наличие в списке логина нового пользователя в справочнике 'Dict_reg_users_states'")
-    public boolean checkNewUserLoginInDictionary(int httpStatusCode, String login) {
-         Response response = givenAs()
-                .get(DICT_REG_USERS_STATES.getUrl());
-        checkStatusCode(response.statusCode(), httpStatusCode);
-        List<String> allValues = response.jsonPath().getList("elements.collect { it.values }.flatten()");
-        return allValues.contains(login);
-    }
-
     @Step("Проверка отсутствия в списке наименований созданных госфункций в справочнике DICT_GU '{gfName}'")
     public boolean checkGfIsAbsentInDictionary(int httpStatusCode, String gfName) {
          Response response = givenAs()
