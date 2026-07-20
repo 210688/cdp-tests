@@ -2224,6 +2224,48 @@ public class AddressesTests {
                 ("ADDRESS", "NULL", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithOneEmptyFieldId(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_ADDRESS_NOT_FOUND.content);
     }
+
+    @Test
+    @AllureId("34697")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла c одним пустым полем \"number\"")
+    @Description("Проверить, что приходит импорт записей из конкретного файла c одним пустым полем \"number\"")
+    void importRecordsFromSpecificFileWithOneNumberField() {
+        Response errorMessage = AddressesSteps.importRecordsFromSpecificFileWithOneNumberField
+                ("ADDRESS", "", SC_NOT_FOUND);
+        checkThatTheImportOfRecordsComesFromSpecificFileWithOneNumberField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34698")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла со всеми пустыми полями")
+    @Description("Проверить, что приходит импорт записей из конкретного файла со всеми пустыми полями")
+    void importRecordsFromSpecificFileWithAllFieldsEmpty() {
+        Response errorMessage = AddressesSteps.importRecordsFromSpecificFileWithOneNumberField
+                ("", "", SC_NOT_FOUND);
+        checkThatTheImportOfRecordsComesFromSpecificFileWithAllFieldsEmpty(errorMessage);
+    }
+
+    @Test
+    @AllureId("34699")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла с двумя файлами \"fileName\"")
+    @Description("Проверить, что приходит импорт записей из конкретного файла с двумя файлами \"fileName\"")
+    void importRecordsFromSpecificFileWithTwoFilesFileName() {
+        Response errorMessage = AddressesSteps.importRecordsFromSpecificFileWithTwoFilesFileName
+                ("ADDRESS", "ADDRESS", "1", SC_NOT_FOUND);
+        checkThatTheImportOfRecordsComesFromSpecificFileWithTwoFilesFileName(errorMessage);
+    }
 }
 
 
