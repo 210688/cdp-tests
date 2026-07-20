@@ -2365,7 +2365,20 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.importAllRecordsWithMissingRights
                 ("!", SC_FORBIDDEN);
         AddressesSteps.checkThatAllRecordsAreReceivedWithMissingRights(errorMessage, IMPORTING_ALL_RECORDS.content);
+    }
 
+    @Test
+    @AllureId("34707")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт всех записей с методом get")
+    @Description("Проверить, что приходят все записи с методом get")
+    void importAllRecordsWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsWithTheGetMethod
+                ("1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatAllRecordsAreReceivedWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
 }
 
