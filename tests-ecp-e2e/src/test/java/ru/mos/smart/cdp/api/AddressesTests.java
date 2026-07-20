@@ -2295,6 +2295,34 @@ public class AddressesTests {
                 ("ADDRESS", "1", SC_FORBIDDEN);
         AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithMissingRights(errorMessage, IMPORTING_RECORDS_FROM_SPECIFIC_FILE.content);
     }
+
+    @Test
+    @AllureId("34702")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла с методом get")
+    @Description("Проверить, что приходит импорт записей из конкретного файла с методом get")
+    void importRecordsFromSpecificFileWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileWithTheGetMethod
+                ("ADDRESS", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34703")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт всех записей c одним пустым полем \"fileName\"")
+    @Description("Проверить, что приходит всех записей c одним пустым полем \"fileName\"")
+    void importAllRecordsWithOneEmptyFileNameField() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsWithOneEmptyFileNameField
+                ("", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithMissingRights(errorMessage, IMPORTING_ALL_RECORDS.content);
+    }
 }
 
 

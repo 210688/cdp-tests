@@ -4254,6 +4254,45 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData importRecordsFromSpecificFileWithTheGetMethod(String fileName, String number, int expectedHttpStatusCode) {
+        return step("Импорт записей из конкретного файла с методом get", () -> {
+            String url = String.format("%s/%s?fileName=%s", ADDRESS_END_IMPORT.getUrl(), number, fileName);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatTheImportOfRecordsComesFromSpecificFileWithTheGetMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что приходит импорт записей из конкретного файла с методом get" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = errorMessage.getMessage().trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData importAllRecordsWithOneEmptyFileNameField(String fileName, int expectedHttpStatusCode) {
+        return step("Импорт всех записей c одним пустым полем \"fileName\"", () -> {
+            String url = String.format("%s?fileName=%s", ADDRESS_END_IMPORT_ALL.getUrl(), fileName);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 }
 
 

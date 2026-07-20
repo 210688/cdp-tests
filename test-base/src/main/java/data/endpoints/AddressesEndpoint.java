@@ -25,6 +25,7 @@ public enum AddressesEndpoint {
     ADDRESSES_BUILDING_FIND_BY_USES("app/sys/addresses/building/findByUses"),
     ADDRESSES_CRUD_FETCH("app/sys/addresses/crud/fetch/"),
     ADDRESS_END_IMPORT("app/sys/addresses/ehd/import/"),
+    ADDRESS_END_IMPORT_ALL("app/sys/addresses/ehd/importall"),
     ADDRESSES_LAND_CREATE("app/sys/addresses/land/create/"),
     ADDRESSES_LAND("app/sys/addresses/land/"),
     ADDRESSES_BUILDING_CREATE("app/sys/addresses/building/create/"),
