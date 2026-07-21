@@ -4423,7 +4423,7 @@ public class AddressesSteps {
     }
 
     public static Response getDocumentOfGivenTypeByIdWithTheTypeAddress(String anyDocumentTypeCode, String id, int httpStatusCode) {
-        return step("Получить документ заданного типа по идентификатору with the type \"ADDRESS\"", () -> {
+        return step("Получить документ заданного типа по идентификатору с типом \"ADDRESS\"", () -> {
             String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .get(url)
@@ -4436,7 +4436,7 @@ public class AddressesSteps {
     }
 
     public static Response getDocumentOfGivenTypeByIdWithTheTypeLand(String anyDocumentTypeCode, String id, int httpStatusCode) {
-        return step("Получить документ заданного типа по идентификатору with the type \"LAND\"", () -> {
+        return step("Получить документ заданного типа по идентификатору с типом \"LAND\"", () -> {
             String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
                     .get(url)
@@ -4604,7 +4604,7 @@ public class AddressesSteps {
 
     public static void verifyThatWeReceivePageByPageDocumentsOfGivenTypeFromSpecialCharacters
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем постранично документы заданного типа из спецсимволов" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем постранично документы заданного типа из спецсимволов", () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
