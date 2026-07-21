@@ -27,7 +27,6 @@ import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static utils.FileUtils.readStringFromFile;
 import static utils.JsonUtils.jsonStringToListObjects;
 
@@ -205,15 +204,6 @@ public class AddressesSteps {
         });
     }
 
-    public static void checkThatTheseDocumentsAreUpdatedValueDateViaBuilding(String expectedResponse, Response response) {
-        step("Проверить, что обновляются данные документы value дата через building", () -> {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode expectedJson = mapper.readTree(expectedResponse);
-            JsonNode actualJson = mapper.readTree(response.asString());
-            assertEquals(expectedJson, actualJson);
-        });
-    }
-
     public static Response refreshDocumentDataViaBuildingAgain(String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа через building повторно", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_REQUEST_YEAR"));
@@ -225,15 +215,6 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response;
-        });
-    }
-
-    public static void checkThatTheseConstructionYearDocumentsAreUpdatedViaBuilding(String expectedResponse, Response response) {
-        step("Проверить, что обновляются данные документы constructionYear через building", () -> {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode expectedJson = mapper.readTree(expectedResponse);
-            JsonNode actualJson = mapper.readTree(response.asString());
-            assertEquals(expectedJson, actualJson);
         });
     }
 
@@ -251,15 +232,6 @@ public class AddressesSteps {
         });
     }
 
-    public static void checkThatDocumentsOfAGivenWktTypeAreUpdatedViaJsonPatchPartialPatch(String expectedResponse, Response response) {
-        step("Проверить, что обновляются документа заданного типа \"ADDRESS\" для wkt через JSON Patch (частичное) Patch", () -> {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode expectedJson = mapper.readTree(expectedResponse);
-            JsonNode actualJson = mapper.readTree(response.asString());
-            assertEquals(expectedJson, actualJson);
-        });
-    }
-
     public static Response updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAgain(String anyDocumentTypeCode, String id, int expectedHttpStatusCode) {
         return step("Обновить данные документа заданного типа \"ADDRESS\" через JSON Patch (частичное) Patch повторно", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_REQUEST_WKID"));
@@ -271,15 +243,6 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response;
-        });
-    }
-
-    public static void checkThatDocumentsOfAGivenWkidTypeAreUpdatedViaJsonPatchPartialPatch(String expectedResponse, Response response) {
-        step("Проверить, что обновляются документа заданного типа \"ADDRESS\" для wkid через JSON Patch (частичное) Patch", () -> {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode expectedJson = mapper.readTree(expectedResponse);
-            JsonNode actualJson = mapper.readTree(response.asString());
-            assertEquals(expectedJson, actualJson);
         });
     }
 

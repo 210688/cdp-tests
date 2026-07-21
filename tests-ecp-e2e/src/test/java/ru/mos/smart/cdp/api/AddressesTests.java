@@ -140,10 +140,12 @@ public class AddressesTests {
     void updateDocumentDataViaBuilding() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE"));
         Response response = AddressesSteps.updateDocumentDataViaBuilding(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
-        checkThatTheseDocumentsAreUpdatedValueDateViaBuilding(expectedResponse, response);
+        checkJsonEquality("Проверить, что обновляются данные документы value дата через building",
+                expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE_YEAR"));
         Response responses = refreshDocumentDataViaBuildingAgain(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
-        checkThatTheseConstructionYearDocumentsAreUpdatedViaBuilding(expectedResponses, responses);
+        checkJsonEquality("Проверить, что обновляются данные документы constructionYear через building",
+                expectedResponses, responses);
     }
 
     @Test
@@ -156,11 +158,12 @@ public class AddressesTests {
     void updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAddresses() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKT"));
         Response response = AddressesSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch("ADDRESS", "645668116", SC_OK);
-        checkThatDocumentsOfAGivenWktTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponse, response);
+        checkJsonEquality("Проверить, что обновляются документа заданного типа \"ADDRESS\" для wkt через JSON Patch (частичное) Patch",
+                expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKID"));
         Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAgain("ADDRESS", "645668116", SC_OK);
-        checkThatDocumentsOfAGivenWkidTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponses, responses);
-    }
+        checkJsonEquality("Проверить, что обновляются документа заданного типа \"ADDRESS\" для wkid через JSON Patch (частичное) Patch",
+                expectedResponses, responses);    }
 
     @Test
     @AllureId("24995")
@@ -1064,6 +1067,10 @@ public class AddressesTests {
 
     @Test
     @AllureId("34207")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Получить документ building с одним пустым полем \"id\"")
     @Description("Проверить, что получаем документ building с одним пустым полем \"id\"")
     void getBuildingDocumentWithOneEmptyIdField() {
