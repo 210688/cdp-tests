@@ -13,8 +13,8 @@ import models.constructorForm.FileUploadResult;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
-import utils.FileDownloadManager;
 import utils.TestFileFactory;
+import utils.download.FileDownloadManager;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -57,8 +57,8 @@ public class FileStorageUploadTests {
         if (uploadedFileIdsForCleanup.isEmpty()) {
             return;
         }
-            uploadedFileIdsForCleanup.forEach(this::removeUploadedFileSafely);
-            uploadedFileIdsForCleanup.clear();
+        uploadedFileIdsForCleanup.forEach(this::removeUploadedFileSafely);
+        uploadedFileIdsForCleanup.clear();
     }
 
     private void removeUploadedFileSafely(String fileId) {
