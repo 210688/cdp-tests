@@ -2238,6 +2238,49 @@ public class AddressesTests {
                 ("", SC_NOT_FOUND);
         verifyThatWeReceiveLandDocumentWithOneEmptyIdField(errorMessage);
     }
+
+    @Test
+    @AllureId("34730")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ land c двумя \"id\"")
+    @Description("Проверить, что получаем документ land c двумя \"id\"")
+    void getLandDocumentWithTwoId() {
+        Response errorMessage = AddressesSteps.getLandDocumentWithTwoId
+                (getDocumentValue("ADDRESSES_LAND_ID"), getDocumentValue("ADDRESSES_LAND_ID"), SC_NOT_FOUND);
+        verifyThatWeReceiveLandDocumentWithTwoId(errorMessage);
+    }
+
+    @Test
+    @AllureId("34731")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ land из спецсимволов")
+    @Description("Проверить, что получаем документ land из спецсимволов")
+    void getLandDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.getLandDocumentFromSpecialCharacters
+                ("!", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveLandDocumentFromSpecialCharacters(errorMessage, GETTING_DOCUMENT_RESOURCE_NOT_FOUND_ADDRESS.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2771")
+    @AllureId("34732")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документ land с недостающими правами")
+    @Description("Проверить, что получаем документ land с недостающими правами")
+    void getLandDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getLandDocumentWithMissingRights
+                (getDocumentValue("ADDRESSES_LAND_ID"), SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveLandDocumentWithMissingRights(errorMessage, GETTING_DOCUMENT_RESOURCE_NOT_FOUND_ADDRESS.content);
+    }
 }
 
 
