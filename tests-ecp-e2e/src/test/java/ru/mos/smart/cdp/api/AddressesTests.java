@@ -2309,6 +2309,20 @@ public class AddressesTests {
                 ("", SC_NOT_FOUND);
         makeSureWeDeleteTheLandDocumentWithOneEmptyIdField(errorMessage);
     }
+
+    @Test
+    @AllureId("34735")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Удалить документ land c двумя \"id\"")
+    @Description("Проверить, что удаляем документ land c двумя \"id\"")
+    void deleteLandDocumentWithTwoId() {
+        Response errorMessage = AddressesSteps.deleteLandDocumentWithTwoId
+                (getDocumentValue("ADDRESSES_LAND_ID"), getDocumentValue("ADDRESSES_LAND_ID"), SC_NOT_FOUND);
+        makeSureWeDeleteTheLandDocumentWithTwoId(errorMessage);
+    }
 }
 
 

@@ -4279,6 +4279,40 @@ public class AddressesSteps {
             assertThat(response.header("Content-Language")).isEqualTo("en");
         });
     }
+
+    public static Response deleteLandDocumentWithTwoId(String id, String ids, int httpStatusCode) {
+        return step("Удалить документ land c двумя \"id\"", () -> {
+            String url = String.format("%s/%s/%s/", ADDRESSES_LAND.getUrl(), id, ids);
+            Response response = givenServiceUser()
+                    .delete(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void makeSureWeDeleteTheLandDocumentWithTwoId(Response response) {
+        step("Проверить, что удаляем документ land c двумя \"id\"", () -> {
+            assertThat(response.statusCode()).isEqualTo(404);
+
+            // Assert: Проверяем Content-Type
+            assertThat(response.contentType()).isEqualTo("text/html;charset=utf-8");
+
+            // Assert: Проверяем тело — содержит стандартную HTML-страницу 404
+            String responseBody = response.asString();
+            assertThat(responseBody).contains("<h1>HTTP Status 404 – Not Found</h1>");
+            assertThat(responseBody).contains("<title>HTTP Status 404 – Not Found</title>");
+            assertThat(responseBody).contains("</html>");
+
+            // Assert: Проверяем ключевые заголовки безопасности (опционально, но рекомендуется)
+            assertThat(response.header("X-Content-Type-Options")).isEqualTo("nosniff");
+            assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
+            assertThat(response.header("Cache-Control")).contains("no-cache");
+            assertThat(response.header("Content-Language")).isEqualTo("en");
+        });
+    }
 }
 
 
