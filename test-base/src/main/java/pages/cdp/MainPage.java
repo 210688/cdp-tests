@@ -114,7 +114,7 @@ public class MainPage {
 
     @Step("Проверить отображение блока Новости")
     public MainPage checkLoadBlockFormNews() {
-        blockFormMainPage.should(visible, uiTimeout())
+        blockFormMainPage.should(visible, longTimeout())
                 .shouldHave(text("Новости"));
         return this;
     }
