@@ -2353,6 +2353,20 @@ public class AddressesTests {
                 (getDocumentValue("ADDRESSES_LAND_ID"), SC_FORBIDDEN);
         AddressesSteps.makeSureWeDeleteTheLandDocumentWithMissingRights(errorMessage, DELETE_DOCUMENT_LAND.content);
     }
+
+    @Test
+    @AllureId("34738")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Удалить документ land с методом post")
+    @Description("Проверить, что удаляем документ land с методом post")
+    void deleteLandDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.deleteLandDocumentWithThePostMethod
+                (getDocumentValue("ADDRESSES_LAND_ID"), SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.makeSureWeDeleteTheLandDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
 }
 
 
