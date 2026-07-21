@@ -1146,7 +1146,7 @@ public class AddressesTests {
     @Defect("https://itpm.mos.ru/browse/CDP-2678")
     @AllureId("34210")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить документ building с недостающими правами")
     @Description("Проверить, что получаем документ building с недостающими правами")
     void getBuildingDocumentWithMissingRights() {
