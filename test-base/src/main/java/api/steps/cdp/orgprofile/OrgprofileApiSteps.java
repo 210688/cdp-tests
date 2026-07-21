@@ -430,7 +430,7 @@ public class OrgprofileApiSteps {
     }
 
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeOrgprofile(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ действительно удалился для заданного типа \"ORGPROFILE\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что документ действительно удалился для заданного типа \"ORGPROFILE\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
