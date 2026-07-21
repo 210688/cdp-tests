@@ -624,6 +624,10 @@ public class DocumentValueProvider {
         stageValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         stageValues.put("ADDRESSES_BUILDING_ID", "6e59d20c-89a9-4d86-98ef-05f432beb28d");
         stageValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI");
+        stageValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_address/stage/response.json");
+        stageValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_land/stage/response.json");
+        stageValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_address/stage/request.json");
+        stageValues.put("ADDRESSES_CRUD_FETCH_LAND_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_land/stage/request.json");
         documentValuesMap.put("STAGE", stageValues);
 
         Map<String, String> preProdValues = new HashMap<>();
@@ -1018,7 +1022,9 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_BUILDING_FIND_BY_USES_ID", "765bef38-49af-4d19-8dc8-4af2ffb69d9e");
         preProdValues.put("ADDRESSES_LOG_RESPONSE", "filesForTests/addresses/addresses_log/preprod/response.json");
         preProdValues.put("ADDRESSES_CRUD_FETCH_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request/preprod/request.json");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_address/preprod/request.json");
         preProdValues.put("ADDRESSES_CRUD_FETCH_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response/preprod/response.json");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_address/preprod/response.json");
         preProdValues.put("ADDRESSES_CRUD_FETCH_ID_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/response.json");
         preProdValues.put("MAIL_CRUD_FETCH_REQUEST", "filesForTests/mail/mail_crud_fetch/request/preprod/request.json");
         preProdValues.put("MAIL_CRUD_FETCH_RESPONSE", "filesForTests/mail/mail_crud_fetch/response/preprod/response.json");
@@ -1228,6 +1234,8 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         preProdValues.put("ADDRESSES_BUILDING_ID", "05e93d7f-1f86-4d65-84f6-32a24b884c13");
         preProdValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI_PKR");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_land/preprod/response.json");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_LAND_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_land/preprod/request.json");
         documentValuesMap.put("PREPROD", preProdValues);
 
         Map<String, String> prodValues = new HashMap<>();
@@ -1775,6 +1783,10 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_BUILDING_CREATE_REQUEST", "filesForTests/addresses/addresses_building_create/request.json");
         prodValues.put("ADDRESSES_BUILDING_ID", "92a40690-cf0d-40b7-bcc7-e42f43177c60");
         prodValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI");
+        prodValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_address/prod/request.json");
+        prodValues.put("ADDRESSES_CRUD_FETCH_LAND_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_land/prod/request.json");
+        prodValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_address/prod/response.json");
+        prodValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_land/prod/response.json");
         documentValuesMap.put("STAGE", stageValues);
         documentValuesMap.put("PREPROD", preProdValues);
         documentValuesMap.put("PROD", prodValues);

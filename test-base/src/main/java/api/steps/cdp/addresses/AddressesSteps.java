@@ -3617,6 +3617,7 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithAllFieldsEmpty
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses со всеми пустыми полями" + expectedErrorUserMessage, () -> {
@@ -3813,6 +3814,7 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static void verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с недостающими правами" + expectedErrorUserMessage, () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
@@ -3837,6 +3839,7 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
+
     public static ErknmData getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithThePostMethod(String docId, String sort, int httpStatusCode) {
         return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с методом post", () -> {
             String url = String.format("%s/%s/%s/%s/", ADDRESSES_LOG.getUrl(), docId, "allTypes", sort);
@@ -3861,6 +3864,7 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
     public static void verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithThePostMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с методом post" + expectedErrorUserMessage, () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
@@ -3889,12 +3893,55 @@ public class AddressesSteps {
     public static void checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeFromSpecialCharacters
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем количество документов заданного типа из спецсимволов" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithMissingPermissions(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Проверить, что получаем документы заданного типа по массиву идентификаторов с недостающими правами", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentsOfTheSpecifiedTypeByTheArrayOfIdentifiersWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документы заданного типа по массиву идентификаторов с недостающими правами" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = errorMessage.getMessage().trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheGetMethod(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Проверить, что получаем документы заданного типа по массиву идентификаторов с методом get", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
         });
     }
 
@@ -3910,6 +3957,34 @@ public class AddressesSteps {
             return response;
         });
     }
+
+    public static void checkThatWeReceiveDocumentsOfTheSpecifiedTypeByTheArrayOfIdentifiersWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документы заданного типа по массиву идентификаторов с методом get" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = errorMessage.getMessage().trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentsOfGivenTypeByAnArrayOfIdentifiersFromSpecialCharacters(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Получить документы заданного типа по массиву идентификаторов из спецсимволов", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
     public static Response getDocumentLogEntriesAndVirtualEntitiesWithTheSameIdInAddressesWithTwoTypesOfDocId(String docId, String docIds, String sort, int httpStatusCode) {
         return step("Получить записи лога документа и виртуальных сущностей с тем же идентификатором в addressesс двумя типами \"docId\"", () -> {
             String url = String.format("%s/%s/%s/%s/%s/", ADDRESSES_LOG.getUrl(), docId, docIds, "allTypes", sort);
@@ -3967,6 +4042,19 @@ public class AddressesSteps {
         });
     }
 
+    public static void checkThatWeReceiveDocumentsOfTheSpecifiedTypeByTheArrayOfIdentifiersFromSpecialCharacters
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документы заданного типа по массиву идентификаторов из спецсимволов" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static void checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithOneFieldAnyDocumentTypeCode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документы заданного типа по массиву идентификаторов с одним полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
@@ -3977,6 +4065,21 @@ public class AddressesSteps {
                             expectedErrorMessage,
                             actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static Response getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeAddress(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 
@@ -3992,6 +4095,21 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(RolesList.RolesListItem[].class);
+        });
+    }
+
+    public static Response getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeLand(String anyDocumentTypeCode, int httpStatusCode) {
+        return step("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"LAND\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_LAND_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 
@@ -4016,6 +4134,32 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData getDocumentOfGivenTypeByIdWithOneFieldAnyDocumentTypeCode(String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Получить документ заданного типа по идентификатору с одним полем \"anyDocumentTypeCode\"", () -> {
+            String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithOneFieldAnyDocumentTypeCode
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ заданного типа по идентификатору с одним полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static void checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAllFieldsEmpty
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документы заданного типа по массиву идентификаторов со всеми пустыми полями" + expectedErrorUserMessage, () -> {
@@ -4029,7 +4173,22 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTwoTypesAnyDocumentTypeCode(String anyDocumentTypeCode, String anyDocumentTypeCodes, int httpStatusCode) {
+    public static ErknmData getDocumentOfGivenTypeByIdWithOneFieldId(String anyDocumentTypeCode, String id,
+                                                                     int httpStatusCode) {
+        return step("Получить документ заданного типа по идентификатору с одним полем \"id\"", () -> {
+            String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static ErknmData getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTwoTypesAnyDocumentTypeCode
+            (String anyDocumentTypeCode, String anyDocumentTypeCodes, int httpStatusCode) {
         return step("Получить документы заданного типа по массиву идентификаторов с двумя типами \"anyDocumentTypeCode\"", () -> {
             String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, anyDocumentTypeCodes);
             String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_REQUEST"));
@@ -4044,7 +4203,21 @@ public class AddressesSteps {
         });
     }
 
-    public static void checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTwoTypesAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
+    public static void checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithOneFieldId(ErknmData
+                                                                                                      errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ заданного типа по идентификатору с одним полем \"id\"" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTwoTypesAnyDocumentTypeCode
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документы заданного типа по массиву идентификаторов с двумя типами \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -4056,7 +4229,22 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAnInvalidRequestBodyFormat(String anyDocumentTypeCode, int httpStatusCode) {
+    public static ErknmData getDocumentOfGivenTypeByIdWithAllFieldsEmpty(String
+                                                                                 anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Получить документ заданного типа по идентификатору со всеми пустыми полями", () -> {
+            String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static ErknmData getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAnInvalidRequestBodyFormat
+            (String anyDocumentTypeCode, int httpStatusCode) {
         return step("Получить документы заданного типа по массиву идентификаторов c неверным форматом тела запроса", () -> {
             String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
             String requestBody = "{}";
@@ -4071,7 +4259,59 @@ public class AddressesSteps {
         });
     }
 
-    public static void checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAnInvalidRequestBodyFormat(ErknmData errorMessage, String expectedErrorUserMessage) {
+    public static void checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithAllFieldsEmpty
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ заданного типа по идентификатору со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static Response getDocumentOfGivenTypeByIdWithTwoTypesAnyDocumentTypeCode
+            (String anyDocumentTypeCode, String anyDocumentTypeCodes, String id,
+             int httpStatusCode) {
+        return step("Получить документ заданного типа по идентификатору с двумя типами \"anyDocumentTypeCode\"", () -> {
+            String url = String.format("%s/%s/%s/%s/", ADDRESSES_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, anyDocumentTypeCodes, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithTwoTypesAnyDocumentTypeCode
+            (Response response) {
+        step("Проверить, что получаем документ заданного типа по идентификатору с двумя типами \"anyDocumentTypeCode\"", () -> {
+                    assertThat(response.statusCode()).isEqualTo(404);
+
+                    // Assert: Проверяем Content-Type
+                    assertThat(response.contentType()).isEqualTo("text/html;charset=utf-8");
+
+                    // Assert: Проверяем тело — содержит стандартную HTML-страницу 404
+                    String responseBody = response.asString();
+                    assertThat(responseBody).contains("<h1>HTTP Status 404 – Not Found</h1>");
+                    assertThat(responseBody).contains("<title>HTTP Status 404 – Not Found</title>");
+                    assertThat(responseBody).contains("</html>");
+
+                    // Assert: Проверяем ключевые заголовки безопасности (опционально, но рекомендуется)
+                    assertThat(response.header("X-Content-Type-Options")).isEqualTo("nosniff");
+                    assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
+                    assertThat(response.header("Cache-Control")).contains("no-cache");
+                    assertThat(response.header("Content-Language")).isEqualTo("en");
+                });
+            }
+
+    public static void checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAnInvalidRequestBodyFormat
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем документы заданного типа по массиву идентификаторов c неверным форматом тела запроса" + expectedErrorUserMessage, () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -4082,7 +4322,9 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
-    public static void verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithTwoTypesOfDocId(Response response) {
+
+    public static void verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithTheSameIdInAddressesWithTwoTypesOfDocId
+            (Response response) {
         step("Проверить, что получаем записи лога документа и виртуальных сущностей с тем же идентификатором в addresses с двумя типами \"docId\"", () -> {
             assertThat(response.statusCode()).isEqualTo(404);
 
@@ -4100,6 +4342,32 @@ public class AddressesSteps {
             assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
             assertThat(response.header("Cache-Control")).contains("no-cache");
             assertThat(response.header("Content-Language")).isEqualTo("en");
+        });
+    }
+    public static ErknmData getDocumentOfGivenTypeByIdFromSpecialCharacters
+            (String anyDocumentTypeCode, String id, int httpStatusCode) {
+        return step("Получить документ заданного типа по идентификатору из спецсимволов", () -> {
+            String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierFromSpecialCharacters
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем документ заданного типа по идентификатору из спецсимволов" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 }
