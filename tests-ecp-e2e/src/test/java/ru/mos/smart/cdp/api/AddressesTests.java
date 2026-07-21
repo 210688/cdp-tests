@@ -2407,7 +2407,7 @@ public class AddressesTests {
     @AllureId("34574")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Получить постранично документы заданного типа с одним полем \"anyDocumentTypeCode\"")
     @Description("Проверить, что получаем постранично документы заданного типа с одним полем \"anyDocumentTypeCode\"")
@@ -2421,7 +2421,7 @@ public class AddressesTests {
     @AllureId("34575")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Получить постранично документы заданного типа с одним полем \"pageNum\"")
     @Description("Проверить, что получаем постранично документы заданного типа с одним полем \"pageNum\"")
@@ -2435,7 +2435,7 @@ public class AddressesTests {
     @AllureId("34576")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Получить постранично документы заданного типа с одним полем \"pageSize\"")
     @Description("Проверить, что получаем постранично документы заданного типа с одним полем \"pageSize\"")
@@ -2449,7 +2449,7 @@ public class AddressesTests {
     @AllureId("34577")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Получить постранично документы заданного типа со всеми пустыми полями")
     @Description("Проверить, что получаем постранично документы заданного типа со всеми пустыми полями")
@@ -2463,7 +2463,7 @@ public class AddressesTests {
     @AllureId("34578")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Получить постранично документы заданного типа с двумя типами \"anyDocumentTypeCode\"")
     @Description("Проверить, что получаем постранично документы заданного типа с двумя типами \"anyDocumentTypeCode\"")
@@ -2477,7 +2477,7 @@ public class AddressesTests {
     @AllureId("34579")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Получить постранично документы заданного типа из спецсимволов")
     @Description("Проверить, что получаем постранично документы заданного типа из спецсимволов")
@@ -2492,7 +2492,7 @@ public class AddressesTests {
     @AllureId("34585")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить постранично документы заданного типа с недостающими правами")
     @Description("Проверить, что получаем постранично документы заданного типа с недостающими правами")
@@ -2507,7 +2507,7 @@ public class AddressesTests {
     @AllureId("34586")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negstive"),
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
     @DisplayName("Получить постранично документы заданного типа с методом post")
     @Description("Проверить, что получаем постранично документы заданного типа с методом post")

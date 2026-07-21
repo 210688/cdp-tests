@@ -873,7 +873,7 @@ public class AddressesSteps {
     public static AddressesLandRoot createDocumentWithTheLandType(int httpStatusCode) {
         return step("Создать документ с типом \"LAND\"", () -> {
             String url = String.format("%s/", ADDRESSES_LAND_CREATE.getUrl());
-            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_LAND_ID_RESPONSE"));
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_LAND_ID_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .post(url)
