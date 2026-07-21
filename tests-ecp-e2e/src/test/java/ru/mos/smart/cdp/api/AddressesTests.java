@@ -2224,6 +2224,20 @@ public class AddressesTests {
                 ("ADDRESS", "NULL", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheDocumentDataOfTheSpecifiedTypeIsUpdatedViaJsonPutPartialInAddressesWithOneEmptyFieldId(errorMessage, UPDATEDOCUMENT_DATA_RESOURCE_ADDRESS_NOT_FOUND.content);
     }
+
+    @Test
+    @AllureId("34729")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ land с одним пустым полем \"id\"")
+    @Description("Проверить, что получаем документ land с одним пустым полем \"id\"")
+    void getLandDocumentWithOneEmptyIdField() {
+        Response errorMessage = AddressesSteps.getLandDocumentWithOneEmptyIdField
+                ("", SC_NOT_FOUND);
+        verifyThatWeReceiveLandDocumentWithOneEmptyIdField(errorMessage);
+    }
 }
 
 
