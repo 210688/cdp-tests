@@ -2323,6 +2323,36 @@ public class AddressesTests {
                 (getDocumentValue("ADDRESSES_LAND_ID"), getDocumentValue("ADDRESSES_LAND_ID"), SC_NOT_FOUND);
         makeSureWeDeleteTheLandDocumentWithTwoId(errorMessage);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2772")
+    @AllureId("34736")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Удалить документ land из спецсимволов")
+    @Description("Проверить, что удаляем документ land из спецсимволов")
+    void deleteLandDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.deleteLandDocumentFromSpecialCharacters
+                ("!", SC_NOT_FOUND);
+        AddressesSteps.makeSureWeDeleteTheLandDocumentFromSpecialCharacters(errorMessage, DELETE_DOCUMENT_LAND.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2773")
+    @AllureId("34737")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Удалить документ land с недостающими правами")
+    @Description("Проверить, что удаляем документ land с недостающими правами")
+    void deleteLandDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.deleteLandDocumentWithMissingRights
+                (getDocumentValue("ADDRESSES_LAND_ID"), SC_FORBIDDEN);
+        AddressesSteps.makeSureWeDeleteTheLandDocumentWithMissingRights(errorMessage, DELETE_DOCUMENT_LAND.content);
+    }
 }
 
 
