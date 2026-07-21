@@ -20,10 +20,11 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import utils.FileDownloadManagerr;
+import utils.download.FileDownloadManager;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 
 import static api.steps.cdp.fileStore.CheckFilesAttributes.checkAttributesFileInFolder;
@@ -254,11 +255,19 @@ public class FileStoreTest {
     @DisplayName("Получить ссылку на скачивание файла если файл присутствует в папке")
     @Description("Проверить, что файл доступен и скачивается")
     void getLinkToDownloadFileIfFilePresentFolder() {
-        FileFolderData fileFolderDataInfoData = setFileIdRequestData(getIdValue("FILES_ID_INFO"), SYSTEM_CODE);
-        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, FILE_NAME);
+        final Path downloadPath = Path.of(TEMP_PATH);
 
-        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
+        FileFolderData fileFolderDataInfoData =
+                setFileIdRequestData(getIdValue("FILES_ID_INFO"), SYSTEM_CODE);
+
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(downloadPath, FILE_NAME);
+
+        Response response =
+                getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+
+        fileDownloadManager.downloadAndValidate(response);
+
         clearTempDirectory(TEMP_PATH);
     }
 
@@ -647,10 +656,21 @@ public class FileStoreTest {
     @DisplayName("Получить все ЭП файла в одном контейнере")
     @Description("Проверить, что в ответе получаем все ЭП файла в одном контейнере")
     void getAllEpOfFileInOneContainer() {
-        final String FILE_NAME = "9F80BE82BEBABEBBD1D1D0D0D1D0D0D0D0D0D1D0D0D0D02082B58182B880BEB2B0BDB8.pdf.sig";
-        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, FILE_NAME);
-        Response response = FileStoreSteps.getAllEpOfFileInOneContainer(getDocumentValue("FILESTORE_V2_SIGN_ALL_ID"), "AUTOTEST", SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
+        final String fileName =
+                "9F80BE82BEBABEBBD1D1D0D0D1D0D0D0D0D0D1D0D0D0D02082B58182B880BEB2B0BDB8.pdf.sig";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(downloadPath, fileName);
+
+        Response response = FileStoreSteps.getAllEpOfFileInOneContainer(
+                getDocumentValue("FILESTORE_V2_SIGN_ALL_ID"),
+                "AUTOTEST",
+                SC_OK
+        );
+
+        fileDownloadManager.downloadAndValidate(response, ".sig");
+
         clearTempDirectory(TEMP_PATH);
     }
 
@@ -737,11 +757,21 @@ public class FileStoreTest {
     @Layer("api")
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Получить файл")
-    @Description("Проверить, что в получаем файл")
+    @Description("Проверить, что получаем файл")
     void getFile() {
-        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, FILE_NAME);
-        Response response = FileStoreSteps.getFile(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"), "AUTOTEST", SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
+        final Path downloadPath = Path.of(TEMP_PATH);
+
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(downloadPath, FILE_NAME);
+
+        Response response = FileStoreSteps.getFile(
+                getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
+                "AUTOTEST",
+                SC_OK
+        );
+
+        fileDownloadManager.downloadAndValidate(response);
+
         clearTempDirectory(TEMP_PATH);
     }
 
@@ -751,12 +781,22 @@ public class FileStoreTest {
     @Layer("api")
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Получить ЭП файла")
-    @Description("Проверить, что в получаем ЭП файла")
+    @Description("Проверить, что получаем ЭП файла")
     void getFilesEp() {
-        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, FILE_NAME);
-        Response response = FileStoreSteps.getFilesEp(getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
-                getDocumentValue("FILESTORE_V2_SIGN_ID"), "AUTOTEST", SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
+        final Path downloadPath = Path.of(TEMP_PATH);
+
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(downloadPath, FILE_NAME);
+
+        Response response = FileStoreSteps.getFilesEp(
+                getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
+                getDocumentValue("FILESTORE_V2_SIGN_ID"),
+                "AUTOTEST",
+                SC_OK
+        );
+
+        fileDownloadManager.downloadAndValidate(response, ".sig");
+
         clearTempDirectory(TEMP_PATH);
     }
 
