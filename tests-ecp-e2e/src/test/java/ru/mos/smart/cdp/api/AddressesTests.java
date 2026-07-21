@@ -2281,6 +2281,34 @@ public class AddressesTests {
                 (getDocumentValue("ADDRESSES_LAND_ID"), SC_FORBIDDEN);
         AddressesSteps.verifyThatWeReceiveLandDocumentWithMissingRights(errorMessage, GETTING_DOCUMENT_RESOURCE_NOT_FOUND_ADDRESS.content);
     }
+
+    @Test
+    @AllureId("34733")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ land с методом post")
+    @Description("Проверить, что получаем документ land с методом post")
+    void getLandDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getLandDocumentWithThePostMethod
+                (getDocumentValue("ADDRESSES_LAND_ID"), SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveLandDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34734")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Удалить документ land с одним пустым полем \"id\"")
+    @Description("Проверить, что удаляем документ land с одним пустым полем \"id\"")
+    void deleteLandDocumentWithOneEmptyIdField() {
+        Response errorMessage = AddressesSteps.deleteLandDocumentWithOneEmptyIdField
+                ("", SC_NOT_FOUND);
+        makeSureWeDeleteTheLandDocumentWithOneEmptyIdField(errorMessage);
+    }
 }
 
 
