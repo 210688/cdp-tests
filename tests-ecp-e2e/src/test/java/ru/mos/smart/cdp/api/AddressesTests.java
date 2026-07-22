@@ -2439,6 +2439,21 @@ public class AddressesTests {
                 ("!", SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedFromSpecialCharacters(errorMessage, JSON_PARSE_ERROR_ADDRESS_LAND.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2778")
+    @AllureId("34749")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Обновить данные документа land с недостающими правами")
+    @Description("Проверить, что обновляются данные документа land с недостающими правами")
+    void updateLandDocumentDataWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.updateLandDocumentDataWithMissingRights
+                ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_FORBIDDEN);
+        AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedWithMissingRights(errorMessage, JSON_PARSE_ERROR.content);
+    }
 }
 
 

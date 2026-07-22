@@ -4523,6 +4523,33 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData updateLandDocumentDataWithMissingRights(String id, int httpStatusCode) {
+        return step("Обновить данные документа land с недостающими правами", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheLandDocumentDataIsUpdatedWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа land с недостающими правами", () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getMessage()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
