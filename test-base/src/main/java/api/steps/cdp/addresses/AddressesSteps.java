@@ -4469,6 +4469,33 @@ public class AddressesSteps {
             assertThat(response.header("Content-Language")).isEqualTo("en");
         });
     }
+
+    public static ErknmData updateLandDocumentDataWithTwoId(String id, String ids, int httpStatusCode) {
+        return step("Обновить данные документа land c двумя \"id\"", () -> {
+            String url = String.format("%s/%s,%s/", ADDRESSES_LAND.getUrl(), id, ids);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheLandDocumentDataIsUpdatedWithTwoId(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа land c двумя \"id\"", () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getMessage()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

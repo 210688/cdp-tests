@@ -2411,6 +2411,20 @@ public class AddressesTests {
                 ("", SC_NOT_FOUND);
         verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithAllFieldsEmpty(errorMessage);
     }
+
+    @Test
+    @AllureId("34747")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа land c двумя \"id\"")
+    @Description("Проверить, что обновляются данные документа land c двумя \"id\"")
+    void updateLandDocumentDataWithTwoId() {
+        ErknmData errorMessage = AddressesSteps.updateLandDocumentDataWithTwoId
+                ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedWithTwoId(errorMessage, JSON_PARSE_ERROR_ADDRESS_LAND.content);
+    }
 }
 
 
