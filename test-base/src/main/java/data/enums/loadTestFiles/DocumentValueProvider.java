@@ -430,6 +430,7 @@ public class DocumentValueProvider {
         stageValues.put("MANAGEMENT_LOG_RESPONSE", "filesForTests/management/management_log/stage/response.json");
         stageValues.put("ADDRESSES_LAND_ID", "1b55d6d2-dadb-468a-bb21-3b4791e660be");
         stageValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/stage/response.json");
+        stageValues.put("ADDRESSES_LAND_ID_REQUEST", "filesForTests/addresses/addresses_land_id/stage/response.json");
         stageValues.put("MDM_EDIT_DATA_USER_ENDPOINT", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
         stageValues.put("USER_DN", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
         stageValues.put("BPM_BP_DEFINITIONS_ID", "465758");
@@ -579,6 +580,8 @@ public class DocumentValueProvider {
         stageValues.put("ORGPROFILE_CRUD_CREATE_REQUEST", "filesForTests/orgprofile/orgprofile_crud_create/request.json");
         stageValues.put("ETP_CRUD_SERVICE", "065303");
         stageValues.put("ETP_CRUD_STATUS_CODE", "1040");
+        stageValues.put("ADDRESSES_CRUD_FETCH_LAND_ID", "1ae5968b-3dd3-498a-b239-7fac37a0c3ac");
+        stageValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSES", "filesForTests/addresses/addreses_crud_fetch_address/land_stage/response.json");
         stageValues.put("ACCESS_CRUD_CODE", "done!");
         stageValues.put("ACCESS_CRUD_NAME", "Завершена!");
         stageValues.put("CATALOGS_ODOPM_PUBLISH_REQUEST", "filesForTests/catalogs/catalogs_odopm_puplish/request/request.json");
@@ -627,6 +630,8 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI");
         stageValues.put("ADDRESSES_CRUD_FETCH_ID_LAND_ID", "1ae5968b-3dd3-498a-b239-7fac37a0c3ac");
         stageValues.put("ADDRESSES_CRUD_FETCH_ID_LAND_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/land_response/stage/response.json");
+        stageValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_ID", "027aa3ab-a33d-4bcf-bc75-15a5b6c0ac1b");
+        stageValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSES", "filesForTests/addresses/addreses_crud_fetch_address/stage/response.json");
         stageValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_address/stage/response.json");
         stageValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_land/stage/response.json");
         stageValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST", "filesForTests/addresses/addresses_crud_fetch/request_address/stage/request.json");
@@ -635,6 +640,8 @@ public class DocumentValueProvider {
 
         Map<String, String> preProdValues = new HashMap<>();
         preProdValues.put("ADDRESSES_ID_DOCUMENT", "0616e874-7bb2-4fa8-80f7-fae6f52a99c1");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_ID", "02c57a02-86ac-424b-a839-3004642788e5");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSES", "filesForTests/addresses/addreses_crud_fetch_address/preprod/response.json");
         preProdValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc/preprod/catalogDoc.json");
         preProdValues.put("DICTIONARY_JSON_ID", "e51871b1-8fe4-4f2e-85ec-ac361cbba0db");
         preProdValues.put("ERKNM_ID_DOCUMENT", "0d7bde2c-0262-440e-b415-1b173f7ff1a8");
@@ -1042,6 +1049,7 @@ public class DocumentValueProvider {
         preProdValues.put("MANAGEMENT_LOG_RESPONSE", "filesForTests/management/management_log/preprod/response.json");
         preProdValues.put("ADDRESSES_LAND_ID", "0497ab36-5936-4bc2-99ef-f9b2be51c621");
         preProdValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/preprod/response.json");
+        preProdValues.put("ADDRESSES_LAND_ID_REQUEST", "filesForTests/addresses/addresses_land_id/preprod/response.json");
         preProdValues.put("MDM_EDIT_DATA_USER_ENDPOINT", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
         preProdValues.put("USER_DN", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
         preProdValues.put("BPM_BP_DEFINITIONS_ID", "110039");
@@ -1162,6 +1170,8 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "9b8ab797-7aca-4134-8728-1f68cf18c689");
         preProdValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 201.");
         preProdValues.put("VERSION_DATA", "5.0.15");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_LAND_ID", "0497ab36-5936-4bc2-99ef-f9b2be51c621");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSES", "filesForTests/addresses/addreses_crud_fetch_address/land_preprod/response.json");
         preProdValues.put("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST", "filesForTests/erknm/erknm_crud_create/request/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_RESPONSE", "filesForTests/reporter/reporter_v1_morpher_spell/response/response.json");
@@ -1501,6 +1511,10 @@ public class DocumentValueProvider {
         prodValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/response.json");
         prodValues.put("QUERY_SEARCH_SOLR_RESPONSE", "filesForTests/solr/qvery_search/response.json");
         prodValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_ID", "3aeb81c4-c36d-4bbf-bf05-63f2602bfb87");
+        prodValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSES", "filesForTests/addresses/addreses_crud_fetch_address/land_prod/response.json");
+        prodValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_ID", "1006404021");
+        prodValues.put("ADDRESSES_CRUD_FETCH_LAND_ID", "17480fce-5926-459e-95e5-8a2e1eae0cc6");
+        prodValues.put("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSES", "filesForTests/addresses/addreses_crud_fetch_address/prod/response.json");
         prodValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_RESPONSE", "filesForTests/filestore/v2_files_parent/response/prod/response.json");
         prodValues.put("FILESTORE_V2_SIGN_ALL_ID", "3aeb81c4-c36d-4bbf-bf05-63f2602bfb87");
         prodValues.put("SMEV_REQUESTS_FIND_PAGE_RESPONSE", "filesForTests/smev/smev_requests_find_page/response/prod/response.json");
@@ -1612,6 +1626,7 @@ public class DocumentValueProvider {
         prodValues.put("MANAGEMENT_LOG_RESPONSE", "filesForTests/management/management_log/prod/response.json");
         prodValues.put("ADDRESSES_LAND_ID", "17480fce-5926-459e-95e5-8a2e1eae0cc6");
         prodValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/prod/response.json");
+        prodValues.put("ADDRESSES_LAND_ID_REQUEST", "filesForTests/addresses/addresses_land_id/prod/response.json");
         prodValues.put("MDM_EDIT_DATA_USER_ENDPOINT", "uid=auth_autotest_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
         prodValues.put("USER_DN", "uid=auth_autotest_user,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
         prodValues.put("BPM_BP_DEFINITIONS_ID", "1627616");
