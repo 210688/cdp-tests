@@ -4496,6 +4496,33 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData updateLandDocumentDataFromSpecialCharacters(String id, int httpStatusCode) {
+        return step("Обновить данные документа land из спецсимволов", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatTheLandDocumentDataIsUpdatedFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа land из спецсимволов", () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getMessage()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 

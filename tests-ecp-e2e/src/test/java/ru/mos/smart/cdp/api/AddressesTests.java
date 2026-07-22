@@ -2425,6 +2425,20 @@ public class AddressesTests {
                 ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedWithTwoId(errorMessage, JSON_PARSE_ERROR_ADDRESS_LAND.content);
     }
+
+    @Test
+    @AllureId("34748")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа land из спецсимволов")
+    @Description("Проверить, что обновляются данные документа land из спецсимволов")
+    void updateLandDocumentDataFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.updateLandDocumentDataFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedFromSpecialCharacters(errorMessage, JSON_PARSE_ERROR_ADDRESS_LAND.content);
+    }
 }
 
 
