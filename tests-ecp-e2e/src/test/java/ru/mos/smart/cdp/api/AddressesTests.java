@@ -2358,7 +2358,7 @@ public class AddressesTests {
             @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить документ заданного типа по идентификатору с недостающими правами")
     @Description("Проверить, что получаем документ заданного типа по идентификатору с недостающими правами")
-    void getDocumentOfGivenTypeByIdWithMissingRights() {
+            void getDocumentOfGivenTypeByIdWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdWithMissingRights
                 ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_FORBIDDEN);
         AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithMissingRights(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_RECEIVING.content);
@@ -2372,7 +2372,7 @@ public class AddressesTests {
             @Tag("platform")})
     @DisplayName("Получить документ заданного типа по идентификатору с методом post")
     @Description("Проверить, что получаем документ заданного типа по идентификатору с методом post")
-    void getDocumentOfGivenTypeByIdWithThePostMethod() {
+            void getDocumentOfGivenTypeByIdWithThePostMethod() {
         ErknmData errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdWithThePostMethod
                 ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
@@ -2405,7 +2405,7 @@ public class AddressesTests {
     void getDocumentOfGivenTypeByIdWithTheTypeLand() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ID_LAND_RESPONSE"));
         Response response = AddressesSteps.getDocumentOfGivenTypeByIdWithTheTypeLand("LAND",
-                "0497ab36-5936-4bc2-99ef-f9b2be51c621", SC_OK);
+                getDocumentValue("ADDRESSES_CRUD_FETCH_ID_LAND_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ заданного типа по идентификатору с типом \"LAND\"",
                 expectedResponse, response);
     }
@@ -2495,8 +2495,8 @@ public class AddressesTests {
     }
 
     @Test
+    @AllureId("34540")
     @Defect("https://itpm.mos.ru/browse/CDP-2758")
-    @AllureId("34585")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
