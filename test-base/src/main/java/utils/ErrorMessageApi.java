@@ -92,6 +92,7 @@ public enum ErrorMessageApi {
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     INVALID_DOCUMENT_ADDRESS("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
+    TYPE_LAND_ADDRESS("error on AbstractDocumentService.fetchDocument(id: 1b55d6d2-dadb-468a-bb21-3b4791e660be, type: LAND)"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_NOT_FOUND_BUILDING("Получение документа: ресурс не найден, " +

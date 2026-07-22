@@ -2454,6 +2454,20 @@ public class AddressesTests {
                 ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_FORBIDDEN);
         AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedWithMissingRights(errorMessage, JSON_PARSE_ERROR.content);
     }
+
+    @Test
+    @AllureId("34750")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа land с методом get")
+    @Description("Проверить, что обновляются данные документа land с методом get")
+    void updateLandDocumentDataWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.updateLandDocumentDataWithTheGetMethod
+                ("1b55d6d2-dadb-468a-bb21-3b4791e660be", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedWithTheGetMethod(errorMessage, TYPE_LAND_ADDRESS.content);
+    }
 }
 
 
