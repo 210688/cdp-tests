@@ -2397,6 +2397,20 @@ public class AddressesTests {
                 ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_BAD_REQUEST);
         AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedWithOneEmptyJsonPatchField(errorMessage, JSON_PARSE_ERROR.content);
     }
+
+    @Test
+    @AllureId("34746")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа land со всеми пустыми полями")
+    @Description("Проверить, что обновляются данные документа land со всеми пустыми полями")
+    void updateLandDocumentDataWithAllFieldsEmpty() {
+        Response errorMessage = AddressesSteps.updateLandDocumentDataWithAllFieldsEmpty
+                ("", SC_NOT_FOUND);
+        verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithAllFieldsEmpty(errorMessage);
+    }
 }
 
 
