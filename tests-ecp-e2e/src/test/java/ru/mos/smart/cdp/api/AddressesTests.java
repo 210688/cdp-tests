@@ -2745,6 +2745,20 @@ public class AddressesTests {
         Response errorMessage = AddressesSteps.processExecutionInformationWithOneEmptyProcessIdField("", SC_NOT_FOUND);
         verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithOneEmptyProcessIdField(errorMessage);
     }
+
+    @Test
+    @AllureId("34777")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса c двумя \"processId\"")
+    @Description("Проверить, что получаем информацию о выполнении процесса c двумя \"processId\"")
+    void processExecutionInformationWithTwoProcessId() {
+        ErknmData errorMessage = AddressesSteps.processExecutionInformationWithTwoProcessId("1", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithTwoProcessId(errorMessage, PROCESS_NOT_FOUND.content);
+
+    }
 }
 
 

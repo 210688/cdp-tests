@@ -86,6 +86,7 @@ public enum ErrorMessageApi {
     JSON_PARSE_ERROR_LAND_CHARACTERS_ADDRESS("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Unexpected character ('!' (code 33)): was expecting double-quote to start field name; nested exception is com.fasterxml.jackson.core.JsonParseException: Unexpected character ('!' (code 33)): was expecting double-quote to start field name\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 3]"),
     ERROR_CREATE_TYPE_LAND("error on AbstractDocumentService.fetchDocument(id: create, type: LAND)"),
+    PROCESS_NOT_FOUND("java.lang.IllegalArgumentException: Process 1,1 not found"),
     JSON_PARSE_ERROR_REQUEST_ADDRESS("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize instance of `com.fasterxml.jackson.databind.node.ObjectNode` out of START_ARRAY token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of `com.fasterxml.jackson.databind.node.ObjectNode` out of START_ARRAY token\n at [Source: (PushbackInputStream); line: 1, column: 1]"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
