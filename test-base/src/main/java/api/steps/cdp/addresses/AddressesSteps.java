@@ -4810,6 +4810,33 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData createLandDocumentWithOneEmptyDocumentField(int httpStatusCode) {
+        return step("Создать документ land с одним пустым полем \"document\"", () -> {
+            String url = String.format("%s/", ADDRESSES_LAND_CREATE.getUrl());
+            String requestBody = "{}";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatLandDocumentIsCreatedWithOneEmptyDocumentField
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ land с одним пустым полем \"document\"" , () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
 
 
