@@ -211,7 +211,7 @@ public class ManagementApiSteps {
         });
     }
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeAccess(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ действительно удалился для заданного типа \"ACCESS\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что документ действительно удалился для заданного типа \"ACCESS\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -314,7 +314,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeUserRegRequest(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ действительно удалился для заданного типа \"USER-REG-REQUEST\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что документ действительно удалился для заданного типа \"USER-REG-REQUEST\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -352,7 +352,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeAreReceivingAccessRightsWithTheAccessType(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем права доступа с типом \"ACCESS\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем права доступа с типом \"ACCESS\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)

@@ -609,7 +609,7 @@ public class FileStoreSteps {
     }
 
     public static void checkErrorMessageFileNotFound(FilestoreData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" + expectedErrorUserMessage, () -> {
+        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" , () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -1225,7 +1225,7 @@ public class FileStoreSteps {
 
     public static void verifyThatTheFolderIsActuallyBeingDeleted(ErknmData errorMessage, String expectedErrorUserMessage,
                                                                  String eventId) {
-        step("Проверить, что действительно удаляется папка" + expectedErrorUserMessage, () -> {
+        step("Проверить, что действительно удаляется папка" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = String.format(expectedErrorUserMessage, eventId).trim();
             assertThat(actualErrorMessage)
@@ -1247,7 +1247,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
         });
     }
     public static void checkThatTheFileDoesNotHaveTheSpecifiedSignature(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что файл не имеет указанной подписи" + expectedErrorUserMessage, () -> {
+        step("Проверить, что файл не имеет указанной подписи" , () -> {
            String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
