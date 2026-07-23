@@ -213,12 +213,13 @@ public class ManagementApiSteps {
         });
     }
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeAccess(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ действительно удалился для заданного типа \"ACCESS\"" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+        step("Проверить, что документ действительно удалился для заданного типа \"ACCESS\"" , () -> {
+String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
     }
@@ -315,12 +316,13 @@ public class ManagementApiSteps {
     }
 
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeUserRegRequest(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ действительно удалился для заданного типа \"USER-REG-REQUEST\"" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+        step("Проверить, что документ действительно удалился для заданного типа \"USER-REG-REQUEST\"" , () -> {
+String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
     }
@@ -352,12 +354,13 @@ public class ManagementApiSteps {
     }
 
     public static void verifyThatWeAreReceivingAccessRightsWithTheAccessType(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем права доступа с типом \"ACCESS\"" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+        step("Проверить, что получаем права доступа с типом \"ACCESS\"" , () -> {
+String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
     }

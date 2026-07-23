@@ -72,10 +72,6 @@ public abstract class BaseSteps {
                 .extract()
                 .response();
 
-        System.out.println("STATUS = " + response.statusCode());
-        System.out.println("CONTENT-TYPE = " + response.contentType());
-        System.out.println("BODY = \n" + response.getBody().asString());
-
         checkStatusCode(response.statusCode(), expectedStatus);
 
         return response.getBody().asString();

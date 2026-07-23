@@ -18,11 +18,12 @@ import models.cdp.reporter.pdf.appendPages.AppendedPdfPageResponse;
 import models.cdp.reporter.word.WordText;
 import org.junit.jupiter.api.*;
 import pages.cdp.RequestReporter;
-import utils.FileDownloadManagerr;
 import utils.MorpherDataUtils;
+import utils.download.FileDownloadManager;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -159,25 +160,52 @@ public class ReporterTests {
     @DisplayName("Превью результата конвертации Html")
     @Description("Проверить, что создаётся файл на превью результата конвертации html")
     void previewResultConverterFromHtml() {
+        final String expectedFileName = "html_converter.pdf";
+        final String expectedText = "Проверка работы конвертации html";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         File file = createTextFileWithContent(
                 TEMP_PATH,
                 "html_converter",
-                "Проверка работы конвертации html",
+                expectedText,
                 "pdf"
         );
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+
+        FilesInfoWrapperResponse filesResponse =
+                uploadFileInFolder(defaultFolder, file);
+
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
+
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "html_converter.pdf");
+
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, expectedFileName);
+
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("pdf")
-                .setDstFileName("html_converter.pdf")
-                .setHtml("Проверка работы конвертации html");
-        Response response = converterFromHtmlRequest(converterData, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkPdfPageCount(FILE_NAME, 1);
-        downloadManager.checkPdfFileContent(FILE_NAME, "Проверка работы конвертации html");
+                .setDstFileName(expectedFileName)
+                .setHtml(expectedText);
+
+        Response response =
+                converterFromHtmlRequest(converterData, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".pdf");
+
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
+
+        downloadManager.checkPdfPageCount(
+                downloadedFileName,
+                1
+        );
+
+        downloadManager.checkPdfFileContent(
+                downloadedFileName,
+                expectedText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
@@ -190,19 +218,30 @@ public class ReporterTests {
     @DisplayName("Конвертация Html с сохранением результатов")
     @Description("Проверить, что создаётся конвертация Html с сохранением результатов")
     void checkCreationHtmlAndSavingResults() {
+        final String expectedFileName = "saveHtmlResult.pdf";
+        final String expectedText = "проверка сохранения результата";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         File file = createTextFileWithContent(
                 TEMP_PATH,
                 "saveHtmlResult",
-                "проверка сохранения результата",
+                expectedText,
                 "pdf"
         );
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+
+        FilesInfoWrapperResponse filesResponse =
+                uploadFileInFolder(defaultFolder, file);
+
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
+
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "saveHtmlResult.pdf");
+
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, expectedFileName);
+
         FilenetDestination filenetDestination = FilenetDestination.builder()
-                .fileName("saveHtmlResult.pdf")
+                .fileName(expectedFileName)
                 .fileType("string")
                 .folderGuid(defaultFolder.getFolderId())
                 .versionSeriesGuid(trimmedFileId)
@@ -210,18 +249,38 @@ public class ReporterTests {
 
         ConverterDataSave converterData = ConverterDataSave.builder()
                 .dstFileFormat("PDF")
-                .html("<b>проверка сохранения результата</b>")
+                .html("<b>" + expectedText + "</b>")
                 .filenetDestination(filenetDestination)
                 .build();
 
-        FileInfoResponse fileInfoResponse = saveResultConverterHtml(converterData, SC_OK);
-        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
-        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+        FileInfoResponse fileInfoResponse =
+                saveResultConverterHtml(converterData, SC_OK);
 
-        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkPdfPageCount(FILE_NAME, 1);
-        downloadManager.checkPdfFileContent("saveHtmlResult.pdf", "проверка сохранения результата");
+        String versionSeriesGuid =
+                fileInfoResponse.getVersionSeriesGuid();
+
+        FileFolderData fileFolderDataInfoData =
+                setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+
+        Response response =
+                getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".pdf");
+
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
+
+        downloadManager.checkPdfPageCount(
+                downloadedFileName,
+                1
+        );
+
+        downloadManager.checkPdfFileContent(
+                downloadedFileName,
+                expectedText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
@@ -234,19 +293,30 @@ public class ReporterTests {
     @DisplayName("Конвертация документа Word (Html, Rtf) с сохранением результатов")
     @Description("Проверить, что происходит конвертация документа Word (Html, Rtf) с сохранением результатов")
     void checkCreationWordAndSavingResults() {
+        final String expectedFileName = "saveWordResult.pdf";
+        final String expectedText = "Проверка конвертации doc";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         File file = createTextFileWithContent(
                 TEMP_PATH,
                 "saveWordResult",
-                "Проверка конвертации doc",
+                expectedText,
                 "pdf"
         );
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+
+        FilesInfoWrapperResponse filesResponse =
+                uploadFileInFolder(defaultFolder, file);
+
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
+
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "saveWordResult.pdf");
+
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, expectedFileName);
+
         FilenetDestination filenetDestination = FilenetDestination.builder()
-                .fileName("saveWordResult.pdf")
+                .fileName(expectedFileName)
                 .fileType("string")
                 .folderGuid(defaultFolder.getFolderId())
                 .build();
@@ -257,13 +327,34 @@ public class ReporterTests {
                 .srcVersionSeriesGuid(trimmedFileId)
                 .build();
 
-        FileInfoResponse fileInfoResponse = saveResultConverterWord(converterData, SC_OK);
-        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
-        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
-        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkPdfPageCount("saveWordResult.pdf", 1);
-        downloadManager.checkPdfFileContent("saveWordResult.pdf", "Проверка конвертации doc");
+        FileInfoResponse fileInfoResponse =
+                saveResultConverterWord(converterData, SC_OK);
+
+        String versionSeriesGuid =
+                fileInfoResponse.getVersionSeriesGuid();
+
+        FileFolderData fileFolderDataInfoData =
+                setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+
+        Response response =
+                getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".pdf");
+
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
+
+        downloadManager.checkPdfPageCount(
+                downloadedFileName,
+                1
+        );
+
+        downloadManager.checkPdfFileContent(
+                downloadedFileName,
+                expectedText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
@@ -275,61 +366,98 @@ public class ReporterTests {
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Добавить номера страниц или надписей на страницы pdf-файла и запись результата в хранилище")
-    @Description("Проверить, что создаётся добавление номеров страниц или надписей на страницы pdf-файла и запись результата в хранилище")
+    @Description("Проверить, что создаётся добавление номеров страниц или надписей на страницы pdf-файла " +
+            "и запись результата в хранилище")
     void checkAddPdfPageNumberOrLabel() {
+        final String expectedFileName = "addPdfPageNumber.pdf";
+        final String expectedText = "стр. 1 из 2";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         File file = createPdfFileWithText(
                 TEMP_PATH,
                 "addPdfPageNumber",
-                "стр. 1 из 2",
+                expectedText,
                 "pdf"
         );
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+
+        FilesInfoWrapperResponse filesResponse =
+                uploadFileInFolder(defaultFolder, file);
+
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
-        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "addPdfPageNumber.pdf");
-        AddPdfPageNumberOrLabel addPdfPageNumberOrLabel = AddPdfPageNumberOrLabel.builder()
-                .filenetDestination(AddPdfPageNumberOrLabel.FilenetDestination.builder()
-                        .fileAttrs(Collections.singletonList(
-                                AddPdfPageNumberOrLabel.FilenetDestination.FileAttr.builder()
-                                        .attrName("string")
-                                        .attrNameRu("string")
-                                        .attrValues(Collections.singletonList("string"))
-                                        .build()
-                        ))
-                        .fileName("addPdfPageNumber.pdf")
-                        .fileType("default")
-                        .folderGuid(defaultFolder.getFolderId())
-                        .versionSeriesGuid(trimmedFileId)
-                        .build()
-                )
-                .fontDefinition(AddPdfPageNumberOrLabel.FontDefinition.builder()
-                        .color("#C0C0C0")
-                        .family("times new roman")
-                        .size(90)
-                        .style("NORMAL")
-                        .build()
-                )
-                .pageNumberOrLabelTemplate("стр. 1 из 2")
-                .position(AddPdfPageNumberOrLabel.Position.builder()
-                        .anchor("LEFT_TOP")
-                        .marginX(20)
-                        .marginY(30)
-                        .build()
-                )
-                .skipFirstPages(0)
-                .skipLastPages(0)
-                .startFrom(0)
-                .versionSeriesGuid(trimmedFileId)
-                .build();
 
-        FileInfoResponse fileInfoResponse = savePdfWithPageNumbersOrLabels(addPdfPageNumberOrLabel, SC_OK);
-        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
-        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
-        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkPdfPageCount("addPdfPageNumber.pdf", 1);
-        downloadManager.checkPdfFileContent("addPdfPageNumber.pdf", "стр. 1 из 2");
+        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
+
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, expectedFileName);
+
+        AddPdfPageNumberOrLabel addPdfPageNumberOrLabel =
+                AddPdfPageNumberOrLabel.builder()
+                        .filenetDestination(
+                                AddPdfPageNumberOrLabel.FilenetDestination.builder()
+                                        .fileAttrs(Collections.singletonList(
+                                                AddPdfPageNumberOrLabel.FilenetDestination.FileAttr.builder()
+                                                        .attrName("string")
+                                                        .attrNameRu("string")
+                                                        .attrValues(Collections.singletonList("string"))
+                                                        .build()
+                                        ))
+                                        .fileName(expectedFileName)
+                                        .fileType("default")
+                                        .folderGuid(defaultFolder.getFolderId())
+                                        .versionSeriesGuid(trimmedFileId)
+                                        .build()
+                        )
+                        .fontDefinition(
+                                AddPdfPageNumberOrLabel.FontDefinition.builder()
+                                        .color("#C0C0C0")
+                                        .family("times new roman")
+                                        .size(90)
+                                        .style("NORMAL")
+                                        .build()
+                        )
+                        .pageNumberOrLabelTemplate(expectedText)
+                        .position(
+                                AddPdfPageNumberOrLabel.Position.builder()
+                                        .anchor("LEFT_TOP")
+                                        .marginX(20)
+                                        .marginY(30)
+                                        .build()
+                        )
+                        .skipFirstPages(0)
+                        .skipLastPages(0)
+                        .startFrom(0)
+                        .versionSeriesGuid(trimmedFileId)
+                        .build();
+
+        FileInfoResponse fileInfoResponse =
+                savePdfWithPageNumbersOrLabels(addPdfPageNumberOrLabel, SC_OK);
+
+        String versionSeriesGuid =
+                fileInfoResponse.getVersionSeriesGuid();
+
+        FileFolderData fileFolderDataInfoData =
+                setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+
+        Response response =
+                getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".pdf");
+
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
+
+        downloadManager.checkPdfPageCount(
+                downloadedFileName,
+                1
+        );
+
+        downloadManager.checkPdfFileContent(
+                downloadedFileName,
+                expectedText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
@@ -343,24 +471,47 @@ public class ReporterTests {
     @DisplayName("Превью результата конвертации текста")
     @Description("Проверить, что создаётся файл для превью результата конвертации текста")
     void previewResultConverterFromText() {
+        final String expectedFileName = "Для текста.docx";
+        final String expectedText = "Проверка работы конвертации текста";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         File file = createTextFileWithContent(
                 TEMP_PATH,
                 "saveWordResult",
                 "Для текста",
                 "docx"
         );
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+
+        FilesInfoWrapperResponse filesResponse =
+                uploadFileInFolder(defaultFolder, file);
+
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
+
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "Для текста.docx");
+
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, expectedFileName);
+
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("docx")
-                .setDstFileName("Для текста.docx")
-                .setText("Проверка работы конвертации текста");
-        Response response = converterFromTextRequest(converterData, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkDocxFileContent("Для текста.docx", "Проверка работы конвертации текста");
+                .setDstFileName(expectedFileName)
+                .setText(expectedText);
+
+        Response response =
+                converterFromTextRequest(converterData, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".docx");
+
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
+
+        downloadManager.checkDocxFileContent(
+                downloadedFileName,
+                expectedText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
@@ -373,25 +524,52 @@ public class ReporterTests {
     @DisplayName("Превью результата конвертации Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл для превью результата конвертации Word (Html, Rtf)")
     void previewResultConverterFromDoc() {
+        final String expectedFileName = "converter.pdf";
+        final String expectedText = "Проверка конвертации doc";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         File file = createTextFileWithContent(
                 TEMP_PATH,
                 "converter",
-                "Проверка конвертации doc",
+                expectedText,
                 "pdf"
         );
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+
+        FilesInfoWrapperResponse filesResponse =
+                uploadFileInFolder(defaultFolder, file);
+
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
+
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "Для теста.pdf");
+
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, expectedFileName);
+
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("pdf")
-                .setDstFileName("converter.pdf")
+                .setDstFileName(expectedFileName)
                 .setSrcVersionSeriesGuid(trimmedFileId);
-        Response response = converterFromWordRequest(converterData, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkPdfPageCount("Для теста.pdf", 1);
-        downloadManager.checkPdfFileContent("Для теста.pdf", "Проверка конвертации doc");
+
+        Response response =
+                converterFromWordRequest(converterData, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".pdf");
+
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
+
+        downloadManager.checkPdfPageCount(
+                downloadedFileName,
+                1
+        );
+
+        downloadManager.checkPdfFileContent(
+                downloadedFileName,
+                expectedText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
@@ -404,40 +582,71 @@ public class ReporterTests {
     @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
     void checkCreateAddPdfPageNumberOrLabelFile() {
+        final String expectedFileName = "addPdfPageNumber.pdf";
+        final String expectedText = "Страница 1 из 2";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         File file = createPdfFileWithText(
                 TEMP_PATH,
                 "addPdfPageNumber",
-                "Страница 1 из 2",
+                expectedText,
                 "pdf"
         );
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+
+        FilesInfoWrapperResponse filesResponse =
+                uploadFileInFolder(defaultFolder, file);
+
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
+
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "addPdfPageNumber.pdf");
+
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, expectedFileName);
+
         PdfPageResponse pdfPageResponse = PdfPageResponse.builder()
-                .fontDefinition(FontDefinition.builder()
-                        .color("#3713e8")
-                        .family("arial")
-                        .size(1)
-                        .style("NORMAL")
-                        .build())
+                .fontDefinition(
+                        FontDefinition.builder()
+                                .color("#3713e8")
+                                .family("arial")
+                                .size(1)
+                                .style("NORMAL")
+                                .build()
+                )
                 .pageNumberOrLabelTemplate("Страница")
-                .position(Position.builder()
-                        .anchor("LEFT_TOP")
-                        .marginX(5)
-                        .marginY(2)
-                        .build())
-                .resFileName("addPdfPageNumber.pdf")
+                .position(
+                        Position.builder()
+                                .anchor("LEFT_TOP")
+                                .marginX(5)
+                                .marginY(2)
+                                .build()
+                )
+                .resFileName(expectedFileName)
                 .skipFirstPages(0)
                 .skipLastPages(0)
                 .startFrom(0)
                 .versionSeriesGuid(trimmedFileId)
                 .build();
-        Response response = previewResultAddPage(pdfPageResponse, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkPdfPageCount("addPdfPageNumber.pdf", 1);
-        downloadManager.checkPdfFileContent("addPdfPageNumber.pdf", "Страница 1 из 2");
+
+        Response response =
+                previewResultAddPage(pdfPageResponse, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".pdf");
+
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
+
+        downloadManager.checkPdfPageCount(
+                downloadedFileName,
+                1
+        );
+
+        downloadManager.checkPdfFileContent(
+                downloadedFileName,
+                expectedText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
@@ -450,9 +659,14 @@ public class ReporterTests {
     @DisplayName("Превью результата добавления страниц в pdf-файл")
     @Description("Проверить, что создаётся файл превью результата добавления страниц в pdf-файл")
     void checkResultAddPdfPageToFile() {
+        final String expectedFileName = "combined.pdf";
+        final String basePdfText = "Текст для проверки добавления страницы";
+        final String appendedPdfText = "Текст для добавления";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         Map<String, String> filesToContent = Map.of(
-                "basePdfFile", "Текст для проверки добавления страницы",
-                "appendPdfFile", "Текст для добавления"
+                "basePdfFile", basePdfText,
+                "appendPdfFile", appendedPdfText
         );
 
         Map<String, String> fileIds = createAndUploadPdfs(filesToContent);
@@ -461,23 +675,44 @@ public class ReporterTests {
         String appendPdfId = fileIds.get("appendPdfFile");
 
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", basePdfId);
-        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", appendPdfId);
 
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "combined.pdf");
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, expectedFileName);
 
         AppendedPdfPageResponse appendRequest = AppendedPdfPageResponse.builder()
                 .appendedVersionSeriesGuid(basePdfId)
                 .fromAppendedPdfPageNum(1)
-                .resFileName(basePdfId)
+                .resFileName(expectedFileName)
                 .toAppendedPdfPageNum(1)
                 .versionSeriesGuid(appendPdfId)
                 .build();
-        Response response = previewAppendedPdfPage(appendRequest, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        String fileName = "combined.pdf";
-        downloadManager.checkPdfPageCount(fileName, 2);
-        downloadManager.checkPdfFileContentOnPage(fileName, 1, "Текст для добавления");
-        downloadManager.checkPdfFileContentOnPage(fileName, 2, "Текст для проверки добавления страницы");
+
+        Response response =
+                previewAppendedPdfPage(appendRequest, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".pdf");
+
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
+
+        downloadManager.checkPdfPageCount(
+                downloadedFileName,
+                2
+        );
+
+        downloadManager.checkPdfFileContentOnPage(
+                downloadedFileName,
+                1,
+                appendedPdfText
+        );
+
+        downloadManager.checkPdfFileContentOnPage(
+                downloadedFileName,
+                2,
+                basePdfText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(basePdfId);
         removeFileFromFolder(appendPdfId);
@@ -491,29 +726,50 @@ public class ReporterTests {
     @DisplayName("Превью результата вставки Html в документ Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл превью результата добавления вставки Html в документ Word (Html, Rtf)")
     void checkResultAddHtmlInWordFile() {
-        File file = createTextFileWithContent(
+        final String expectedFileName = "blank_document.docx";
+        final String expectedText = "Проверка добавления записи в документ";
+        final String placeholder = "{pp{html}pp}";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
+        File file = createDocxFileWithContent(
                 TEMP_PATH,
                 "blank_document",
-                "<b>Проверка добавления записи в документ</b>",
-                "docx"
+                placeholder
         );
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+
+        FilesInfoWrapperResponse filesResponse =
+                uploadFileInFolder(defaultFolder, file);
+
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
+
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "blank_document.docx");
+
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, expectedFileName);
+
         WordText insertHtmlText = WordText.builder()
-                .substitution(WordText.Substitution.builder()
-                        .html("<b>Проверка добавления записи в документ</b>")
-                        .placeholder("{pp{html}pp}")
-                        .build())
-                .resFileName("blank_document.docx")
+                .substitution(
+                        WordText.Substitution.builder()
+                                .html("<b>" + expectedText + "</b>")
+                                .placeholder(placeholder)
+                                .build()
+                )
+                .resFileName(expectedFileName)
                 .versionSeriesGuid(trimmedFileId)
                 .build();
 
-        Response response = previewInsertHtmlTextToWord(insertHtmlText, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkDocxFileContent("blank_document.docx", "Проверка добавления записи в документ");
+        Response response =
+                previewInsertHtmlTextToWord(insertHtmlText, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".docx");
+
+        downloadManager.checkDocxFileContent(
+                downloadedFile.getFileName().toString(),
+                expectedText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
@@ -526,48 +782,76 @@ public class ReporterTests {
     @DisplayName("Вставить Html в документ Word (Html, Rtf) и записать результат в хранилище")
     @Description("Проверить, что создаётся файл с добавленной записью и происходит запись результата в хранилище")
     void checkResultAddHtmlToWordFile() {
+        final String sourceFileName = "blank_document.docx";
+        final String downloadedFileName = "document.docx";
+        final String expectedText = "Проверка добавления записи в документ";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         File file = createTextFileWithContent(
                 TEMP_PATH,
                 "blank_document",
-                "<b>Проверка добавления записи в документ</b>",
+                "<b>" + expectedText + "</b>",
                 "docx"
         );
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+
+        FilesInfoWrapperResponse filesResponse =
+                uploadFileInFolder(defaultFolder, file);
+
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
+
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "document.docx");
+
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, downloadedFileName);
+
         Documents documents = Documents.builder()
-                .filenetDestination(Documents.FilenetDestination.builder()
-                        .fileAttrs(Collections.singletonList(
-                                Documents.FilenetDestination.FileAttr.builder()
-                                        .attrName("string")
-                                        .attrNameRu("string")
-                                        .attrValues(Collections.singletonList("string"))
-                                        .build()
-                        ))
-                        .fileName("blank_document.docx")
-                        .fileType("default")
-                        .folderGuid(getIdValue("FOLDER_ID_REPORTER"))
-                        .versionSeriesGuid(trimmedFileId)
-                        .build()
+                .filenetDestination(
+                        Documents.FilenetDestination.builder()
+                                .fileAttrs(Collections.singletonList(
+                                        Documents.FilenetDestination.FileAttr.builder()
+                                                .attrName("string")
+                                                .attrNameRu("string")
+                                                .attrValues(Collections.singletonList("string"))
+                                                .build()
+                                ))
+                                .fileName(sourceFileName)
+                                .fileType("default")
+                                .folderGuid(getIdValue("FOLDER_ID_REPORTER"))
+                                .versionSeriesGuid(trimmedFileId)
+                                .build()
                 )
-                .substitution(Documents.Substitution.builder()
-                        .html("<b>Проверка добавления записи в документ</b>")
-                        .placeholder("{pp{html}pp}")
-                        .build()
+                .substitution(
+                        Documents.Substitution.builder()
+                                .html("<b>" + expectedText + "</b>")
+                                .placeholder("{pp{html}pp}")
+                                .build()
                 )
                 .versionSeriesGuid(trimmedFileId)
                 .build();
 
-        FileInfoResponse fileInfoResponse = saveResultAddingHtmlToWordFile(documents, SC_OK);
-        checkFileName(fileInfoResponse, "blank_document.docx");
-        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
-        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
-        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkDocxFileContent("document.docx",
-                "Проверка добавления записи в документ");
+        FileInfoResponse fileInfoResponse =
+                saveResultAddingHtmlToWordFile(documents, SC_OK);
+
+        checkFileName(fileInfoResponse, sourceFileName);
+
+        String versionSeriesGuid =
+                fileInfoResponse.getVersionSeriesGuid();
+
+        FileFolderData fileFolderDataInfoData =
+                setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+
+        Response response =
+                getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".docx");
+
+        downloadManager.checkDocxFileContent(
+                downloadedFile.getFileName().toString(),
+                expectedText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
@@ -580,9 +864,14 @@ public class ReporterTests {
     @DisplayName("Добавление страниц в pdf-файл и запись результата в хранилище")
     @Description("Проверить, что создаётся добавление страниц в pdf-файл и запись результата в хранилище")
     void checkResultAppendPdfPages() {
+        final String expectedFileName = "appendedPagesToFile.pdf";
+        final String basePdfText = "Текст для проверки добавления страницы";
+        final String appendedPdfText = "Текст для добавления второй страницы";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         Map<String, String> filesToContent = Map.of(
-                "basePdfFile", "Текст для проверки добавления страницы",
-                "appendPdfFile", "Текст для добавления второй страницы"
+                "basePdfFile", basePdfText,
+                "appendPdfFile", appendedPdfText
         );
 
         Map<String, String> fileIds = createAndUploadPdfs(filesToContent);
@@ -591,38 +880,66 @@ public class ReporterTests {
         String appendPdfId = fileIds.get("appendPdfFile");
 
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", basePdfId);
-        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", appendPdfId);
 
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "appendedPagesToFile.pdf");
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, expectedFileName);
 
         Documents appendRequest = Documents.builder()
                 .appendedVersionSeriesGuid(basePdfId)
-                .filenetDestination(Documents.FilenetDestination.builder()
-                        .fileAttrs(Collections.singletonList(
-                                Documents.FilenetDestination.FileAttr.builder()
-                                        .attrName("string")
-                                        .attrNameRu("string")
-                                        .attrValues(Collections.singletonList("string"))
-                                        .build()
-                        ))
-                        .fileName("appendedPagesToFile.pdf")
-                        .fileType("default")
-                        .folderGuid(getIdValue("REPORT_FOLDER_ID"))
-                        .build()
+                .filenetDestination(
+                        Documents.FilenetDestination.builder()
+                                .fileAttrs(Collections.singletonList(
+                                        Documents.FilenetDestination.FileAttr.builder()
+                                                .attrName("string")
+                                                .attrNameRu("string")
+                                                .attrValues(Collections.singletonList("string"))
+                                                .build()
+                                ))
+                                .fileName(expectedFileName)
+                                .fileType("default")
+                                .folderGuid(getIdValue("REPORT_FOLDER_ID"))
+                                .build()
                 )
                 .fromAppendedPdfPageNum(1)
                 .toAppendedPdfPageNum(1)
                 .versionSeriesGuid(appendPdfId)
                 .build();
-        FileInfoResponse fileInfoResponse = saveResultAppendedPdfPage(appendRequest, SC_OK);
-        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
-        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
-        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        String fileName = "appendedPagesToFile.pdf";
-        downloadManager.checkPdfPageCount(fileName, 2);
-        downloadManager.checkPdfFileContentOnPage(fileName, 1, "Текст для добавления второй страницы");
-        downloadManager.checkPdfFileContentOnPage(fileName, 2, "Текст для проверки добавления страницы");
+
+        FileInfoResponse fileInfoResponse =
+                saveResultAppendedPdfPage(appendRequest, SC_OK);
+
+        String versionSeriesGuid =
+                fileInfoResponse.getVersionSeriesGuid();
+
+        FileFolderData fileFolderDataInfoData =
+                setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+
+        Response response =
+                getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".pdf");
+
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
+
+        downloadManager.checkPdfPageCount(
+                downloadedFileName,
+                2
+        );
+
+        downloadManager.checkPdfFileContentOnPage(
+                downloadedFileName,
+                1,
+                appendedPdfText
+        );
+
+        downloadManager.checkPdfFileContentOnPage(
+                downloadedFileName,
+                2,
+                basePdfText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(basePdfId);
         removeFileFromFolder(appendPdfId);
@@ -634,11 +951,16 @@ public class ReporterTests {
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform")})
     @DisplayName("Добавить страницы в pdf-файл и обновить файл в хранилище")
-    @Description("Проверить, что создаётся добавление страниц в pdf-файл и обновить файл хранилища")
+    @Description("Проверить, что создаётся добавление страниц в pdf-файл и обновляется файл в хранилище")
     void checkResultAppendPdfPagesAndUpdateFileInStorages() {
+        final String expectedFileName = "combinedFiles.pdf";
+        final String basePdfText = "Текст для проверки добавления страницы";
+        final String appendedPdfText = "Текст для добавления";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         Map<String, String> filesToContent = Map.of(
-                "basePdfFile", "Текст для проверки добавления страницы",
-                "appendPdfFile", "Текст для добавления"
+                "basePdfFile", basePdfText,
+                "appendPdfFile", appendedPdfText
         );
 
         Map<String, String> fileIds = createAndUploadPdfs(filesToContent);
@@ -647,26 +969,53 @@ public class ReporterTests {
         String appendPdfId = fileIds.get("appendPdfFile");
 
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", basePdfId);
-        overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", appendPdfId);
 
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "combinedFiles.pdf");
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, expectedFileName);
 
-        PdfPageRequest pdfPageResponse = PdfPageRequest.builder()
+        PdfPageRequest pdfPageRequest = PdfPageRequest.builder()
                 .appendedVersionSeriesGuid(basePdfId)
                 .fromAppendedPdfPageNum(1)
-                .resFileName(basePdfId)
+                .resFileName(expectedFileName)
                 .toAppendedPdfPageNum(1)
                 .versionSeriesGuid(appendPdfId)
                 .build();
 
-        FileInfoResponse fileInfoResponse = addPagesToFileUpdateFileToStorage(pdfPageResponse, SC_OK);
-        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
-        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
-        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkPdfPageCount("combinedFiles.pdf", 2);
-        downloadManager.checkPdfFileContentOnPage("combinedFiles.pdf", 1, "Текст для добавления");
-        downloadManager.checkPdfFileContentOnPage("combinedFiles.pdf", 2, "Текст для проверки добавления страницы");
+        FileInfoResponse fileInfoResponse =
+                addPagesToFileUpdateFileToStorage(pdfPageRequest, SC_OK);
+
+        String versionSeriesGuid =
+                fileInfoResponse.getVersionSeriesGuid();
+
+        FileFolderData fileFolderDataInfoData =
+                setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+
+        Response response =
+                getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".pdf");
+
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
+
+        downloadManager.checkPdfPageCount(
+                downloadedFileName,
+                2
+        );
+
+        downloadManager.checkPdfFileContentOnPage(
+                downloadedFileName,
+                1,
+                appendedPdfText
+        );
+
+        downloadManager.checkPdfFileContentOnPage(
+                downloadedFileName,
+                2,
+                basePdfText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(basePdfId);
         removeFileFromFolder(appendPdfId);
@@ -680,21 +1029,30 @@ public class ReporterTests {
     @DisplayName("Конвертация текста с сохранением результатов")
     @Description("Проверить, что происходит конвертация текста с сохранением результатов")
     void checkCreationTextAndSavingResults() {
+        final String expectedFileName = "saveTxtResult.pdf";
+        final String expectedText = "Проверка конвертации текста";
+        final Path downloadPath = Path.of(TEMP_PATH);
+
         File file = createPdfFileWithText(
                 TEMP_PATH,
                 "saveTxtResult",
-                "Проверка конвертации текста",
+                expectedText,
                 "pdf"
         );
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
+
+        FilesInfoWrapperResponse filesResponse =
+                uploadFileInFolder(defaultFolder, file);
 
         String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
+
         overrideIdValue("FILE_ID_FOR_ADD_PDF_PREVIEW", trimmedFileId);
 
-        FileDownloadManagerr downloadManager = new FileDownloadManagerr(TEMP_PATH, "saveTxtResult.pdf");
+        FileDownloadManager downloadManager =
+                new FileDownloadManager(downloadPath, expectedFileName);
+
         FilenetDestination filenetDestination = FilenetDestination.builder()
-                .fileName("saveTxtResult.pdf")
+                .fileName(expectedFileName)
                 .fileType("default")
                 .folderGuid(getIdValue("REPORT_FOLDER_ID"))
                 .versionSeriesGuid(trimmedFileId)
@@ -703,16 +1061,37 @@ public class ReporterTests {
         ConverterDataSave converterData = ConverterDataSave.builder()
                 .dstFileFormat("PDF")
                 .filenetDestination(filenetDestination)
-                .text("Проверка конвертации текста")
+                .text(expectedText)
                 .build();
 
-        FileInfoResponse fileInfoResponse = saveResultConverterText(converterData, SC_OK);
-        String versionSeriesGuid = fileInfoResponse.getVersionSeriesGuid();
-        FileFolderData fileFolderDataInfoData = setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
-        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
-        downloadManager.downloadAndValidateFile(response);
-        downloadManager.checkPdfPageCount("saveTxtResult.pdf", 1);
-        downloadManager.checkPdfFileContent("saveTxtResult.pdf", "Проверка конвертации текста");
+        FileInfoResponse fileInfoResponse =
+                saveResultConverterText(converterData, SC_OK);
+
+        String versionSeriesGuid =
+                fileInfoResponse.getVersionSeriesGuid();
+
+        FileFolderData fileFolderDataInfoData =
+                setFileIdRequestData(versionSeriesGuid, SYSTEM_CODE);
+
+        Response response =
+                getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".pdf");
+
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
+
+        downloadManager.checkPdfPageCount(
+                downloadedFileName,
+                1
+        );
+
+        downloadManager.checkPdfFileContent(
+                downloadedFileName,
+                expectedText
+        );
+
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
