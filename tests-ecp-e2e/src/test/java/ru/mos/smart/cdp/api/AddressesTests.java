@@ -2785,6 +2785,19 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.processExecutionInformationWithMissingRights("1", SC_FORBIDDEN);
         AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithMissingRights(errorMessage, PROCESS_NOT_FOUND_LAND.content);
     }
+
+    @Test
+    @AllureId("34780")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса с методом post")
+    @Description("Проверить, что получаем информацию о выполнении процесса с методом post")
+    void processExecutionInformationWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.processExecutionInformationWithThePostMethod("1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
 }
 
 
