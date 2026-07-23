@@ -4918,6 +4918,34 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData createLandDocumentWithTheGetMethod(int httpStatusCode) {
+        return step("Создать документ land с методом get", () -> {
+            String url = String.format("%s/", ADDRESSES_LAND_CREATE.getUrl());
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_LAND_ID_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatLandDocumentIsCreatedWithTheGetMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что создаётся документ land с методом get" , () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
 }
 
 

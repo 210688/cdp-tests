@@ -2718,6 +2718,19 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.createLandDocumentWithMissingRights(SC_FORBIDDEN);
         AddressesSteps.verifyThatLandDocumentIsCreatedWithMissingRights(errorMessage, JSON_PARSE_ERROR_LAND_CHARACTERS_ADDRESS.content);
     }
+
+    @Test
+    @AllureId("34775")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Создать документ land с методом get")
+    @Description("Проверить, что создаётся документ land с методом get")
+    void createLandDocumentWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatLandDocumentIsCreatedWithTheGetMethod(errorMessage, ERROR_CREATE_TYPE_LAND.content);
+    }
 }
 
 

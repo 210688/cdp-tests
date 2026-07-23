@@ -85,6 +85,7 @@ public enum ErrorMessageApi {
             " at [Source: (PushbackInputStream); line: 1, column: 1]"),
     JSON_PARSE_ERROR_LAND_CHARACTERS_ADDRESS("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Unexpected character ('!' (code 33)): was expecting double-quote to start field name; nested exception is com.fasterxml.jackson.core.JsonParseException: Unexpected character ('!' (code 33)): was expecting double-quote to start field name\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 3]"),
+    ERROR_CREATE_TYPE_LAND("error on AbstractDocumentService.fetchDocument(id: create, type: LAND)"),
     JSON_PARSE_ERROR_REQUEST_ADDRESS("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize instance of `com.fasterxml.jackson.databind.node.ObjectNode` out of START_ARRAY token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of `com.fasterxml.jackson.databind.node.ObjectNode` out of START_ARRAY token\n at [Source: (PushbackInputStream); line: 1, column: 1]"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
@@ -94,7 +95,6 @@ public enum ErrorMessageApi {
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_NOT_FOUND_BUILDING("Получение документа: ресурс не найден, " +
             "Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден."),
-
     ERROR_CALCULATING_SHORT_DOCUMENT_TYPE_CODES("Добавление записи лога виртуальной сущности: внутренняя ошибка сервера, " +
             "Ошибка вычисления краткого кода типа документа"),
     DOCUMENT_NOT_FOUND_MISSING_RIGHTS("Получение документа: ресурс не найден, " +
