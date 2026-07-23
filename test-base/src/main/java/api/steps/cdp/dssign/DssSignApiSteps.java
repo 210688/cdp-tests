@@ -169,7 +169,7 @@ public class DssSignApiSteps {
     }
 
     public static void checkUserMessageError(DssignData errorMessageDssign, String expectedErrorUserMessage) {
-        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" + expectedErrorUserMessage, () -> {
+        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" , () -> {
             List<String> actualErrorMessageList = errorMessageDssign.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -413,7 +413,7 @@ public class DssSignApiSteps {
     }
 
     public static void checkThatTheDocumentHasActuallyBeenDeletedInTheSupplierController(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ действительно удалился в контроллере потсавщиков" + expectedErrorUserMessage, () -> {
+        step("Проверить, что документ действительно удалился в контроллере потсавщиков" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)

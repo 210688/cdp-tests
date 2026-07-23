@@ -28,6 +28,7 @@ dependencies {
 }
 
 tasks.withType(Test).configureEach {
+
     def env = System.getProperty("environment") ?: "preprod" //preprod, prod
 
     systemProperty "environment", env

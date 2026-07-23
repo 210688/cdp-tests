@@ -592,7 +592,7 @@ public class AccessSteps {
     }
 
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeRequest(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ действительно удалился для заданного типа \"REQUEST\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что документ действительно удалился для заданного типа \"REQUEST\"" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -636,7 +636,7 @@ public class AccessSteps {
     }
 
     public static void verifyThatDocumentOfTheSpecifiedTypeIsUpdatedViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -723,7 +723,7 @@ public class AccessSteps {
     }
 
     public static void checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -751,7 +751,7 @@ public class AccessSteps {
     }
 
     public static void checkThatDocumentOfTheSpecifiedTypeIsUpdatedViaPutRequestWithOneEmptyIdField(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"id\"" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -763,7 +763,7 @@ public class AccessSteps {
     }
 
     public static void checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithTwoDocumentTypes(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с двумя типами документа" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -807,7 +807,7 @@ public class AccessSteps {
 
 
     public static void checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnyJsonPatch(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"jsonPatch\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с одним пустым полем \"jsonPatch\"" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -819,7 +819,7 @@ public class AccessSteps {
     }
 
     public static void verifyThatDocumentOfTheSpecifiedTypeRequestWithTwoDocumentTypesIsDeleted(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с двумя типами документа" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -849,7 +849,7 @@ public class AccessSteps {
     }
 
     public static void checkThatTheDocumentDataOfTheGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithAllFieldsEmpty(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляются данные документа заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" со всеми пустыми полями" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -894,7 +894,7 @@ public class AccessSteps {
 
 
     public static void checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOneEmptyFieldAnySpecialCharacter(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с спецсимволом" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с спецсимволом" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -922,7 +922,7 @@ public class AccessSteps {
     }
 
     public static void checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithTwoDocumentTypes(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что создаётся документ документ заданного типа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что создаётся документ документ заданного типа \"REQUEST\" с двумя типами документа" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -966,7 +966,7 @@ public class AccessSteps {
 
     public static void checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithOnAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" на неподдерживаемый документ" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -994,7 +994,7 @@ public class AccessSteps {
     }
 
     public static void verifyThatDocumentOfTheSpecifiedRequestTypeIsDeletedWithAllEmptyFields(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что удаляется документ заданного типа \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" со всеми пустыми полями" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1006,7 +1006,7 @@ public class AccessSteps {
     }
 
     public static void checkThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithOneEmptyJsonField(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"json\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"json\"" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1050,7 +1050,7 @@ public class AccessSteps {
 
     public static void checkThatDocumentOfGivenTypeIsUpdatedViaJsonPatchViaPutRequestWithTheGetMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через JSON Patch (частичное) через PUT \"REQUEST\" с методом GET" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1080,7 +1080,7 @@ public class AccessSteps {
 
     public static void verifyThatDocumentOfTheSpecifiedRequestTypeWithOneEmptyAnyDocumentTypeCodeFieldIsDeleted
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1094,7 +1094,7 @@ public class AccessSteps {
 
     public static void verifyThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithAllFieldsEmpty
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что создаётся документ заданного типа \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\" со всеми пустыми полями" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1154,7 +1154,7 @@ public class AccessSteps {
 
     public static void checkThatDocumentOfTheSpecifiedTypeRequestWithOneEmptyIdFieldIsDeleted
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с одним пустым полем \"id\"" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1182,7 +1182,7 @@ public class AccessSteps {
 
     public static void checkThatTheDocumentBeingDeletedIsOfTheSpecifiedRequestTypeWithSpecialCharacter
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с спецсимволом" + expectedErrorUserMessage, () -> {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с спецсимволом" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1196,7 +1196,7 @@ public class AccessSteps {
 
     public static void checkThatDocumentOfTheSpecifiedTypeRequestWithSpecialCharacterIsBeingCreated
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с спецсимволом" + expectedErrorUserMessage, () -> {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с спецсимволом" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1241,7 +1241,7 @@ public class AccessSteps {
 
     public static void verifyThatDocumentOfTheSpecifiedRequestTypeWithMissingRightsIsBeingDeleted
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с недостающими правами" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1268,7 +1268,7 @@ public class AccessSteps {
 
     public static void verifyThatDocumentOfTheSpecifiedTypeRequestIsBeingDeletedForAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что удаляется документ заданного типа \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" на неподдерживаемый документ" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1312,7 +1312,7 @@ public class AccessSteps {
 
     public static void verifyThatDocumentOfTheSpecifiedRequesTypeIsBeingCreatedWithTheMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с недостающими правами" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1325,7 +1325,7 @@ public class AccessSteps {
 
     public static void checkThatDocumentOfTheSpecifiedTypeRequestIsCreatedWithOneEmptyFieldAnyDocumentTypeCode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1355,7 +1355,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatDocumentOfTheSpecifiedTypeRequestIsBeingCreatedForAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что создаётся документ заданного типа \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\" на неподдерживаемый документ" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1384,7 +1384,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatDocumentOfTheSpecifiedRequestTypeWithTheGetMethodIsDeleted
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
+        step("Проверить, что удаляется документ заданного типа \"REQUEST\" с методом GET" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1396,7 +1396,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatDocumentOfTheSpecifiedRequestTypeIsCreatedWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
+        step("Проверить, что создаётся документ заданного типа \"REQUEST\" с методом GET" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1423,7 +1423,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatDocumentOfGivenTypeIsUpdatedViaPatchRequestWithTwoDocumentTypes(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с двумя типами документа" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1450,7 +1450,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithAllFieldsEmpty(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" со всеми пустыми полями" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1477,7 +1477,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithOneEmptyFieldAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1504,7 +1504,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithOneEmptyFieldId(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"id\"" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1531,7 +1531,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithOneEmptyFieldJsonPatch(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"jsonPatch\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с одним пустым полем \"jsonPatch\"" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1558,7 +1558,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithSpecialCharacter(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с спецсимволом" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с спецсимволом" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1585,7 +1585,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestOnAnUnsupportedDocument(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" на неподдерживаемый документ" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1612,7 +1612,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с методом GET" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1690,7 +1690,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatDocumentOfGivenTypeIsUpdatedViaPutRequestWithTwoDocumentTypes(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с двумя типами документа" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1752,7 +1752,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatDocumentOfTheSpecifiedTypeIsUpdatedViaPutRequestWithAllFieldsEmpty(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" со всеми пустыми полями" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1779,7 +1779,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1806,7 +1806,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldId(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"id\"" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1818,7 +1818,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatTheDocumentOfTheSpecifiedTypeIsUpdatedViaPatchRequestWithTheMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа через PATCH \"REQUEST\" с методом GET" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1863,7 +1863,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithOneEmptyFieldJson
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"json\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"json\"" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1891,7 +1891,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestToAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" на неподдерживаемый документ" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1904,7 +1904,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatDocumentOfGivenTypeFullIsUpdatedViaPutRequestWithSpecialCharacter
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"json\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с одним пустым полем \"json\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1948,7 +1948,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatDocumentOfTheSpecifiedTypeFullIsUpdatedViaPutRequestWithTheGetMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с методом GET" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -1976,7 +1976,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithTwoDocumentTypes
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с двумя типами документа" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2004,7 +2004,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestWithAllFieldsEmpty
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" со всеми пустыми полями" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2017,7 +2017,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatDocumentOfGivenTypeFullIsUpdatedViaPutRequestWithMissingPermissions
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что обновляется документ заданного типа (полное) через PUT \"REQUEST\" с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2030,7 +2030,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveNotificationOfTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем уведомление о результатах рассмотрения заявки на предоставление прав доступа с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем уведомление о результатах рассмотрения заявки на предоставление прав доступа с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2043,7 +2043,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveNotificationAboutTheGrantingOfAccessRightsInAccordanceWithTheRequestWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2056,7 +2056,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveListsOfUsersToGrantAccessRightsWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем списки пользователей для предоставления прав доступа с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем списки пользователей для предоставления прав доступа с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2069,7 +2069,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveListsOfRolesToGrantAccessRightsWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем списки ролей для предоставления прав доступа с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем списки ролей для предоставления прав доступа с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2082,7 +2082,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveDescriptionOfTheRequestDocumentTypeWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем описание типа документа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем описание типа документа \"REQUEST\" с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2094,7 +2094,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
     public static void verifyThatWeAreReceivingAccessRightsForRequestWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем права доступа по заявке с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем права доступа по заявке с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2107,7 +2107,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreReceivingSearchForTheIdentifierOfDocumentsOfTheSpecifiedTypeRequestWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2120,7 +2120,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForDocumentIdentifierOfTheSpecifiedTypeRequestWithOneEmptyFieldQueryNode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"queryNode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"queryNode\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2133,7 +2133,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithMissingPermissions
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2146,7 +2146,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyQueryNodeField
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с одним пустым полем \"queryNode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с одним пустым полем \"queryNode\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2159,7 +2159,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithTheMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2172,7 +2172,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2185,7 +2185,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByTheArrayOfIdentifiersWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2198,7 +2198,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2211,7 +2211,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedRequestTypeWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2224,7 +2224,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityWithTheSameIdentifierWithMissingPermissions
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2237,7 +2237,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithMissingPermissions
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2278,7 +2278,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveLogEntriesOfDocumentVirtualEntityOfCertainTypeRequestWithSpecialCharacter
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с спецсимволом" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с спецсимволом" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2290,7 +2290,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithOneEmptyAnyDocumentTypeCodeField(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2331,7 +2331,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveLogEntriesOfDocumentVirtualEntityOfCertainTypeRequestTypeForAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" на неподдерживаемый документ" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2358,7 +2358,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveLogEntriesOfDocumentVirtualEntityOfCertainTypeRequestTypeWithThePostMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с методом POST" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с методом POST" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2434,7 +2434,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfSpecificRequestTypeWithOneEmptySortField(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"sort\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа \"REQUEST\" с одним пустым полем \"sort\"" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2488,7 +2488,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatWeReceiveLogEntriesForDocumentVirtualEntityWithTheSameIdentifierAndAllFieldsEmpty(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором со всеми пустыми полями" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2549,7 +2549,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatWeReceiveDocumentVirtualEntityLogEntriesWithTheSameIdentifierWithOneEmptySortField(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с одним пустым полем \"sort\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с одним пустым полем \"sort\"" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2614,7 +2614,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeReceiveLogEntriesOfTheDocumentVirtualEntityWithTheSameIdentifierWithThePostMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с методом POST" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем записи лога документа/виртуальной сущности с тем же индетификатором с методом POST" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2652,7 +2652,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithTwoDocumentTypes(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2664,7 +2664,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithOneEmptyLogIdField(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с одним пустым полем \"logId\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с одним пустым полем \"logId\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2705,7 +2705,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" с двумя типами документа" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2718,7 +2718,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentFromSpecialCharacters
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем полную информацию записи лога документа виртуальной сущности из спецсимволов" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем полную информацию записи лога документа виртуальной сущности из спецсимволов" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2745,7 +2745,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithFromSpecialCharacters
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" из спецсимволов" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" из спецсимволов" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2800,7 +2800,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveTheNumberOfDocumentsOfTheSpecifiedTypeRequestForAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" на неподдерживаемый документ" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2840,7 +2840,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeReceiveCompleteLogEntryInformationForVirtualEntityDocumentWithThePostMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с методом POST" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем полную информацию записи лога документа виртуальной сущности с методом POST" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2869,7 +2869,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersContainingSpecialCharacters
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов из спецсимволов" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов из спецсимволов" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2914,7 +2914,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersForAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов на неподдерживаемый документ" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2942,7 +2942,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeUsingAnArrayOfIdentifiersWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с методом GET" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с методом GET" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -2955,7 +2955,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeGetTheNumberOfDocumentsOfTheSpecifiedTypeRequestWithThePostMethod(ErknmData
                                                                                                             errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" с методом POST" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем количество документов заданного типа \"REQUEST\" с методом POST" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3000,7 +3000,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithTwoDocumentTypes
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с двумя типами документа" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3013,7 +3013,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithTwoDocumentTypes
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с двумя типами документа" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3058,7 +3058,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithAllFieldsEmpty
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору со всеми пустыми полями" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3071,7 +3071,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByArrayOfIdentifiersWithAllFieldsEmpty
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов со всеми пустыми полями" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3098,7 +3098,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithOneEmptyFieldAnyDocumentTypeCode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3126,7 +3126,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithOneEmptyFieldId
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с одним пустым полем \"id\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с одним пустым полем \"id\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3156,7 +3156,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByAnArrayOfIdentifiersWithOneEmptyFieldAnyDocumentTypeCode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3185,7 +3185,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentsOfTheSpecifiedRequestTypeByArrayOfIdentifiersWithOneEmptyIdsField
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с одним пустым полем \"ids\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документы  заданного типа \"REQUEST\" по массиву идентификаторов с одним пустым полем \"ids\"" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3212,7 +3212,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithFromSpecialCharacters
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору из спецсимволов" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору из спецсимволов" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3253,7 +3253,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierToAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору на неподдерживаемый документ" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3281,7 +3281,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void checkThatWeReceiveDocumentOfTheSpecifiedRequestTypeByIdentifierWithThePostMethod(ErknmData
                                                                                                                 errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с методом POST" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем документ заданного типа \"REQUEST\" по идентификатору с методом POST" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3308,7 +3308,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithTwoDocumentTypes
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с двумя типами документа" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3335,7 +3335,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithAllFieldsEmpty(ErknmData
                                                                                                                  errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" со всеми пустыми полями" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3362,7 +3362,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldAnyDocumentTypeCode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3389,7 +3389,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageNum(ErknmData
                                                                                                                        errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageNum\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageNum\"" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3416,7 +3416,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithOneEmptyFieldPageSize(ErknmData
                                                                                                                         errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageSize\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с одним пустым полем \"pageSize\"" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3443,7 +3443,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeFromSpecialCharacters
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" из спецсимволов" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" из спецсимволов" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3484,7 +3484,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeToAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" на неподдерживаемый документ" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3511,7 +3511,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceivePageByPageDocumentsOfTheSpecifiedRequestTypeWithThePostMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POS" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POS" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3531,7 +3531,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTwoDocumentTypes
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с двумя типами документа" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3551,7 +3551,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithAllFieldsEmpty
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON со всеми пустыми полями" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3571,7 +3571,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithOneEmptyFieldAnyDocumentTypeCode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3598,7 +3598,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesFromSpecialCharacters
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON из спецсимволов" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON из спецсимволов" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3638,7 +3638,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesToAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON на неподдерживаемый документ" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3670,7 +3670,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfTheSpecifiedRequestTypeByJsonNodesWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с методом GET" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск документов заданного типа \"REQUEST\" по узлам JSON с методом GET" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3690,7 +3690,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTwoDocumentTypes
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с двумя типами документа" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3710,7 +3710,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithAllFieldsEmpty
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" со всеми пустыми полями" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" со всеми пустыми полями" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3730,7 +3730,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithOneEmptyFieldAnyDocumentTypeCode
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3757,7 +3757,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestFromSpecialCharacters
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" из спецсимволов" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" из спецсимволов" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3777,7 +3777,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestToAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" на неподдерживаемый документ" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3796,7 +3796,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeAreGettingSearchForTheDocumentIdentifierOfTheSpecifiedTypeRequestWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с методом GET" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем поиск идентификатора документов заданного типа \"REQUEST\" с методом GET" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3827,7 +3827,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeReceiveRequestDocumentTypeDescriptionWithTwoDocumentTypes(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем описание типа документа \"REQUEST\" с двумя типами документа" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем описание типа документа \"REQUEST\" с двумя типами документа" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3851,7 +3851,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeReceiveRequestDocumentTypeDescriptionWithOneEmptyFieldAnyDocumentTypeCode(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем описание типа документа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем описание типа документа \"REQUEST\" с одним пустым полем \"anyDocumentTypeCode\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3900,7 +3900,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveDescriptionsOfAllDocumentTypesWithThePostMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POS" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем постраничные документы заданного типа \"REQUEST\" с методом POS" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3926,7 +3926,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreReceivingAccessRightsForRequestWithOneEmptyRequestIdField
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем права доступа по заявке с одним пустым полем \"requestId\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем права доступа по заявке с одним пустым полем \"requestId\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3938,7 +3938,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeReceiveRequestDocumentTypeDescriptionFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем описание типа документа \"REQUEST\" из спецсимволов" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем описание типа документа \"REQUEST\" из спецсимволов" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3964,7 +3964,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreReceivingAccessRightsForRequestFromSpecialCharacters
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем права доступа по заявке из спецсимволов" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем права доступа по заявке из спецсимволов" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -3976,7 +3976,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeReceiveRequestDocumentTypeDescriptionWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем описание типа документа \"REQUEST\" с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем описание типа документа \"REQUEST\" с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4039,7 +4039,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeAreReceivingAccessRightsForRequestToAnUnsupportedId
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем права доступа по заявке на неподдерживаемый id" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем права доступа по заявке на неподдерживаемый id" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages());
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4064,7 +4064,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeAreReceivingAccessRightsForRequestWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем права доступа по заявке с методом GET" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем права доступа по заявке с методом GET" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4076,7 +4076,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
     }
 
     public static void verifyThatWeReceiveRequestDocumentTypeDescriptionWithThePostMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем описание типа документа \"REQUEST\" с методом POST" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем описание типа документа \"REQUEST\" с методом POST" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4252,7 +4252,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithOneEmptyDocumentIdField
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с одним пустым полем \"documentId\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с одним пустым полем \"documentId\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4265,7 +4265,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveNotificationAboutTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsWithOneEmptyDocumentIdField
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа с одним пустым полем \"documentId\"" + expectedErrorUserMessage, () -> {
+        step("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа с одним пустым полем \"documentId\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4302,7 +4302,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestFromSpecialCharacters
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой из спецсимволов" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой из спецсимволов" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4315,7 +4315,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveNotificationAboutTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsFromSpecialCharacters
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа из спецсимволов" + expectedErrorUserMessage, () -> {
+        step("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа из спецсимволов" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4376,7 +4376,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestToAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой на неподдерживаемый документ" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4389,7 +4389,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveNotificationAboutTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsToAnUnsupportedDocument
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа на неподдерживаемый документ" + expectedErrorUserMessage, () -> {
+        step("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа на неподдерживаемый документ" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4426,7 +4426,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
 
     public static void verifyThatWeReceiveNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithTheGetMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с методом GET" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с методом GET" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4439,7 +4439,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveNotificationAboutTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsWithTheGetMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем уведомление о результатах рассмотрения заявки на предоставление прав доступа с методом GET" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем уведомление о результатах рассмотрения заявки на предоставление прав доступа с методом GET" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4452,7 +4452,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithThePostMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем списки ролей для предоставления прав доступа с методом POST" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем списки ролей для предоставления прав доступа с методом POST" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4601,7 +4601,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveNotificationAboutGrantingAccessRightsInAccordanceWithTheRequestWithTwoDocuments
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с двумя документами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем уведомление о предоставлении прав доступа в соответствии с заявкой с двумя документами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4614,7 +4614,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveNotificationAboutTheResultsOfTheReviewOfTheApplicationForGrantingAccessRightsWithTwoDocuments
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа с двумя документами" + expectedErrorUserMessage, () -> {
+        step("Отправить уведомление о результатах рассмотрения заявки на предоставление прав доступа с двумя документами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4627,7 +4627,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveListsOfRolesForGrantingAccessRightsWithThePostMethods
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем списки пользователей для предоставления прав доступа с методом POST" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем списки пользователей для предоставления прав доступа с методом POST" , () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -4640,7 +4640,7 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
 
     public static void verifyThatWeReceiveDescriptionsOfAllTypesOfDocumentsWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем описания всех типов документов с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем описания всех типов документов с недостающими правами" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
