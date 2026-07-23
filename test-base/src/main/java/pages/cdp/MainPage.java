@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -233,34 +234,36 @@ public class MainPage {
     @Step("Проверка скачивания новости и её расширения")
     public void checkDownloadNews() {
         step("Проверка наличия новости и скачивание файла", () -> {
-            SelenideElement newsBlock = $(byText("Новость для автотестов"))
-                    .shouldBe(visible, uiTimeout())
-                    .closest("div");
+                $(byText("Новость для автотестов"))
+                        .shouldBe(visible, uiTimeout())
+                        .closest("div");
 
-            // Исправленный поиск кнопки скачивания
-            SelenideElement downloadButton = $$(".cell-file-download")
-                    .get(1)
-                    .shouldBe(visible, uiTimeout());
+                // Ищем кнопку скачивания
+                SelenideElement downloadButton = $$(".cell-file-download")
+                        .get(1)
+                        .shouldBe(visible, uiTimeout());
 
-            // Ждём скачивания
-            Thread.sleep(1000);
+                // Ждём скачивания
+                Thread.sleep(1000);
 
-            final File[] downloadedFile = {downloadButton.download()};
-            if (downloadedFile[0] == null) {
-                throw new RuntimeException("Файл не был скачан");
-            }
+                final File[] downloadedFile = {downloadButton.download()};
+                if (downloadedFile[0] == null) {
+                    throw new RuntimeException("Файл не был скачан");
+                }
 
-            step("Проверка расширения файла", () -> {
-                String filePath = downloadedFile[0].getAbsolutePath();
-                String newFilePath = filePath.replaceAll("\\.download$", ".csv"); // Меняем расширение
+                step("Проверка расширения файла", () -> {
+                    String filePath = downloadedFile[0].getAbsolutePath();
+                    String newFilePath = filePath.replaceAll("\\.download$", ".csv");
 
-                Files.move(
-                        Paths.get(filePath),
-                        Paths.get(newFilePath)
-                );
+                    try {
+                        Files.move(Paths.get(filePath), Paths.get(newFilePath));
+                    } catch (IOException e) {
+                        throw new RuntimeException("Ошибка при переименовании файла: " + e.getMessage(), e);
+                    }
+                });
             });
-        });
-    }
+        }
+
 
     @Step("Проверить, что открылся блок \"Информационные системы\"")
     public MainPage checkThatTheInformationSystemsBlockIsOpen() {
