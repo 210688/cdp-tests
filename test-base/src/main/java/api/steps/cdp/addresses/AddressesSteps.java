@@ -4945,7 +4945,39 @@ public class AddressesSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+    public static Response processExecutionInformationWithOneEmptyProcessIdField(String processId, int httpStatusCode) {
+        return step("Информация о выполнении процесса с одним пустым полем \"processId\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_PROCESS_INFO.getUrl(), processId);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 
+    public static void verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithOneEmptyProcessIdField(Response response) {
+        step("Проверить, что получаем информацию о выполнении процесса с одним пустым полем \"processId\"", () -> {
+            assertThat(response.statusCode()).isEqualTo(404);
+
+            // Assert: Проверяем Content-Type
+            assertThat(response.contentType()).isEqualTo("text/html;charset=utf-8");
+
+            // Assert: Проверяем тело — содержит стандартную HTML-страницу 404
+            String responseBody = response.asString();
+            assertThat(responseBody).contains("<h1>HTTP Status 404 – Not Found</h1>");
+            assertThat(responseBody).contains("<title>HTTP Status 404 – Not Found</title>");
+            assertThat(responseBody).contains("</html>");
+
+            // Assert: Проверяем ключевые заголовки безопасности (опционально, но рекомендуется)
+            assertThat(response.header("X-Content-Type-Options")).isEqualTo("nosniff");
+            assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
+            assertThat(response.header("Cache-Control")).contains("no-cache");
+            assertThat(response.header("Content-Language")).isEqualTo("en");
+        });
+    }
 }
 
 

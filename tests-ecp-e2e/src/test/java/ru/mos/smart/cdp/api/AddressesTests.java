@@ -163,7 +163,8 @@ public class AddressesTests {
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKID"));
         Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAgain("ADDRESS", "645668116", SC_OK);
         checkJsonEquality("Проверить, что обновляются документа заданного типа \"ADDRESS\" для wkid через JSON Patch (частичное) Patch",
-                expectedResponses, responses);    }
+                expectedResponses, responses);
+    }
 
     @Test
     @AllureId("24995")
@@ -2358,7 +2359,7 @@ public class AddressesTests {
             @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить документ заданного типа по идентификатору с недостающими правами")
     @Description("Проверить, что получаем документ заданного типа по идентификатору с недостающими правами")
-            void getDocumentOfGivenTypeByIdWithMissingRights() {
+    void getDocumentOfGivenTypeByIdWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdWithMissingRights
                 ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_FORBIDDEN);
         AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithMissingRights(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_RECEIVING.content);
@@ -2372,7 +2373,7 @@ public class AddressesTests {
             @Tag("platform")})
     @DisplayName("Получить документ заданного типа по идентификатору с методом post")
     @Description("Проверить, что получаем документ заданного типа по идентификатору с методом post")
-            void getDocumentOfGivenTypeByIdWithThePostMethod() {
+    void getDocumentOfGivenTypeByIdWithThePostMethod() {
         ErknmData errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdWithThePostMethod
                 ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
@@ -2606,7 +2607,7 @@ public class AddressesTests {
     @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"")
     void searchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode() {
         ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode
-                ("BUILDING","BUILDING", SC_BAD_REQUEST);
+                ("BUILDING", "BUILDING", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode(errorMessage, SEARCH_FOR_DOCUMENTS_OF_GIVEN_TYPE_BY_NODES_BUILDING.content);
     }
 
@@ -2730,6 +2731,19 @@ public class AddressesTests {
     void createLandDocumentWithTheGetMethod() {
         ErknmData errorMessage = AddressesSteps.createLandDocumentWithTheGetMethod(SC_NOT_FOUND);
         AddressesSteps.verifyThatLandDocumentIsCreatedWithTheGetMethod(errorMessage, ERROR_CREATE_TYPE_LAND.content);
+    }
+
+    @Test
+    @AllureId("34776")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса с одним пустым полем \"processId\"")
+    @Description("Проверить, что получаем информацию о выполнении процесса с одним пустым полем \"processId\"")
+    void processExecutionInformationWithOneEmptyProcessIdField() {
+        Response errorMessage = AddressesSteps.processExecutionInformationWithOneEmptyProcessIdField("", SC_NOT_FOUND);
+        verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithOneEmptyProcessIdField(errorMessage);
     }
 }
 
