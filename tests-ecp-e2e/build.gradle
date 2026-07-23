@@ -27,7 +27,7 @@ dependencies {
 }
 
 tasks.withType(Test).configureEach {
-    def env = System.getProperty("environment") ?: "preprod" //preprod, stage
+    def env = System.getProperty("environment") ?: "stage" //preprod, stage
 
     systemProperty "environment", env
     systemProperties(System.getProperties())

@@ -999,8 +999,8 @@ public class FileStoreTest extends BaseFileStoreCleanup {
     }
 
     @Test
-    void getFilesInFolder() {
-        String folderId = "887c116b-7e20-44b5-a32f-166cf623f8c6";
+    void deleteAllFilesPrefixInFolder() {
+        String folderId = "b7dea9f9-2310-4454-bdc6-9a029518b27a";
         deleteFilesByNamePrefix(folderId, "autotest_");
         printFolderContent(folderId);
     }

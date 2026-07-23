@@ -1315,6 +1315,7 @@ public class FileStoreSteps {
                 .when()
                 .get(SEARCH_FILES.getUrl().replace("{id}", folderId))
                 .then()
+                .log().all()
                 .statusCode(httpStatusCode)
                 .extract()
                 .as(FolderContentResponse.class));
