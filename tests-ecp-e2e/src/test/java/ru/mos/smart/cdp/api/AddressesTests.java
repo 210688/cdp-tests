@@ -2757,7 +2757,19 @@ public class AddressesTests {
     void processExecutionInformationWithTwoProcessId() {
         ErknmData errorMessage = AddressesSteps.processExecutionInformationWithTwoProcessId("1", "1", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithTwoProcessId(errorMessage, PROCESS_NOT_FOUND.content);
+    }
 
+    @Test
+    @AllureId("34778")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса из спецсимволов")
+    @Description("Проверить, что получаем информацию о выполнении процесса из спецсимволов")
+    void processExecutionInformationFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.processExecutionInformationFromSpecialCharacters("!", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessFromSpecialCharacters(errorMessage, PROCESS_NOT_FOUND_LAND.content);
     }
 }
 

@@ -87,6 +87,7 @@ public enum ErrorMessageApi {
             " at [Source: (PushbackInputStream); line: 1, column: 3]"),
     ERROR_CREATE_TYPE_LAND("error on AbstractDocumentService.fetchDocument(id: create, type: LAND)"),
     PROCESS_NOT_FOUND("java.lang.IllegalArgumentException: Process 1,1 not found"),
+    PROCESS_NOT_FOUND_LAND("java.lang.IllegalArgumentException: Process ! not found"),
     JSON_PARSE_ERROR_REQUEST_ADDRESS("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize instance of `com.fasterxml.jackson.databind.node.ObjectNode` out of START_ARRAY token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of `com.fasterxml.jackson.databind.node.ObjectNode` out of START_ARRAY token\n at [Source: (PushbackInputStream); line: 1, column: 1]"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
