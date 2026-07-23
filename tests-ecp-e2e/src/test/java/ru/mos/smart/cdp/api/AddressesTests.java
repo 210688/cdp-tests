@@ -2690,7 +2690,19 @@ public class AddressesTests {
     void createLandDocumentWithAnInvalidRequestBodyFormat() {
         ErknmData errorMessage = AddressesSteps.createLandDocumentWithAnInvalidRequestBodyFormat(SC_BAD_REQUEST);
         AddressesSteps.verifyThatLandDocumentIsCreatedWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_LAND_ADDRESS.content);
+    }
 
+    @Test
+    @AllureId("34773")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Создать документ land из спецсимволов")
+    @Description("Проверить, что создаётся документ land из спецсимволов")
+    void createLandDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentFromSpecialCharacters(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatLandDocumentIsCreatedFromSpecialCharacters(errorMessage, JSON_PARSE_ERROR_LAND_CHARACTERS_ADDRESS.content);
     }
 }
 
