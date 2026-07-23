@@ -2678,6 +2678,20 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.createLandDocumentWithOneEmptyDocumentField(SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatLandDocumentIsCreatedWithOneEmptyDocumentField(errorMessage, TYPE_LAND_NOTES_NULL.content);
     }
+
+    @Test
+    @AllureId("34772")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Создать документ land c неверным форматом тела запроса")
+    @Description("Проверить, что создаётся документ land c неверным форматом тела запроса")
+    void createLandDocumentWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentWithAnInvalidRequestBodyFormat(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatLandDocumentIsCreatedWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_LAND_ADDRESS.content);
+
+    }
 }
 
 
