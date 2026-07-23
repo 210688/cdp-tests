@@ -2704,6 +2704,20 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.createLandDocumentFromSpecialCharacters(SC_BAD_REQUEST);
         AddressesSteps.verifyThatLandDocumentIsCreatedFromSpecialCharacters(errorMessage, JSON_PARSE_ERROR_LAND_CHARACTERS_ADDRESS.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2789")
+    @AllureId("34774")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Создать документ land с недостающими правами")
+    @Description("Проверить, что создаётся документ land с недостающими правами")
+    void createLandDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentWithMissingRights(SC_FORBIDDEN);
+        AddressesSteps.verifyThatLandDocumentIsCreatedWithMissingRights(errorMessage, JSON_PARSE_ERROR_LAND_CHARACTERS_ADDRESS.content);
+    }
 }
 
 
