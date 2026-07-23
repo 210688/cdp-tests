@@ -2771,6 +2771,20 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.processExecutionInformationFromSpecialCharacters("!", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessFromSpecialCharacters(errorMessage, PROCESS_NOT_FOUND_LAND.content);
     }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2790")
+    @AllureId("34779")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Информация о выполнении процесса c недостающими правами")
+    @Description("Проверить, что получаем информацию о выполнении процесса c недостающими правами")
+    void processExecutionInformationWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.processExecutionInformationWithMissingRights("1", SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithMissingRights(errorMessage, PROCESS_NOT_FOUND_LAND.content);
+    }
 }
 
 
