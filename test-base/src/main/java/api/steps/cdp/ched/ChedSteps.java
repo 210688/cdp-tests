@@ -294,7 +294,7 @@ public class ChedSteps {
     }
 
     public static void verifyThatTheDocumentIsDeletedForTheGivenTypeDownload(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ удаляется для заданного типа \"DOWNLOAD\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что документ удаляется для заданного типа \"DOWNLOAD\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)

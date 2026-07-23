@@ -1076,7 +1076,7 @@ public class RnipSteps {
     }
 
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeService(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ действительно удалился для заданного типа \"SERVICE\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что документ действительно удалился для заданного типа \"SERVICE\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)

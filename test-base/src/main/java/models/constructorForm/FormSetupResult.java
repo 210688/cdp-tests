@@ -3,19 +3,20 @@ package models.constructorForm;
 import models.dictionary.DictionaryModel;
 
 public class FormSetupResult {
-    private final int dictionaryId;
-    private final DictionaryModel dictionaryModel;
 
-    public FormSetupResult(int dictionaryId, DictionaryModel dictionaryModel) {
+    private final int dictionaryId;
+    private final DictionaryModel model;
+
+    public FormSetupResult(int dictionaryId, DictionaryModel model) {
         this.dictionaryId = dictionaryId;
-        this.dictionaryModel = dictionaryModel;
+        this.model = model;
     }
 
     public int getDictionaryId() {
         return dictionaryId;
     }
 
-    public DictionaryModel getDictionaryModel() {
-        return dictionaryModel;
+    public DictionaryModel getModel() {
+        return model;
     }
 }

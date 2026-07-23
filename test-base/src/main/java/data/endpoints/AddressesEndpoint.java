@@ -18,6 +18,9 @@ public enum AddressesEndpoint {
     ADDRESS_END_IMPORT("app/sys/addresses/ehd/import/"),
     ADDRESSES_ENDPOINT("app/sys/addresses/"),
     ADDRESSES_DOCUMENT_TYPES("/app/sys/addresses/documentTypes/"),
+    ADDRESSES_LOG_APPEND("app/sys/addresses/log/append/"),
+
+    ADDRESSES_DOCUMENT_TYPES_BUILDING("/app/sys/addresses/documentTypes/BUILDING"),
     ADDRESSES_FIND_BY_GLOBAL_IDS("app/sys/addresses/address/findByGlobalIds"),
     ADDRESSES_BUILDING_FIND_BY_UNOM("app/sys/addresses/building/findByUnoms"),
     ADDRESSES_ADDRESS_FIND_BY_UNOMS("app/sys/addresses/address/findByUnoms"),
@@ -33,6 +36,7 @@ public enum AddressesEndpoint {
     ADDRESSES_ADDRESS("app/sys/addresses/address/"),
     ADDRESSES_LOG("app/sys/addresses/log/"),
     ADDRESSES_CRUD_FETCH_ID("app/sys/addresses/crud/fetch/"),
+
     ADDRESSES_LAND_ID("app/sys/addresses/land/"),
     ADDRESSES_LOG_ROW("app/sys/addresses/log/row/"),
     ADDRESSES_CRUD_COUNT("app/sys/addresses/crud/count/"),
