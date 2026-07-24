@@ -1,5 +1,6 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.fileStore.FileStoreSteps;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -15,10 +16,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.slf4j.Logger;
-import utils.FileDownloadManagerr;
+import utils.download.FileDownloadManager;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 
 import static api.steps.cdp.fileStore.CheckSignFilesAttributes.*;
 import static api.steps.cdp.fileStore.FileStoreSteps.*;
@@ -108,11 +110,11 @@ public class CreateAndCheckSignTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Проверить список ЭП файла")
-    @Description("Проверить, что получаем список ЭП файла")
+    @DisplayName("Проверить ЭП файла")
+    @Description("Проверить, что получаем ЭП файла")
     void checkListSignFile() throws IOException {
-        FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("FILES_ID_SIGN_ALL"), SYSTEM_CODE);
-        String expectedJsonFilePath = readStringFromFile(getDocumentValue("LIST_SIGN_ATTRIBUTES"));
+        FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("ONE_SIGN_IN_FILE"), SYSTEM_CODE);
+        String expectedJsonFilePath = readStringFromFile(getDocumentValue("ONE_SIGN_IN_FILE"));
         Response actualResponse = getListSignFiles(fileSignInfo, SC_OK);
         checkFileSignatureResponse(actualResponse, expectedJsonFilePath);
     }
@@ -133,6 +135,63 @@ public class CreateAndCheckSignTests {
     }
 
     @Test
+    @AllureId("25536")
+    @Owner("Soldatov")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @DisplayName("Получить ссылку на скачивание ЭП файла")
+    @Description("Проверить, что приходит ЭП файла и подпись скачивается")
+    void getLinkToDownloadSignPresentFolder() {
+        final Path downloadPath = Path.of(TEMP_PATH);
+
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(downloadPath, FILE_NAME);
+
+        FileFolderData fileFolderDataInfoData = createFileRequest();
+
+        Response response =
+                getLinkSignDownloading(fileFolderDataInfoData, SC_OK);
+
+        fileDownloadManager.downloadAndValidate(response);
+
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    private FileFolderData createFileRequest() {
+        return new FileFolderData()
+                .setFileId(getIdValue("SIGN_DOWNLOAD"))
+                .setSignId(getIdValue("SIGN_ID_DOWNLOAD"))
+                .setSystemCode(SYSTEM_CODE);
+    }
+
+
+
+    @Test
+    @AllureId("24318")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Скачать ЭП файла")
+    @Description("Проверить, что ЭП файла скачивается")
+    void getFilesEp() {
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
+
+        Response response = FileStoreSteps.getFilesEp(
+                getDocumentValue("ONE_SIGN_IN_FILE"),
+                getDocumentValue("ONE_ID_SIGN_IN_FILE"),
+                SYSTEM_CODE,
+                SC_OK
+        );
+
+        fileDownloadManager.downloadAndValidate(response);
+
+        clearTempDirectory(TEMP_PATH);
+    }
+
+
+
+    @Test
     @AllureId("20299")
     @Owner("Soldatov")
     @Layer("api")
@@ -150,34 +209,9 @@ public class CreateAndCheckSignTests {
         removeFileInFolder(deleteFolderInfo, SC_NO_CONTENT);
     }
 
-    @Test
-    @AllureId("25536")
-    @Owner("Soldatov")
-    @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
-    @DisplayName("Получить ссылку на скачивание ЭП файла")
-    @Description("Проверить, что приходит ЭП файла и подпись скачивается")
-    void getLinkToDownloadSignPresentFolder()  {
-        FileDownloadManagerr fileDownloadManager = new FileDownloadManagerr(TEMP_PATH, FILE_NAME);
-        log.info("Старт скачивания файла с ID: {}, Sign ID: {}",
-                getIdValue("SIGN_DOWNLOAD"),
-                getIdValue("SIGN_ID_DOWNLOAD"));
 
-        FileFolderData fileFolderDataInfoData = createFileRequest();
 
-        Response response = getLinkSignDownloading(fileFolderDataInfoData, SC_OK);
-        fileDownloadManager.downloadAndValidateFile(response);
-        clearTempDirectory(TEMP_PATH);
 
-        log.info("Файл {} успешно скачен и сохранен в папке {}.", FILE_NAME, TEMP_PATH);
-    }
-
-    private FileFolderData createFileRequest() {
-        return new FileFolderData()
-                .setFileId(getIdValue("SIGN_DOWNLOAD"))
-                .setSignId(getIdValue("SIGN_ID_DOWNLOAD"))
-                .setSystemCode(SYSTEM_CODE);
-    }
 
     @Test
     @AllureId("20286")
@@ -214,6 +248,7 @@ public class CreateAndCheckSignTests {
             "GOST3411_2012_256, D4E68846E69BA92B2E611383311012DAE66750DCF4EB51412F11B00BC56A72F3",
             "GOST3411_2012_512, 23572D40B7E77F666A4D993C6E44866431E28F19A74B369846A97A0A9F57781F9E6C74841ECB47386E1B12D8B196D2AB25AB3B0608D50BA14BCD6F2563193EF3"
     })
+    @Test
     @AllureId("20253")
     @Owner("Soldatov")
     @Layer("api")
@@ -227,5 +262,30 @@ public class CreateAndCheckSignTests {
         String actualHashFile = HashHexFile(fileFolderData, 200);
         checkHashFile(actualHashFile, expectedHash);
     }
+
+    @Test
+    @AllureId("20289")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Скачать ЭП файла в одном контейнере")
+    @Description("Проверить, что скачиваются ЭП файла в одном контейнере")
+    void getAllEpOfFileInOneContainer() {
+        final String FILE_NAME = "9F80BE82BEBABEBBD1D1D0D0D1D0D0D0D0D0D1D0D0D0D02082B58182B880BEB2B0BDB8.pdf.sig";
+
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
+
+        Response response = FileStoreSteps.getAllEpOfFileInOneContainer(
+                getDocumentValue("ONE_SIGN_IN_FILE"),
+                "AUTOTEST",
+                SC_OK
+        );
+
+        fileDownloadManager.downloadAndValidate(response);
+
+        clearTempDirectory(TEMP_PATH);
+    }
+
 }
 

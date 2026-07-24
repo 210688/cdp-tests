@@ -8,9 +8,10 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
 import models.cdp.filestore.*;
+import models.cdp.filestore.fileAttrs.DeltaFileAttrs;
 import models.cdp.filestore.fileAttrs.FileAttrsResponse;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
-import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
+import models.cdp.filestore.historyChangeFile.VersionHistoryResponse;
 import models.cdp.zip.ZipRequest;
 import models.cdp.zip.ZipRequest.ZipDestination;
 import org.junit.jupiter.api.DisplayName;
@@ -374,7 +375,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         FilesInfoWrapperResponse uploadResponse = uploadFileInFolder(sourceFolder, file);
         String sourceFullFileId = getFileId(uploadResponse);
 
-        //addFileToDelete(sourceFullFileId);
+        addFileToDelete(sourceFullFileId);
 
         String sourceTrimmedFileId = getTrimmedFileId(sourceFullFileId);
 
@@ -387,7 +388,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         FilesInfoWrapperResponse copyResponse = copyFileInFolder(copyRequest, SC_OK);
         String copyFullFileId = getFileId(copyResponse);
 
-        //addFileToDelete(copyFullFileId);
+        addFileToDelete(copyFullFileId);
 
         checkFileIdChanged(
                 sourceFullFileId,
@@ -526,7 +527,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
         File file = createRandomFileWithExtension(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
-       /* String fullFileId = getFileId(filesResponse);
+        String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         FileFolderData fileFolderData = setFileIdRequestData(trimmedFileId, SYSTEM_CODE);
 
@@ -538,7 +539,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         VersionHistoryResponse historyFile = allVersionHistory(fileFolderData, SC_OK);
         checkHistoryModificationFile(historyFile, "admin");
         clearTempDirectory(TEMP_PATH);
-        removeFileFromFolder(trimmedFileId);*/
+        removeFileFromFolder(trimmedFileId);
     }
 
     @Test
@@ -725,29 +726,6 @@ public class FileStoreTest extends BaseFileStoreCleanup {
                 expectedResponse, response);
     }
 
-    @Test
-    @AllureId("20289")
-    @Owner("Gordienko")
-    @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Получить все ЭП файла в одном контейнере")
-    @Description("Проверить, что в ответе получаем все ЭП файла в одном контейнере")
-    void getAllEpOfFileInOneContainer() {
-        final String FILE_NAME = "9F80BE82BEBABEBBD1D1D0D0D1D0D0D0D0D0D1D0D0D0D02082B58182B880BEB2B0BDB8.pdf.sig";
-
-        FileDownloadManager fileDownloadManager =
-                new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
-
-        Response response = FileStoreSteps.getAllEpOfFileInOneContainer(
-                getDocumentValue("FILESTORE_V2_SIGN_ALL_ID"),
-                "AUTOTEST",
-                SC_OK
-        );
-
-        fileDownloadManager.downloadAndValidate(response);
-
-        clearTempDirectory(TEMP_PATH);
-    }
 
     @Test
     @AllureId("24308")
@@ -831,15 +809,15 @@ public class FileStoreTest extends BaseFileStoreCleanup {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Получить файл")
-    @Description("Проверить, что получаем файл")
+    @DisplayName("Скачать файл")
+    @Description("Проверить, что файл скачивается из хранилища")
     void getFile() {
         FileDownloadManager fileDownloadManager =
                 new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
 
         Response response = FileStoreSteps.getFile(
                 getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
-                "AUTOTEST",
+                SYSTEM_CODE,
                 SC_OK
         );
 
@@ -848,28 +826,6 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         clearTempDirectory(TEMP_PATH);
     }
 
-    @Test
-    @AllureId("24318")
-    @Owner("Gordienko")
-    @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Получить ЭП файла")
-    @Description("Проверить, что получаем ЭП файла")
-    void getFilesEp() {
-        FileDownloadManager fileDownloadManager =
-                new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
-
-        Response response = FileStoreSteps.getFilesEp(
-                getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
-                getDocumentValue("FILESTORE_V2_SIGN_ID"),
-                "AUTOTEST",
-                SC_OK
-        );
-
-        fileDownloadManager.downloadAndValidate(response);
-
-        clearTempDirectory(TEMP_PATH);
-    }
 
     @Test
     @AllureId("24321")
@@ -956,23 +912,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         FileStoreSteps.verifyThatTheFolderIsActuallyBeingDeleted(errorMessage, DELETE_FOLDER_FILESTORE.content, eventId);
     }
 
-    @Test
-    @AllureId("24320")
-    @Owner("Gordienko")
-    @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Создать подпись в filestore")
-    @Description("Проверить, что создаётся подпись в filestore")
-    void createSignatureInTheFilestore() {
-        String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/test.sig";
-        File signature = new File(SIGN_PATH);
-        FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("CREATE_SIGN_FILE"), SYSTEM_CODE);
-        SignAttrResponseItem actualResponse = createSign(fileSignInfo, signature, SC_OK);
-        String eventId = actualResponse.getVersionSeriesId();
-        FileStoreSteps.deleteOneFilesEp(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_OK);
-        ErknmData errorMessage = FileStoreSteps.checkOneFilesEps(eventId, getIdValue("CREATE_SIGN_FILE"), "AUTOTEST", SC_NOT_FOUND);
-        FileStoreSteps.checkThatTheFileDoesNotHaveTheSpecifiedSignature(errorMessage, getDocumentValue("DELETE_SIGN_FILE"));
-    }
+
 
     @Test
     @AllureId("24332")
@@ -999,7 +939,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
     }
 
     @Test
-    void getFilesInFolder() {
+    void deleteAllFilesPrefixInFolder() {
         String folderId = "887c116b-7e20-44b5-a32f-166cf623f8c6";
         deleteFilesByNamePrefix(folderId, "autotest_");
         printFolderContent(folderId);
