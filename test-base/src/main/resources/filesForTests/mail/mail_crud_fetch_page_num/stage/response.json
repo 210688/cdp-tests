@@ -1,11 +1,11 @@
 {
-    "id": "00031c37-96ba-4760-a415-8663997a64cc",
-    "mail": {
-      "documentId": "00031c37-96ba-4760-a415-8663997a64cc",
-      "dateSend": "2025-02-23T01:10:03.978",
-      "mailTo": "mvovk@krlb.ru",
-      "title": "Давно не проводились заседания окружной комиссии ВАО",
-      "systemCode": "OASIRX",
-      "subsystemCode": "OASIRX_HEARINGS"
+        "id": "0001c0f3-7264-484a-90d4-21645d47534c",
+        "mail": {
+            "documentId": "0001c0f3-7264-484a-90d4-21645d47534c",
+            "dateSend": "2021-07-01T01:10:03.1",
+            "mailTo": "dmitrievayv@refactorx.ru",
+            "title": "Давно не проводились заседания окружной комиссии ЮВАО",
+            "systemCode": "OASIRX",
+            "subsystemCode": "OASIRX_HEARINGS"
+        }
     }
-  }
