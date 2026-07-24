@@ -54,7 +54,7 @@ public class DocumentValueProvider {
         stageValues.put("SEARCH_SOLR_ADMIN_LAST_UPDATE_DATA", "filesForTests/search/solr_admin/stage/response.json");
         stageValues.put("BPM_USER_TASKS", "filesForTests/bpm/stage/response.json");
         stageValues.put("LIST_SIGN_ATTRIBUTES", "filesForTests/filestore/listSignFile/listSignFilesStage.json");
-        stageValues.put("SAVE_SIGN", "filesForTests/filestore/saveSign.json");
+        stageValues.put("SAVE_SIGN", "filesForTests/filestore/saveSign/saveSign.json");
         stageValues.put("RNIP_PAYMENT_CONTROLLER", "filesForTests/rnip/payment-controller/stage/response.json");
         stageValues.put("RNIP_PAYMENT_CHARGE_UIN_RESPONSE", "filesForTests/rnip/payment-charge-uin/stage/response.json");
         stageValues.put("RNIP_PAYMENT_CHARGE_UIN", "0355071400000000000200195");
@@ -672,7 +672,7 @@ public class DocumentValueProvider {
         preProdValues.put("SEARCH_SOLR_ADMIN_LAST_UPDATE_DATA", "filesForTests/search/solr_admin/preprod/response.json");
         preProdValues.put("BPM_USER_TASKS", "filesForTests/bpm/preprod/response.json");
         preProdValues.put("LIST_SIGN_ATTRIBUTES", "filesForTests/filestore/listSignFile/listSignFilesPreprod.json");
-        preProdValues.put("SAVE_SIGN", "filesForTests/filestore/saveSign.json");
+        preProdValues.put("SAVE_SIGN", "filesForTests/filestore/saveSign/saveSign.json");
         preProdValues.put("RNIP_PAYMENT_CHARGE_UIN_RESPONSE", "filesForTests/rnip/payment-charge-uin/preprod/response.json");
         preProdValues.put("RNIP_PAYMENT_CHARGE_UIN", "0316240000000000000605543");
         preProdValues.put("RNIP_PAYMENT_CONTROLLER", "filesForTests/rnip/payment-controller/preprod/response.json");
@@ -1272,7 +1272,7 @@ public class DocumentValueProvider {
         prodValues.put("SEARCH_SOLR_ADMIN_LAST_UPDATE_DATA", "filesForTests/search/solr_admin/prod/response.json");
         prodValues.put("BPM_USER_TASKS", "filesForTests/bpm/prod/response.json");
         prodValues.put("LIST_SIGN_ATTRIBUTES", "filesForTests/filestore/listSignFile/listSignFilesProd.json");
-        prodValues.put("SAVE_SIGN", "filesForTests/filestore/saveSign.json");
+        prodValues.put("SAVE_SIGN", "filesForTests/filestore/saveSign/saveSign.json");
         prodValues.put("RNIP_PAYMENT_CONTROLLER", "filesForTests/rnip/payment-controller/prod/response.json");
         prodValues.put("RNIP_PAYMENT_CHARGE_UIN_RESPONSE", "filesForTests/rnip/payment-charge-uin/prod/response.json");
         prodValues.put("RNIP_PAYMENT_CHARGE_UIN", "0316240000000000001020851");

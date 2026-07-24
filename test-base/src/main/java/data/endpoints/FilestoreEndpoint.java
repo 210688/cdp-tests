@@ -13,7 +13,6 @@ public enum FilestoreEndpoint {
     FILESTORE_V1_ZIP_ZIP_SIGNED("filestore/v1/zip/zipSignedFileSplit"),
     FILESTORE_V1_ZIP_ZIP_SIGNED_FILE("filestore/v1/zip/zipSignedFile"),
     FILESTORE_V2_FOLDER_CREATE("filestore/v2/folder/createFolder"),
-
     FILESTORE_V2_SIGN_ADD("filestore/v2/sign/add/"),
     FILESTORE_V2_FOLDER_REMOVE_FOLDER("filestore/v2/folder/removeFolder/"),
     FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC("filestore/v2/zip/zipFolder/async"),

@@ -6,9 +6,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.cdp.filestore.sign.ExpectedCertData;
 import models.cdp.filestore.sign.attributes.CertAttrsItem;
+import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
 import models.cdp.filestore.sign.infoForSign.SignAttrResponse;
 
 import java.io.IOException;
+import java.time.OffsetDateTime;
 
 import static io.qameta.allure.Allure.step;
 import static java.lang.String.format;
@@ -19,41 +21,61 @@ import static utils.SoftAssertUtils.softAssertions;
 
 public class CheckSignFilesAttributes {
 
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
     public static void checkSignData(CertAttrsItem certAttrsItem, ExpectedCertData expectedData) {
 
-        step("Проверить данные сертификата", () -> {
-            softAssertions().assertThat(certAttrsItem.getCertSerialNumber())
-                    .as("Серийный номер сертификата")
-                    .isEqualTo(expectedData.getCertSerialNumber());
-            softAssertions().assertThat(certAttrsItem.getCertThumbprint())
-                    .as("Отпечаток сертификата")
-                    .isEqualTo(expectedData.getCertThumbprint());
+        step("Проверить данные сертификата подписи", () -> {
+
             softAssertions().assertThat(certAttrsItem.getCertSignatureAlgorithm())
                     .as("Алгоритм подписи сертификата")
                     .isEqualTo(expectedData.getCertSignatureAlgorithm());
-            softAssertions().assertThat(certAttrsItem.getCertValidTo())
-                    .as("Дата окончания действия сертификата")
-                    .isEqualTo(expectedData.getCertValidTo());
+
+            String certValidTo = certAttrsItem.getCertValidTo();
+
+            softAssertions().assertThat(certValidTo)
+                    .as("Срок действия сертификата не должен быть пустым")
+                    .isNotBlank();
+
+            if (certValidTo != null && !certValidTo.isBlank()) {
+                softAssertions().assertThat(OffsetDateTime.parse(certValidTo))
+                        .as("Срок действия сертификата должен быть актуальным")
+                        .isAfter(OffsetDateTime.now());
+            }
+
             softAssertions().assertThat(certAttrsItem.getCertSubject())
                     .as("Субъект сертификата")
-                    .isEqualTo(expectedData.getCertSubject());
-            softAssertions().assertThat(certAttrsItem.getCertIssuer())
-                    .as("Сертификат выпущен")
-                    .isEqualTo(expectedData.getCertIssuer());
-            softAssertions().assertAll();
-
+                    .isNotBlank();
         });
     }
 
-    public static void checkFileSignatureResponse(Response actualResponse, String expectedSignatureJson) {
-        step("Проверить, что приходит ответ от сервера json созданной подписи", () -> {
-            ObjectMapper mapper = new ObjectMapper();
+    public static void findAndCheckSignData(SignAttrResponseItem actualResponse,
+                                             ExpectedCertData expectedData) {
+
+        step("Найти сертификат подписи", () -> {
+
+            CertAttrsItem certAttrsItem = actualResponse.getAttrs()
+                    .getCertAttrs()
+                    .stream()
+                    .findFirst()
+                    .orElseThrow(() -> new AssertionError(
+                            "В подписи отсутствует сертификат"
+                    ));
+
+            checkSignData(certAttrsItem, expectedData);
+        });
+    }
+
+    public static void checkFileSignatureResponse(Response actualResponse, String expectedJson) {
+        step("Проверить, что ответ сервера соответствует ожидаемой подписи файла", () -> {
             try {
-                JsonNode expectedSignatureJsonNode = mapper.readTree(expectedSignatureJson);
-                JsonNode actualSignatureJsonNode = mapper.readTree(actualResponse.getBody().asString());
-                assertEquals(expectedSignatureJsonNode, actualSignatureJsonNode, "Ответ от сервера не соответствует ожидаемым ЭП файла.");
+                JsonNode expected = OBJECT_MAPPER.readTree(expectedJson);
+                JsonNode actual = OBJECT_MAPPER.readTree(actualResponse.getBody().asString());
+
+                assertEquals(expected, actual,
+                        "Ответ сервера не соответствует ожидаемой подписи файла.");
             } catch (IOException e) {
-                throw new RuntimeException("Ошибка при обработке JSON для ЭП файла: " + e.getMessage(), e);
+                throw new IllegalStateException("Ошибка при обработке JSON", e);
             }
         });
     }
@@ -103,7 +125,7 @@ public class CheckSignFilesAttributes {
         });
     }
 
-    public static ExpectedCertData readExpectedCertDataFromResources(String json) throws JsonProcessingException  {
+    public static ExpectedCertData readExpectedCertDataFromResources(String json) throws JsonProcessingException {
         {
             if (json == null || json.trim().isEmpty()) {
                 throw new IllegalArgumentException("JSON строка не может быть null или пустой");

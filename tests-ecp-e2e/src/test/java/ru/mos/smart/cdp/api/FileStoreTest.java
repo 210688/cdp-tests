@@ -104,13 +104,8 @@ public class FileStoreTest {
         File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
         String fullFileId = getFileId(filesResponse);
-        System.out.println("Полученный полный ID файла: " + fullFileId);
         String trimmedFileId = getTrimmedFileId(fullFileId);
-        System.out.println("Обрезанный ID файла: " + trimmedFileId);
         FilesInfoWrapperResponse fileAttributes = findFileForParameters(defaultFolder);
-        System.out.println("Ответ findFiles: " + filesResponse);
-        System.out.println("Найденные файлы: " + fileAttributes);
-        System.out.println("Файлы в ответе findFiles: " + fileAttributes.getFiles());
         for (FilesInfoListResponse file1 : fileAttributes.getFiles()) {
             System.out.println("Найденный ID: " + file1.getId() + ", Имя: " + file1.getName() + ", Размер: " + file1.getSize());
         }
