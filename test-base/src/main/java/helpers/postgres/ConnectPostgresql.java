@@ -17,7 +17,7 @@ public class ConnectPostgresql {
     private static final Logger logger = LoggerFactory.getLogger(ConnectPostgresql.class);
 
     public static Connection getConnection() throws SQLException {
-        LoadTestUser userr = new LoadTestUser(30);
+        LoadTestUser userr = new LoadTestUser(77);
 
         logger.info("Подключение к БД URL: " + dbUrl);
         logger.info(userr.getLogin(), userr.getPassword());

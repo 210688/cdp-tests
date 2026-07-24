@@ -17,6 +17,7 @@ ashot = "1.5.4"
 fasterxml = "2.19.2"
 pdfbox = "3.0.7"
 poi-ooxml = "5.5.1"
+postgresql = "42.6.0"
 
 [libraries]
 
@@ -56,3 +57,5 @@ poi-ooxml = { module = "org.apache.poi:poi-ooxml", version.ref = "poi-ooxml" }
 
 # Lombok
 lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+# jdbc
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
