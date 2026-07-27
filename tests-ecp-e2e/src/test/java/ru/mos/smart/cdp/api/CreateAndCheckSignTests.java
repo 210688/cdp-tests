@@ -52,7 +52,7 @@ public class CreateAndCheckSignTests {
     @AllureId("20271")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Сохранить ЭП")
     @Description("Проверить, что сохраняется ЭП")
     void checkSaveSign() throws IOException {
@@ -90,7 +90,7 @@ public class CreateAndCheckSignTests {
     @AllureId("20260")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Создать подпись")
     @Description("Проверить, что создаётся подпись")
     void checkCreateSignFile() throws IOException {
@@ -123,7 +123,7 @@ public class CreateAndCheckSignTests {
     @AllureId("20254")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Удалить все ЭП файла")
     @Description("Проверить, что в ответе отображается описание файла без ЭП")
     void checkFileHasNoSignatures() {
@@ -145,7 +145,7 @@ public class CreateAndCheckSignTests {
     @AllureId("20269")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Проверить список ЭП файла")
     @Description("Проверить, что получаем список ЭП файла")
     void checkListSignFile() throws IOException {
@@ -167,7 +167,7 @@ public class CreateAndCheckSignTests {
     @AllureId("20261")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Проверить все ЭП файла")
     @Description("Проверить, что получаем все ЭП файла")
     void checkAllSignFiles() {
@@ -182,7 +182,7 @@ public class CreateAndCheckSignTests {
     @AllureId("20299")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Сохранить файл с ЭП")
     @Description("Проверить, что происходит создание файла с ЭП у файла присутствует поле подписи")
     void checkCreateFileForSign() {
@@ -200,7 +200,7 @@ public class CreateAndCheckSignTests {
     @AllureId("25536")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Получить ссылку на скачивание ЭП файла")
     @Description("Проверить, что приходит ЭП файла и подпись скачивается")
     void getLinkToDownloadSignPresentFolder() {
@@ -242,7 +242,7 @@ public class CreateAndCheckSignTests {
     @AllureId("20286")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Сформировать технологическую подпись (без сохранения в ХД)")
     @Description("Проверить, что сформировывается технологическая подпись (без сохранения в ХД)")
     void checkCreateTechSignWithoutSaving() {
@@ -255,7 +255,7 @@ public class CreateAndCheckSignTests {
     @AllureId("20251")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Усовершенствовать ЭП")
     @Description("Проверить, что при создании усовершенствуется ЭП")
     void checkEnhanceSign() {
@@ -276,7 +276,7 @@ public class CreateAndCheckSignTests {
     @AllureId("20253")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Получить хэш файла по заданным алгоритмам")
     @Description("Проверить, что получаем заданные хэши файла")
     void getHashHexFile(String algorithm, String expectedHash) {
