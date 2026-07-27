@@ -1178,7 +1178,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_DATA_BUFF_CATALOG_ID", "9b8ab797-7aca-4134-8728-1f68cf18c689");
         preProdValues.put("MAIN_PAGE_ID", "Пользователь не имеет прав Read на объект репозитория с идентификатором 201.");
         preProdValues.put("VERSION_DATA", "5.0.15");
-        preProdValues.put("ADDRESSES_CRUD_FETCH_LAND_ID", "0497ab36-5936-4bc2-99ef-f9b2be51c621");
+        preProdValues.put("ADDRESSES_CRUD_FETCH_LAND_ID", "0834f207-338f-4ec6-9872-811897d34ff1");
         preProdValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSES", "filesForTests/addresses/addreses_crud_fetch_address/land_preprod/response.json");
         preProdValues.put("ERKNM_RINRIF_NADZOR_CRUD_CREATE_REQUEST", "filesForTests/erknm/erknm_crud_create/request/request.json");
         preProdValues.put("REPORTER_V1_MORPHER_SPELL_NUMBER_REQUEST", "filesForTests/reporter/reporter_v1_morpher_spell/request.json");
