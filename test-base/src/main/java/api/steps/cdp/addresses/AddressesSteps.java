@@ -5007,7 +5007,7 @@ public class AddressesSteps {
         });
     }
 
-    public static void verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithMissingRights
+    public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithAnIncorrectRequestBodyFormat
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON c неверным форматом тела запроса" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());

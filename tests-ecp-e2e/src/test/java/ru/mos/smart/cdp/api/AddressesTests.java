@@ -1,6 +1,5 @@
 package ru.mos.smart.cdp.api;
 
-import api.steps.cdp.access.AccessSteps;
 import api.steps.cdp.addresses.AddressesSteps;
 import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Defect;
@@ -2782,7 +2781,7 @@ public class AddressesTests {
     void searchForDocumentIdsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat() {
         ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat
                 ("LAND", SC_BAD_REQUEST);
-        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithMissingRights(errorMessage, JSON_PARSE_ERROR_REQUEST_ADDRESS.content);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithAnIncorrectRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_REQUEST_ADDRESS.content);
     }
 
     @Test
