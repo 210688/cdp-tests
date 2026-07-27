@@ -541,6 +541,10 @@ public class DocumentValueProvider {
         stageValues.put("FILESTORE_V2_SIGN_VERIFY_RESPONSE", "filesForTests/filestore/filestore_v2_sign_verify/stage/response.json");
         stageValues.put("MAIL_CRUD_FIND_ID_PAGE_NUM_RESPONSE", "filesForTests/mail/mail_crud_fetch_page_num/stage/response.json");
         stageValues.put("MAIL_CRUD_FIND_PAGE_NUM_ID", "00031c37-96ba-4760-a415-8663997a64cc");
+        stageValues.put("ADDRESSES_CRUD_FIND_LAND_REQUEST", "filesForTests/addresses/crud_find/land_request/stage/request.json");
+        stageValues.put("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST", "filesForTests/addresses/crud_find/address_request/stage/request.json");
+        stageValues.put("ADDRESSES_CRUD_FIND_LAND_RESPONSE", "filesForTests/addresses/crud_find/land_response/stage/response.json");
+        stageValues.put("ADDRESSES_CRUD_FIND_ADDRESS_RESPONSE", "filesForTests/addresses/crud_find/address_response/stage/response.json");
         stageValues.put("ORGPROFILE_CRUD_FETCH_ID_PAGE_NUM_RESPONSE", "filesForTests/orgprofile/orgprofile_crud_fetch_page_nam/stage/response.json");
         stageValues.put("ORGPROFILE_CRUD_FETCH_PAGE_NUM_ID", "0232df10-4bc3-48c2-91c1-c7e324918664");
         stageValues.put("SMEV_REQUESTS_FIND_REQUEST", "filesForTests/smev/smev_request_find/request.json");
@@ -607,7 +611,7 @@ public class DocumentValueProvider {
         stageValues.put("SMEV_REQUESTS_TYPES_XSD_RESPONSE", "filesForTests/smev/smev_requests_types_xsd/stage/response.json");
         stageValues.put("USER_LIST_FIELD", "filesForTests/access/access_user_list_field/response.json");
         stageValues.put("CATALOGS_NOEMPTY_EHD_ID", "8028b136-e422-4bc8-937f-e11403a1d6f1");
-        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "6cb0a83d-6d93-49de-9a5e-7d4015c9faca");
+        stageValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "645615515");
         stageValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
         stageValues.put("CATALOGS_LOG_DOC", "75a19366-8eef-419b-8114-aeaa48ca8f5f");
         stageValues.put("ETP_CRUD_FIND_SERVICE", "065303");
@@ -861,7 +865,11 @@ public class DocumentValueProvider {
         preProdValues.put("ORGPROFILE_CRUD_FIND_REQUEST", "filesForTests/orgprofile/crud_find/request/preprod/request.json");
         preProdValues.put("ORGPROFILE_CRUD_FIND_RESPONSE", "filesForTests/orgprofile/crud_find/response/preprod/response.json");
         preProdValues.put("ADDRESSES_CRUD_FIND_REQUEST", "filesForTests/addresses/crud_find/request.json");
+        preProdValues.put("ADDRESSES_CRUD_FIND_LAND_REQUEST", "filesForTests/addresses/crud_find/land_request/preprod/request.json");
+        preProdValues.put("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST", "filesForTests/addresses/crud_find/address_request/preprod/request.json");
         preProdValues.put("ADDRESSES_CRUD_FIND_RESPONSE", "filesForTests/addresses/crud_find/response/response.json");
+        preProdValues.put("ADDRESSES_CRUD_FIND_LAND_RESPONSE", "filesForTests/addresses/crud_find/land_response/preprod/response.json");
+        preProdValues.put("ADDRESSES_CRUD_FIND_ADDRESS_RESPONSE", "filesForTests/addresses/crud_find/address_response/preprod/response.json");
         preProdValues.put("USERPROFILE_CRUD_FIND_REQUEST", "filesForTests/userprofile/crud_find/request/preprod/request.json");
         preProdValues.put("USERPROFILE_CRUD_FIND_RESPONSE", "filesForTests/userprofile/crud_find/response/preprod/response.json");
         preProdValues.put("CATALOGS_CRUD_FIND_REQUEST", "filesForTests/catalogs/crud_find/request/preprod/request.json");
@@ -1232,7 +1240,7 @@ public class DocumentValueProvider {
         preProdValues.put("CATALOGS_NOEMPTY_ID", "6e1b6e6b-c9b0-4dd5-9e6d-c317c196226f");
         preProdValues.put("CATALOGS_NOEMPTY_EHD_ID", "b59c13cb-bc57-4df1-8576-3b898a2f12db");
         preProdValues.put("CATALOGS_DICT_ALL_ID", "00111e41-64b7-4c2d-b2b3-33f56d5165cc");
-        preProdValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "82cc25eb-ec04-44c8-8e31-d31aba1b0bae");
+        preProdValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "645608230");
         preProdValues.put("UNIFED_ACCESS_SYSTEM", "Единая Цифровая Платформа SMART Предпрод");
         preProdValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_ID", "100dfc26-5b68-4016-ae1e-4669547c1694");
         preProdValues.put("MDM_API_V1_NSI_NICK_NAME", "name");
@@ -1572,6 +1580,10 @@ public class DocumentValueProvider {
         prodValues.put("MDM_CACHE_NAMES_RESPONSE", "filesForTests/mdm/mdm_cache_names/prod/response.json");
         prodValues.put("CATALOGS_SCHEMA_BY_XSD_RESPONSE", "filesForTests/catalogs/catalogs_schema_by_xsd/prod/response.json");
         prodValues.put("BPM_MY_TASKS_IDS_RESPONSE", "filesForTests/bpm/bpm_my_tasks_ids/prod/response.json");
+        prodValues.put("ADDRESSES_CRUD_FIND_LAND_REQUEST", "filesForTests/addresses/crud_find/land_request/prod/request.json");
+        prodValues.put("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST", "filesForTests/addresses/crud_find/address_request/prod/request.json");
+        prodValues.put("ADDRESSES_CRUD_FIND_LAND_RESPONSE", "filesForTests/addresses/crud_find/land_response/prod/response.json");
+        prodValues.put("ADDRESSES_CRUD_FIND_ADDRESS_RESPONSE", "filesForTests/addresses/crud_find/address_response/prod/response.json");
         prodValues.put("BPM_JAVA_DELEGATE_RESPONSE", "filesForTests/bpm/bpm_java_delegate/response.json");
         prodValues.put("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE", "filesForTests/bpm/bpm_java_delegate_listeners/response.json");
         prodValues.put("MDM_LOG_DOC_ID_DOC_TYPE_SORT_RESPONSE", "filesForTests/mdm/mdm_log/prod/response.json");
@@ -1790,7 +1802,7 @@ public class DocumentValueProvider {
         prodValues.put("CATALOGS_NOEMPTY_ID", "f35f7474-5811-4c33-a5a9-3171d6bddf2f");
         prodValues.put("CATALOGS_NOEMPTY_EHD_ID", "6d929d54-7db1-4da5-815a-12c3673f2e7c");
         prodValues.put("CATALOGS_DICT_ALL_ID", "fef7726d-6b4d-405a-99c3-82656384b3c1");
-        prodValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "82cc25eb-ec04-44c8-8e31-d31aba1b0bae");
+        prodValues.put("CATALOGS_DICT_ENTRIES_DICT_ID", "645612246");
         prodValues.put("ACCESS_DELETE_ID", "c84cc4ce-44c4-432e-a0ae-927a9af2c224");
         prodValues.put("CATALOGS_LOG_DOCS_ID", "755eb74c-1fd9-4b00-b828-27edb6dcf8ca");
         prodValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/prod/response.json");
