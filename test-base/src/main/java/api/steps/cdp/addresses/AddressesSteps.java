@@ -1991,7 +1991,7 @@ public class AddressesSteps {
     public static void verifyThatTheBuildingDocumentIsCreatedWithOneEmptyDocumentField
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что создается документ building с одним пустым полем \"document\"" , () -> {
-            String actualErrorMessage = errorMessage.getMessage().trim();
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
