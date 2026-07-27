@@ -1,12 +1,12 @@
 {
-  "id": "17480fce-5926-459e-95e5-8a2e1eae0cc6",
+  "id": "049eb662-797a-469e-ac91-9924962834e4",
   "land": {
-    "documentId": "17480fce-5926-459e-95e5-8a2e1eae0cc6",
+    "documentId": "049eb662-797a-469e-ac91-9924962834e4",
     "odopm": {
       "odopmDatasetId": "30000",
-      "odopmId": "37945794"
+      "odopmId": "37894330"
     },
-    "utilization": [
+    "entitySpatial": [
       {}
     ]
   }
