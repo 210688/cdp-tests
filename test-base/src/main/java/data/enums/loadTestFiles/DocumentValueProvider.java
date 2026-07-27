@@ -1055,7 +1055,7 @@ public class DocumentValueProvider {
         preProdValues.put("MAIL_CRUD_FIND_ID_RESPONSE", "filesForTests/mail/mail_crud_fetch_id/preprod/response.json");
         preProdValues.put("MANAGEMENT_LOG_ID", "032f9d45-a115-445a-bea4-61ea09de6f90");
         preProdValues.put("MANAGEMENT_LOG_RESPONSE", "filesForTests/management/management_log/preprod/response.json");
-        preProdValues.put("ADDRESSES_LAND_ID", "0497ab36-5936-4bc2-99ef-f9b2be51c621");
+        preProdValues.put("ADDRESSES_LAND_ID", "0834f207-338f-4ec6-9872-811897d34ff1");
         preProdValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/preprod/response.json");
         preProdValues.put("ADDRESSES_LAND_ID_REQUEST", "filesForTests/addresses/addresses_land_id/preprod/response.json");
         preProdValues.put("MDM_EDIT_DATA_USER_ENDPOINT", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
