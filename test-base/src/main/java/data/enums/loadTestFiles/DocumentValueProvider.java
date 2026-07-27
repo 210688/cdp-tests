@@ -428,7 +428,7 @@ public class DocumentValueProvider {
         stageValues.put("MAIL_CRUD_FIND_ID_RESPONSE", "filesForTests/mail/mail_crud_fetch_id/stage/response.json");
         stageValues.put("MANAGEMENT_LOG_ID", "0269eab5-1612-42b4-8945-db15f477ddd3");
         stageValues.put("MANAGEMENT_LOG_RESPONSE", "filesForTests/management/management_log/stage/response.json");
-        stageValues.put("ADDRESSES_LAND_ID", "1b55d6d2-dadb-468a-bb21-3b4791e660be");
+        stageValues.put("ADDRESSES_LAND_ID", "1ae5968b-3dd3-498a-b239-7fac37a0c3ac");
         stageValues.put("ADDRESSES_LAND_ID_RESPONSE", "filesForTests/addresses/addresses_land_id/stage/response.json");
         stageValues.put("ADDRESSES_LAND_ID_REQUEST", "filesForTests/addresses/addresses_land_id/stage/response.json");
         stageValues.put("MDM_EDIT_DATA_USER_ENDPOINT", "uid=auth_test,ou=Кронверк Лаб,ou=Подрядные организации,ou=Пользователи");
