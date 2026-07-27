@@ -1,6 +1,7 @@
 import api.model.request.dictionary.AttributesOptions;
 import api.model.request.dictionary.DictionaryRequest;
 import api.steps.constructorForm2.FormRegistry;
+import helpers.constructorForm.ModelHelper;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
@@ -26,12 +27,11 @@ import static api.steps.constructorForm2.dictionary.DictionaryAssertions.checkDe
 import static api.steps.constructorForm2.dictionary.DictionarySteps.getDictionaryStructure;
 import static data.enums.constructorForm2.DataKey.DICTIONARY_ID;
 import static helpers.constructorForm.DataValueProviderConstructorForm2.intValue;
-import static helpers.constructorForm.ModelHelper.*;
-import static helpers.constructorForm.ModelHelperNew.dictionary;
+import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
+import static helpers.constructorForm.ModelHelper.dictionary;
 import static helpers.constructorForm.ObjectType.*;
 import static steps.AssertionService.checkObjectsExistWithNames;
 import static steps.ConstructorFormSteps.*;
-import static steps.ShablonObjectSteps.saveModelForm;
 import static utils.constructorFormUtils.AttributeFixtures.*;
 import static utils.constructorFormUtils.dictionary.ExpectedSets.combine;
 import static utils.constructorFormUtils.dictionary.ExpectedSets.defaults;
@@ -86,6 +86,7 @@ public class DictionaryConstructorFormTests {
     @DisplayName("Добавить источники")
     @Description("Проверить, что к форме добавлены новые источники данных (отчет и справочник)")
     void addSource(FormRegistry formRegistry) {
+
         SuccessObjectDto createdForm = createObject(FORM);
         int formId = createdForm.getId();
         formRegistry.register(formId);
@@ -95,12 +96,23 @@ public class DictionaryConstructorFormTests {
                 .setOptions(null)
                 .setObjectVersion(0);
 
-        SourceResponse savedObjectVersion = saveModelFormGetObjectVersionId(String.valueOf(formId), objectVersionIdDefault, 200);
+        SourceResponse savedObjectVersion =
+                saveModelFormGetObjectVersionId(String.valueOf(formId), objectVersionIdDefault, 200);
+
         int actualVersion = savedObjectVersion.getObjectVersion();
 
-        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .create();
+
         int dictionaryId = result.getDictionaryId();
-        ReportSetupResult persistentReport = setupTestReportWithCleanup(formRegistry, FORM_REPORT, dictionaryId);
+
+        ReportSetupResult persistentReport =
+                ModelHelper.report(FORM_REPORT)
+                        .registerForCleanup(formRegistry)
+                        .forDictionary(dictionaryId)
+                        .create();
+
         int reportId = persistentReport.getReportId();
 
         saveModelFormAddFromDictionaryAndReport(
@@ -130,7 +142,7 @@ public class DictionaryConstructorFormTests {
     @Description("Проверить, что при создании словаря добавляются атрибуты по умолчанию ID, NAME и ORD")
     void shouldAddDefaultAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
         FormSetupResult result = dictionary(DICTIONARY)
-                .registerIn(formRegistry)
+                .registerForCleanup(formRegistry)
                 .withDefaultElements()
                 .withAttributes(DEFAULT_ATTRIBUTES)
                 .create();
@@ -152,7 +164,7 @@ public class DictionaryConstructorFormTests {
     @Description("Проверить корректное создание атрибута AUTHOR и неизменность дефолтных атрибутов")
     void shouldAddAuthorAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
         FormSetupResult result = dictionary(DICTIONARY)
-                .registerIn(formRegistry)
+                .registerForCleanup(formRegistry)
                 .withDefaultElements()
                 .withAttributes(DEFAULT_ATTRIBUTES)
                 .withAdditionalAttributes(author())
@@ -182,7 +194,7 @@ public class DictionaryConstructorFormTests {
     @Description("Проверить, что при добавлении атрибута CHANGE_AUTHOR он корректно создаётся и дефолтные атрибуты остаются без изменений")
     void shouldAddChangeAuthorAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
         FormSetupResult result = dictionary(DICTIONARY)
-                .registerIn(formRegistry)
+                .registerForCleanup(formRegistry)
                 .withDefaultElements()
                 .withAttributes(DEFAULT_ATTRIBUTES)
                 .withAdditionalAttributes(changeAuthor())
@@ -212,7 +224,7 @@ public class DictionaryConstructorFormTests {
     @Description("Проверить, что при добавлении атрибута CREATED_DATE он корректно создаётся и дефолтные атрибуты остаются без изменений")
     void shouldAddCreatedDateAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
         FormSetupResult result = dictionary(DICTIONARY)
-                .registerIn(formRegistry)
+                .registerForCleanup(formRegistry)
                 .withDefaultElements()
                 .withAttributes(DEFAULT_ATTRIBUTES)
                 .withAdditionalAttributes(createdDate())
@@ -242,7 +254,7 @@ public class DictionaryConstructorFormTests {
     @Description("Проверить, что при добавлении атрибута CHANGED_DATA он корректно создаётся и дефолтные атрибуты остаются без изменений")
     void shouldAddChangeDataAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
         FormSetupResult result = dictionary(DICTIONARY)
-                .registerIn(formRegistry)
+                .registerForCleanup(formRegistry)
                 .withDefaultElements()
                 .withAttributes(DEFAULT_ATTRIBUTES)
                 .withAdditionalAttributes(changedData())
@@ -272,7 +284,7 @@ public class DictionaryConstructorFormTests {
     @Description("Проверить успешное добавление атрибутов FILE и BOOLEAN в тестовый справочник")
     void shouldAddFileAndBooleanAttributesWhenDictionaryCreated(FormRegistry formRegistry) {
         FormSetupResult result = dictionary(DICTIONARY)
-                .registerIn(formRegistry)
+                .registerForCleanup(formRegistry)
                 .withDefaultElements()
                 .withAttributes(DEFAULT_ATTRIBUTES)
                 .withAdditionalAttributes(file(), bool())

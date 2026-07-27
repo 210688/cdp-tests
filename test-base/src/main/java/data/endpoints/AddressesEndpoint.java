@@ -6,9 +6,11 @@ import lombok.Getter;
 public enum AddressesEndpoint {
 
     ADDRESSES_CRUD_FIND("app/sys/addresses/crud/find/"),
+    ADDRESSES_CRUD_FIND_IDS("app/sys/addresses/crud/findIds/"),
     ADDRESSES_FIND_BY_UNOM("app/sys/addresses/address/findByUnom/"),
     ADDRESSES_CRUD_UPDATE("app/sys/addresses/crud/update/"),
     ADDRESSES_UPDATE_ID("app/sys/addresses/address/"),
+
     ADDRESSES_BUILDING_ID("app/sys/addresses/building/"),
     ADDRESSES_CRUD_PATCH_ID("app/sys/addresses/crud/patch/"),
 
@@ -16,6 +18,7 @@ public enum AddressesEndpoint {
 
     ADDRESS_DOCUMENT_TYPES_ALL("app/sys/addresses/documentTypes/all"),
     ADDRESSES_ENDPOINT("app/sys/addresses/"),
+    ADDRESSES_LOG_APPEND("app/sys/addresses/log/append/"),
     ADDRESSES_DOCUMENT_TYPES_BUILDING("/app/sys/addresses/documentTypes/BUILDING"),
     ADDRESSES_FIND_BY_GLOBAL_IDS("app/sys/addresses/address/findByGlobalIds"),
     ADDRESSES_BUILDING_FIND_BY_UNOM("app/sys/addresses/building/findByUnoms"),
@@ -32,6 +35,7 @@ public enum AddressesEndpoint {
     ADDRESSES_ADDRESS("app/sys/addresses/address/"),
     ADDRESSES_LOG("app/sys/addresses/log/"),
     ADDRESSES_CRUD_FETCH_ID("app/sys/addresses/crud/fetch/"),
+
     ADDRESSES_LAND_ID("app/sys/addresses/land/"),
     ADDRESSES_LOG_ROW("app/sys/addresses/log/row/"),
     ADDRESSES_CRUD_COUNT("app/sys/addresses/crud/count/"),

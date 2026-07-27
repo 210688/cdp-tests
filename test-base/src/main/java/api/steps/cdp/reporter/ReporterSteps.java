@@ -20,8 +20,6 @@ import java.util.Optional;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.ManagementEndpoint.MANAGEMENT_LOG_ROW;
-import static data.endpoints.MdmEndpoint.MDM_API_V1_NSI_DICT;
 import static data.endpoints.ReporterEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.BaseApiSteps.checkStatusCode;
@@ -290,7 +288,7 @@ public class ReporterSteps {
     }
 
     public static void checkUserMessageError(ReporterModel errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" + expectedErrorUserMessage, () -> {
+        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" , () -> {
             List<String> actualErrorUserMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorUserMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();

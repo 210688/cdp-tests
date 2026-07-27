@@ -19,6 +19,7 @@ dependencies {
     testImplementation libs.jsoup
     testImplementation libs.awaitility
     testImplementation libs.vault
+    testImplementation libs.poi.ooxml
 
     testCompileOnly libs.lombok
     testAnnotationProcessor libs.lombok
@@ -27,6 +28,7 @@ dependencies {
 }
 
 tasks.withType(Test).configureEach {
+
     def env = System.getProperty("environment") ?: "preprod" //preprod, prod
 
     systemProperty "environment", env

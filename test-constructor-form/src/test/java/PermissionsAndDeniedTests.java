@@ -1,5 +1,6 @@
 import api.steps.constructorForm2.FormRegistry;
 import api.steps.constructorForm2.PermissionsSteps;
+import helpers.constructorForm.ModelHelper;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.cdp_2.ServiceUser;
@@ -21,8 +22,6 @@ import static api.steps.constructorForm2.AccessGroupSteps.checkAccessGroupAdded;
 import static api.steps.constructorForm2.AccessGroupSteps.checkAccessGroupRemoved;
 import static api.steps.constructorForm2.PermissionsSteps.*;
 import static api.steps.constructorForm2.UserSteps.getUserById;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithCleanup;
-import static helpers.constructorForm.ModelHelper.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static org.apache.http.HttpStatus.SC_OK;
 import static steps.AssertionService.checkContainsPermission;
@@ -45,7 +44,10 @@ public class PermissionsAndDeniedTests {
     @DisplayName("Выдача прав доступа на чтение справочника тестовому пользователю")
     @Description("Проверить права тестового пользователя на чтение справочника")
     void grantReadAccessDictionaryUser(FormRegistry formRegistry) {
-        FormSetupResult result = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .create();
+
         int dictionaryId = result.getDictionaryId();
         PermissionsDtoItem item = new PermissionsDtoItem()
                 .setSubjectId("test_user_01")
@@ -70,7 +72,10 @@ public class PermissionsAndDeniedTests {
     @DisplayName("Удалить всех пользователей из прав доступа к справочнику")
     @Description("Проверить удаление всех пользователей из прав доступа к справочнику")
     void deleteAccessDictionaryAllUser(FormRegistry formRegistry) {
-        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .create();
+
         int dictionaryId = result.getDictionaryId();
         PermissionsDtoItem item = new PermissionsDtoItem()
                 .setSubjectId("cdp_autotest")

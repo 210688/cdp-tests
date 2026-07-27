@@ -1,5 +1,6 @@
 import api.steps.constructorForm2.FormRegistry;
 import helpers.constructorForm.DataFactory;
+import helpers.constructorForm.ModelHelper;
 import helpers.junit.annotations.*;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import helpers.junit.annotations.cdp_2.UseTestFiles;
@@ -28,8 +29,6 @@ import static api.steps.constructorForm2.ObjectDeletionSteps.deleteOneAndVerify;
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.*;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
-import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithCleanup;
-import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithoutCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.filestore.FileStoreHelper.clearTempDirectory;
 import static java.lang.System.getProperty;
@@ -136,9 +135,11 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     @DisplayName("Добавить строки в справочник")
     @Description("Проверить, что в справочник добавляются строки")
     void checkCreateElementsDictionaryTest(FormRegistry formRegistry) {
-        FormSetupResult setup = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        FormSetupResult setup = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .create();
         int dictionaryId = setup.getDictionaryId();
-        DictionaryModel model = setup.getDictionaryModel();
+        DictionaryModel model = setup.getModel();
 
         addElement(dictionaryId, model);
         DictionaryModel initialElements = getElements(dictionaryId);
@@ -160,9 +161,12 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     @DisplayName("Добавить и удалить элементы тестового справочника")
     @Description("Проверить, добавления и последующее удаление элементов в тестовом справочнике")
     void checkCreateAndCheckDeleteElementDictionaryTest(FormRegistry formRegistry) {
-        FormSetupResult setup = setupTestDictionaryWithoutCleanup(DICTIONARY);
+        FormSetupResult setup = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .create();
+
         int dictionaryId = setup.getDictionaryId();
-        DictionaryModel model = setup.getDictionaryModel();
+        DictionaryModel model = setup.getModel();
 
         addElement(dictionaryId, model);
         String pivotInstanceGuid = getPivotInstanceId(String.valueOf(dictionaryId));
@@ -188,9 +192,12 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     @DisplayName("Вставить строку на ее порядковое место")
     @Description("Проверить вставку строки на свое порядковое место")
     void checkAddLineToPositionInDictionary(FormRegistry formRegistry) {
-        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
-        int dictionaryId = result.getDictionaryId();
-        DictionaryModel model = result.getDictionaryModel();
+        FormSetupResult setup = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .create();
+
+        int dictionaryId = setup.getDictionaryId();
+        DictionaryModel model = setup.getModel();
 
         addElement(dictionaryId, model, 200);
         DictionaryModel initialElements = getElements(dictionaryId, 200);
@@ -227,14 +234,16 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
                         "Тестовый элемент для проверки вырезания строки",
                         1)
         );
-        FormSetupResult result = setupTestDictionaryWithCleanup(
-                formRegistry,
-                DICTIONARY,
-                customElements,
-                DEFAULT_ATTRIBUTES
-        );
+
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .withElements(customElements)
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .create();
+
         int dictionaryId = result.getDictionaryId();
-        DictionaryModel model = result.getDictionaryModel();
+        DictionaryModel model = result.getModel();
+
         addElement(dictionaryId, model, 200);
 
         String pivotInstanceGuid = getPivotInstanceId(String.valueOf(dictionaryId));
@@ -271,21 +280,31 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     @Description("Проверить создание файла обновления со справочником")
     void checkCreateUpdateFile(FormRegistry formRegistry) {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
-        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .create();
+
         int dictionaryId = result.getDictionaryId();
-        DictionaryModel model = result.getDictionaryModel();
+        DictionaryModel model = result.getModel();
+
         addElement(dictionaryId, model, 200);
+
         DictionaryModel listElementDictionary = getElements(dictionaryId, 200);
+
         checkDictionaryContents(listElementDictionary, List.of(
                         "Тестовый элемент для проверки заполнения 1",
                         "Тестовый элемент для проверки заполнения 2"),
                 2);
+
         ObjectFormResponse dto = DataFactory.defaultMainDto(dictionaryId)
                 .name("dataUpdate")
                 .description("Файл обновления с данными")
                 .build();
+
         Response response = createUpdate(dto, 200);
+
         fileDownloadManager.downloadAndValidate(response, ".3vu");
+
         clearTempDirectory(TEMP_PATH);
     }
 
@@ -299,9 +318,12 @@ public class CreateDictionaryTests extends ConstructorFormTestBase {
     @Description("Проверить, что создается пустой файл обновления без элементов")
     void checkCreateUpdateNotData(FormRegistry formRegistry) {
         FileDownloadManager fileDownloadManager = new FileDownloadManager(TEMP_PATH);
-        FormSetupResult result = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .create();
+
         int dictionaryId = result.getDictionaryId();
-        DictionaryModel model = result.getDictionaryModel();
+        DictionaryModel model = result.getModel();
 
         addElement(dictionaryId, model, 200);
         DictionaryModel listElementDictionary = getElements(dictionaryId, 200);
